@@ -17,12 +17,25 @@
   additional landmark multi-omics papers.
 - `results/llm_plan_raw.json` — raw LLM plan output captured during the
   Huang 2021 reproduction (provenance for plan claims).
+- `results/zhang2026_mediation/` — source data for Figure 2: real output of
+  the `bidirectional_mediation` service on the planted-chain dataset
+  (mediation table, significant table, statistics, path coefficients;
+  seed 42, n = 24, 500 bootstrap resamples).
 
 ## Figures
 
-- Not yet populated. Planned: platform architecture figure, paper2agent
-  workflow figure, module coverage map, Zhang 2026 mediation reproduction
-  panel (Sankey), test/CI evidence summary.
+- `figures/numbered/fig1_paper2agent_architecture.{pdf,svg,tiff}` — paper2agent
+  closed loop (a: paper → LLM plan over the module registry → user confirmation →
+  execution → outputs, with the unmatched-analyses → feature-request feedback
+  loop; b: registry coverage by category, n = 61). QA: alignment gate PASS,
+  collision audit PASS, glyph floor PASS.
+- `figures/numbered/fig2_mediation_reproduction.{pdf,svg,tiff}` — Zhang 2026
+  bidirectional-mediation module reproduction on a planted-chain dataset
+  (a: recovered forward path with a/b/c′ and indirect effect; b: forest plot of
+  all screened triplets × both directions, dual FDR+CI criterion visible).
+  Source data: `results/zhang2026_mediation/`. QA: same battery, all PASS.
+- Source script: `figures/src/make_figures.py`; frozen hashes:
+  `figures/numbered/MANIFEST.tsv`.
 
 ## QA scripts
 

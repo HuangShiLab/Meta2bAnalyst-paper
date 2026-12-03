@@ -1,0 +1,14 @@
+{
+  "method": "bidirectional mediation (a*b product, nonparametric bootstrap)",
+  "outcome_column": "phenotype",
+  "n_samples": 24,
+  "n_triplets_screened": 2,
+  "n_triplets_tested": 2,
+  "n_significant_forward": 1,
+  "n_significant_reverse": 0,
+  "direction_ratio": null,
+  "n_bootstrap": 500,
+  "fdr_threshold": 0.05,
+  "covariates": [],
+  "interpretation": "Cross-sectional data: these are associations consistent with a given ordering, not evidence of causal directionality."
+}

@@ -21,9 +21,9 @@ software source is in
 
 ## Platform facts referenced by the manuscript
 
-- 59 Agent modules registered (registry: `backend/app/agent/module_registry.py`
-  in the software repo), spanning preprocessing, individual-omics statistics,
-  multi-omics integration, networks/mediation, and reporting.
+- 61 Agent modules registered (registry: `backend/app/agent/module_registry.py`
+  in the software repo; categories: 23 individual-omics, 19 integration,
+  8 marker, 6 visualization/report, 5 preprocessing).
 - paper2agent: paper PDF/methods text → LLM plan over registered modules →
   user confirmation → real execution on uploaded data → figures, tables, PDF
   report. Unmatched analyses feed a feature-request intake loop.
