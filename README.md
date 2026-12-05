@@ -21,16 +21,22 @@ software source is in
 
 ## Platform facts referenced by the manuscript
 
-- 61 Agent modules registered (registry: `backend/app/agent/module_registry.py`
-  in the software repo; categories: 23 individual-omics, 19 integration,
-  8 marker, 6 visualization/report, 5 preprocessing).
+- 66 Agent modules registered (registry: `backend/app/agent/module_registry.py`
+  in the software repo; frozen dump: `results/module_registry_dump.json`;
+  categories: 23 individual-omics, 20 integration, 10 marker, 7
+  visualization/report, 6 preprocessing).
 - paper2agent: paper PDF/methods text → LLM plan over registered modules →
   user confirmation → real execution on uploaded data → figures, tables, PDF
   report. Unmatched analyses feed a feature-request intake loop.
+- Planning-accuracy benchmark: 50 requests × expert reference module sets,
+  three configurations — rule 46/46 F1 = 1.000; production 46/46 F1 = 1.000
+  at zero LLM calls; single-model glm-4.7 35/46 F1 = 0.874 (refusals 2/4).
+  Frozen evidence: `results/planner_benchmark/`; script:
+  `scripts/planner_benchmark.py` in the software repo.
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,
   Lloyd-Price 2019, Zhou 2019, Shibl 2025, Zhang 2026) with real execution.
-- Test baseline at seeding: 573 passed / 1 known environment failure
-  (Redis LRU eviction, unrelated) / 1 skipped.
+- Test baseline: 685 passed / 1 known environment failure (Redis LRU
+  eviction, unrelated) / 1 skipped (as of rounds 6–13, 2026-12-05).
 
 ## Related work in the software repo
 

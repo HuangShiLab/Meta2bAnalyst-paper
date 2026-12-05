@@ -1,0 +1,71 @@
+{
+ "n_records": 180,
+ "scenarios": {
+  "interpret_narrative": {
+   "calls": 3,
+   "prompt_tokens": 687,
+   "completion_tokens": 1714,
+   "total_tokens": 2401,
+   "mean_tokens_per_call": 800.3,
+   "n_users": 0,
+   "models": [
+    "glm-4.7"
+   ]
+  },
+  "metering_probe": {
+   "calls": 1,
+   "prompt_tokens": 15,
+   "completion_tokens": 1,
+   "total_tokens": 16,
+   "mean_tokens_per_call": 16.0,
+   "n_users": 0,
+   "models": [
+    "glm-4.7"
+   ]
+  },
+  "plan_from_paper": {
+   "calls": 11,
+   "prompt_tokens": 78518,
+   "completion_tokens": 11336,
+   "total_tokens": 89854,
+   "mean_tokens_per_call": 8168.5,
+   "n_users": 1,
+   "models": [
+    "glm-4.7"
+   ]
+  },
+  "planner_fallback": {
+   "calls": 57,
+   "prompt_tokens": 125752,
+   "completion_tokens": 16635,
+   "total_tokens": 142387,
+   "mean_tokens_per_call": 2498.0,
+   "n_users": 0,
+   "models": [
+    "glm-4.7"
+   ]
+  },
+  "probe_b4": {
+   "calls": 1,
+   "prompt_tokens": 2214,
+   "completion_tokens": 846,
+   "total_tokens": 3060,
+   "mean_tokens_per_call": 3060.0,
+   "n_users": 0,
+   "models": [
+    "glm-4.7"
+   ]
+  },
+  "write_paper_polish": {
+   "calls": 107,
+   "prompt_tokens": 32106,
+   "completion_tokens": 17131,
+   "total_tokens": 49237,
+   "mean_tokens_per_call": 460.2,
+   "n_users": 0,
+   "models": [
+    "glm-4.7"
+   ]
+  }
+ }
+}

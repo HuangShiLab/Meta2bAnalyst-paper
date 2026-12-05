@@ -1,0 +1,74 @@
+{
+ "rule_final": {
+  "n_module_items": 46,
+  "macro": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "micro": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "exact_items": 46,
+  "exact_rate_wilson95": [
+   0.923,
+   1
+  ],
+  "refusals_correct": 4,
+  "refusals_total": 4,
+  "refusal_rate_wilson95": [
+   0.51,
+   1
+  ]
+ },
+ "production_final": {
+  "n_module_items": 46,
+  "macro": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "micro": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "exact_items": 46,
+  "exact_rate_wilson95": [
+   0.923,
+   1
+  ],
+  "refusals_correct": 4,
+  "refusals_total": 4,
+  "refusal_rate_wilson95": [
+   0.51,
+   1
+  ]
+ },
+ "llm_only_glm47": {
+  "n_module_items": 46,
+  "macro": {
+   "precision": 0.8373,
+   "recall": 1.0,
+   "f1": 0.8735
+  },
+  "micro": {
+   "precision": 0.5976,
+   "recall": 1.0,
+   "f1": 0.7481
+  },
+  "exact_items": 35,
+  "exact_rate_wilson95": [
+   0.621,
+   0.861
+  ],
+  "refusals_correct": 2,
+  "refusals_total": 4,
+  "refusal_rate_wilson95": [
+   0.15,
+   0.85
+  ]
+ }
+}

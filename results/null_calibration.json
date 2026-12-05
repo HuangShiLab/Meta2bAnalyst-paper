@@ -1,0 +1,46 @@
+{
+ "differential_prevalence": {
+  "design": "200 null replicates x 30 features (20+20 samples, equal prevalence)",
+  "n_pvalues": 5996,
+  "typeI_alpha0.05": 0.0492,
+  "per_run_any_significant": 0.095,
+  "ks_uniformity": {
+   "D": 0.1036,
+   "p": 0.0
+  }
+ },
+ "metabolite_class_enrichment": {
+  "design": "1000 draws of 12 significant from 60 features, 6 balanced classes (no planted enrichment)",
+  "n_pvalues": 895,
+  "typeI_alpha0.05": 0.0201,
+  "global_false_discovery_rate": 0.017,
+  "ks_uniformity": {
+   "D": 0.2765,
+   "p": 0.0
+  }
+ },
+ "envfit": {
+  "design": "300 random tables (30 samples x 40 features), 2 random numeric variables, 199 permutations",
+  "n_pvalues": 600,
+  "typeI_alpha0.05": 0.0433,
+  "ks_uniformity": {
+   "D": 0.0483,
+   "p": 0.1173
+  }
+ },
+ "causal_effect": {
+  "planted_ate": 1.5,
+  "cross_sectional_WLS_HC1": {
+   "reps": 400,
+   "coverage": 0.955,
+   "mean_ate": 1.6006,
+   "bias": 0.1006
+  },
+  "longitudinal_clustered": {
+   "reps": 400,
+   "coverage": 0.9575,
+   "mean_ate": 1.5937,
+   "bias": 0.0937
+  }
+ }
+}

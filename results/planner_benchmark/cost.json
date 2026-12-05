@@ -1,0 +1,17 @@
+{
+ "_meta": "measured LLM cost of the three planner configurations. rule/production: 0 calls (rule engine only; refusal finality prevents fallback). llm-only glm-4.7: 50 calls (one per item), tokens from the platform metering log (tag planner_fallback), mean latency from the frozen per-item elapsed fields. Mean latency over all 50 items (5.53 s; 5.39 s over the 46 module items).",
+ "rule": {
+  "calls": 0,
+  "tokens": 0
+ },
+ "production": {
+  "calls": 0,
+  "tokens": 0
+ },
+ "llm_only_glm47": {
+  "calls": 50,
+  "tokens": 123107,
+  "tokens_per_query": 2462.1,
+  "mean_latency_s": 5.53
+ }
+}

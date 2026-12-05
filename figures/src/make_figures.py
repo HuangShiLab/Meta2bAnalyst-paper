@@ -4,7 +4,7 @@ manuscript.
 
 Data sources:
 - Fig 1b: module counts from the software repo module registry (frozen below,
-  verified 2026-12-03: 61 modules; see results/module_category_counts.json).
+  verified 2026-12-05: 66 modules; see results/module_registry_dump.json).
 - Fig 2: results/zhang2026_mediation/ (real service output, seed 42).
 
 Run from the figures/src directory:
@@ -92,7 +92,7 @@ def fig1():
     y_top, y_bot = 72, 26
     box(ax, 1, y_top, W, H, "Paper PDF /\nmethods text", GRAY_TINT, edge=GRAY)
     box(ax, 27, y_top, W, H, "LLM methods\nanalyst", BLUE_TINT)
-    box(ax, 53, y_top, W, H, "Plan over module\nregistry (n = 61)", BLUE_TINT)
+    box(ax, 53, y_top, W, H, "Plan over module\nregistry (n = 66)", BLUE_TINT)
     box(ax, 78.5, y_top, W, H, "User review &\nconfirmation", BLUE_TINT)
     box(ax, 78.5, y_bot, W, H, "Executor on user\nomics data", BLUE_TINT)
     box(ax, 53, y_bot, W, H, "Figures · tables ·\nPDF report", GREEN_TINT, edge=GREEN)
@@ -118,11 +118,12 @@ def fig1():
     ax.text(59.5, 56, "analyses with no\nplatform module", fontsize=5.5,
             color="#B08A3C", ha="left", va="center", style="italic")
 
-    # Panel b: module registry by category (frozen counts, 2026-12-03)
+    # Panel b: module registry by category (frozen 2026-12-05,
+    # results/module_registry_dump.json: 66 modules, 6/23/10/20/7)
     ax = ax_b
     panel_label(ax, "b")
-    cats = [("Individual omics", 23), ("Integration", 19), ("Marker", 8),
-            ("Viz & report", 6), ("Preprocessing", 5)]
+    cats = [("Individual omics", 23), ("Integration", 20), ("Marker", 10),
+            ("Viz & report", 7), ("Preprocessing", 6)]
     names = [c[0] for c in cats][::-1]
     vals = [c[1] for c in cats][::-1]
     bars = ax.barh(names, vals, height=0.62, color=BLUE, alpha=0.85)
@@ -131,7 +132,7 @@ def fig1():
                 va="center", fontsize=6.5, color=INK)
     ax.set_xlim(0, 27)
     ax.set_xlabel("Registered modules")
-    ax.set_title("Module registry by category (total n = 61)", fontsize=7,
+    ax.set_title("Module registry by category (total n = 66)", fontsize=7,
                  color=INK, pad=6)
     ax.tick_params(labelsize=6.5)
     for s in ("left",):
