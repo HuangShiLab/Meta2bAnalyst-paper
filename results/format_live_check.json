@@ -1,0 +1,62 @@
+{
+ "_meta": "Live end-to-end format audit (2026-12-05, backend container): every claimed input family parsed through the production parser (scripts/format_live_check.py). Triggered by author self-check; exposed and fixed two BIOM robustness gaps (list taxonomy in HDF5; missing column metadata in JSON -> tolerant fallback) and confirmed Tag2bMap is consumed via strain_analyzer._to_strain_wide. Regression tests added: test_parse_biom_hdf5_list_taxonomy, test_parse_biom_json_without_column_metadata (parser suite 30 passed).",
+ "runs": {
+  "biom_hdf5": {
+   "ok": true,
+   "shape": [
+    3,
+    3
+   ],
+   "detected": "biom",
+   "taxonomy": true
+  },
+  "biom_json": {
+   "ok": true,
+   "shape": [
+    2,
+    2
+   ]
+  },
+  "tag2bmap": {
+   "ok": true,
+   "long_rows": 3,
+   "wide_shape": [
+    2,
+    2
+   ],
+   "consumed_by": "strain_analyzer._to_strain_wide"
+  },
+  "mothur_shared": {
+   "ok": true,
+   "fmt": "mothur_shared",
+   "shape": [
+    2,
+    2
+   ]
+  },
+  "metaphlan": {
+   "ok": true,
+   "fmt": "metaphlan",
+   "shape": [
+    1,
+    2
+   ]
+  },
+  "humann3": {
+   "ok": true,
+   "fmt": "humann3",
+   "shape": [
+    2,
+    2
+   ]
+  },
+  "strain2bscan": {
+   "ok": true,
+   "fmt": "strain",
+   "shape": [
+    1,
+    4
+   ]
+  }
+ }
+}
