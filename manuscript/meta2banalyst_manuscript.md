@@ -11,13 +11,19 @@
 > - **起草顺序**（按 methods 论文规范）：Methods → Results → Introduction → Conclusion → Discussion → Abstract；文件按阅读顺序排版。
 > - **证据来源**：所有数字均来自本仓库实测（模块 **66**；测试 **685 passed** / 1 Redis 环境性失败 / 1 skipped；规划基准：rule 46/46 F1=1.000、production 46/46 F1=1.000 零 LLM 调用、llm-only glm-4.7 35/46 F1=0.874（precision 0.837）拒答 2/4，50 调用/123,107 tokens，证据冻结于 `results/planner_benchmark/`；模块执行矩阵 64/66；样例验收 10/10；论文计划 11/11、19/19、9/13、10/17；5 个 playbook 真实执行：纵向多组学 13/13、16S 病例-对照 13/13、宏基因组病例-对照 13/13（Thomas CRC 数据）、代谢组病例-对照 5/5、配对干预 9/9；剧本×数据集矩阵：HMP2 MGX 13/13、HMP2 MBX 5/5、AGP 13/13、EMP 13/13 + 边界行为符合设计）；四篇验证论文与六条新方法引用已逐条核实（`docs/literature_pool/`）。
 > - **伦理声明**：AI 辅助写作需在投稿时披露；AI 不得列为作者（见文末 Declarations 草稿）。
-> - **待作者补充**：作者列表、单位、基金、代码仓库公开 URL、Docker 镜像 DOI（建议 Zenodo 存档）、图表（Figure 1 架构、Figure 2 三条获取路径、Figure 3 四篇论文验证、Table 1 模块清单、Table 2 平台对比、Table 3 playbook 清单）。
+> - **待作者补充**：作者列表已定（Yufeng Zhang, Shi Huang，2026-12-05）；仍缺：单位院系细节、基金、作者贡献/利益冲突确认、代码仓库公开 URL、Docker 镜像 DOI（建议 Zenodo 存档）、图表（Figure 3 四篇论文验证、Table 2 平台对比、Table 3 playbook 清单）。
 
 ---
 
 # Title
 
 Meta2bAnalyst: turning papers and study designs into executable multi-omics workflows with a benchmarked reliability layer
+
+Yufeng Zhang¹ (yfz96@connect.hku.hk), Shi Huang² (shihuang@hku.hk; corresponding author)
+
+¹ ² The University of Hong Kong, Hong Kong SAR, China
+
+*[Department/school affiliations and funding statements to be completed by the authors before submission.]*
 
 # Abstract
 
@@ -165,9 +171,9 @@ Meta2bAnalyst shows that a typed module registry, a deterministic reliability la
 
 **Data and code availability.** Source code, the 66-module registry, test suites, paper-plan and playbook fixtures, and deployment configuration are available at [repository URL — to be added]. The planning-accuracy benchmark ships as frozen, recomputable evidence: the 50 requests with reference module sets and session contexts, per-item raw outputs for all three planner configurations, macro/micro aggregates with Wilson intervals, and the measured cost per configuration (`scripts/planner_benchmark.py`, `results/planner_benchmark/{items,rule_final,production_final,llm_only_glm47,aggregate,cost}.json`). Null-calibration simulations for the inferential modules (`scripts/null_calibration.py`, `results/null_calibration.json`), the frozen registry dump and executor dispatch map behind Table 1 (`results/module_registry_dump.json`, `results/module_service_map.json`), and an anonymized extract of the platform's per-scenario LLM metering log (`results/llm_usage_summary.json`) are distributed with the same repository. The four validation datasets are public (see cited studies). A curated collection of six landmark studies — subset feature tables, harmonized metadata, and full-text Methods extracts from HMP2/IBDMDB, the American Gut Project, the Earth Microbiome Project release 1, Thomas et al. 2019 (colorectal cancer), Moving Pictures, and HMP1 16S — is distributed with the source under `sample_data/collections/` for agent and playbook testing. A Docker image snapshot will be archived on Zenodo upon acceptance. [TO COMPLETE]
 
-**Author contributions.** [TO COMPLETE]
+**Author contributions.** Y.Z.: conceptualization, software, investigation, data curation, validation, visualization, writing — original draft. S.H.: conceptualization, supervision, project administration, funding acquisition, writing — review and editing. *[Role assignments drafted for confirmation by the authors before submission.]*
 
-**Competing interests.** [TO COMPLETE]
+**Competing interests.** The authors declare no competing interests. *[To be confirmed by the authors before submission.]*
 
 **Use of AI assistance.** Portions of the platform's code and of this manuscript's drafting were assisted by large-language-model tools; all scientific claims, code, and validation results were reviewed and verified by the authors, who take full responsibility for the content. [Adjust per journal policy]
 
