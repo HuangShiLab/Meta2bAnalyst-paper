@@ -6,15 +6,15 @@ Module & Description & Required inputs & Implementation \\
 \endfirsthead
 \multicolumn{4}{l}{\textit{Preprocessing and data quality} (6)}\\\midrule
 
+\texttt{batch\_correction} & ComBat-seq/ComBat/MMUPHin batch effect correction with biological covariate preservation. & data + metadata & R package (bridge) \\
+
 \texttt{data\_validator} & Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment. & any & Native \\
+
+\texttt{imputation} & KNN/random forest/QRILC/half-min/min missing value imputation for MNAR and MAR. & data & R package (bridge) \\
 
 \texttt{normalization} & Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome.; z-score/Pareto/Quantile/Sum/log1p for metabolome. & data & Python implementation \\
 
 \texttt{outlier\_detection} & Aitchison distance / Mahalanobis PCA / Isolation Forest / Cook's distance outlier detection. & data & Python implementation \\
-
-\texttt{batch\_correction} & ComBat-seq/ComBat/MMUPHin batch effect correction with biological covariate preservation. & data + metadata & R package (bridge) \\
-
-\texttt{imputation} & KNN/random forest/QRILC/half-min/min missing value imputation for MNAR and MAR. & data & R package (bridge) \\
 
 \texttt{power\_analysis} & Sample-size / power analysis for a two-group design (teaching support, Gao 2026 RCT): Cohen's d + alpha + target power -> required n per group via statsmodels, or d derived from uploaded pilot data.; ships a power-vs-cohort curve. & any & Python implementation \\
 
@@ -22,137 +22,137 @@ Module & Description & Required inputs & Implementation \\
 
 \multicolumn{4}{l}{\textit{Individual-omics analysis} (23)}\\\midrule
 
-\texttt{microbiome\_pcoa} & Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances. & microbiome & Python implementation \\
+\texttt{anosim} & Analysis of Similarities to test whether groups differ in community composition. & microbiome + metadata & Python implementation \\
+
+\texttt{dmi} & DMI (Degree of Microbial Individuality): Quantify per-taxon individual specificity from longitudinal paired distances. & microbiome + metadata & Python implementation \\
+
+\texttt{dysbiosis\_index} & Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance. & microbiome + metadata & Python implementation \\
+
+\texttt{enterotype} & Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation.; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol. & microbiome & Python implementation \\
+
+\texttt{functional\_prediction} & PICRUSt2 functional prediction from 16S rRNA gene sequencing data. & microbiome & Python implementation \\
+
+\texttt{icc\_stability} & Intraclass Correlation Coefficient for microbiome temporal stability: decomposes variance into between-subject and within-subject components. & microbiome + metadata & Python implementation \\
+
+\texttt{metabolome\_alpha} & Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou). & metabolome & Python implementation \\
+
+\texttt{metabolome\_pca} & Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation. & metabolome & Python implementation \\
 
 \texttt{microbiome\_alpha} & Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson). & microbiome & Native \\
 
 \texttt{microbiome\_nmds} & Non-metric Multidimensional Scaling for microbiome community structure. & microbiome & Python implementation \\
 
-\texttt{metabolome\_pca} & Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation. & metabolome & Python implementation \\
-
-\texttt{metabolome\_alpha} & Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou). & metabolome & Python implementation \\
-
-\texttt{permanova} & Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition. & data + metadata & Python implementation \\
+\texttt{microbiome\_pcoa} & Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances. & microbiome & Python implementation \\
 
 \texttt{network\_sparcc} & SparCC correlation network for microbiome taxa, accounting for compositional effects. & microbiome & Python implementation \\
 
+\texttt{opls\_da} & OPLS-DA for two-group supervised discrimination: predictive + Y-orthogonal components, k-fold R2Y/Q2Y, permutation test, VIP and S-plot. & metabolome + metadata & Python implementation \\
+
 \texttt{pathway\_kegg} & KEGG pathway enrichment analysis for differentially abundant features. & microbiome & Python implementation \\
 
-\texttt{functional\_prediction} & PICRUSt2 functional prediction from 16S rRNA gene sequencing data. & microbiome & Python implementation \\
+\texttt{permanova} & Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition. & data + metadata & Python implementation \\
+
+\texttt{permanova\_strata} & PERMANOVA with strata for paired or block designs (adonis2), supporting multiple covariates. & data + metadata & R package (bridge) \\
+
+\texttt{source\_tracking} & Source tracking (FEAST-style NNLS/EM) estimating source contributions to sink samples. & microbiome & Python implementation \\
+
+\texttt{spiec\_easi} & SPIEC-EASI: Sparse Inverse Covariance Estimation for ecological association inference (CLR + glasso/MB + StARS). & microbiome & R package (bridge) \\
+
+\texttt{strain\_analyzer} & Strain-level profiling for a target species from Strain2bScan output (ANI/coverage filtered). & microbiome & Native \\
 
 \texttt{tsne} & t-SNE dimensionality reduction for visualization. & data & Python implementation \\
 
 \texttt{umap} & UMAP dimensionality reduction for visualization. & data & Python implementation \\
 
-\texttt{anosim} & Analysis of Similarities to test whether groups differ in community composition. & microbiome + metadata & Python implementation \\
-
-\texttt{enterotype} & Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation.; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol. & microbiome & Python implementation \\
+\texttt{unifrac} & UniFrac-style phylogenetic diversity (DISCLOSED APPROXIMATION: distances computed on a simulated feature dendrogram because no phylogeny input is accepted in v1): weighted/unweighted UniFrac-formula distances, Faith's-PD analogue, NMDS and PERMANOVA. & microbiome & Approximation (disclosed) \\
 
 \texttt{wgcna} & WGCNA-style co-occurrence module detection with module-trait correlation. & data & Python implementation \\
-
-\texttt{unifrac} & UniFrac phylogenetic diversity: weighted/unweighted UniFrac distances, Faith's PD, NMDS and PERMANOVA. & microbiome & Python implementation \\
-
-\texttt{strain\_analyzer} & Strain-level profiling for a target species from Strain2bScan output (ANI/coverage filtered). & microbiome & Native \\
-
-\texttt{source\_tracking} & Source tracking (FEAST-style NNLS/EM) estimating source contributions to sink samples. & microbiome & Python implementation \\
-
-\texttt{permanova\_strata} & PERMANOVA with strata for paired or block designs (adonis2), supporting multiple covariates. & data + metadata & R package (bridge) \\
-
-\texttt{spiec\_easi} & SPIEC-EASI: Sparse Inverse Covariance Estimation for ecological association inference (CLR + glasso/MB + StARS). & microbiome & R package (bridge) \\
-
-\texttt{dmi} & DMI (Degree of Microbial Individuality): Quantify per-taxon individual specificity from longitudinal paired distances. & microbiome + metadata & Python implementation \\
-
-\texttt{icc\_stability} & Intraclass Correlation Coefficient for microbiome temporal stability: decomposes variance into between-subject and within-subject components. & microbiome + metadata & Python implementation \\
-
-\texttt{dysbiosis\_index} & Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance. & microbiome + metadata & Python implementation \\
-
-\texttt{opls\_da} & OPLS-DA for two-group supervised discrimination: predictive + Y-orthogonal components, k-fold R2Y/Q2Y, permutation test, VIP and S-plot. & metabolome + metadata & Python implementation \\
 
 \midrule
 
 \multicolumn{4}{l}{\textit{Differential abundance and marker discovery} (10)}\\\midrule
 
-\texttt{microbiome\_marker} & Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate). & microbiome + metadata & Native \\
-
-\texttt{metabolome\_marker} & Differential metabolite analysis using log1p transformation + Welch t-test. & metabolome + metadata & Native \\
-
-\texttt{maaslin3} & MaAsLin3-style multivariate association analysis with mixed-effects models.; joint abundance and prevalence (logistic presence/absence) families with per-family BH-FDR (pure-Python implementation, not the R biobakery package). & microbiome + metadata & Python implementation \\
-
-\texttt{random\_forest} & Random Forest classification with feature importance to identify discriminative taxa/features. & microbiome + metadata & Python implementation \\
-
 \texttt{aldex2} & ALDEx2-style differential abundance: CLR transform + Welch t-test / Mann-Whitney / Kruskal-Wallis with effect sizes. & microbiome + metadata & Python implementation \\
-
-\texttt{songbird} & Songbird-style multinomial regression differential abundance with rank-based feature comparisons. & microbiome + metadata & Python implementation \\
-
-\texttt{paired\_differential\_test} & Paired differential abundance test for before-after or matched designs (Wilcoxon signed-rank or ALDEx2). & microbiome + metadata & R package (bridge) \\
 
 \texttt{ancom\_bc} & ANCOM-BC: bias-corrected differential abundance with covariate adjustment and multi-group support. & microbiome + metadata & R package (bridge) \\
 
+\texttt{differential\_prevalence} & Group difference in feature PREVALENCE (detected vs not-detected): conjugate beta-binomial posterior (Jeffreys prior) per group, Monte-Carlo posterior of the between-group difference with median/95\% CrI and BH-FDR.; DiPPER-style pure-Python implementation. & data + metadata & Python implementation \\
+
+\texttt{maaslin3} & MaAsLin3-style multivariate association analysis with mixed-effects models.; joint abundance and prevalence (logistic presence/absence) families with per-family BH-FDR (pure-Python implementation, not the R biobakery package). & microbiome + metadata & Python implementation \\
+
 \texttt{metabolite\_class\_enrichment} & Chemical-class over-representation among significant metabolites: hypergeometric test + BH-FDR + fold enrichment against the experiment's detected universe, classes from rule-based + curated annotation of chemical names (HMDB-superclass vocabulary), annotation coverage always disclosed. & metabolome + metadata & Native \\
 
-\texttt{differential\_prevalence} & Group difference in feature PREVALENCE (detected vs not-detected): conjugate beta-binomial posterior (Jeffreys prior) per group, Monte-Carlo posterior of the between-group difference with median/95\% CrI and BH-FDR.; DiPPER-style pure-Python implementation. & data + metadata & Python implementation \\
+\texttt{metabolome\_marker} & Differential metabolite analysis using log1p transformation + Welch t-test. & metabolome + metadata & Native \\
+
+\texttt{microbiome\_marker} & Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate). & microbiome + metadata & Native \\
+
+\texttt{paired\_differential\_test} & Paired differential abundance test for before-after or matched designs (Wilcoxon signed-rank or ALDEx2). & microbiome + metadata & R package (bridge) \\
+
+\texttt{random\_forest} & Random Forest classification with feature importance to identify discriminative taxa/features. & microbiome + metadata & Python implementation \\
+
+\texttt{songbird} & Songbird-style multinomial regression differential abundance with rank-based feature comparisons. & microbiome + metadata & Python implementation \\
 
 \midrule
 
 \multicolumn{4}{l}{\textit{Multi-omics integration and causal analysis} (20)}\\\midrule
 
-\texttt{procrustes} & Procrustes analysis to align and compare microbiome and metabolome ordinations. & microbiome + metabolome & Python implementation \\
-
-\texttt{mantel\_test} & Mantel test to correlate microbiome and metabolome distance matrices. & microbiome + metabolome & Python implementation \\
-
-\texttt{cross\_site\_permanova} & Distance-based variance estimation: per-site microbiome explanatory power (cumulative R2) over a target omics layer, via univariate feature PERMANOVA screen + multivariable model (adonis2-style). & microbiome + metabolome + metadata & Python implementation \\
-
-\texttt{cross\_omics\_gbdt} & Per-target GBDT/LASSO predictive screen with nested CV, in-fold Spearman feature pre-selection, bootstrap R2 distribution with 95\% CI and feature reproducibility - identifies which microbial features carry cross-omics associations. & microbiome + metabolome & Python implementation \\
-
-\texttt{gbdt\_interaction} & Cross-layer interaction GBDT (Zhang 2026 'GBDT with interaction factors'): builds product interaction features between two feature layers inside each training fold (variance pre-selection + Spearman-correlated pairs only), then decomposes per-target predictive contribution into layer-A-only / layer-B-only / interaction groups via permutation importance over repeated CV with CIs. & microbiome + metabolome & Python implementation \\
-
-\texttt{cross\_site\_network} & Spearman correlation network between each body site's features and target omics features, with hub detection (degree/betweenness) and shared-target identification across sites. & microbiome + metabolome + metadata & Python implementation \\
-
-\texttt{cross\_site\_concordance} & Find features disease-associated in the SAME direction across multiple body sites/omics layers (per-layer Mann-Whitney + FDR, concordance = significant in >= min_sites layers with same sign). & microbiome + metadata & Native \\
-
-\texttt{sparse\_cca} & Sparse Canonical Correlation Analysis to find sparse linear combinations of taxa and metabolites maximizing cross-correlation. & microbiome + metabolome & Python implementation \\
-
-\texttt{rda} & Redundancy Analysis to model metabolome as a linear function of microbiome composition. & microbiome + metabolome & Python implementation \\
-
-\texttt{o2pls} & O2PLS to separate joint variation (shared) from orthogonal variation (unique to each omics) and residual noise. & microbiome + metabolome & Python implementation \\
-
-\texttt{cross\_correlation} & Spearman rank correlation between bacterial genera and metabolites. & microbiome + metabolome & Native \\
-
-\texttt{mofa} & MOFA+ style multi-omics factor analysis extracting latent factors shared across microbiome and metabolome. & microbiome + metabolome & Python implementation \\
-
-\texttt{diablo} & DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks. & microbiome + metabolome + metadata & Python implementation \\
-
-\texttt{rgcca} & Regularized Generalized CCA for >2 omics blocks with design matrix and sparse variable selection. & microbiome + metabolome & R package (bridge) \\
-
-\texttt{mefisto} & MEFISTO: Spatiotemporal extension of MOFA+ for longitudinal multi-omics with continuous covariates. & microbiome + metabolome + metadata & R package (bridge) \\
-
-\texttt{mmvec} & mmvec: Neural network estimation of microbe-metabolite conditional co-occurrence probabilities. & microbiome + metabolome & Python implementation \\
-
-\texttt{spatial\_gradient} & Distance-decay curves, Mantel correlograms, and gradient forest for anatomical site gradients. & microbiome + metadata & Python implementation \\
+\texttt{bidirectional\_mediation} & Bidirectional mediation screen between two omics layers and an outcome: Spearman triplet pre-screen, OLS a*b indirect effect with bootstrap CI in both directions, BH-FDR + CI-excludes-0 significance, Sankey of top forward paths. & microbiome + metabolome + metadata & Python implementation \\
 
 \texttt{causal\_effect} & Causal effect estimation (ATE) of a binary exposure on a numeric outcome via stabilized IPTW: logistic propensity model, truncation-disclosed stabilized weights, weighted-MSM outcome stage (WLS/HC1, or subject-clustered sandwich SEs for longitudinal repeated measures), covariate-balance (SMD Love-plot) and propensity-overlap diagnostics, mandatory ignorability/positivity/SUTVA disclosure. & metadata & Python implementation \\
 
+\texttt{cross\_correlation} & Spearman rank correlation between bacterial genera and metabolites. & microbiome + metabolome & Native \\
+
+\texttt{cross\_omics\_gbdt} & Per-target GBDT/LASSO predictive screen with nested CV, in-fold Spearman feature pre-selection, bootstrap R2 distribution with 95\% CI and feature reproducibility - identifies which microbial features carry cross-omics associations. & microbiome + metabolome & Python implementation \\
+
+\texttt{cross\_site\_concordance} & Find features disease-associated in the SAME direction across multiple body sites/omics layers (per-layer Mann-Whitney + FDR, concordance = significant in >= min_sites layers with same sign). & microbiome + metadata & Native \\
+
+\texttt{cross\_site\_network} & Spearman correlation network between each body site's features and target omics features, with hub detection (degree/betweenness) and shared-target identification across sites. & microbiome + metabolome + metadata & Python implementation \\
+
+\texttt{cross\_site\_permanova} & Distance-based variance estimation: per-site microbiome explanatory power (cumulative R2) over a target omics layer, via univariate feature PERMANOVA screen + multivariable model (adonis2-style). & microbiome + metabolome + metadata & Python implementation \\
+
+\texttt{diablo} & DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks. & microbiome + metabolome + metadata & Python implementation \\
+
+\texttt{gbdt\_interaction} & Cross-layer interaction GBDT (Zhang 2026 'GBDT with interaction factors'): builds product interaction features between two feature layers inside each training fold (variance pre-selection + Spearman-correlated pairs only), then decomposes per-target predictive contribution into layer-A-only / layer-B-only / interaction groups via permutation importance over repeated CV with CIs. & microbiome + metabolome & Python implementation \\
+
+\texttt{mantel\_test} & Mantel test to correlate microbiome and metabolome distance matrices. & microbiome + metabolome & Python implementation \\
+
+\texttt{mefisto} & MEFISTO: Spatiotemporal extension of MOFA+ for longitudinal multi-omics with continuous covariates. & microbiome + metabolome + metadata & R package (bridge) \\
+
 \texttt{metabolic\_contribution} & MIMOSA2-STYLE microbial metabolic contribution (v1 approximation): curated source-documented capacity model (KO entries where annotation is solid, genus-level priors otherwise) folded with the community profile into per-metabolite contribution potential, tested against the measured metabolome (Spearman + BH-FDR) with per-taxon attribution.; NOT genome-scale modeling (no FBA/AGORA2). & microbiome & Approximation (disclosed) \\
 
-\texttt{bidirectional\_mediation} & Bidirectional mediation screen between two omics layers and an outcome: Spearman triplet pre-screen, OLS a*b indirect effect with bootstrap CI in both directions, BH-FDR + CI-excludes-0 significance, Sankey of top forward paths. & microbiome + metabolome + metadata & Python implementation \\
+\texttt{mmvec} & mmvec: Neural network estimation of microbe-metabolite conditional co-occurrence probabilities. & microbiome + metabolome & Python implementation \\
+
+\texttt{mofa} & MOFA+ style multi-omics factor analysis extracting latent factors shared across microbiome and metabolome. & microbiome + metabolome & Python implementation \\
+
+\texttt{o2pls} & O2PLS to separate joint variation (shared) from orthogonal variation (unique to each omics) and residual noise. & microbiome + metabolome & Python implementation \\
+
+\texttt{procrustes} & Procrustes analysis to align and compare microbiome and metabolome ordinations. & microbiome + metabolome & Python implementation \\
+
+\texttt{rda} & Redundancy Analysis to model metabolome as a linear function of microbiome composition. & microbiome + metabolome & Python implementation \\
+
+\texttt{rgcca} & Regularized Generalized CCA for >2 omics blocks with design matrix and sparse variable selection. & microbiome + metabolome & R package (bridge) \\
+
+\texttt{sparse\_cca} & Sparse Canonical Correlation Analysis to find sparse linear combinations of taxa and metabolites maximizing cross-correlation. & microbiome + metabolome & Python implementation \\
+
+\texttt{spatial\_gradient} & Distance-decay curves, Mantel correlograms, and gradient forest for anatomical site gradients. & microbiome + metadata & Python implementation \\
 
 \midrule
 
 \multicolumn{4}{l}{\textit{Visualization and reporting} (7)}\\\midrule
 
-\texttt{rarefaction} & Rarefaction curves to assess sequencing depth sufficiency per sample or group. & microbiome & Python implementation \\
-
-\texttt{taxonomy\_bar} & Stacked bar chart of community composition at phylum/genus/species level. & microbiome & Python implementation \\
+\texttt{envfit} & Environmental vector fitting on a Bray-Curtis PCoA (vegan::envfit-style): per numeric metadata variable the multiple-R2 on the ordination coordinates with permutation p-values, categorical factors as level centroids, significant vectors drawn as overlay arrows. & data + metadata & Python implementation \\
 
 \texttt{heatmap} & Clustered heatmap of the top variable features across samples. & microbiome & Native \\
 
-\texttt{volcano} & Volcano plot of differential abundance (effect size vs significance) from marker discovery. & data + metadata & Native \\
+\texttt{rarefaction} & Rarefaction curves to assess sequencing depth sufficiency per sample or group. & microbiome & Python implementation \\
+
+\texttt{report\_generator} & Combine all analysis results into a unified PDF or HTML report with figures and tables. & results & Native \\
+
+\texttt{taxonomy\_bar} & Stacked bar chart of community composition at phylum/genus/species level. & microbiome & Python implementation \\
 
 \texttt{upset} & UpSet plot of feature-set intersections across groups (shared vs group-specific prevalent features). & microbiome + metadata & Python implementation \\
 
-\texttt{envfit} & Environmental vector fitting on a Bray-Curtis PCoA (vegan::envfit-style): per numeric metadata variable the multiple-R2 on the ordination coordinates with permutation p-values, categorical factors as level centroids, significant vectors drawn as overlay arrows. & data + metadata & Python implementation \\
-
-\texttt{report\_generator} & Combine all analysis results into a unified PDF or HTML report with figures and tables. & results & Native \\
+\texttt{volcano} & Volcano plot of differential abundance (effect size vs significance) from marker discovery. & data + metadata & Native \\
 
 \midrule
 

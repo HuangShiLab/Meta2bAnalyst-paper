@@ -70,7 +70,7 @@ def main() -> None:
         "planning, validation, and the interface; a module is plannable "
         "only when both its specification and executor binding exist. "
         "Implementation provenance distinguishes modules that invoke the "
-        "original R package through the subprocess bridge from pure-Python "
+        "original R package through the embedded-R (rpy2) bridge from pure-Python "
         "re-implementations of named methods and native implementations.",
         "",
     ]

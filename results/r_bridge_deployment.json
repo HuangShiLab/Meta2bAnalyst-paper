@@ -1,0 +1,70 @@
+{
+ "_meta": "R-bridge deployment reality (2026-12-05): which of the 8 bridged modules execute R vs their disclosed Python fallback in the reference Docker image. Package inventory via Rscript installed.packages(); engine disclosures verified live. The rpy2 >= 3.5 localconverter rx2 crash (named lists arrive as OrderedDict at call-return time) and the worker-thread conversion-context gap were both fixed in this audit; permanova_strata now reports engine R::vegan::adonis2 through the executor path (regression: tests/test_permanova_r_engine.py).",
+ "date": "2026-12-05",
+ "installed_r_packages": [
+  "ANCOMBC",
+  "sva",
+  "imputeLCMD",
+  "missForest",
+  "ALDEx2",
+  "vegan",
+  "DESeq2",
+  "edgeR",
+  "phyloseq",
+  "mixOmics",
+  "biomformat"
+ ],
+ "not_installed": [
+  "MMUPHin",
+  "MOFA2",
+  "MEFISTO",
+  "RGCCA",
+  "SpiecEasi",
+  "lefser",
+  "ropls"
+ ],
+ "bridge_modules": {
+  "ancom_bc": {
+   "r_package": "ANCOMBC",
+   "runs": "R"
+  },
+  "batch_correction": {
+   "r_package": "sva (ComBat); MMUPHin method falls back",
+   "runs": "R for ComBat methods"
+  },
+  "imputation": {
+   "r_package": "imputeLCMD / missForest",
+   "runs": "R"
+  },
+  "paired_differential_test": {
+   "r_package": "ALDEx2",
+   "runs": "R when method=paired_aldex2 (default method=paired_wilcoxon is a native Python paired Wilcoxon; the matrix runs defaults, hence its engine flag python::scipy.stats.wilcoxon)"
+  },
+  "permanova_strata": {
+   "r_package": "vegan",
+   "runs": "R (post-fix; engine flag R::vegan::adonis2, confirmed in the re-frozen module_exec_matrix.json)"
+  },
+  "rgcca": {
+   "r_package": "RGCCA",
+   "runs": "disclosed Python fallback (r_engine_used=false)"
+  },
+  "spiec_easi": {
+   "r_package": "SpiecEasi",
+   "runs": "disclosed Python fallback (r_engine_used=false)"
+  },
+  "mefisto": {
+   "r_package": "MOFA2",
+   "runs": "disclosed Python fallback"
+  }
+ },
+ "live_verifications": {
+  "permanova_strata_engine": "R::vegan::adonis2 (executor path, subject-stratified, 24-sample synthetic)",
+  "rgcca_engine": "r_engine_used=false with warning 'R package RGCCA not installed'",
+  "paired_aldex2_engine": "R::ALDEx2 (explicit method=paired_aldex2, 8-subject pre/post synthetic)"
+ },
+ "fixes_this_audit": [
+  "r_list_get/r_py helpers tolerate both SexpVector.rx2 and converted OrderedDict forms (permanova_strata, r_analysis PCoA, mefisto, rgcca, spiec_easi)",
+  "ensure_rpy2_thread_context() called at R-path entry in permanova_strata, mefisto, rgcca, spiec_easi",
+  "tests/test_permanova_r_engine.py pins the R engine (skipif no R/vegan)"
+ ]
+}

@@ -1,10 +1,10 @@
 {
- "_meta": "Full backend pytest run of 2026-12-05 inside the deployment container (docker exec meta2banalyst-backend-1 python -m pytest tests/ -q), after the registry-description update and the BIOM robustness fixes (+2 regression tests; author-initiated format audit, 2026-12-05). Reproduce with the same command; the Redis failure is environment-dependent (LRU eviction under containerized runs).",
- "date": "2026-12-05",
- "command": "python -m pytest tests/ -q",
- "total": 694,
- "passed": 692,
- "failed": 1,
- "skipped": 1,
- "known_failure": "environment-dependent Redis LRU eviction (unrelated to analysis code)"
+  "_meta": "Full backend pytest run of 2026-12-05 inside the deployment container (docker exec meta2banalyst-backend-1 python -m pytest tests/ -q), after the registry-description update and the BIOM robustness fixes (+2 regression tests; author-initiated format audit, 2026-12-05). Reproduce with the same command; the Redis failure is environment-dependent (LRU eviction under containerized runs).",
+  "date": "2026-12-05",
+  "command": "python -m pytest tests/ -q",
+  "total": 699,
+  "passed": 697,
+  "failed": 1,
+  "skipped": 1,
+  "known_failure": "environment-dependent Redis LRU eviction (unrelated to analysis code)"
 }

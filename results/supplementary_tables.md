@@ -147,11 +147,11 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | Category | R bridge | Python | Native | Approximation | total |
 |---|---|---|---|---|---|
 | preprocessing | 2 | 3 | 1 | 0 | 6 |
-| individual_omics | 2 | 19 | 2 | 0 | 23 |
+| individual_omics | 2 | 18 | 2 | 1 | 23 |
 | marker | 2 | 5 | 3 | 0 | 10 |
 | integration | 2 | 15 | 2 | 1 | 20 |
 | visualization | 0 | 4 | 3 | 0 | 7 |
-| total | 8 | 46 | 11 | 1 | 66 |
+| total | 8 | 45 | 11 | 2 | 66 |
 
 ## Table S7. Measured LLM usage by scenario (platform log)
 

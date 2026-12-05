@@ -1,0 +1,507 @@
+{
+ "_meta": "Full module-execution matrix (2026-12-05 re-freeze with engine disclosure capture, backend container): every registered module executed once in single-module isolation on the shared synthetic 24-sample dataset (scripts/module_exec_matrix.py, seed 42; domain params supplied for causal_effect and power_analysis). 63/66 complete; the 3 remaining are context preconditions the harness reports honestly: metabolite_class_enrichment (needs differential metabolite structure or chemical-class-mapped names), report_generator (aggregation step, needs completed upstream steps by design), strain_analyzer (needs a strain-level table). The engine field records the implementation actually executed (R bridge vs disclosed Python fallback); the permanova_strata R path was repaired in this audit (rpy2 >= 3.5 localconverter rx2 crash + worker-thread conversion context), so it now reports R::vegan::adonis2 where it previously degraded silently to python::skbio.permanova.",
+ "n_modules": 66,
+ "summary": {
+  "by_status": {
+   "error": 3,
+   "complete": 63
+  },
+  "r_bridge_engine_flags": {
+   "ancom_bc": "R::ANCOMBC",
+   "batch_correction": null,
+   "imputation": null,
+   "mefisto": null,
+   "paired_differential_test": "python::scipy.stats.wilcoxon",
+   "permanova_strata": "R::vegan::adonis2",
+   "rgcca": null,
+   "spiec_easi": null
+  }
+ },
+ "errors": [
+  {
+   "module": "metabolite_class_enrichment",
+   "status": "error",
+   "elapsed": 0.2,
+   "error": "metabolite_class_enrichment received no significant features; run a differential-metabolite step first or pass params.significant_features",
+   "engine": null
+  },
+  {
+   "module": "report_generator",
+   "status": "error",
+   "elapsed": 0.3,
+   "error": "report_generator unavailable: No completed analysis steps to report on.",
+   "engine": null
+  },
+  {
+   "module": "strain_analyzer",
+   "status": "error",
+   "elapsed": 0.1,
+   "error": "strain_analyzer returned an error: No species column found in the strain table; pass an explicit 'species' parameter.",
+   "engine": null
+  }
+ ],
+ "rows": [
+  {
+   "module": "aldex2",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "ancom_bc",
+   "status": "complete",
+   "elapsed": 1.4,
+   "error": "",
+   "engine": "R::ANCOMBC"
+  },
+  {
+   "module": "anosim",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "batch_correction",
+   "status": "complete",
+   "elapsed": 1.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "bidirectional_mediation",
+   "status": "complete",
+   "elapsed": 0.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "causal_effect",
+   "status": "complete",
+   "elapsed": 1.5,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "cross_correlation",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "cross_omics_gbdt",
+   "status": "complete",
+   "elapsed": 2.6,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "cross_site_concordance",
+   "status": "complete",
+   "elapsed": 2.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "cross_site_network",
+   "status": "complete",
+   "elapsed": 2.5,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "cross_site_permanova",
+   "status": "complete",
+   "elapsed": 0.3,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "data_validator",
+   "status": "complete",
+   "elapsed": 0.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "diablo",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "differential_prevalence",
+   "status": "complete",
+   "elapsed": 0.4,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "dmi",
+   "status": "complete",
+   "elapsed": 1.4,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "dysbiosis_index",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "enterotype",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "envfit",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "functional_prediction",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "gbdt_interaction",
+   "status": "complete",
+   "elapsed": 4.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "heatmap",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "icc_stability",
+   "status": "complete",
+   "elapsed": 5.7,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "imputation",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "maaslin3",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "mantel_test",
+   "status": "complete",
+   "elapsed": 0.5,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "mefisto",
+   "status": "complete",
+   "elapsed": 1.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "metabolic_contribution",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "metabolite_class_enrichment",
+   "status": "error",
+   "elapsed": 0.2,
+   "error": "metabolite_class_enrichment received no significant features; run a differential-metabolite step first or pass params.significant_features",
+   "engine": null
+  },
+  {
+   "module": "metabolome_alpha",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "metabolome_marker",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "metabolome_pca",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "microbiome_alpha",
+   "status": "complete",
+   "elapsed": 0.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "microbiome_marker",
+   "status": "complete",
+   "elapsed": 0.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "microbiome_nmds",
+   "status": "complete",
+   "elapsed": 6.9,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "microbiome_pcoa",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "mmvec",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "mofa",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "network_sparcc",
+   "status": "complete",
+   "elapsed": 0.7,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "normalization",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "o2pls",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "opls_da",
+   "status": "complete",
+   "elapsed": 1.6,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "outlier_detection",
+   "status": "complete",
+   "elapsed": 0.2,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "paired_differential_test",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": "python::scipy.stats.wilcoxon"
+  },
+  {
+   "module": "pathway_kegg",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "permanova",
+   "status": "complete",
+   "elapsed": 0.8,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "permanova_strata",
+   "status": "complete",
+   "elapsed": 9.5,
+   "error": "",
+   "engine": "R::vegan::adonis2"
+  },
+  {
+   "module": "power_analysis",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "procrustes",
+   "status": "complete",
+   "elapsed": 0.5,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "random_forest",
+   "status": "complete",
+   "elapsed": 0.3,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "rarefaction",
+   "status": "complete",
+   "elapsed": 0.3,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "rda",
+   "status": "complete",
+   "elapsed": 1.4,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "report_generator",
+   "status": "error",
+   "elapsed": 0.3,
+   "error": "report_generator unavailable: No completed analysis steps to report on.",
+   "engine": null
+  },
+  {
+   "module": "rgcca",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "songbird",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "source_tracking",
+   "status": "complete",
+   "elapsed": 0.6,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "sparse_cca",
+   "status": "complete",
+   "elapsed": 24.9,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "spatial_gradient",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "spiec_easi",
+   "status": "complete",
+   "elapsed": 76.9,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "strain_analyzer",
+   "status": "error",
+   "elapsed": 0.1,
+   "error": "strain_analyzer returned an error: No species column found in the strain table; pass an explicit 'species' parameter.",
+   "engine": null
+  },
+  {
+   "module": "taxonomy_bar",
+   "status": "complete",
+   "elapsed": 0.1,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "tsne",
+   "status": "complete",
+   "elapsed": 5.7,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "umap",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "unifrac",
+   "status": "complete",
+   "elapsed": 14.4,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "upset",
+   "status": "complete",
+   "elapsed": 0.0,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "volcano",
+   "status": "complete",
+   "elapsed": 0.7,
+   "error": "",
+   "engine": null
+  },
+  {
+   "module": "wgcna",
+   "status": "complete",
+   "elapsed": 0.4,
+   "error": "",
+   "engine": null
+  }
+ ]
+}

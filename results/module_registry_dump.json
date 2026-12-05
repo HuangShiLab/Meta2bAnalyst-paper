@@ -1,193 +1,96 @@
 {
  "n_modules": 66,
  "modules": {
-  "data_validator": {
-   "name": "data_validator",
-   "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment",
-   "category": "preprocessing",
+  "aldex2": {
+   "name": "aldex2",
+   "description": "ALDEx2-style differential abundance: CLR transform + Welch t-test / Mann-Whitney / Kruskal-Wallis with effect sizes",
+   "category": "marker",
    "input_requirements": {
-    "microbiome": "optional",
-    "metabolome": "optional",
-    "metadata": "optional"
-   },
-   "parameters": {},
-   "output_spec": {
-    "report": "dict",
-    "valid": "bool"
-   },
-   "constraints": [
-    "Must run before any analysis module"
-   ],
-   "depends_on": []
-  },
-  "normalization": {
-   "name": "normalization",
-   "description": "Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome; z-score/Pareto/Quantile/Sum/log1p for metabolome",
-   "category": "preprocessing",
-   "input_requirements": {
-    "data": "required"
+    "microbiome": "required",
+    "metadata": "required"
    },
    "parameters": {
-    "data_type": {
-     "type": "enum",
-     "options": [
-      "microbiome",
-      "metabolome"
-     ]
-    },
-    "method": {
-     "type": "enum",
-     "options": [
-      "tss",
-      "css",
-      "clr",
-      "ilr",
-      "tmm",
-      "rarefaction",
-      "none",
-      "zscore",
-      "pareto",
-      "quantile",
-      "sum",
-      "log1p"
-     ]
-    },
-    "reference_samples": {
-     "type": "array",
-     "default": null
-    }
-   },
-   "output_spec": {
-    "normalized_matrix": "dataframe",
-    "scaling_factors": "dict",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Must run before any analysis that requires standardized data"
-   ],
-   "depends_on": []
-  },
-  "outlier_detection": {
-   "name": "outlier_detection",
-   "description": "Aitchison distance / Mahalanobis PCA / Isolation Forest / Cook's distance outlier detection",
-   "category": "preprocessing",
-   "input_requirements": {
-    "data": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "method": {
-     "type": "enum",
-     "options": [
-      "aitchison",
-      "mahalanobis_pca",
-      "isolation_forest",
-      "cooks_distance"
-     ],
-     "default": "aitchison"
-    },
     "group_column": {
      "type": "string",
-     "default": null
+     "default": "Visit"
     },
-    "threshold": {
+    "test_method": {
+     "type": "enum",
+     "options": [
+      "welch",
+      "mannwhitney",
+      "kruskal"
+     ],
+     "default": "welch"
+    },
+    "effect_threshold": {
+     "type": "float",
+     "default": 1.0
+    },
+    "pvalue_threshold": {
      "type": "float",
      "default": 0.05
     }
    },
    "output_spec": {
-    "outlier_flags": "dataframe",
-    "plot_data": "plotly",
-    "report": "dict"
+    "volcano_plot": "plotly",
+    "significant_features": "dataframe",
+    "statistics": "dict"
    },
    "constraints": [],
    "depends_on": []
   },
-  "microbiome_pcoa": {
-   "name": "microbiome_pcoa",
-   "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances",
-   "category": "individual_omics",
+  "ancom_bc": {
+   "name": "ancom_bc",
+   "description": "ANCOM-BC: bias-corrected differential abundance with covariate adjustment and multi-group support",
+   "category": "marker",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "optional"
+    "metadata": "required"
    },
    "parameters": {
-    "distance_metric": {
-     "type": "enum",
-     "options": [
-      "braycurtis",
-      "unweighted_unifrac",
-      "weighted_unifrac"
-     ],
-     "default": "braycurtis"
-    },
-    "ordination_method": {
-     "type": "enum",
-     "options": [
-      "pcoa",
-      "nmds"
-     ],
-     "default": "pcoa"
-    },
     "group_column": {
      "type": "string",
-     "default": "Visit"
+     "required": true
+    },
+    "covariates": {
+     "type": "array",
+     "default": []
+    },
+    "random_effects": {
+     "type": "string",
+     "default": null
+    },
+    "pvalue_threshold": {
+     "type": "float",
+     "default": 0.05
     }
    },
    "output_spec": {
-    "plot_data": "plotly",
-    "coordinates": "dataframe",
-    "eigenvalues": "array"
+    "significant_features": "dataframe",
+    "volcano_plot": "plotly",
+    "sensitivity_plot": "plotly"
    },
    "constraints": [
-    "Requires microbiome count/abundance matrix (samples × taxa)"
+    "Requires raw count matrix (not normalized)"
    ],
-   "depends_on": []
+   "depends_on": [
+    "data_validator"
+   ]
   },
-  "microbiome_alpha": {
-   "name": "microbiome_alpha",
-   "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)",
+  "anosim": {
+   "name": "anosim",
+   "description": "Analysis of Similarities to test whether groups differ in community composition",
    "category": "individual_omics",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "optional"
+    "metadata": "required"
    },
    "parameters": {
-    "metrics": {
-     "type": "array",
-     "options": [
-      "richness",
-      "shannon",
-      "simpson",
-      "pielou",
-      "inverse_simpson"
-     ],
-     "default": [
-      "shannon",
-      "simpson"
-     ]
-    },
     "group_column": {
      "type": "string",
      "default": "Visit"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "diversity_table": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "microbiome_nmds": {
-   "name": "microbiome_nmds",
-   "description": "Non-metric Multidimensional Scaling for microbiome community structure",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
+    },
     "distance_metric": {
      "type": "enum",
      "options": [
@@ -196,277 +99,174 @@
      ],
      "default": "braycurtis"
     },
-    "n_components": {
+    "n_permutations": {
      "type": "int",
-     "default": 2,
-     "range": [
-      2,
-      3
-     ]
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
+     "default": 999
     }
    },
    "output_spec": {
-    "plot_data": "plotly",
-    "stress": "float"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "metabolome_pca": {
-   "name": "metabolome_pca",
-   "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation",
-   "category": "individual_omics",
-   "input_requirements": {
-    "metabolome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "transformation": {
-     "type": "enum",
-     "options": [
-      "zscore",
-      "log",
-      "log1p",
-      "clr",
-      "none"
-     ],
-     "default": "zscore"
-    },
-    "n_components": {
-     "type": "int",
-     "default": 10,
-     "range": [
-      2,
-      50
-     ]
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "explained_variance": "array",
-    "loadings": "dataframe"
+    "statistics": "dict",
+    "r_statistic": "float",
+    "pvalue": "float"
    },
    "constraints": [
-    "zscore recommended for most metabolomics data"
+    "Requires metadata with at least 2 groups"
    ],
    "depends_on": []
   },
-  "metabolome_alpha": {
-   "name": "metabolome_alpha",
-   "description": "Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou)",
-   "category": "individual_omics",
-   "input_requirements": {
-    "metabolome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "metrics": {
-     "type": "array",
-     "options": [
-      "richness",
-      "shannon",
-      "simpson",
-      "pielou",
-      "inverse_simpson"
-     ],
-     "default": [
-      "richness",
-      "shannon"
-     ]
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "diversity_table": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "permanova": {
-   "name": "permanova",
-   "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition",
-   "category": "individual_omics",
+  "batch_correction": {
+   "name": "batch_correction",
+   "description": "ComBat-seq/ComBat/MMUPHin batch effect correction with biological covariate preservation",
+   "category": "preprocessing",
    "input_requirements": {
     "data": "required",
     "metadata": "required"
    },
    "parameters": {
-    "group_column": {
+    "batch_column": {
      "type": "string",
-     "default": "Visit"
+     "required": true
     },
-    "distance_metric": {
+    "biological_covariates": {
+     "type": "array",
+     "default": []
+    },
+    "method": {
      "type": "enum",
      "options": [
-      "braycurtis",
-      "euclidean"
+      "combat_seq",
+      "combat",
+      "mmuphin"
      ],
-     "default": "braycurtis"
-    },
-    "permutations": {
-     "type": "int",
-     "default": 999
+     "default": "combat_seq"
     },
     "data_type": {
      "type": "enum",
      "options": [
       "microbiome",
       "metabolome"
-     ],
-     "default": "microbiome"
-    },
-    "subject_column": {
-     "type": "string",
-     "default": null
+     ]
     }
    },
    "output_spec": {
-    "statistics": "dict",
-    "significant_variables": "list"
+    "corrected_matrix": "dataframe",
+    "combat_params": "dict",
+    "plot_data": "plotly"
    },
    "constraints": [
-    "Requires both data matrix and metadata with grouping variable",
-    "Repeated measures: set subject_column so permutations respect participants"
+    "Requires metadata with batch_column"
    ],
-   "depends_on": []
+   "depends_on": [
+    "data_validator"
+   ]
   },
-  "microbiome_marker": {
-   "name": "microbiome_marker",
-   "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)",
-   "category": "marker",
+  "bidirectional_mediation": {
+   "name": "bidirectional_mediation",
+   "description": "Bidirectional mediation screen between two omics layers and an outcome: Spearman triplet pre-screen, OLS a*b indirect effect with bootstrap CI in both directions, BH-FDR + CI-excludes-0 significance, Sankey of top forward paths",
+   "category": "integration",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "reference_group": {
-     "type": "string",
-     "default": "T4"
-    },
-    "transformation": {
-     "type": "enum",
-     "options": [
-      "clr"
-     ],
-     "default": "clr"
-    },
-    "test_method": {
-     "type": "enum",
-     "options": [
-      "mannwhitney"
-     ],
-     "default": "mannwhitney"
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05,
-     "range": [
-      0.001,
-      0.1
-     ]
-    },
-    "fc_threshold": {
-     "type": "float",
-     "default": 1.5,
-     "range": [
-      1.2,
-      4.0
-     ]
-    }
-   },
-   "output_spec": {
-    "volcano_plot": "plotly",
-    "significant_features": "dataframe",
-    "statistics": "dict"
-   },
-   "constraints": [
-    "MUST use CLR transformation for compositional microbiome data",
-    "MUST use Wilcoxon rank-sum (Mann-Whitney U) test - t-test is inappropriate for compositional data",
-    "Reference group must exist in the grouping variable"
-   ],
-   "depends_on": []
-  },
-  "metabolome_marker": {
-   "name": "metabolome_marker",
-   "description": "Differential metabolite analysis using log1p transformation + Welch t-test",
-   "category": "marker",
-   "input_requirements": {
     "metabolome": "required",
     "metadata": "required"
    },
    "parameters": {
-    "group_column": {
+    "outcome_column": {
      "type": "string",
-     "default": "Visit"
+     "required": true,
+     "description": "Metadata column with the continuous/binary outcome"
     },
-    "reference_group": {
-     "type": "string",
-     "default": "T4"
+    "covariates": {
+     "type": "array",
+     "default": []
     },
-    "transformation": {
-     "type": "enum",
-     "options": [
-      "log1p",
-      "log",
-      "zscore"
-     ],
-     "default": "log1p"
-    },
-    "test_method": {
-     "type": "enum",
-     "options": [
-      "welch",
-      "ttest",
-      "mannwhitney"
-     ],
-     "default": "welch"
-    },
-    "pvalue_threshold": {
+    "screen_threshold": {
      "type": "float",
-     "default": 0.05,
-     "range": [
-      0.001,
-      0.1
-     ]
+     "default": 0.05
     },
-    "fc_threshold": {
+    "n_bootstrap": {
+     "type": "int",
+     "default": 500
+    },
+    "fdr_threshold": {
      "type": "float",
-     "default": 1.5,
-     "range": [
-      1.2,
-      4.0
-     ]
+     "default": 0.05
+    },
+    "max_triplets": {
+     "type": "int",
+     "default": 50
     }
    },
    "output_spec": {
-    "volcano_plot": "plotly",
-    "significant_features": "dataframe",
+    "mediation_table": "dataframe",
+    "significant_table": "dataframe",
+    "sankey_plot": "plotly",
     "statistics": "dict"
    },
    "constraints": [
-    "log1p + Welch t-test recommended for metabolomics intensity data"
+    "Cross-sectional mediation is associational, not causal - interpret direction labels as modelling choices, not mechanism",
+    "Triplet pre-screen capped by max_triplets to bound compute"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "causal_effect": {
+   "name": "causal_effect",
+   "description": "Causal effect estimation (ATE) of a binary exposure on a numeric outcome via stabilized IPTW: logistic propensity model, truncation-disclosed stabilized weights, weighted-MSM outcome stage (WLS/HC1, or subject-clustered sandwich SEs for longitudinal repeated measures), covariate-balance (SMD Love-plot) and propensity-overlap diagnostics, mandatory ignorability/positivity/SUTVA disclosure",
+   "category": "integration",
+   "input_requirements": {
+    "metadata": "required"
+   },
+   "parameters": {
+    "treatment_column": {
+     "type": "string",
+     "required": true,
+     "description": "Two-level exposure/treatment column"
+    },
+    "outcome_column": {
+     "type": "string",
+     "required": true,
+     "description": "Numeric outcome column"
+    },
+    "covariate_columns": {
+     "type": "list",
+     "default": null,
+     "description": "Confounder adjustment set; default: all usable columns except treatment/outcome/ID-like"
+    },
+    "subject_column": {
+     "type": "string",
+     "default": null,
+     "description": "Subject ID for longitudinal repeated measures (clustered sandwich SEs)"
+    },
+    "reference_level": {
+     "type": "string",
+     "default": null,
+     "description": "Reference (untreated) level; first sorted level if omitted"
+    },
+    "weight_truncate_quantile": {
+     "type": "float",
+     "default": 0.99
+    }
+   },
+   "output_spec": {
+    "estimate": "ATE/se/ci95/pvalue",
+    "weights": "ESS/quantiles/truncation",
+    "balance_table": "per-confounder SMD before/after",
+    "ps_overlap": "histogram data",
+    "plot_data": "plotly",
+    "assumptions": "mandatory causal-assumption disclosure"
+   },
+   "constraints": [
+    "Binary treatment only (v1)",
+    "Ignorability / positivity / SUTVA are assumptions, not tests -- shipped with every result",
+    "Longitudinal tables use a pooled single-PS marginal model (cumulative MSM refinement pending)",
+    "CausalPFN backend pending PyTorch + weight-license review"
    ],
    "depends_on": []
   },
-  "procrustes": {
-   "name": "procrustes",
-   "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations",
+  "cross_correlation": {
+   "name": "cross_correlation",
+   "description": "Spearman rank correlation between bacterial genera and metabolites",
    "category": "integration",
    "input_requirements": {
     "microbiome": "required",
@@ -474,133 +274,37 @@
     "metadata": "optional"
    },
    "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "procrustes_method": {
+    "method": {
      "type": "enum",
      "options": [
-      "pcoa",
-      "pca",
-      "raw"
+      "spearman",
+      "pearson"
      ],
-     "default": "pcoa"
+     "default": "spearman"
     },
-    "procrustes_metric_1": {
-     "type": "enum",
-     "options": [
-      "braycurtis",
-      "jaccard",
-      "euclidean"
-     ],
-     "default": "braycurtis"
-    },
-    "procrustes_metric_2": {
-     "type": "enum",
-     "options": [
-      "euclidean",
-      "braycurtis"
-     ],
-     "default": "euclidean"
-    },
-    "n_permutations": {
+    "top_n_genera": {
      "type": "int",
-     "default": 999
+     "default": 15,
+     "range": [
+      5,
+      50
+     ]
+    },
+    "top_n_metabolites": {
+     "type": "int",
+     "default": 20,
+     "range": [
+      5,
+      100
+     ]
     }
    },
    "output_spec": {
-    "plot_data": "plotly",
-    "m2": "float",
-    "procrustes_r": "float",
-    "pvalue": "float"
+    "heatmap": "plotly",
+    "significant_pairs": "dataframe",
+    "correlation_matrix": "dataframe"
    },
-   "constraints": [
-    "Requires both microbiome and metabolome data"
-   ],
-   "depends_on": [
-    "microbiome_pcoa",
-    "metabolome_pca"
-   ]
-  },
-  "mantel_test": {
-   "name": "mantel_test",
-   "description": "Mantel test to correlate microbiome and metabolome distance matrices",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required"
-   },
-   "parameters": {
-    "microbiome_metric": {
-     "type": "enum",
-     "options": [
-      "braycurtis"
-     ],
-     "default": "braycurtis"
-    },
-    "metabolome_metric": {
-     "type": "enum",
-     "options": [
-      "braycurtis",
-      "euclidean"
-     ],
-     "default": "braycurtis"
-    },
-    "permutations": {
-     "type": "int",
-     "default": 999
-    }
-   },
-   "output_spec": {
-    "correlation": "float",
-    "pvalue": "float",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "More robust than Procrustes - does not require dimensionality reduction"
-   ],
-   "depends_on": []
-  },
-  "cross_site_permanova": {
-   "name": "cross_site_permanova",
-   "description": "Distance-based variance estimation: per-site microbiome explanatory power (cumulative R2) over a target omics layer, via univariate feature PERMANOVA screen + multivariable model (adonis2-style)",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "site_column": {
-     "type": "string",
-     "default": null,
-     "description": "Metadata column with body site (auto-detected if omitted)"
-    },
-    "subject_column": {
-     "type": "string",
-     "default": null,
-     "description": "Metadata column with subject id (auto-detected if omitted)"
-    },
-    "p_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "n_permutations": {
-     "type": "int",
-     "default": 999
-    },
-    "max_features_per_site": {
-     "type": "int",
-     "default": 200
-    }
-   },
-   "output_spec": {
-    "sites": "dict of per-site cumulative_r2 + per-feature results"
-   },
-   "constraints": [
-    "Longitudinal repeats are collapsed to per-subject means before testing"
-   ],
+   "constraints": [],
    "depends_on": []
   },
   "cross_omics_gbdt": {
@@ -648,6 +352,382 @@
    "constraints": [
     "Feature selection happens inside each training fold - no leakage"
    ],
+   "depends_on": []
+  },
+  "cross_site_concordance": {
+   "name": "cross_site_concordance",
+   "description": "Find features disease-associated in the SAME direction across multiple body sites/omics layers (per-layer Mann-Whitney + FDR, concordance = significant in >= min_sites layers with same sign)",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required",
+    "metabolome": "optional"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "required": true,
+     "description": "Two-level metadata column (e.g. disease status)"
+    },
+    "min_sites": {
+     "type": "int",
+     "default": 2
+    },
+    "p_threshold": {
+     "type": "float",
+     "default": 0.05
+    }
+   },
+   "output_spec": {
+    "concordant_features": "list with layers, directions, concordant_direction flag"
+   },
+   "constraints": [
+    "Requires exactly two groups in group_column"
+   ],
+   "depends_on": []
+  },
+  "cross_site_network": {
+   "name": "cross_site_network",
+   "description": "Spearman correlation network between each body site's features and target omics features, with hub detection (degree/betweenness) and shared-target identification across sites",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "r_threshold": {
+     "type": "float",
+     "default": 0.3
+    },
+    "p_threshold": {
+     "type": "float",
+     "default": 0.05
+    },
+    "top_hubs": {
+     "type": "int",
+     "default": 5
+    }
+   },
+   "output_spec": {
+    "site_hubs": "dict",
+    "shared_targets": "list",
+    "n_edges": "int"
+   },
+   "constraints": [
+    "FDR correction applied within each site"
+   ],
+   "depends_on": []
+  },
+  "cross_site_permanova": {
+   "name": "cross_site_permanova",
+   "description": "Distance-based variance estimation: per-site microbiome explanatory power (cumulative R2) over a target omics layer, via univariate feature PERMANOVA screen + multivariable model (adonis2-style)",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "site_column": {
+     "type": "string",
+     "default": null,
+     "description": "Metadata column with body site (auto-detected if omitted)"
+    },
+    "subject_column": {
+     "type": "string",
+     "default": null,
+     "description": "Metadata column with subject id (auto-detected if omitted)"
+    },
+    "p_threshold": {
+     "type": "float",
+     "default": 0.05
+    },
+    "n_permutations": {
+     "type": "int",
+     "default": 999
+    },
+    "max_features_per_site": {
+     "type": "int",
+     "default": 200
+    }
+   },
+   "output_spec": {
+    "sites": "dict of per-site cumulative_r2 + per-feature results"
+   },
+   "constraints": [
+    "Longitudinal repeats are collapsed to per-subject means before testing"
+   ],
+   "depends_on": []
+  },
+  "data_validator": {
+   "name": "data_validator",
+   "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment",
+   "category": "preprocessing",
+   "input_requirements": {
+    "microbiome": "optional",
+    "metabolome": "optional",
+    "metadata": "optional"
+   },
+   "parameters": {},
+   "output_spec": {
+    "report": "dict",
+    "valid": "bool"
+   },
+   "constraints": [
+    "Must run before any analysis module"
+   ],
+   "depends_on": []
+  },
+  "diablo": {
+   "name": "diablo",
+   "description": "DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "n_components": {
+     "type": "int",
+     "default": 2,
+     "range": [
+      2,
+      5
+     ]
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "loadings": "dict",
+    "classification": "dict"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "differential_prevalence": {
+   "name": "differential_prevalence",
+   "description": "Group difference in feature PREVALENCE (detected vs not-detected): conjugate beta-binomial posterior (Jeffreys prior) per group, Monte-Carlo posterior of the between-group difference with median/95% CrI and BH-FDR; DiPPER-style pure-Python implementation",
+   "category": "marker",
+   "input_requirements": {
+    "data": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "required": true
+    },
+    "presence_threshold": {
+     "type": "float",
+     "default": 0.0,
+     "description": "abundance above this counts as detected"
+    },
+    "fdr_alpha": {
+     "type": "float",
+     "default": 0.05
+    }
+   },
+   "output_spec": {
+    "table": "per-feature prevalence/diff/CrI/q rows",
+    "statistics": "summary",
+    "plot_data": "plotly",
+    "provenance": "mandatory implementation disclosure"
+   },
+   "constraints": [
+    "Exactly two group levels (v1)",
+    "No covariate adjustment or random effects (v1) -- NOT the R DiPPER package"
+   ],
+   "depends_on": []
+  },
+  "dmi": {
+   "name": "dmi",
+   "description": "DMI (Degree of Microbial Individuality): Quantify per-taxon individual specificity from longitudinal paired distances",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "subject_column": {
+     "type": "string",
+     "required": true
+    },
+    "time_column": {
+     "type": "string",
+     "default": null
+    },
+    "n_bootstrap": {
+     "type": "int",
+     "default": 20
+    }
+   },
+   "output_spec": {
+    "dmi_values": "dataframe",
+    "bootstrap_ci": "dataframe",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Requires longitudinal data with repeated measures per subject"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "dysbiosis_index": {
+   "name": "dysbiosis_index",
+   "description": "Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "required": true
+    },
+    "case_group": {
+     "type": "string",
+     "default": null,
+     "description": "Level treated as case; auto-picked vs reference if omitted"
+    },
+    "reference_group": {
+     "type": "string",
+     "default": null,
+     "description": "Reference level; second level if omitted"
+    },
+    "pvalue_threshold": {
+     "type": "float",
+     "default": 0.05
+    },
+    "min_prevalence": {
+     "type": "float",
+     "default": 0.1
+    }
+   },
+   "output_spec": {
+    "index_table": "dataframe",
+    "plot_data": "plotly",
+    "statistics": "dict"
+   },
+   "constraints": [
+    "Two-group designs; uses relative abundances (TSS applied internally)"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "enterotype": {
+   "name": "enterotype",
+   "description": "Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "n_clusters": {
+     "type": "int",
+     "default": 3,
+     "range": [
+      2,
+      10
+     ]
+    },
+    "distance_metric": {
+     "type": "enum",
+     "options": [
+      "jaccard",
+      "braycurtis",
+      "jsd"
+     ],
+     "default": "jaccard"
+    },
+    "clustering_method": {
+     "type": "enum",
+     "options": [
+      "pam",
+      "kmeans",
+      "auto"
+     ],
+     "default": "pam"
+    },
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "cluster_assignments": "dataframe",
+    "statistics": "dict"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "envfit": {
+   "name": "envfit",
+   "description": "Environmental vector fitting on a Bray-Curtis PCoA (vegan::envfit-style): per numeric metadata variable the multiple-R2 on the ordination coordinates with permutation p-values, categorical factors as level centroids, significant vectors drawn as overlay arrows",
+   "category": "visualization",
+   "input_requirements": {
+    "data": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "variables": {
+     "type": "list",
+     "default": null,
+     "description": "numeric metadata columns to fit; all suitable ones when omitted"
+    },
+    "n_components": {
+     "type": "int",
+     "default": 2
+    },
+    "n_permutations": {
+     "type": "int",
+     "default": 999
+    }
+   },
+   "output_spec": {
+    "vectors": "variable/R2/p/direction rows",
+    "factor_centroids": "level positions",
+    "plot_data": "plotly",
+    "provenance": "disclosure"
+   },
+   "constraints": [
+    "Pure-Python linear formulation of envfit, not the R implementation"
+   ],
+   "depends_on": []
+  },
+  "functional_prediction": {
+   "name": "functional_prediction",
+   "description": "PICRUSt2 functional prediction from 16S rRNA gene sequencing data",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required"
+   },
+   "parameters": {
+    "database": {
+     "type": "enum",
+     "options": [
+      "KEGG",
+      "COG",
+      "EC"
+     ],
+     "default": "KEGG"
+    }
+   },
+   "output_spec": {
+    "function_table": "dataframe",
+    "pathway_abundance": "dataframe"
+   },
+   "constraints": [],
    "depends_on": []
   },
   "gbdt_interaction": {
@@ -737,9 +817,209 @@
    ],
    "depends_on": []
   },
-  "cross_site_network": {
-   "name": "cross_site_network",
-   "description": "Spearman correlation network between each body site's features and target omics features, with hub detection (degree/betweenness) and shared-target identification across sites",
+  "heatmap": {
+   "name": "heatmap",
+   "description": "Clustered heatmap of the top variable features across samples",
+   "category": "visualization",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "top_n": {
+     "type": "int",
+     "default": 50,
+     "range": [
+      10,
+      200
+     ]
+    },
+    "normalize": {
+     "type": "enum",
+     "options": [
+      "zscore",
+      "log",
+      "none"
+     ],
+     "default": "zscore"
+    },
+    "group_column": {
+     "type": "string",
+     "default": null
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "icc_stability": {
+   "name": "icc_stability",
+   "description": "Intraclass Correlation Coefficient for microbiome temporal stability: decomposes variance into between-subject and within-subject components",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "subject_column": {
+     "type": "string",
+     "required": true
+    },
+    "time_column": {
+     "type": "string",
+     "default": null
+    },
+    "transformation": {
+     "type": "enum",
+     "options": [
+      "clr",
+      "log",
+      "sqrt",
+      "asinh",
+      "none"
+     ],
+     "default": "clr"
+    }
+   },
+   "output_spec": {
+    "icc_values": "dataframe",
+    "stability_grade": "dict",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Requires >=2 timepoints per subject"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "imputation": {
+   "name": "imputation",
+   "description": "KNN/random forest/QRILC/half-min/min missing value imputation for MNAR and MAR",
+   "category": "preprocessing",
+   "input_requirements": {
+    "data": "required"
+   },
+   "parameters": {
+    "method": {
+     "type": "enum",
+     "options": [
+      "knn",
+      "rf",
+      "qrilc",
+      "half_min",
+      "min"
+     ],
+     "default": "knn"
+    },
+    "missing_threshold": {
+     "type": "float",
+     "default": 0.5,
+     "range": [
+      0.1,
+      0.9
+     ]
+    },
+    "data_type": {
+     "type": "enum",
+     "options": [
+      "microbiome",
+      "metabolome"
+     ]
+    }
+   },
+   "output_spec": {
+    "imputed_matrix": "dataframe",
+    "imputation_summary": "dict",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Features with missing rate > threshold are removed"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "maaslin3": {
+   "name": "maaslin3",
+   "description": "MaAsLin3-style multivariate association analysis with mixed-effects models; joint abundance and prevalence (logistic presence/absence) families with per-family BH-FDR (pure-Python implementation, not the R biobakery package)",
+   "category": "marker",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "fixed_effects": {
+     "type": "array",
+     "default": [
+      "Visit"
+     ]
+    },
+    "random_effects": {
+     "type": "array",
+     "default": []
+    },
+    "normalization": {
+     "type": "enum",
+     "options": [
+      "TSS",
+      "CLR",
+      "NONE"
+     ],
+     "default": "TSS"
+    }
+   },
+   "output_spec": {
+    "significant_associations": "dataframe",
+    "volcano_plot": "plotly"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "mantel_test": {
+   "name": "mantel_test",
+   "description": "Mantel test to correlate microbiome and metabolome distance matrices",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required"
+   },
+   "parameters": {
+    "microbiome_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis"
+     ],
+     "default": "braycurtis"
+    },
+    "metabolome_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "euclidean"
+     ],
+     "default": "braycurtis"
+    },
+    "permutations": {
+     "type": "int",
+     "default": 999
+    }
+   },
+   "output_spec": {
+    "correlation": "float",
+    "pvalue": "float",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "More robust than Procrustes - does not require dimensionality reduction"
+   ],
+   "depends_on": []
+  },
+  "mefisto": {
+   "name": "mefisto",
+   "description": "MEFISTO: Spatiotemporal extension of MOFA+ for longitudinal multi-omics with continuous covariates",
    "category": "integration",
    "input_requirements": {
     "microbiome": "required",
@@ -747,131 +1027,562 @@
     "metadata": "required"
    },
    "parameters": {
-    "r_threshold": {
-     "type": "float",
-     "default": 0.3
+    "time_column": {
+     "type": "string",
+     "required": true
     },
-    "p_threshold": {
-     "type": "float",
-     "default": 0.05
+    "subject_column": {
+     "type": "string",
+     "required": true
     },
-    "top_hubs": {
+    "n_factors": {
      "type": "int",
      "default": 5
+    },
+    "smoothness": {
+     "type": "float",
+     "default": 0.5
     }
    },
    "output_spec": {
-    "site_hubs": "dict",
-    "shared_targets": "list",
-    "n_edges": "int"
+    "factors": "dataframe",
+    "time_trends": "plotly",
+    "variance_explained": "dict"
    },
    "constraints": [
-    "FDR correction applied within each site"
+    "Requires longitudinal design with time_column and subject_column"
    ],
-   "depends_on": []
+   "depends_on": [
+    "data_validator"
+   ]
   },
-  "cross_site_concordance": {
-   "name": "cross_site_concordance",
-   "description": "Find features disease-associated in the SAME direction across multiple body sites/omics layers (per-layer Mann-Whitney + FDR, concordance = significant in >= min_sites layers with same sign)",
+  "metabolic_contribution": {
+   "name": "metabolic_contribution",
+   "description": "MIMOSA2-STYLE microbial metabolic contribution (v1 approximation): curated source-documented capacity model (KO entries where annotation is solid, genus-level priors otherwise) folded with the community profile into per-metabolite contribution potential, tested against the measured metabolome (Spearman + BH-FDR) with per-taxon attribution; NOT genome-scale modeling (no FBA/AGORA2)",
    "category": "integration",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "required",
     "metabolome": "optional"
+   },
+   "parameters": {
+    "min_abs_r": {
+     "type": "float",
+     "default": 0.25,
+     "description": "|Spearman r| threshold for 'microbially explained'"
+    }
+   },
+   "output_spec": {
+    "table": "per-metabolite potential/correlation rows",
+    "contributors": "per-metabolite top sources",
+    "plot_data": "plotly",
+    "provenance": "mandatory disclosure"
+   },
+   "constraints": [
+    "Full MIMOSA2 (AGORA2/KEGG reference models) blocked on licensing review -- this is the platform-side approximation",
+    "Capacity table covers only the disclosed metabolite classes"
+   ],
+   "depends_on": []
+  },
+  "metabolite_class_enrichment": {
+   "name": "metabolite_class_enrichment",
+   "description": "Chemical-class over-representation among significant metabolites: hypergeometric test + BH-FDR + fold enrichment against the experiment's detected universe, classes from rule-based + curated annotation of chemical names (HMDB-superclass vocabulary), annotation coverage always disclosed",
+   "category": "marker",
+   "input_requirements": {
+    "metabolome": "required",
+    "metadata": "required"
    },
    "parameters": {
     "group_column": {
      "type": "string",
-     "required": true,
-     "description": "Two-level metadata column (e.g. disease status)"
+     "required": true
     },
-    "min_sites": {
-     "type": "int",
-     "default": 2
+    "reference_group": {
+     "type": "string",
+     "default": null
     },
-    "p_threshold": {
+    "pvalue_threshold": {
      "type": "float",
      "default": 0.05
+    },
+    "fc_threshold": {
+     "type": "float",
+     "default": 1.5
+    },
+    "significant_features": {
+     "type": "list",
+     "default": null,
+     "description": "precomputed significant metabolite names; an internal log1p+Welch differential test runs when omitted"
+    },
+    "annotation": {
+     "type": "dict",
+     "default": null,
+     "description": "feature name -> class override mapping (e.g. curated HMDB)"
     }
    },
    "output_spec": {
-    "concordant_features": "list with layers, directions, concordant_direction flag"
+    "enrichment_table": "per-class k/M/fold/p/q rows",
+    "annotation_coverage": "mapped/total disclosure",
+    "plot_data": "plotly",
+    "provenance": "mandatory implementation disclosure"
    },
    "constraints": [
-    "Requires exactly two groups in group_column"
+    "Class annotation is rule-based v1 on chemical names (not HMDB-ID lookup)",
+    "Enrichment runs on the classifiable subset; unmapped features are listed, never hidden"
    ],
    "depends_on": []
   },
-  "sparse_cca": {
-   "name": "sparse_cca",
-   "description": "Sparse Canonical Correlation Analysis to find sparse linear combinations of taxa and metabolites maximizing cross-correlation",
-   "category": "integration",
+  "metabolome_alpha": {
+   "name": "metabolome_alpha",
+   "description": "Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou)",
+   "category": "individual_omics",
    "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required"
+    "metabolome": "required",
+    "metadata": "optional"
    },
    "parameters": {
-    "n_components": {
-     "type": "int",
-     "default": 2,
-     "range": [
-      1,
-      5
+    "metrics": {
+     "type": "array",
+     "options": [
+      "richness",
+      "shannon",
+      "simpson",
+      "pielou",
+      "inverse_simpson"
+     ],
+     "default": [
+      "richness",
+      "shannon"
      ]
     },
-    "sparsity_x": {
-     "type": "float",
-     "default": 0.3,
-     "range": [
-      0.0,
-      1.0
-     ]
-    },
-    "sparsity_y": {
-     "type": "float",
-     "default": 0.3,
-     "range": [
-      0.0,
-      1.0
-     ]
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
     }
    },
    "output_spec": {
     "plot_data": "plotly",
-    "correlations": "array",
-    "loadings": "dict"
+    "diversity_table": "dataframe"
    },
    "constraints": [],
    "depends_on": []
   },
-  "rda": {
-   "name": "rda",
-   "description": "Redundancy Analysis to model metabolome as a linear function of microbiome composition",
+  "metabolome_marker": {
+   "name": "metabolome_marker",
+   "description": "Differential metabolite analysis using log1p transformation + Welch t-test",
+   "category": "marker",
+   "input_requirements": {
+    "metabolome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "reference_group": {
+     "type": "string",
+     "default": "T4"
+    },
+    "transformation": {
+     "type": "enum",
+     "options": [
+      "log1p",
+      "log",
+      "zscore"
+     ],
+     "default": "log1p"
+    },
+    "test_method": {
+     "type": "enum",
+     "options": [
+      "welch",
+      "ttest",
+      "mannwhitney"
+     ],
+     "default": "welch"
+    },
+    "pvalue_threshold": {
+     "type": "float",
+     "default": 0.05,
+     "range": [
+      0.001,
+      0.1
+     ]
+    },
+    "fc_threshold": {
+     "type": "float",
+     "default": 1.5,
+     "range": [
+      1.2,
+      4.0
+     ]
+    }
+   },
+   "output_spec": {
+    "volcano_plot": "plotly",
+    "significant_features": "dataframe",
+    "statistics": "dict"
+   },
+   "constraints": [
+    "log1p + Welch t-test recommended for metabolomics intensity data"
+   ],
+   "depends_on": []
+  },
+  "metabolome_pca": {
+   "name": "metabolome_pca",
+   "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation",
+   "category": "individual_omics",
+   "input_requirements": {
+    "metabolome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "transformation": {
+     "type": "enum",
+     "options": [
+      "zscore",
+      "log",
+      "log1p",
+      "clr",
+      "none"
+     ],
+     "default": "zscore"
+    },
+    "n_components": {
+     "type": "int",
+     "default": 10,
+     "range": [
+      2,
+      50
+     ]
+    },
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "explained_variance": "array",
+    "loadings": "dataframe"
+   },
+   "constraints": [
+    "zscore recommended for most metabolomics data"
+   ],
+   "depends_on": []
+  },
+  "microbiome_alpha": {
+   "name": "microbiome_alpha",
+   "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "metrics": {
+     "type": "array",
+     "options": [
+      "richness",
+      "shannon",
+      "simpson",
+      "pielou",
+      "inverse_simpson"
+     ],
+     "default": [
+      "shannon",
+      "simpson"
+     ]
+    },
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "diversity_table": "dataframe"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "microbiome_marker": {
+   "name": "microbiome_marker",
+   "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)",
+   "category": "marker",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "reference_group": {
+     "type": "string",
+     "default": "T4"
+    },
+    "transformation": {
+     "type": "enum",
+     "options": [
+      "clr"
+     ],
+     "default": "clr"
+    },
+    "test_method": {
+     "type": "enum",
+     "options": [
+      "mannwhitney"
+     ],
+     "default": "mannwhitney"
+    },
+    "pvalue_threshold": {
+     "type": "float",
+     "default": 0.05,
+     "range": [
+      0.001,
+      0.1
+     ]
+    },
+    "fc_threshold": {
+     "type": "float",
+     "default": 1.5,
+     "range": [
+      1.2,
+      4.0
+     ]
+    }
+   },
+   "output_spec": {
+    "volcano_plot": "plotly",
+    "significant_features": "dataframe",
+    "statistics": "dict"
+   },
+   "constraints": [
+    "MUST use CLR transformation for compositional microbiome data",
+    "MUST use Wilcoxon rank-sum (Mann-Whitney U) test - t-test is inappropriate for compositional data",
+    "Reference group must exist in the grouping variable"
+   ],
+   "depends_on": []
+  },
+  "microbiome_nmds": {
+   "name": "microbiome_nmds",
+   "description": "Non-metric Multidimensional Scaling for microbiome community structure",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "distance_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "jaccard"
+     ],
+     "default": "braycurtis"
+    },
+    "n_components": {
+     "type": "int",
+     "default": 2,
+     "range": [
+      2,
+      3
+     ]
+    },
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "stress": "float"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "microbiome_pcoa": {
+   "name": "microbiome_pcoa",
+   "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "distance_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "unweighted_unifrac",
+      "weighted_unifrac"
+     ],
+     "default": "braycurtis"
+    },
+    "ordination_method": {
+     "type": "enum",
+     "options": [
+      "pcoa",
+      "nmds"
+     ],
+     "default": "pcoa"
+    },
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "coordinates": "dataframe",
+    "eigenvalues": "array"
+   },
+   "constraints": [
+    "Requires microbiome count/abundance matrix (samples × taxa)"
+   ],
+   "depends_on": []
+  },
+  "mmvec": {
+   "name": "mmvec",
+   "description": "mmvec: Neural network estimation of microbe-metabolite conditional co-occurrence probabilities",
    "category": "integration",
    "input_requirements": {
     "microbiome": "required",
     "metabolome": "required"
    },
    "parameters": {
-    "n_components": {
+    "epochs": {
      "type": "int",
-     "default": 2,
+     "default": 1000
+    },
+    "latent_dim": {
+     "type": "int",
+     "default": 50
+    },
+    "learning_rate": {
+     "type": "float",
+     "default": 0.001
+    }
+   },
+   "output_spec": {
+    "conditional_prob_matrix": "dataframe",
+    "embeddings_u": "dataframe",
+    "embeddings_v": "dataframe",
+    "biplot": "plotly"
+   },
+   "constraints": [
+    "Requires aligned microbiome + metabolome samples"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "mofa": {
+   "name": "mofa",
+   "description": "MOFA+ style multi-omics factor analysis extracting latent factors shared across microbiome and metabolome",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "n_factors": {
+     "type": "int",
+     "default": 5,
      "range": [
-      1,
-      5
+      2,
+      15
      ]
     },
-    "scale": {
-     "type": "bool",
-     "default": true
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
     }
    },
    "output_spec": {
     "plot_data": "plotly",
-    "constrained_variance": "float",
-    "pseudo_f": "float"
+    "factors": "dataframe",
+    "variance_explained": "dict"
    },
    "constraints": [],
+   "depends_on": []
+  },
+  "network_sparcc": {
+   "name": "network_sparcc",
+   "description": "SparCC correlation network for microbiome taxa, accounting for compositional effects",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required"
+   },
+   "parameters": {
+    "threshold": {
+     "type": "float",
+     "default": 0.3,
+     "range": [
+      0.1,
+      0.8
+     ]
+    },
+    "permutations": {
+     "type": "int",
+     "default": 100
+    }
+   },
+   "output_spec": {
+    "network_data": "dict",
+    "adjacency_matrix": "dataframe"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "normalization": {
+   "name": "normalization",
+   "description": "Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome; z-score/Pareto/Quantile/Sum/log1p for metabolome",
+   "category": "preprocessing",
+   "input_requirements": {
+    "data": "required"
+   },
+   "parameters": {
+    "data_type": {
+     "type": "enum",
+     "options": [
+      "microbiome",
+      "metabolome"
+     ]
+    },
+    "method": {
+     "type": "enum",
+     "options": [
+      "tss",
+      "css",
+      "clr",
+      "ilr",
+      "tmm",
+      "rarefaction",
+      "none",
+      "zscore",
+      "pareto",
+      "quantile",
+      "sum",
+      "log1p"
+     ]
+    },
+    "reference_samples": {
+     "type": "array",
+     "default": null
+    }
+   },
+   "output_spec": {
+    "normalized_matrix": "dataframe",
+    "scaling_factors": "dict",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Must run before any analysis that requires standardized data"
+   ],
    "depends_on": []
   },
   "o2pls": {
@@ -916,76 +1627,171 @@
    "constraints": [],
    "depends_on": []
   },
-  "cross_correlation": {
-   "name": "cross_correlation",
-   "description": "Spearman rank correlation between bacterial genera and metabolites",
-   "category": "integration",
+  "opls_da": {
+   "name": "opls_da",
+   "description": "OPLS-DA for two-group supervised discrimination: predictive + Y-orthogonal components, k-fold R2Y/Q2Y, permutation test, VIP and S-plot",
+   "category": "individual_omics",
    "input_requirements": {
-    "microbiome": "required",
     "metabolome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "required": true
+    },
+    "case_group": {
+     "type": "string",
+     "default": null
+    },
+    "reference_group": {
+     "type": "string",
+     "default": null
+    },
+    "scaling": {
+     "type": "enum",
+     "options": [
+      "pareto",
+      "uv",
+      "center"
+     ],
+     "default": "pareto"
+    },
+    "n_orthogonal": {
+     "type": "int",
+     "default": 2
+    },
+    "cv_folds": {
+     "type": "int",
+     "default": 7
+    },
+    "n_permutations": {
+     "type": "int",
+     "default": 200
+    },
+    "data_type": {
+     "type": "enum",
+     "options": [
+      "microbiome",
+      "metabolome"
+     ],
+     "default": "metabolome",
+     "description": "Route to metabolome layer for the standard chemometrics use case"
+    }
+   },
+   "output_spec": {
+    "score_table": "dataframe",
+    "vip_table": "dataframe",
+    "splot_table": "dataframe",
+    "plot_data": "plotly",
+    "vip_plot": "plotly",
+    "splot_plot": "plotly",
+    "statistics": "dict"
+   },
+   "constraints": [
+    "Two-group designs only",
+    "In-house NIPALS implementation (no ropls); provenance disclosed in output statistics"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "outlier_detection": {
+   "name": "outlier_detection",
+   "description": "Aitchison distance / Mahalanobis PCA / Isolation Forest / Cook's distance outlier detection",
+   "category": "preprocessing",
+   "input_requirements": {
+    "data": "required",
     "metadata": "optional"
    },
    "parameters": {
     "method": {
      "type": "enum",
      "options": [
-      "spearman",
-      "pearson"
+      "aitchison",
+      "mahalanobis_pca",
+      "isolation_forest",
+      "cooks_distance"
      ],
-     "default": "spearman"
+     "default": "aitchison"
     },
-    "top_n_genera": {
-     "type": "int",
-     "default": 15,
-     "range": [
-      5,
-      50
-     ]
+    "group_column": {
+     "type": "string",
+     "default": null
     },
-    "top_n_metabolites": {
-     "type": "int",
-     "default": 20,
-     "range": [
-      5,
-      100
-     ]
+    "threshold": {
+     "type": "float",
+     "default": 0.05
     }
    },
    "output_spec": {
-    "heatmap": "plotly",
-    "significant_pairs": "dataframe",
-    "correlation_matrix": "dataframe"
+    "outlier_flags": "dataframe",
+    "plot_data": "plotly",
+    "report": "dict"
    },
    "constraints": [],
    "depends_on": []
   },
-  "network_sparcc": {
-   "name": "network_sparcc",
-   "description": "SparCC correlation network for microbiome taxa, accounting for compositional effects",
-   "category": "individual_omics",
+  "paired_differential_test": {
+   "name": "paired_differential_test",
+   "description": "Paired differential abundance test for before-after or matched designs (Wilcoxon signed-rank or ALDEx2)",
+   "category": "marker",
    "input_requirements": {
-    "microbiome": "required"
+    "microbiome": "required",
+    "metadata": "required"
    },
    "parameters": {
-    "threshold": {
-     "type": "float",
-     "default": 0.3,
-     "range": [
-      0.1,
-      0.8
-     ]
+    "group_column": {
+     "type": "string",
+     "required": true
     },
-    "permutations": {
-     "type": "int",
-     "default": 100
+    "subject_column": {
+     "type": "string",
+     "required": true
+    },
+    "method": {
+     "type": "enum",
+     "options": [
+      "paired_wilcoxon",
+      "paired_aldex2"
+     ],
+     "default": "paired_wilcoxon"
+    },
+    "transformation": {
+     "type": "enum",
+     "options": [
+      "clr",
+      "ilr",
+      "none"
+     ],
+     "default": "clr"
+    },
+    "pvalue_threshold": {
+     "type": "float",
+     "default": 0.05
+    },
+    "groups": {
+     "type": "array",
+     "default": null,
+     "description": "[reference, comparison] levels; required when group_column has >2 levels"
+    },
+    "allow_approximation": {
+     "type": "bool",
+     "default": false
     }
    },
    "output_spec": {
-    "network_data": "dict",
-    "adjacency_matrix": "dataframe"
+    "significant_features": "dataframe",
+    "results": "dataframe",
+    "volcano_plot": "plotly",
+    "statistics": "dict"
    },
-   "constraints": [],
-   "depends_on": []
+   "constraints": [
+    "Two levels of group_column (choose them with groups) and subject_column for pairing; subjects without both levels are dropped and counted"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
   },
   "pathway_kegg": {
    "name": "pathway_kegg",
@@ -1015,27 +1821,631 @@
    "constraints": [],
    "depends_on": []
   },
-  "functional_prediction": {
-   "name": "functional_prediction",
-   "description": "PICRUSt2 functional prediction from 16S rRNA gene sequencing data",
+  "permanova": {
+   "name": "permanova",
+   "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition",
+   "category": "individual_omics",
+   "input_requirements": {
+    "data": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "distance_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "euclidean"
+     ],
+     "default": "braycurtis"
+    },
+    "permutations": {
+     "type": "int",
+     "default": 999
+    },
+    "data_type": {
+     "type": "enum",
+     "options": [
+      "microbiome",
+      "metabolome"
+     ],
+     "default": "microbiome"
+    },
+    "subject_column": {
+     "type": "string",
+     "default": null
+    }
+   },
+   "output_spec": {
+    "statistics": "dict",
+    "significant_variables": "list"
+   },
+   "constraints": [
+    "Requires both data matrix and metadata with grouping variable",
+    "Repeated measures: set subject_column so permutations respect participants"
+   ],
+   "depends_on": []
+  },
+  "permanova_strata": {
+   "name": "permanova_strata",
+   "description": "PERMANOVA with strata for paired or block designs (adonis2), supporting multiple covariates",
+   "category": "individual_omics",
+   "input_requirements": {
+    "data": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "required": true
+    },
+    "strata_column": {
+     "type": "string",
+     "default": null
+    },
+    "covariates": {
+     "type": "array",
+     "default": []
+    },
+    "distance_metric": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "euclidean",
+      "unweighted_unifrac",
+      "weighted_unifrac",
+      "jaccard"
+     ]
+    },
+    "n_permutations": {
+     "type": "int",
+     "default": 999
+    }
+   },
+   "output_spec": {
+    "statistics": "dict",
+    "significant_variables": "list",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "strata_column enables paired/block design correction"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "power_analysis": {
+   "name": "power_analysis",
+   "description": "Sample-size / power analysis for a two-group design (teaching support, Gao 2026 RCT): Cohen's d + alpha + target power -> required n per group via statsmodels, or d derived from uploaded pilot data; ships a power-vs-cohort curve",
+   "category": "preprocessing",
+   "input_requirements": {
+    "metadata": "optional"
+   },
+   "parameters": {
+    "effect_size": {
+     "type": "float",
+     "default": null,
+     "description": "Cohen's d; derived from pilot data when omitted"
+    },
+    "alpha": {
+     "type": "float",
+     "default": 0.05
+    },
+    "target_power": {
+     "type": "float",
+     "default": 0.8
+    },
+    "n_per_group": {
+     "type": "int",
+     "default": null,
+     "description": "give n to compute achieved power instead"
+    },
+    "pilot_target_column": {
+     "type": "string",
+     "default": null
+    },
+    "pilot_group_column": {
+     "type": "string",
+     "default": null
+    }
+   },
+   "output_spec": {
+    "required_n_per_group": "int",
+    "power_curve": "list",
+    "plot_data": "plotly",
+    "provenance": "disclosure"
+   },
+   "constraints": [
+    "Two-sample t-test framework v1; proportions/ANOVA/survival out of scope"
+   ],
+   "depends_on": []
+  },
+  "procrustes": {
+   "name": "procrustes",
+   "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "procrustes_method": {
+     "type": "enum",
+     "options": [
+      "pcoa",
+      "pca",
+      "raw"
+     ],
+     "default": "pcoa"
+    },
+    "procrustes_metric_1": {
+     "type": "enum",
+     "options": [
+      "braycurtis",
+      "jaccard",
+      "euclidean"
+     ],
+     "default": "braycurtis"
+    },
+    "procrustes_metric_2": {
+     "type": "enum",
+     "options": [
+      "euclidean",
+      "braycurtis"
+     ],
+     "default": "euclidean"
+    },
+    "n_permutations": {
+     "type": "int",
+     "default": 999
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "m2": "float",
+    "procrustes_r": "float",
+    "pvalue": "float"
+   },
+   "constraints": [
+    "Requires both microbiome and metabolome data"
+   ],
+   "depends_on": [
+    "microbiome_pcoa",
+    "metabolome_pca"
+   ]
+  },
+  "random_forest": {
+   "name": "random_forest",
+   "description": "Random Forest classification with feature importance to identify discriminative taxa/features",
+   "category": "marker",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "n_estimators": {
+     "type": "int",
+     "default": 500,
+     "range": [
+      50,
+      2000
+     ]
+    }
+   },
+   "output_spec": {
+    "feature_importance": "dataframe",
+    "accuracy": "float",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Requires metadata with a grouping variable"
+   ],
+   "depends_on": []
+  },
+  "rarefaction": {
+   "name": "rarefaction",
+   "description": "Rarefaction curves to assess sequencing depth sufficiency per sample or group",
+   "category": "visualization",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": null
+    },
+    "metrics": {
+     "type": "array",
+     "default": [
+      "observed",
+      "shannon"
+     ]
+    },
+    "max_depth": {
+     "type": "int",
+     "default": null
+    },
+    "steps": {
+     "type": "int",
+     "default": 20
+    },
+    "iterations": {
+     "type": "int",
+     "default": 10
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "curves": "dataframe"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "rda": {
+   "name": "rda",
+   "description": "Redundancy Analysis to model metabolome as a linear function of microbiome composition",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required"
+   },
+   "parameters": {
+    "n_components": {
+     "type": "int",
+     "default": 2,
+     "range": [
+      1,
+      5
+     ]
+    },
+    "scale": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "constrained_variance": "float",
+    "pseudo_f": "float"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "report_generator": {
+   "name": "report_generator",
+   "description": "Combine all analysis results into a unified PDF or HTML report with figures and tables",
+   "category": "visualization",
+   "input_requirements": {
+    "results": "required"
+   },
+   "parameters": {
+    "format": {
+     "type": "enum",
+     "options": [
+      "pdf",
+      "html",
+      "markdown"
+     ],
+     "default": "pdf"
+    },
+    "title": {
+     "type": "string",
+     "default": "Multi-omics Analysis Report"
+    },
+    "include_methods": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "output_spec": {
+    "report_path": "string",
+    "report_url": "string"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "rgcca": {
+   "name": "rgcca",
+   "description": "Regularized Generalized CCA for >2 omics blocks with design matrix and sparse variable selection",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required"
+   },
+   "parameters": {
+    "blocks": {
+     "type": "dict",
+     "description": "{'microbiome': df1, 'metabolome': df2, ...}"
+    },
+    "design_matrix": {
+     "type": "array",
+     "default": null
+    },
+    "sparsity": {
+     "type": "bool",
+     "default": true
+    },
+    "n_components": {
+     "type": "int",
+     "default": 2,
+     "range": [
+      1,
+      10
+     ]
+    }
+   },
+   "output_spec": {
+    "components": "dict",
+    "loadings": "dict",
+    "plot_data": "plotly",
+    "circos": "plotly"
+   },
+   "constraints": [
+    "Requires >=2 omics blocks with aligned samples"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "songbird": {
+   "name": "songbird",
+   "description": "Songbird-style multinomial regression differential abundance with rank-based feature comparisons",
+   "category": "marker",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": "Visit"
+    },
+    "epochs": {
+     "type": "int",
+     "default": 1000
+    },
+    "top_n": {
+     "type": "int",
+     "default": 50
+    }
+   },
+   "output_spec": {
+    "rankings": "dataframe",
+    "plot_data": "plotly",
+    "statistics": "dict"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "source_tracking": {
+   "name": "source_tracking",
+   "description": "Source tracking (FEAST-style NNLS/EM) estimating source contributions to sink samples",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "source_column": {
+     "type": "string",
+     "default": "source_type"
+    },
+    "method": {
+     "type": "enum",
+     "options": [
+      "nnls",
+      "em"
+     ],
+     "default": "nnls"
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "source_proportions": "dataframe"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "sparse_cca": {
+   "name": "sparse_cca",
+   "description": "Sparse Canonical Correlation Analysis to find sparse linear combinations of taxa and metabolites maximizing cross-correlation",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metabolome": "required"
+   },
+   "parameters": {
+    "n_components": {
+     "type": "int",
+     "default": 2,
+     "range": [
+      1,
+      5
+     ]
+    },
+    "sparsity_x": {
+     "type": "float",
+     "default": 0.3,
+     "range": [
+      0.0,
+      1.0
+     ]
+    },
+    "sparsity_y": {
+     "type": "float",
+     "default": 0.3,
+     "range": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "correlations": "array",
+    "loadings": "dict"
+   },
+   "constraints": [],
+   "depends_on": []
+  },
+  "spatial_gradient": {
+   "name": "spatial_gradient",
+   "description": "Distance-decay curves, Mantel correlograms, and gradient forest for anatomical site gradients",
+   "category": "integration",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "required"
+   },
+   "parameters": {
+    "site_column": {
+     "type": "string",
+     "required": true
+    },
+    "spatial_distance_matrix": {
+     "type": "array",
+     "default": null
+    },
+    "method": {
+     "type": "enum",
+     "options": [
+      "distance_decay",
+      "mantel_correlogram",
+      "gradient_forest"
+     ]
+    }
+   },
+   "output_spec": {
+    "decay_plot": "plotly",
+    "correlogram_plot": "plotly",
+    "gradient_importance": "dataframe"
+   },
+   "constraints": [
+    "Requires multi-site data with site_column or explicit distance matrix"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "spiec_easi": {
+   "name": "spiec_easi",
+   "description": "SPIEC-EASI: Sparse Inverse Covariance Estimation for ecological association inference (CLR + glasso/MB + StARS)",
    "category": "individual_omics",
    "input_requirements": {
     "microbiome": "required"
    },
    "parameters": {
-    "database": {
+    "method": {
      "type": "enum",
      "options": [
-      "KEGG",
-      "COG",
-      "EC"
+      "glasso",
+      "mb",
+      "slr"
      ],
-     "default": "KEGG"
+     "default": "mb"
+    },
+    "lambda_min_ratio": {
+     "type": "float",
+     "default": 0.01
+    },
+    "nlambda": {
+     "type": "int",
+     "default": 100
+    },
+    "rep_num": {
+     "type": "int",
+     "default": 20
     }
    },
    "output_spec": {
-    "function_table": "dataframe",
-    "pathway_abundance": "dataframe"
+    "adjacency_matrix": "dataframe",
+    "network_data": "dict",
+    "stability_scores": "array",
+    "plot_data": "plotly"
+   },
+   "constraints": [
+    "Infers conditional dependencies, not marginal correlations"
+   ],
+   "depends_on": [
+    "data_validator"
+   ]
+  },
+  "strain_analyzer": {
+   "name": "strain_analyzer",
+   "description": "Strain-level profiling for a target species from Strain2bScan output (ANI/coverage filtered)",
+   "category": "individual_omics",
+   "input_requirements": {
+    "microbiome": "required"
+   },
+   "parameters": {
+    "species": {
+     "type": "string",
+     "default": null
+    },
+    "min_ani": {
+     "type": "float",
+     "default": 95.0
+    },
+    "min_coverage": {
+     "type": "float",
+     "default": 0.8
+    }
+   },
+   "output_spec": {
+    "strain_profile": "dict",
+    "strain_count": "int"
+   },
+   "constraints": [
+    "Requires Strain2bScan-format strain table; picks the most recorded species when none is named"
+   ],
+   "depends_on": []
+  },
+  "taxonomy_bar": {
+   "name": "taxonomy_bar",
+   "description": "Stacked bar chart of community composition at phylum/genus/species level",
+   "category": "visualization",
+   "input_requirements": {
+    "microbiome": "required",
+    "metadata": "optional"
+   },
+   "parameters": {
+    "group_column": {
+     "type": "string",
+     "default": null
+    },
+    "tax_level": {
+     "type": "enum",
+     "options": [
+      "phylum",
+      "genus",
+      "species"
+     ],
+     "default": "genus"
+    },
+    "top_n": {
+     "type": "int",
+     "default": 15,
+     "range": [
+      5,
+      50
+     ]
+    }
+   },
+   "output_spec": {
+    "plot_data": "plotly",
+    "composition_table": "dataframe"
    },
    "constraints": [],
    "depends_on": []
@@ -1128,62 +2538,22 @@
    "constraints": [],
    "depends_on": []
   },
-  "maaslin3": {
-   "name": "maaslin3",
-   "description": "MaAsLin3-style multivariate association analysis with mixed-effects models; joint abundance and prevalence (logistic presence/absence) families with per-family BH-FDR (pure-Python implementation, not the R biobakery package)",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "fixed_effects": {
-     "type": "array",
-     "default": [
-      "Visit"
-     ]
-    },
-    "random_effects": {
-     "type": "array",
-     "default": []
-    },
-    "normalization": {
-     "type": "enum",
-     "options": [
-      "TSS",
-      "CLR",
-      "NONE"
-     ],
-     "default": "TSS"
-    }
-   },
-   "output_spec": {
-    "significant_associations": "dataframe",
-    "volcano_plot": "plotly"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "anosim": {
-   "name": "anosim",
-   "description": "Analysis of Similarities to test whether groups differ in community composition",
+  "unifrac": {
+   "name": "unifrac",
+   "description": "UniFrac-style phylogenetic diversity (DISCLOSED APPROXIMATION: distances computed on a simulated feature dendrogram because no phylogeny input is accepted in v1): weighted/unweighted UniFrac-formula distances, Faith's-PD analogue, NMDS and PERMANOVA",
    "category": "individual_omics",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "required"
+    "metadata": "optional"
    },
    "parameters": {
+    "weighted": {
+     "type": "bool",
+     "default": true
+    },
     "group_column": {
      "type": "string",
      "default": "Visit"
-    },
-    "distance_metric": {
-     "type": "enum",
-     "options": [
-      "braycurtis",
-      "jaccard"
-     ],
-     "default": "braycurtis"
     },
     "n_permutations": {
      "type": "int",
@@ -1191,275 +2561,45 @@
     }
    },
    "output_spec": {
-    "statistics": "dict",
-    "r_statistic": "float",
-    "pvalue": "float"
+    "plot_data": "plotly",
+    "distance_matrix": "dataframe",
+    "faith_pd": "dataframe"
    },
    "constraints": [
-    "Requires metadata with at least 2 groups"
+    "Simulated feature dendrogram (no phylogeny input in v1) -- disclosed in every output as tree_provenance"
    ],
    "depends_on": []
   },
-  "random_forest": {
-   "name": "random_forest",
-   "description": "Random Forest classification with feature importance to identify discriminative taxa/features",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "n_estimators": {
-     "type": "int",
-     "default": 500,
-     "range": [
-      50,
-      2000
-     ]
-    }
-   },
-   "output_spec": {
-    "feature_importance": "dataframe",
-    "accuracy": "float",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Requires metadata with a grouping variable"
-   ],
-   "depends_on": []
-  },
-  "aldex2": {
-   "name": "aldex2",
-   "description": "ALDEx2-style differential abundance: CLR transform + Welch t-test / Mann-Whitney / Kruskal-Wallis with effect sizes",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "test_method": {
-     "type": "enum",
-     "options": [
-      "welch",
-      "mannwhitney",
-      "kruskal"
-     ],
-     "default": "welch"
-    },
-    "effect_threshold": {
-     "type": "float",
-     "default": 1.0
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05
-    }
-   },
-   "output_spec": {
-    "volcano_plot": "plotly",
-    "significant_features": "dataframe",
-    "statistics": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "songbird": {
-   "name": "songbird",
-   "description": "Songbird-style multinomial regression differential abundance with rank-based feature comparisons",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "epochs": {
-     "type": "int",
-     "default": 1000
-    },
-    "top_n": {
-     "type": "int",
-     "default": 50
-    }
-   },
-   "output_spec": {
-    "rankings": "dataframe",
-    "plot_data": "plotly",
-    "statistics": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "enterotype": {
-   "name": "enterotype",
-   "description": "Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "n_clusters": {
-     "type": "int",
-     "default": 3,
-     "range": [
-      2,
-      10
-     ]
-    },
-    "distance_metric": {
-     "type": "enum",
-     "options": [
-      "jaccard",
-      "braycurtis",
-      "jsd"
-     ],
-     "default": "jaccard"
-    },
-    "clustering_method": {
-     "type": "enum",
-     "options": [
-      "pam",
-      "kmeans",
-      "auto"
-     ],
-     "default": "pam"
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "cluster_assignments": "dataframe",
-    "statistics": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "rarefaction": {
-   "name": "rarefaction",
-   "description": "Rarefaction curves to assess sequencing depth sufficiency per sample or group",
+  "upset": {
+   "name": "upset",
+   "description": "UpSet plot of feature-set intersections across groups (shared vs group-specific prevalent features)",
    "category": "visualization",
    "input_requirements": {
     "microbiome": "required",
-    "metadata": "optional"
+    "metadata": "required"
    },
    "parameters": {
     "group_column": {
      "type": "string",
-     "default": null
+     "default": "Visit"
     },
-    "metrics": {
-     "type": "array",
-     "default": [
-      "observed",
-      "shannon"
+    "prevalence_threshold": {
+     "type": "float",
+     "default": 0.25,
+     "range": [
+      0.0,
+      1.0
      ]
     },
-    "max_depth": {
-     "type": "int",
-     "default": null
-    },
-    "steps": {
+    "top_n": {
      "type": "int",
      "default": 20
-    },
-    "iterations": {
-     "type": "int",
-     "default": 10
     }
    },
    "output_spec": {
     "plot_data": "plotly",
-    "curves": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "taxonomy_bar": {
-   "name": "taxonomy_bar",
-   "description": "Stacked bar chart of community composition at phylum/genus/species level",
-   "category": "visualization",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": null
-    },
-    "tax_level": {
-     "type": "enum",
-     "options": [
-      "phylum",
-      "genus",
-      "species"
-     ],
-     "default": "genus"
-    },
-    "top_n": {
-     "type": "int",
-     "default": 15,
-     "range": [
-      5,
-      50
-     ]
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "composition_table": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "heatmap": {
-   "name": "heatmap",
-   "description": "Clustered heatmap of the top variable features across samples",
-   "category": "visualization",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "top_n": {
-     "type": "int",
-     "default": 50,
-     "range": [
-      10,
-      200
-     ]
-    },
-    "normalize": {
-     "type": "enum",
-     "options": [
-      "zscore",
-      "log",
-      "none"
-     ],
-     "default": "zscore"
-    },
-    "group_column": {
-     "type": "string",
-     "default": null
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly"
+    "intersections": "dataframe",
+    "set_sizes": "dict"
    },
    "constraints": [],
    "depends_on": []
@@ -1497,102 +2637,6 @@
    "constraints": [],
    "depends_on": []
   },
-  "upset": {
-   "name": "upset",
-   "description": "UpSet plot of feature-set intersections across groups (shared vs group-specific prevalent features)",
-   "category": "visualization",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "prevalence_threshold": {
-     "type": "float",
-     "default": 0.25,
-     "range": [
-      0.0,
-      1.0
-     ]
-    },
-    "top_n": {
-     "type": "int",
-     "default": 20
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "intersections": "dataframe",
-    "set_sizes": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "mofa": {
-   "name": "mofa",
-   "description": "MOFA+ style multi-omics factor analysis extracting latent factors shared across microbiome and metabolome",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "n_factors": {
-     "type": "int",
-     "default": 5,
-     "range": [
-      2,
-      15
-     ]
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "factors": "dataframe",
-    "variance_explained": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "diablo": {
-   "name": "diablo",
-   "description": "DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "n_components": {
-     "type": "int",
-     "default": 2,
-     "range": [
-      2,
-      5
-     ]
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "loadings": "dict",
-    "classification": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
   "wgcna": {
    "name": "wgcna",
    "description": "WGCNA-style co-occurrence module detection with module-trait correlation",
@@ -1623,1048 +2667,6 @@
     "plot_data": "plotly",
     "modules": "dataframe",
     "statistics": "dict"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "unifrac": {
-   "name": "unifrac",
-   "description": "UniFrac phylogenetic diversity: weighted/unweighted UniFrac distances, Faith's PD, NMDS and PERMANOVA",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "weighted": {
-     "type": "bool",
-     "default": true
-    },
-    "group_column": {
-     "type": "string",
-     "default": "Visit"
-    },
-    "n_permutations": {
-     "type": "int",
-     "default": 999
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "distance_matrix": "dataframe",
-    "faith_pd": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "strain_analyzer": {
-   "name": "strain_analyzer",
-   "description": "Strain-level profiling for a target species from Strain2bScan output (ANI/coverage filtered)",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required"
-   },
-   "parameters": {
-    "species": {
-     "type": "string",
-     "default": null
-    },
-    "min_ani": {
-     "type": "float",
-     "default": 95.0
-    },
-    "min_coverage": {
-     "type": "float",
-     "default": 0.8
-    }
-   },
-   "output_spec": {
-    "strain_profile": "dict",
-    "strain_count": "int"
-   },
-   "constraints": [
-    "Requires Strain2bScan-format strain table; picks the most recorded species when none is named"
-   ],
-   "depends_on": []
-  },
-  "source_tracking": {
-   "name": "source_tracking",
-   "description": "Source tracking (FEAST-style NNLS/EM) estimating source contributions to sink samples",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "optional"
-   },
-   "parameters": {
-    "source_column": {
-     "type": "string",
-     "default": "source_type"
-    },
-    "method": {
-     "type": "enum",
-     "options": [
-      "nnls",
-      "em"
-     ],
-     "default": "nnls"
-    }
-   },
-   "output_spec": {
-    "plot_data": "plotly",
-    "source_proportions": "dataframe"
-   },
-   "constraints": [],
-   "depends_on": []
-  },
-  "batch_correction": {
-   "name": "batch_correction",
-   "description": "ComBat-seq/ComBat/MMUPHin batch effect correction with biological covariate preservation",
-   "category": "preprocessing",
-   "input_requirements": {
-    "data": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "batch_column": {
-     "type": "string",
-     "required": true
-    },
-    "biological_covariates": {
-     "type": "array",
-     "default": []
-    },
-    "method": {
-     "type": "enum",
-     "options": [
-      "combat_seq",
-      "combat",
-      "mmuphin"
-     ],
-     "default": "combat_seq"
-    },
-    "data_type": {
-     "type": "enum",
-     "options": [
-      "microbiome",
-      "metabolome"
-     ]
-    }
-   },
-   "output_spec": {
-    "corrected_matrix": "dataframe",
-    "combat_params": "dict",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Requires metadata with batch_column"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "imputation": {
-   "name": "imputation",
-   "description": "KNN/random forest/QRILC/half-min/min missing value imputation for MNAR and MAR",
-   "category": "preprocessing",
-   "input_requirements": {
-    "data": "required"
-   },
-   "parameters": {
-    "method": {
-     "type": "enum",
-     "options": [
-      "knn",
-      "rf",
-      "qrilc",
-      "half_min",
-      "min"
-     ],
-     "default": "knn"
-    },
-    "missing_threshold": {
-     "type": "float",
-     "default": 0.5,
-     "range": [
-      0.1,
-      0.9
-     ]
-    },
-    "data_type": {
-     "type": "enum",
-     "options": [
-      "microbiome",
-      "metabolome"
-     ]
-    }
-   },
-   "output_spec": {
-    "imputed_matrix": "dataframe",
-    "imputation_summary": "dict",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Features with missing rate > threshold are removed"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "paired_differential_test": {
-   "name": "paired_differential_test",
-   "description": "Paired differential abundance test for before-after or matched designs (Wilcoxon signed-rank or ALDEx2)",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "subject_column": {
-     "type": "string",
-     "required": true
-    },
-    "method": {
-     "type": "enum",
-     "options": [
-      "paired_wilcoxon",
-      "paired_aldex2"
-     ],
-     "default": "paired_wilcoxon"
-    },
-    "transformation": {
-     "type": "enum",
-     "options": [
-      "clr",
-      "ilr",
-      "none"
-     ],
-     "default": "clr"
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "groups": {
-     "type": "array",
-     "default": null,
-     "description": "[reference, comparison] levels; required when group_column has >2 levels"
-    },
-    "allow_approximation": {
-     "type": "bool",
-     "default": false
-    }
-   },
-   "output_spec": {
-    "significant_features": "dataframe",
-    "results": "dataframe",
-    "volcano_plot": "plotly",
-    "statistics": "dict"
-   },
-   "constraints": [
-    "Two levels of group_column (choose them with groups) and subject_column for pairing; subjects without both levels are dropped and counted"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "ancom_bc": {
-   "name": "ancom_bc",
-   "description": "ANCOM-BC: bias-corrected differential abundance with covariate adjustment and multi-group support",
-   "category": "marker",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "covariates": {
-     "type": "array",
-     "default": []
-    },
-    "random_effects": {
-     "type": "string",
-     "default": null
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05
-    }
-   },
-   "output_spec": {
-    "significant_features": "dataframe",
-    "volcano_plot": "plotly",
-    "sensitivity_plot": "plotly"
-   },
-   "constraints": [
-    "Requires raw count matrix (not normalized)"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "permanova_strata": {
-   "name": "permanova_strata",
-   "description": "PERMANOVA with strata for paired or block designs (adonis2), supporting multiple covariates",
-   "category": "individual_omics",
-   "input_requirements": {
-    "data": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "strata_column": {
-     "type": "string",
-     "default": null
-    },
-    "covariates": {
-     "type": "array",
-     "default": []
-    },
-    "distance_metric": {
-     "type": "enum",
-     "options": [
-      "braycurtis",
-      "euclidean",
-      "unweighted_unifrac",
-      "weighted_unifrac",
-      "jaccard"
-     ]
-    },
-    "n_permutations": {
-     "type": "int",
-     "default": 999
-    }
-   },
-   "output_spec": {
-    "statistics": "dict",
-    "significant_variables": "list",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "strata_column enables paired/block design correction"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "rgcca": {
-   "name": "rgcca",
-   "description": "Regularized Generalized CCA for >2 omics blocks with design matrix and sparse variable selection",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required"
-   },
-   "parameters": {
-    "blocks": {
-     "type": "dict",
-     "description": "{'microbiome': df1, 'metabolome': df2, ...}"
-    },
-    "design_matrix": {
-     "type": "array",
-     "default": null
-    },
-    "sparsity": {
-     "type": "bool",
-     "default": true
-    },
-    "n_components": {
-     "type": "int",
-     "default": 2,
-     "range": [
-      1,
-      10
-     ]
-    }
-   },
-   "output_spec": {
-    "components": "dict",
-    "loadings": "dict",
-    "plot_data": "plotly",
-    "circos": "plotly"
-   },
-   "constraints": [
-    "Requires >=2 omics blocks with aligned samples"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "mefisto": {
-   "name": "mefisto",
-   "description": "MEFISTO: Spatiotemporal extension of MOFA+ for longitudinal multi-omics with continuous covariates",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "time_column": {
-     "type": "string",
-     "required": true
-    },
-    "subject_column": {
-     "type": "string",
-     "required": true
-    },
-    "n_factors": {
-     "type": "int",
-     "default": 5
-    },
-    "smoothness": {
-     "type": "float",
-     "default": 0.5
-    }
-   },
-   "output_spec": {
-    "factors": "dataframe",
-    "time_trends": "plotly",
-    "variance_explained": "dict"
-   },
-   "constraints": [
-    "Requires longitudinal design with time_column and subject_column"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "mmvec": {
-   "name": "mmvec",
-   "description": "mmvec: Neural network estimation of microbe-metabolite conditional co-occurrence probabilities",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required"
-   },
-   "parameters": {
-    "epochs": {
-     "type": "int",
-     "default": 1000
-    },
-    "latent_dim": {
-     "type": "int",
-     "default": 50
-    },
-    "learning_rate": {
-     "type": "float",
-     "default": 0.001
-    }
-   },
-   "output_spec": {
-    "conditional_prob_matrix": "dataframe",
-    "embeddings_u": "dataframe",
-    "embeddings_v": "dataframe",
-    "biplot": "plotly"
-   },
-   "constraints": [
-    "Requires aligned microbiome + metabolome samples"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "spiec_easi": {
-   "name": "spiec_easi",
-   "description": "SPIEC-EASI: Sparse Inverse Covariance Estimation for ecological association inference (CLR + glasso/MB + StARS)",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required"
-   },
-   "parameters": {
-    "method": {
-     "type": "enum",
-     "options": [
-      "glasso",
-      "mb",
-      "slr"
-     ],
-     "default": "mb"
-    },
-    "lambda_min_ratio": {
-     "type": "float",
-     "default": 0.01
-    },
-    "nlambda": {
-     "type": "int",
-     "default": 100
-    },
-    "rep_num": {
-     "type": "int",
-     "default": 20
-    }
-   },
-   "output_spec": {
-    "adjacency_matrix": "dataframe",
-    "network_data": "dict",
-    "stability_scores": "array",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Infers conditional dependencies, not marginal correlations"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "spatial_gradient": {
-   "name": "spatial_gradient",
-   "description": "Distance-decay curves, Mantel correlograms, and gradient forest for anatomical site gradients",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "site_column": {
-     "type": "string",
-     "required": true
-    },
-    "spatial_distance_matrix": {
-     "type": "array",
-     "default": null
-    },
-    "method": {
-     "type": "enum",
-     "options": [
-      "distance_decay",
-      "mantel_correlogram",
-      "gradient_forest"
-     ]
-    }
-   },
-   "output_spec": {
-    "decay_plot": "plotly",
-    "correlogram_plot": "plotly",
-    "gradient_importance": "dataframe"
-   },
-   "constraints": [
-    "Requires multi-site data with site_column or explicit distance matrix"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "dmi": {
-   "name": "dmi",
-   "description": "DMI (Degree of Microbial Individuality): Quantify per-taxon individual specificity from longitudinal paired distances",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "subject_column": {
-     "type": "string",
-     "required": true
-    },
-    "time_column": {
-     "type": "string",
-     "default": null
-    },
-    "n_bootstrap": {
-     "type": "int",
-     "default": 20
-    }
-   },
-   "output_spec": {
-    "dmi_values": "dataframe",
-    "bootstrap_ci": "dataframe",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Requires longitudinal data with repeated measures per subject"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "icc_stability": {
-   "name": "icc_stability",
-   "description": "Intraclass Correlation Coefficient for microbiome temporal stability: decomposes variance into between-subject and within-subject components",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "subject_column": {
-     "type": "string",
-     "required": true
-    },
-    "time_column": {
-     "type": "string",
-     "default": null
-    },
-    "transformation": {
-     "type": "enum",
-     "options": [
-      "clr",
-      "log",
-      "sqrt",
-      "asinh",
-      "none"
-     ],
-     "default": "clr"
-    }
-   },
-   "output_spec": {
-    "icc_values": "dataframe",
-    "stability_grade": "dict",
-    "plot_data": "plotly"
-   },
-   "constraints": [
-    "Requires >=2 timepoints per subject"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "causal_effect": {
-   "name": "causal_effect",
-   "description": "Causal effect estimation (ATE) of a binary exposure on a numeric outcome via stabilized IPTW: logistic propensity model, truncation-disclosed stabilized weights, weighted-MSM outcome stage (WLS/HC1, or subject-clustered sandwich SEs for longitudinal repeated measures), covariate-balance (SMD Love-plot) and propensity-overlap diagnostics, mandatory ignorability/positivity/SUTVA disclosure",
-   "category": "integration",
-   "input_requirements": {
-    "metadata": "required"
-   },
-   "parameters": {
-    "treatment_column": {
-     "type": "string",
-     "required": true,
-     "description": "Two-level exposure/treatment column"
-    },
-    "outcome_column": {
-     "type": "string",
-     "required": true,
-     "description": "Numeric outcome column"
-    },
-    "covariate_columns": {
-     "type": "list",
-     "default": null,
-     "description": "Confounder adjustment set; default: all usable columns except treatment/outcome/ID-like"
-    },
-    "subject_column": {
-     "type": "string",
-     "default": null,
-     "description": "Subject ID for longitudinal repeated measures (clustered sandwich SEs)"
-    },
-    "reference_level": {
-     "type": "string",
-     "default": null,
-     "description": "Reference (untreated) level; first sorted level if omitted"
-    },
-    "weight_truncate_quantile": {
-     "type": "float",
-     "default": 0.99
-    }
-   },
-   "output_spec": {
-    "estimate": "ATE/se/ci95/pvalue",
-    "weights": "ESS/quantiles/truncation",
-    "balance_table": "per-confounder SMD before/after",
-    "ps_overlap": "histogram data",
-    "plot_data": "plotly",
-    "assumptions": "mandatory causal-assumption disclosure"
-   },
-   "constraints": [
-    "Binary treatment only (v1)",
-    "Ignorability / positivity / SUTVA are assumptions, not tests -- shipped with every result",
-    "Longitudinal tables use a pooled single-PS marginal model (cumulative MSM refinement pending)",
-    "CausalPFN backend pending PyTorch + weight-license review"
-   ],
-   "depends_on": []
-  },
-  "metabolite_class_enrichment": {
-   "name": "metabolite_class_enrichment",
-   "description": "Chemical-class over-representation among significant metabolites: hypergeometric test + BH-FDR + fold enrichment against the experiment's detected universe, classes from rule-based + curated annotation of chemical names (HMDB-superclass vocabulary), annotation coverage always disclosed",
-   "category": "marker",
-   "input_requirements": {
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "reference_group": {
-     "type": "string",
-     "default": null
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "fc_threshold": {
-     "type": "float",
-     "default": 1.5
-    },
-    "significant_features": {
-     "type": "list",
-     "default": null,
-     "description": "precomputed significant metabolite names; an internal log1p+Welch differential test runs when omitted"
-    },
-    "annotation": {
-     "type": "dict",
-     "default": null,
-     "description": "feature name -> class override mapping (e.g. curated HMDB)"
-    }
-   },
-   "output_spec": {
-    "enrichment_table": "per-class k/M/fold/p/q rows",
-    "annotation_coverage": "mapped/total disclosure",
-    "plot_data": "plotly",
-    "provenance": "mandatory implementation disclosure"
-   },
-   "constraints": [
-    "Class annotation is rule-based v1 on chemical names (not HMDB-ID lookup)",
-    "Enrichment runs on the classifiable subset; unmapped features are listed, never hidden"
-   ],
-   "depends_on": []
-  },
-  "differential_prevalence": {
-   "name": "differential_prevalence",
-   "description": "Group difference in feature PREVALENCE (detected vs not-detected): conjugate beta-binomial posterior (Jeffreys prior) per group, Monte-Carlo posterior of the between-group difference with median/95% CrI and BH-FDR; DiPPER-style pure-Python implementation",
-   "category": "marker",
-   "input_requirements": {
-    "data": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "presence_threshold": {
-     "type": "float",
-     "default": 0.0,
-     "description": "abundance above this counts as detected"
-    },
-    "fdr_alpha": {
-     "type": "float",
-     "default": 0.05
-    }
-   },
-   "output_spec": {
-    "table": "per-feature prevalence/diff/CrI/q rows",
-    "statistics": "summary",
-    "plot_data": "plotly",
-    "provenance": "mandatory implementation disclosure"
-   },
-   "constraints": [
-    "Exactly two group levels (v1)",
-    "No covariate adjustment or random effects (v1) -- NOT the R DiPPER package"
-   ],
-   "depends_on": []
-  },
-  "metabolic_contribution": {
-   "name": "metabolic_contribution",
-   "description": "MIMOSA2-STYLE microbial metabolic contribution (v1 approximation): curated source-documented capacity model (KO entries where annotation is solid, genus-level priors otherwise) folded with the community profile into per-metabolite contribution potential, tested against the measured metabolome (Spearman + BH-FDR) with per-taxon attribution; NOT genome-scale modeling (no FBA/AGORA2)",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "optional"
-   },
-   "parameters": {
-    "min_abs_r": {
-     "type": "float",
-     "default": 0.25,
-     "description": "|Spearman r| threshold for 'microbially explained'"
-    }
-   },
-   "output_spec": {
-    "table": "per-metabolite potential/correlation rows",
-    "contributors": "per-metabolite top sources",
-    "plot_data": "plotly",
-    "provenance": "mandatory disclosure"
-   },
-   "constraints": [
-    "Full MIMOSA2 (AGORA2/KEGG reference models) blocked on licensing review -- this is the platform-side approximation",
-    "Capacity table covers only the disclosed metabolite classes"
-   ],
-   "depends_on": []
-  },
-  "envfit": {
-   "name": "envfit",
-   "description": "Environmental vector fitting on a Bray-Curtis PCoA (vegan::envfit-style): per numeric metadata variable the multiple-R2 on the ordination coordinates with permutation p-values, categorical factors as level centroids, significant vectors drawn as overlay arrows",
-   "category": "visualization",
-   "input_requirements": {
-    "data": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "variables": {
-     "type": "list",
-     "default": null,
-     "description": "numeric metadata columns to fit; all suitable ones when omitted"
-    },
-    "n_components": {
-     "type": "int",
-     "default": 2
-    },
-    "n_permutations": {
-     "type": "int",
-     "default": 999
-    }
-   },
-   "output_spec": {
-    "vectors": "variable/R2/p/direction rows",
-    "factor_centroids": "level positions",
-    "plot_data": "plotly",
-    "provenance": "disclosure"
-   },
-   "constraints": [
-    "Pure-Python linear formulation of envfit, not the R implementation"
-   ],
-   "depends_on": []
-  },
-  "power_analysis": {
-   "name": "power_analysis",
-   "description": "Sample-size / power analysis for a two-group design (teaching support, Gao 2026 RCT): Cohen's d + alpha + target power -> required n per group via statsmodels, or d derived from uploaded pilot data; ships a power-vs-cohort curve",
-   "category": "preprocessing",
-   "input_requirements": {
-    "metadata": "optional"
-   },
-   "parameters": {
-    "effect_size": {
-     "type": "float",
-     "default": null,
-     "description": "Cohen's d; derived from pilot data when omitted"
-    },
-    "alpha": {
-     "type": "float",
-     "default": 0.05
-    },
-    "target_power": {
-     "type": "float",
-     "default": 0.8
-    },
-    "n_per_group": {
-     "type": "int",
-     "default": null,
-     "description": "give n to compute achieved power instead"
-    },
-    "pilot_target_column": {
-     "type": "string",
-     "default": null
-    },
-    "pilot_group_column": {
-     "type": "string",
-     "default": null
-    }
-   },
-   "output_spec": {
-    "required_n_per_group": "int",
-    "power_curve": "list",
-    "plot_data": "plotly",
-    "provenance": "disclosure"
-   },
-   "constraints": [
-    "Two-sample t-test framework v1; proportions/ANOVA/survival out of scope"
-   ],
-   "depends_on": []
-  },
-  "dysbiosis_index": {
-   "name": "dysbiosis_index",
-   "description": "Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance",
-   "category": "individual_omics",
-   "input_requirements": {
-    "microbiome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "case_group": {
-     "type": "string",
-     "default": null,
-     "description": "Level treated as case; auto-picked vs reference if omitted"
-    },
-    "reference_group": {
-     "type": "string",
-     "default": null,
-     "description": "Reference level; second level if omitted"
-    },
-    "pvalue_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "min_prevalence": {
-     "type": "float",
-     "default": 0.1
-    }
-   },
-   "output_spec": {
-    "index_table": "dataframe",
-    "plot_data": "plotly",
-    "statistics": "dict"
-   },
-   "constraints": [
-    "Two-group designs; uses relative abundances (TSS applied internally)"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "opls_da": {
-   "name": "opls_da",
-   "description": "OPLS-DA for two-group supervised discrimination: predictive + Y-orthogonal components, k-fold R2Y/Q2Y, permutation test, VIP and S-plot",
-   "category": "individual_omics",
-   "input_requirements": {
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "group_column": {
-     "type": "string",
-     "required": true
-    },
-    "case_group": {
-     "type": "string",
-     "default": null
-    },
-    "reference_group": {
-     "type": "string",
-     "default": null
-    },
-    "scaling": {
-     "type": "enum",
-     "options": [
-      "pareto",
-      "uv",
-      "center"
-     ],
-     "default": "pareto"
-    },
-    "n_orthogonal": {
-     "type": "int",
-     "default": 2
-    },
-    "cv_folds": {
-     "type": "int",
-     "default": 7
-    },
-    "n_permutations": {
-     "type": "int",
-     "default": 200
-    },
-    "data_type": {
-     "type": "enum",
-     "options": [
-      "microbiome",
-      "metabolome"
-     ],
-     "default": "metabolome",
-     "description": "Route to metabolome layer for the standard chemometrics use case"
-    }
-   },
-   "output_spec": {
-    "score_table": "dataframe",
-    "vip_table": "dataframe",
-    "splot_table": "dataframe",
-    "plot_data": "plotly",
-    "vip_plot": "plotly",
-    "splot_plot": "plotly",
-    "statistics": "dict"
-   },
-   "constraints": [
-    "Two-group designs only",
-    "In-house NIPALS implementation (no ropls); provenance disclosed in output statistics"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "bidirectional_mediation": {
-   "name": "bidirectional_mediation",
-   "description": "Bidirectional mediation screen between two omics layers and an outcome: Spearman triplet pre-screen, OLS a*b indirect effect with bootstrap CI in both directions, BH-FDR + CI-excludes-0 significance, Sankey of top forward paths",
-   "category": "integration",
-   "input_requirements": {
-    "microbiome": "required",
-    "metabolome": "required",
-    "metadata": "required"
-   },
-   "parameters": {
-    "outcome_column": {
-     "type": "string",
-     "required": true,
-     "description": "Metadata column with the continuous/binary outcome"
-    },
-    "covariates": {
-     "type": "array",
-     "default": []
-    },
-    "screen_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "n_bootstrap": {
-     "type": "int",
-     "default": 500
-    },
-    "fdr_threshold": {
-     "type": "float",
-     "default": 0.05
-    },
-    "max_triplets": {
-     "type": "int",
-     "default": 50
-    }
-   },
-   "output_spec": {
-    "mediation_table": "dataframe",
-    "significant_table": "dataframe",
-    "sankey_plot": "plotly",
-    "statistics": "dict"
-   },
-   "constraints": [
-    "Cross-sectional mediation is associational, not causal - interpret direction labels as modelling choices, not mechanism",
-    "Triplet pre-screen capped by max_triplets to bound compute"
-   ],
-   "depends_on": [
-    "data_validator"
-   ]
-  },
-  "report_generator": {
-   "name": "report_generator",
-   "description": "Combine all analysis results into a unified PDF or HTML report with figures and tables",
-   "category": "visualization",
-   "input_requirements": {
-    "results": "required"
-   },
-   "parameters": {
-    "format": {
-     "type": "enum",
-     "options": [
-      "pdf",
-      "html",
-      "markdown"
-     ],
-     "default": "pdf"
-    },
-    "title": {
-     "type": "string",
-     "default": "Multi-omics Analysis Report"
-    },
-    "include_methods": {
-     "type": "bool",
-     "default": true
-    }
-   },
-   "output_spec": {
-    "report_path": "string",
-    "report_url": "string"
    },
    "constraints": [],
    "depends_on": []

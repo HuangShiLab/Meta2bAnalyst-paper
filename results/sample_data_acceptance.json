@@ -1,0 +1,58 @@
+{
+ "_meta": "Sample-data acceptance harness (2026-12-05, live stack on localhost:8080, student01 account): every dataset in sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). scripts/sample_data_acceptance.py. Honest clarification counts as a pass by design (moving-pictures ships metadata only; the urine metabolome files carry saliva sample IDs upstream, so the platform runs the usable part and discloses the unloaded layer).",
+ "date": "2026-12-05",
+ "n_datasets": 10,
+ "n_passed": 10,
+ "datasets": [
+  {
+   "dataset": "microbiome/mBio-261",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step5_microbiome_alpha', 'step2_mb_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "metabolome/Matched-261",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step5_metabolome_pca', 'step3_met_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "multi-omics/mBio-dual",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step3_met_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "multi-site/saliva",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_crosscorr']...)"
+  },
+  {
+   "dataset": "multi-site/urine",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "collections/hmp2-mbx",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step4_metabolome_pca']...)"
+  },
+  {
+   "dataset": "collections/hmp2-mgx",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_alpha']...)"
+  },
+  {
+   "dataset": "collections/thomas-crc",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "collections/moving-pictures",
+   "passed": true,
+   "detail": "honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a"
+  },
+  {
+   "dataset": "collections/agp-2018",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_alpha']...)"
+  }
+ ]
+}
