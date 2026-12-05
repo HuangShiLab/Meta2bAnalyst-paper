@@ -7,11 +7,14 @@
 
 Meta2bAnalyst: turning papers and study designs into executable microbiome–metabolome workflows with a benchmarked reliability layer
 
-Yufeng Zhang¹ (yfz96@connect.hku.hk), Shi Huang² (shihuang@hku.hk; corresponding author)
+Yufeng Zhang^1,2^, Shi Huang^1,2,^\*
 
-¹ ² The University of Hong Kong, Hong Kong SAR, China
+^1^ Faculty of Dentistry, The University of Hong Kong, Hong Kong SAR, China
+^2^ The University of Hong Kong Shenzhen Institute of Research and Innovation, China
 
-*[Department/school affiliations and funding statements to be completed by the authors before submission.]*
+\*Correspondence: Shi Huang, shihuang@hku.hk
+
+*[Funding statement to be completed by the authors before submission. Author emails: yfz96@connect.hku.hk (Y.Z.), shihuang@hku.hk (S.H.).]*
 
 # Abstract
 

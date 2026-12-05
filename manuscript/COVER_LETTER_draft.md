@@ -54,5 +54,7 @@ https://github.com/HuangShiLab/Meta2bAnalyst-paper; every headline number
 is regenerable from tagged snapshots there.
 
 Sincerely,
-Yufeng Zhang, Shi Huang (corresponding author, shihuang@hku.hk)
-The University of Hong Kong
+Yufeng Zhang^1,2^, Shi Huang^1,2,^* (*corresponding author, shihuang@hku.hk)
+
+^1^ Faculty of Dentistry, The University of Hong Kong, Hong Kong SAR, China
+^2^ The University of Hong Kong Shenzhen Institute of Research and Innovation, China
