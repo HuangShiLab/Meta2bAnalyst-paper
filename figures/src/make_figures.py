@@ -163,20 +163,20 @@ def fig1():
             ("Playbooks\n(study-type\ntemplates)", 64)]
     y_src = 66
     for label, x in srcs:
-        box(ax, x, y_src, 26, 24, label, BLUE_TINT, fs=5.2)
+        box(ax, x, y_src, 26, 24, label, BLUE_TINT, fs=6)
         arrow(ax, x + 13, y_src, x + 13, 46)
     box(ax, 4, 26, 40, 20,
         "Shared deterministic layer: normalization · entity\n"
         "resolution · one-shot repair · refusal finality", AMBER_TINT,
-        edge="#B08A3C", fs=5.2)
+        edge="#B08A3C", fs=6)
     arrow(ax, 44, 36, 56, 36)
-    box(ax, 56, 26, 18, 20, "Executor\n(honest\nfailure)", BLUE_TINT, fs=5.2)
+    box(ax, 56, 26, 18, 20, "Executor\n(honest\nfailure)", BLUE_TINT, fs=6)
     arrow(ax, 74, 36, 80, 36)
     box(ax, 80, 26, 16, 20, "Figures ·\nreport", GREEN_TINT, edge=GREEN,
-        fs=5.2)
-    ax.text(24, 14, "three acquisition paths (pillar 1)", fontsize=5.2,
+        fs=6)
+    ax.text(24, 14, "three acquisition paths (pillar 1)", fontsize=6,
             color=GRAY, ha="center", style="italic")
-    ax.text(24, 8, "one reliability contract (pillar 2)", fontsize=5.2,
+    ax.text(24, 8, "one reliability contract (pillar 2)", fontsize=6,
             color="#B08A3C", ha="center", style="italic")
 
     require_matplotlib_panel_alignment(
@@ -253,8 +253,10 @@ def fig2():
     ax.set_title("All screened triplets, both directions", fontsize=7,
                  color=INK, pad=4)
     ax.tick_params(axis="x", labelsize=6.5)
+    _ns = med[(~med["significant"]) & (med["ci_low"] > 0)]
+    _q = float(_ns["padj"].min()) if len(_ns) else float("nan")
     ax.text(-0.30, len(rows) - 0.25,
-            "g__Genus4 forward: CI excludes 0 but q = 0.088 —\n"
+            f"g__Genus4 forward: CI excludes 0 but q = {_q:.3f} —\n"
             "dual criterion (FDR + CI) keeps it non-significant",
             fontsize=5.5, color=GRAY, va="top", style="italic")
 

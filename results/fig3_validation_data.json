@@ -1,31 +1,112 @@
 {
-  "_meta": "Figure 3 source data. Per-paper step outcomes from the paper2agent four-paper exercise (manuscript Results; pinned by backend/tests/test_paper2agent_regression.py against fixtures in backend/tests/fixtures/paper_plans/, step counts 11/19/13/17). Playbook outcomes from the playbook execution suite (backend/tests/test_playbooks.py; 16 tests). Boundary matrix from the playbook x dataset exercise recorded in sample_data/collections/README.md.",
-  "papers": [
-    {"label": "Huang 2021 (mBio)", "executed": 11, "failed": 0, "skipped": 0, "cause": ""},
-    {"label": "Lloyd-Price 2019 (Nature)", "executed": 19, "failed": 0, "skipped": 0, "cause": ""},
-    {"label": "Zhou 2019 (Nature)", "executed": 9, "failed": 4, "skipped": 0,
-     "cause": "4 failed: study-specific grouping columns (e.g., insulin-resistance strata) absent from test metadata"},
-    {"label": "Shibl 2025 (bioRxiv)", "executed": 10, "failed": 3, "skipped": 4,
-     "cause": "3 failed on missing study-specific columns; 4 cascade-skipped dependents"}
-  ],
-  "playbooks": [
-    {"name": "Longitudinal multi-omics", "dataset": "Huang 2021", "steps": 13,
-     "roles": "time/subject/reference resolved by snapping"},
-    {"name": "Case-control 16S", "dataset": "Huang 2021", "steps": 13,
-     "roles": "group + control level resolved"},
-    {"name": "Case-control shotgun", "dataset": "Thomas 2019 CRC", "steps": 13,
-     "roles": "user mapping overrides first-sorted-level default"},
-    {"name": "Case-control metabolomics", "dataset": "Huang 2021", "steps": 5,
-     "roles": "metabolome layer roles resolved"},
-    {"name": "Paired intervention 16S", "dataset": "Huang 2021", "steps": 9,
-     "roles": "baseline/post levels = first/last sorted"}
-  ],
-  "boundary_matrix": [
-    {"dataset": "HMP2 shotgun", "template": "case-control shotgun", "cells": 13, "outcome": "mapped run completes 13/13 (incl. R ANCOM-BC)"},
-    {"dataset": "HMP2 metabolome", "template": "case-control metabolomics", "cells": 5, "outcome": "mapped run completes 5/5"},
-    {"dataset": "AGP 16S", "template": "case-control 16S", "cells": 13, "outcome": "BMI category snapped as group_column"},
-    {"dataset": "EMP 16S", "template": "case-control 16S", "cells": 13, "outcome": "empo_3 level present in table required; then 13/13"},
-    {"dataset": "HMP2 (no mapping)", "template": "case-control 16S", "cells": 0, "outcome": "auto-capture: 'diagnosis' synonym (positive control)"},
-    {"dataset": "EMP / AGP (no mapping)", "template": "case-control 16S", "cells": 0, "outcome": "rejected at instantiation, available columns listed (negative control)"}
-  ]
+ "_meta": "Figure 3 source data. Per-paper step outcomes from the paper2agent four-paper exercise (manuscript Results; pinned by backend/tests/test_paper2agent_regression.py against fixtures in backend/tests/fixtures/paper_plans/, step counts 11/19/13/17). Playbook outcomes from the playbook execution suite (backend/tests/test_playbooks.py; 16 tests). Boundary matrix from the playbook x dataset exercise recorded in sample_data/collections/README.md. Playbook 'executed' counts from backend/tests/test_playbooks.py; Thomas cohort dimensions (193 samples, 241 species) from sample_data/collections README.",
+ "papers": [
+  {
+   "label": "Huang 2021 (mBio)",
+   "executed": 11,
+   "failed": 0,
+   "skipped": 0,
+   "cause": ""
+  },
+  {
+   "label": "Lloyd-Price 2019 (Nature)",
+   "executed": 19,
+   "failed": 0,
+   "skipped": 0,
+   "cause": ""
+  },
+  {
+   "label": "Zhou 2019 (Nature)",
+   "executed": 9,
+   "failed": 4,
+   "skipped": 0,
+   "cause": "4 failed: study-specific grouping columns (e.g., insulin-resistance strata) absent from test metadata"
+  },
+  {
+   "label": "Shibl 2025 (bioRxiv)",
+   "executed": 10,
+   "failed": 3,
+   "skipped": 4,
+   "cause": "3 failed on missing study-specific columns; 4 cascade-skipped dependents"
+  }
+ ],
+ "playbooks": [
+  {
+   "name": "Longitudinal multi-omics",
+   "dataset": "Huang 2021",
+   "steps": 13,
+   "roles": "time/subject/reference resolved by snapping",
+   "executed": 13
+  },
+  {
+   "name": "Case-control 16S",
+   "dataset": "Huang 2021",
+   "steps": 13,
+   "roles": "group + control level resolved",
+   "executed": 13
+  },
+  {
+   "name": "Case-control shotgun",
+   "dataset": "Thomas 2019 CRC",
+   "steps": 13,
+   "roles": "user mapping overrides first-sorted-level default",
+   "executed": 13
+  },
+  {
+   "name": "Case-control metabolomics",
+   "dataset": "Huang 2021",
+   "steps": 5,
+   "roles": "metabolome layer roles resolved",
+   "executed": 5
+  },
+  {
+   "name": "Paired intervention 16S",
+   "dataset": "Huang 2021",
+   "steps": 9,
+   "roles": "baseline/post levels = first/last sorted",
+   "executed": 9
+  }
+ ],
+ "boundary_matrix": [
+  {
+   "dataset": "HMP2 shotgun",
+   "template": "case-control shotgun",
+   "cells": 13,
+   "outcome": "mapped run completes 13/13 (incl. R ANCOM-BC)"
+  },
+  {
+   "dataset": "HMP2 metabolome",
+   "template": "case-control metabolomics",
+   "cells": 5,
+   "outcome": "mapped run completes 5/5"
+  },
+  {
+   "dataset": "AGP 16S",
+   "template": "case-control 16S",
+   "cells": 13,
+   "outcome": "BMI category snapped as group_column"
+  },
+  {
+   "dataset": "EMP 16S",
+   "template": "case-control 16S",
+   "cells": 13,
+   "outcome": "empo_3 level present in table required; then 13/13"
+  },
+  {
+   "dataset": "HMP2 (no mapping)",
+   "template": "case-control 16S",
+   "cells": 0,
+   "outcome": "auto-capture: 'diagnosis' synonym (positive control)"
+  },
+  {
+   "dataset": "EMP / AGP (no mapping)",
+   "template": "case-control 16S",
+   "cells": 0,
+   "outcome": "rejected at instantiation, available columns listed (negative control)"
+  }
+ ],
+ "thomas_cohort": {
+  "samples": 193,
+  "species": 241
+ }
 }

@@ -187,21 +187,32 @@ def main() -> None:
     # ── watermark of overall numbers ─────────────────────────────────
     axe = fig.add_subplot(gs[1, 2])
     axe.axis("off")
+    def _agg(label):
+        rows = all_rows[label]
+        m = [r for r in rows if r.get("kind") == "modules"]
+        ex = sum(1 for r in m if r.get("ok"))
+        f1 = sum(r["f1"] for r in m) / len(m)
+        ref = [r for r in rows if r.get("kind") == "refusal"]
+        nok = sum(1 for r in ref if r.get("ok"))
+        return ex, len(m), f1, f"{nok}/{len(ref)}"
+
     rows_llm = all_rows["Single model\n(glm-4.7, no context)"]
     mods = [r for r in rows_llm if r.get("kind") == "modules"]
-    exact = sum(1 for r in mods if r.get("ok"))
     prec = sum(r["precision"] for r in mods) / len(mods)
+    r_ex, r_n, r_f1, r_ref = _agg("Rule planner\n(zero LLM)")
+    p_ex, p_n, p_f1, p_ref = _agg("Production\n(rule + guarded fallback)")
+    l_ex, l_n, l_f1, l_ref = _agg("Single model\n(glm-4.7, no context)")
     lines = [
-        f"Overall ({len(mods)} module items):",
-        "  Rule            46/46   F1 1.000",
-        "  Production      46/46   F1 1.000",
-        f"  Single model    {exact}/46   F1 {sum(r['f1'] for r in mods)/len(mods):.3f}",
+        f"Overall ({l_n} module items):",
+        f"  Rule            {r_ex}/{r_n}   F1 {r_f1:.3f}",
+        f"  Production      {p_ex}/{p_n}   F1 {p_f1:.3f}",
+        f"  Single model    {l_ex}/{l_n}   F1 {l_f1:.3f}",
         "",
         f"Single-model precision {prec:.3f}:",
         "it plans what was asked plus",
         "what was not, and fabricates",
-        "plans for empty sessions",
-        "(refusals 2/4).",
+        "plans for sessions without",
+        f"feature data (refusals {l_ref}).",
     ]
     axe.text(0.0, 1.00, "\n".join(lines), va="top", ha="left",
              fontsize=6.0, family=["DejaVu Sans Mono"], color=INK,

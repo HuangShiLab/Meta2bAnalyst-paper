@@ -32,13 +32,11 @@ PROV_LABELS = {
     "R": "R package (bridge)",
     "PY": "Python implementation",
     "NATIVE": "Native",
+    "APPROX": "Approximation (disclosed)",
 }
 # Modules whose descriptions name an external method and are implemented
 # in pure Python (from the service map, class PY); modules absent from
 # the map (e.g. validators, report generator, plots) are native.
-_APPROX = {"metabolic_contribution": "Approximation (disclosed)"}
-
-
 def _inputs(code: dict) -> str:
     req = [layer for layer, level in code.items() if level == "required"]
     return " + ".join(req) if req else "any"
@@ -100,7 +98,7 @@ def main() -> None:
         for name, spec in in_cat.items():
             desc = _desc(spec)
             inputs = _inputs(spec["input_requirements"])
-            prov = _APPROX.get(name) or PROV_LABELS.get(
+            prov = PROV_LABELS.get(
                 smap.get(name, {}).get("class", "NATIVE"), "Native")
             counts[prov] = counts.get(prov, 0) + 1
             md.append(f"| `{name}` | {desc} | {inputs} | {prov} |")

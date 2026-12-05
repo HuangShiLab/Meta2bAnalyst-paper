@@ -65,6 +65,13 @@
   Table 1 (66 modules, descriptions + required inputs + implementation
   provenance); regenerate with `python3 scripts/export_table1.py`, never
   hand-edit.
+- `results/supplementary_tables.md` (frozen 2026-12-05) — Supplementary
+  Tables S1-S9; regenerate with `python3 scripts/export_supplementary.py`.
+- `results/test_suite_summary.json` (2026-12-05) — full-suite pytest record
+  (687 total / 685 passed / 1 env failure / 1 skipped) with the reproduce
+  command.
+- `scripts/planner_benchmark.py` — benchmark dataset + runner (copied from
+  the software repository 2026-12-05 for package symmetry).
 
 ## Figures
 
@@ -96,8 +103,8 @@
   `figures/src/make_fig4_benchmark.py` (Fig 4), and
   `figures/src/audit_panel_alignment.py` (reconstructed alignment QA
   gate, schema matches the original artifacts); frozen hashes for all
-  nine figure files: `figures/numbered/MANIFEST.tsv`
-  (regenerated 2026-12-05).
+  twelve figure files (four figures x svg/pdf/tiff):
+  `figures/numbered/MANIFEST.tsv` (full SHA-256, regenerated 2026-12-05).
 
 ## QA scripts
 

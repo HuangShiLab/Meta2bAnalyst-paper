@@ -1,10 +1,10 @@
-# Cover Letter（草稿，投稿前按期刊要求定稿）
+# Cover Letter (draft)
 
-**To:** The Editor, *Briefings in Bioinformatics*（备选：*NAR Genomics and
-Bioinformatics*）
+**To:** The Editor, *Briefings in Bioinformatics*
 
 **Subject:** Submission — Meta2bAnalyst: turning papers and study designs
-into executable multi-omics workflows with a benchmarked reliability layer
+into executable microbiome–metabolome workflows with a benchmarked
+reliability layer
 
 Dear Editor,
 
@@ -47,6 +47,11 @@ scientific claims, code, and validation results were reviewed and
 verified by the authors, who take full responsibility.
 
 Thank you for your consideration.
+
+Source code is available at https://github.com/HuangShiLab/Meta2bAnalyst
+(MIT) and the frozen evidence package at
+https://github.com/HuangShiLab/Meta2bAnalyst-paper; every headline number
+is regenerable from tagged snapshots there.
 
 Sincerely,
 Yufeng Zhang, Shi Huang (corresponding author, shihuang@hku.hk)

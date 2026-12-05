@@ -91,11 +91,12 @@ def main() -> None:
     yb = np.arange(len(pb))
     axb.barh(yb, [p["steps"] for p in pb], 0.55, color=BLUE, zorder=3)
     for i, p in enumerate(pb):
-        axb.text(p["steps"] + 0.3, i, f"{p['steps']}/{p['steps']}",
+        axb.text(p["steps"] + 0.3, i,
+                 f"{p.get('executed', p['steps'])}/{p['steps']}",
                  va="center", fontsize=6.5, color=INK)
     axb.set_yticks(yb)
     axb.set_yticklabels([f"{p['name']}\n({p['dataset']})" for p in pb],
-                        fontsize=5.6, linespacing=1.2)
+                        fontsize=6.2, linespacing=1.2)
     axb.set_xlim(0, 17)
     axb.set_xlabel("Steps executed (all complete)")
     axb.set_title("b  Playbooks execute to completion", loc="left",
@@ -122,10 +123,10 @@ def main() -> None:
                                     linewidth=0.6))
         n = f"{r['cells']}/{r['cells']}" if good else "no run"
         axc.text(0.22, yy,
-                 f"{r['dataset']}\n{r['template']}\n{n}", fontsize=5.2,
+                 f"{r['dataset']}\n{r['template']}\n{n}", fontsize=6,
                  va="center", ha="center", color=INK, linespacing=1.2)
         outcome = textwrap.fill(r["outcome"], 34)
-        axc.text(0.45, yy, outcome, fontsize=5.4, va="center", ha="left",
+        axc.text(0.45, yy, outcome, fontsize=6, va="center", ha="left",
                  color=INK, linespacing=1.3)
         if i < len(rows) - 1:
             axc.plot([0.02, 0.98], [yy - 0.46, yy - 0.46], lw=0.4,
@@ -142,6 +143,7 @@ def main() -> None:
     assert (tot_ex, tot_all) == (49, 60), (tot_ex, tot_all)
     print(f"  four papers: {tot_ex}/{tot_all} steps executed (49/60 expected)")
     assert [p["steps"] for p in d["playbooks"]] == [13, 13, 13, 5, 9]
+    assert all(p.get("executed", p["steps"]) == p["steps"] for p in d["playbooks"])
     print("  playbooks: 13/13, 13/13, 13/13, 5/5, 9/9")
 
 

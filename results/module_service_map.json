@@ -1,5 +1,5 @@
 {
- "_meta": "module -> executor dispatch target (service file) and implementation class, extracted from backend/app/agent/executor.py and app/services/*.py on 2026-12-05. class: R = invokes the original R package through the rpy2/Rscript bridge (with disclosed Python fallback), PY = pure-Python implementation, NATIVE = no external reference method.",
+ "_meta": "module -> executor dispatch target (service file) and implementation class, extracted from backend/app/agent/executor.py and app/services/*.py on 2026-12-05. class: APPROX = disclosed approximation (curated capacity model, not genome-scale); R = invokes the original R package through the rpy2/Rscript bridge (with disclosed Python fallback), PY = pure-Python implementation, NATIVE = no external reference method.",
  "ancom_bc": {
   "service": "ancom_bc",
   "class": "R"
@@ -82,7 +82,7 @@
  },
  "metabolic_contribution": {
   "service": "metabolic_contribution",
-  "class": "PY"
+  "class": "APPROX"
  },
  "mmvec": {
   "service": "mmvec",

@@ -10,14 +10,17 @@ software source is in
 - `PAPER_OUTPUTS.md`: map to the active manuscript, figures, evidence tables,
   and QA scripts.
 - `manuscript/meta2banalyst_manuscript.md`: working draft of the paper.
-- `results/`: evidence summaries from the paper2agent validation work
-  (real-paper plan reproductions and reports).
-- `figures/`: publication figures (numbered set will be frozen here with a
-  manifest once the figure list stabilizes).
-- `scripts/`: QA and regeneration scripts (manuscript claim checks, figure
-  pipeline) as they are added.
-- `archive/`: superseded drafts and intermediates (see `archive/README.md`
-  policy, to be added when the first snapshot is frozen).
+- `results/`: frozen evidence — paper2agent reports, the complete
+  planner-benchmark package, null-calibration and entity-resolution
+  evaluations, registry dumps, generated Table 1 and Supplementary
+  Tables S1–S9, LLM usage extracts, mediation ground truth.
+- `figures/`: publication figures (four numbered figures in svg/pdf/tiff,
+  full SHA-256 manifest in `figures/numbered/MANIFEST.tsv`; regenerated
+  from the frozen JSONs by `figures/src/*.py`).
+- `scripts/`: regeneration and evaluation scripts (Table 1, supplementary
+  tables, benchmark runner, null calibration, entity-resolution eval).
+- `archive/`: superseded drafts, internal planning notes, and the frozen
+  records of the three automated review rounds.
 
 ## Platform facts referenced by the manuscript
 
