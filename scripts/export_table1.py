@@ -30,7 +30,7 @@ CATEGORY_ORDER = list(CATEGORY_LABELS)
 
 PROV_LABELS = {
     "R": "R package (bridge)",
-    "PY": "Python re-implementation",
+    "PY": "Python implementation",
     "NATIVE": "Native",
 }
 # Modules whose descriptions name an external method and are implemented

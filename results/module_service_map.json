@@ -1,47 +1,267 @@
 {
-  "_meta": "module -> executor dispatch target (service file) and implementation class, extracted from backend/app/agent/executor.py and app/services/*.py on 2026-12-05. class: R = invokes the original R package through the rpy2/Rscript bridge (with disclosed Python fallback), PY = pure-Python implementation, NATIVE = no external reference method.",
-  "ancom_bc": {"service": "ancom_bc", "class": "R"},
-  "batch_correction": {"service": "batch_correction", "class": "R"},
-  "imputation": {"service": "imputation", "class": "R"},
-  "mefisto": {"service": "mefisto", "class": "R"},
-  "paired_differential_test": {"service": "paired_differential_test", "class": "R"},
-  "permanova_strata": {"service": "permanova_strata", "class": "R"},
-  "rgcca": {"service": "rgcca", "class": "R"},
-  "spiec_easi": {"service": "spiec_easi", "class": "R"},
-  "aldex2": {"service": "aldex2", "class": "PY"},
-  "anosim": {"service": "analysis_engine", "class": "PY"},
-  "bidirectional_mediation": {"service": "mediation_analysis", "class": "PY"},
-  "causal_effect": {"service": "causal_effect", "class": "PY"},
-  "diablo": {"service": "diablo", "class": "PY"},
-  "differential_prevalence": {"service": "differential_prevalence", "class": "PY"},
-  "dmi": {"service": "dmi", "class": "PY"},
-  "dysbiosis_index": {"service": "dysbiosis_index", "class": "PY"},
-  "enterotype": {"service": "enterotype", "class": "PY"},
-  "envfit": {"service": "envfit", "class": "PY"},
-  "functional_prediction": {"service": "functional_prediction", "class": "PY"},
-  "icc_stability": {"service": "icc_stability", "class": "PY"},
-  "metabolic_contribution": {"service": "metabolic_contribution", "class": "PY"},
-  "mmvec": {"service": "mmvec", "class": "PY"},
-  "mofa": {"service": "mofa", "class": "PY"},
-  "network_sparcc": {"service": "network_analysis", "class": "PY"},
-  "normalization": {"service": "normalization", "class": "PY"},
-  "o2pls": {"service": "o2pls_analysis", "class": "PY"},
-  "opls_da": {"service": "opls_da", "class": "PY"},
-  "outlier_detection": {"service": "outlier_detection", "class": "PY"},
-  "pathway_kegg": {"service": "functional_analysis", "class": "PY"},
-  "permanova": {"service": "analysis_engine", "class": "PY"},
-  "power_analysis": {"service": "power_analysis", "class": "PY"},
-  "random_forest": {"service": "analysis_engine", "class": "PY"},
-  "rarefaction": {"service": "rarefaction", "class": "PY"},
-  "rda": {"service": "rda_analysis", "class": "PY"},
-  "songbird": {"service": "songbird", "class": "PY"},
-  "sparse_cca": {"service": "sparse_cca", "class": "PY"},
-  "spatial_gradient": {"service": "spatial_gradient", "class": "PY"},
-  "taxonomy_bar": {"service": "taxonomy_bar", "class": "PY"},
-  "upset": {"service": "upset_plot", "class": "PY"},
-  "wgcna": {"service": "wgcna", "class": "PY"},
-  "metabolome_alpha": {"service": "metabolomics_analysis", "class": "PY"},
-  "metabolome_pca": {"service": "metabolomics_analysis", "class": "PY"},
-  "microbiome_nmds": {"service": "analysis_engine", "class": "PY"},
-  "microbiome_pcoa": {"service": "analysis_engine", "class": "PY"}
+ "_meta": "module -> executor dispatch target (service file) and implementation class, extracted from backend/app/agent/executor.py and app/services/*.py on 2026-12-05. class: R = invokes the original R package through the rpy2/Rscript bridge (with disclosed Python fallback), PY = pure-Python implementation, NATIVE = no external reference method.",
+ "ancom_bc": {
+  "service": "ancom_bc",
+  "class": "R"
+ },
+ "batch_correction": {
+  "service": "batch_correction",
+  "class": "R"
+ },
+ "imputation": {
+  "service": "imputation",
+  "class": "R"
+ },
+ "mefisto": {
+  "service": "mefisto",
+  "class": "R"
+ },
+ "paired_differential_test": {
+  "service": "paired_differential_test",
+  "class": "R"
+ },
+ "permanova_strata": {
+  "service": "permanova_strata",
+  "class": "R"
+ },
+ "rgcca": {
+  "service": "rgcca",
+  "class": "R"
+ },
+ "spiec_easi": {
+  "service": "spiec_easi",
+  "class": "R"
+ },
+ "aldex2": {
+  "service": "aldex2",
+  "class": "PY"
+ },
+ "anosim": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "bidirectional_mediation": {
+  "service": "mediation_analysis",
+  "class": "PY"
+ },
+ "causal_effect": {
+  "service": "causal_effect",
+  "class": "PY"
+ },
+ "diablo": {
+  "service": "diablo",
+  "class": "PY"
+ },
+ "differential_prevalence": {
+  "service": "differential_prevalence",
+  "class": "PY"
+ },
+ "dmi": {
+  "service": "dmi",
+  "class": "PY"
+ },
+ "dysbiosis_index": {
+  "service": "dysbiosis_index",
+  "class": "PY"
+ },
+ "enterotype": {
+  "service": "enterotype",
+  "class": "PY"
+ },
+ "envfit": {
+  "service": "envfit",
+  "class": "PY"
+ },
+ "functional_prediction": {
+  "service": "functional_prediction",
+  "class": "PY"
+ },
+ "icc_stability": {
+  "service": "icc_stability",
+  "class": "PY"
+ },
+ "metabolic_contribution": {
+  "service": "metabolic_contribution",
+  "class": "PY"
+ },
+ "mmvec": {
+  "service": "mmvec",
+  "class": "PY"
+ },
+ "mofa": {
+  "service": "mofa",
+  "class": "PY"
+ },
+ "network_sparcc": {
+  "service": "network_analysis",
+  "class": "PY"
+ },
+ "normalization": {
+  "service": "normalization",
+  "class": "PY"
+ },
+ "o2pls": {
+  "service": "o2pls_analysis",
+  "class": "PY"
+ },
+ "opls_da": {
+  "service": "opls_da",
+  "class": "PY"
+ },
+ "outlier_detection": {
+  "service": "outlier_detection",
+  "class": "PY"
+ },
+ "pathway_kegg": {
+  "service": "functional_analysis",
+  "class": "PY"
+ },
+ "permanova": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "power_analysis": {
+  "service": "power_analysis",
+  "class": "PY"
+ },
+ "random_forest": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "rarefaction": {
+  "service": "rarefaction",
+  "class": "PY"
+ },
+ "rda": {
+  "service": "rda_analysis",
+  "class": "PY"
+ },
+ "songbird": {
+  "service": "songbird",
+  "class": "PY"
+ },
+ "sparse_cca": {
+  "service": "sparse_cca",
+  "class": "PY"
+ },
+ "spatial_gradient": {
+  "service": "spatial_gradient",
+  "class": "PY"
+ },
+ "taxonomy_bar": {
+  "service": "taxonomy_bar",
+  "class": "PY"
+ },
+ "upset": {
+  "service": "upset_plot",
+  "class": "PY"
+ },
+ "wgcna": {
+  "service": "wgcna",
+  "class": "PY"
+ },
+ "metabolome_alpha": {
+  "service": "metabolomics_analysis",
+  "class": "PY"
+ },
+ "metabolome_pca": {
+  "service": "metabolomics_analysis",
+  "class": "PY"
+ },
+ "microbiome_nmds": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "microbiome_pcoa": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "data_validator": {
+  "service": "platform",
+  "class": "NATIVE"
+ },
+ "microbiome_alpha": {
+  "service": "analysis_engine",
+  "class": "NATIVE"
+ },
+ "microbiome_marker": {
+  "service": "marker_discovery",
+  "class": "NATIVE"
+ },
+ "metabolome_marker": {
+  "service": "metabolomics_analysis",
+  "class": "NATIVE"
+ },
+ "procrustes": {
+  "service": "cross_omics",
+  "class": "PY"
+ },
+ "mantel_test": {
+  "service": "cross_omics",
+  "class": "PY"
+ },
+ "cross_site_permanova": {
+  "service": "executor_inline",
+  "class": "PY"
+ },
+ "cross_omics_gbdt": {
+  "service": "executor_inline",
+  "class": "PY"
+ },
+ "gbdt_interaction": {
+  "service": "executor_inline",
+  "class": "PY"
+ },
+ "cross_site_network": {
+  "service": "executor_inline",
+  "class": "PY"
+ },
+ "cross_site_concordance": {
+  "service": "executor_inline",
+  "class": "NATIVE"
+ },
+ "cross_correlation": {
+  "service": "cross_omics",
+  "class": "NATIVE"
+ },
+ "tsne": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "umap": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "maaslin3": {
+  "service": "advanced_dimred",
+  "class": "PY"
+ },
+ "heatmap": {
+  "service": "executor_inline",
+  "class": "NATIVE"
+ },
+ "volcano": {
+  "service": "executor_inline",
+  "class": "NATIVE"
+ },
+ "unifrac": {
+  "service": "analysis_engine",
+  "class": "PY"
+ },
+ "strain_analyzer": {
+  "service": "strain_analysis",
+  "class": "NATIVE"
+ },
+ "source_tracking": {
+  "service": "source_tracking",
+  "class": "PY"
+ },
+ "metabolite_class_enrichment": {
+  "service": "metabolite_enrichment",
+  "class": "NATIVE"
+ },
+ "report_generator": {
+  "service": "report_service",
+  "class": "NATIVE"
+ }
 }

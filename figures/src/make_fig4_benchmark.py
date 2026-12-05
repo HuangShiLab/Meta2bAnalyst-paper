@@ -190,13 +190,14 @@ def main() -> None:
     rows_llm = all_rows["Single model\n(glm-4.7, no context)"]
     mods = [r for r in rows_llm if r.get("kind") == "modules"]
     exact = sum(1 for r in mods if r.get("ok"))
+    prec = sum(r["precision"] for r in mods) / len(mods)
     lines = [
-        "Overall (46 module items):",
+        f"Overall ({len(mods)} module items):",
         "  Rule            46/46   F1 1.000",
         "  Production      46/46   F1 1.000",
-        f"  Single model    {exact}/46   F1 0.874",
+        f"  Single model    {exact}/46   F1 {sum(r['f1'] for r in mods)/len(mods):.3f}",
         "",
-        "Single-model precision 0.837:",
+        f"Single-model precision {prec:.3f}:",
         "it plans what was asked plus",
         "what was not, and fabricates",
         "plans for empty sessions",

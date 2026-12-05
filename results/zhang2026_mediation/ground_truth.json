@@ -1,0 +1,13 @@
+{
+  "_meta": "Ground truth for the planted-chain mediation dataset behind Figure 2. Generator: scripts/module_exec_matrix.py in the software repository (lines ~16-56): numpy default_rng(42), N = 24 samples; Met0 = 40 + 1.2 * g__Genus0 + N(0, 3); phenotype = 1.2 * Met0 + N(0, 2). Recovered values live in path_coefs.json / mediation_table.csv of this directory.",
+  "seed": 42,
+  "n_samples": 24,
+  "generating_model": {
+    "Met0": "40 + 1.2 * g__Genus0 + Normal(0, 3)",
+    "phenotype": "1.2 * Met0 + Normal(0, 2)"
+  },
+  "planted_coefficients": {"a": 1.2, "b": 1.2, "indirect_ab": 1.44},
+  "recovered": {"a": 1.4607, "b": 1.1288, "indirect_ab": 1.6488,
+                "ci95": [0.946249, 2.400706]},
+  "expected_recovery": "point estimates within sampling error of the planted values at n = 24; correct triplet and direction selected at the dual FDR + CI criterion; no reverse-direction false positive"
+}

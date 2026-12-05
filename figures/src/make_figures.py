@@ -76,10 +76,18 @@ def arrow(ax, x1, y1, x2, y2, color=INK, dashed=False, lw=1.1, rad=0.0):
 # ───────────────────────────────────────────────────────────────
 
 def fig1():
-    fig, (ax_a, ax_b) = plt.subplots(
-        1, 2, figsize=(183 * MM, 88 * MM), width_ratios=[1, 1])
-    fig.subplots_adjust(left=0.015, right=0.995, top=0.93, bottom=0.04,
-                        wspace=0.34)
+    import json as _json
+    from collections import Counter as _Counter
+    _dump = _json.loads((ROOT.parent / "results" /
+                         "module_registry_dump.json").read_text())
+
+    fig = plt.figure(figsize=(183 * MM, 142 * MM))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.72],
+                          hspace=0.42, wspace=0.34,
+                          left=0.015, right=0.995, top=0.955, bottom=0.03)
+    ax_a = fig.add_subplot(gs[0, 0])
+    ax_b = fig.add_subplot(gs[0, 1])
+    ax_c = fig.add_subplot(gs[1, :])
 
     # Panel a: workflow schematic
     ax = ax_a
@@ -92,7 +100,8 @@ def fig1():
     y_top, y_bot = 72, 26
     box(ax, 1, y_top, W, H, "Paper PDF /\nmethods text", GRAY_TINT, edge=GRAY)
     box(ax, 27, y_top, W, H, "LLM methods\nanalyst", BLUE_TINT)
-    box(ax, 53, y_top, W, H, "Plan over module\nregistry (n = 66)", BLUE_TINT)
+    box(ax, 53, y_top, W, H,
+        f"Plan over module\nregistry (n = {_dump['n_modules']})", BLUE_TINT)
     box(ax, 78.5, y_top, W, H, "User review &\nconfirmation", BLUE_TINT)
     box(ax, 78.5, y_bot, W, H, "Executor on user\nomics data", BLUE_TINT)
     box(ax, 53, y_bot, W, H, "Figures · tables ·\nPDF report", GREEN_TINT, edge=GREEN)
@@ -118,12 +127,15 @@ def fig1():
     ax.text(59.5, 56, "analyses with no\nplatform module", fontsize=5.5,
             color="#B08A3C", ha="left", va="center", style="italic")
 
-    # Panel b: module registry by category (frozen 2026-12-05,
-    # results/module_registry_dump.json: 66 modules, 6/23/10/20/7)
+    # Panel b: module registry by category (read from the frozen dump)
     ax = ax_b
     panel_label(ax, "b")
-    cats = [("Individual omics", 23), ("Integration", 20), ("Marker", 10),
-            ("Viz & report", 7), ("Preprocessing", 6)]
+    _cat = {"individual_omics": "Individual omics", "integration":
+            "Integration", "marker": "Marker", "visualization":
+            "Viz & report", "preprocessing": "Preprocessing"}
+    _counts = _Counter(m["category"] for m in _dump["modules"].values())
+    cats = [(lbl, _counts.get(key, 0)) for key, lbl in _cat.items()]
+    assert sum(v for _, v in cats) == _dump["n_modules"] == 66, cats
     names = [c[0] for c in cats][::-1]
     vals = [c[1] for c in cats][::-1]
     bars = ax.barh(names, vals, height=0.62, color=BLUE, alpha=0.85)
@@ -132,11 +144,40 @@ def fig1():
                 va="center", fontsize=6.5, color=INK)
     ax.set_xlim(0, 27)
     ax.set_xlabel("Registered modules")
-    ax.set_title("Module registry by category (total n = 66)", fontsize=7,
+    ax.set_title(f"Module registry by category (total n = {_dump['n_modules']})", fontsize=7,
                  color=INK, pad=6)
     ax.tick_params(labelsize=6.5)
     for s in ("left",):
         ax.spines[s].set_linewidth(0.8)
+
+    # ── Panel c: two-pillar overview — every plan source passes one
+    # deterministic reliability layer before execution ──────────────
+    ax = ax_c
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.axis("off")
+    panel_label(ax, "c")
+
+    srcs = [("Natural-language\nplanner (rule-first,\nLLM fallback)", 8),
+            ("paper2agent\n(PDF Methods →\nconfirmed plan)", 36),
+            ("Playbooks\n(study-type\ntemplates)", 64)]
+    y_src = 66
+    for label, x in srcs:
+        box(ax, x, y_src, 26, 24, label, BLUE_TINT, fs=5.2)
+        arrow(ax, x + 13, y_src, x + 13, 46)
+    box(ax, 4, 26, 40, 20,
+        "Shared deterministic layer: normalization · entity\n"
+        "resolution · one-shot repair · refusal finality", AMBER_TINT,
+        edge="#B08A3C", fs=5.2)
+    arrow(ax, 44, 36, 56, 36)
+    box(ax, 56, 26, 18, 20, "Executor\n(honest\nfailure)", BLUE_TINT, fs=5.2)
+    arrow(ax, 74, 36, 80, 36)
+    box(ax, 80, 26, 16, 20, "Figures ·\nreport", GREEN_TINT, edge=GREEN,
+        fs=5.2)
+    ax.text(24, 14, "three acquisition paths (pillar 1)", fontsize=5.2,
+            color=GRAY, ha="center", style="italic")
+    ax.text(24, 8, "one reliability contract (pillar 2)", fontsize=5.2,
+            color="#B08A3C", ha="center", style="italic")
 
     require_matplotlib_panel_alignment(
         fig, json_out=OUT / "fig1.alignment.json",

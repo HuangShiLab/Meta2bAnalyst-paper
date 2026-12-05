@@ -1,0 +1,268 @@
+{
+ "_meta": "Adversarial entity-resolution evaluation over real metadata schemas of the six curated collections. Perturbations of each dataset's design column (case, separator, decoration, truncation/deletion typos) must resolve back to the target; mis-resolution = resolving to a different real column; decoy test adds a near-duplicate column (refusal or either hit is acceptable); guard test checks fuzzy-tier hits on outcome-typed (numeric) lookups.",
+ "synonym_table_loaded": true,
+ "n_probes": 32,
+ "correct": 31,
+ "mis_resolution": 0,
+ "unresolved": 1,
+ "accuracy": 0.9688,
+ "mis_resolution_rate": 0.0,
+ "decoy_acceptable_rate": 1.0,
+ "outcome_guard_ok_rate": 1.0,
+ "per_dataset": {
+  "hmp2_ibdmdb_2019": {
+   "n_columns": 16,
+   "target": "diagnosis",
+   "rows": [
+    {
+     "kind": "upper",
+     "value": "DIAGNOSIS",
+     "resolved": "diagnosis",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic",
+     "value": "diagnosis_group",
+     "resolved": "diagnosis",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic2",
+     "value": "diagnosis_grp",
+     "resolved": "diagnosis",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "typo_trunc",
+     "value": "diagnosi",
+     "resolved": "diagnosis",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "typo_del",
+     "value": "dagnosis",
+     "resolved": "diagnosis",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "exact",
+     "value": "diagnosis",
+     "resolved": "diagnosis",
+     "method": "exact",
+     "ok": true
+    }
+   ]
+  },
+  "agp_2018": {
+   "n_columns": 18,
+   "target": "bmi_cat",
+   "rows": [
+    {
+     "kind": "upper",
+     "value": "BMI_CAT",
+     "resolved": "bmi_cat",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "sep",
+     "value": "bmi-cat",
+     "resolved": "bmi_cat",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic",
+     "value": "bmi_cat_group",
+     "resolved": "bmi_cat",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic2",
+     "value": "bmi_cat_grp",
+     "resolved": "bmi_cat",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "typo_trunc",
+     "value": "bmi_ca",
+     "resolved": "bmi_cat",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "typo_del",
+     "value": "bi_cat",
+     "resolved": "bmi_cat",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "exact",
+     "value": "bmi_cat",
+     "resolved": "bmi_cat",
+     "method": "exact",
+     "ok": true
+    }
+   ]
+  },
+  "emp_release1_2017": {
+   "n_columns": 76,
+   "target": "empo_3",
+   "rows": [
+    {
+     "kind": "upper",
+     "value": "EMPO_3",
+     "resolved": "empo_3",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "sep",
+     "value": "empo-3",
+     "resolved": "empo_3",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic",
+     "value": "empo_3_group",
+     "resolved": "empo_3",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic2",
+     "value": "empo_3_grp",
+     "resolved": "empo_3",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "typo_trunc",
+     "value": "empo_",
+     "resolved": null,
+     "method": null,
+     "ok": false
+    },
+    {
+     "kind": "typo_del",
+     "value": "epo_3",
+     "resolved": "empo_3",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "exact",
+     "value": "empo_3",
+     "resolved": "empo_3",
+     "method": "exact",
+     "ok": true
+    }
+   ]
+  },
+  "thomas2019_crc_shotgun": {
+   "n_columns": 2,
+   "target": "Group",
+   "rows": [
+    {
+     "kind": "upper",
+     "value": "GROUP",
+     "resolved": "Group",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic",
+     "value": "Group_group",
+     "resolved": "Group",
+     "method": "synonym",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic2",
+     "value": "Group_grp",
+     "resolved": "Group",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "typo_trunc",
+     "value": "Grou",
+     "resolved": "Group",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "exact",
+     "value": "Group",
+     "resolved": "Group",
+     "method": "exact",
+     "ok": true
+    }
+   ]
+  },
+  "moving_pictures_2011": {
+   "n_columns": 9,
+   "target": "body-site",
+   "rows": [
+    {
+     "kind": "upper",
+     "value": "BODY-SITE",
+     "resolved": "body-site",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "sep",
+     "value": "body_site",
+     "resolved": "body-site",
+     "method": "normalized",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic",
+     "value": "body-site_group",
+     "resolved": "body-site",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "decorated_generic2",
+     "value": "body-site_grp",
+     "resolved": "body-site",
+     "method": "subset",
+     "ok": true
+    },
+    {
+     "kind": "typo_trunc",
+     "value": "body-sit",
+     "resolved": "body-site",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "typo_del",
+     "value": "bdy-site",
+     "resolved": "body-site",
+     "method": "fuzzy",
+     "ok": true
+    },
+    {
+     "kind": "exact",
+     "value": "body-site",
+     "resolved": "body-site",
+     "method": "exact",
+     "ok": true
+    }
+   ]
+  }
+ }
+}

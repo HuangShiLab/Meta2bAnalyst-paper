@@ -34,7 +34,9 @@ software source is in
   Frozen evidence: `results/planner_benchmark/`; script:
   `scripts/planner_benchmark.py` in the software repo.
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,
-  Lloyd-Price 2019, Zhou 2019, Shibl 2025, Zhang 2026) with real execution.
+  Lloyd-Price 2019, Zhou 2019, Shibl 2025 — the manuscript's four-paper
+  exercise — plus Zhang 2026, whose fixture feeds the bidirectional-
+  mediation module and Figure 2) with real execution.
 - Test baseline: 685 passed / 1 known environment failure (Redis LRU
   eviction, unrelated) / 1 skipped (as of rounds 6–13, 2026-12-05).
 

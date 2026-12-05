@@ -1,0 +1,518 @@
+# 自动审稿记录 — 第 2 轮（2026-12-05）
+
+> nature-reviewer skill，三份互盲审稿（独立子代理，冻结后综合）。
+> 审稿对象：v3.1 修订稿（round-1 修订后：完整基准包、零校正、
+> provenance 列、macro/micro、Fig 3、Tables 2-3）。
+
+## Cross-review synthesis
+
+### 共识（三位独立复核）
+- 冻结证据可复算性获得三审独立确认（A 重实现打分规则复算全部
+  聚合/区间/成本；B 复算基准+Table1+零校准+用量；C 核对计数）。
+- 诚实化框架（开发集披露、held-out 协议、方向级复现定位）被评为
+  本文最有说服力的属性（C："不要在修订中削弱它"）。
+- 定位共识：**BIB / NAR G&B 现实可投**；NM 需 held-out 多模型。
+
+### 第 2 轮新增发现（已修复）
+| 发现 | 来源 | 处置 |
+|---|---|---|
+| 语言分布 47 zh/3 en（非 32/18） | A-M1=B2-M2 | ✅ 稿件改正 |
+| 执行数据集真况（Lloyd-Price/Zhou/Shibl 跑在 Huang 数据上） | B2-M3 | ✅ Methods/Intro/Results 全面改写为诚实描述 |
+| provenance 清单错（lefser 不存在、MOFA+ 非 R 桥） | A-M2=B2-m2 | ✅ 按冻结 map 重写（8 项全对齐） |
+| 校准声明过度（KS 两模块被拒；IPTW 是 planted 覆盖非 null；4/10 而非全部） | A-M3 | ✅ 摘要/Results/Discussion 三处精化 + 0.095 家族率披露 |
+| 实体解析未量化 | C-M4（round-1 R2-M4 复现） | ✅ **新增对抗性评估**：32 探针 31 对、0 误解析、歧义/dtype 守卫 100%（冻结 entity_resolution_eval.json） |
+| items.json M04 tier 未自描述 | A-m3 | ✅ 双仓对齐 refusal |
+| 中段 tier 名不副实（43/46 单模块参考） | A-m2 | ✅ 层级改名+参考集规模披露 |
+| 类别散文错位（envfit/power/network） | A-m4 | ✅ 对齐注册表 |
+| mediation "exactly" 不可验 | B2-M5 | ✅ ground_truth.json 入库+措辞改为采样误差内恢复 |
+| 零校正脚本路径硬编码 | B2-M4 | ✅ 环境变量参数化 |
+| Fig4e/Fig1b/Fig2 硬编码 | B2-m4 | ✅ 全部数据驱动 |
+| 41 flows ≠ 66 模块 | A-m6 | ✅ 措辞归位到验收矩阵 |
+| 8,575 不可复算 | A-m8=B2-m5(部分) | ✅ plan_from_paper 11 条逐记录导出 |
+| Table 2 MetaboT 指标并置 | C-m9 | ✅ 表注不可比声明 |
+| Fig1 不承载双支柱 | C-M1 | ✅ 新增 panel c（三源→共享可靠性层→执行器） |
+| service map 覆盖 44/66、maaslin3 误标 Native | B2-m3=A-m11 | ✅ 补全 66、Table 1 重生成（8R/46PY/11native/1近似） |
+| 标题 "multi-omics" 范围 | C-m3 | ✅ microbiome–metabolome 限定 |
+| 首跑 0.709 无冻结件 | C-m5 | ✅ 溯源注（round log + git history） |
+| Zhou "cascade-skipped" 与数据矛盾 | A-m1=B2-m1 | ✅ 删除该说法 |
+| empty-session 措辞 | A-m10 | ✅ "two sessions without feature data" |
+
+### 三审推荐态势
+A：Major revision（无阻塞；A-M1..M3 修正后可投 BIB/NAR）；
+B：Major revision（唯一阻塞 = 仓库 URL/DOI 公开发布——操作性动作）；
+C：Major revision（倾向接受；MC-4 实体解析"我会最用力压的一项"——本轮已补）。
+
+### 未解决（记录在案）
+- 仓库 URL/DOI/单位院系/基金/参考文献补全（投稿前操作项）
+- held-out 基准与跨模型（需独立标注者与 API key）
+- 图字号按最终版面复核；图形摘要；SI 组装
+- per-item token 字段（基准成本仍是冻结断言+计量日志可溯）
+
+---
+
+## 以下为三份冻结报告全文
+
+### Reviewer A（统计/基准效度）
+
+```
+Reviewer A
+- Overall assessment. This is a revised platform and methods manuscript whose central claim, that a deterministic reliability layer makes an LLM analysis agent regression-testable and cheap, is supported by frozen evidence I could recompute. Against the five known prior-round issues. (a) Benchmark self-authorship and in-distribution status are now disclosed plainly in the Abstract, Methods, Results and Discussion, with a stated held-out protocol, and the single-run, no-variance status of the baseline arm is stated. (b) Aggregation is now fully specified (arithmetic macro means, pooled micro counts, Wilson intervals on exact-item rates) and I verified that the frozen per-item files reproduce every quoted number (production 46/46 with macro and micro F1 of 1.000, Wilson 0.923 to 1.00; baseline macro F1 0.874, micro F1 0.748, 35/46 exact, Wilson 0.621 to 0.861, refusals 2/4; 50 calls and 123,107 tokens). (c) Registry drift is partially fixed by generating Table 1 from the frozen dump, but the Methods prose reintroduces drift, including a claim that a lefser module exists, which contradicts both the frozen registry and benchmark item M04 (a LEfSe request whose correct answer is refusal). (d) The planted-only validation concern is partially addressed by null-calibration simulations for four modules, but the Abstract and Discussion summarize that evidence inaccurately. (e) New numeric inconsistencies were introduced, most seriously the benchmark language split. All evidence pointers below are under the absolute root /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/ (abbreviated $ROOT).
+- Who would be interested. Microbiome and multi-omics researchers who need to reuse published analyses on new data; bioinformatics core facilities and teaching deployments; developers of LLM-based analysis agents interested in deterministic guard architectures and benchmark discipline; editors and reviewers of agent papers as a case study in honest benchmark reporting.
+- Major strengths. (1) Frozen, recomputable benchmark evidence with per-item raw outputs for all three configurations; my independent recomputation of macro and micro precision, recall, F1, exact counts, Wilson intervals and cost matched the manuscript and aggregate.json exactly. (2) Unusually candid treatment of the development-set problem, including a dual reading of the defect-repair history and a concrete held-out protocol with independent authors and inter-rater agreement. (3) Fair disclosure of refusal-item asymmetry (two of four refusal items are unanswerable for the context-blind baseline by construction) and of the single-run baseline. (4) Both macro and micro aggregation are reported with a stated rationale, and the less favorable micro numbers for the baseline are given prominence. (5) Table 1 is generated by script ($ROOT/scripts/export_table1.py) from the frozen registry dump and dispatch map, and the provenance counts (8 R bridge, 35 re-implementation, 22 native, 1 approximation) reconcile exactly with the frozen files. (6) Null-calibration simulations call the real service functions with frozen designs ($ROOT/scripts/null_calibration.py), and the quoted type-I rates (0.049, 0.020, 0.043), coverage (95.5 and 95.8 percent) and bias (+0.10) match $ROOT/results/null_calibration.json. (7) Figures are generated from the frozen JSONs with self-check assertions (make_fig3 asserts 49/60 and the playbook counts; the fig4 cost panel reads cost.json rather than hardcoded values). (8) The 49/60 step accounting with 7 direct failures and 4 cascade-skips is consistent across Abstract, Intro, Results, Conclusion and fig3_validation_data.json.
+- Major Concerns [A-M1, A-M2, A-M3]
+
+Concern ID. A-M1
+Severity. Major
+Blocking. No
+Axis. Benchmark reporting honesty and internal numeric consistency
+Claim pointer. Methods, Planning-accuracy benchmark, first sentence, "a benchmark of 50 natural-language analysis requests (32 Chinese, 18 English)"
+Evidence pointer. $ROOT/results/planner_benchmark/items.json, language field over all 50 items, count is 47 zh and 3 en (the only English items are L02, M17, H19)
+Concern. The stated language composition is wrong by a wide margin. The frozen benchmark is 94 percent Chinese, not 64 percent.
+Why it matters. Language composition bears directly on generalization. The rule planner is a keyword router, so the perfect production score is almost entirely a Chinese-keyword lookup result, and English robustness rests on exactly 3 items. A reader of an English-language journal would draw a materially different conclusion from the true split. The misreporting also undercuts the manuscript's otherwise exemplary benchmark-honesty posture.
+Resolution test. Recount from the language fields of items.json and correct the Methods sentence, or re-freeze an items.json whose language fields support the claim; no score changes are involved.
+
+Concern ID. A-M2
+Severity. Major
+Blocking. No
+Axis. Registry and manuscript consistency (provenance claims)
+Claim pointer. Methods, The analysis module library, sentence beginning "Implementation provenance is systematic", whose parenthetical list of the 8 R-bridge modules is "(ANCOM-BC, ComBat/sva, RGCCA, SpiecEasi, MOFA+/MEFISTO, lefser, vegan PERMANOVA strata, paired tests)"
+Evidence pointer. $ROOT/results/module_service_map.json (the 8 class-R entries are ancom_bc, batch_correction, imputation, mefisto, paired_differential_test, permanova_strata, rgcca, spiec_easi; mofa is class PY); $ROOT/results/module_registry_dump.json and $ROOT/results/table1_modules.md (no lefser or LEfSe module exists anywhere; mofa is listed as Python re-implementation); $ROOT/results/planner_benchmark/items.json item M04 (a LEfSe request whose reference answer is refusal as a named-but-unimplemented method)
+Concern. The prose list contradicts the frozen provenance evidence in two entries. MOFA+ is a pure-Python re-implementation per the frozen map and Table 1, not an R bridge. lefser does not exist in the registry, the dispatch map or Table 1. The true eighth bridge module (imputation) is omitted. The lefser claim also contradicts the benchmark itself, where the correct behavior for a LEfSe request is refusal because the method is unimplemented.
+Why it matters. Provenance transparency is presented as a systematic property of the library and as a differentiator of the platform, and the registry-executor contract is claimed to prevent drift. A wrong provenance list in the very sentence that asserts systematicity, plus a module claimed to exist that the benchmark treats as unimplemented, damages the credibility of the provenance apparatus. This is a recurrence of the prior-round drift issue in new form.
+Resolution test. Regenerate the sentence directly from module_service_map.json class-R entries, and reconcile the lefser mention with item M04 by either registering lefser (which would invalidate M04 as a refusal item) or removing it from the prose.
+
+Concern ID. A-M3
+Severity. Major
+Blocking. No
+Axis. Statistical calibration claims versus frozen evidence
+Claim pointer. Abstract, "Null-calibration simulations confirm nominal type-I error, uniform permutation nulls, and 95 to 96 percent interval coverage for the new inferential modules"; Discussion, boundary paragraph, "null-calibration and planted-recovery evidence is shipped for these" referring to the four re-implementations (Jensen-Shannon enterotyping, MaAsLin3-style prevalence family, envfit, differential prevalence)
+Evidence pointer. $ROOT/results/null_calibration.json (ks_uniformity rejected for differential_prevalence, D = 0.1036, p = 0.0, and for metabolite_class_enrichment, D = 0.2765, p = 0.0; only envfit passes, p = 0.1173; the causal_effect block is a planted-ATE coverage study at ATE = 1.5, not a null; there are no entries for maaslin3, enterotype, bidirectional_mediation, metabolic_contribution or gbdt_interaction); $ROOT/scripts/null_calibration.py (section D plants an effect; section B collects p-values only for class C3 and only when that class has at least one significant member, 895 of 1000 draws)
+Concern. Three separate overstatements. First, uniformity of permutation nulls is confirmed for only one of the calibrated modules; the frozen file rejects uniformity for two others, and the Results section itself attributes this to discreteness, so the Abstract and the Results disagree. Second, the IPTW study is a coverage study under a planted effect and a correctly specified single-confounder data-generating process, not a null calibration, and the null behavior (type-I error at ATE = 0) and misspecification behavior of the Wald procedure are uncalibrated. Third, calibration evidence exists for 4 of the 10 new or upgraded modules, so both the Abstract phrase "for the new inferential modules" and the Discussion claim that calibration is shipped for the four named re-implementations (two of which, the MaAsLin3-style prevalence family and JSD enterotyping, have no calibration entry) outrun the evidence. Additionally, the reported per-run any-significant rate of 0.095 at q < 0.05 under the complete null is nearly twice the nominal BH level (under a complete null the per-run probability of any rejection approximates the FDR), and the manuscript reports this number without reconciling it with the FDR guarantee while the Abstract claims nominal calibration.
+Why it matters. The paper's pitch is that statistical modules carry checkable anchors and honest disclosures. Calibration claims that the frozen file contradicts are exactly the failure mode the paper criticizes. The per-run rate of 0.095 suggests the differential-prevalence BH procedure may be anti-conservative at the family level under this discrete, dependent design, which users would want stated plainly.
+Resolution test. Rewrite the Abstract and Discussion sentences to match null_calibration.json (state which modules are calibrated, report the KS rejections with their attributed cause, describe the IPTW study as coverage under a planted effect), and either add calibration entries for the MaAsLin3-style prevalence family and JSD enterotyping or drop them from the "shipped for these" claim; explicitly discuss the 0.095 per-run rate against nominal q = 0.05.
+
+- Minor Comments [A-m1, A-m2, A-m3, A-m4, A-m5, A-m6, A-m7, A-m8, A-m9, A-m10, A-m11]
+
+Concern ID. A-m1
+Severity. Minor
+Axis. Internal numeric consistency
+Affected element. Results, Zhou et al. 2019 paragraph ("dependent steps were cascade-skipped")
+Evidence pointer. $ROOT/results/fig3_validation_data.json, papers block, Zhou entry has executed 9, failed 4, skipped 0; all four cascade-skips belong to Shibl
+Issue. The Zhou narrative asserts cascade-skipped dependents, but the frozen data records zero skipped steps for Zhou; the four direct Zhou failures plus Shibl's 3 failures and 4 skips are the only way the aggregate 7 plus 4 reconciles.
+Required correction. Reword the Zhou sentence to say the report step still generated and no dependents were affected, or correct the frozen data if the narrative is right.
+
+Concern ID. A-m2
+Severity. Minor
+Axis. Benchmark honesty of description
+Affected element. Methods, Planning-accuracy benchmark, tier description "multi-step pipelines (16)"
+Evidence pointer. $ROOT/results/planner_benchmark/items.json, reference sets; only 3 of the 46 module items (M01, M02, M12) have multi-module reference sets; the other 43 reference a single module, and 13 of the 16 mid-tier module items name exactly one method
+Issue. The mid-tier label implies compositional pipeline planning that the frozen reference sets do not possess; most items are single named-method lookups.
+Required correction. Relabel the tiers or report reference-set sizes (43 single-module, 3 two-module) so readers can gauge task difficulty.
+
+Concern ID. A-m3
+Severity. Minor
+Axis. Frozen-evidence bookkeeping
+Affected element. Benchmark release bookkeeping (46 module plus 4 refusal items after reclassification of one borderline item)
+Evidence pointer. $ROOT/results/planner_benchmark/items.json, item M04 retains tier "mid" while expect_refusal is true; aggregate.json counts it under refusals
+Issue. The frozen items file still labels the reclassified item with its old tier, so the tier histogram (11/17/19/3) does not match the described release composition (11/16/19/4).
+Required correction. Update the tier field of the reclassified item in items.json so the frozen file is self-describing.
+
+Concern ID. A-m4
+Severity. Minor
+Axis. Registry and manuscript consistency
+Affected element. Methods, The analysis module library, category prose
+Evidence pointer. $ROOT/results/module_registry_dump.json, envfit has category visualization and power_analysis has category preprocessing; Table 1 places network modules in individual_omics and integration, with none in visualization
+Issue. The prose lists environmental-vector fitting and power and sample-size analysis under individual-omics analysis and lists network graphs under visualization, all contrary to the frozen registry and Table 1.
+Required correction. Align the prose enumeration with the registry categories.
+
+Concern ID. A-m5
+Severity. Minor
+Axis. Validation coverage claims
+Affected element. Methods, The analysis module library, "each ships with a planted-structure validation test" for the ten new or upgraded modules
+Evidence pointer. $ROOT/manuscript/meta2banalyst_manuscript.md Results section on new modules; planted tests are described for nine modules, the interaction-aware gradient-boosting screen is only said to "complete the set"; no planted-test evidence appears in the listed anchors [not provided]
+Issue. The universal claim is unevidenced for one of the ten modules in the manuscript's own text.
+Required correction. Describe the planted test for the interaction GBDT module or restrict the claim to the nine modules for which tests are described.
+
+Concern ID. A-m6
+Severity. Minor
+Axis. Validation claim precision
+Affected element. Results, first section, "confirming that each module runs to completion through the real UI on reference datasets"
+Evidence pointer. Methods and Results both report 41 browser flows for all user-facing modules, while the library has 66 modules; the all-module evidence is the separate 64/66 API acceptance matrix
+Issue. 41 UI flows cannot establish per-module completion for 66 modules; the sentence conflates the browser suite with the acceptance matrix.
+Required correction. Attribute all-module execution to the acceptance matrix and the UI claim to the 41 user-facing flows.
+
+Concern ID. A-m7
+Severity. Minor
+Axis. Internal numeric consistency
+Affected element. Introduction ("685 automated backend tests") versus Methods Evaluation design ("687 automated backend tests in total, of which 685 pass")
+Evidence pointer. Both statements are internal to the manuscript; the Methods breakdown is the precise one [not provided externally]
+Issue. Two different totals are used for the same suite.
+Required correction. Use one convention consistently, preferably the total with pass/fail/skip breakdown.
+
+Concern ID. A-m8
+Severity. Minor
+Axis. Cost reporting provenance
+Affected element. Table 4 and Results cost paragraph, "8,575 tokens in the canonical single invocation"
+Evidence pointer. $ROOT/results/llm_usage_summary.json contains only aggregates (plan_from_paper mean 8168.5 over 11 calls); the 8,575 canonical-run value is not derivable from any listed anchor [not provided]; the same log shows planner_fallback at 57 calls and 142,387 tokens platform-wide versus the benchmark's 50 calls and 123,107 tokens
+Issue. The canonical per-run figure and the benchmark subset filtering are not reconstructable from the frozen summary.
+Required correction. Ship the per-record extract containing the canonical run, and note that the benchmark cost is a filtered subset of the planner_fallback scenario total.
+
+Concern ID. A-m9
+Severity. Minor
+Axis. Statistical simulation reporting
+Affected element. Results, new-modules calibration paragraph, enrichment null result "per-class p-values reject at 0.020"
+Evidence pointer. $ROOT/scripts/null_calibration.py section B and $ROOT/results/null_calibration.json (n_pvalues = 895 of 1000 draws; p-values collected only for class C3 and only when it contains at least one drawn significant metabolite)
+Issue. The reported type-I rate is conditional on one arbitrary class having overlap, a conditioning the manuscript does not describe; the unconditional rate would be lower.
+Required correction. State the conditioning and the denominator in the manuscript, or report all six classes per draw.
+
+Concern ID. A-m10
+Severity. Minor
+Axis. Terminology consistency
+Affected element. Results, reliability section, "both failures are exactly the empty-session items"
+Evidence pointer. $ROOT/results/planner_benchmark/items.json, R01 is the metadata-only session (one metadata file, no feature table) and R02 is the empty session; the Methods more accurately say "the two empty-data refusal items"
+Issue. The Results wording mislabels the metadata-only item as an empty session.
+Required correction. Use the Methods phrasing (no feature-table data) in the Results as well.
+
+Concern ID. A-m11
+Severity. Minor
+Axis. Provenance classification
+Affected element. Table 1 provenance taxonomy (22 native)
+Evidence pointer. $ROOT/scripts/export_table1.py defaults modules absent from the service map to Native; $ROOT/results/table1_modules.md labels maaslin3 as Native while its own description says "pure-Python implementation, not the R biobakery package", and the service map covers 46 of 66 modules
+Issue. The native count depends on dispatch-map coverage, and at least one module described in Table 1 as a pure-Python implementation of a named method is classified Native, blurring the re-implementation versus native distinction the manuscript leans on.
+Required correction. Classify re-implementations of named methods as re-implementations regardless of dispatch-map presence, or footnote the default rule.
+
+- Assessment against target-journal criteria. Significance. The problem, reuse of published analyses and study-type workflows on new data, is real and the playbook and paper2agent combination is a distinctive contribution at the NAR Genomics and Bioinformatics and Briefings in Bioinformatics level. Technical soundness. The benchmark arithmetic, aggregation choices, Wilson intervals and cost figures are all reproducible from frozen evidence, and the honest-failure accounting is internally consistent, but the three major concerns are correctness-of-reporting failures inside the paper's own validation apparatus. Novelty. Individually the components have acknowledged prior art (Galaxy workflows, nf-core templates, MicrobiomeAnalyst routes, multi-agent entity resolution); the novelty is the integrated registry-contract plus deterministic-guard architecture with frozen evidence, which is genuinely fresh. Validation rigor. Five levels with unusual evidence discipline; the planning benchmark is in-distribution as disclosed; calibration exists for only four of ten new modules and the summary claims outrun the frozen file; real-data agreement with reference R packages is future work as admitted. Reproducibility and availability. Frozen JSONs, regenerating scripts, data-driven figures with self-checks and a curated collections directory set a high standard, but the repository URL and Docker DOI are still placeholders and must be resolved before acceptance. Readability. The paper is long but clearly organized for non-specialists; the deterministic-guard narrative is easy to follow; the internal Chinese scaffolding must be removed before submission as the authors already intend.
+- Recommendation posture. Major revision, encourage resubmission. The central engineering case is well established by the frozen evidence and does not require new experiments, but the benchmark misdescription (A-M1), the provenance contradiction with the registry and with benchmark item M04 (A-M2) and the calibration overstatements (A-M3) must be corrected before the validation story is trustworthy. Not competitive for Nature Methods in the current evidence state, consistent with the authors' own assessment that held-out and multi-model benchmarks are the required next standard. Well matched to NAR Genomics and Bioinformatics or Briefings in Bioinformatics after correction of A-M1 to A-M3 and the minor items, with no blocking issues.
+
+Unsupported or not-assessable items. First-run rule-planner metrics (F1 0.709, recall 0.830, precision 0.679, 25/47 exact) and the eight defect classes and 18 guard tests [no frozen anchor]; 687/685/1/1 test-suite outcome; 64/66 module acceptance matrix and its two disclosed failures; ten-dataset acceptance harness; Huang PERMANOVA and Procrustes values (pseudo-F 2.49, R2 0.194, r 0.301); Thomas cohort dimensions (193 samples, 241 species); Figure 2 mediation planted-chain recovery (results/zhang2026_mediation/ outside listed anchors); canonical 8,575-token paper-to-plan run; playbook x dataset boundary-matrix raw log (sample_data/collections/README.md outside listed anchors); MetaboT external figures (83.67 versus 8.16 percent, about 22,240 tokens, 0.06 dollars per question); glm-4.7 decoding configuration; repository URL and Docker DOI pending.
+```
+
+### Reviewer B（软件工程/可复现）
+
+```
+Reviewer B
+- Overall assessment [This revised manuscript substantially delivers on the two items that blocked the prior round, and I verified this independently rather than taking it on faith. I re-derived every headline benchmark number from the shipped package, implementing the scoring rules from the Methods myself over /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/planner_benchmark/items.json plus the three per-configuration JSONs. All aggregates in aggregate.json reproduce exactly for all three arms, namely rule and production at 46 of 46 exact with macro and micro precision, recall and F1 of 1.000 and 4 of 4 refusals, and the single-model arm at macro precision 0.837, macro F1 0.874, micro precision 0.598, micro F1 0.748, 35 of 46 exact, 2 of 4 refusals, with the stored Wilson intervals including the 2 of 4 interval of 0.15 to 0.85 matching my recomputation. Mean latency 5.53 s over 50 items recomputes from the frozen elapsed fields. The item inventory matches the Methods, the benign-exclusion list matches, the four refusal items are exactly a metadata-only session, an empty session, LEfSe and DESeq2, and the reclassified borderline item is visible in the data. Table 1 regenerates from the frozen registry and service-map dumps with 66 modules in categories 6, 23, 10, 20, 7 and provenance 8 R bridge, 35 Python re-implementation, 22 native, 1 disclosed approximation. The null-calibration paragraph matches results/null_calibration.json number for number, and the LLM usage numbers 8,168, 800 and 460 match results/llm_usage_summary.json. Figure 3 is generated data-driven from fig3_validation_data.json with assertion self-checks pinning 49 of 60 and 13, 13, 13, 5, 9, and Figure 4 panels a to d are data-driven with panel d reading cost.json under an assert. Benchmark independence was not fixed with new science, but the revision took the reframing path the prior round explicitly allowed, and the in-distribution status of the perfect score is now stated in the Abstract, Methods, Results, Discussion and Conclusion, with a concrete held-out protocol specified. What remains are a placeholder availability statement that still blocks external verification, one benchmark-composition claim now contradicted by the shipped evidence itself, an execution-dataset claim in the Methods that the only shipped execution report contradicts, two frozen artifacts whose regeneration scripts cannot run from this package, and a set of smaller consistency defects listed below. The engineering core of the paper is in materially better shape than a typical second-round methods submission.]
+- Who would be interested [Microbiome and multi-omics researchers who want to re-run a published analysis or a standard study design on their own data without scripting; core-facility staff and instructors, for whom the zero-LLM planning default, confirmation-time cost estimates and bundled landmark collections are directly usable; builders of LLM analysis agents, for whom the pattern of deterministic guards in front of a replaceable model plus frozen plan fixtures replayed through a real executor is transferable well beyond microbiome; and institutional operators who need per-user, per-scenario LLM accounting before permitting hosted models.]
+- Major strengths [1. The benchmark package is now genuinely recomputable. I re-implemented the scoring from the stated formulas over the shipped items and per-item records and reproduced every aggregate, interval, exact count and refusal count, which is the single most important property for a paper whose thesis is that agent reliability is measurable and auditable. 2. The honesty architecture is consistent end to end, from refusal finality in the Methods through the disclosed first-run score of 0.709 and the eight defect classes, to the explicit statement that the perfect score is a development-set result with a specified held-out protocol as the next standard. 3. Table 1 is mechanically generated from a frozen registry dump and dispatch map by scripts/export_table1.py with the provenance taxonomy the prior round asked for, and the category and provenance counts all reconcile. 4. The null-calibration evidence addresses the prior round's blocking statistical concern with type-I rates, an FDR estimate, a KS uniformity check and interval coverage against real service functions, all frozen and all matching the text. 5. Figure 3 and its generator embody good practice, fully data-driven with pinned self-check assertions, and the four-paper outcomes and the 7 failed plus 4 cascade-skipped attribution reconcile with the frozen data. 6. The playbook by dataset boundary matrix tests rejection and auto-capture behavior rather than only the happy path, and Table 3 is fully anchored to the shipped playbook evidence.]
+- Major Concerns [B2-M1, B2-M2, B2-M3, B2-M4, B2-M5]
+- Minor Comments [B2-m1, B2-m2, B2-m3, B2-m4, B2-m5, B2-m6, B2-m7, B2-m8]
+- Assessment against target-journal criteria [Significance. The problem, converting published Methods sections and study-type conventions into correctly parameterized executable workflows, is real and timely for all three venues. Novelty. The defensible core is the systems contribution, namely a deterministic reliability layer with refusal finality in front of a replaceable LLM plus the fixture-replay regression strategy; the statistical modules are disclosed re-implementations and the playbook idea is honestly positioned against Galaxy shared workflows and nf-core in the Introduction and Table 2. Soundness. The planning benchmark is internally sound and now fully checkable, but it remains a development set, the baseline remains one model run once and context-blind by design, and the production and rule arms are item-for-item identical because the fallback never fired, all of which the manuscript now discloses rather than hides. The null-calibration layer materially strengthens the new inferential modules, though real-data agreement with the reference packages remains future work as the Discussion states. Validation rigor. Strong on execution correctness and calibration of the new tests, weaker on scientific-output equivalence, where the strongest available anchor, the Huang direction-level statistics, is honest but modest and the claimed fully quantitative mediation anchor lacks shipped ground truth (B2-M5). Reproducibility. Within this repository the evidence package is exemplary for the benchmark, Table 1 and the figures; across the availability boundary it is still closed, with a placeholder repository URL, a promised rather than archived Docker DOI, and two regeneration scripts that cannot run from the distributed package (B2-M1, B2-M4). Readability. Much improved, with a 301-word abstract and delivered Tables 2 and 3, though the Chinese scaffolding block and several placeholder brackets remain and must be removed. Venue fit. Nature Methods remains out of reach until the held-out, multi-marker benchmark the manuscript itself specifies actually exists. NAR Genomics and Bioinformatics and Briefings in Bioinformatics are realistic targets once B2-M1 is resolved by public release and the remaining consistency defects are corrected.]
+- Recommendation posture [Major revision, with a much shorter distance to travel than in the prior round. B2-M1 is blocking and is resolved by a mechanical act, public repository release with a tagged frozen snapshot, archived Docker DOI and completed declarations, since the evidence itself already exists and verifies. B2-M2, B2-M3 and B2-M5 are corrections of claims to fit shipped evidence or shipping of evidence to fit claims, achievable without new experiments, though B2-M3 requires either the per-run artifacts on the actual datasets used or an honest restatement of the execution design. B2-m1 through B2-m8 are routine editorial and engineering fixes. I would re-assess favorably for NAR Genomics and Bioinformatics or Briefings in Bioinformatics once these are resolved, and I do not recommend Nature Methods in the current state.]
+
+For each Major Concern
+
+- Concern ID B2-M1
+- Severity Major
+- Blocking Yes
+- Axis Reproducibility and availability
+- Claim pointer Declarations, "Source code, the 66-module registry, test suites, paper-plan and playbook fixtures, and deployment configuration are available at [repository URL to be added]" and "A Docker image snapshot will be archived on Zenodo upon acceptance. [TO COMPLETE]", plus the affiliations placeholder "[Department/school affiliations and funding statements to be completed]", the contributions bracket, the competing-interests bracket, and the reference-list entry "[TO ADD: mixOmics, MOFA2, mmvec, ANCOM-BC, ALDEx2, Songbird, SPIEC-EASI, FEAST, ComBat-seq, compositional-data references]"
+- Evidence pointer Manuscript file at /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/manuscript/meta2banalyst_manuscript.md (Declarations section); scripts/planner_benchmark.py and sample_data/collections/ exist only in the unpublished software repository at /Users/macstudio/Downloads/meta2banalyst/scripts/ and /Users/macstudio/Downloads/meta2banalyst/sample_data/collections/, not in the paper repository; no git tag exists and the round-2 additions (fig3 files, fig3_validation_data.json, manuscript edits) are uncommitted per git status
+- Concern The prior round's blocking availability finding is resolved inside this repository, where I could verify everything, but the manuscript still carries a placeholder repository URL, a promised Zenodo DOI, unfilled affiliations, funding, contribution confirmations, competing-interest confirmation, an adjustable AI-assistance clause, and an explicitly incomplete reference list. A journal reviewer or future reader with only the published paper can access none of it. Two artifacts the Declarations list alongside paper-repo paths, scripts/planner_benchmark.py and sample_data/collections/, live only in the software repository, and no tagged frozen snapshot exists yet.
+- Why it matters All three target journals require functional code and data availability at submission for methods or software papers, and the paper's central thesis, that reliability is auditable, is only testable against a publicly reachable artifact. The gap is now purely operational rather than scientific, but it remains disqualifying as it stands.
+- Resolution test Publish the repository at a resolvable URL with a tagged release whose contents reproduce the manuscript numbers, archive the Docker image with a DOI before or at submission, complete all declaration fields, and close the reference list. Concern resolved when an independent reader can clone or download the artifact and regenerate aggregate.json, table1_modules.md, null_calibration.json and the four numbered figures from it.
+
+- Concern ID B2-M2
+- Severity Major
+- Blocking No
+- Axis Claims-evidence fit, benchmark description
+- Claim pointer Methods, Planning-accuracy benchmark, "we constructed a benchmark of 50 natural-language analysis requests (32 Chinese, 18 English)"
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/planner_benchmark/items.json, where the language field is zh for 47 items and en for 3 items (L02, M17, H19)
+- Concern The shipped benchmark contradicts the manuscript's own composition claim. The benchmark is 47 Chinese and 3 English requests, not 32 and 18. Tier counts (11 single-intent, 16 pipeline, 19 cross-omics, 4 refusal) do reconcile, so the language split is a stale figure, presumably from an earlier benchmark version, that survived revision.
+- Why it matters The bilingual composition is not cosmetic here, because the manuscript attributes a whole defect class to Chinese keyword gaps and the rule planner is keyword-based, so a reader weighing how English-language requests fare is being told that 18 of 50 items are English when in fact 3 are. Any composition error in the benchmark section also erodes confidence in the newly earned reputation for frozen-evidence fidelity.
+- Resolution test Correct the Methods sentence to the counts in items.json (or regenerate the benchmark with the stated composition and re-freeze all outputs), and add a check to the planned claims-checking script that compares quoted composition counts against the frozen items file.
+
+- Concern ID B2-M3
+- Severity Major
+- Blocking No
+- Axis Claims-evidence fit, validation design description
+- Claim pointer Methods, Evaluation design level v, the four studies "were supplied to paper2agent as PDFs together with their corresponding public datasets"; Results, Zhou paragraph, failures traced to grouping columns "with no counterpart in the test metadata"
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/paper2agent_generalization_report.md, which states the execution data for the exercise was the platform sample_data (Huang 2021, 261 samples), records the Lloyd-Price grouping as snapping to High versus Low bleeder, a Huang gingivitis variable, and explains the Zhou failures as phenotypes the Huang data does not have; the Shibl run has no shipped execution report [not provided]; /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/fig3_validation_data.json anchors the outcome counts but not the datasets used
+- Concern The only shipped execution record contradicts the Methods statement that the papers were paired with their corresponding public datasets. In the recorded round, the Lloyd-Price and Zhou plans executed on the bundled Huang teaching dataset, not on IBDMDB or the prediabetes cohort data, and the Shibl 10 of 17 outcome has no per-step artifact in the package at all. Either a later round re-ran on the corresponding datasets and its artifacts were not shipped, or the Methods sentence overstates the design. The playbook exercise, by contrast, genuinely ran on independent datasets (Thomas, HMP2, AGP, EMP), so the paper is not uniform on this point.
+- Why it matters Executing a paper's plan on its own public data is a materially stronger validation than executing it on an unrelated teaching dataset, and readers of "together with their corresponding public datasets" will assume the former. The 49 of 60 arithmetic is anchored either way, but the interpretation of what was validated changes, and the Zhou failure narrative (missing insulin-resistance strata) reads very differently if the test data was never the Zhou cohort.
+- Resolution test Ship the per-run plans, correction logs and per-step outcome files for all four papers with an explicit statement of which dataset each ran on, or correct the Methods to state that paper plans were executed on the bundled Huang sample data (and identify the dataset behind the Shibl run). Concern resolved when the executed-dataset claim matches shipped per-run evidence.
+
+- Concern ID B2-M4
+- Severity Major
+- Blocking No
+- Axis Reproducibility, runnability of shipped regeneration scripts
+- Claim pointer Declarations, the benchmark is "regenerable by scripts/planner_benchmark.py in the source repository" and "Null-calibration simulations for the inferential modules (scripts/null_calibration.py, results/null_calibration.json) ... are distributed with the same repository"; Results, null-calibration simulations are "frozen in results/null_calibration.json"
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/scripts/null_calibration.py line 16 (sys.path.insert(0, "/app") with imports from app.services) and line 167 (writes to /paper_results/null_calibration.json); execution attempt fails at the app import since no /app exists outside the deployment container; /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/scripts/ contains only export_table1.py, null_calibration.py and .gitkeep; PAPER_OUTPUTS.md admits the script "runs in the backend container", a caveat absent from the manuscript
+- Concern null_calibration.py is not runnable as shipped. It hardcodes the container path /app for its imports and /paper_results for its output, so it cannot execute from the paper repository or from a fresh clone of the software repository without editing, and the manuscript does not disclose the container requirement. Similarly, planner_benchmark.py, which the Declarations list in a way that reads as part of the distributed package, exists only in the software repository. export_table1.py and the figure generators, in contrast, do run from the package with relative paths, which makes the two outliers inconsistent with the package's own standard.
+- Why it matters The paper's reproducibility claim is that the frozen numbers are recomputable, and for the benchmark aggregates I confirmed they are, from the shipped JSONs alone. But the null-calibration rates and the benchmark regeneration pipeline itself can only be re-executed inside an unpublished container, so the calibration evidence is currently trust-based rather than re-runnable, and the README of the software repository is the only place a reader could learn this.
+- Resolution test Parameterize the import root and output path (environment variable or relative-path default with a documented container mode), state the run environment in the manuscript or its supplementary methods, and either include planner_benchmark.py in the paper package or make the Declarations unambiguous about which repository ships which file. Concern resolved when a reviewer can execute both scripts against a checkout without editing them.
+
+- Concern ID B2-M5
+- Severity Major
+- Blocking No
+- Axis Claims-evidence fit, quantitative anchor
+- Claim pointer Results, Huang paragraph, "the one fully quantitative reproduction anchor in this release is the planted-chain mediation recovery (Figure 2), where the generating coefficients are known exactly"; Results, new-modules section, "recovers a planted three-node chain with known coefficients exactly (Figure 2)"
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/zhang2026_mediation/path_coefs.json contains only the recovered values (a 1.4607, b 1.1288, c-prime 0.2798, ab 1.6488) with no generating values; statistics.json records n 24, 2 triplets screened, 1 significant forward; the software-repo planted test /Users/macstudio/Downloads/meta2banalyst/backend/tests/test_mediation_analysis.py uses different parameters (n 60, generating a 0.8, b 0.7, seed 23) and asserts only sign and CI level, not coefficient recovery; the generator of the Figure 2 artifact (seed 42, n 24) is not in the package [not provided]
+- Concern The manuscript elevated the planted-chain mediation to the status of the release's only fully quantitative reproduction anchor in response to the prior round's execution-versus-reconstruction concern, but the shipped evidence contains the recovered coefficients without the generating ones, so "known coefficients exactly" is known only to the authors and "recovers ... exactly" is unverifiable from the package. The recovered values are sample estimates from n 24 with bootstrap CIs, so exact numerical equality with continuous generating coefficients is implausible and presumably not what is meant, leaving the claim ambiguous between exact coefficient match and correct qualitative recovery of the chain, and the software-repo test that is visible asserts only the weaker reading.
+- Why it matters This anchor is load-bearing precisely because the four-paper exercise is explicitly direction-level only, so the one place the paper claims full quantitative verification should be checkable from shipped evidence, and currently it is not.
+- Resolution test Ship the generating script or a ground-truth file alongside path_coefs.json stating the planted coefficients and seed, and reword the claim to what was verified (for example, recovered point estimates within sampling error of the generating values and correct triplet and direction at the stated criterion). Concern resolved when a reader can compare recovered against planted values from the package alone.
+
+For each Minor Comment
+
+- Concern ID B2-m1
+- Severity Minor
+- Axis Internal consistency, failure taxonomy
+- Affected element Results, Zhou et al. paragraph; Results, reliability section refusal sentence
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/fig3_validation_data.json, Zhou entry has skipped 0 and failed 4 while all 4 skips in the dataset belong to Shibl; items.json R01 carries a metadata file with no feature table
+- Issue The Zhou paragraph says "dependent steps were cascade-skipped" for Zhou, but the frozen data shows zero cascade-skips for Zhou and attributes all four skips to Shibl (the aggregate 7 plus 4 sentence is correct, the per-paper sentence is wrong). The reliability section calls both baseline refusal failures "the empty-session items", but R01 is a metadata-only session, not an empty one, as the Methods themselves state.
+- Required correction Reword the Zhou sentence to name the failures without claiming skips, and say "the two sessions without feature data" rather than "empty-session items".
+
+- Concern ID B2-m2
+- Severity Minor
+- Axis Internal consistency, provenance list
+- Affected element Methods, The analysis module library, the parenthetical list of the 8 R-bridge modules
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/module_service_map.json, whose 8 R-class modules are ancom_bc, batch_correction, imputation, mefisto, paired_differential_test, permanova_strata, rgcca, spiec_easi; no lefser or lefse-like module exists in /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/module_registry_dump.json
+- Issue The Methods list includes lefser among the 8 R-package invocations, but the frozen registry and dispatch map contain no lefser module, and the benchmark itself treats a LEfSe request (item M04) as a named-but-unimplemented method that must be refused. The actual eighth R module, imputation, is omitted from the prose list.
+- Required correction Replace lefser with imputation (or the correct module name) so the prose matches the dump that Table 1 is generated from.
+
+- Concern ID B2-m3
+- Severity Minor
+- Axis Claims-evidence fit, Table 1 provenance taxonomy
+- Affected element Table 1 (results/table1_modules.md) and the Methods provenance counts (8, 35, 22, 1)
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/scripts/export_table1.py lines 103 to 104, which default any module absent from the service map to Native; /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/table1_modules.md labels maaslin3, procrustes, mantel_test and cross_correlation as Native; the Discussion counts the MaAsLin3-style prevalence family among the re-implementations
+- Issue The absent-from-map default mislabels maaslin3 as Native even though its own description in the same row says pure-Python implementation not the R biobakery package, and the Discussion lists it among four re-implementations. The 35 versus 22 split, and the service map's coverage of only 44 of 66 modules, inherit from this rule.
+- Required correction Extend the service map to all 66 modules (or add an explicit per-module class for the missing 22) so Table 1's taxonomy is fully dump-driven and agrees with the Discussion's enumeration.
+
+- Concern ID B2-m4
+- Severity Minor
+- Axis Figure reproducibility, hardcoded values
+- Affected element Figure 4 panel e; Figure 1 panel b; Figure 2 panel a annotation
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/figures/src/make_fig4_benchmark.py lines 193 to 204 hardcode the strings "46/46 F1 1.000" twice, "F1 0.874", "precision 0.837" and "(refusals 2/4)"; make_figures.py lines 125 to 126 hardcode the category counts 23, 20, 10, 7, 6 despite the docstring claiming they come from the registry dump; make_figures.py lines 183 to 184 hardcode the CI text "0.95-2.40" and the P and FDR strings
+- Issue The manuscript note that Figure 4 panel d reads cost.json with no hardcoded values is accurate but narrowly scoped, since panel e of the same figure hardcodes the headline numbers that panels a to d compute, and Figure 1b hardcodes counts its own documentation claims are dump-derived. Any data refresh can silently desynchronize panels within a figure.
+- Required correction Derive panel e strings from the loaded rows (as the trailing self-check already computes), read Figure 1b counts from module_registry_dump.json, and build the Figure 2 annotation from mediation_table.csv.
+
+- Concern ID B2-m5
+- Severity Minor
+- Axis Cost auditability
+- Affected element Results, reliability section cost paragraph; Table 4; cost.json
+- Evidence pointer The per-item JSONs in /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/planner_benchmark/ contain no token or call-count fields; llm_usage_summary.json's planner_fallback bucket holds 57 calls and 142,387 tokens, which includes calls beyond the 50 benchmark items, so the 123,107 total and the 8,575 canonical paper-to-plan figure are frozen assertions rather than derivable quantities
+- Issue The revision moved the cost numbers into frozen files and made Figure 4d read them, which fixed the prior hardcoding, but the token totals remain single-source numbers that cannot be recomputed from the package, in a paper whose argument is auditability of metered cost.
+- Required correction Add per-item token fields to the frozen per-mode JSONs (or ship the benchmark-run slice of the metering log) and record the canonical 8,575 invocation within the usage extract, so 123,107, 2,462 and 8,575 all recompute.
+
+- Concern ID B2-m6
+- Severity Minor
+- Axis Presentation and submission readiness
+- Affected element Abstract; top-of-file Chinese blockquote; Figure and table placeholders section
+- Evidence pointer /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/manuscript/meta2banalyst_manuscript.md, Abstract measures 301 words; the scaffolding blockquote marked for deletion remains at the top and contains internal target-journal and evidence-ledger notes; a Chinese production note remains inside the Figure 1 placeholder entry; Tables 2, 3 and 4 content now exists but still lives under a section titled "Figure and table placeholders"
+- Issue The abstract remains above the 150 to 250 word norm of the target venues, the internal scaffolding and the Chinese figure note must not survive into any circulated or submitted version, and delivered tables sitting under a placeholder heading invites assembly errors.
+- Required deletion or correction Delete the blockquote and the Chinese parenthetical, tighten the abstract toward 200 words, and rename the section to Figures and tables once content is final.
+
+- Concern ID B2-m7
+- Severity Minor
+- Axis Freeze discipline and repository hygiene
+- Affected element Paper repository state and documentation
+- Evidence pointer git status of /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper shows modified MANIFEST.tsv, PAPER_OUTPUTS.md and manuscript plus untracked fig3 artifacts and a cover-letter draft; no git tag exists despite PAPER_OUTPUTS.md promising tagged frozen snapshots; MANIFEST.tsv digests are 16-hex sha256 prefixes; README.md states CI pins plan reproductions for five papers while the manuscript describes four paper fixtures
+- Issue The round-2 evidence (Figure 3, its data and generator, the revised manuscript) is not committed or tagged, so the frozen state this review assessed is not the state version control records; the truncated digests weaken the integrity manifest; and the five-versus-four paper count (Zhang 2026 mediation being the fifth fixture) is unreconciled between README and manuscript.
+- Required correction Commit and tag the frozen snapshot (for example paper-2026-12-05-round2), store full 64-character digests in the manifest, and align the README fixture count with the manuscript's accounting.
+
+- Concern ID B2-m8
+- Severity Minor
+- Axis Citation verifiability and Table 2 external cells
+- Affected element Reference list; Table 2 MetaboT column; Methods system architecture
+- Evidence pointer References end with the bracketed TO ADD list; Table 2 carries "50-question expert benchmark (83.67% vs 8.16% single model)" and "~22,240 tokens = $0.06 per question" for MetaboT; the intranet multi-user deployment claim has no shipped usage or load evidence [not provided]
+- Issue The bibliography still omits the very methods the modules implement or approximate, the 2026-dated citations and MetaboT figures cannot be verified from the package, and the deployment characterization in Table 2 and the Methods rests on unaudited assertion.
+- Required correction Complete the reference list with DOIs, verify every Table 2 cell against the cited sources at proof stage, and either soften the intranet deployment cell to designed-for or supply a short usage characterization.
+
+Unsupported or not-assessable items [687 total and 685 passing tests with the Redis failure and skip; 41 of 41 browser flows; 23 paper2agent plus 16 playbook regression tests and their fixtures; 18 standing guard tests; 64 of 66 module-execution acceptance matrix; 10 of 10 sample-dataset acceptance; the six-defect playbook-matrix fix history; Shibl per-step execution record; first-run benchmark score F1 0.709 with 25 of 47; token totals 123,107 and 8,575 (asserted in cost.json and text, not derivable); mediation generating coefficients; entity-resolution thresholds, synonym tables and correction-log fixtures; intranet deployment evidence; MetaboT 83.67 versus 8.16 percent and ~22,240 tokens; HMP2 and AGP metadata column counts; 17- and 18-step plan variance anecdote; all 2026-dated citations; public repository URL and Docker DOI]
+```
+
+### Reviewer C（显著性/呈现）
+
+```
+Reviewer C
+
+- Overall assessment
+This is a substantially matured revision. The two-pillar story (three workflow-acquisition paths over one shared contract, plus a deterministic reliability layer that makes the agent regression-testable) now reads as a single coherent contribution rather than two bolted-together papers, and the Introduction's four design commitments map cleanly onto the Results. The prior-art treatment is fair. Galaxy shared workflows and nf-core are credited explicitly as prior art for the template idea and differentiated precisely on the axis that matters (file-level parameter instantiation versus study-design roles resolved against user metadata with disclosure and refusal), and MetaboT is engaged seriously, including the correct observation that its 83.67 versus 8.16 percent figures are different metrics on different tasks and not numerically comparable. The honest-benchmark framing is a strength, not an undercut. The in-distribution caveat is attached to the F1 1.000 claim at every level (Abstract, Methods, Results, Discussion, Conclusion), the first-run defect history is disclosed with both readings stated, and the held-out protocol is specified. This candor raises trust in every other number the paper reports; the headline survives because the paper repositions the contribution as reliability engineering with a regression-suite outcome, which the evidence fully supports. Internal consistency is strong; I independently verified module counts (6, 23, 10, 20, 7 summing to 66), provenance counts (8 R-bridge, 22 native, 1 disclosed approximation, 35 re-implementations), the four-paper arithmetic (11 plus 19 plus 9 plus 10 equals 49 of 60), and all benchmark numbers against the frozen aggregate.json and cost.json. The main residual weaknesses are a Figure 1 that does not yet depict the two-pillar architecture the text sells, the absence of a public repository URL behind the word "open", a central quantitative claim that remains development-set bound with one model run once, and an unquantified entity-resolution cascade at the heart of pillar two.
+
+- Who would be interested
+Microbiome and metabolomics researchers who want to reuse a published analysis or a standard study-type workflow on their own data without writing code; bioinformatics platform developers weighing LLM planning behind deterministic guards; groups building biomedical analysis agents who need a template for regression-testable LLM components (freeze plans as fixtures, replay through the real executor, guard with deterministic layers); instructors running multi-tenant classroom deployments where zero-LLM planning and cost metering matter; and reviewers interested in honest-failure semantics as a design pattern for scientific agents.
+
+- Major strengths
+First, the reliability engineering framing is genuinely novel positioning for the bioinformatics-agent space; treating the LLM as a replaceable component behind deterministic guards, with frozen plan fixtures replayed through the real executor, converts the usual anecdotal agent demo into a regression-testable system, and the zero-LLM production result on the benchmark makes the design argument concrete. Second, the honesty discipline is exemplary for this genre; the development-set status of the benchmark, the direction-level (not value-level) nature of the four-paper reproduction, the disclosed approximation status of re-implemented modules, and the failure taxonomy (7 failed on missing columns, 4 cascade-skipped, none silent) are all stated by the authors before any reviewer could raise them. Third, the evidence packaging is unusually auditable; frozen JSONs for benchmark items, per-configuration raw outputs, aggregates with Wilson intervals, measured cost, null calibration, registry dumps, and a metering-log extract, all referenced to scripts that regenerate them. Fourth, the playbook versus dataset boundary matrix (Fig 3c) with positive and negative controls (auto-capture of the HMP2 diagnosis synonym, rejection of EMP and AGP metadata, correct non-capture of a timestamp as a time column) is exactly the kind of adversarial self-testing reviewers rarely see. Fifth, the null-calibration simulations (nominal type-I rates 0.049, 0.020, 0.043 with KS uniformity, 95.5 and 95.8 percent interval coverage) lift the new inferential modules above the usual planted-recovery-only standard.
+
+- Major Concerns [MC-1, MC-2, MC-3, MC-4]
+
+- Minor Comments [m-1 through m-14]
+
+- Assessment against target-journal criteria
+Significance. The gap addressed (Methods section to executable workflow on new data, plus study-type reuse) is real and well argued, and the reliability-engineering lesson generalizes beyond microbiome. Novelty. The combination is novel (paper-as-input, design-role playbooks, deterministic guards, benchmarked refusal behavior); no single comparator offers all of it, and Table 2 makes the comparison inspectable. Soundness. The claims I could check against frozen evidence all reproduce exactly (aggregate.json, cost.json, Table 1 counts, Fig 3 and Fig 4 panel values); residual soundness limits are the development-set benchmark (MC-3) and the unquantified entity-resolution cascade (MC-4), both self-disclosed. Validation rigor. Five-level validation with null calibration is above the bar for NAR Genomics and Bioinformatics and Briefings in Bioinformatics; it remains below Nature Methods, whose held-out and cross-model standards the manuscript itself names and does not yet meet. Reproducibility and availability. Frozen evidence artifacts all exist in the repository snapshot and are script-regenerable in principle, but the public URL, Docker DOI, and completed reference list are not yet in place (MC-2), so the "open" claim is presently unverifiable. Readability. The Introduction is accessible to non-specialists and the honest-failure narrative is easy to follow; the Abstract at 301 words is dense and possibly over limit, Methods occasionally drifts between two names for the guard machinery, and one Results section restates Methods. For Nature Methods I would not proceed at this stage. For NAR Genomics and Bioinformatics or Briefings in Bioinformatics this is a credible, competitive methods-and-platform submission after the fixes below.
+
+- Recommendation posture
+Major revision at NAR Genomics and Bioinformatics or Briefings in Bioinformatics, with a disposition toward acceptance once the four Major Concerns are addressed. MC-1 and MC-2 are mandatory before submission (final architecture figure carrying the two-pillar story; public repository with DOI). MC-3 does not require new science to publish at these venues since the claim is already correctly bounded, but any held-out increment would materially raise the ceiling, potentially toward Nature Methods on a second paper. MC-4 is the one item I would press hardest on, because entity resolution is the load-bearing guard of pillar two and is currently pinned by fixtures rather than quantified on messy real metadata. Do not weaken the honest-benchmark framing in revision; it is the paper's most persuasive property.
+
+Major Concern MC-1
+Concern ID. MC-1
+Severity. Major
+Blocking. No
+Axis. Presentation and positioning
+Claim pointer. Figure and table placeholders section, Figure 1 bullet promising "frontend DAG builder, FastAPI backend, Celery/Redis workers, registry-planner-executor-interpretation agent layer", plus the note that the three-workflow-paths overview is folded into Figure 1 at final assembly.
+Evidence pointer. /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/figures/numbered/fig1_paper2agent_architecture.svg shows only the paper2agent chain (Paper PDF, LLM methods analyst, plan over registry, confirmation, executor, report, feature-request pool) plus a registry-by-category bar chart (panel b).
+Concern. The rendered Figure 1 matches neither its own caption nor the paper's organizing structure. It depicts one acquisition path (paper2agent) rather than all three converging on the shared contract, and no figure anywhere depicts the reliability layer (entity resolution, one-shot repair, refusal finality), which is the second pillar and the paper's central novelty claim. The reliability layer appears in the figures only indirectly, as outcome numbers in Fig 4.
+Why it matters. For a platform paper whose stated contribution is a two-pillar architecture, the absence of any visual carrying that architecture forces every reader to assemble it from prose; a BIB or NAR reader skimming figures will see a paper2agent tool paper with a benchmark, underselling the contribution. The caption-versus-figure mismatch would also be flagged at proof stage.
+Resolution test. Regenerate Figure 1 (or add a panel) showing the three plan sources (natural-language planner, paper2agent, playbooks) feeding one shared normalization and reliability layer before the executor, and update the caption to describe what is actually drawn. The current pipeline schematic can remain as a sub-panel or supplementary figure.
+
+Major Concern MC-2
+Concern ID. MC-2
+Severity. Major
+Blocking. No
+Axis. Reproducibility and availability
+Claim pointer. Abstract, "We present Meta2bAnalyst, an open, agent-orchestrated web platform"; Declarations, "[repository URL to be added]" and "A Docker image snapshot will be archived on Zenodo upon acceptance."
+Evidence pointer. /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/ contains all referenced frozen artifacts (planner_benchmark, null_calibration.json, llm_usage_summary.json, module_registry_dump.json, module_service_map.json, fig3_validation_data.json), but no public URL is given anywhere in the manuscript. [not provided]
+Concern. The open-platform claim and the entire reproducibility story currently rest on artifacts the reader cannot reach. Both target journals treat a working code and data availability statement as a condition of publication, and reviewers are expected to be able to inspect at least the benchmark items and scripts.
+Why it matters. A reviewer or editor cannot verify any of the frozen-evidence claims independently; the paper's strongest property (auditable evidence) is inert until the repository is public, and an availability failure at this stage would undercut the reliability-engineering message disproportionately.
+Resolution test. Provide a public repository URL (with the frozen results and regeneration scripts) and a Zenodo DOI at or before submission, and complete the availability statement, including an explicit license, so the word "open" is checkable.
+
+Major Concern MC-3
+Concern ID. MC-3
+Severity. Major
+Blocking. No
+Axis. Validation rigor and significance
+Claim pointer. Abstract, "the production configuration answers every module item exactly (macro- and micro-F1 = 1.000) ... whereas a context-blind single-model baseline (glm-4.7) over-plans"; Methods, benchmark section, "the benchmark is therefore a development set, and a perfect score on it is an in-distribution result"; Discussion, held-out protocol specification.
+Evidence pointer. /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/planner_benchmark/aggregate.json confirms rule 1.000, production 1.000 (46 of 46 exact, Wilson 0.923 to 1.00), llm_only macro-F1 0.8735 and micro-F1 0.7481 (35 of 46 exact); cost.json confirms 50 calls, 123,107 tokens, single run.
+Concern. The only quantitative advantage claim for the reliability layer (1.000 versus 0.874) is computed on the set the rule engine was repaired against, with reference sets authored by the planner builders, one model family, and a single run with no variance estimate. The manuscript discloses every one of these limits and prescribes the correct held-out protocol, but executes none of it.
+Why it matters. The disclosure is commendable and sufficient for honest publication, but the strength of the headline claim, and any future ambition toward Nature Methods, hinge on even a small independent increment. As it stands, the benchmark functions as a regression suite, which the Conclusion itself concedes.
+Resolution test. Before submission, run any subset of the following and add one sentence of results; a disjoint held-out item set authored by a colleague not involved in planner development, a second model family through the multi-provider client (described as a key-and-run exercise), or at minimum repeat runs of the single-model arm to attach variance. If none is feasible, the current bounded framing is publishable at the target venues, but the title's word "benchmarked" must keep meaning development-set-benchmarked as the Abstract already states.
+
+Major Concern MC-4
+Concern ID. MC-4
+Severity. Major
+Blocking. No
+Axis. Validation rigor
+Claim pointer. Methods, reliability layer section, entity-resolution paragraph (five-tier cascade, fuzzy threshold 0.80, ambiguity margin 0.03, typed correction records); Methods, benchmark section, "the fabricated session contexts contain file names and omics availability but no metadata columns, so the benchmark exercises module-set selection and data-availability refusal, not column-level entity resolution"; Discussion, "a dedicated adversarial evaluation over perturbed metadata schemas ... has not yet been run."
+Evidence pointer. Behavior is pinned only by fixtures and correction-log tests per the manuscript; no adversarial resolution-accuracy artifact exists among the frozen results. [not provided]
+Concern. The component the paper positions as the heart of pillar two (resolving paper vocabulary against real metadata without ever silently retargeting the scientific question) has no quantified accuracy or mis-resolution rate on realistic messy schemas. The guard's failure mode, a wrong-but-confident column snap, is precisely the silent-wrong-variable failure the Introduction mobilizes against.
+Why it matters. The 0.80 threshold and 0.03 margin are load-bearing safety parameters justified currently by the word "conservatively". The playbook boundary matrix tests rejection behavior, not mis-resolution behavior; a reader has no number for how often the cascade resolves to the wrong column on adversarial input.
+Resolution test. Run a perturbed-schema evaluation over the six curated collections (systematic column renames, near-duplicate names, type flips), reporting resolution accuracy and mis-resolution rate with threshold sensitivity, and freeze it as results evidence; even a modest grid on two datasets would convert this from asserted to measured.
+
+Minor Comment m-1
+Concern ID. m-1
+Severity. Minor
+Axis. Internal consistency
+Affected element. Introduction, validation paragraph
+Evidence pointer. Introduction states "685 automated backend tests"; Methods, evaluation design states "687 automated backend tests in total, of which 685 pass".
+Issue. The two counts are quoted inconsistently between sections.
+Required correction. Use one phrasing throughout, e.g. 687 tests of which 685 pass, one environment-dependent failure, one skip.
+
+Minor Comment m-2
+Concern ID. m-2
+Severity. Minor
+Axis. Readability and presentation
+Affected element. Abstract
+Evidence pointer. Abstract is 301 words by direct count.
+Issue. The Abstract is at the upper bound of typical limits for the target journals and carries implementation-grade detail (123,107 tokens, 95 to 96 percent coverage) that non-specialist readers do not need up front.
+Required correction. Verify each journal's abstract limit and trim toward it; move token totals and coverage figures to Results, keeping the in-distribution qualifier attached to the F1 claim.
+
+Minor Comment m-3
+Concern ID. m-3
+Severity. Minor
+Axis. Positioning
+Affected element. Title
+Evidence pointer. Title reads "turning papers and study designs into executable multi-omics workflows with a benchmarked reliability layer" (15 words); Discussion boundary statement limits current coverage to microbiome and metabolome layers.
+Issue. "multi-omics" without qualifier modestly overstates scope relative to the acknowledged proteomics and host-transcriptome gap.
+Required correction. Either qualify (e.g. microbiome-metabolome multi-omics) or accept the term with the Discussion boundary standing as the qualifier; also confirm the title fits each journal's length guidance.
+
+Minor Comment m-4
+Concern ID. m-4
+Severity. Minor
+Axis. Presentation
+Affected element. Figures 1 to 4
+Evidence pointer. SVG text elements in /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/figures/numbered/ use 6 to 7 px type at roughly 527 pt canvas width (fig1 panel labels and box text at 6 px).
+Issue. At journal column width the labels will fall below minimum legible size.
+Required correction. Regenerate with larger base font sizes sized for the final print dimensions.
+
+Minor Comment m-5
+Concern ID. m-5
+Severity. Minor
+Axis. Evidence freeze
+Affected element. Results, benchmark first-run history
+Evidence pointer. First-run figures (F1 0.709, 25 of 47 exact, eight defect classes) appear only as narrative; /Users/macstudio/Downloads/meta2banalyst/meta2banalyst-paper/results/planner_benchmark/aggregate.json contains final-state results only. [not provided]
+Issue. The pre-fix run is not regenerable (the pre-fix planner no longer exists) and its raw outputs are not in the frozen evidence set, yet it carries argumentative weight as proof the benchmark exposed real defects.
+Required correction. Add the pre-fix per-item outputs and aggregates to the frozen evidence directory if they were retained, or state explicitly that the pre-fix state is preserved only in the git history.
+
+Minor Comment m-6
+Concern ID. m-6
+Severity. Minor
+Axis. Referencing
+Affected element. Introduction, third paragraph
+Evidence pointer. Sentence "early bioinformatics agents have shown that LLMs can plan tool use" carries no citation; the only concrete comparator cited is MetaboT.
+Issue. An uncited existence claim weakens the prior-art grounding of the agent-reliability argument.
+Required correction. Add two or three concrete citations of published bioinformatics LLM agents, or delete the sentence and let MetaboT carry the point.
+
+Minor Comment m-7
+Concern ID. m-7
+Severity. Minor
+Axis. Completeness
+Affected element. Key references section
+Evidence pointer. The list ends with a bracketed [TO ADD] block covering mixOmics, MOFA2, mmvec, ANCOM-BC, ALDEx2, Songbird, SPIEC-EASI, FEAST, ComBat-seq, and compositional-data references, all of which correspond to Table 1 modules.
+Issue. The reference list is incomplete and self-declared non-exhaustive.
+Required correction. Complete the reference list before submission; every method named in Table 1 must be citable from the manuscript.
+
+Minor Comment m-8
+Concern ID. m-8
+Severity. Minor
+Axis. Submission readiness
+Affected element. Front and back matter
+Evidence pointer. No graphical abstract, cover letter, or supplementary-information package exists in the manuscript tree; affiliations and funding are bracketed placeholders. [not provided]
+Issue. The target journals expect these elements, and much of the frozen-evidence material (benchmark items, per-item outputs, null-calibration tables, boundary matrix details) is SI-shaped content currently living only in the repository.
+Required correction. Prepare a graphical abstract (the two-pillar diagram from MC-1 is the natural source), a cover letter, a formatted SI package for the evidence artifacts, and complete the affiliation and funding statements.
+
+Minor Comment m-9
+Concern ID. m-9
+Severity. Minor
+Axis. Fairness of external claims
+Affected element. Table 2, MetaboT column
+Evidence pointer. Table 2 quotes MetaboT figures (83.67 versus 8.16 percent; roughly 22,240 tokens and $0.06 per question); the Discussion carefully notes the percentages are different metrics on different tasks and not comparable. [not assessable from provided evidence]
+Issue. The table presents the two benchmark rows adjacently without the non-comparability caveat that the Discussion carries, and the external cost figures cannot be checked from the provided materials.
+Required correction. Add a table footnote carrying the Discussion's non-comparability note and verify the MetaboT numbers against the cited paper at proof stage.
+
+Minor Comment m-10
+Concern ID. m-10
+Severity. Minor
+Axis. Over-claim wording
+Affected element. Results heading for the benchmark section
+Evidence pointer. The section heading beginning "The reliability layer makes production planning match" continues with an emphatic beat-and construction.
+Issue. Rhetorical escalation sits awkwardly next to the same section's careful development-set disclosure.
+Required correction. Neutralize the heading (e.g. production planning versus a context-blind single model on the benchmark) so tone matches the caveat discipline elsewhere.
+
+Minor Comment m-11
+Concern ID. m-11
+Severity. Minor
+Axis. Readability
+Affected element. Results, section on the normalization layer
+Evidence pointer. The section states the fixtures preserve source vocabulary and that replay without the layer reproduces historical failures, which the Methods paper2agent stage 3 and evaluation design already establish.
+Issue. The section is largely restatement and adds one paragraph of length between the playbook results and the benchmark, the two load-bearing results.
+Required correction. Compress to two or three sentences or fold into the preceding sections, keeping the isolation argument (layer, not wording, determines executability).
+
+Minor Comment m-12
+Concern ID. m-12
+Severity. Minor
+Axis. Editorial
+Affected element. Manuscript top matter and Figure 1 placeholder
+Evidence pointer. The Chinese scaffolding blockquote and an inline Chinese production note inside the Figure 1 placeholder are marked for pre-submission deletion.
+Issue. Internal scaffolding remains embedded in the submission draft.
+Required correction. Delete all scaffolding before submission, as already planned.
+
+Minor Comment m-13
+Concern ID. m-13
+Severity. Minor
+Axis. Precision of claims
+Affected element. Abstract, four-paper sentence
+Evidence pointer. Abstract states all 11 non-executed steps "failed honestly ... each with its cause disclosed"; Results precisely splits these into 7 direct failures and 4 cascade-skipped dependents.
+Issue. The Abstract compression conflates direct failures with cascade skips, a distinction the paper elsewhere treats as definitional to honest-failure semantics.
+Required correction. Rephrase to "failed or were cascade-skipped on study-specific metadata absent from the test data, every one with its cause disclosed".
+
+Minor Comment m-14
+Concern ID. m-14
+Severity. Minor
+Axis. Evidence pointer
+Affected element. Discussion, first paragraph
+Evidence pointer. Claim that the same PDF yielded 17- and 18-step plans on different runs has no pointer into the frozen artifacts. [not provided]
+Issue. A quantitative non-determinism claim used to motivate fixture freezing is not traceable to evidence.
+Required correction. Point to the specific plan log or fixture pair in the repository, or soften to a qualitative statement.
+
+Unsupported or not-assessable items. Public repository URL and Docker DOI (absent); MetaboT external figures (83.67 versus 8.16 percent, roughly 22,240 tokens, $0.06 per question); the 17- versus 18-step plan non-determinism claim; pre-fix first-run benchmark aggregates and per-item outputs; the 685 of 687 test outcomes and all test-suite counts; null-calibration numbers and llm_usage_summary token figures (files exist in the snapshot but their contents were outside this review's verified anchors).
+```
