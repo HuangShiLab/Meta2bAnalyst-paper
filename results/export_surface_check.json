@@ -1,0 +1,53 @@
+{
+ "_meta": "Export-surface live check (2026-12-13, backend container): data formats via export_data, figure rasterization via export_plot (kaleido -> Playwright chromium headless-shell bundled in the image), comprehensive PDF report with multi-figure embedding via generate_comprehensive_report (plots-dict path).",
+ "checks": {
+  "data_csv": {
+   "ok": true,
+   "bytes": 25
+  },
+  "data_tsv": {
+   "ok": true,
+   "bytes": 25
+  },
+  "data_xlsx": {
+   "ok": true,
+   "bytes": 4899
+  },
+  "data_json": {
+   "ok": true,
+   "bytes": 98
+  },
+  "data_biom": {
+   "ok": true,
+   "bytes": 529
+  },
+  "plot_png": {
+   "ok": true,
+   "bytes": 137996
+  },
+  "plot_svg": {
+   "ok": true,
+   "bytes": 7572
+  },
+  "plot_pdf": {
+   "ok": true,
+   "bytes": 5513
+  },
+  "plot_html": {
+   "ok": true,
+   "bytes": 7399
+  },
+  "plot_json": {
+   "ok": true,
+   "note": "copies stored result JSON"
+  },
+  "report_pdf": {
+   "ok": true,
+   "bytes": 52634,
+   "pages": 6,
+   "embedded_images": 2
+  }
+ },
+ "n_ok": 11,
+ "n_total": 11
+}

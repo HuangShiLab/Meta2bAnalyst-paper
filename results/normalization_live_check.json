@@ -1,0 +1,139 @@
+{
+ "_meta": "Normalization live check (2026-12-13, backend container): all 11 methods (6 microbiome, 5 metabolome) on synthetic tables through the production run_normalization entry point; the service returns a dict wrapper, recorded per method.",
+ "n_ok": 11,
+ "n_total": 11,
+ "methods": {
+  "microbiome_tss": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "microbiome_css": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "microbiome_clr": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "microbiome_ilr": {
+   "ok": true,
+   "shape": [
+    7,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "microbiome_tmm": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "microbiome_rarefaction": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "metabolome_zscore": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "metabolome_pareto": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "metabolome_quantile": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "metabolome_sum": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  },
+  "metabolome_log1p": {
+   "ok": true,
+   "shape": [
+    8,
+    12
+   ],
+   "wrapper_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ]
+  }
+ }
+}
