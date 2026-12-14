@@ -1,0 +1,1362 @@
+{
+ "papers": [
+  {
+   "paper": "huang2021_mbio",
+   "plan_steps_analysis": 9,
+   "analyses_in_methods": 19,
+   "planned_same": 2,
+   "planned_different_or_partial": 5,
+   "not_planned": 12,
+   "other_verdict": 0,
+   "unmatched_steps": [
+    "step5_random_forest",
+    "step8_procrustes",
+    "step10_functional_prediction"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "analysis": "16S raw-read preprocessing (QIIME 1.9.1 pipeline)",
+     "quote": "raw sequences were pre-processed following the standard QIIME (v.1.9.1) pipeline (37)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan starts from processed tables; no read-level processing step or module."
+    },
+    {
+     "n": 2,
+     "analysis": "OTU clustering at 97% similarity against OralCore database",
+     "quote": "Clustering of OTUs was conducted at the 97% similarity level using the OralCore database (38)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No clustering or reference-database assignment step in plan."
+    },
+    {
+     "n": 3,
+     "analysis": "Genus-level agglomeration of taxonomically assigned sequences",
+     "quote": "Taxonomically assigned sequences were further agglomerated at the genus level for structural comparison of microbiomes.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Steps 6 and 10 request genus level as a parameter, but no step performs the agglomeration."
+    },
+    {
+     "n": 4,
+     "analysis": "Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM)",
+     "quote": "Tracefinder (Thermo, USA) was applied for metabolite identification and peak integration. The peaks were manually checked for the analysis.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Vendor peak processing and annotation; no spectra-processing step in plan."
+    },
+    {
+     "n": 5,
+     "analysis": "Pooled QC samples for system stability (targeted and untargeted batches)",
+     "quote": "Pooled QC samples were inserted in the batch to ensure system stability.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Stated twice, for targeted and untargeted batches; plan has no analytical QC step."
+    },
+    {
+     "n": 6,
+     "analysis": "Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence",
+     "quote": "Tracefinder (Thermo, USA) was used for metabolite identification based on MS/MS fragment matching. LS score was applied to confirm the confidence of metabolite identification.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "In-house MS/MS database, LS score above 30 for confident annotation; not in plan."
+    },
+    {
+     "n": 7,
+     "analysis": "Missing-value imputation (half of minimum value)",
+     "quote": "The missing values were replaced with half of the minimum values in all the samples.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Step 1 only detects missing values; imputation module is unused."
+    },
+    {
+     "n": 8,
+     "analysis": "Peak-area normalization relative to mean total area per sample",
+     "quote": "Peak areas were normalized relative to the mean of the total area of a sample.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Steps 3 and 7 apply log/Pareto/log1p only; no total-area normalization step."
+    },
+    {
+     "n": 9,
+     "analysis": "Cytokine concentration from five-parameter standard-curve fit (xPONENT)",
+     "quote": "Cytokine concentrations were calculated by xPONENT build 4.2.1441.0 (Luminex Corp.) using a five-parameter fit algorithm.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Assay readout processing (also cubic spline beyond LOD); outside plan scope."
+    },
+    {
+     "n": 10,
+     "analysis": "PCoA of plaque microbiome",
+     "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package.",
+     "plan": "step2_microbiome_pcoa",
+     "verdict": "planned, partial",
+     "note": "Bray-Curtis only, one metric of the stated range; grouped by timepoint, colored by bleeding."
+    },
+    {
+     "n": 11,
+     "analysis": "PCoA of plaque metabolome",
+     "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package.",
+     "plan": "step3_metabolome_pca",
+     "verdict": "planned, different",
+     "note": "PCA with log transformation and Pareto scaling instead of distance-based PCoA."
+    },
+    {
+     "n": 12,
+     "analysis": "PERMANOVA variance explained, plaque microbiome (each variable fitted independently)",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "plan": "step4_permanova",
+     "verdict": "planned, different",
+     "note": "One joint four-term Bray-Curtis model with subject-stratified permutations, not independent single-variable R2."
+    },
+    {
+     "n": 13,
+     "analysis": "PERMANOVA variance explained, plaque metabolome (each variable fitted independently)",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Step 4 is a single Bray-Curtis PERMANOVA wired to the microbiome ordination; no metabolome run."
+    },
+    {
+     "n": 14,
+     "analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No cytokine PERMANOVA; cytokines appear only as random-forest block in step 5."
+    },
+    {
+     "n": 15,
+     "analysis": "CLR transformation of microbial taxonomic profiles",
+     "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles",
+     "plan": "step6_microbiome_marker",
+     "verdict": "planned, same",
+     "note": "Step 6 applies CLR before differential abundance testing."
+    },
+    {
+     "n": 16,
+     "analysis": "Differential abundance of microbial taxa between time points or groups",
+     "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions",
+     "plan": "step6_microbiome_marker",
+     "verdict": "planned, same",
+     "note": "Genus-level CLR abundances, Mann-Whitney versus Day 0, Bonferroni, as in Results."
+    },
+    {
+     "n": 17,
+     "analysis": "Differential abundance of plaque metabolites between time points or groups",
+     "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions",
+     "plan": "step7_metabolome_marker",
+     "verdict": "planned, different",
+     "note": "Welch t-test with FDR and log1p; paper reports Bonferroni-corrected significance for metabolites."
+    },
+    {
+     "n": 18,
+     "analysis": "Differential abundance of salivary cytokines between time points or groups",
+     "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Cytokines versus Day 0 (Fig. 2d) have no marker step in plan."
+    },
+    {
+     "n": 19,
+     "analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+     "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05).",
+     "plan": "step9_cross_correlation",
+     "verdict": "planned, partial",
+     "note": "Method and thresholds match; only genus-metabolite edges, no metabolite-metabolite or cytokine edges."
+    }
+   ]
+  },
+  {
+   "paper": "lloydprice2019_ibd",
+   "plan_steps_analysis": 17,
+   "analyses_in_methods": 49,
+   "planned_same": 2,
+   "planned_different_or_partial": 6,
+   "not_planned": 41,
+   "other_verdict": 0,
+   "unmatched_steps": [
+    "step6_alpha",
+    "step8_mbx_pca",
+    "step9_mbx_alpha",
+    "step13_rf",
+    "step14_sparcc",
+    "step18_mofa"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "analysis": "Metagenome read demultiplexing and BAM/FASTQ generation (Picard)",
+     "quote": "Post-sequencing de-multiplexing and generation of BAM and FASTQ files were generated using the Picard suite",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-read processing with Picard; no demultiplexing step in plan."
+    },
+    {
+     "n": 2,
+     "analysis": "Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk)",
+     "quote": "Demultiplexed reads were further processed by trimming off barcodes, semi-random primer sequences, and Illumina adapters.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-read processing of virome data; no virome or read-processing step in plan."
+    },
+    {
+     "n": 3,
+     "analysis": "Putative viral genome assembly (clustering/mapping assembly)",
+     "quote": "the viral analysis pipeline uses a clustering algorithm creates putative viral genomes using a mapping assembly strategy",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Mapping assembly with nucleotide and translated alignments; no virome analysis in plan."
+    },
+    {
+     "n": 4,
+     "analysis": "Viral taxonomy assignment",
+     "quote": "Viral taxonomies were assigned using a scoring system that incorporates nucleotide and translated nucleotide alignment results in a per-base fashion",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Taxonomy assignment with per-base alignment scoring; no virome analysis in plan."
+    },
+    {
+     "n": 5,
+     "analysis": "LC–MS peak processing (Progenesis QI)",
+     "quote": "processed using Progenesis QIsoftware (v 2.0, Nonlinear Dynamics) to detect and de-isotope peaks, perform chromatographic retention time alignment, and integrate peak areas",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-spectra processing: peak detection, de-isotoping, alignment, integration; no such step in plan."
+    },
+    {
+     "n": 6,
+     "analysis": "Metabolite identification by retention time and mass matching",
+     "quote": "Identification of nontargeted metabolite LC–MS peaks was conducted by: i) matching measured retention times and masses to mixtures of reference metabolites",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Annotation against reference mixtures and an internal database; no annotation step in plan."
+    },
+    {
+     "n": 7,
+     "analysis": "Metabolite temporal drift normalisation with pooled reference samples",
+     "quote": "Temporal drift was monitored and normalized with the intensities of features measured in the pooled reference samples.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Pooled-reference drift correction; step3 z-scores metabolite features, which is not drift correction."
+    },
+    {
+     "n": 8,
+     "analysis": "Peptide identification and protein roll-up (MSGF+, target–decoy FDR)",
+     "quote": "Mass spectra from the resulting analyses were evaluated using the MSGF+ software59 v10072 using the HMP 1 gut reference genomes",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Search against HMP reference genomes, protein FDR 1%, one unique peptide; no proteomics in plan."
+    },
+    {
+     "n": 9,
+     "analysis": "16S read demultiplexing and pair merging (USEARCH)",
+     "quote": "Read pairs were demultiplexed and merged using USEARCH v7.0.109064",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-read processing with USEARCH; no 16S data in plan."
+    },
+    {
+     "n": 10,
+     "analysis": "16S OTU clustering at 97% similarity (UPARSE)",
+     "quote": "Sequences were clustered into OTUs at a similarity threshold of 97% using the UPARSE algorithm65",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "OTU clustering; no 16S or OTU step in plan."
+    },
+    {
+     "n": 11,
+     "analysis": "OTU taxonomy assignment (SILVA V4 subset)",
+     "quote": "OTUs were subsequently mapped to a subset of the SILVA database66 containing only sequences from the V4 region of the 16S rRNA gene to determine taxonomies.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Taxonomic assignment to SILVA V4; no 16S annotation step in plan."
+    },
+    {
+     "n": 12,
+     "analysis": "Taxonomic profiles by mapping reads to OTUs",
+     "quote": "Abundances were then recovered by mapping the demultiplexed reads to the UPARSE OTUs, producing the final taxonomic profiles.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Abundance recovery by read mapping; no 16S profiling step in plan."
+    },
+    {
+     "n": 13,
+     "analysis": "16S sample QC filter (at least 1,000 mapped reads)",
+     "quote": "The 150 samples with ≥1,000 mapped reads were used in downstream analyses.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Read-depth filter; plan's validation step is scaffolding (format, dimensions, missing values)."
+    },
+    {
+     "n": 14,
+     "analysis": "Host RNA-seq demultiplexing and lane aggregation (Picard pipeline)",
+     "quote": "Data were organized using the Broad Institute Picard Pipeline which includes de-multiplexing and lane aggregation.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-read processing; no host transcriptome in plan."
+    },
+    {
+     "n": 15,
+     "analysis": "Exome read alignment and pre-processing (Picard/GATK pipeline)",
+     "quote": "Output from Illumina software was processed by the Picard pipeline to yield BAM files containing calibrated, aligned reads.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Read mapping, alignment and cleanup; no genetic data in plan."
+    },
+    {
+     "n": 16,
+     "analysis": "Per-sample variant calling and joint genotyping (GATK)",
+     "quote": "variant discovery (including per-sample variant calling and joint genotyping)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Variant discovery; no genetic data in plan."
+    },
+    {
+     "n": 17,
+     "analysis": "Variant filtering to callset (GATK)",
+     "quote": "variant filtering to produce callset ready for downstream genetic analysis, using Genome Analysis Toolkit (GATK)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Variant filtering; no genetic data in plan."
+    },
+    {
+     "n": 18,
+     "analysis": "RRBS alignment and QC metrics (Picard)",
+     "quote": "Samples were analysed with Picard 2.9.4 using default parameters, resulting in a mean alignment rate to the human genome hg19 of 95.1%.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Alignment to hg19 plus CpG coverage and bisulfite conversion QC; no methylation data in plan."
+    },
+    {
+     "n": 19,
+     "analysis": "MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts)",
+     "quote": "sequencing reads from each sample in a pool were demultiplexed based on their associated barcode sequence using custom scripts",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Raw-read processing, up to one barcode mismatch, terminal-G trimming; no demultiplexing step in plan."
+    },
+    {
+     "n": 20,
+     "analysis": "Human-read filtering (KneadData)",
+     "quote": "reads mapping to the human genome were first filtered out using KneadData 0.7.0",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Removal of human reads; no such filtering step in plan."
+    },
+    {
+     "n": 21,
+     "analysis": "Taxonomic profiling (MetaPhlAn2)",
+     "quote": "Taxonomic profiles of shotgun metagenomes were generated using MetaPhlAn272 v2.6.0",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Taxonomic profiling upstream of the plan; plan has no profiling step."
+    },
+    {
+     "n": 22,
+     "analysis": "Functional profiling (HUMAnN2)",
+     "quote": "Functional profiling was performed by HUMAnN273 v0.11.0",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Gene-family profiles stratified by species, summarised to EC/KO; no functional profiling step in plan."
+    },
+    {
+     "n": 23,
+     "analysis": "MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance)",
+     "quote": "only samples (metagenomes and metatranscriptomes) with at least 1 million reads (after human filtering) and at least one non-zero microbial abundance detected by MetaPhlAn2 were used",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Read-depth and detection filter; plan's validation step is scaffolding (format, dimensions, missing values)."
+    },
+    {
+     "n": 24,
+     "analysis": "Principal coordinates analysis (cmdscale)",
+     "quote": "Principal coordinates plots were generated with the cmdscale function in the R package stats.",
+     "plan": "step5_pcoa",
+     "verdict": "planned, same",
+     "note": "Distance and grouping not stated in Methods; plan uses Bray–Curtis PCoA, consistent with the paper's dissimilarity."
+    },
+    {
+     "n": 25,
+     "analysis": "Species-level functional summaries and transcription ratios",
+     "quote": "Functional profiles per clade (typically species) were further quantified by summing the total sum-normalized stratified abundance attributed to each organism",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Sum-normalised per-species abundances and MTX/MGX expression ratios; not in plan."
+    },
+    {
+     "n": 26,
+     "analysis": "Metaproteomic gene family profiles (peptides to UniRef90 via Diamond)",
+     "quote": "Gene family profiles were generated from metaproteomic peptides using UniRef90 identifiers by mapping peptide sequences to the Diamond-annotated reference in HUMAnN2 v0.11.0",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Peptides mapped to UniRef90 at minimum 90% identity; no proteomics in plan."
+    },
+    {
+     "n": 27,
+     "analysis": "Normalisation of profiles before dissimilarity calculation",
+     "quote": "Profiles were first normalized before calculation of dissimilarities.",
+     "plan": "step2_norm_microbiome",
+     "verdict": "planned, same",
+     "note": "Method not stated in Methods; plan applies TSS to microbiome before dissimilarity-based steps."
+    },
+    {
+     "n": 28,
+     "analysis": "Dietary distance matrix (ordinal intake frequencies, Manhattan distance)",
+     "quote": "Dietary distance matrices were calculated by ordering the dietary intake frequencies from less to more frequent, assigning integers to these levels, and calculating the Manhattan distance.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Distance matrix from questionnaire metadata; not in plan."
+    },
+    {
+     "n": 29,
+     "analysis": "Mantel tests of covariation between measurement types (inter-individual and within-subject)",
+     "quote": "Quantifications of covariation between measurement types in Fig. 1e were done using Mantel tests.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Subject-averaged or within-subject distances with restricted permutations; catalogue has mantel_test but plan omits it."
+    },
+    {
+     "n": 30,
+     "analysis": "PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis)",
+     "quote": "Quantifications of variance explained in Fig. 1f were calculated using PERMANOVA with the adonis function in the R package Vegan",
+     "plan": "step7_permanova_mb",
+     "verdict": "planned, partial",
+     "note": "Bray–Curtis matches; plan tests diagnosis only, no KO-level profiles, other covariates, Subject/All rows or permutation schemes; step10 uses Euclidean."
+    },
+    {
+     "n": 31,
+     "analysis": "Differential abundance by per-feature linear mixed-effects model",
+     "quote": "Transformed abundances were then fit with the following per-feature linear mixed-effects model",
+     "plan": "step11_maaslin",
+     "verdict": "planned, different",
+     "note": "MaAsLin3 with CLR and diagnosis only; no nested dysbiosis, antibiotic, age or site effects, FDR 0.25; step12 uses Welch t-test for metabolites."
+    },
+    {
+     "n": 32,
+     "analysis": "Viral presence/absence differential testing (logistic random-effects model)",
+     "quote": "except for viruses, where a logistic random effects model was considered with the glmer function from the lmer R package",
+     "plan": "step11_maaslin",
+     "verdict": "planned, different",
+     "note": "MaAsLin3 prevalence family is a logistic presence/absence model, but with diagnosis only; no dysbiosis, antibiotic or age terms."
+    },
+    {
+     "n": 33,
+     "analysis": "Differential host gene expression (edgeR glmQLFit)",
+     "quote": "Differentially expressed human genes between disease groups were quantified using a quasi-likelihood negative binomial generalized log-linear model (glmQLFit)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Negative-binomial quasi-likelihood model per intestinal section, FDR 0.05, 1.5 log-fold; no host transcriptome in plan."
+    },
+    {
+     "n": 34,
+     "analysis": "KEGG enrichment of differentially expressed host genes (hypergeometric test)",
+     "quote": "Gene enrichment analysis was performed on differentially expressed genes against the KEGG database82 using a one-sided hypergeometric test in the package limma83.",
+     "plan": "step15_kegg",
+     "verdict": "planned, different",
+     "note": "Plan enriches microbial features from MaAsLin against KEGG, not differentially expressed host genes; hypergeometric test not specified."
+    },
+    {
+     "n": 35,
+     "analysis": "Partial Spearman association of host gene expression with biopsy taxa",
+     "quote": "Associations between host gene expression and biopsy taxonomic profiles were assessed using partial Spearman correlation, accounting for BMI, age at consent, sex and diagnosis.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Adjusted for BMI, age, sex, diagnosis per biopsy location; step16 is unadjusted genera–metabolites Spearman without host genes."
+    },
+    {
+     "n": 36,
+     "analysis": "Linkage-disequilibrium pruning of SNPs (PLINK)",
+     "quote": "Pruning was first performed in HMP2 using the –indep-pairwise 1500 150 0.1 command in PLINK85",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "indep-pairwise 1500 150 0.1 pruning; no genetic data in plan."
+    },
+    {
+     "n": 37,
+     "analysis": "Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK)",
+     "quote": "we performed genome-wide estimation of identity-by-descent allele sharing on the combined data set using the –genome function in PLINK",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "MDS plot of two PCs; 20 PCs used as association covariates; not in plan."
+    },
+    {
+     "n": 38,
+     "analysis": "SNP–taxon association linear mixed-effects model",
+     "quote": "We used the following linear mixed effect model with the SNP as a predictor variable, coded with an additive genetic model",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Additive SNP effect with covariates and subject random effect; step11 models diagnosis, not genotypes."
+    },
+    {
+     "n": 39,
+     "analysis": "LCT SNP association with dairy intake (mixed-effects model)",
+     "quote": "Associations between the rs1042712 SNP of the LCT locus89 and self-reported milk intake from dietary recall forms were tested using the same mixed effect model.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Same mixed model with coded dairy intake; not in plan."
+    },
+    {
+     "n": 40,
+     "analysis": "Weighted kernel density ridgeline plots of differentially abundant features",
+     "quote": "the bandwidth for kernel density estimation was selected independently for the portion of each feature above the detection limit",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Sheather–Jones bandwidth, inverse per-subject sample weighting; step17 volcano plot is a different display, not density estimation."
+    },
+    {
+     "n": 41,
+     "analysis": "Dysbiosis score and classification (median Bray–Curtis to non-IBD reference)",
+     "quote": "The dysbiosis score of a given sample was then defined as the median Bray–Curtis dissimilarity to this reference sample set, excluding samples that came from the same subject",
+     "plan": "step4_outlier",
+     "verdict": "planned, different",
+     "note": "Plan: Aitchison-distance outlier detection by diagnosis; no median Bray–Curtis score, non-IBD week-20 reference or 90th-percentile threshold."
+    },
+    {
+     "n": 42,
+     "analysis": "Metabolomic dysbiosis score and concordance with metagenomic dysbiosis",
+     "quote": "we defined a metabolomic dysbiosis score as the median Bray–Curtis dissimilarity of one metabolomic profile to the non-IBD metabolomic profiles (after the 20th week)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Fisher's exact test on temporally matched samples; not in plan."
+    },
+    {
+     "n": 43,
+     "analysis": "Sensitivity of dysbiosis classification to reference set (HMP1-II)",
+     "quote": "we also performed the dysbiosis classification using the HMP1-II stool samples10 as the reference sample set instead of the non-IBD samples",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Spearman and Fisher's exact concordance with HMP1-II reference; not in plan."
+    },
+    {
+     "n": 44,
+     "analysis": "Censored maximum-likelihood estimates of dysbiosis durations and intervals",
+     "quote": "Estimates of the durations of and time between dysbioses were then obtained from a censored maximum likelihood estimator for the mean of an exponential distribution.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Exponential mean estimated with censoring; not in plan."
+    },
+    {
+     "n": 45,
+     "analysis": "Dysbiosis versus disease location in CD (logistic random-effects regression)",
+     "quote": "an F-test of no significance was used with a Kenward–Roger approximation of degrees of freedom91 in a logistic random effects regression that models dysbiosis as the binary outcome",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Kenward–Roger F-test, glmer, CD only; step11 models features by diagnosis, not dysbiosis by disease location."
+    },
+    {
+     "n": 46,
+     "analysis": "Power-law fits of Bray–Curtis dissimilarity versus time lag",
+     "quote": "were performed by fitting a power-law curve with free intercept by least-squares using the neldermead function from the R package nloptr",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Least-squares fit with nloptr, F-tests against flat line and between disease groups; not in plan."
+    },
+    {
+     "n": 47,
+     "analysis": "Microbiome and metabolome shift detection by kernel density thresholds",
+     "quote": "kernel density estimates were generated for the distribution of Bray–Curtis dissimilarities between profiles from different individuals without IBD",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Time-dependent (microbiome) and single (metabolome) Bray–Curtis thresholds from non-IBD distributions; not in plan."
+    },
+    {
+     "n": 48,
+     "analysis": "Lenient cross-measurement temporal sample matching",
+     "quote": "For a given set of measurement types to be matched for a particular subject, find the first time window in which all measurement types have at least one produced sample.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Window-based greedy matching with two- or four-week leniency; not in plan."
+    },
+    {
+     "n": 49,
+     "analysis": "Cross-measurement association testing (covariate residualisation, HAllA Spearman)",
+     "quote": "Spearman associations using HAllA 0.8.17 (hierarchical all-against-all association testing",
+     "plan": "step16_crosscorr",
+     "verdict": "planned, partial",
+     "note": "Genera–metabolite Spearman only; no covariate residualisation, HAllA, adjusted/unadjusted models or other data types."
+    }
+   ]
+  },
+  {
+   "paper": "zhou2019_prediabetes",
+   "plan_steps_analysis": 11,
+   "analyses_in_methods": 40,
+   "planned_same": 0,
+   "planned_different_or_partial": 13,
+   "not_planned": 27,
+   "other_verdict": 0,
+   "unmatched_steps": [
+    "step5_mb_alpha",
+    "step6_mb_permanova"
+   ],
+   "items": [
+    {
+     "n": 1,
+     "analysis": "Exome variant calling",
+     "quote": "Variant calling was performed using an in-house developed automated pipeline52.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Personalis ACE exome; in-house pipeline; variants used to personalise RNA-seq alignment."
+    },
+    {
+     "n": 2,
+     "analysis": "RNA-seq alignment and quantification",
+     "quote": "The TopHat package53 was used to align the reads to the hg19 reference genome",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "TopHat to hg19 and personal exome, HTSeq and DESeq2 for transcript assembly and expression quantification."
+    },
+    {
+     "n": 3,
+     "analysis": "16S read processing and quality control",
+     "quote": "Reads were further processed by removing sequences with low quality (average qual <35) and ambiguous bases (Ns). Chimeric amplicons were removed using UChime",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "One primer mismatch, zero barcode mismatches for read assignment; primers and barcodes removed; UChime chimera removal in QIIME."
+    },
+    {
+     "n": 4,
+     "analysis": "16S OTU picking and taxonomic assignment",
+     "quote": "amplicon sequences were clustered and operational taxonomic units (OTU) picked by Usearch against GreenGenes database",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Usearch OTU clustering against GreenGenes (May 2013), RDP-classifier taxonomy, all in QIIME with custom scripts."
+    },
+    {
+     "n": 5,
+     "analysis": "mWGS read processing",
+     "quote": "Downstream processing of the mWGS reads included a) identification and masking of human reads",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "BMTagger human-read masking, duplicate removal, quality trimming, PRINSEQ low-complexity screening; reads under 60 bp removed."
+    },
+    {
+     "n": 6,
+     "analysis": "Transcriptome low-count gene filtering",
+     "quote": "For data preprocessing, we first removed genes with average read counts over all samples smaller than 0.5.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Genes below 0.5 mean reads and samples below 0.5 removed; genes below 1 dropped for variance and correlation analyses."
+    },
+    {
+     "n": 7,
+     "analysis": "xCell PBMC cell-type deconvolution",
+     "quote": "We also used the xCell algorithm56 to deconvolute PBMC cell types based on RNA-seq data",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "xCell abundance scores (rnaseq = TRUE, N = 64); no deconvolution step in plan or catalogue."
+    },
+    {
+     "n": 8,
+     "analysis": "LC–MS feature processing and filtering",
+     "quote": "processed using Progenesis QI (Nonlinear Dynamics). Metabolic features from blanks and that did not show sufficient linearity upon dilution were discarded.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Progenesis QI; blank and non-linear features discarded; features kept if present in more than 33% of samples."
+    },
+    {
+     "n": 9,
+     "analysis": "KNN imputation of metabolomics missing values",
+     "quote": "missing values were imputed using the k-nearest neighbours method",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has an imputation module; plan has no imputation step."
+    },
+    {
+     "n": 10,
+     "analysis": "LOESS normalisation of MS signal drift",
+     "quote": "Each metabolic feature signal drift with time was independently corrected by fitting a LOESS curve to the MS signal measured in QCs",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Per-feature LOESS fitted to pooled QC samples injected every 10 samples; no drift-correction step in plan."
+    },
+    {
+     "n": 11,
+     "analysis": "Metabolite annotation",
+     "quote": "among which 431 were identified by matching retention time and fragmentation spectra to authentic standards or by comparing fragmentation spectra to public repositories.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Identification by retention time and fragmentation spectra against authentic standards or public repositories; no annotation step in plan."
+    },
+    {
+     "n": 12,
+     "analysis": "SWATH proteomics processing and quantification",
+     "quote": "Peak groups from individual runs were statistically scored with pyProphet59 and all runs were aligned using TRIC60 to produce a final data matrix with 1% FDR at peptide level",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "pyProphet scoring, TRIC alignment (1% peptide, 10% protein FDR), top3 peptide-sum protein abundances."
+    },
+    {
+     "n": 13,
+     "analysis": "Proteomics batch correction by PC subtraction",
+     "quote": "To reduce batch effects, we performed subtraction of the principal components showing a major batch bias using Perseus61 1.4.2.40",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has batch_correction; plan has no batch-effect removal step."
+    },
+    {
+     "n": 14,
+     "analysis": "Luminex cross-batch correction",
+     "quote": "Results from different batches were further corrected using controls and replicates shared between batches",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Cytokine batches corrected with shared control and replicate samples; no plan step."
+    },
+    {
+     "n": 15,
+     "analysis": "Log transformation of metabolite and protein intensities",
+     "quote": "Metabolites and protein MS intensities were log-transformed",
+     "plan": "step3_norm_metabolome",
+     "verdict": "planned, different",
+     "note": "Step3 z-scores the metabolome instead of log transform; plan has no proteome step."
+    },
+    {
+     "n": 16,
+     "analysis": "log2(n + 1) transformation of transcript counts",
+     "quote": "while transcripts read counts were log2(n + 1) transformed",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan has no transcriptome step."
+    },
+    {
+     "n": 17,
+     "analysis": "Microbial taxa and gene prevalence filtering",
+     "quote": "Only microbial taxa that were present (>0) or microbial genes with >0.1% abundance in more than a half of the entire collection (>400)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Features kept only if prevalent in more than half of samples; plan has no prevalence filter."
+    },
+    {
+     "n": 18,
+     "analysis": "Arcsine transformation of microbial taxa and genes",
+     "quote": "Microbial taxa and genes were arcsine transformed for downstream linear analyses62,63",
+     "plan": "step2_norm_microbiome",
+     "verdict": "planned, different",
+     "note": "Step2 applies TSS instead of arcsine transformation."
+    },
+    {
+     "n": 19,
+     "analysis": "Cohort and individual interquartile range",
+     "quote": "To evaluate the dispersion pattern of values per analyte across the whole cohort and within each subject, we used IQR to describe this variation",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "IQR (type = 8) of standardised analytes over all healthy visits (cohort) and per subject; no plan step."
+    },
+    {
+     "n": 20,
+     "analysis": "Healthy baseline variance decomposition (LME, ICC)",
+     "quote": "lmer(Exp ~ 1 + Days + A1C + SSPG + FPG + (1|SubjectID), data = data set, REML = FALSE)",
+     "plan": "step12_icc_stability",
+     "verdict": "planned, different",
+     "note": "Step12 computes ICC on CLR microbiome only, without fixed factors Days, A1C, SSPG, FPG; Methods covers every 'ome."
+    },
+    {
+     "n": 21,
+     "analysis": "Variance explained by fixed factors (ANOVA)",
+     "quote": "Variations explained by fixed factors (Days, A1C, SSPG and FPG) were extracted by anova()",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Fixed-effect variance from anova() on the LME fit; absent from step12."
+    },
+    {
+     "n": 22,
+     "analysis": "NMDS of healthy visits",
+     "quote": "The distance among healthy visits were calculated using Manhattan method in metaMDSdist() function from R vegan package and the MDS analysis using metaMDS() with k = 2",
+     "plan": "step4_mb_pcoa",
+     "verdict": "planned, different",
+     "note": "Step4 is Bray-Curtis PCoA coloured by insulin resistance, not Manhattan NMDS by participant; step7 metabolome PCA likewise."
+    },
+    {
+     "n": 23,
+     "analysis": "Individuality score",
+     "quote": "We calculated an individuality score (ind_score) by using the median value of healthy baselines in each individual and averaging pairwise distance among all individuals",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Average pairwise distance between participants' median healthy baselines across selected molecules; no plan step."
+    },
+    {
+     "n": 24,
+     "analysis": "Association with time (rmcorr)",
+     "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Repeated-measures correlation of delta expression with delta days per analyte; sensitivity set of 27 subjects; FDR."
+    },
+    {
+     "n": 25,
+     "analysis": "Association with SSPG (partial Pearson correlation)",
+     "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package",
+     "plan": "step9_met_marker",
+     "verdict": "planned, different",
+     "note": "Steps 9 and 8 compare SSPG-defined groups by unadjusted group tests; no continuous SSPG, ppcor or BMI, age, sex adjustment."
+    },
+    {
+     "n": 26,
+     "analysis": "Insulin-resistant versus insulin-sensitive association in healthy baseline",
+     "quote": "insulin-resistant/insulin-sensitive classification was first applied as dummy variables (insulin-sensitive as 0, insulin-resistant as 1) before further analyses",
+     "plan": "step8_mb_marker",
+     "verdict": "planned, different",
+     "note": "Steps 8 and 9 use unadjusted CLR Mann-Whitney and log1p Welch tests; Methods uses covariate-adjusted partial correlation on every 'ome."
+    },
+    {
+     "n": 27,
+     "analysis": "AUC test for differential 'omics during stress events",
+     "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) test",
+     "plan": "step8_mb_marker",
+     "verdict": "planned, different",
+     "note": "Steps 8 and 9 compare insulin-resistant with insulin-sensitive, unpaired; no event stages, personal-baseline correction or AUC statistic."
+    },
+    {
+     "n": 28,
+     "analysis": "Linear regression with time covariate (benchmark for AUC test)",
+     "quote": "we compared the AUC performance with one of the standard methods for longitudinal analysis, that is, linear regression (LR) analysis with the time covariate",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "statsmodel OLS per feature with time and individual ID as covariates; benchmark against AUC test only."
+    },
+    {
+     "n": 29,
+     "analysis": "Paired t-test per event category",
+     "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test",
+     "plan": "step9_met_marker",
+     "verdict": "planned, different",
+     "note": "Steps 9 and 8 are unpaired two-group tests on another grouping variable; no paired stage-versus-baseline design."
+    },
+    {
+     "n": 30,
+     "analysis": "Transcriptome size-factor normalisation and log(x + 0.5)",
+     "quote": "Transcriptome data were normalized according to size factor and converted into the log space by log(Xij + 0.5) for downstream analyses",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "DESeq2 median-of-ratios size factors plus log(x + 0.5); plan has no transcriptome step."
+    },
+    {
+     "n": 31,
+     "analysis": "DESeq2 comparison for stage-wise transcript tests",
+     "quote": "we compared the performance of the paired t-test with the DESeq2 method for differential analyses of transcriptome data",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "DESeq2 Wald test as benchmark for stage-wise transcript tests; no plan step."
+    },
+    {
+     "n": 32,
+     "analysis": "Ingenuity pathway analysis",
+     "quote": "We applied ingenuity pathway analysis (IPA)67 to search for enriched pathways in our list of differentially expressed ’omics molecules",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Fisher exact enrichment and activation z-scores, integrated canonical pathways across four 'omes; no enrichment step in plan."
+    },
+    {
+     "n": 33,
+     "analysis": "Fuzzy c-means clustering of temporal patterns",
+     "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method",
+     "plan": "step11_wgcna",
+     "verdict": "planned, different",
+     "note": "Step11 detects WGCNA-style co-occurrence modules instead of fuzzy c-means time-course clusters with elbow-selected k."
+    },
+    {
+     "n": 34,
+     "analysis": "Classifier data preparation (VST, size factor, z-transformation)",
+     "quote": "For the transcriptome data, we applied VST (variance stabilization transformation) from the DeSeq2 algorithm55",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "VST, size-factor correction, feature and HS-CRP sample filtering, z-transformation of all features; plan has no classifier."
+    },
+    {
+     "n": 35,
+     "analysis": "L1-regularised logistic regression and SVM classification",
+     "quote": "We executed LR and SVM for our prediction models, as implemented in python package sklearn. For both methods, l1 regularization is used to encourage the sparsity of the learned coefficient",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "ROC/AUC per 'ome, combined and pairwise; 100 repeated subject-separated 70/30 splits; C tuned within training set."
+    },
+    {
+     "n": 36,
+     "analysis": "Within-individual correlation network (rmcorr)",
+     "quote": "Within-individual correlations (at the personal level). This takes all the healthy visits per subject into account, and used linear mixed effect models to account for repeated samplings",
+     "plan": "step10_cross_corr",
+     "verdict": "planned, different",
+     "note": "Step10 is pooled Spearman for genera versus metabolites; no repeated-measures model, insulin-resistance stratification or intra-'ome pairs."
+    },
+    {
+     "n": 37,
+     "analysis": "Between-individual correlation network (partial correlation)",
+     "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression pcor.test() function",
+     "plan": "step10_cross_corr",
+     "verdict": "planned, different",
+     "note": "Step10 Spearman lacks sex, age, BMI correction and per-subject medians; only genus-metabolite pairs."
+    },
+    {
+     "n": 38,
+     "analysis": "Microbiome–host network (CLR + rmcorr)",
+     "quote": "we accounted for compositional effects via CLR and repeated measurements via rmcorr (CLR + rmcorr). For all microbiome–host networks (Fig. 5c, d), we used this approach",
+     "plan": "step10_cross_corr",
+     "verdict": "planned, different",
+     "note": "Step10 uses Spearman on TSS-normalised microbiome, not per-level CLR plus rmcorr; host side limited to metabolites."
+    },
+    {
+     "n": 39,
+     "analysis": "SparCC microbial–microbial network",
+     "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)",
+     "plan": "step11_wgcna",
+     "verdict": "planned, different",
+     "note": "Step11 builds WGCNA-style co-occurrence modules; no SparCC parameters, 100 bootstrap P values, per-rank or group-specific networks."
+    },
+    {
+     "n": 40,
+     "analysis": "Personal outlier analysis",
+     "quote": "Outlier analysis. To account for healthy baseline variability, only subjects with at least three healthy visits were included in the analysis.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Per-subject log2 Z-scores against healthy-visit median; 95th-percentile outliers; outlier proportion per 'ome; no plan step."
+    }
+   ]
+  },
+  {
+   "paper": "shibl2025_oral_obesity",
+   "plan_steps_analysis": 15,
+   "analyses_in_methods": 53,
+   "planned_same": 10,
+   "planned_different_or_partial": 6,
+   "not_planned": 37,
+   "other_verdict": 0,
+   "unmatched_steps": [],
+   "items": [
+    {
+     "n": 1,
+     "analysis": "Read quality assessment of 16S reads (FastQC)",
+     "quote": "Quality assessment of the sequenced reads using FastQC revealed poor quality in the reverse reads, preventing their merge with the forward reads.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan starts from a feature table; it has no read-level quality-control step."
+    },
+    {
+     "n": 2,
+     "analysis": "ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal)",
+     "quote": "processed with an in-house pipeline based on a previous study110, which implements DADA2111 to learn error rates, dereplicate amplicons, remove chimeras, identify amplicon sequence variants (ASVs)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No amplicon denoising or ASV inference step in plan; ASV table is assumed as input."
+    },
+    {
+     "n": 3,
+     "analysis": "Taxonomic assignment of ASVs (RDP classifier, SILVA v138)",
+     "quote": "Taxonomy was assigned using the RDP classifier112 utilizing the SILVA v138 training set as the reference.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No taxonomic assignment step in plan."
+    },
+    {
+     "n": 4,
+     "analysis": "Sequence alignment (DECIPHER) and phylogenetic tree (phangorn)",
+     "quote": "Multiple sequence alignment was conducted with DECIPHER113, and a maximum likelihood tree was built using the neighbor-joining method in phangorn114.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No alignment or tree-building step in plan, although UniFrac steps need a phylogeny."
+    },
+    {
+     "n": 5,
+     "analysis": "Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs",
+     "quote": "ASVs present in less than 5% of the samples were removed, leaving 5,851,506 reads that were assigned to 384 taxa.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No prevalence filtering or removal of eukaryotic and unresolved ASVs in plan."
+    },
+    {
+     "n": 6,
+     "analysis": "Linear regression with VIF screening for BMI-associated variables",
+     "quote": "we first conducted a linear regression analysis to identify variables significantly associated with BMI. We removed highly multicollinear variables from this regression",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No covariate-selection regression or VIF screening in plan."
+    },
+    {
+     "n": 7,
+     "analysis": "Cohort matching (MatchIt)",
+     "quote": "We then used MatchIt v4.5.4 to match for sex, age, and other variables significantly associated with oral health.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No cohort matching step in plan; obesity grouping is used as given."
+    },
+    {
+     "n": 8,
+     "analysis": "PCA of blood and urine biomarkers (prcomp)",
+     "quote": "Principal component analysis (PCA) was performed on a set of 49 non-redundant blood and urine biomarkers",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan PCA (step14) is on metabolite intensities, not blood and urine clinical markers."
+    },
+    {
+     "n": 9,
+     "analysis": "Removal of sex effect from biomarkers (limma)",
+     "quote": "we regressed out the effect of sex using the limma package and conducted all downstream analyses on the residualized biomarker data",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No sex-effect removal; plan's ComBat step (step11) targets metabolome batch effects."
+    },
+    {
+     "n": 10,
+     "analysis": "EnvFit of metadata on biomarker composition",
+     "quote": "Associations between metadata and biomarker composition were assessed using the envfit function.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has an envfit module but the plan contains no EnvFit step."
+    },
+    {
+     "n": 11,
+     "analysis": "Random forest classifier on blood and urine biomarkers (AUC)",
+     "quote": "a random forest classifier was trained on the residualized data, and performance was assessed using area under the receiver operating characteristic curve (AUC)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan's only random forest (step4) is the ASV classifier; no clinical-marker classifier planned."
+    },
+    {
+     "n": 12,
+     "analysis": "Demultiplexing of metagenomic reads (bcl2fastq2)",
+     "quote": "Paired-end libraries were demultiplexed using bcl2fastq2 v2.20.0.422 (Illumina), allowing up to one mismatch in the index barcode sequence",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No raw-read demultiplexing in plan."
+    },
+    {
+     "n": 13,
+     "analysis": "Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC)",
+     "quote": "quality trimmed with Trimmomatic v0.36 and processed with fastp115 in order to remove poly-G tails. After quality trimming, reads were assessed for quality using FastQC",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No read trimming or quality reporting (FastQC, MultiQC) in plan."
+    },
+    {
+     "n": 14,
+     "analysis": "Host read removal (metaWRAP, hg38)",
+     "quote": "High quality reads were mapped to the human genome (hg38) with metaWRAP117 to remove human derived sequences.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No host-read filtering in plan."
+    },
+    {
+     "n": 15,
+     "analysis": "Taxonomic profiling (MetaPhlAn v4)",
+     "quote": "Taxonomic profiling was conducted using MetaPhlAn v4.0.433 to generate relative abundances of microbial species identified in each sample.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No metagenomic taxonomic profiling step in plan."
+    },
+    {
+     "n": 16,
+     "analysis": "Functional profiling (HUMAnN 3.5, CPM-normalised gene families)",
+     "quote": "Functional characterization of the metagenomic reads was performed using HUMAnN 3.5118 using the ChocoPhlAn and UniRef90 databases (release 201901b).",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No functional profiling in plan; catalogue's functional_prediction module is PICRUSt2-based and unused."
+    },
+    {
+     "n": 17,
+     "analysis": "De novo assembly (MEGAHIT) and assembly quality check (QUAST)",
+     "quote": "MEGAHIT v1.2.9119 was used for independent de novo assembly of metagenomic samples and assembly quality was assessed with QUAST v5.0.2120.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No metagenomic assembly or assembly quality assessment in plan."
+    },
+    {
+     "n": 18,
+     "analysis": "Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP)",
+     "quote": "Genome bins were initially constructed from resulting scaffolds with >1,000 base pairs using three binning tools; CONCOCT121, MaxBin2122 and metaBAT2123.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No genome binning or MAG refinement in plan."
+    },
+    {
+     "n": 19,
+     "analysis": "MAG quality assessment (CheckM, MIMAG criteria)",
+     "quote": "CheckM v1.2.270 used to assess the quality of MAGs by estimating several criteria established by MIMAG69, including completion, contamination",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No MAG quality assessment in plan."
+    },
+    {
+     "n": 20,
+     "analysis": "MAG taxonomic classification (GTDB-Tk)",
+     "quote": "Taxonomic classification of all MAGs was assigned using GTDB-Tk v2.4.1 (release R226)",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No MAG taxonomic classification in plan."
+    },
+    {
+     "n": 21,
+     "analysis": "Gene prediction and functional annotation of MAGs (Bakta)",
+     "quote": "Open reading frame prediction and functional annotation of microbial genes was performed with Bakta v1.6.1",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No gene prediction or annotation of MAGs in plan."
+    },
+    {
+     "n": 22,
+     "analysis": "MAG dereplication (FastANI, 95% ANI) and novel-species designation",
+     "quote": "MAGs were dereplicated using FastANI v1.32125 clustering with a cutoff of ≥95% Average Nucleotide Identity (ANI), resulting in 221 unique MAGs.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No MAG dereplication or novelty assessment in plan."
+    },
+    {
+     "n": 23,
+     "analysis": "Phylogenomic tree of MAGs (GToTree, FastTree)",
+     "quote": "alignments of their single-copy gene (SCGs) using hidden Markov model (HMM) profiles on GToTree v1.7.06126. Phylogenomic trees were inferred with FastTree v2.1.11127",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No phylogenomic tree inference in plan."
+    },
+    {
+     "n": 24,
+     "analysis": "MAG annotation curation and functional categories (DRAM)",
+     "quote": "DRAM v1.4.6 (Shaffer et al., 2020) was used to curate gene annotations and infer functional categories.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No DRAM annotation curation or metabolic category inference in plan."
+    },
+    {
+     "n": 25,
+     "analysis": "Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG)",
+     "quote": "Pangenomics analysis and identification of enriched functional pathways within the 221 dereplicated MAGs were performed using Anvi’o",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No pangenomics or COG/KEGG enrichment of MAGs in plan; pathway_kegg module unused."
+    },
+    {
+     "n": 26,
+     "analysis": "LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels)",
+     "quote": "Data pre-processing for untargeted peak-picking, alignment, and deconvolution, and metabolite annotation was carried out using Compound Discoverer v3.3",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan assumes a processed metabolite table; no peak picking, alignment, deconvolution or annotation."
+    },
+    {
+     "n": 27,
+     "analysis": "Rarefaction curves and rarefied alpha diversity (richness, Shannon)",
+     "quote": "Alpha diversity was assessed using species richness and Shannon’s Diversity Index, with reads rarefied to various depths between 1,000 and 10,000. For each depth, 100 iterations were performed",
+     "plan": "step2_rarefaction",
+     "verdict": "planned, same",
+     "note": "Observed and Shannon metrics with 100 iterations match; 4,000-read depth threshold and sample exclusion not set."
+    },
+    {
+     "n": 28,
+     "analysis": "Kruskal-Wallis test on species richness across groups with Dunn post-hoc",
+     "quote": "Kruskal–Wallis test was used to assess the differences in species richness between groups, with Dunn’s post-hoc applied for pairwise comparisons.",
+     "plan": "step3_microbiome_alpha",
+     "verdict": "planned, different",
+     "note": "Plan compares richness by obesity group only; Kruskal-Wallis with Dunn post-hoc at 4,000 reads not specified."
+    },
+    {
+     "n": 29,
+     "analysis": "Generalised linear mixed model of Shannon diversity on covariates",
+     "quote": "A generalized linear mixed-effects model was used to identify covariates associated with Shannon Diversity Index, treating samples as a random effect.",
+     "plan": "step3_microbiome_alpha",
+     "verdict": "planned, different",
+     "note": "Plan compares Shannon between obesity groups; no mixed model with covariates and sample random effect."
+    },
+    {
+     "n": 30,
+     "analysis": "Random forest classifier on ASVs, obese vs control (AUC, varImp)",
+     "quote": "The data was partitioned into training (80%) and testing (20%) sets, the model was fit using ten-fold cross validation repeated three times using 500 trees.",
+     "plan": "step4_random_forest",
+     "verdict": "planned, same",
+     "note": "Obesity grouping and 500 trees match; 80/20 split and repeated ten-fold CV not stated in plan."
+    },
+    {
+     "n": 31,
+     "analysis": "Beta diversity PCoA, unweighted UniFrac (ASV level)",
+     "quote": "beta diversity was assessed at the ASV level using unweighted UniFrac, weighted UniFrac, and Bray–Curtis distances",
+     "plan": "step5_microbiome_pcoa_unifrac_uw",
+     "verdict": "planned, same",
+     "note": "Distance and ordination match; ASV-level input and the reference tree are not specified in plan."
+    },
+    {
+     "n": 32,
+     "analysis": "Beta diversity PCoA, weighted UniFrac (ASV level)",
+     "quote": "Unsupervised clustering was performed with Principal Coordinate Analyses (PCoA) using the phyloseq package and visualized with the ggplot2 package in R.",
+     "plan": "step6_microbiome_pcoa_unifrac_w",
+     "verdict": "planned, same",
+     "note": "Weighted UniFrac PCoA matches; the phylogenetic tree it needs is not built by any plan step."
+    },
+    {
+     "n": 33,
+     "analysis": "Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts)",
+     "quote": "weighted UniFrac, and Bray–Curtis distances calculated by log+1 transformation of non-rarefied 16S rRNA gene count data",
+     "plan": "step7_microbiome_pcoa_bray",
+     "verdict": "planned, same",
+     "note": "Distance and ordination match; log+1 transform of non-rarefied counts not specified in plan."
+    },
+    {
+     "n": 34,
+     "analysis": "PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn)",
+     "quote": "For the metagenomics data, microbial composition was assessed by PCoA performed using Bray–Curtis distances using the species level relative abundances obtained from MetaPhlAn.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Plan's single Bray-Curtis PCoA (step7) serves the ASV analysis; no species-level metagenomic step."
+    },
+    {
+     "n": 35,
+     "analysis": "PERMANOVA of oral microbial composition on covariates (10,000 randomizations)",
+     "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package. Covariates with P < 0.05 were considered statistically significant.",
+     "plan": "step9_permanova",
+     "verdict": "planned, different",
+     "note": "10,000 permutations match; plan tests obesity only with Bray-Curtis, Methods tests multiple covariates."
+    },
+    {
+     "n": 36,
+     "analysis": "EnvFit of covariates on ordination axes (10,000 randomizations)",
+     "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has an envfit module but the plan contains no EnvFit step."
+    },
+    {
+     "n": 37,
+     "analysis": "Generalised linear mixed model of top 3 PCo axes on covariates",
+     "quote": "Generalized linear mixed effect models with samples as the random effect were used to identify covariates associated with the top 3 Principal Coordinate (PCo) axes.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No mixed model of ordination axes on covariates in plan."
+    },
+    {
+     "n": 38,
+     "analysis": "Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312)",
+     "quote": "Association analyses were performed using analysis of the weighted UniFrac distances using two complementary approaches: PERMANOVA, which assesses microbiome distance-based",
+     "plan": "step8_unifrac",
+     "verdict": "planned, different",
+     "note": "Weighted UniFrac and 10,000 permutations match; plan tests obesity only, not 27 covariates, and omits EnvFit."
+    },
+    {
+     "n": 39,
+     "analysis": "Reduced-model association analysis repeated in 618 individuals",
+     "quote": "we repeated these analyses using a reduced model that included only the significant variables from the full model while incorporating the larger cohort of 618 individuals",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No reduced-model sensitivity analysis on the larger 618-individual cohort in plan."
+    },
+    {
+     "n": 40,
+     "analysis": "Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR)",
+     "quote": "MaAsLin234 was used to identify ASVs, species, microbial pathways and enzymes that were differentially abundant between the obese and control groups.",
+     "plan": "step10_maaslin3",
+     "verdict": "planned, different",
+     "note": "Plan uses MaAsLin3 with TSS normalisation; Methods uses MaAsLin2 on ASVs, species, pathways and enzymes."
+    },
+    {
+     "n": 41,
+     "analysis": "Batch-to-batch correction of LC-MS peaks",
+     "quote": "Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization.",
+     "plan": "step11_batch_correction",
+     "verdict": "planned, same",
+     "note": "Methods names no correction method; plan uses ComBat on the metabolome preserving obesity."
+    },
+    {
+     "n": 42,
+     "analysis": "Total sum normalisation of metabolites",
+     "quote": "Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization.",
+     "plan": "step12_normalization_tss",
+     "verdict": "planned, same",
+     "note": "Sum normalisation of the metabolome matches."
+    },
+    {
+     "n": 43,
+     "analysis": "Log transformation of metabolite abundances",
+     "quote": "The dataset was then log transformed to restore normality.",
+     "plan": "step13_normalization_log",
+     "verdict": "planned, same",
+     "note": "log1p transformation of the metabolome matches the stated log transformation."
+    },
+    {
+     "n": 44,
+     "analysis": "PCA of metabolites (mean-centred, unit-variance scaled; Simca P16)",
+     "quote": "The imported dataset of the samples in the study was mean-centered and unit-variance scaled. Principal component analysis (PCA)",
+     "plan": "step14_metabolome_pca",
+     "verdict": "planned, same",
+     "note": "z-Score transformation equals mean-centering with unit-variance scaling; obesity grouping matches."
+    },
+    {
+     "n": 45,
+     "analysis": "PLS-DA of metabolites (obese vs control)",
+     "quote": "Principal component analysis (PCA), partial least squares - discriminant analysis (PLS‑DA) and orthogonal",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No PLS-DA in plan; catalogue has no PLS-DA module."
+    },
+    {
+     "n": 46,
+     "analysis": "OPLS-DA of metabolites (obese vs control)",
+     "quote": "partial least squares - discriminant analysis (OPLS-DA) were used for checking the analytical performance and modeling the differences between samples",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has an opls_da module but the plan does not include it."
+    },
+    {
+     "n": 47,
+     "analysis": "Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR)",
+     "quote": "Variable importance in the projection (VIP)>1.0 of the OPLS-DA, correlation scaled loading absolute p(corr) value>0.4, and a Student t-Test p-value<0.05",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No OPLS-DA VIP, p(corr) or t-test with FDR metabolite selection in plan; metabolome_marker module unused."
+    },
+    {
+     "n": 48,
+     "analysis": "Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst)",
+     "quote": "Metabolite enrichment for structural classes, tissues, and dietary factors was performed using MetaboAnalyst and FDR-adjusted p-values<0.05 were considered significant",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "Catalogue has metabolite_class_enrichment module but the plan omits metabolite enrichment."
+    },
+    {
+     "n": 49,
+     "analysis": "Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations)",
+     "quote": "We first constructed Bray-Curtis dissimilarity matrices for microbial functional pathways and metabolite profiles. Each dataset underwent Principal Coordinate Analysis (PCoA)",
+     "plan": "step15_procrustes",
+     "verdict": "planned, same",
+     "note": "Bray-Curtis, PCoA and 1,000 permutations match; the single step serves pathway and enzyme comparisons."
+    },
+    {
+     "n": 50,
+     "analysis": "Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR)",
+     "quote": "We computed pairwise Spearman’s correlations between 366 bacterial species, 321 pathways, 285 metabolites, and 51 clinical markers.",
+     "plan": "step16_cross_correlation",
+     "verdict": "planned, partial",
+     "note": "Plan covers genus-metabolite Spearman only; species-level taxa, pathways and clinical markers are not covered."
+    },
+    {
+     "n": 51,
+     "analysis": "Hierarchical clustering of the correlation matrix",
+     "quote": "Hierarchical clustering was applied to the correlation matrix to identify feature clusters.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No clustering of the correlation matrix in plan."
+    },
+    {
+     "n": 52,
+     "analysis": "Hypergeometric enrichment of obesity-related features in clusters",
+     "quote": "Enrichment of obesity related microbiome and clinical features in the clusters was evaluated with hypergeometric tests.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No hypergeometric enrichment test in plan."
+    },
+    {
+     "n": 53,
+     "analysis": "Correlation network metrics (igraph: degree, betweenness, edge density, transitivity)",
+     "quote": "An igraph object was created from the correlation matrix and global (degree centrality and betweenness) and cluster-specific (edge density and transitivity) network metrics were calculated.",
+     "plan": null,
+     "verdict": "not planned",
+     "note": "No correlation network or centrality metrics in plan."
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "analyses": 161,
+  "same": 14,
+  "diff": 30,
+  "not": 117,
+  "unmatched": 11,
+  "steps": 52
+ }
+}
