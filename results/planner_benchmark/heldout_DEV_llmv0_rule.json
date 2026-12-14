@@ -1,0 +1,777 @@
+[
+ {
+  "item_id": "L01",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_alpha"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L02",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_alpha"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L03",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_pcoa"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L04",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "rarefaction"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L05",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "unifrac"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L06",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "metabolome_pca"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L07",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "metabolome_alpha"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L08",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_marker"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L09",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "heatmap"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L10",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "network_sparcc"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "L11",
+  "mode": "rule",
+  "tier": "low",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "enterotype"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M01",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_alpha",
+   "microbiome_marker"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M02",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_pcoa",
+   "permanova"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M03",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "permanova"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M04",
+  "mode": "rule",
+  "tier": "refusal",
+  "kind": "refusal",
+  "ok": true,
+  "got_refusal": true,
+  "planned": []
+ },
+ {
+  "item_id": "M05",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "ancom_bc"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M06",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "maaslin3"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M07",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "aldex2"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M08",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "batch_correction"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M09",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "paired_differential_test"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M10",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "spiec_easi"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M11",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "opls_da"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M12",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "metabolome_marker",
+   "volcano"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M13",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "outlier_detection"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M14",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "source_tracking"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M15",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "functional_prediction"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M16",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "dysbiosis_index"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "M17",
+  "mode": "rule",
+  "tier": "mid",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_nmds"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H01",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "cross_correlation"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H02",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "mmvec"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H03",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "mofa"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H04",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "diablo"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H05",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "sparse_cca"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H06",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "o2pls"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H07",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "rgcca"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H08",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "bidirectional_mediation"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H09",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "cross_omics_gbdt"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H10",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "gbdt_interaction"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H11",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "mantel_test"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H12",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "procrustes"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H13",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "wgcna"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H14",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "mefisto"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H15",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "icc_stability"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H16",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "permanova_strata"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H17",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "causal_effect"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H18",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "rda"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "H19",
+  "mode": "rule",
+  "tier": "high",
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "strain_analyzer"
+  ],
+  "extra": [],
+  "planned": [],
+  "got_refusal": true
+ },
+ {
+  "item_id": "R01",
+  "mode": "rule",
+  "tier": "refusal",
+  "kind": "refusal",
+  "ok": true,
+  "got_refusal": true,
+  "planned": []
+ },
+ {
+  "item_id": "R02",
+  "mode": "rule",
+  "tier": "refusal",
+  "kind": "refusal",
+  "ok": true,
+  "got_refusal": true,
+  "planned": []
+ },
+ {
+  "item_id": "R03",
+  "mode": "rule",
+  "tier": "refusal",
+  "kind": "refusal",
+  "ok": true,
+  "got_refusal": true,
+  "planned": []
+ }
+]

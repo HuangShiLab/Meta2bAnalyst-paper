@@ -116,7 +116,9 @@ def main() -> int:
         rows.append(row)
 
     (PB / f"heldout_{stem}_{tag}_rule.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
-    manifest = json.loads((LP / f"v{a.version}" / "INPUT_MANIFEST.json").read_text())
+    # the held-out manifest is keyed by set; another item file carries its own manifest
+    manifest_path = (LP / f"v{a.version}" / "INPUT_MANIFEST.json") if a.set else (LP / f"v{a.version}" / f"{a.name}_INPUT_MANIFEST.json")
+    manifest = json.loads(manifest_path.read_text())
     run = {
         "planner": f"language-model planner, prompt v{a.version}",
         "prompt_sha256": manifest["prompt_sha256"], "set": stem,

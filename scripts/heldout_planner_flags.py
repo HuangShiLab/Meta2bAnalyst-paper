@@ -59,6 +59,9 @@ async def main() -> None:
             "data_blocker": plan.data_blocker,
             "plain_clarification": plain,          # the case the production mode hands to the LLM fallback
             "analysis_steps": sorted({s.module for s in plan.steps} - scaffolding),
+            # every module the planner named, scaffolding included, so the run can be
+            # re-scored against another reference set without running the planner again
+            "all_modules": sorted({s.module for s in plan.steps}),
         }
     Path(a.out).write_text(json.dumps({
         "planner_sha256": digest, "items_file": a.items, "n_items": len(items),

@@ -12,7 +12,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC02": {
    "clarification_needed": true,
@@ -21,7 +22,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC03": {
    "clarification_needed": true,
@@ -33,21 +35,24 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC04": {
    "clarification_needed": true,
    "unavailable_methods": [],
    "data_blocker": true,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC05": {
    "clarification_needed": true,
    "unavailable_methods": [],
    "data_blocker": true,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC06": {
    "clarification_needed": true,
@@ -56,7 +61,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC07": {
    "clarification_needed": true,
@@ -65,7 +71,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC08": {
    "clarification_needed": true,
@@ -75,7 +82,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC09": {
    "clarification_needed": true,
@@ -84,7 +92,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC10": {
    "clarification_needed": false,
@@ -92,6 +101,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "normalization"
+   ],
+   "all_modules": [
+    "data_validator",
     "normalization"
    ]
   },
@@ -102,7 +115,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC12": {
    "clarification_needed": false,
@@ -110,6 +124,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "network_sparcc"
+   ],
+   "all_modules": [
+    "data_validator",
     "network_sparcc"
    ]
   },
@@ -119,6 +137,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "network_sparcc"
+   ],
+   "all_modules": [
+    "data_validator",
     "network_sparcc"
    ]
   },
@@ -130,7 +152,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC15": {
    "clarification_needed": true,
@@ -140,7 +163,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC16": {
    "clarification_needed": false,
@@ -148,6 +172,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "microbiome_alpha"
+   ],
+   "all_modules": [
+    "data_validator",
     "microbiome_alpha"
    ]
   },
@@ -158,7 +186,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC18": {
    "clarification_needed": false,
@@ -166,6 +195,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "microbiome_pcoa"
+   ],
+   "all_modules": [
+    "data_validator",
     "microbiome_pcoa"
    ]
   },
@@ -176,6 +209,10 @@
    "plain_clarification": false,
    "analysis_steps": [
     "anosim"
+   ],
+   "all_modules": [
+    "anosim",
+    "data_validator"
    ]
   },
   "HC20": {
@@ -183,7 +220,8 @@
    "unavailable_methods": [],
    "data_blocker": true,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC21": {
    "clarification_needed": true,
@@ -194,7 +232,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC22": {
    "clarification_needed": true,
@@ -203,7 +242,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC23": {
    "clarification_needed": false,
@@ -212,6 +252,10 @@
    "plain_clarification": false,
    "analysis_steps": [
     "metabolome_pca"
+   ],
+   "all_modules": [
+    "data_validator",
+    "metabolome_pca"
    ]
   },
   "HC24": {
@@ -219,7 +263,8 @@
    "unavailable_methods": [],
    "data_blocker": false,
    "plain_clarification": true,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC25": {
    "clarification_needed": true,
@@ -232,7 +277,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC26": {
    "clarification_needed": false,
@@ -241,6 +287,10 @@
    "plain_clarification": false,
    "analysis_steps": [
     "cross_correlation"
+   ],
+   "all_modules": [
+    "cross_correlation",
+    "data_validator"
    ]
   },
   "HC27": {
@@ -250,7 +300,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC28": {
    "clarification_needed": true,
@@ -261,7 +312,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC29": {
    "clarification_needed": true,
@@ -272,7 +324,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC30": {
    "clarification_needed": true,
@@ -282,7 +335,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC31": {
    "clarification_needed": true,
@@ -292,7 +346,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC32": {
    "clarification_needed": true,
@@ -302,7 +357,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC33": {
    "clarification_needed": true,
@@ -311,7 +367,8 @@
    ],
    "data_blocker": false,
    "plain_clarification": false,
-   "analysis_steps": []
+   "analysis_steps": [],
+   "all_modules": []
   },
   "HC34": {
    "clarification_needed": false,
@@ -319,6 +376,10 @@
    "data_blocker": false,
    "plain_clarification": false,
    "analysis_steps": [
+    "normalization"
+   ],
+   "all_modules": [
+    "data_validator",
     "normalization"
    ]
   },
@@ -329,6 +390,11 @@
    "plain_clarification": false,
    "analysis_steps": [
     "microbiome_alpha"
+   ],
+   "all_modules": [
+    "data_validator",
+    "microbiome_alpha",
+    "normalization"
    ]
   }
  }
