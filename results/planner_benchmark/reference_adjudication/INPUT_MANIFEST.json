@@ -1,0 +1,35 @@
+{
+ "rule_file": "RULE.md",
+ "rule_sha256": "cdd2009abc0ea3b30169ae49bd5c4d2f64bf36e147cc77924f6f3c842cb3e08f",
+ "specifications_file": "MODULE_SPECIFICATIONS.md",
+ "specifications_sha256": "2773ca920481625535ef7b61ad2b926a5f4980e21835a49ef9314903ac3ff0ef",
+ "registry_dump": "results/module_registry_dump.json",
+ "registry_dump_sha256": "d9f9e4639fee37981bae680f5d1792eb071a09ccdf15c9d543a102da8fbc0ece",
+ "sets": {
+  "A": {
+   "file": "set_A.input.json",
+   "n_items": 23,
+   "sha256": "9abbd4f3b7c7cb1493380f3a5244e770ffd106023d620c62de687a67a19ddb95"
+  },
+  "B": {
+   "file": "set_B.input.json",
+   "n_items": 86,
+   "sha256": "aa1eb6797eb4e61e7d7bfa135a071ba46dcaafaf79527ca21c2f4dc4e4db7a5a"
+  },
+  "C": {
+   "file": "set_C.input.json",
+   "n_items": 35,
+   "sha256": "0c5851305398aeb1c142d671c02318d62a6614a8addbc34d0e4c4d57a5482f47"
+  },
+  "D": {
+   "file": "set_D.input.json",
+   "n_items": 76,
+   "sha256": "c304471007af7f59d75347fbe8d118772b0e1d40ffdce5361dd56b309cf0fba1"
+  },
+  "E": {
+   "file": "set_E.input.json",
+   "n_items": 70,
+   "sha256": "783f502a6e72a98e45feba58ac93b8e52e61037ec9555c80c1d99aeb33b49f73"
+  }
+ }
+}

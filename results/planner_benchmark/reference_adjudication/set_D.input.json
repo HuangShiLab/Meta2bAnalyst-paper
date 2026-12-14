@@ -1,0 +1,1243 @@
+{
+ "rule_file": "RULE.md",
+ "requests": [
+  {
+   "id": "HD01",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Compute expected dry matter intake for each animal using a multiple regression model that regresses DMI on metabolic body weight (MBW) and average daily live weight gain (ADG), with year included as a class variable, and calculate residual feed intake as the difference between actual and expected DMI.",
+   "source": {
+    "quote": "Residual feed intake was calculated for each animal as the difference between actual dry matter intake (DMI) and expected DMI. Expected DMI was computed for each animal using a multiple regression model, regressing DMI on metabolic body weight (MBW) and average daily live weight gain (ADG), with year included as a class variable.",
+    "section": "RFI Calculation"
+   }
+  },
+  {
+   "id": "HD02",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "将每个样本的 VFA 绝对浓度转换为摩尔比例。",
+   "source": {
+    "quote": "Absolute concentrations of VFAs for each sample were converted to molar proportions (n = 29, no result was obtained for one sample).",
+    "section": "Metabolite Analysis > Rumen Metabolites"
+   }
+  },
+  {
+   "id": "HD03",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Remove the four samples with low sequence output from the analysis.",
+   "source": {
+    "quote": "At this point, four samples were removed from the analysis due to low sequence output; 2 LRFI solid and 2 HRFI solid (n = 49).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD04",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "使用 FASTQC 对 16S rRNA 基因扩增子序列进行质量检查。",
+   "source": {
+    "quote": "16S rRNA gene amplicon sequences were quality checked with FASTQC (Andrews, 2010)",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD05",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Merge overlapping reads using BBMerge from the BBMap package.",
+   "source": {
+    "quote": "overlapping reads were merged using BBMerge from the BBMap package",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD06",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。",
+   "source": {
+    "quote": "Merged reads from all samples were combined into a single dataset for processing with QIIME (version 1.9).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD07",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Remove chimeric sequences via USEARCH using the ChimeraSlayer GOLD database.",
+   "source": {
+    "quote": "Chimeric sequences were removed via USEARCH using the ChimeraSlayer GOLD database (Edgar et al., 2011).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD08",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "采用 QIIME 中实现的开放参考（open reference）调用方法，进行结合 de novo 与参考数据库的 OTU 识别。",
+   "source": {
+    "quote": "A combination of de novo and reference based OTU identification was carried out using the open reference calling method implemented within QIIME.",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD09",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Cluster sequences at 97% identity into individual OTUs using UCLUST, and align a single representative sequence from each OTU to the Greengenes database (version gg_13_8).",
+   "source": {
+    "quote": "Sequences were clustered at 97% identity into individual OTUs using UCLUST (Edgar et al., 2011) and a single representative sequence from each clustered OTU was aligned to the Greengenes database (version gg_13_8).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD10",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "使用 QIIME 中的默认分类器（UCLUST）确定每个 OTU 的分类学归属。",
+   "source": {
+    "quote": "Taxonomic classification for each OTU was determined using the default classifier; UCLUST (Edgar et al., 2011) within QIIME.",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD11",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Exclude OTUs with fewer than 100 sequences across all samples from further analysis.",
+   "source": {
+    "quote": "OTUs with fewer than 100 sequences across all samples were excluded from further analysis (McMurdie and Holmes, 2014).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD12",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "绘制稀释曲线（rarefaction curve），以确认已达到足够的测序深度。",
+   "source": {
+    "quote": "A rarefaction curve was constructed to ensure sufficient sequencing depth had been achieved (Supplementary Figure S1).",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD13",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Use BLAST against the NCBI non-redundant nucleotide data to further classify methanogen representative OTU sequences of interest.",
+   "source": {
+    "quote": "A basic local alignment search tool (BLAST) against the NCBI non-redundant nucleotide data (Morgulis et al., 2008; Edgar, 2010) was used to further classify methanogens representative OTU sequences of interest.",
+    "section": "Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD14",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用原始测序计数计算各分类学层级和 OTU 表的相对丰度。",
+   "source": {
+    "quote": "Raw sequencing counts were used to compute relative abundance per taxonomic level and OTU tables.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD15",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented across treatment groups.",
+   "source": {
+    "quote": "A Wilcoxon rank sum test with correction for multiple testing using the Benjamini Hochberg method was then used to identify individual taxa differently represented across treatment groups.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD16",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "对相对丰度数据进行平方根转换并进行 Bray-Curtis 相似性分析，以此进行基于转换的主成分分析。",
+   "source": {
+    "quote": "A transformation-based principal component analysis was performed by square root transformation of the relative abundance data and subjecting Bray Curtis similarity analysis.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD17",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Perform PERMANOVA to test the null hypothesis that there are no differences in microbial community structure across treatment groups, at a significance level of P = 0.05 with 9,999 permutations.",
+   "source": {
+    "quote": "Distance based permutation multivariate analysis of variance (PERMANOVA) (Anderson and Walsh, 2013) was performed to test the null hypothesis that there were no differences in the microbial community structure across treatment at a significance level of P = 0.05 based on 9,999 permutations.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD18",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。",
+   "source": {
+    "quote": "Alpha diversity (observed OTUs, richness, Shannon and Simpson diversity indices) were calculated for each sample in PRIMER7.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD19",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups.",
+   "source": {
+    "quote": "Group means were calculated for alpha diversity, VFA concentrations, daily DMI, RFI, and ADG within treatment groups.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD20",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。",
+   "source": {
+    "quote": "A Student’s T-test was used to analyze differences between means.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD21",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present in the rumen.",
+   "source": {
+    "quote": "Spearman’s correlation coefficient was used to examine if any significant correlations existed between RFI coefficients and the taxon present in the rumen",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD22",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。",
+   "source": {
+    "quote": "Inter-taxonomic relationships were investigated at genus level due to the limited sequence resolution available with the Illumina MiSeq.",
+    "section": "Statistical Analysis"
+   }
+  },
+  {
+   "id": "HD23",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "对序列 reads 进行预处理，去除引物标签和低质量序列。",
+   "source": {
+    "quote": "Sequence reads were pre-processed to remove primer tags and low-quality sequences",
+    "section": "Illumina 16S rRNA Gene Sequencing"
+   }
+  },
+  {
+   "id": "HD24",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Merge paired-end reads using PANDAseq software.",
+   "source": {
+    "quote": "paired end reads were merged using PANDAseq software (Masella et al., 2012).",
+    "section": "Illumina 16S rRNA Gene Sequencing"
+   }
+  },
+  {
+   "id": "HD25",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 QIIME 的“pick_open_otus”选项进行 OTU 挑选：采用 97% 序列相似度阈值，用 uclust 方法聚类，用 PyNAST 进行序列比对，并使用 RDP 分类器对照 Greengenes 13_5 数据集进行分类学分配。",
+   "source": {
+    "quote": "Operational taxonomic units (OTUs) were picked using the “pick_open_otus” option in QIIME (Rideout et al., 2014) that uses a 97% sequence similarity threshold, the uclust method (Edgar, 2010) for clustering, sequence alignment using PyNAST (Caporaso et al., 2010), and taxonomic assignment to the Greengenes data set version 13_5",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD26",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all community comparisons.",
+   "source": {
+    "quote": "The lowest number of reads among the samples, 24,890, was chosen to rarefy datasets to use equal number of reads for all community comparisons.",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD27",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。",
+   "source": {
+    "quote": "Beta-diversity measures were calculated using phylogenetic Unifrac distances (weighted and un-weighted) (Lozupone et al., 2011) and non-phylogenetic distance (Bray Curtis).",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD28",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and Good's coverage, to assess the completeness of OTU representation in each sample.",
+   "source": {
+    "quote": "Alpha-diversity measurements were used for richness and evenness (Shannon diversity), richness (ChaoI index, observed-species), Faith’s phylogenetic diversity (PD whole tree) and Good’s coverage to assess the completeness of OTU representation in each sample.",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD29",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "绘制 Venn 图，展示所有样本中共有的属。",
+   "source": {
+    "quote": "Venn diagrams illustrating genera common to all samples was produced using the Venny program (Oliveros, 2007/2015).",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD30",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore sites.",
+   "source": {
+    "quote": "The SourceTracker (Knights et al., 2011) plugin in QIIME 1.9.1 was used to predict if river samples were significant contributors of OTUs to offshore or nearshore sites.",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD31",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "剔除在少于 1% 的样本中出现的 OTU。",
+   "source": {
+    "quote": "Default conditions of the program were used after filtering out OTUs that were present in less than 1% of samples.",
+    "section": "16S rRNA Gene Sequence Analysis"
+   }
+  },
+  {
+   "id": "HD32",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations.",
+   "source": {
+    "quote": "Significant differences in beta diversity among communities were determined using 999 permutations of PERMANOVA (Anderson, 2001)",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD33",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。",
+   "source": {
+    "quote": "PERMDISP (permutational analysis of multivariate dispersions) (Anderson, 2006) was used to ensure significant differences were not due to differences in dispersion.",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD34",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations.",
+   "source": {
+    "quote": "Differences in alpha diversity metrics were determined using non-parametric t-tests with 999 permutations.",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD35",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 LEfSe（线性判别分析效应大小）确定区分采样点的潜在生物标志物：先用非参数 Kruskal-Wallis 检验找出各来源间显著差异的分类群，再对这些分类群做成对 Wilcoxon 秩和检验，最后用线性判别分析（LDA）估计效应大小（输出 LDA > 2.0 的判别性分类群）。",
+   "source": {
+    "quote": "potential biomarkers differentiating collection sites was determined using LEfSE (linear discriminate analysis effect size) (Segata et al., 2012). LEfSE is a three-step process in which non-parametric Krustal Wallis is performed to first identify taxa that differed significantly among sources, then for these taxa, pairwise Wilcoxon rank-sum test is performed",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD36",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Determine correlations between genera and E. coli contamination levels using Spearman's Rho.",
+   "source": {
+    "quote": "Correlations between genera and E. coli contamination levels were determined using Spearman’s Rho.",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD37",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。",
+   "source": {
+    "quote": "Associations among relative abundances of genera in each sample and all measured environmental factors (water temperature, air temperature, turbidity, dissolved oxygen, and E. coli MPN) as well as water source (river, river mouth, nearshore, or offshore) were determined using canonical correspondence analysis (CCA)",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD38",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning method, with cut points at ±1 SD.",
+   "source": {
+    "quote": "Hydrometeorological data were sub-divided into: 1, low; 2, medium; 3, medium/high; and 4, high for analysis. This was accomplished using the visual binning method in SPSS version 23 (SPSS, 2014); cut points for binning were made using the ±1 SD option.",
+    "section": "Statistical Analyses"
+   }
+  },
+  {
+   "id": "HD39",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Infer the set of unique 16S V4 DNA sequences (amplicon sequence variants, ASVs) using the DADA2 algorithm.",
+   "source": {
+    "quote": "The set of unique 16S V4 DNA sequences, referred to as amplicon sequence variants (ASVs), was then inferred using the Dada2 algorithm.",
+    "section": "Microbiome assessments"
+   }
+  },
+  {
+   "id": "HD40",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 Silva 数据库进行分类学分配。",
+   "source": {
+    "quote": "using the Dada2 algorithm. The Silva database was used for taxonomic assignments [29].",
+    "section": "Microbiome assessments"
+   }
+  },
+  {
+   "id": "HD41",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Use the MetaPhlAn2 package to infer species-level taxonomic composition of all 24 shotgun metagenomic (WMS) samples.",
+   "source": {
+    "quote": "We used the Metaphlan2 package to infer species-level taxonomic composition of all 24 WMS samples",
+    "section": "Microbiome assessments"
+   }
+  },
+  {
+   "id": "HD42",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。",
+   "source": {
+    "quote": "and Strainphlan (version 1.2.0 with parameter:–relaxed3) to infer strains and phylogenetic distances between strains of the same species.",
+    "section": "Microbiome assessments"
+   }
+  },
+  {
+   "id": "HD43",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a standard deviation of 30%-45% for insulin sensitivity change, a 2-sided alpha of 0.05 and a possible 15% dropout rate.",
+   "source": {
+    "quote": "Assuming a standard deviation of 30%–45% for insulin sensitivity change and a 2-sided alpha of 0.05, this pilot trial (n = 12 per group) had 80% power to detect a 40%–60% difference in insulin sensitivity between groups, allowing for a possible 15% dropout rate.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD44",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "根据数据类型选用独立 t 检验、Wilcoxon 秩和检验、Fisher 精确检验或卡方检验，比较两组之间的基线特征。",
+   "source": {
+    "quote": "Baseline characteristics were compared between groups using independent t test, Wilcoxon rank sum test, Fisher’s exact test, or chi-squared test, as appropriate.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD45",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank sum test, due to the presence of outliers for this outcome.",
+   "source": {
+    "quote": "Our primary outcome was comparison of the percentage change in insulin sensitivity (M value) from 0 to 6 weeks in the FMT and placebo groups. Due to the presence of outliers for this outcome, we analyzed data using a Wilcoxon rank sum test.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD46",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "对于在 2 个以上时间点（如 0、6 和 12 周）测量的结局，使用具有复合对称协方差结构的纵向一般线性混合效应模型（SAS PROC MIXED），比较 FMT 组与安慰剂组在 12 周研究期间次要代谢结局的变化；将参与者特异性截距作为随机效应，时间、组及时间×组交互作用作为固定效应。",
+   "source": {
+    "quote": "For outcomes measured at more than 2 timepoints (e.g., 0, 6, and 12 weeks), a longitudinal general linear mixed effects model (SAS PROC MIXED) with a compound symmetry covariance structure was used to compare change in secondary metabolic outcomes between the FMT and placebo groups over the 12-week study.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD47",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the baseline value.",
+   "source": {
+    "quote": "We also performed a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the baseline value.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD48",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。",
+   "source": {
+    "quote": "for 1 study participant in the placebo group, the baseline insulin clamp was disrupted by a fire alarm; although data were deemed valid to keep in the main analysis, an additional sensitivity analysis excluding this outlier was also performed.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD49",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA sequencing data.",
+   "source": {
+    "quote": "Microbiome alpha and beta diversity were assessed by applying the Shannon diversity index and UniFrac dissimilarity metrics [30] to 16S V4 DNA sequencing data as detailed in S1 Methods.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD50",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。",
+   "source": {
+    "quote": "For engraftment analysis, each ASV was considered in the context of participant–donor pairings. If an ASV was identified in any prep from the participant’s paired donor material and any of the participant’s post-dosing samples (week 1–12), but not in the participant’s baseline sample, the donor-specific ASV was considered an “engrafting” ASV.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD51",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Generate heatmaps displaying the dynamics of engrafting ASVs.",
+   "source": {
+    "quote": "Heatmaps displaying the dynamics of engrafting ASVs were generated using the ComplexHeatmap R package [31].",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD52",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。",
+   "source": {
+    "quote": "ASV counts for each prep were subsampled to the same sequencing depth, a pseudocount of 1 was applied, values were transformed to relative abundances, and finally values were log10 transformed.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD53",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance.",
+   "source": {
+    "quote": "To estimate enterotype status, we calculated the ratio of Prevotellaceae to Bacteroidaceae abundance.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD54",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用带 Spearman 相关系数的 Mantel 检验，量化微生物群落组成变化与代谢测量指标变化之间相关性的显著性。",
+   "source": {
+    "quote": "The significance of correlations between changes in microbiome community composition and changes in metabolic measurements was quantified using Mantel tests with Spearman correlation coefficients [32].",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD55",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups using Wilcoxon rank sum tests.",
+   "source": {
+    "quote": "Percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups was evaluated using Wilcoxon rank sum tests.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD56",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。",
+   "source": {
+    "quote": "After excluding participants with baseline microbiome diversity above the baseline median (Shannon diversity index of 3.1), we replicated the longitudinal general linear mixed effects model (FMT n = 5, placebo n = 7) comparing clinical changes between the FMT and placebo groups throughout the 12-week study.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HD57",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 Illumina 软件对原始测序 reads 进行拆分（demultiplex）。",
+   "source": {
+    "quote": "Raw sequencing reads were demultiplexed using Illumina software.",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD58",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3).",
+   "source": {
+    "quote": "Reads in each sample were processed using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3).",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD59",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "为进一步对未分类的真菌属进行分类学分配，使用 BLAST+（版本 2.7.1）将在属水平上未分类的所有 ASV 比对到 Nucleotide 数据库。",
+   "source": {
+    "quote": "To assign taxonomy of unclassified fungal genera additionally, we aligned all ASVs that were unclassified at the genus level to the Nucleotide database using the Basic Local Alignment Search Tool (BLAST+) (version 2.7.1).",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD60",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Remove samples with fewer than 5,000 reads from the analysis.",
+   "source": {
+    "quote": "Samples with < 5,000 reads were removed from the analysis. The ITS1 sequencing reads",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD61",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。",
+   "source": {
+    "quote": "The ITS1 sequencing reads from the remaining samples were rarefied to 5,000 reads/sample and were transformed to relative abundance.",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD62",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis.",
+   "source": {
+    "quote": "Taxa with mean relative abundance of > 0.1% were used for downstream analysis.",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD63",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "根据 NCBI 分类学，过滤掉被鉴定为植物的类群（包括 Solanum、Dioscorea、Pisum、Sinapis、Daucus、Cicer、Trifolium、Glycine 和 Prunus）。",
+   "source": {
+    "quote": "Additionally, taxa identified as plant based on National Center for Biotechnology Information taxonomy were filtered out, including Solanum, Dioscorea, Pisum, Sinapis, Daucus, Cicer, Trifolium, Glycine, and Prunus.",
+    "section": "ITS1 Sequencing and Data Processing"
+   }
+  },
+  {
+   "id": "HD64",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants.",
+   "source": {
+    "quote": "Hierarchical clustering using complete linkage was used to explore the mycobiota patterns among all participants.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD65",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "生成聚类热图：纳入相对丰度 > 0.1% 的真菌属，其余属合并为“others”；同时绘制基线时 Malassezia 各种的聚类热图。",
+   "source": {
+    "quote": "Fungal genera with relative abundance of > 0.1%, along with the remaining genera aggregated as “others,” were included in the construct of clustering and generating a heatmap. Clustering and a heatmap of Malassezia species at baseline also were produced.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD66",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables.",
+   "source": {
+    "quote": "Pearson correlation analysis was used to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD67",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。",
+   "source": {
+    "quote": "The Kruskal-Wallis test or Wilcoxon signed-rank test were used to test associations between mycobiota characteristics with categorical clinical variables.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD68",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance of Malassezia species (predictor), with age, sex, BMI, virus presence in nasal blow samples, or pet exposure as covariates.",
+   "source": {
+    "quote": "Linear regression analysis was performed for modelling the relationship between the annualized YZ episodes and the relative abundance of Malassezia species. In the model, annualized YZ episodes were treated as the response variable; the relative abundance of Malassezia species was the predictor;",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD69",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。",
+   "source": {
+    "quote": "Cox proportional hazards analysis assessed the association between time for YZ episode development (response) and log-transformed relative abundance of the fungal genera (predictor). The association was examined by likelihood ratio test and was visualized via Kaplan-Meier curves.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD70",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Divide Malassezia species into a high-abundance group and a low-abundance group using the best cutpoint that led to the largest difference in survival by log-rank test (each group has at least 30% of samples).",
+   "source": {
+    "quote": "Because the predictor (relative abundance of Malassezia species) was a continuous variable and Kaplan-Meier analysis handles only categorical predictors, we divided Malassezia species into the high-abundance group and the low-abundance group, with the best cutpoint that led to the largest difference in survival by log-rank test (each group has at least 30% of samples).",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD71",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "通过缩放的 Schoenfeld 残差检验比例风险假设。",
+   "source": {
+    "quote": "The proportional hazards assumption was tested via scaled Schoenfeld residuals and was not rejected.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD72",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Examine the model stability by removing the two samples with slightly larger DFBETA.",
+   "source": {
+    "quote": "The model stability was examined by removing two samples with slightly larger DFBETA, which led to consistent conclusions.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD73",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "进行敏感性检验：每次剔除九个地理位置之一的样本，使每次检验仅使用其余八个地理位置的样本，以确保结果并非由单一地理位置或采样点的数据所驱动。",
+   "source": {
+    "quote": "we performed sensitivity tests by excluding samples from one of nine geographic locations, so that each sensitivity test used samples from the eight remaining geographic locations.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD74",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Perform differential analyses based on the negative binomial distribution using the DESeq2 package (version 1.34.0) to identify specific fungi (> 0.1% relative abundance) that statistically differ between baseline and YZ episode.",
+   "source": {
+    "quote": "To identify specific fungi (> 0.1% relative abundance) that statistically differ between baseline and YZ episode, we performed differential analyses based on the negative binomial distribution using the DESeq2 package version 1.34.0",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD75",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。",
+   "source": {
+    "quote": "To determine correlations between bacteria and fungi at baseline or YZ episode, we first performed centered log ratio transformation of relative abundance of fungi or bacteria.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  },
+  {
+   "id": "HD76",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and compute Spearman correlations between bacteria and fungi at baseline or YZ episode.",
+   "source": {
+    "quote": "Bacterial genera with mean relative abundance of > 1% and fungal genera with mean relative abundance of > 0.5% were selected for Spearman correlation.",
+    "section": "Statistical Analysis of the Mycobiota"
+   }
+  }
+ ]
+}
