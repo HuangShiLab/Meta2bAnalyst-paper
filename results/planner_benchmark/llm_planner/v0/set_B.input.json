@@ -1,0 +1,895 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v0.md",
+ "requests": [
+  {
+   "id": "HB01",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Quality-filter the raw 16S tags with QIIME (v1.9.1, split_libraries_fastq) and remove chimeras against the Silva database using usearch."
+  },
+  {
+   "id": "HB02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 Uparse（v7.0.100）把过滤后的序列按 ≥97% 的相似度聚类为 OTU，并为每个 OTU 的代表序列做物种注释。"
+  },
+  {
+   "id": "HB03",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversity indices Shannon and Simpson."
+  },
+  {
+   "id": "HB04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。"
+  },
+  {
+   "id": "HB05",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA)."
+  },
+  {
+   "id": "HB06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 Compound Discoverer 3.1（CD3.1）处理 UHPLC-MS/MS 产生的质谱原始数据，完成峰对齐、代谢物选取和定量。"
+  },
+  {
+   "id": "HB07",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Normalize the metabolomics data with the area normalization method when the data are not normally distributed."
+  },
+  {
+   "id": "HB08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。"
+  },
+  {
+   "id": "HB09",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome."
+  },
+  {
+   "id": "HB10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。"
+  },
+  {
+   "id": "HB11",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Generate volcano plots of these metabolites with ggplot2 based on log2 (FoldChange) and -log10 (p-value) to identify metabolites of interest."
+  },
+  {
+   "id": "HB12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 Pearson 方法分析这些差异代谢物之间的相关性。"
+  },
+  {
+   "id": "HB13",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Perform metabolic pathway enrichment analysis of these metabolites based on the KEGG database, treating a pathway as significant if its P value is <0.05."
+  },
+  {
+   "id": "HB14",
+   "lang": "zh",
+   "session_files": [],
+   "available_data": null,
+   "request": "比较各组之间的人口学特征和分娩数据：连续变量用 Student t 检验、Wilcoxon 秩和检验或 Mann-Whitney U 检验，分类变量用 χ² 或 Fisher 精确检验。"
+  },
+  {
+   "id": "HB15",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compare alpha diversity among the four groups with the Wilcoxon rank-sum test."
+  },
+  {
+   "id": "HB16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 LEfSe（linear discriminant analysis effect size）找出能够区分各组的标志性 taxa，LDA 得分阈值设为 4。"
+  },
+  {
+   "id": "HB17",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient."
+  },
+  {
+   "id": "HB18",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对 Illumina 平台的宏基因组原始 reads 做质控：用 FastQC 评估质量，用 Trimmomatic 去除低质量碱基和接头，再用 Bowtie2 比对到人类基因组去除宿主 reads。"
+  },
+  {
+   "id": "HB19",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abundance."
+  },
+  {
+   "id": "HB20",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。"
+  },
+  {
+   "id": "HB21",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between weightlifters and cyclists."
+  },
+  {
+   "id": "HB22",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。"
+  },
+  {
+   "id": "HB23",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples."
+  },
+  {
+   "id": "HB24",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。"
+  },
+  {
+   "id": "HB25",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, no transformation, NEGBIN model with 'Class' as fixed effect, and Benjamini-Hochberg FDR adjustment."
+  },
+  {
+   "id": "HB26",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。"
+  },
+  {
+   "id": "HB27",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Apply a presence and reproducibility filter, retaining only metabolites found in at least 80% of the samples within the same group and with a CV below 20% in the QC samples for the LC data (30% for the GC data)."
+  },
+  {
+   "id": "HB28",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。"
+  },
+  {
+   "id": "HB29",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution."
+  },
+  {
+   "id": "HB30",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。"
+  },
+  {
+   "id": "HB31",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importance in projection (VIP) > 1."
+  },
+  {
+   "id": "HB32",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MSI 等级给注释定级。"
+  },
+  {
+   "id": "HB33",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites identified in fecal and plasma."
+  },
+  {
+   "id": "HB34",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Demultiplex the Illumina sequencing output with Bcl2Fastq 2.20.0, verify read quality with FastQC, and trim adapters with Trim Galore."
+  },
+  {
+   "id": "HB35",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 Kraken2 和 Bracken 2.5 对双端 reads 进行分类并剔除被判定为宿主的 reads，再用 vsearch 1.10.2 拼接双端 reads。"
+  },
+  {
+   "id": "HB36",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the results with QIIME 2."
+  },
+  {
+   "id": "HB37",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "按厂家说明，以 2000 万个 Imtechella halotolerans 细胞为假设，估算样品中的细胞数。"
+  },
+  {
+   "id": "HB38",
+   "lang": "en",
+   "session_files": [],
+   "available_data": null,
+   "request": "Use structural equation modeling (lavaan in R) to create a latent variable of negative affect from the three IBR items and extract factor scores with lavPredict for further analyses."
+  },
+  {
+   "id": "HB39",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。"
+  },
+  {
+   "id": "HB40",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations and regressions controlling for child sex, race, family SES, method of delivery and breastfeeding (separately per time point, plus one model with both time points)."
+  },
+  {
+   "id": "HB41",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。"
+  },
+  {
+   "id": "HB42",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method of delivery and breastfeeding, separately for the 2-week and 18-month data and with both time points in one model."
+  },
+  {
+   "id": "HB43",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。"
+  },
+  {
+   "id": "HB44",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Run MaAsLin2 on genus- and species-level abundance data, separately at 2 weeks and 18 months, to identify taxa associated with negative affect at 30 months (default model, transformation and normalization; keep taxa present in at least 50% of samples; Benjamini-Hochberg q < .25)."
+  },
+  {
+   "id": "HB45",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对所有回归结果用 Benjamini-Hochberg 法计算 FDR 校正后的 q 值，显著性阈值取 q < .05。"
+  },
+  {
+   "id": "HB46",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用隐马尔可夫模型（HMM）估算真菌 ITS 区的拷贝数：用 MUSCLE 比对 LSU 和 SSU 侧翼序列，用 hmmbuild 构建 HMM，再用 nhmmer 在各基因组组装中搜索 ITS 两端。"
+  },
+  {
+   "id": "HB47",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2, compute the length-normalized mean depth, and take the ratio of ITS depth to the median single-copy marker gene depth."
+  },
+  {
+   "id": "HB48",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 InSilicoSeq 对 10 个酿酒酵母（S. cerevisiae）基因组组装各模拟 1500 万条 reads，比对后得到基于比对深度的拷贝数（CN-MD），再用 Student t 检验与参考拷贝数比较（p<0.05）。"
+  },
+  {
+   "id": "HB49",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "For the in silico mock communities, compute species relative abundances from the mapping hits and compare the expected with the observed relative abundances in R."
+  },
+  {
+   "id": "HB50",
+   "lang": "zh",
+   "session_files": [],
+   "available_data": null,
+   "request": "用残差法（residual method）按能量对膳食营养素进行校正，以控制热量摄入的混杂效应。"
+  },
+  {
+   "id": "HB51",
+   "lang": "en",
+   "session_files": [],
+   "available_data": null,
+   "request": "Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adjusted nutrients and food groups from the questionnaires administered at two time points."
+  },
+  {
+   "id": "HB52",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 KneadData（v0.7.7-alpha）去除宏基因组测序数据中的低质量 reads，并去除污染的人类序列。"
+  },
+  {
+   "id": "HB53",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiome profiling of the raw reads."
+  },
+  {
+   "id": "HB54",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。"
+  },
+  {
+   "id": "HB55",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Use MetaPhlAn v3.0.9 and HUMAnN v3.0 for taxonomic and functional profiling of the prokaryotic microbiome, respectively."
+  },
+  {
+   "id": "HB56",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。"
+  },
+  {
+   "id": "HB57",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Build a species-level SparCC correlation network: remove indirect effects by network deconvolution, keep only correlations with absolute rho of at least 0.78 (RMT-based threshold) and FDR < 0.001, then calculate the degree, betweenness centrality and closeness centrality of each node."
+  },
+  {
+   "id": "HB58",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 phyloseq 包计算加权 UniFrac 距离，用于比较 ITS 和 shotgun 两种方法。"
+  },
+  {
+   "id": "HB59",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test."
+  },
+  {
+   "id": "HB60",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。"
+  },
+  {
+   "id": "HB61",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Trim adapters from the 16S reads with cutadapt in QIIME2 (version 2019.10)."
+  },
+  {
+   "id": "HB62",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。"
+  },
+  {
+   "id": "HB63",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Assign taxonomy to the filtered sequences with the qiime feature-classifier classify-sklearn naive Bayes classifier trained on the deduplicated SILVA LTP combined with the eHOMD 16S rRNA RefSeq database."
+  },
+  {
+   "id": "HB64",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。"
+  },
+  {
+   "id": "HB65",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Calculate weighted and unweighted UniFrac distances from the rarefied ASVs (sampling depth 7,000) with the qiime diversity core-metrics-phylogenetic command."
+  },
+  {
+   "id": "HB66",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 scikit-bio 进行 PERMANOVA 检验。"
+  },
+  {
+   "id": "HB67",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction, excluding microbial taxa with a mean relative abundance below 0.001."
+  },
+  {
+   "id": "HB68",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "比较老年组与牙周病组之间细菌和代谢物的丰度：先对数据排序，再用 pingouin（v0.5.3）做 ANCOVA，并以 PPD 不小于 4 mm 的位点比例作为混杂因素。"
+  },
+  {
+   "id": "HB69",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples."
+  },
+  {
+   "id": "HB70",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。"
+  },
+  {
+   "id": "HB71",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Perform taxonomic identification against the Curated MicroSEQ 16S Reference Library v2013.1 database (based on Curated Greengenes v13.5), with 97% identity as the threshold for genus and species ID."
+  },
+  {
+   "id": "HB72",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。"
+  },
+  {
+   "id": "HB73",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Rarefy the samples to a sampling depth of 100 reads to normalize the variance."
+  },
+  {
+   "id": "HB74",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 Kruskal–Wallis 检验（两两比较，p 值取 0.05）评估各组 alpha 多样性差异的统计显著性。"
+  },
+  {
+   "id": "HB75",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantitative Bray–Curtis and weighted UniFrac."
+  },
+  {
+   "id": "HB76",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用基于置换的 ANOVA（PerMANOVA，999 次置换，diversity 插件的 beta group significance 命令）检验不同组之间的差异是否有统计学意义。"
+  },
+  {
+   "id": "HB77",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Generate Principal coordinate analysis (PCoA) plots with the QIIME2 Emperor tool to explore the structure of the bacterial community."
+  },
+  {
+   "id": "HB78",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "根据 Ion Reporter（v5.18）生成的 OTU 表，绘制各分类学水平的物种组成条形图。"
+  },
+  {
+   "id": "HB79",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs against Silva) and QIIME2 with specific primers for each region."
+  },
+  {
+   "id": "HB80",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。"
+  },
+  {
+   "id": "HB81",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Euler diagram."
+  },
+  {
+   "id": "HB82",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "把注释为放线菌（Actinobacteria）的序列用 MAFFT 比对后导入 MEGAX，用最大似然法构建系统发育树（bootstrap 1000 次），并得到系统发育距离矩阵和多样性参数。"
+  },
+  {
+   "id": "HB83",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Calculate the phylogenetic signal (K and lambda) in R with the phytools package."
+  },
+  {
+   "id": "HB84",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 Tax4Fun 基于 SILVA 数据库注释的 OTU 表，预测细菌类群的功能谱。"
+  },
+  {
+   "id": "HB85",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for differential enrichment (KEGG Orthology, KO) using the non-parametric t-test performed on QIIME."
+  },
+  {
+   "id": "HB86",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。"
+  }
+ ]
+}

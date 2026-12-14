@@ -1,0 +1,240 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v0.md",
+ "requests": [
+  {
+   "id": "HO-L1",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample"
+  },
+  {
+   "id": "HO-L2",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Compute unweighted and weighted UniFrac distances between all pairs of samples"
+  },
+  {
+   "id": "HO-L3",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联"
+  },
+  {
+   "id": "HO-L4",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用ANCOM方法识别组间差异分类群"
+  },
+  {
+   "id": "HO-L5",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Fit PLS-DA to the metabolomics data to discriminate the two groups"
+  },
+  {
+   "id": "HO-L6",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "对差异代谢物做代谢通路富集分析"
+  },
+  {
+   "id": "HO-M1",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异"
+  },
+  {
+   "id": "HO-M2",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites"
+  },
+  {
+   "id": "HO-M3",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Test unweighted UniFrac distances for association with sample metadata using PERMANOVA"
+  },
+  {
+   "id": "HO-M4",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "在控制年龄、性别、BMI等协变量的条件下分析菌群特征与疾病状态的关联"
+  },
+  {
+   "id": "HO-M5",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation"
+  },
+  {
+   "id": "HO-M6",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性"
+  },
+  {
+   "id": "HO-M7",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change"
+  },
+  {
+   "id": "HO-M8",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA"
+  },
+  {
+   "id": "HO-M9",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC"
+  },
+  {
+   "id": "HO-H1",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compute Spearman rank correlations between gut microbes and serum metabolites"
+  },
+  {
+   "id": "HO-H2",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Estimate microbe-metabolite co-occurrence probabilities with mmvec"
+  },
+  {
+   "id": "HO-H3",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Estimate the microbial contribution to metabolite variation with MIMOSA2"
+  },
+  {
+   "id": "HO-R1",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Compute the temporal core microbiome across body sites and individuals"
+  },
+  {
+   "id": "HO-R2",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Pool effect sizes across cohorts with a random-effects meta-analysis"
+  },
+  {
+   "id": "HO-R3",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用qPCR定量cutC基因与转录本的丰度并做组间比较"
+  },
+  {
+   "id": "HO-R4",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Predict metaproteomic profiles from metagenomic and metatranscriptomic data"
+  },
+  {
+   "id": "HO-R5",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration"
+  }
+ ]
+}
