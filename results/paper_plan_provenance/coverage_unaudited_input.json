@@ -1,0 +1,49 @@
+[
+ {
+  "paper": "lloydprice2019_ibd",
+  "step": "step3_norm_metabolome",
+  "module": "normalization",
+  "parameters_as_generated": {
+   "data_type": "metabolome",
+   "method": "zscore"
+  }
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "step": "step10_permanova_mbx",
+  "module": "permanova",
+  "parameters_as_generated": {
+   "group_column": "diagnosis",
+   "distance_metric": "euclidean",
+   "data_type": "metabolome",
+   "subject_column": "subject"
+  }
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "step": "step12_mbx_marker",
+  "module": "metabolome_marker",
+  "parameters_as_generated": {
+   "group_column": "diagnosis",
+   "transformation": "log1p",
+   "test_method": "welch"
+  }
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "step": "step17_volcano",
+  "module": "volcano",
+  "parameters_as_generated": {
+   "group_column": "diagnosis"
+  }
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "step": "step7_met_pca",
+  "module": "metabolome_pca",
+  "parameters_as_generated": {
+   "transformation": "zscore",
+   "group_column": "insulin_resistance"
+  }
+ }
+]
