@@ -1,0 +1,45 @@
+{"id": "HF47", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Cox regression is a named model not in the catalogue."}
+{"id": "HF48", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Predictive mean matching is a named method not among the imputation methods offered."}
+{"id": "HF49", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Kaplan-Meier curves are a named method not in the catalogue."}
+{"id": "HF50", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Cox proportional-hazards models are a named model not in the catalogue."}
+{"id": "HF51", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Barcode demultiplexing, length filtering and direction correction are read processing before an abundance table."}
+{"id": "HF52", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "DADA2 denoising to ASVs is read processing before an abundance table."}
+{"id": "HF53", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": false, "note": "Normalizing counts to a fixed depth per sample is rarefaction, a requested normalization step."}
+{"id": "HF54", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Taxonomic classification of ASVs is taxonomic assignment before an abundance table."}
+{"id": "HF55", "label": "plan", "modules": ["microbiome_alpha"], "reason": "", "debatable": true, "note": "Alpha diversity is microbiome_alpha; ACE and Chao are not named options, only richness."}
+{"id": "HF56", "label": "plan", "modules": ["microbiome_marker"], "reason": "", "debatable": true, "note": "Wilcoxon rank-sum differential abundance is named most directly by microbiome_marker; aldex2 also offers Mann-Whitney."}
+{"id": "HF57", "label": "plan", "modules": ["microbiome_pcoa"], "reason": "", "debatable": false, "note": "PCoA on Bray-Curtis distance is carried out by microbiome_pcoa."}
+{"id": "HF58", "label": "plan", "modules": ["permanova"], "reason": "", "debatable": false, "note": "PERMANOVA of differences between sample groups is the permanova module."}
+{"id": "HF59", "label": "plan", "modules": ["paired_differential_test"], "reason": "", "debatable": true, "note": "Wilcoxon signed-rank differential abundance is paired_differential_test; the request does not state the pairing."}
+{"id": "HF60", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "LEfSe is a named method not in the catalogue."}
+{"id": "HF61", "label": "plan", "modules": ["metabolome_pca"], "reason": "", "debatable": false, "note": "PCA is carried out only by metabolome_pca."}
+{"id": "HF62", "label": "plan", "modules": ["opls_da"], "reason": "", "debatable": false, "note": "OPLS-DA with seven-fold cross-validation is opls_da with its cv_folds parameter."}
+{"id": "HF63", "label": "plan", "modules": ["opls_da", "metabolome_marker"], "reason": "", "debatable": true, "note": "VIP needs opls_da; the t-test or Wilcoxon metabolite screen with BH correction is metabolome_marker."}
+{"id": "HF64", "label": "plan", "modules": ["pathway_kegg"], "reason": "", "debatable": true, "note": "KEGG pathway enrichment of differential metabolites maps to pathway_kegg, which lists microbiome as its input."}
+{"id": "HF65", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Comparisons of clinical variables are ordinary statistics on non-omics variables."}
+{"id": "HF66", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "Only bacteria-metabolite correlations are carried out (cross_correlation); cytokines and oxidative stress markers are not."}
+{"id": "HF67", "label": "plan", "modules": ["random_forest"], "reason": "", "debatable": true, "note": "Random forest is a catalogue module, but it accepts microbiome only, not metabolite features."}
+{"id": "HF68", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": false, "note": "No module performs leave-one-out cross-validation of a model."}
+{"id": "HF69", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": false, "note": "No module builds ROC curves or computes AUC."}
+{"id": "HF70", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Comparing AUC values across models is ordinary statistics on non-omics variables."}
+{"id": "HF71", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "DADA2 processing of raw reads to OTUs is read processing before an abundance table."}
+{"id": "HF72", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Filtering sequences and constructing the feature table precede the abundance table."}
+{"id": "HF73", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": false, "note": "Normalizing to the minimum sequencing depth is rarefaction, a requested normalization step."}
+{"id": "HF74", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Quality control of raw sequencing reads is read processing before an abundance table."}
+{"id": "HF75", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "DIAMOND taxonomic classification is taxonomic assignment before an abundance table."}
+{"id": "HF76", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Comparisons of continuous clinical variables are ordinary statistics on non-omics variables."}
+{"id": "HF77", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "One-way ANOVA with post-hoc tests on group variables is ordinary statistics on non-omics variables."}
+{"id": "HF78", "label": "plan", "modules": ["permanova"], "reason": "", "debatable": false, "note": "PERMANOVA on Bray-Curtis dissimilarities is the permanova module."}
+{"id": "HF79", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "LEfSe is a named method not in the catalogue."}
+{"id": "HF80", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": true, "note": "Log transformation is a requested normalization step; for microbiome only CLR, not plain log, is specified."}
+{"id": "HF81", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": false, "note": "Density ridgeline and box plots are not produced by any catalogue module."}
+{"id": "HF82", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Compound Discoverer component extraction is spectra processing before an abundance table."}
+{"id": "HF83", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "MS2 spectral library annotation is annotation before an abundance table."}
+{"id": "HF84", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Annotating chemical identification results is annotation upstream of the abundance table."}
+{"id": "HF85", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": true, "note": "Normalization is requested as a step; data from different measurements might instead suggest batch correction."}
+{"id": "HF86", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": true, "note": "Log transformation is a requested normalization step (log1p); trimming is not offered."}
+{"id": "HF87", "label": "plan", "modules": ["metabolome_pca"], "reason": "", "debatable": false, "note": "PCA of metabolomic data is metabolome_pca."}
+{"id": "HF88", "label": "plan", "modules": ["opls_da"], "reason": "", "debatable": false, "note": "OPLS-DA is named and carried out by opls_da."}
+{"id": "HF89", "label": "plan", "modules": ["metabolome_marker"], "reason": "", "debatable": false, "note": "t-test per metabolite between groups is differential metabolite analysis."}
+{"id": "HF90", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "ChemRICH is a named method not in the catalogue; metabolite_class_enrichment does not name it."}
+{"id": "HF91", "label": "plan", "modules": ["pathway_kegg"], "reason": "", "debatable": true, "note": "Pathway analysis of differential metabolites maps to pathway_kegg, which lists microbiome as its input."}

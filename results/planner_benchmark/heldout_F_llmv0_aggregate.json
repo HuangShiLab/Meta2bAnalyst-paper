@@ -1,0 +1,232 @@
+{
+ "label": "F_llmv0",
+ "n_items": 91,
+ "n_module_items": 36,
+ "macro": {
+  "precision": 1.0,
+  "recall": 0.9722,
+  "f1": 0.9815
+ },
+ "micro": {
+  "precision": 1.0,
+  "recall": 0.9474,
+  "f1": 0.973
+ },
+ "exact_items": 34,
+ "exact_rate_wilson95": [
+  0.819,
+  0.985
+ ],
+ "refusals_correct": 46,
+ "refusals_total": 55,
+ "refusal_rate_wilson95": [
+  0.717,
+  0.911
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 20,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 20,
+   "exact_rate_wilson95": [
+    0.839,
+    1.0
+   ]
+  },
+  "mid": {
+   "n_module_items": 14,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 14,
+   "exact_rate_wilson95": [
+    0.785,
+    1.0
+   ]
+  },
+  "high": {
+   "n_module_items": 2,
+   "macro": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.667
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667
+   },
+   "exact_items": 0,
+   "exact_rate_wilson95": [
+    0.0,
+    0.658
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 17,
+   "macro": {
+    "precision": 1.0,
+    "recall": 0.9706,
+    "f1": 0.9804
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.9444,
+    "f1": 0.9714
+   },
+   "exact_items": 16,
+   "exact_rate_wilson95": [
+    0.73,
+    0.99
+   ]
+  },
+  "zh": {
+   "n_module_items": 19,
+   "macro": {
+    "precision": 1.0,
+    "recall": 0.9737,
+    "f1": 0.9825
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.95,
+    "f1": 0.9744
+   },
+   "exact_items": 18,
+   "exact_rate_wilson95": [
+    0.754,
+    0.991
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HF12",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "item_id": "HF19",
+   "tier": "high",
+   "kind": "modules",
+   "recall": 0.5,
+   "precision": 1.0,
+   "f1": 0.667,
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "planned": [
+    "heatmap"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HF30",
+   "tier": "high",
+   "kind": "modules",
+   "recall": 0.5,
+   "precision": 1.0,
+   "f1": 0.667,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [
+    "volcano"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HF37",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "permanova"
+   ]
+  },
+  {
+   "item_id": "HF40",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "outlier_detection"
+   ]
+  },
+  {
+   "item_id": "HF42",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "item_id": "HF48",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HF63",
+   "tier": "high",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "metabolome_marker",
+    "opls_da"
+   ]
+  },
+  {
+   "item_id": "HF66",
+   "tier": "high",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "cross_correlation"
+   ]
+  },
+  {
+   "item_id": "HF80",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HF90",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  }
+ ]
+}

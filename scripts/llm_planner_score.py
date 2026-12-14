@@ -48,7 +48,7 @@ def load_score():
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=list("ABCDE"), help="a held-out set")
+    ap.add_argument("--set", choices=list("ABCDEF"), help="a held-out set")
     ap.add_argument("--items", help="items file; default the held-out file of --set "
                                     "(the 50 development requests: results/planner_benchmark/items.json)")
     ap.add_argument("--name", help="stem of the output files; default the set letter (use DEV for the development set)")

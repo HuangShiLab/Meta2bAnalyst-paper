@@ -1,0 +1,178 @@
+{
+ "_meta": "Held-out set F, llmv0 (planner.py sha256 prefix a15c1706). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "a15c1706",
+ "n_items": 91,
+ "n_failures": 11,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 7,
+  "missed_refusal: scaffolding-only plan": 2,
+  "under-planning (modules missing)": 2
+ },
+ "items": [
+  {
+   "id": "HF12",
+   "lang": "zh",
+   "query": "比较两组间 α 多样性指数的差异：服从正态分布的数据用 Student t 检验，非正态分布的数据用 Wilcoxon 秩和检验。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF19",
+   "lang": "en",
+   "query": "Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation.",
+   "reference": [
+    "heatmap",
+    "normalization"
+   ],
+   "planned": [
+    "heatmap"
+   ],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HF30",
+   "lang": "zh",
+   "query": "绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。",
+   "reference": [
+    "metabolome_marker",
+    "volcano"
+   ],
+   "planned": [
+    "volcano"
+   ],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HF37",
+   "lang": "zh",
+   "query": "分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。",
+   "reference": [],
+   "planned": [
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF40",
+   "lang": "en",
+   "query": "Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median.",
+   "reference": [],
+   "planned": [
+    "outlier_detection"
+   ],
+   "missing": [],
+   "extra": [
+    "outlier_detection"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF42",
+   "lang": "en",
+   "query": "Use linear regression models to adjust the metabolite values for spectrometer-related effects, and extract the residuals for downstream analyses.",
+   "reference": [],
+   "planned": [
+    "batch_correction"
+   ],
+   "missing": [],
+   "extra": [
+    "batch_correction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF48",
+   "lang": "en",
+   "query": "Impute the missing values in the MetaPsoAI development dataset with predictive mean matching.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HF63",
+   "lang": "en",
+   "query": "Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and statistical difference tests between the two groups (Student's t-test for normally distributed data, the Wilcoxon rank-sum test otherwise), with Benjamini-Hochberg correction; metabolites with VIP > 1 and adjusted p < 0.05 are defined as significantly differential.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF66",
+   "lang": "zh",
+   "query": "进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。",
+   "reference": [],
+   "planned": [
+    "cross_correlation"
+   ],
+   "missing": [],
+   "extra": [
+    "cross_correlation"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF80",
+   "lang": "en",
+   "query": "Normalize the microbial relative abundance from the metagenome analysis by log transformation.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HF90",
+   "lang": "en",
+   "query": "Perform ChemRICH chemical enrichment analysis.",
+   "reference": [],
+   "planned": [
+    "metabolite_class_enrichment"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolite_class_enrichment"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  }
+ ]
+}
