@@ -32,24 +32,30 @@ VERSIONS = [
     ("it1", "Iteration 1", "dabd9295"),
     ("it2", "Iteration 2", "879badb7"),
     ("it3", "Iteration 3", "dc776d57"),
+    ("it4", "Iteration 4", "60646d33"),
 ]
 #: set -> (items file, role, {version key: (run tag, blind?)})
 SETS = {
     "A": ("heldout_a_items.json",
           "repair source of iteration 1",
           {"base": ("prefix", True), "it1": ("postfix", False), "it2": ("post2", True),
-           "it3": ("post3", True)}),
+           "it3": ("post3", True), "it4": ("post4", True)}),
     "B": ("heldout_b_items.json",
           "authored blind to set A; repair source of iteration 2",
           {"base": ("prefix", True), "it1": ("postfix", True), "it2": ("post2", False),
-           "it3": ("post3", False)}),
+           "it3": ("post3", False), "it4": ("post4", False)}),
     "C": ("heldout_c_items.json",
           "authored blind to sets A and B; repair source of iteration 3",
           {"base": ("base", True), "it1": ("prefix", True), "it2": ("postfix", True),
-           "it3": ("post3", False)}),
+           "it3": ("post3", False), "it4": ("post4", False)}),
     "D": ("heldout_d_items.json",
-          "authored blind to sets A, B and C",
-          {"base": ("base", True), "it2": ("it2", True), "it3": ("it3", True)}),
+          "authored blind to sets A, B and C; repair source of iteration 4",
+          {"base": ("base", True), "it1": ("it1", True), "it2": ("it2", True),
+           "it3": ("it3", True), "it4": ("post4", False)}),
+    "E": ("heldout_e_items.json",
+          "authored blind to sets A, B, C and D",
+          {"base": ("base", True), "it1": ("it1", True), "it2": ("it2", True),
+           "it3": ("it3", True), "it4": ("it4", True)}),
 }
 
 
@@ -103,7 +109,8 @@ def main() -> None:
         })
 
     parity = {}
-    for key, tag in (("base", "prefix"), ("it1", "postfix"), ("it2", "post2"), ("it3", "post3")):
+    for key, tag in (("base", "prefix"), ("it1", "postfix"), ("it2", "post2"), ("it3", "post3"),
+                     ("it4", "post4")):
         a = load(RES / f"planner_registry_parity_{tag}.json")
         if not a:
             continue

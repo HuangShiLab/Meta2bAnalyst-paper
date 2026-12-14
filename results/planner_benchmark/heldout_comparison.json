@@ -72,6 +72,16 @@
      "relation": "blind",
      "planner_sha256_prefix": "dc776d57",
      "run": "post3"
+    },
+    "it4": {
+     "exact": "14/18",
+     "exact_wilson95": "0.548–0.91",
+     "macro_f1": "0.926",
+     "micro_f1": "0.920",
+     "refusals": "5/5",
+     "relation": "blind",
+     "planner_sha256_prefix": "60646d33",
+     "run": "post4"
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -125,6 +135,16 @@
      "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
      "run": "post3"
+    },
+    "it4": {
+     "exact": "33/40",
+     "exact_wilson95": "0.68–0.913",
+     "macro_f1": "0.908",
+     "micro_f1": "0.919",
+     "refusals": "42/46",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "60646d33",
+     "run": "post4"
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -178,13 +198,23 @@
      "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
      "run": "post3"
+    },
+    "it4": {
+     "exact": "10/12",
+     "exact_wilson95": "0.552–0.953",
+     "macro_f1": "0.833",
+     "micro_f1": "0.909",
+     "refusals": "23/23",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "60646d33",
+     "run": "post4"
     }
    },
    "single_model": "not run (provider balance exhausted)"
   },
   {
    "set": "Held-out set D",
-   "role": "authored blind to sets A, B and C",
+   "role": "authored blind to sets A, B and C; repair source of iteration 4",
    "items": "18 module / 58 refusal",
    "languages": {
     "en": 38,
@@ -201,6 +231,16 @@
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
      "run": "base"
+    },
+    "it1": {
+     "exact": "6/18",
+     "exact_wilson95": "0.163–0.563",
+     "macro_f1": "0.489",
+     "micro_f1": "0.667",
+     "refusals": "32/58",
+     "relation": "blind",
+     "planner_sha256_prefix": "dabd9295",
+     "run": "it1"
     },
     "it2": {
      "exact": "9/18",
@@ -221,6 +261,16 @@
      "relation": "blind",
      "planner_sha256_prefix": "dc776d57",
      "run": "it3"
+    },
+    "it4": {
+     "exact": "18/18",
+     "exact_wilson95": "0.824–1.0",
+     "macro_f1": "1.000",
+     "micro_f1": "1.000",
+     "refusals": "47/58",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "60646d33",
+     "run": "post4"
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -249,6 +299,13 @@
    "unrequested_plans_among_failed": "0/3"
   },
   "it3": {
+   "all": "201/204",
+   "canonical_en": "65/65",
+   "canonical_zh": "65/65",
+   "description": "71/74",
+   "unrequested_plans_among_failed": "0/3"
+  },
+  "it4": {
    "all": "201/204",
    "canonical_en": "65/65",
    "canonical_zh": "65/65",
