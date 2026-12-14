@@ -52,13 +52,19 @@ def _context(item: Dict) -> Dict:
 
 
 def _score(plan, item: Dict) -> Dict:
+    # Scaffolding modules are excluded from scoring UNLESS the reference set
+    # names one explicitly ("TMM normalization" is user intent, not an
+    # auto-injected add-on). Rule fixed on 2026-12-14, before held-out set B
+    # was first run; no development-set or set-A item names a scaffolding
+    # module, so neither set's scores are affected.
+    benign = BENIGN - set(item.get("ref") or [])
     refusal = bool(getattr(plan, "clarification_needed", False)) if plan else True
     if item.get("expect_refusal"):
         # what a non-refusing planner planned instead is the evidence
-        planned = sorted({s.module for s in plan.steps} - BENIGN) if plan else []
+        planned = sorted({s.module for s in plan.steps} - benign) if plan else []
         return {"kind": "refusal", "ok": refusal == item["expect_refusal"],
                 "got_refusal": refusal, "planned": planned}
-    planned = sorted({s.module for s in plan.steps} - BENIGN) if plan else []
+    planned = sorted({s.module for s in plan.steps} - benign) if plan else []
     ref = set(item["ref"])
     inter = set(planned) & ref
     recall = len(inter) / len(ref) if ref else 1.0
