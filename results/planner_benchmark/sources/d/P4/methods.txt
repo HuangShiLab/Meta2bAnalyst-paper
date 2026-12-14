@@ -1,0 +1,61 @@
+Study Design and Methods
+
+Study Design
+
+This microbiome study was coupled to the Step Up Yellow Zone Inhaled Corticosteroids to Prevent Exacerbations (STICS) clinical trial,
+15
+conducted by the National Heart, Lung, and Blood Institute’s AsthmaNet.
+14
+The STICS clinical trial was approved by the AsthmaNet steering committee, protocol review committee, and data and safety monitoring board. The trial was approved independently by each of the institutional review boards of the clinical sites. We obtained informed consent from all participants.
+
+The STICS clinical trial recruited school-aged children with mild asthma who were being treated with daily low-dose inhaled corticosteroids (ICS). Detailed of the STICS clinical trial study design, YZ criteria, clinical information of study participants, and the outcomes can be found in a previous publication.
+14
+In brief, 254 children 5 to 11 years of age and from different sites across the United States were treated for 48 weeks with low-dose inhaled glucocorticoids. YZ episodes were identified by the occurrence of any of the following: the use of two doses (four inhalations) of rescue albuterol in 6 h, the use of three doses (six inhalations) of rescue albuterol in 24 h, or one night awakening that was the result of asthma that was treated with albuterol.
+14
+When the children showed early signs of loss of asthma control (YZ episode), children were treated randomly with either the same dose of ICS (1 × ICS), or quintupled dose of ICS (5 × ICS) for 7 days.
+14
+
+Nasal blow samples were collected in children at the randomization visit (baseline) when asthma symptoms were well controlled and at the time of the first episode of early signs of loss of asthma control (YZ episode) (e-Fig 1). The samples from the YZ time point were collected before ICS treatment to avoid potential influence of high-dose ICS to nasal microbiota. YZ samples collected by parents at home followed the sample collection protocol received at the randomization visit. Nasal samples were used for characterization of the bacterial microbiome previously
+6
+
+,
+
+14
+and fungal microbiome in the current study.
+
+ITS1 Sequencing and Data Processing
+
+Total nucleic acid was extracted from nasal blow samples (200 μL) using the bioMerieux NucliSENS easyMAG automated extractor kit following standard protocol. Negative and positive controls were included in each sequence run. Internal transcribed spacer 1 (ITS1) region of fungal genomic DNA was amplified using primers: 18S-F—GTAAAAGTCGTAACAAGGTTTC and 5.8S-1R—GTTCAAAGAYTCGATGATTCAC, followed by sequencing on an Illumina Miseq (2 × 300 bp) platform. ITS1 was chosen because as it captures a more diverse fungal population than ITS2 and 18S rRNA.
+16
+
+,
+
+17
+
+Raw sequencing reads were demultiplexed using Illumina software. Reads in each sample were processed using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3).
+18
+A classification with a confidence of < 0.5 was assigned as unclassified. To assign taxonomy of unclassified fungal genera additionally, we aligned all ASVs that were unclassified at the genus level to the Nucleotide database using the Basic Local Alignment Search Tool (BLAST+) (version 2.7.1). A given ASV was assigned to a specific genus based on Nucleotide taxonomy if the alignment of an ASV read was > 95% identity and 95% coverage to the Nucleotide database, as suggested previously.
+19
+
+Samples with < 5,000 reads were removed from the analysis. The ITS1 sequencing reads from the remaining samples were rarefied to 5,000 reads/sample and were transformed to relative abundance. Taxa with mean relative abundance of > 0.1% were used for downstream analysis. Additionally, taxa identified as plant based on National Center for Biotechnology Information taxonomy were filtered out, including Solanum, Dioscorea, Pisum, Sinapis, Daucus, Cicer, Trifolium, Glycine, and Prunus. All the taxa found within negative controls (water and extraction controls) were < 0.1% in nasal wash samples; therefore, our analysis results were not impacted by potential contamination from negative controls.
+
+Quantification of Fungal Load
+
+We performed a FungiQuant assay (Thermo Fisher Scientific) to quantify the fungal 18S rRNA gene copy based on a previous study.
+20
+Based on the quantitative polymerase chain reaction approach, a Candida albicans 18S rRNA gene clone was used as quantification standard.
+
+Statistical Analysis of the Mycobiota
+
+Hierarchical clustering using complete linkage was used to explore the mycobiota patterns among all participants. Fungal genera with relative abundance of > 0.1%, along with the remaining genera aggregated as “others,” were included in the construct of clustering and generating a heatmap. Clustering and a heatmap of Malassezia species at baseline also were produced. Pearson correlation analysis was used to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables. The Kruskal-Wallis test or Wilcoxon signed-rank test were used to test associations between mycobiota characteristics with categorical clinical variables. Linear regression analysis was performed for modelling the relationship between the annualized YZ episodes and the relative abundance of Malassezia species. In the model, annualized YZ episodes were treated as the response variable; the relative abundance of Malassezia species was the predictor; and age, sex, BMI, virus presence in nasal blow samples, or pet exposure were covariates.
+
+Cox proportional hazards analysis assessed the association between time for YZ episode development (response) and log-transformed relative abundance of the fungal genera (predictor). The association was examined by likelihood ratio test and was visualized via Kaplan-Meier curves. Because the predictor (relative abundance of Malassezia species) was a continuous variable and Kaplan-Meier analysis handles only categorical predictors, we divided Malassezia species into the high-abundance group and the low-abundance group, with the best cutpoint that led to the largest difference in survival by log-rank test (each group has at least 30% of samples). The proportional hazards assumption was tested via scaled Schoenfeld residuals and was not rejected. The model stability was examined by removing two samples with slightly larger DFBETA, which led to consistent conclusions.
+
+To test the robustness of our results on association between Malassezia species and future loss of asthma control or asthma exacerbation and to ensure that results are not driven by data from one geographical location or sample collection site, we performed sensitivity tests by excluding samples from one of nine geographic locations, so that each sensitivity test used samples from the eight remaining geographic locations.
+
+To identify specific fungi (> 0.1% relative abundance) that statistically differ between baseline and YZ episode, we performed differential analyses based on the negative binomial distribution using the DESeq2 package version 1.34.0 (R Foundation for Statistical Computing). We further inspected the results by plotting raw and relative abundance of the fungal data and removed any differential fungal taxa that likely were driven by one or two samples.
+
+To determine correlations between bacteria and fungi at baseline or YZ episode, we first performed centered log ratio transformation of relative abundance of fungi or bacteria. Bacterial genera with mean relative abundance of > 1% and fungal genera with mean relative abundance of > 0.5% were selected for Spearman correlation. All bacteria-fungi correlations were plotted using corrplot package in R software (R Foundation for Statistical Computing).
+
+All of the above analyses were performed in R version 4.1.2. A P value of < .05 was considered statistically significant. P values were adjusted by false discovery rate when multiple comparisons were involved. These include association analysis between fungi and multiple clinical factors. An adjusted P value of < .1 was considered statistically significant.
+

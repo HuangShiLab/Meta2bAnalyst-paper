@@ -1,0 +1,68 @@
+Materials and Methods
+
+All procedures involving animals from years 1–3, in this study were conducted under an experimental license from the Irish Department of Health and Children, while procedures involving animals from year four were conducted under an experimental license (AE19132/P011) from the Health Products Regulatory Authority. Both licenses where issued in accordance with the cruelty to Animals Act 1876 and the European Communities (Amendment of Cruelty to Animals Act 1876) Regulations 2002 and 2005.
+
+Animal Model
+
+A total of 87 Simmental bulls over 4 years comprising 20, 33, 14, and 20 bulls in years 1, 2, 3, and 4, respectively, were used. They were the progeny of spring-calving cows bred to Simmental sires as described by Lawrence et al. (2011). The RFI measurement period was carried out during the finishing phase. Animals were offered ad libitum concentrates (860 g/kg rolled barley, 60 g/kg soya bean meal, 60 g/kg molasses, and 20 g/kg minerals per vitamins) and 3 kg (dry matter = 242g/kg) of grass silage (Fitzsimons et al., 2014; McKenna et al., unpublished) for the duration of the trial period and prior to slaughter. All animals had continuous access to clean fresh drinking water. Individual feed intake was recorded daily using electronically controlled Calan gates (American Calan Inc., Northwood, NH, United States). The RFI measurement period lasted, on average, for 97 days (101, 107, 108, and 70 days in years 1, 2, 3, and 4, respectively). Mean age at the start of the RFI measurement period was 425 days (SD = 39.8). At the end of each period animals were slaughtered at a mean bodyweight of 580 (SD = 74.1) kg.
+
+RFI Calculation
+
+Residual feed intake was calculated for each animal as the difference between actual dry matter intake (DMI) and expected DMI. Expected DMI was computed for each animal using a multiple regression model, regressing DMI on metabolic body weight (MBW) and average daily live weight gain (ADG), with year included as a class variable. The model used was:
+
+| Yj=β0+τi+β1MBWj+β2ADGj+β3 BFj+ej
+
+Where Yj is the average DMI of the jth animal, β0 is the partial regression intercept, β1 is the partial regression coefficient on MBW
+0.75
+, β2 is the partial regression coefficient on ADG, and ej is the uncontrolled error of the jth animal. The coefficient of determination (R
+2
+) from this model was equal to 0.7 (P < 0.001) and the model was subsequently used to predict DMI for each animal.
+
+Rumen solid and liquid samples from cattle for the top (mean RFI = 0.85) and bottom (mean RFI = -0.76) sextiles were subjected to microbiomic analysis (n = 60). No bulls from year three ranked in upper sextiles for RFI. Mean slaughter age for LRFI and HRFI bulls was 515.4 days (SD = 42.3) and 525.5 days (SD = 33.6), respectively. There was no statistical difference in age between treatment groups (P > 0.05). For logistical reasons seven samples could not be obtained during the sampling process; leaving a sample size of n = 53; 12 solid LRFI, 14 solid HRFI, 13 liquid LRFI and 14 liquid HRFI for microbiomic analysis.
+
+Sample Collection at Slaughter
+
+Blood samples were obtained by jugular venepuncture from each animal before feeding, on the day prior to slaughter. Blood samples were collected into a 9- and 4-ml evacuated tube containing lithium heparin and sodium fluoride – EDTA K3, respectively, as anticoagulants (Greiner Vacuette, Cruinn Diagnostics, Dublin, Ireland).
+
+Digesta contents were sampled from five different locations, inclusive of the dorsal and ventral sacs, within the rumen of each bull immediately after slaughter. Liquid and solid fractions of rumen content were separated by squeezing contents through four layers of cheese cloth. Both fractions were immediately frozen after separation in liquid nitrogen and then stored at -80°C.
+
+Metabolite Analysis
+
+Rumen Metabolites
+
+Rumen fluid (20 ml) of bulls from year one and two, were preserved with 0.5 mL of 9 M sulphuric acid and stored at –20°C for subsequent analysis VFAs. These samples were analyzed using an automated gas chromatograph (Shimadzu Gas Chromatography GC-8A, Shimadzu Corporation, Kyoto, Japan; Brotz and Schaefer, 1987) as previously described by Owens et al. (2008). Rumen fluid samples from year four were snap frozen and stored at –20°C for preservation. VFA analysis was conducted using model 3800 Varian gas chromatograph as previously described by Lynch et al. (2007). Absolute concentrations of VFAs for each sample were converted to molar proportions (n = 29, no result was obtained for one sample).
+
+Lactic acid concentration was determined using the SP-Ace Clinical Chemical Analyzer, (Alfa Wassermann Inc., West Caldwell, NJ, United States) and the l-lactic acid UV-method test kit (Roche/R-Biopharm, Darmstadt, Germany), whereas D-lactate concentration was determined using the enzyme D-lactate dehydrogenase (Roche/R-Biopharm). The concentration of ammonia was determined using the SP-Ace Clinical Chemical Analyzer and the Thermo Electron Infinity ammonia liquid stable reagent kinetic method (Thermo Fisher Scientific Inc., Waltham, MA, United States).
+
+Blood Metabolite
+
+Concentrations of β-hydroxybutyrate (βHB) was determined according to Lawrence et al. (2011). All metabolite concentrations were measured on an automatic analyser (AU400; Olympus, Tokyo, Japan). The sensitivity of each assay was defined as the lowest concentration detectable.
+
+DNA Extraction
+
+Approximately 20 g of frozen rumen liquid and solid digesta sample from each of the animals was used as a representative sample (McCabe et al., 2015). Each sample was homogenized to a fine frozen powder under liquid nitrogen using a pestle and mortar and stored at -80°C. Approximately 250 mg of homogenized frozen powder was used for DNA extraction from the solid and liquid fractions. DNA was extracted using the repeated bead beating and column purification method (Yu and Morrison, 2004). DNA quality was assessed on an agarose gel. DNA extract yield and purity were assessed with two consecutive readings on the Nanodrop 1000 spectrophotometer. The average A
+260
+/A
+280
+and A
+260
+/A
+230
+ratio for samples were 1.87 and 2.24, respectively.
+
+16S rRNA Amplicon Library Preparation
+
+Amplicon libraries (n = 53) targeting the V4 region of the 16S rRNA gene in bacteria and archaea were generated by PCR amplification. PCR reaction was performed for amplicon libraries with 20 ng of rumen microbial DNA from solid and liquid fractions and 515F forward and 806R reverse primers (Caporaso et al., 2011) designed with Nextera overhang adapters, using 1X KAPA HiFi HotStart ReadyMix DNA polymerase (Roche Diagnostics, West Sussex, United Kingdom). Cycle conditions were 95°C for 3 min, 28 PCR cycles; 95°C for 30 s, 55°C for 30 s, 72°C for 30 s and then 72°C for 5 min. Amplicons were purified using QIAquick PCR Purification Kit (Qiagen, Manchester, United Kingdom). A second PCR step attached dual indices and Illumina sequencing adapters using Nextera XT index kit. Cycle conditions were 95°C for 3 min, 8 PCR cycles; 95°C for 30 s, 55°C for 30 s, 72°C for 30 s and then 72°C for 5 min. Amplicon generation was validated through visualization on a 2% (w/v) agarose gel and concentration was measured on the Nanodrop 1000 spectrophotometer. Amplicons were pooled in equal concentrations and gel purified to remove unwanted products using the Qiagen Gel Extraction Kit (Qiagen, Manchester, United Kingdom). An extra purification step using the QIAquick Purification Kit (Qiagen, Manchester, United Kingdom) was performed to remove residual agarose. The pooled purified libraries were measured for purity and quantity on the Nanodrop 1000 and further quantified using the KAPA SYBR FAST universal kit with Illumina Primer Premix (Roche Diagnostics, West Sussex, United Kingdom). The library pool was then diluted and denatured as recommended by Illumina MiSeq library preparation guide. The cycle was conducted using 500 cycle MiSeq reagent kits.
+
+Sequence Analysis
+
+At this point, four samples were removed from the analysis due to low sequence output; 2 LRFI solid and 2 HRFI solid (n = 49). 16S rRNA gene amplicon sequences were quality checked with FASTQC (Andrews, 2010) and overlapping reads were merged using BBMerge from the BBMap package
+1
+. Merged reads from all samples were combined into a single dataset for processing with QIIME (version 1.9). Chimeric sequences were removed via USEARCH using the ChimeraSlayer GOLD database (Edgar et al., 2011). A combination of de novo and reference based OTU identification was carried out using the open reference calling method implemented within QIIME. Sequences were clustered at 97% identity into individual OTUs using UCLUST (Edgar et al., 2011) and a single representative sequence from each clustered OTU was aligned to the Greengenes database (version gg_13_8). Taxonomic classification for each OTU was determined using the default classifier; UCLUST (Edgar et al., 2011) within QIIME. OTUs with fewer than 100 sequences across all samples were excluded from further analysis (McMurdie and Holmes, 2014). A rarefaction curve was constructed to ensure sufficient sequencing depth had been achieved (Supplementary Figure S1). Sequence files associated with each sample have been submitted to the NCBI Sequence Read Archive (Accession no. PRJNA472866).
+
+A basic local alignment search tool (BLAST) against the NCBI non-redundant nucleotide data (Morgulis et al., 2008; Edgar, 2010) was used to further classify methanogens representative OTU sequences of interest.
+
+Statistical Analysis
+
+Raw sequencing counts were used to compute relative abundance per taxonomic level and OTU tables. A Wilcoxon rank sum test with correction for multiple testing using the Benjamini Hochberg method was then used to identify individual taxa differently represented across treatment groups. A transformation-based principal component analysis was performed by square root transformation of the relative abundance data and subjecting Bray Curtis similarity analysis. Distance based permutation multivariate analysis of variance (PERMANOVA) (Anderson and Walsh, 2013) was performed to test the null hypothesis that there were no differences in the microbial community structure across treatment at a significance level of P = 0.05 based on 9,999 permutations. Alpha diversity (observed OTUs, richness, Shannon and Simpson diversity indices) were calculated for each sample in PRIMER7. Group means were calculated for alpha diversity, VFA concentrations, daily DMI, RFI, and ADG within treatment groups. A Student’s T-test was used to analyze differences between means. Spearman’s correlation coefficient was used to examine if any significant correlations existed between RFI coefficients and the taxon present in the rumen and selected inter-taxonomic relationships. Inter-taxonomic relationships were investigated at genus level due to the limited sequence resolution available with the Illumina MiSeq. Spearman’s correlation analysis was conducted using Hmisc package R Studio (v3.1). For this analysis relationships were only explored if there was more than 0.1%-fold change of microbial taxa between the treatment groups.
+

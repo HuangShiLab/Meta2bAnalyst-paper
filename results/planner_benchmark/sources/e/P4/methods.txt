@@ -1,0 +1,43 @@
+[H2] MATERIALS AND METHODS
+
+[H3] Wastewater treatment plant.
+
+Brainerd Wastewater Treatment Facility has three full-scale SBRs averaging 6-h-long cycles. Typically, 1 h of static filling (SF), 1 h of mixed fill (MF), 2 h of aerobic react cycles, 1 h of settling, and one final hour for decanting, wasting excess activated sludge, and sitting idle. The final hour for decanting, wasting sludge, and sitting idle was not sampled. The program is set to fill the reactor up to a third with influent wastewater and two-thirds with activated sludge before beginning the react cycles. Additional details of the plant configuration and standard operations have been described by Johnston et al. (3).
+
+[H3] Sample collection.
+
+The sample trip occurred within 10 days at the start of each season (1 July 2017, 3 October 2017, 27 December 2017, and 27 March 2018). Samples were collected every 10 min from each SBR cycle. The SBRs are equipped with a faucet which draws from an individual reactor. These faucets were used to collect samples from the reactors. The faucets were drawn for at least 30 s to ensure a fresh sample not idle in the pipes.
+
+Five minutes prior to settling, we collected 20 liters of activated sludge in a carboy to simulate the settling occurring in the reactor. From the carboy, samples were collected from the settled sludge at the bottom using the carboy’s spigot valve, while grab samples were collected from the top half to represent decanted wastewater.
+
+Sample aliquots in 2-ml microcentrifuge tubes were rapidly frozen to approximately –72°C in a bath of dry ice and ethanol. No RNA stabilization solutions were used since preliminary testing determined them to be less consistent than rapid freezing (data not shown). Samples were stored at –80°C and thawed prior to nucleic acid extractions or chemical analysis.
+
+The transcriptional responses for 16S rRNA were quantified at every time interval. The 16S rRNA gene quantities were determined only at selected times. These time points represent the midpoint for static fill (30 min), mixed fill (80 min), the beginning of react cycle R1 (140 min), the ending of react cycle R2 (220 min), and the midpoint time for the decanted and settled sludge during settling (270 min). These six time points, for the triplicate reactors across the seasons, were used for 16S rRNA amplicon sequencing analysis to compare the 16S rRNA transcript and 16S rRNA gene abundances. These time points are abbreviated SF (static fill), MF (mixed fill), R1 (react 140 min), R2 (react 220 min), SS (settled sludge), and DW (decanted water).
+
+[H3] Nucleic acid extraction and reverse transcription.
+
+Frozen samples were centrifuged for 5 min at 13,000 × g to thaw and then resuspended and transferred into lysis buffer for either DNA or RNA extraction. Cells were disrupted using the FastPrep-24 5G homogenizer (Santa Ana, CA) for 40 s at 6 m/s. The DNA extractions were performed using 50 μl of homogenized sample and followed the protocol for the MP Biomedicals (Santa Ana, CA) FastDNA Spin kit for soil.
+
+RNA extractions were performed using 250 μl of sample following the protocol for the Quick-RNA fecal/soil microbe microprep kit by Zymo Research (Irvine, CA). During the final step to elute RNA from the filter, 50 μl of DNase/RNase-free water was used to create aliquots of the extracted RNA. After RNA extraction, DNA was removed using the TURBO DNA-free kit from Invitrogen (Carlsbad, CA). The incubation of the DNase enzyme was increased from 30 to 40 min before inactivation to ensure removal of residual DNA. Finally, reverse transcription was performed using the PrimeScript RT-PCR kit from TaKaRa (Kusatsu, Japan). The incubation step was increased from 15 to 20 min before inactivation to ensure that reverse transcription had completed. During protocol development, each step was confirmed using qPCR/RT-qPCR for two functional genes (16S rRNA and amoA) as well as DNA and RNA high-sensitivity fluorometric assays on a Qubit 4 fluorometer by Invitrogen (Carlsbad, CA) as shown in the supplemental material (Fig. S1 to S3).
+
+[H3] qPCR and RT-qPCR.
+
+Quantification was performed on a Bio-Rad CFX Connect real-time PCR instrument (Hercules, CA). Each reaction mixture contained 10 μl of PCR-grade water (Ambion Inc., Foster City, CA), 12.5 μl of 2× SsoFast EvaGreen Supermix (Bio-Rad Laboratories, Hercules, CA), 1.25 μl of 10-mg/liter bovine serum albumin solution (Millipore Sigma, St. Louis, MO), 0.5 μl of forward primer (0.5 μM), 0.25 μl of reverse primer (0.5 μM), and 0.5 μl of template (c)DNA. The primer set used targeted the 16S rRNA genes/transcript (V3 region 338-F [CCTACGGGAGGCAGCAG] and 518-R [ATTACCGCGGCTGCTGG] [44]), which served as a proxy for total biomass and protein synthesis capability. For statistical analysis, when a value fell below the detection limit after repetitive attempts, a value of half the detection limit was used (45). The average amplification standard had an efficiency of 92.9% ± 6.9% and R^2 coefficient of 0.968 ± 0.041.
+
+[H3] Sequencing and data analysis.
+
+Sequencing was performed by the University of Minnesota’s Genomic Core using V1-V3 primers for 16S rRNA based under conditions described by Johnston et al. (3, 46). Sequencing analysis was performed using DADA2 in RStudio (47). Default settings were used unless noted with truncLen=c(290,270) to remove low-quality ends. Reads under 200 bp were removed [minLen=c(200,200)]. Additional settings were maxMismatch = 1 and minOverlap = 20, which merges only ≥20 overlapping base pairs with 1 mismatching base pair. The distribution of sample reads is shown in Fig. S4.
+
+Operational taxonomic units (OTUs) referenced SILVA rRNA SSU 132 (48) at the 97% cutoff. DADA2 classified 1,002 OTUs at the genus level. The average sample finished with 44,601 ± 18,580 merged reads. Seven samples were poorly amplified, with a total of less than 1,000 reads, and were removed from the data set (Table S1).
+
+[H3] Statistical analysis.
+
+Statistical analysis and graphing were performed using RStudio version 3.6.0. Bray-Curtis dissimilarity was performed using the vegan package to calculate the distances and percent variance explained (49, 50). Adonis tests were used to determine the significance of ordination clusters. Analysis of variance (ANOVA) and regression analysis were used to determine the relationship between transcript abundances over time. Student t tests were used to determine significant differences across gene/transcript quantifications.
+
+[H3] Consistent core microbiome requirements.
+
+The three criteria we developed to determine the most stable organisms were abundance, activity, and growth. (i) Abundant OTUs were detectable each season (using an average of R1 and R2 for the three SBRs) and did not vary in relative 16S rRNA gene sequence abundance more than 1 log across all seasons. (ii) Active OTUs were detectable each season (using an average of R1 and R2 for the three SBRs) and did not vary in 16S rRNA transcript relative abundance more than 1 log across all seasons. The 1-log cutoffs were selected because microbial growth and diversity are log-normally distributed and meaningful biological differences often only occur over logarithmic increments (51). Additionally, we used these 1-log cutoffs since our previous works that focused on dynamic OTU abundance shifts over time have shown that OTU abundances significantly correlated with seasonal water temperature variations (annual sine wave pattern), regardless of the amplitude of the actual temperature change. In this study, we wanted to focus on larger-scale seasonal abundance variations of OTUs by selecting a 1-log cutoff to be applied to log-transformed data (52, 53). (iii) Growing OTUs measured a >1-log increase in absolute abundance when comparing the influent wastewater to the activated sludge community (using an average of R1 and R2 for the three SBRs). The absolute abundance was calculated by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtained by qPCR for each of the sampled sequencing batch reactor cycle phases. A more detailed equation and explanation can be found in the supplemental material (equation S1).
+
+[H3] Data availability.
+
+Sequences are available from the NCBI Sequence Read Archive with accession number PRJNA591266.

@@ -1,0 +1,56 @@
+Materials and Methods
+
+Study Area
+
+The study area is located in northern Indiana along the southern shore of Lake Michigan of the Laurentian Great Lakes. The focal point of the area is the Grand Calumet River, which has been highly urbanized during industrialization of the early 20th century. The Grand Calumet River flows into Lake Michigan through the channelized Indiana Ship Canal, and the entire river and associated shoreline is considered an “Area of Concern” by the International Joint Commission on boundary waters between the United States and Canada and therefore the focus of significant restoration efforts.
+
+Sample Collection
+
+Sampling sites were located in the Grand Calumet River at Columbus Drive (GCR), at the mouth of the river (GCM), at offshore locations north (GCN) and east (GCE) of the peninsula that lies between the river mouth and Jeorse Park, and at three nearshore locations: Jeorse Park (JP), East Chicago, IN; Whihala Beach (WH), Whiting, IN; and 63rd Street Beach (63rd), Chicago, IL (Figure 1; Byappanahalli and Nevers, 2019).
+
+FIGURE 1.
+
+Open in a new tab
+
+Sampling locations along the southern shore of Lake Michigan. Latitude and longitude for the study locations are as follows: 63rd, 41.782209/–87.572926; WH, 41.685118/–87.492282; GCR, 41.6394/–87.471276; GCM, 41.68719002/–87.43974003; GCN, 41.69217/–87.41554995; GCE, 41.66712/–87.40494006; and JP, 41.650478/–87.433551.
+
+Water samples (∼1.5 L) were collected in triplicate during three independent events in the summer of 2015. Two dates were during dry weather conditions (8/12, 9/1) and one date was after a rainfall event (9/21). The seven locations represented four sources: river (9 samples), river mouth (9 samples), nearshore (27 samples), and offshore (18 samples), for a total of 63 samples. Water from GCR was collected by tossing a sterile collection bucket from the bridge crossing at Columbus Drive; offshore surface water samples (GCM, GCN, GCE) were collected from a boat by dipping a sterile 1-L collection bottle below the surface; and nearshore samples (JP, WH, 63rd) were collected by dipping a 1-L collection bottle below the surface in 45-cm deep water. All samples were stored on ice directly after collection for return to the laboratory for processing within 6 h of collection.
+
+DNA Extraction
+
+Upon return to the laboratory samples were concentrated by vacuum filtration first through a 5.0 μm nitrocellulose (Millipore) then 0.2 μm nitrocellulose filter (Millipore) then stored at −80°C until DNA extraction. Total genomic DNA from each 0.2 μm filter was extracted using the MoBio PowerWater kit according to the manufacturer’s instructions. Nucleic acid quality (i.e., 260/280 ratio) was measured with a Nanodrop 1000 spectrophotometer (Thermo Fisher Scientific, Wilmington, DE, United States). DNA concentrations for all samples were measured by fluorometric quantitation using a Qubit
+®
+instrument and High Sensitivity dsDNA HS Assay kit (Thermo Fisher Scientific, Waltham, MA, United States); and purified DNA extracts were stored at −80°C until used.
+
+Illumina 16S rRNA Gene Sequencing
+
+The 16S rRNA gene in water DNA extracts was PCR-amplified using primers targeting the V3-V4 region (343-forward TAC GGR AGG CAG CAG and 804-reverse CTA CCR GGG TAT CTA ATC C) (Liu et al., 2008; Nossa et al., 2010). Primers with dual index tags were used to differentiate multiple samples in a single run following the manufacturer’s (Illumina, San Diego, CA, United States) suggested step out protocol (Gloor et al., 2010). Reactions were carried out using ∼10 ng of template DNA in Q5
+®
+High Fidelity DNA Polymerase 2X master mix (New England Biolabs). PCR amplicons were purified using AxyPrepMag PCR clean-up kit (Axygen Scientific) and quantified using a Nanodrop 3000 fluorospectrophotometer after staining with the QuantiFluor dsDNA System (Promega). Equimolar amounts of amplicons from each sample were combined and sent to the Purdue Genomics Core Facility for 2 × 250 paired end sequencing using a MiSeq Illumina system. Sequence reads were pre-processed to remove primer tags and low-quality sequences, and paired end reads were merged using PANDAseq software (Masella et al., 2012).
+
+16S rRNA Gene Sequence Analysis
+
+Sequences were analyzed using the QIIME pipeline (version 1.9.1) (Caporaso et al., 2010). Operational taxonomic units (OTUs) were picked using the “pick_open_otus” option in QIIME (Rideout et al., 2014) that uses a 97% sequence similarity threshold, the uclust method (Edgar, 2010) for clustering, sequence alignment using PyNAST (Caporaso et al., 2010), and taxonomic assignment to the Greengenes data set version 13_5 (McDonald et al., 2012) using the RDP classifier (Wang et al., 2007). The lowest number of reads among the samples, 24,890, was chosen to rarefy datasets to use equal number of reads for all community comparisons. Beta-diversity measures were calculated using phylogenetic Unifrac distances (weighted and un-weighted) (Lozupone et al., 2011) and non-phylogenetic distance (Bray Curtis). Alpha-diversity measurements were used for richness and evenness (Shannon diversity), richness (ChaoI index, observed-species), Faith’s phylogenetic diversity (PD whole tree) and Good’s coverage to assess the completeness of OTU representation in each sample. Venn diagrams illustrating genera common to all samples was produced using the Venny program (Oliveros, 2007/2015).
+
+The SourceTracker (Knights et al., 2011) plugin in QIIME 1.9.1 was used to predict if river samples were significant contributors of OTUs to offshore or nearshore sites. Default conditions of the program were used after filtering out OTUs that were present in less than 1% of samples. This method used relative proportion of genera present to estimate the probability that the river was a significant source of microbes into the lake.
+
+Quantification of Indicator Bacteria
+
+Water samples were analyzed for E. coli using the IDEXX Colilert-18 and Quanti-Tray 2000 method (IDEXX Laboratories, Westbrook, Maine), a defined substrate technology (Edberg et al., 1991). Generally, 100 ml of water was analyzed; excessively turbid samples were diluted as needed before analysis. Results are calculated as most probable number (MPN)/100 mL (Byappanahalli and Nevers, 2019).
+
+Hydrometeorological Measurements
+
+Ambient conditions were measured at the time of sample collection: water and air temperature (°C, H-B Instrument, Trappe, PA, United States), current speed (U.S. EPA, 2008) and direction (eastward, westward, float method), wind direction and speed (m/s, SKYTECH, Weatherhawk, Logan, UT, United States), wave height (inches, meter stick), rainfall ( <24 h, <48, <72, and >72 prior to sample collection), and cloud cover (percent scale). Bird counts were recorded, as well as general beach conditions, including amount of debris, trash, and Cladophora algae. Water samples were analyzed for turbidity in the laboratory (2100N, Hach, Loveland, CO, United States) (Byappanahalli and Nevers, 2019).
+
+Hydrologic data, including water temperature (°C), specific conductance (μs/cm), pH, DO (mg/L), and turbidity (FNU) at East Chicago, IN (Jeorse Park, 04092788) and Jackson Park, IL (63rd, 04092440) were extracted from the United States Geological Survey National Water Information System (2018) database for use in the analysis (United States Geological Survey, 2018).
+
+In addition, at 63rd, hydrometeorological data were collected from a multi-parameter weather station (Vaisala WXT520) installed on a light post (30’) at the beach and a data buoy (NexSens CB-100) installed in the swimming area (∼1.5 m depth). Data obtained from the weather station included measurements of wind direction and speed (m/s), air temperature (°C), rainfall (cm), solar radiation (LI-COR sensor; LI-200), relative humidity (%), and barometric pressure (mm/Hg). Data obtained from the buoy included turbidity (NTU, FTS sensor, DTS-12), wave height (m) and wave period (seconds) (NexSens Accustage pressure transducer; OEM, Keller America), and water temperature (°C).
+
+Statistical Analyses
+
+Significant differences in beta diversity among communities were determined using 999 permutations of PERMANOVA (Anderson, 2001); then, PERMDISP (permutational analysis of multivariate dispersions) (Anderson, 2006) was used to ensure significant differences were not due to differences in dispersion. Differences in alpha diversity metrics were determined using non-parametric t-tests with 999 permutations. Additionally, potential biomarkers differentiating collection sites was determined using LEfSE (linear discriminate analysis effect size) (Segata et al., 2012). LEfSE is a three-step process in which non-parametric Krustal Wallis is performed to first identify taxa that differed significantly among sources, then for these taxa, pairwise Wilcoxon rank-sum test is performed and finally linear discriminant analysis (LDA) is used to estimate the effect size and biological consistency within groups being tested. Data output are taxa with LDA greater than 2.0 at any taxonomic level that is discriminating.
+
+Correlations between genera and E. coli contamination levels were determined using Spearman’s Rho. Associations among relative abundances of genera in each sample and all measured environmental factors (water temperature, air temperature, turbidity, dissolved oxygen, and E. coli MPN) as well as water source (river, river mouth, nearshore, or offshore) were determined using canonical correspondence analysis (CCA) (Ter Braak, 1986; Ter Braak and Verdonschot, 1995). Significantly different correlations were calculated using a Monte Carlo test with 999 permutations. Hydrometeorological data were sub-divided into: 1, low; 2, medium; 3, medium/high; and 4, high for analysis. This was accomplished using the visual binning method in SPSS version 23 (SPSS, 2014); cut points for binning were made using the ±1 SD option. All other statistics were performed using the Paleontological Statistics package version 3.01 (PAST software
+1
+) or software available in QIIME. Differences were considered significant if p ≤ 0.05 with multiple comparisons using 999 permutations.
+

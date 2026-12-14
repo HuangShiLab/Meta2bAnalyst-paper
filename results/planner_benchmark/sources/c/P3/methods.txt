@@ -1,0 +1,72 @@
+## Materials and methods
+## Study subjects
+Patients newly diagnosed with gastric cancer and hospitalized between January 2024 and September 2024 at a tertiary general hospital in Qinghai Province were included in the study. The diagnosis strictly followed the 2022 version of the Gastric Cancer Diagnosis and Treatment Guidelines issued by the National Health Commission of China [12]. To achieve better statistical power in metabolomics analysis, at least 25 biological samples per group were required; thus, 30 gastric cancer patients and 30 healthy controls were enrolled, with informed consent obtained for fecal sample collection.
+## Inclusion criteria
+## Gastric cancer group
+Residents aged 30–75 years, residing in high-altitude areas of Qinghai Province for over 10 years, who have been diagnosed with gastric adenocarcinoma for the first time through endoscopy and biopsy, without tumor rupture or bleeding, and excluding patients with pyloric obstruction, have not taken proton pump inhibitors, antibiotics, probiotics, antacids, or acid suppressants within one month before sampling, and have negative results from breath tests.
+## Healthy control group
+Residents aged 30–75 years, residing in high-altitude areas of Qinghai Province for over 10 years, with normal gastric mucosa under endoscopy, no history of digestive system diseases or related symptoms; within 1 month before sampling, they have not taken proton pump inhibitors, antibiotics, probiotics, antacids, or acid suppressants, and the Helicobacter pylori breath test is negative.
+## Exclusion criteria
+Subjects with other systemic diseases or mental disorders, those who did not provide informed consent or refused to cooperate, participants in other clinical drug trials, or those with improper sampling methods (e.g., collecting stool samples at night) were excluded. This study was approved by the ethics committee of the local hospital. All participants were fully informed of the sampling procedures and research plan, and signed an informed consent form.
+## General data collection and fecal sample collection and preprocessing
+## General data collection
+Basic information of all participants, including age, sex, and pathological type, was collected.
+## Fecal sample collection and preprocessing
+Fresh stool samples were provided by gastric cancer patients during routine stool examination upon admission and by healthy controls during health check-ups. Sterile swabs were used for sample collection, ensuring no contact with urine or wastewater. Samples were transferred to specialized sampling tubes and thoroughly mixed with gut sample preservation solution to obtain a fecal homogenate. Samples were then divided into three portions, sealed in sterile containers, and stored at − 80 °C for later analysis.
+## Experimental procedures
+## Metabolite extraction
+Weighed 25 mg of the sample into an EP tube under low temperature, added homogenization beads, and 500 µL of extraction solution (methanol: acetonitrile: water = 2:2:1, V/V) containing isotopically labeled internal standards. Vortexed for 30 s, homogenized in a homogenizer (35 Hz, 4 min), and ultrasonicated in an ice-water bath for 5 min; repeated the process three times. Samples were left to stand at − 40 °C for 1 h, then centrifuged at 12,000 rpm (13,800×g, radius 8.6 cm) at 4 °C for 15 min. The supernatant was collected for analysis, with equal amounts pooled into QC samples.
+## Instrumental analysis
+Polar metabolites were analyzed using a Vanquish UHPLC system (Thermo Fisher Scientific) with a Waters ACQUITY UPLC BEH Amide column (2.1 mm × 50 mm, 1.7 μm). The mobile phase consisted of 25 mmol/L ammonium acetate and 25 mmol/L ammonia in water (Phase A) and acetonitrile (Phase B). Sample plate temperature was set at 4 °C, injection volume was 2 µL. An Orbitrap Exploris 120 mass spectrometer was used for MS and MS/MS data acquisition under software control (Xcalibur v4.4, Thermo). Parameters: Sheath gas flow rate 50 Arb, Aux gas flow rate 15 Arb, Capillary temperature 320 °C, Full MS resolution 60,000, MS/MS resolution 15,000, Collision energy SNCE 20/30/40, Spray Voltage + 3.8 kV (positive) or − 3.4 kV (negative).
+## Data processing
+Raw data were converted to mzXML format using ProteoWizard software and metabolites were identified using a customized R package with the BiotreeDB database (V3.0). Visualization was performed using another R package developed in-house.
+## Quality control
+Real-time monitoring of instrument stability and signal consistency was crucial for ensuring data quality. Early detection and resolution of anomalies were prioritized.
+## Peak height variations in internal standards across QC samples
+The retention time and response intensity of internal standards in QC samples (Figs. 1 and 2) demonstrated excellent stability, indicating reliable data acquisition by the instruments.
+## Fig. 1.
+Open in a new tab
+Positive ion EIC plot of internal standards in All QC samples
+## Fig. 2.
+Open in a new tab
+Negative ion EIC plot of internal standards in All QC samples
+## Presentation of QC samples in the 2D PCA score plot
+Theoretically, QC samples should be identical. However, errors in extraction, detection, and analysis processes may result in differences between QC samples. Smaller differences indicate higher method stability and better data quality. As shown in Fig. 3, QC samples exhibit strong clustering, indicating excellent method stability.
+## Fig. 3.
+Open in a new tab
+PCA-X one-dimensional distribution of QC samples
+## Stability of internal standard response in QC samples
+The internal standards are isotopically labeled metabolites introduced into the samples, with identical concentrations in QC samples. Smaller response differences in internal standards (median RSD ≤ 10%) reflect greater system stability and higher data quality. As shown in Table 1, the data quality of this experiment is excellent.
+## Table 1.
+Stability of internal standard responses in QC samples
+| Internal standard
+| RT (min)
+| m/z
+| RSD
+| IS1
+| 222.6
+| 121.0439
+| 0.0374
+| IS2
+| 159.2
+| 133.1057
+| 0.0262
+| IS3
+| 231.2
+| 152.0591
+| 0.0662
+| IS4
+| 28.5
+| 127.0805
+| 0.0444
+| IS5
+| 160.4
+| 127.1428
+| 0.0466
+| IS6
+| 157.5
+| 135.1208
+| 0.029
+Open in a new tab
+## Statistical analysis
+Statistical analysis and plotting were performed using SPSS 26.0. Basic characteristics between the two groups were compared using independent-samples t-tests. Multiple group comparisons were conducted using one-way ANOVA. For non-normal data or unequal variances (quartile method), the Kruskal–Wallis rank-sum test was used. The significance level was set at α = 0.05. Comparison of sample rates between groups was performed using Pearson’s χ² test. For non-normal data, Spearman correlation coefficients were used to analyze the correlation between gut microbiota abundance and differential metabolites. Correlation coefficients (r) and P values less than 0.05 were considered statistically significant. To account for potential non-linear relationships or plateau effects in metabolite responses, both parametric and non-parametric approaches were applied based on distribution characteristics and variance assumptions. The combined use of correlation, multivariate, and rank-based tests ensured robustness in identifying consistent trends.

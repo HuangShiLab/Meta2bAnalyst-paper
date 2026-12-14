@@ -1,0 +1,57 @@
+[H2] 2. Methods
+
+[H3] 2.1. Cohort recruitment
+
+Individuals included in the study were recruited in two different hospitals in the Basque Country. Both fibromyalgia patients and healthy individuals were given a form with questions concerning several lifestyle variables (diet, smoking, alcohol consumption, physical exercise, other diseases and mood),. Blood samples were obtained from fibromyalgia patients and control individuals. Stool samples were collected from all participants, stored the samples at 4 °C until they could be delivered to the biobank. Blood and stool samples collected in each hospital were then sent to the Basque Biobank. Samples were aliquoted samples and frozen at −80 °C. The hospitals clinicians (neurologists and rheumatologists) were responsible for the fibromyalgia diagnosis. The following criteria were used:
+
+-
+
+Fibromyalgia group: WPI ≥ 7 and SS_T (Severity Score) ≥ 5 or WPI between 3 and 6 and SST ≥ 9. Patients with other diseases with similar symptoms were discarded.
+
+-
+
+Control group: healthy individuals without any clinical manifestation of fibromyalgia and/or any other similar disease. To reduce the potential confounding factors associated with lifestyle, they also were age-paired with the patient group and came from the same environment.
+
+All donors signed the informed consent form, and the study was approved by the appropriate ethical committee (CEIC-PI2016037). DNA from faeces was extracted using PSP Spin Stool DNA Plus kit (STRATEC Molecular®), following the manufacturer's protocol. Lysis buffer was added to the frozen samples, to ensure the preservation of nucleic acids. DNA extractions were then aliquoted into samples of 2.5 μg of DNA at the concentration of 100 ng/μL and then frozen until sequencing. All sample processing and distribution were managed by the Basque Biobank. The summary of the collection workflow can be found in Fig. 1.
+
+[H4] Fig. 1.
+
+Open in a new tab
+
+Experimental design workflow, from patient recruitment and sample collection to the arrival of processed samples into the research centre and their examination using distinct omics techniques.
+
+[H3] 2.2. V3–V4 16S rDNA sequencing
+
+DNA amplicon libraries were generated and sequencing performed following the recommendations of Illumina Inc. Sequencing was conducted at the FISABIO Sequencing Core Facility, as were the quality assessment using prinseq-lite [87] and the sequence joining, employing FLASH software [53] with default parameters. The complete protocol can be found in the Supplementary Methods file.
+
+[H3] 2.3. Microbiome sequences bioinformatics analysis
+
+QIIME2 package (v. 2017.10) [12] was employed to perform the Operational Taxonomic Units (OTU) clustering and identification, using de novo methodology at 97% similarity threshold. Diversity analysis was performed, and the OTUs were annotated using GreenGenes 13_8 database. The OTU table was exported to SIMCA-9+ 12.0.1 (Umetrics AB, Umeå, Sweden) to perform multivariate analysis and to R programme (R Development Core Team [108]; http://cran.r-project.org) to conduct the statistical analysis using phyloseq [60], microbiome [48] and DESeq2 [52] R packages. CORBATA [49] approach was used to identify and plot the bacteria in the core microbiome. SIAMCAT tool [107] was used to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types. The adjusted p-value < .05 was considered statistically significant unless stated otherwise. The complete protocol can be found in the Supplementary Methods file.
+
+[H3] 2.4. qPCR validation
+
+From the glutamate cytoplasmatic incorporation and degradation pathways we selected four genes (gadC, glnA, glsA and glsB) to validate our findings related to glutamate and microbiome interaction. We designed specific primer pairs with Primer-BLAST from NCBI webtool (https://www.ncbi.nlm.nih.gov/tools/primer-blast/) indicating specificity for five bacterial families: Bacteroides, Bifidobacterium, Eubacterium, Lachnospiraceae and Ruminococcaceae. Complete procotol can be found in the Supplementary Methods file.
+
+[H3] 2.5. Metabolomics methodology
+
+To 40 μL aliquots of human serum, 40 μL of water/0.15% formic acid (FA) was added. Then, the proteins were precipitated by addition of 120 μL of acetonitrile. To achieve the optimum extraction, after the addition of acetonitrile, the samples were sonicated for 15 min and agitated at 1400 rpm for 30 min (at 4 °C). Next, they were centrifuged at 14,000 rpm for 30 min at 4 °C. The supernatants were transferred to vials. Samples were examined using a UPLC system (Acquity, Waters Inc., Manchester, UK) coupled to a time-of-flight mass spectrometer (ToF MS, SYNAPT G2, Waters Inc.). A 2.1 × 100 mm, 1.7-μm BEH amide column (Waters Inc.), kept at 40 °C, was used to separate the analytes before the MS. The MS was operated in positive electrospray ionisation full scan mode. Spectral peaks were automatically corrected for deviations in the lock mass. The complete specifications can be found in the Supplementary Methods.
+
+Scaled and normalised data were uploaded to R. Principal Component Analysis (PCA) was performed to check whether the differences between sample metabolomes were due to sample origin and to account for the autoclaving process used by one of the hospitals. We excluded the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin. Metabolomic features with >30% of missing values in either hospital were removed from the analysis. Fold changes and p-values (adjusted using the Bonferroni method) were computed. Afterwards, differential peaks were selected for further annotation and metabolite identification using the METLIN database [29]. The identification was confirmed using commercial standard injection.
+
+MetScape [44] and Ingenuity Pathway Analysis® were used to map the identified metabolites to corresponding functionalities in humans.
+
+[H3] 2.6. Cytokine and miRNA profiling
+
+The cytokine and miRNA profiling was performed by Abcam FirePlex Service (Boston, USA). The cytokine analysis was conducted using the FirePlex Human Discovery Cytokine Panel (Abcam, ab227936), allowing simultaneous profiling of 70 targets in a single well. Each sample was analysed in duplicate, following the manufacturer's instructions. The flow cytometer output was analysed using the FirePlex™ Analysis Workbench software (http://www.abcam.com/FireflyAnalysisSoftware). Cytokine concentration in a sample was interpolated from the standard curve obtained in duplicate for each plate. The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to assess the differences between the cytokine profiles.
+
+The miRNAs were profiled using the FirePlex miRNA Assay Core Reagent Kit (Abcam, ab218342) employing a custom multiplex panel with 68 miRNAs selected on the basis of literature review. Each sample was run in singlicate, as previously described [93]. Data analysis was performed using the FirePlex™ Analysis Workbench software. Three miRNAs used for normalisation, hsa-miR-17-5p, hsa-miR-320b and hsa-let-7i-5p, were selected employing the geNorm algorithm [96]. The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to evaluate the differences between the miRNA profiles.
+
+[H3] 2.7. Omics integration
+
+[H4] 2.7.1. Microbiome and metabolomics
+
+Spearman's correlation coefficients were computed for relationships between relative abundances of microbiome bacteria with the identified genus and normalised individual metabolomic features. A scaled heatmap was constructed for the correlation matrix, including cladogram classification of the variables, using the default clustering method.
+
+[H4] 2.7.2. Integration of all datasets
+
+We employed the Data Integration Analysis for Biomarker Discovery (DIABLO) using Latent cOmponents implementation in the mixOmics R package [79,90]. Thirty-six fibromyalgia and 35 control samples were used. Microbiome data was normalised using DESeq2 counts function. The mixOmics block.splsda function, with full weighted design and 10 components, was primarily used to identify the optimal number of components, which was defined in 3 methods using the centroid distance technique. To decide which variables to keep in each component, models with 10, 5, 5 and 5 randomly selected variables were tested for the microbiome, metabolomics, cytokines and miRNAs, respectively. Finally, different model features were obtained and the results were plotted using mixOmics predefined and ad-hoc functions. This procedure was followed for both the identified-metabolite dataset and the full dataset of unidentified metabolomics features.

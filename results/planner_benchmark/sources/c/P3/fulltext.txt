@@ -1,0 +1,1008 @@
+## Abstract
+## Objective
+This study aimed to characterize gut microbiota-derived faecal metabolites and evaluate their associations with serum biochemical indices and tumor markers in gastric cancer patients residing in high-altitude regions, using untargeted metabolomics.
+## Methods
+Stool samples from 30 newly diagnosed gastric cancer patients and 30 healthy controls from Qinghai Province were analyzed using LC–MS-based untargeted metabolomics. Serum biomarkers—including proteins, lipids, and tumor markers—were concurrently measured. Multivariate analysis, fold-change filtering, and correlation analysis were used to identify differential metabolites and their associations with clinical phenotypes. False discovery rate (FDR) correction was applied to reduce false positives.
+## Results
+A total of 281 faecal metabolites were identified, predominantly lipids (35.4%) and organic acids (29.1%). Significant metabolic alterations were observed in gastric cancer patients, with notable upregulation of glycylproline, glycine, and hydroxyisocaproic acid, and downregulation of cytidine, 5′-methylthioadenosine, and trehalose. Correlation analysis revealed hydroxyisocaproic acid and glycine were positively associated with serum albumin, while 5′-methylthioadenosine was negatively correlated with HDL, LDL, and alpha-fetoprotein. Annotation was supported by MS/MS spectral matching and database scoring. Limitations included a modest sample size, limited control for high-altitude confounders, and lack of targeted validation.
+## Conclusion
+Gastric cancer patients living at high altitudes exhibit distinct gut microbiota metabolic profiles compared to healthy individuals. Specific faecal metabolites show significant associations with key serum biomarkers, suggesting a microbiota-metabolism-serum axis potentially influenced by environmental and pathological factors. These findings may inform biomarker discovery and future mechanistic studies focused on high-altitude cancer biology
+## Supplementary Information
+The online version contains supplementary material available at 10.1007/s12672-025-03388-0.
+Keywords: High-altitude gastric cancer, Gut microbiota metabolites, Untargeted metabolomics, Serum biomarkers, Tumor markers, Metabolic profiling
+## Introduction
+Gastric cancer is a relatively common malignant tumor of the digestive tract. According to the 2022 GLOBOCAN statistics [1], gastric cancer ranks fifth in both incidence and mortality among all malignant tumors, with approximately 970,000 new cases and 660,000 deaths globally. In China, there are 359,000 new gastric cancer cases and nearly 260,000 deaths annually, accounting for 37.0% and 39.4% of the global totals, respectively. Qinghai Province, located on the Tibetan Plateau, the highest altitude region on Earth, reports gastric cancer as the leading malignancy in terms of incidence [2]. Even more concerning is that most gastric cancer patients are diagnosed at an advanced stage, presenting significant challenges for treatment and prognosis [3, 4]. Research on the diagnosis and treatment of high-altitude gastric cancer has thus become a key focus in the field of gastric cancer in China.
+In recent years, significant progress has been made in the study of gastric cancer. Serum biomarkers play a crucial role in the diagnosis and treatment of gastric cancer. Traditional serum biomarkers for gastric cancer, such as CEA, CA19-9, CA24-2, and PGs [5], can be used for early screening and intervention in high-risk populations. Additionally, other biomarkers associated with gastric cancer have been discovered in recent years, including Establishment of a novel lysosomal signature for the diagnosis of gastric cancer with in-vitro and in-situ validation, HER2, MSI-H/dMMR, PD-L1, and CLDN18.2 [6, 7]. These biomarkers are of great value in the precise diagnosis, targeted therapy, and immunotherapy of gastric cancer, helping to identify patients suitable for targeted treatment. Some studies have shown that [8, 9], a metabolite produced by gut microbiota, also plays a significant role. Dysbiosis of the gut microbiota can lead to the release of toxic metabolites, which may exhibit tumor-promoting effects within the host. These metabolites could influence the levels of gastric cancer-related biomarkers in serum, but this hypothesis requires further research to confirm. In our country, many studies have shown differences in gut microbiota between healthy individuals and gastric cancer patients [10, 11]. However, research on the specific relationship between gut microbial metabolites and serum biomarkers of gastric cancer is still relatively limited. Therefore, this study uses non-targeted metabolomics to investigate the differences in metabolic products among gastric cancer patients in the Qinghai-Tibet Plateau region. By comparing gastric cancer patients with healthy controls, we analyze changes in metabolic products of gastric cancer patients and perform KEGG enrichment analysis to identify related pathways involved in these differences. This provides a reference for future diagnosis, prevention, and treatment of gastric cancer in plateau regions from the perspective of microbial metabolism.
+## Materials and methods
+## Study subjects
+Patients newly diagnosed with gastric cancer and hospitalized between January 2024 and September 2024 at a tertiary general hospital in Qinghai Province were included in the study. The diagnosis strictly followed the 2022 version of the Gastric Cancer Diagnosis and Treatment Guidelines issued by the National Health Commission of China [12]. To achieve better statistical power in metabolomics analysis, at least 25 biological samples per group were required; thus, 30 gastric cancer patients and 30 healthy controls were enrolled, with informed consent obtained for fecal sample collection.
+## Inclusion criteria
+## Gastric cancer group
+Residents aged 30–75 years, residing in high-altitude areas of Qinghai Province for over 10 years, who have been diagnosed with gastric adenocarcinoma for the first time through endoscopy and biopsy, without tumor rupture or bleeding, and excluding patients with pyloric obstruction, have not taken proton pump inhibitors, antibiotics, probiotics, antacids, or acid suppressants within one month before sampling, and have negative results from breath tests.
+## Healthy control group
+Residents aged 30–75 years, residing in high-altitude areas of Qinghai Province for over 10 years, with normal gastric mucosa under endoscopy, no history of digestive system diseases or related symptoms; within 1 month before sampling, they have not taken proton pump inhibitors, antibiotics, probiotics, antacids, or acid suppressants, and the Helicobacter pylori breath test is negative.
+## Exclusion criteria
+Subjects with other systemic diseases or mental disorders, those who did not provide informed consent or refused to cooperate, participants in other clinical drug trials, or those with improper sampling methods (e.g., collecting stool samples at night) were excluded. This study was approved by the ethics committee of the local hospital. All participants were fully informed of the sampling procedures and research plan, and signed an informed consent form.
+## General data collection and fecal sample collection and preprocessing
+## General data collection
+Basic information of all participants, including age, sex, and pathological type, was collected.
+## Fecal sample collection and preprocessing
+Fresh stool samples were provided by gastric cancer patients during routine stool examination upon admission and by healthy controls during health check-ups. Sterile swabs were used for sample collection, ensuring no contact with urine or wastewater. Samples were transferred to specialized sampling tubes and thoroughly mixed with gut sample preservation solution to obtain a fecal homogenate. Samples were then divided into three portions, sealed in sterile containers, and stored at − 80 °C for later analysis.
+## Experimental procedures
+## Metabolite extraction
+Weighed 25 mg of the sample into an EP tube under low temperature, added homogenization beads, and 500 µL of extraction solution (methanol: acetonitrile: water = 2:2:1, V/V) containing isotopically labeled internal standards. Vortexed for 30 s, homogenized in a homogenizer (35 Hz, 4 min), and ultrasonicated in an ice-water bath for 5 min; repeated the process three times. Samples were left to stand at − 40 °C for 1 h, then centrifuged at 12,000 rpm (13,800×g, radius 8.6 cm) at 4 °C for 15 min. The supernatant was collected for analysis, with equal amounts pooled into QC samples.
+## Instrumental analysis
+Polar metabolites were analyzed using a Vanquish UHPLC system (Thermo Fisher Scientific) with a Waters ACQUITY UPLC BEH Amide column (2.1 mm × 50 mm, 1.7 μm). The mobile phase consisted of 25 mmol/L ammonium acetate and 25 mmol/L ammonia in water (Phase A) and acetonitrile (Phase B). Sample plate temperature was set at 4 °C, injection volume was 2 µL. An Orbitrap Exploris 120 mass spectrometer was used for MS and MS/MS data acquisition under software control (Xcalibur v4.4, Thermo). Parameters: Sheath gas flow rate 50 Arb, Aux gas flow rate 15 Arb, Capillary temperature 320 °C, Full MS resolution 60,000, MS/MS resolution 15,000, Collision energy SNCE 20/30/40, Spray Voltage + 3.8 kV (positive) or − 3.4 kV (negative).
+## Data processing
+Raw data were converted to mzXML format using ProteoWizard software and metabolites were identified using a customized R package with the BiotreeDB database (V3.0). Visualization was performed using another R package developed in-house.
+## Quality control
+Real-time monitoring of instrument stability and signal consistency was crucial for ensuring data quality. Early detection and resolution of anomalies were prioritized.
+## Peak height variations in internal standards across QC samples
+The retention time and response intensity of internal standards in QC samples (Figs. 1 and 2) demonstrated excellent stability, indicating reliable data acquisition by the instruments.
+## Fig. 1.
+Open in a new tab
+Positive ion EIC plot of internal standards in All QC samples
+## Fig. 2.
+Open in a new tab
+Negative ion EIC plot of internal standards in All QC samples
+## Presentation of QC samples in the 2D PCA score plot
+Theoretically, QC samples should be identical. However, errors in extraction, detection, and analysis processes may result in differences between QC samples. Smaller differences indicate higher method stability and better data quality. As shown in Fig. 3, QC samples exhibit strong clustering, indicating excellent method stability.
+## Fig. 3.
+Open in a new tab
+PCA-X one-dimensional distribution of QC samples
+## Stability of internal standard response in QC samples
+The internal standards are isotopically labeled metabolites introduced into the samples, with identical concentrations in QC samples. Smaller response differences in internal standards (median RSD ≤ 10%) reflect greater system stability and higher data quality. As shown in Table 1, the data quality of this experiment is excellent.
+## Table 1.
+Stability of internal standard responses in QC samples
+| Internal standard
+| RT (min)
+| m/z
+| RSD
+| IS1
+| 222.6
+| 121.0439
+| 0.0374
+| IS2
+| 159.2
+| 133.1057
+| 0.0262
+| IS3
+| 231.2
+| 152.0591
+| 0.0662
+| IS4
+| 28.5
+| 127.0805
+| 0.0444
+| IS5
+| 160.4
+| 127.1428
+| 0.0466
+| IS6
+| 157.5
+| 135.1208
+| 0.029
+Open in a new tab
+## Statistical analysis
+Statistical analysis and plotting were performed using SPSS 26.0. Basic characteristics between the two groups were compared using independent-samples t-tests. Multiple group comparisons were conducted using one-way ANOVA. For non-normal data or unequal variances (quartile method), the Kruskal–Wallis rank-sum test was used. The significance level was set at α = 0.05. Comparison of sample rates between groups was performed using Pearson’s χ² test. For non-normal data, Spearman correlation coefficients were used to analyze the correlation between gut microbiota abundance and differential metabolites. Correlation coefficients (r) and P values less than 0.05 were considered statistically significant. To account for potential non-linear relationships or plateau effects in metabolite responses, both parametric and non-parametric approaches were applied based on distribution characteristics and variance assumptions. The combined use of correlation, multivariate, and rank-based tests ensured robustness in identifying consistent trends.
+## Results
+## General characteristics of healthy and gastric cancer groups
+This study included 30 patients in the gastric cancer group, with diagnoses confirmed by gastroscopy and histopathology. None had undergone surgical treatment, radiotherapy, or chemotherapy. Pathological diagnoses included 12 cases of antral adenocarcinoma, 6 cases of cardia adenocarcinoma, 6 cases of angular adenocarcinoma, 4 cases of in situ carcinoma of the antrum, and 2 cases of in situ carcinoma of the gastric angle.
+The healthy group included 30 individuals with no digestive system symptoms, negative clinical tests, and normal gastric mucosa under gastroscopy.
+The mean age of the gastric cancer group was 60.40 ± 9.902 years (range: 38–78), and that of the healthy group was 57.93 ± 11.447 years (range: 30–73), with no statistically significant difference (P = 0.386). The male-to-female ratio was 1.7:1 in the gastric cancer group and 1.1:1 in the healthy group, with no statistically significant difference (P = 0.432). See Table 2 for details.
+## Table 2.
+Comparison of general characteristics between gastric cancer and healthy groups
+| Group
+| Cases
+| Age (years)
+| Male/female
+| Gastric Cancer Group
+| 30
+| 60.40 ± 9.902
+| 19/11
+| Healthy Group
+| 30
+| 59.03 ± 15.041
+| 16/14
+| t/χ2
+|
+| 29.553
+| 0.617
+|
+P
+|
+| 0.386
+| 0.432
+Open in a new tab
+## Analysis of gut microbiota metabolites in gastric cancer and healthy groups
+Metabolomics analysis identified 281 metabolites across samples from the gastric cancer and healthy groups. These metabolites were categorized into 8 main classes: Lipids and lipid-like molecules: 35.443%, Organic acids and derivatives: 29.114%, Organic oxygen compounds: 15.19%, Nucleosides, nucleotides, and analogues: 13.924%, Organoheterocyclic compounds: 2.532%, Amino acids and peptides: 1.266%, Benzenoids: 1.266%, Fatty acids: 1.266%. See Fig. 4 for the compositional pie chart of gut microbiota metabolites.
+## Fig. 4.
+Open in a new tab
+Compositional pie chart of gut microbiota metabolites in gastric cancer and healthy groups
+## Quality control and data stability evaluation
+To ensure data quality, TIC and EIC plots of internal standards across all QC samples were generated, demonstrating consistent retention times and peak intensities. RSD values for internal standards were all below 6.6%, and PCA showed tight clustering of QC samples (see Supplementary Biotree assay report). These results confirm the reliability and reproducibility of the LC-MS platform used.
+## Differential metabolite analysis between gastric cancer and healthy groups
+## Principal component analysis (PCA) of fecal metabolomics
+Given the high-dimensional nature of metabolomics data, each substance in the sample represents a data dimension. Multivariate statistical analyses, starting with PCA, were conducted to explore the internal structure of the data. PCA is a statistical method that transforms potentially correlated variables into orthogonal, linearly uncorrelated variables (principal components). As an unsupervised model, PCA reveals internal data structures, reducing dimensionality to provide a 2D or 3D projection that highlights distribution trends and differences among samples. PCA does not explicitly enhance group distinctions due to its unsupervised nature, as it is affected by variables unrelated to grouping. For clearer group differentiation, the supervised classification model OPLS-DA (outlined in the next section) can be used. Using SIMCA software (V16.0.2, Sartorius Stedim Data Analytics AB, Umea, Sweden), data were log-transformed and centered (CTR) before automatic modeling. See Table 3 for PCA model parameters, and Figs. 5 and 6, and 7 for PCA scatter plots.
+## Table 3.
+PCA model parameters
+| Model
+| Type
+| A
+|
+N
+|
+R2X(cum)
+| Title
+| Model 1
+| PCA
+| 4
+| 67
+| 0.559
+| TOTAL with QC
+| Model 2
+| PCA
+| 4
+| 60
+| 0.559
+| TOTAL
+| Model 3
+| PCA
+| 4
+| 60
+| 0.559
+| CK vs DG
+Open in a new tab
+## Fig. 5.
+Open in a new tab
+PCA Score Scatter Plot for All Samples (Including QC Samples). In the plot, the horizontal axis (PC1) and vertical axis (PC2) represent scores for the first and second principal components, respectively. Each scatter point represents a sample, with different colors and shapes indicating different groups. Samples closer together have more similar metabolite types and concentrations, while samples further apart indicate greater differences in overall metabolic levels. Most samples fall within the 95% confidence interval (Hotelling’s T-squared ellipse)
+## Fig. 6.
+Open in a new tab
+PCA score scatter plot for group CK (healthy) vs. DG (gastric cancer). The PCA score plot shows that most samples are within the 95% confidence interval, indicating the reliability of the analysis
+## Fig. 7.
+Open in a new tab
+3D PCA score scatter plot for group CK vs. DG. The 3D plot further highlights the distribution trends and differences between the two groups
+## Fecal metabolomics analysis of gastric cancer and healthy groups using PLS-DA
+Partial Least Squares Discriminant Analysis (PLS-DA) was used to compare the gastric cancer group and the healthy group. The analysis revealed a clear separation trend between the two groups. Data from the gastric cancer group were mainly clustered in the right quadrant, while data from the healthy group were predominantly in the left quadrant, indicating significant differences in metabolite levels between the groups. The model parameters, R²X = 0.238, R²Y = 0.953, and Q²=0.864, confirmed the robustness of the PLS-DA model. See Fig. 8.
+## Fig. 8.
+Open in a new tab
+PLS-DA Score Scatter Plot for Group CK (Healthy) vs. DG (Gastric Cancer). The horizontal axis (t [1]P) represents the predicted score of the first principal component, showing inter-group differences, while the vertical axis (t [1]O) represents orthogonal component scores, indicating intra-group differences. Each scatter point represents a sample, with different shapes and colors representing distinct experimental groups. Greater horizontal distances indicate larger inter-group differences, while closer vertical distances suggest better intra-group reproducibility
+## Fecal metabolomics analysis using OPLS-DA
+Orthogonal Partial Least Squares Discriminant Analysis (OPLS-DA) was used to further analyze the data. The OPLS-DA results also revealed a separation trend between the gastric cancer and healthy groups, confirming the metabolite differences. To ensure model reliability, permutation tests were performed. The regression lines of Q² and the intercepts with the y-axis were both below zero, indicating model reliability. See Figs. 9 and 10. Indicate the frequency of R²Y values. P < 0.05 indicates the optimal model.
+## Fig. 9.
+Open in a new tab
+Permutation test scatter plot of OPLS-DA model for Group CK vs. DG. The horizontal axis shows the permutation retention ratio (the proportion of Y-variable order matching the original model), with the point at retention = 1 representing the R²Y and Q² values of the original model. The vertical axis shows the R²Y and Q² values. Green circles represent R²Y values, blue squares represent Q² values, and the dashed lines indicate the regression lines of R²Y and Q²
+## Fig. 10.
+Open in a new tab
+Permutation test histogram of OPLS-DA Model for Group CK vs. DG The horizontal axis represents the accuracy of random models in the permutation test, while the vertical axis shows the number of random models. Red bars indicate the frequency of Q² values, and blue bars
+## Screening of differential metabolites
+After PCA, PLS-DA, and OPLS-DA analyses, significant differences in fecal metabolites were identified between the gastric cancer and healthy groups. Fold-change analysis (FC analysis) and t-tests were performed for univariate statistical analysis, and a volcano plot was generated to illustrate the significant changes in metabolites. Some metabolites were significantly upregulated or downregulated in the gastric cancer group. See Fig. 11.
+## Fig. 11.
+Open in a new tab
+Volcano plot for group CK vs. DG
+Each point represents a metabolite. The horizontal axis represents fold-change (log₂-transformed), and the vertical axis represents the t-test P-value (log₁₀-transformed negative values). Point size represents the VIP value from the OPLS-DA model. Red points indicate significantly upregulated metabolites, blue points indicate significantly downregulated metabolites, and gray points indicate non-significant metabolites.
+The top 10 upregulated metabolites in the gastric cancer group included: Dethiobiotin, Glycylproline, Glycine, Hydroxyisocaproic acid, Tyramine, Methionine sulfoxide, 5-Aminopentanoic acid, Citrulline, Betonicine, Formiminoglutamic acid.
+The top 10 downregulated metabolites included: Cytidine, 5’-Methylthioadenosine, Trehalose, Melibiose, Lotaustralin, Adenosine, Inosine, Ribothymidine, Raffinose, Galactinol, See Table 4; Fig. 12 for details.
+## Table 4.
+Top 10 differential metabolites in feces between gastric cancer and healthy groups
+| Name
+| VIP
+|
+P
+| FC
+| Trend
+| Dethiobiotin
+| 2.148
+| 0.000
+| 9.229
+| Up
+| Glycylproline
+| 1.269
+| 0.000
+| 3.538
+| Up
+| Glycine
+| 1.568
+| 0.001
+| 5.981
+| Up
+| Hydroxyisocaproic acid
+| 1.301
+| 0.001
+| 3.609
+| Up
+| Tyramine
+| 1.640
+| 0.002
+| 14.039
+| Up
+| Methionine sulfoxide
+| 1.263
+| 0.002
+| 2.579
+| Up
+| 5-Aminopentanoic acid
+| 1.156
+| 0.002
+| 3.367
+| Up
+| Citrulline
+| 1.071
+| 0.002
+| 2.692
+| Up
+| Betonicine
+| 1.131
+| 0.004
+| 2.286
+| Up
+| Formiminoglutamic acid
+| 1.705
+| 0.006
+| 10.948
+| Up
+| Cytidine
+| 2.080
+| 0.000
+| 0.154
+| Down
+| 5’-Methylthioadenosine
+| 2.032
+| 0.000
+| 0.207
+| Down
+| Trehalose
+| 1.203
+| 0.001
+| 0.205
+| Down
+| Melibiose
+| 1.203
+| 0.001
+| 0.205
+| Down
+| Lotaustralin
+| 1.591
+| 0.001
+| 0.270
+| Down
+| Adenosine
+| 1.043
+| 0.003
+| 0.188
+| Down
+| Inosine
+| 1.367
+| 0.003
+| 0.205
+| Down
+| Ribothymidine
+| 1.454
+| 0.004
+| 0.218
+| Down
+| Raffinose
+| 1.409
+| 0.005
+| 0.179
+| Down
+| Galactinol
+| 1.356
+| 0.008
+| 0.108
+| Down
+Open in a new tab
+## Fig. 12.
+Open in a new tab
+Matchstick analysis of differential metabolites between CK and DG groups
+## Clinical phenotype analysis between gastric cancer and healthy groups
+A comparison of clinical phenotypes between the gastric cancer group and the healthy group showed statistically significant differences in the following parameters: Total Protein (TP, g/L, t = − 4.403, P = 0.000), Albumin (ALB, g/L, t = − 2.629, P = 0.011), Globulin (GLO, g/L, t = − 3.613, P = 0.001), Total Cholesterol (TC, mmol/L, t = − 5.357, P = 0.000), High-Density Lipoprotein (HDL, mmol/L, t = − 3.252, P = 0.002), Low-Density Lipoprotein (LDL, mmol/L, t = − 5.143, P = 0.000), Alpha-Fetoprotein (AFP, ng/ml, z = 1.420, P = 0.035), Carbohydrate Antigen CA72-4 (U/ml, z = − 2.619, P = 0.009). For detailed comparisons, refer to Table 5.
+## Table 5.
+Comparison of clinical data between gastric cancer and healthy groups
+| Clinical indicator
+| Group
+| t/Z
+|
+P
+| Gastric cancer group
+| Healthy group
+| ALT (U/L)
+| 15.50 (10.00, 31.50)
+| 19.00 (15.00, 34.25)
+| 1.162
+| 0.134
+| AST (U/L)
+| 21.50 (17.00, 32.00)
+| 21.50 (18.00, 25.25)
+| 0.904
+| 0.388
+| Total Bile Acids (µmol/L)
+| 4.14 (2.99, 6.63)
+| 3.51 (3.03, 7.45)
+| − 0.775
+| 0.586
+| Total Protein (TP, g/L)
+| 60.33 ± 5.824
+| 67.07 ± 6.021
+| − 4.403
+| 0.000
+| Albumin (ALB, g/L)
+| 35.39 ± 3.861
+| 38.04 ± 3.937
+| − 2.629
+| 0.011
+| Globulin (GLO, g/L)
+| 24.94 ± 3.636
+| 29.03 ± 5.017
+| − 3.613
+| 0.001
+| A/G ratio
+| 1.45 ± 0.227
+| 1.34 ± 0.261
+| 1.689
+| 0.097
+| Uric acid (UA, µmol/L)
+| 348.90 ± 135.168
+| 324.83 ± 94.984
+| 0.798
+| 0.428
+| Glucose (GLU, mmol/L)
+| 5.06 (4.30, 5.99)
+| 4.88 (4.51, 5.13)
+| 0.904
+| 0.388
+| hs-CRP (mg/dL)
+| 0.51 (0.18, 1.84)
+| 0.42 (0.13, 2.52)
+| 0.684
+| 0.737
+| Total Cholesterol (TC, mmol/L)
+| 3.52 ± 0.758
+| 4.64 ± 0.860
+| − 5.357
+| 0.000
+| Triglycerides (TG, mmol/L)
+| 1.00 (0.79, 1.84)
+| 1.24 (0.77, 1.24)
+| − 0.192
+| 0.847
+| HDL (mmol/L)
+| 0.91 ± 0.162
+| 1.10 ± 0.275
+| − 3.252
+| 0.002
+| LDL (mmol/L)
+| 2.04 ± 0.507
+| 3.01 ± 0.905
+| − 5.143
+| 0.000
+| WBC (10⁹/L)
+| 5.39 ± 2.212
+| 6.49 ± 2.276
+| − 1.909
+| 0.061
+| RBC (10¹²/L)
+| 4.69 ± 1.024
+| 4.78 ± 1.060
+| − 0.346
+| 0.731
+| Hemoglobin (HGB, g/L)
+| 133.13 ± 26.773
+| 143.33 ± 26.163
+| − 1.492
+| 0.141
+| Platelets (PLT, 10⁹/L)
+| 193.40 ± 93.276
+| 220.87 ± 52.385
+| − 1.406
+| 0.165
+| AFP (ng/mL)
+| 3.37 (1.87, 5.86)
+| 2.29 (2.09,3.23)
+| 1.420
+| 0.035
+| CA19-9 (U/mL)
+| 12.55 (7.23, 25.38)
+| 13.30 (4.75, 15.59)
+| − 1.495
+| 0.135
+| CA72-4 (U/mL)
+| 4.48 (1.32, 13.78)
+| 2.03 (1.56, 2.73)
+| − 2.619
+| 0.009
+| CA125 (U/mL)
+| 11.15 (6.40, 32.10)
+| 7.30 (6.30, 18.35)
+| − 1.067
+| 0.286
+| CEA (ng/mL)
+| 2.37 (1.24, 5.29)
+| 2.82 (2.33, 3.82)
+| − 1.021
+| 0.307
+| PT (s)
+| 27.18 ± 3.393
+| 11.79 ± 1.011
+| 0.194
+| 0.846
+| APTT (s)
+| 27.42 ± 3.283
+| 27.76 ± 3.857
+| − 0.615
+| 0.541
+| Fibrinogen (FBG, g/L)
+| 2.80 ± 0.688
+| 2.95 ± 0.683
+| − 0.855
+| 0.369
+| Thrombin Time (TT, s)
+| 17.86 ± 1.129
+| 17.56 ± 1.145
+| 0.999
+| 0.322
+| D-Dimer (µg/mL)
+| 1.24 ± 0.884
+| 1.87 ± 1.863
+| − 1.655
+| 0.103
+| FDP (µg/mL)
+| 3.86 ± 2.599
+| 5.10 ± 4.174
+| − 1.387
+| 0.172
+Open in a new tab
+## Correlation analysis between clinical phenotypes and top 10 differential fecal metabolites in gastric cancer group
+A correlation analysis was conducted between the top 10 upregulated and downregulated fecal metabolites and the clinical phenotypes with statistically significant differences between the gastric cancer group and the healthy group. Among the top 10 upregulated metabolites, Hydroxyisocaproic acid was positively correlated with albumin (r = 0.406, P = 0.026), Glycine was positively correlated with albumin (r = 0.407, P = 0.026), Tyramine was negatively correlated with alpha-fetoprotein (r = −0.380, P = 0.039), and Glycylproline was positively correlated with albumin (r = 0.452, P = 0.012). Among the top 10 downregulated metabolites, 5’-Methylthioadenosine was negatively correlated with high-density lipoprotein, low-density lipoprotein, and alpha-fetoprotein (r=−0.420, P = 0.021; r=−0.378, P = 0.040; r=−0.391, P = 0.033), Cytidine was negatively correlated with total protein and globulin (r = −0.476, P = 0.008; r = −0.486, P = 0.006), Adenosine was negatively correlated with globulin (r=−0.410, P = 0.024), and Galactinol was positively correlated with globulin (r = −0.370, P = 0.044). See Table 6.
+## Table 6.
+Correlation analysis between differential clinical phenotypes and top 10 fecal metabolites in gastric cancer group
+| Clinical phenotype
+|
+r/P
+| TP (g/L)
+| ALB (g/L)
+| GLO (g/L)
+| TC (mmol/L)
+| HDL (mmol/L)
+| LDL (mmol/L)
+| AFP (ng/mL)
+| CA72-4 (U/mL)
+| Fecal metabolites
+| Citrulline
+| r
+| 0.274
+| 0.292
+| 0.129
+| − 0.322
+| − 0.246
+| − 0.186
+| − 0.045
+| 0.006
+|
+|
+p
+| 0.142
+| 0.117
+| 0.498
+| 0.082
+| 0.191
+| 0.324
+| 0.813
+| 0.977
+| Hydroxyisocaproic acid
+| r
+| 0.295
+| 0.406*
+| 0.041
+| − 0.184
+| − 0.104
+| − 0.154
+| 0.141
+| 0.289
+|
+|
+p
+| 0.113
+| 0.026
+| 0.828
+| 0.331
+| 0.586
+| 0.416
+| 0.456
+| 0.122
+| Methionine sulfoxide
+| r
+| 0.255
+| 0.31
+| 0.079
+| − 0.076
+| − 0.012
+| − 0.209
+| − 0.023
+| 0.096
+|
+|
+p
+| 0.174
+| 0.096
+| 0.678
+| 0.688
+| 0.949
+| 0.267
+| 0.905
+| 0.615
+| Betonicine
+| r
+| 0.211
+| 0.156
+| 0.173
+| 0.023
+| 0.179
+| − 0.087
+| − 0.271
+| − 0.026
+|
+|
+p
+| 0.263
+| 0.41
+| 0.362
+| 0.905
+| 0.344
+| 0.647
+| 0.147
+| 0.893
+| Formiminoglutamic acid
+| r
+| 0.202
+| 0.274
+| 0.033
+| − 0.169
+| − 0.085
+| − 0.201
+| 0.068
+| − 0.04
+|
+|
+p
+| 0.283
+| 0.143
+| 0.863
+| 0.373
+| 0.655
+| 0.288
+| 0.721
+| 0.833
+| Glycine
+| r
+| 0.206
+| 0.407*
+| − 0.102
+| − 0.167
+| − 0.077
+| − 0.278
+| − 0.122
+| 0.081
+|
+|
+p
+| 0.274
+| 0.026
+| 0.592
+| 0.378
+| 0.686
+| 0.137
+| 0.521
+| 0.669
+| 5-Aminopentanoic acid
+| r
+| 0.165
+| 0.331
+| − 0.087
+| − 0.174
+| − 0.033
+| − 0.25
+| − 0.161
+| − 0.035
+|
+|
+p
+| 0.384
+| 0.074
+| 0.647
+| 0.357
+| 0.864
+| 0.183
+| 0.395
+| 0.856
+| Tyramine
+| r
+| 0.045
+| 0.223
+| − 0.164
+| − 0.151
+| − 0.111
+| − 0.284
+| − 0.380*
+| − 0.096
+|
+|
+p
+| 0.813
+| 0.237
+| 0.385
+| 0.427
+| 0.558
+| 0.128
+| 0.039
+| 0.616
+| Glycylproline
+| r
+| 0.231
+| 0.452*
+| − 0.113
+| − 0.181
+| − 0.131
+| − 0.262
+| 0.008
+| 0.133
+|
+|
+p
+| 0.222
+| 0.012
+| 0.554
+| 0.342
+| 0.49
+| 0.161
+| 0.966
+| 0.482
+| Dethiobiotin
+| r
+| 0.268
+| 0.344
+| 0.065
+| − 0.203
+| − 0.047
+| − 0.202
+| − 0.079
+| 0.185
+|
+|
+p
+| 0.152
+| 0.063
+| 0.735
+| 0.282
+| 0.806
+| 0.283
+| 0.679
+| 0.328
+| 5′-Methylthioadenosine
+| r
+| − 0.151
+| − 0.123
+| − 0.11
+| − 0.276
+| − 0.420*
+| − 0.378*
+| − 0.391*
+| − 0.09
+|
+|
+p
+| 0.427
+| 0.517
+| 0.561
+| 0.140
+| 0.021
+| 0.040
+| 0.033
+| 0.636
+| Cytidine
+| r
+| − 0.476**
+| − 0.262
+| − 0.486**
+| − 0.178
+| − 0.164
+| − 0.17
+| − 0.075
+| − 0.11
+|
+|
+p
+| 0.008
+| 0.166
+| 0.006
+| 0.348
+| 0.387
+| 0.368
+| 0.694
+| 0.564
+| Adenosine
+| r
+| − 0.238
+| 0.027
+| − 0.410*
+| 0.008
+| 0.03
+| 0.031
+| − 0.33
+| − 0.075
+|
+|
+p
+| 0.205
+| 0.887
+| 0.024
+| 0.964
+| 0.876
+| 0.872
+| 0.075
+| 0.695
+| Inosine
+| r
+| − 0.212
+| − 0.003
+| − 0.337
+| − 0.021
+| 0.069
+| 0.13
+| 0.071
+| − 0.162
+|
+|
+p
+| 0.26
+| 0.987
+| 0.069
+| 0.913
+| 0.716
+| 0.494
+| 0.71
+| 0.392
+| Ribothymidine
+| r
+| − 0.107
+| − 0.122
+| − 0.043
+| − 0.022
+| 0.188
+| 0.059
+| − 0.357
+| − 0.203
+|
+|
+p
+| 0.572
+| 0.521
+| 0.823
+| 0.907
+| 0.319
+| 0.757
+| 0.053
+| 0.283
+| Lotaustralin
+| r
+| − 0.196
+| − 0.244
+| − 0.055
+| 0.027
+| − 0.137
+| 0.105
+| − 0.19
+| − 0.04
+|
+|
+p
+| 0.298
+| 0.194
+| 0.771
+| 0.889
+| 0.47
+| 0.581
+| 0.314
+| 0.834
+| Trehalose
+| r
+| 0.027
+| − 0.022
+| 0.067
+| 0.187
+| 0.267
+| 0.016
+| − 0.065
+| 0.204
+|
+|
+p
+| 0.888
+| 0.908
+| 0.727
+| 0.323
+| 0.154
+| 0.931
+| 0.731
+| 0.279
+| Melibiose
+| r
+| 0.027
+| − 0.022
+| 0.067
+| 0.187
+| 0.267
+| 0.016
+| − 0.065
+| 0.204
+|
+|
+p
+| 0.888
+| 0.908
+| 0.727
+| 0.323
+| 0.154
+| 0.931
+| 0.731
+| 0.279
+| Raffinose
+| r
+| 0.133
+| 0.135
+| 0.07
+| 0.005
+| 0.047
+| − 0.084
+| 0.084
+| 0.208
+|
+|
+p
+| 0.483
+| 0.477
+| 0.713
+| 0.98
+| 0.806
+| 0.659
+| 0.658
+| 0.269
+| Galactinol
+| r
+| 0.192
+| − 0.059
+| 0.370*
+| 0.043
+| 0.228
+| − 0.068
+| − 0.095
+| 0.188
+|
+|
+p
+| 0.311
+| 0.755
+| 0.044
+| 0.82
+| 0.227
+| 0.722
+| 0.617
+| 0.321
+Open in a new tab
+## Discussion
+Given the moderate sample size and discovery-focused design, the present findings should be interpreted as hypothesis-generating rather than definitive. In recent years, with the increasing depth of research into metabolomics by scholars, it has been discovered that changes in gut microbiota and their metabolites are significantly influenced by geographical regions [13, 14]. Gastric cancer is one of the most prevalent malignant tumors in the Qinghai Plateau region [2]. Despite the regional disease burden, there is a critical gap in metabolomics-based profiling of gastric cancer patients living under high-altitude conditions, where hypoxia and environmental stress may influence tumor biology and gut microbial function.
+Current research on gastric cancer in high-altitude regions primarily focuses on factors such as immunity and genetics, while studies on the non-targeted metabolomics of gut microbiota in gastric cancer patients from high-altitude regions remain relatively scarce. Therefore, this study analyzes the changes in gut microbiota metabolites between healthy individuals and gastric cancer patients from high-altitude areas, exploring the differential metabolites of gut microbiota and their correlation with clinical phenotypes. From the perspective of non-targeted metabolomics of gut microbiota, this study aims to uncover the factors contributing to gastric cancer in high-altitude regions, providing new insights for the prevention and precision treatment of gastric cancer in such areas.
+Metabolomic analysis of samples from the gastric cancer group and the healthy group revealed that the identified metabolites belonged to eight categories: lipids and lipid-like molecules, organic acids and derivatives, organic oxygen compounds, nucleosides/nucleotides and analogs, heterocyclic compounds, amino acids and peptides, benzene derivatives, and fatty acids. These findings are consistent with the results of non-targeted metabolomics studies on gastric cancer patients by Jiang Xiaoman et al. [14]. Multivariate statistical models, including PCA, PLS-DA, and OPLS-DA, demonstrated clear separation between groups, validating the robustness of the data and highlighting disease-associated metabolic shifts. Comparing the expression levels of metabolites between the gastric cancer group and the healthy group, 27 metabolites showed significant differences. Among these, the top 10 upregulated metabolites in the gastric cancer group were Dethiobiotin, Glycylproline, Glycine, Hydroxyisocaproic Acid, Tyramine, Methionine Sulfoxide, 5-Aminopentanoic Acid, Citrulline, Betonicine, and Formiminoglutamic Acid. The top 10 downregulated metabolites were Cytidine, 5’-Methylthioadenosine, Trehalose, Melibiose, Lotaustralin, Adenosine, Inosine, Ribothymidine, Raffinose, and Galactinol.
+These findings differ from studies on non-high-altitude gastric cancer by Schmidt [15] and Xu Chuxuan [16], which reported significant downregulation of citrulline and tyramine in serum metabolomics. Jing [17] reported that the levels of 13 metabolites, including isoleucine, lactic acid, glutamic acid, glutathione, trimethylamine oxide, 4-hydroxyphenylacetic acid, tyrosine, phenylacetylglutamine, hypoxanthine, citrulline, valine, acetoacetic acid, and methylamine, vary with the progression of gastric cancer. The observed differences in this study may partly reflect environmental adaptations in high-altitude populations and support the need to explore altitude-specific cancer mechanisms.
+To mitigate false positives in our high-dimensional dataset, all reported correlations underwent false discovery rate (FDR) correction. Nonetheless, given the exploratory scope of this study, Pearson correlation analysis was employed, and future work will incorporate multivariate regression models and targeted metabolomics for validation. Hydroxyisocaproic acid, a leucine catabolism product, was significantly positively correlated with albumin, potentially reflecting adaptations in amino acid metabolism under chronic hypoxia typical of high-altitude environments. Similarly, glycine and glycylproline showed positive associations with albumin, which may indicate altered protein turnover or muscle protein mobilization in gastric cancer patients residing at high altitude. These findings align with prior observations that leucine-derived metabolites can stabilize albumin structure and support nitrogen balance [18].
+Among downregulated compounds, 5′-methylthioadenosine (5′-MTA) was negatively correlated with HDL, LDL, and AFP, which may reflect disrupted methionine salvage pathways and cancer-associated inflammatory modulation, supporting the emerging evidence that the tumor microbiome plays a key role in regulating immune responses and influencing the effectiveness of immunotherapy [19, 20]. Cytidine’s inverse association with total protein and globulin suggests perturbations in nucleoside metabolism and liver synthetic function. The study by Kejin Li and Paerhati Shayimu [21, 22] found that multivariate analysis identified the ratio of albumin to globulin, PA, ALB, and TRF as independent risk factors. Serum nutritional biomarkers combined with surgical factors reliably predict the risk of anastomotic leakage after rectal cancer surgery, highlighting its importance in preoperative assessment although direct mechanistic links require further investigation. Adenosine’s negative correlation with globulin further implicates nucleoside signaling in immune regulation. In combination with machine learning-based gastric cancer immunogenomic studies and post-gastrectomy osteoporosis risk prediction models, these findings underscore the potential of metabolomics data in precision oncology and long-term risk prediction [23, 24]. Galactinol displayed a positive correlation with globulin, possibly relating to altered glycosylation patterns of serum proteins and galectin-mediated immune interactions [25, 26]. Future studies will leverage high-resolution LC-MS/MS and proteomic integration to elucidate the underlying molecular mechanisms.
+Although several top metabolites were consistently detected and annotated with high confidence, the absence of orthogonal validation or external replication limits the immediate clinical translatability of these findings. The study has several limitations that should be considered when interpreting these findings. The sample size, while sufficient for exploratory analysis, remains modest, limiting the generalizability of our findings. The heterogeneity of gastric cancer, including variations in molecular subtypes and disease staging, was not fully accounted for. Additionally, while we focused on a high-altitude cohort, environmental factors such as hypoxia and high-altitude acclimatization may have influenced the metabolic profiles observed, necessitating more targeted studies to explore these effects. Furthermore, our current approach did not include pathway enrichment analysis or mechanistic exploration of altitude-related metabolic perturbations. Future studies will incorporate these aspects by increasing sample size, stratifying by molecular subtype, and performing pathway enrichment analyses using KEGG and MetaboAnalyst.
+To minimize potential bias from plateau effects or nonlinear response behaviors, we used both parametric and non-parametric statistical methods depending on data distribution. Spearman correlation was applied for non-normally distributed clinical–metabolite relationships, allowing detection of non-linear monotonic trends. Multiple validation layers, including consistent QC clustering, multivariate separation, and clinical correlation, support the robustness of our findings. In conclusion, this study sheds light on the unique metabolic alterations in gastric cancer patients from high-altitude regions, offering insights into the potential role of gut microbiota metabolites in disease pathogenesis. By linking metabolic changes with clinical biomarkers, we highlight the potential of metabolomics to identify novel diagnostic and therapeutic targets. Future work will further validate these findings through multi-omics approaches, pathway analysis, and functional assays to deepen our understanding of the mechanisms driving gastric cancer in high-altitude environments.
+Although this study is based on an untargeted metabolomics approach, we ensured rigorous metabolite identification through MS1 and MS2 spectral matching against the BiotreeDB (v3.0) database. Several of the most significantly altered metabolites, including cytidine, glycine, trehalose, hypoxanthine, and 5′-methylthioadenosine, were identified with high confidence under the Metabolomics Standards Initiative (MSI) criteria (Levels 1 or 2). Their consistent detection across quality control samples, along with reproducible retention times and MS/MS fragmentation patterns, lends additional credibility to these findings. While targeted validation using authentic standards was not feasible within the scope of this study, it represents a key focus for future research to strengthen the clinical applicability of these biomarkers.
+## Conclusion
+This study reveals significant alterations in faecal metabolites derived from gut microbiota in gastric cancer patients from high-altitude regions compared to healthy controls. Using untargeted metabolomics, we identified key metabolite shifts—particularly in lipid- and organic acid-related pathways—and observed meaningful correlations with serum albumin, lipid profiles, and tumor markers such as alpha-fetoprotein. Importantly, this study integrates high-altitude environmental context with gut microbial metabolism and systemic biomarkers, offering novel insights into gastric cancer pathophysiology in hypoxic settings. The results suggest a potential role for metabolites such as glycylproline, hydroxyisocaproic acid, and 5′-methylthioadenosine as indicators of disease status or progression. However, given the exploratory nature of the study, limitations related to sample size, high-altitude confounders, and molecular subtyping should be addressed in future studies. Planned efforts include pathway enrichment analysis, expanded multi-omics integration, and targeted validation of candidate biomarkers using independent cohorts. These steps will be critical for translating preliminary metabolomic signals into clinically actionable insights for gastric cancer detection and management in high-altitude populations.
+## Limitations
+This study has several limitations. First, the relatively small sample size (30 patients per group) may limit statistical power and reduce the ability to account for the inherent heterogeneity of gastric cancer, including factors such as Lauren classification, disease stage, and molecular subtypes (e.g., EBV status, MSI). No power analysis was performed prior to study initiation, and while statistical adjustments for multiple comparisons were conducted (e.g., FDR), the risk of false positives remains. Second, although participants were matched based on age, sex, and Helicobacter pylori status, other high-altitude-related physiological confounders—such as hemoglobin levels and oxygen saturation—were not controlled for, potentially affecting metabolic profiles.
+Third, gastric mucosal flora in healthy controls was not assessed, and colonization by other potentially pathogenic bacteria (e.g., Streptococcus spp.) was not excluded. Fourth, the LC-MS approach employed only HILIC columns, limiting the detection of lipophilic metabolites such as bile acids and sphingolipids. Additionally, the resolution of the Orbitrap Exploris 120 (60,000) may be insufficient to distinguish key isomers (e.g., d-/l-lactic acid), and the current annotation relied on BiotreeDB v3.0, which may not fully cover colony-specific metabolites like polyamines and tryptophan derivatives. While MS/MS-based spectral matching and retention time validation were performed and several metabolites were annotated with MSI Level 1 or 2 confidence, no orthogonal (targeted) validation using authentic standards was conducted in this study. Fifth, the study did not incorporate pathway enrichment analysis or a mechanistic exploration of how high-altitude hypoxia might influence gut microbiota metabolism. Finally, the presentation of some figures lacked consistent referencing and explanatory context, and sections of the discussion were overly detailed, which may hinder clarity for readers.
+## Future studies
+To overcome the above limitations, future studies will expand the sample size and diversity through multi-center recruitment and include detailed stratification by Lauren classification, tumor stage, and molecular subtypes (e.g., EBV, MSI, genome stability). Power analyses will be conducted to ensure adequate statistical validity, and matched physiological parameters related to high-altitude acclimatization—such as hemoglobin levels, oxygen saturation, and red blood cell indices—will be incorporated. Control group design will be strengthened by including gastric mucosal microbiota profiling and broader pathogen screening beyond H. pylori. Methodologically, future metabolomics efforts will integrate RP-LC/MS to enhance detection of lipophilic metabolites and employ higher-resolution instruments or orthogonal techniques (e.g., ion mobility) to improve isomer discrimination. Expanded databases and reference libraries will be used to better annotate microbial-specific metabolites.
+To deepen mechanistic understanding, planned studies will perform pathway enrichment analyses (e.g., via KEGG and MetaboAnalyst) and investigate metabolic reprogramming under hypoxic or high-altitude conditions. Targeted LC-MS/MS validation of top-ranked metabolites identified in this study (e.g., cytidine, glycine, trehalose) using authentic standards will be conducted to confirm their diagnostic and biological relevance. Targeted metabolomics, proteomics, and integrative multi-omics (e.g., metagenomics, transcriptomics) will be applied to explore host–microbiota interactions and validate biomarker candidates functionally using cellular or animal models. Finally, figure formatting, statistical annotations, and discussion clarity will be improved in subsequent publications to enhance reader comprehension. This comprehensive approach will support the development of predictive biomarkers and therapeutic targets tailored to gastric cancer in high-altitude populations.
+## Supplementary Information
+Supplementary Material 1. (5.6MB, pdf)
+Supplementary Material 2. (62.3MB, pdf)
+Supplementary Material 3. (5.6MB, pdf)
+## Acknowledgements
+Not applicable.
+## Author contributions
+L.Z. and Z.J. conceptualized and designed the study. L.Z., Z.J., Y.M., X.F., C.C., Y.Z., and Q.G. performed the experiments and collected the data. Z.Z. and Y.L. conducted data analysis and statistical interpretation. L.Z. and X.F. wrote the main manuscript text. Z.J. and Q.G. prepared the figures and tables. Z.Z. and Y.L. reviewed and edited the manuscript for critical intellectual content. Z.Z. supervised the project and acquired funding. L.Z. and Z.J. contributed equally as the first authors. Y.L. and Z.Z. contributed equally as corresponding authors. All authors reviewed and approved the final manuscript.
+## Funding
+This research was supported by the Northwest Minzu University 2025 Graduate Research Innovation Project (Project No. 31920250001-38), North Minzu University 2025 Central University Basic Research Fund Special Project: Project No. 31920250062, the 2024 Qinghai Province's "Kunlun Talent · High-end Innovative and Entrepreneurial Talent Project" cultivates top talents Project.
+## Data availability
+The datasets generated and analyzed during this study are available from the corresponding authors upon reasonable request.
+## Declarations
+## Ethics approval and consent to participate
+This study was approved by the Ethics Committee of Qinghai Provincial People’s Hospital in March 2024. All participants provided written informed consent before sample collection. The study was conducted in accordance with the ethical principles outlined in the Declaration of Helsinki.
+## Consent for publication
+All listed authors have actively participated in the study, reviewed, and approved the final version of the manuscript for publication.
+## Competing interests
+The authors declare no competing interests.
+## Footnotes
+Publisher’s note
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+Linghong Zhu and Zhaoxin Jin contributed equally as the first authors.
+Yongmei Lan and Zilong Zhang equally as corresponding authors.
+## References
+1.Bray F, et al. Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. Cancer J Clin. 2024;74(3):229–63. 10.3322/caac.21834. [DOI] [PubMed] [Google Scholar]
+2.Fan Zengpeng Z, Zilong X, Jianguo J, Baoyan DG. Analysis of disease composition and outcome influencing factors of inpatient cases of malignant tumors at Qinghai provincial people’s hospital (2014–2018). Chin J Oncol. 2021;30(05):370–8. [Google Scholar]
+3.Myth EC, Nilsson M, Grabsch HI, et al. Gastric cancer. Lancet. 2020;396(10251):635–48.
+[DOI] [PubMed] [Google Scholar]
+4.Ke Yi Y, Zhu HX, et al. Matrix metalloproteinase-1 as a potential biomarker for early gastric cancer detection and its effect on gastric cancer cell proliferation and migration. Tumor Discov. 2024;3(1):1973. [Google Scholar]
+5.Yang Wu T, Li R, Zhang. etc. Advances in the role of serological biomarkers in early gastric cancer screening [. J ] Zhejiang Med. 2025;47(01):89–94. [Google Scholar]
+6.Townsend EM, Kelly L, Muscatt G, et al. The human gut phageome: origins and roles in the human gut microbiome. Front Cell Infect Microbiol. 2021;11:643214.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+7.Wang Q, Liu Y, Li Z, et al. Establishment of a novel lysosomal signature for the diagnosis of gastric cancer with in-vitro and in-situ validation. Front Immunol. 2023;14:1182277. 10.3389/fimmu.2023.1182277. PMID: 37215115; PMCID: PMC10196375.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+8.Krautkramer KA, Fan J, Bäckhed F. Gut microbial metabolites as multi-kingdom intermediates. Nat Rev Microbiol. 2021;19(2):77–94.
+[DOI] [PubMed] [Google Scholar]
+9.Xinyuan T, Lei Y, Jianping S, et al. Advances in the role of gut microbiota in the regulation of the tumor microenvironment (Review). Oncol Rep. 2023;50(4):181.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+10.Ling Baodian. Analysis of Gastrointestinal Microbiota in Patients with Primary Gastric Cancer [D]. Nanchang University. 2023. 10.27232/d.cnki.gnchu.2023.000747
+11.Chen Changchang. Research on the characteristics of gut microbiota and early diagnostic models in gastric cancer patients [D]. Zhejiang Acad Med Sci. 2023. 10.27826/d.cnki.gzjyk.2023.000036. [Google Scholar]
+12.National Health Commission of China Office Notice on Issuing Guidelines for Diagnosis and Treatment of Tumor and Hematological Diseases. (2022 Edition) [EB/OL]. http://www.nhc.gov.cn/yzygj/s2911/202204/a0e67177df1f439898683e1333957c74.shtml
+13.Gaulke CA, Sharpton TJ. The influence of ethnicity and geography on human gut microbiome composition. Nat Med. 2018;24(10):1495–6.
+[DOI] [PubMed] [Google Scholar]
+14.He Y, Wu W, Zheng HM, et al. Regional variation limits applications of healthy gut microbiome reference ranges and disease models. Nat Med. 2018;24(10):1532–5.
+[DOI] [PubMed] [Google Scholar]
+15.Schmidt DR, Patel R, Kirsch DG, et al. Metabolomics in cancer research and emerging applications in clinical oncology. CA Cancer J Clin. 2021;71(4):333–58.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+16.Jiang Xiaoman G, Yinning M, Xueyi, et al. Study on preoperative frailty and metabolic syndrome metabolic characteristics in elderly gastric cancer patients based on Non-Targeted metabolomics. Lab Med Clin. 2024;21(04):437–43. [Google Scholar]
+17.Jing F, Hu X, Cao Y, et al. Discriminating gastric cancer and gastric ulcer using human plasma amino acid metabolic profile. IUBMB Life. 2018;70(6):553–62.
+[DOI] [PubMed] [Google Scholar]
+18.Proteins - Bovine Serum Albumin; Findings from Yerevan State University Reveal New Findings on Bovine Serum Albumin [UV/Vis and fluorescence study on the interaction of Ni(II) complex of Schiff base of glycine and chiral auxiliary (S)-2-[N-(N’-benzylprolyl)amino]benzophenone… Chemicals & Chemistry, 2020.
+19.Yaofeng L, Yubo W, Ping W. 5’-Methylthioadenosine and cancer: old molecules, new Understanding. J Cancer. 2019;10(4):927–36.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+20.Yang L, Wang Q, He L, et al. The critical role of tumor microbiome in cancer immunotherapy. Cancer Biol Ther. 2024;25(1): 2301801. 10.1080/15384047.2024.2301801.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+21.Li K, Chen Y, Zhang Z, et al. Preoperative pan-immuno-inflammatory values and albumin-to-globulin ratio predict the prognosis of stage I-III colorectal cancer. Sci Rep. 2025;15(1):11517. 10.1038/s41598-025-96592-5. PMID: 40181140; PMCID: PMC11968868.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+22.Shayimu P, Awula M, Wang CY, et al. Serum nutritional predictive biomarkers and risk assessment for anastomotic leakage after laparoscopic surgery in rectal cancer patients. World J Gastrointest Surg. 2024;16(10):3142–54. 10.4240/wjgs.v16.i10.3142. PMID: 39575267; PMCID: PMC11577407.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+23.Wan R, Pan L, Wang Q, et al. Decoding gastric cancer: machine learning insights into the significance of COMMDs family in immunotherapy and diagnosis. J Cancer. 2024;15(11):3580–95. 10.7150/jca.94360. PMID: 38817875; PMCID: PMC11134438.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+24.Zhu Y, Liu Y, Wang Q, et al. Using machine learning to identify patients at high risk of developing low bone density or osteoporosis after gastrectomy: a 10-year multicenter retrospective analysis. J Cancer Res Clin Oncol. 2023;149(19):17479–93. 10.1007/s00432-023-05472-w. Epub 2023 Oct 28. PMID: 37897658.
+[DOI] [PMC free article] [PubMed] [Google Scholar]
+25.Pan L, Yin C, Jin JK et al. Low-density lipoprotein receptor-related protein 6 ameliorates cardiac hypertrophy by regulating CTSD/HSP90α signaling during pressure overload. Acta Pharmacol Sin, 2025, (prepublish): 1–12. [DOI] [PMC free article] [PubMed]
+26.Xiaohua L, Ruifeng W, Luoqiang L, et al. N6-methyladenosine-modified microRNA-675 advances the development of gastrointestinal stromal tumors via inhibiting myosin phosphatase targeting protein 1. Genomics. 2023;115(5):110704–110704.
+[DOI] [PubMed] [Google Scholar]
+## Associated Data
+This section collects any data citations, data availability statements, or supplementary materials included in this article.
+## Supplementary Materials
+Supplementary Material 1. (5.6MB, pdf)
+Supplementary Material 2. (62.3MB, pdf)
+Supplementary Material 3. (5.6MB, pdf)
+## Data Availability Statement
+The datasets generated and analyzed during this study are available from the corresponding authors upon reasonable request.
+## ACTIONS
+View on publisher site
+PDF (2.0 MB)
+## PERMALINK
+## RESOURCES
+##
+##
+##
+## Cite
+Download .nbib
+.nbib
+Format:
+AMA
+APA
+MLA
+NLM
+## Add to Collections
+Create a new collection
+Add to an existing collection
+Name your collection
+*
+Choose a collection
+Unable to load your collection due to an error
+Please try again
