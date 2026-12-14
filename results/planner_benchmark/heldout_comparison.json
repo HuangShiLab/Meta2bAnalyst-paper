@@ -25,7 +25,7 @@
   },
   {
    "set": "Held-out set A",
-   "role": "repair source of iteration 1",
+   "role": "repair source of iteration 1 (inherited by every later version)",
    "items": "18 module / 5 refusal",
    "languages": {
     "en": 16,
@@ -59,7 +59,7 @@
      "macro_f1": "0.926",
      "micro_f1": "0.920",
      "refusals": "5/5",
-     "relation": "blind",
+     "relation": "in-distribution",
      "planner_sha256_prefix": "879badb7",
      "run": "post2"
     },
@@ -69,7 +69,7 @@
      "macro_f1": "0.926",
      "micro_f1": "0.920",
      "refusals": "5/5",
-     "relation": "blind",
+     "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
      "run": "post3"
     },
@@ -79,7 +79,7 @@
      "macro_f1": "0.926",
      "micro_f1": "0.920",
      "refusals": "5/5",
-     "relation": "blind",
+     "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
      "run": "post4"
     }
@@ -271,6 +271,69 @@
      "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
      "run": "post4"
+    }
+   },
+   "single_model": "not run (provider balance exhausted)"
+  },
+  {
+   "set": "Held-out set E",
+   "role": "authored blind to sets A, B, C and D",
+   "items": "15 module / 55 refusal",
+   "languages": {
+    "en": 35,
+    "zh": 35
+   },
+   "sources": 4,
+   "cells": {
+    "base": {
+     "exact": "4/15",
+     "exact_wilson95": "0.109–0.52",
+     "macro_f1": "0.429",
+     "micro_f1": "0.462",
+     "refusals": "34/55",
+     "relation": "blind",
+     "planner_sha256_prefix": "30454f79",
+     "run": "base"
+    },
+    "it1": {
+     "exact": "2/15",
+     "exact_wilson95": "0.037–0.379",
+     "macro_f1": "0.385",
+     "micro_f1": "0.439",
+     "refusals": "40/55",
+     "relation": "blind",
+     "planner_sha256_prefix": "dabd9295",
+     "run": "it1"
+    },
+    "it2": {
+     "exact": "6/15",
+     "exact_wilson95": "0.198–0.643",
+     "macro_f1": "0.518",
+     "micro_f1": "0.513",
+     "refusals": "46/55",
+     "relation": "blind",
+     "planner_sha256_prefix": "879badb7",
+     "run": "it2"
+    },
+    "it3": {
+     "exact": "6/15",
+     "exact_wilson95": "0.198–0.643",
+     "macro_f1": "0.518",
+     "micro_f1": "0.513",
+     "refusals": "46/55",
+     "relation": "blind",
+     "planner_sha256_prefix": "dc776d57",
+     "run": "it3"
+    },
+    "it4": {
+     "exact": "5/15",
+     "exact_wilson95": "0.152–0.583",
+     "macro_f1": "0.496",
+     "micro_f1": "0.500",
+     "refusals": "46/55",
+     "relation": "blind",
+     "planner_sha256_prefix": "60646d33",
+     "run": "it4"
     }
    },
    "single_model": "not run (provider balance exhausted)"

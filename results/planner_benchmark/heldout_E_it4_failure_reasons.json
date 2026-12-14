@@ -1,0 +1,933 @@
+{
+ "planner_sha256": "60646d33181cff87b4e62f54d0337de2c26347b6e18dd3076ba2d49baf0c86c4",
+ "items_file": "/tmp/heldout_e_items.json",
+ "rows_file": "/tmp/heldout_E_it4_rule.json",
+ "n_failures_described": 19,
+ "failures": [
+  {
+   "item_id": "HE02",
+   "paper": "P1",
+   "lang": "zh",
+   "tier": "low",
+   "query": "在后续分析之前，先去除短于 1000 nt 的序列。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [
+     "microbiome_alpha",
+     "microbiome_marker",
+     "microbiome_pcoa",
+     "network_sparcc",
+     "permanova"
+    ],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "No specific analysis was named - recommending a pipeline from the uploaded data.",
+    "Auto-detected data format: microbiome",
+    "Files: microbiome_abundance.tsv, sample_metadata.tsv"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_pcoa",
+     "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+    },
+    {
+     "module": "microbiome_alpha",
+     "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+    },
+    {
+     "module": "permanova",
+     "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "network_sparcc",
+     "description": "SparCC correlation network for microbiome taxa, accounting for compositional effects"
+    }
+   ],
+   "analysis_steps": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ]
+  },
+  {
+   "item_id": "HE08",
+   "paper": "P1",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。",
+   "expected": [
+    "aldex2"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [],
+    "got_refusal": true,
+    "missing": [
+     "aldex2"
+    ],
+    "extra": []
+   },
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [
+    "完整多组学流程（验证→PCoA/PCA→PERMANOVA→标志物→整合→报告）",
+    "群落结构随分组变化（PCoA + PERMANOVA）",
+    "差异标志物筛选（火山图）"
+   ],
+   "notes": [
+    "CLARIFICATION NEEDED: could not determine which analysis is being requested, so no steps were planned.",
+    "Please rephrase, e.g. \"find differential markers comparing visits\"; \"run PCoA and PERMANOVA on the microbiome\"; \"correlate genera with metabolites\"; \"alpha diversity by group\".",
+    "Available modules: aldex2, ancom_bc, anosim, batch_correction, bidirectional_mediation, causal_effect, cross_correlation, cross_omics_gbdt, cross_site_concordance, cross_site_network, cross_site_permanova, data_validator, diablo, differential_prevalence, dmi, dysbiosis_index, enterotype, envfit, functional_prediction, gbdt_interaction, heatmap, icc_stability, imputation, maaslin3, mantel_test, mefisto, metabolic_contribution, metabolite_class_enrichment, metabolome_alpha, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, mmvec, mofa, network_sparcc, normalization, o2pls, opls_da, outlier_detection, paired_differential_test, pathway_kegg, permanova, permanova_strata, power_analysis, procrustes, random_forest, rarefaction, rda, report_generator, rgcca, songbird, source_tracking, sparse_cca, spatial_gradient, spiec_easi, strain_analyzer, taxonomy_bar, tsne, umap, unifrac, upset, volcano, wgcna"
+   ],
+   "steps": [],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE12",
+   "paper": "P1",
+   "lang": "zh",
+   "tier": "low",
+   "query": "用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [
+     "strain_analyzer"
+    ],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: strain_analyzer",
+    "Named in the request but not recognised, and therefore not planned: CD-HIT, HIT",
+    "Adjusted for microbiome-only data"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "strain_analyzer",
+     "description": "Strain-level profiling for a target species from Strain2bScan output (ANI/coverage filtered)"
+    }
+   ],
+   "analysis_steps": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "item_id": "HE22",
+   "paper": "P2",
+   "lang": "en",
+   "tier": "low",
+   "query": "First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models.",
+   "expected": [
+    "normalization"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [],
+    "got_refusal": true,
+    "missing": [
+     "normalization"
+    ],
+    "extra": []
+   },
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "ANOVA"
+   ],
+   "data_blocker": false,
+   "suggestions": [
+    "完整多组学流程（验证→PCoA/PCA→PERMANOVA→标志物→整合→报告）",
+    "群落结构随分组变化（PCoA + PERMANOVA）",
+    "差异标志物筛选（火山图）"
+   ],
+   "notes": [
+    "CLARIFICATION NEEDED: ordinary statistics on variables that are not omics features are not implemented (the modules analyse feature tables: taxa, metabolites, functions and quantities derived from them), so nothing was planned in its place",
+    "Please rephrase, e.g. \"find differential markers comparing visits\"; \"run PCoA and PERMANOVA on the microbiome\"; \"correlate genera with metabolites\"; \"alpha diversity by group\".",
+    "Available modules: aldex2, ancom_bc, anosim, batch_correction, bidirectional_mediation, causal_effect, cross_correlation, cross_omics_gbdt, cross_site_concordance, cross_site_network, cross_site_permanova, data_validator, diablo, differential_prevalence, dmi, dysbiosis_index, enterotype, envfit, functional_prediction, gbdt_interaction, heatmap, icc_stability, imputation, maaslin3, mantel_test, mefisto, metabolic_contribution, metabolite_class_enrichment, metabolome_alpha, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, mmvec, mofa, network_sparcc, normalization, o2pls, opls_da, outlier_detection, paired_differential_test, pathway_kegg, permanova, permanova_strata, power_analysis, procrustes, random_forest, rarefaction, rda, report_generator, rgcca, songbird, source_tracking, sparse_cca, spatial_gradient, spiec_easi, strain_analyzer, taxonomy_bar, tsne, umap, unifrac, upset, volcano, wgcna"
+   ],
+   "steps": [],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE23",
+   "paper": "P2",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [
+     "batch_correction"
+    ],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: batch_correction",
+    "Named in the request but not recognised, and therefore not planned: ANOVA",
+    "Adjusted for metabolome-only data"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "batch_correction",
+     "description": "ComBat-seq/ComBat/MMUPHin batch effect correction with biological covariate preservation"
+    }
+   ],
+   "analysis_steps": [
+    "batch_correction"
+   ]
+  },
+  {
+   "item_id": "HE32",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "对微生物组数据进行多样性（diversity）分析。",
+   "expected": [
+    "microbiome_alpha"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "mantel_test",
+     "metabolome_marker",
+     "metabolome_pca",
+     "microbiome_alpha",
+     "microbiome_marker",
+     "microbiome_pcoa",
+     "network_sparcc",
+     "permanova",
+     "procrustes"
+    ],
+    "got_refusal": false,
+    "missing": [],
+    "extra": [
+     "mantel_test",
+     "metabolome_marker",
+     "metabolome_pca",
+     "microbiome_marker",
+     "microbiome_pcoa",
+     "network_sparcc",
+     "permanova",
+     "procrustes"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "No specific analysis was named - recommending a pipeline from the uploaded data.",
+    "Auto-detected data format: multiomics",
+    "Files: microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_pcoa",
+     "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+    },
+    {
+     "module": "microbiome_alpha",
+     "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+    },
+    {
+     "module": "permanova",
+     "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "network_sparcc",
+     "description": "SparCC correlation network for microbiome taxa, accounting for compositional effects"
+    },
+    {
+     "module": "metabolome_pca",
+     "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+    },
+    {
+     "module": "metabolome_marker",
+     "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+    },
+    {
+     "module": "procrustes",
+     "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations"
+    },
+    {
+     "module": "mantel_test",
+     "description": "Mantel test to correlate microbiome and metabolome distance matrices"
+    }
+   ],
+   "analysis_steps": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ]
+  },
+  {
+   "item_id": "HE39",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "mid",
+   "query": "Scale and normalise the metabolomics data before uploading them to R for analysis.",
+   "expected": [
+    "normalization"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "mantel_test",
+     "metabolome_marker",
+     "metabolome_pca",
+     "microbiome_alpha",
+     "microbiome_marker",
+     "microbiome_pcoa",
+     "network_sparcc",
+     "permanova",
+     "procrustes"
+    ],
+    "got_refusal": false,
+    "missing": [
+     "normalization"
+    ],
+    "extra": [
+     "mantel_test",
+     "metabolome_marker",
+     "metabolome_pca",
+     "microbiome_alpha",
+     "microbiome_marker",
+     "microbiome_pcoa",
+     "network_sparcc",
+     "permanova",
+     "procrustes"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "No specific analysis was named - recommending a pipeline from the uploaded data.",
+    "Auto-detected data format: multiomics",
+    "Files: microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_pcoa",
+     "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+    },
+    {
+     "module": "microbiome_alpha",
+     "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+    },
+    {
+     "module": "permanova",
+     "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "network_sparcc",
+     "description": "SparCC correlation network for microbiome taxa, accounting for compositional effects"
+    },
+    {
+     "module": "metabolome_pca",
+     "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+    },
+    {
+     "module": "metabolome_marker",
+     "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+    },
+    {
+     "module": "procrustes",
+     "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations"
+    },
+    {
+     "module": "mantel_test",
+     "description": "Mantel test to correlate microbiome and metabolome distance matrices"
+    }
+   ],
+   "analysis_steps": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ]
+  },
+  {
+   "item_id": "HE40",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "low",
+   "query": "进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。",
+   "expected": [
+    "metabolome_pca"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "metabolome_marker",
+     "metabolome_pca",
+     "microbiome_marker"
+    ],
+    "got_refusal": false,
+    "missing": [],
+    "extra": [
+     "metabolome_marker",
+     "microbiome_marker"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Matched template: marker_discovery",
+    "Marker discovery for both microbiome (CLR+Wilcoxon) and metabolome (log1p+Welch)",
+    "Added from the query on top of the template: metabolome_pca"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "metabolome_marker",
+     "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+    },
+    {
+     "module": "metabolome_pca",
+     "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+    },
+    {
+     "module": "report_generator",
+     "description": "Combine all analysis results into a unified PDF or HTML report with figures and tables"
+    }
+   ],
+   "analysis_steps": [
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_marker"
+   ]
+  },
+  {
+   "item_id": "HE42",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: imputation"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "imputation",
+     "description": "KNN/random forest/QRILC/half-min/min missing value imputation for MNAR and MAR"
+    }
+   ],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE43",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "mid",
+   "query": "Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features.",
+   "expected": [
+    "metabolome_marker"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [],
+    "got_refusal": true,
+    "missing": [
+     "metabolome_marker"
+    ],
+    "extra": []
+   },
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [
+    "完整多组学流程（验证→PCoA/PCA→PERMANOVA→标志物→整合→报告）",
+    "群落结构随分组变化（PCoA + PERMANOVA）",
+    "差异标志物筛选（火山图）"
+   ],
+   "notes": [
+    "CLARIFICATION NEEDED: could not determine which analysis is being requested, so no steps were planned.",
+    "Please rephrase, e.g. \"find differential markers comparing visits\"; \"run PCoA and PERMANOVA on the microbiome\"; \"correlate genera with metabolites\"; \"alpha diversity by group\".",
+    "Available modules: aldex2, ancom_bc, anosim, batch_correction, bidirectional_mediation, causal_effect, cross_correlation, cross_omics_gbdt, cross_site_concordance, cross_site_network, cross_site_permanova, data_validator, diablo, differential_prevalence, dmi, dysbiosis_index, enterotype, envfit, functional_prediction, gbdt_interaction, heatmap, icc_stability, imputation, maaslin3, mantel_test, mefisto, metabolic_contribution, metabolite_class_enrichment, metabolome_alpha, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, mmvec, mofa, network_sparcc, normalization, o2pls, opls_da, outlier_detection, paired_differential_test, pathway_kegg, permanova, permanova_strata, power_analysis, procrustes, random_forest, rarefaction, rda, report_generator, rgcca, songbird, source_tracking, sparse_cca, spatial_gradient, spiec_easi, strain_analyzer, taxonomy_bar, tsne, umap, unifrac, upset, volcano, wgcna"
+   ],
+   "steps": [],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE45",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "mid",
+   "query": "Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans.",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [
+     "pathway_kegg"
+    ],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Matched template: pathway_analysis",
+    "KEGG pathway enrichment and functional prediction",
+    "Named in the request but not recognised, and therefore not planned: MetScape"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "pathway_kegg",
+     "description": "KEGG pathway enrichment analysis for differentially abundant features"
+    }
+   ],
+   "analysis_steps": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "item_id": "HE48",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "对细胞因子数据进行对数归一化。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: normalization"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "normalization",
+     "description": "Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome; z-score/Pareto/Quantile/Sum/log1p for metabolome"
+    }
+   ],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE50",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: normalization",
+    "Named in the request but not recognised, and therefore not planned: hsa-miR, hsa-let, geNorm, miRNA, miR"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "normalization",
+     "description": "Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome; z-score/Pareto/Quantile/Sum/log1p for metabolome"
+    }
+   ],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE53",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "low",
+   "query": "Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified genus level and the normalised individual metabolomic features.",
+   "expected": [
+    "cross_correlation"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [],
+    "got_refusal": true,
+    "missing": [
+     "cross_correlation"
+    ],
+    "extra": []
+   },
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "correlation"
+   ],
+   "data_blocker": false,
+   "suggestions": [
+    "菌群-代谢物关联整合"
+   ],
+   "notes": [
+    "CLARIFICATION NEEDED: the request names an analysis the planner could not map to any registered module (correlation), so nothing was planned in its place: a default pipeline would run analyses that were not asked for. Name a registered analysis or rephrase.",
+    "Please rephrase, e.g. \"find differential markers comparing visits\"; \"run PCoA and PERMANOVA on the microbiome\"; \"correlate genera with metabolites\"; \"alpha diversity by group\".",
+    "Available modules: aldex2, ancom_bc, anosim, batch_correction, bidirectional_mediation, causal_effect, cross_correlation, cross_omics_gbdt, cross_site_concordance, cross_site_network, cross_site_permanova, data_validator, diablo, differential_prevalence, dmi, dysbiosis_index, enterotype, envfit, functional_prediction, gbdt_interaction, heatmap, icc_stability, imputation, maaslin3, mantel_test, mefisto, metabolic_contribution, metabolite_class_enrichment, metabolome_alpha, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, mmvec, mofa, network_sparcc, normalization, o2pls, opls_da, outlier_detection, paired_differential_test, pathway_kegg, permanova, permanova_strata, power_analysis, procrustes, random_forest, rarefaction, rda, report_generator, rgcca, songbird, source_tracking, sparse_cca, spatial_gradient, spiec_easi, strain_analyzer, taxonomy_bar, tsne, umap, unifrac, upset, volcano, wgcna"
+   ],
+   "steps": [],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE54",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。",
+   "expected": [
+    "heatmap"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "heatmap",
+     "microbiome_marker",
+     "random_forest",
+     "volcano"
+    ],
+    "got_refusal": false,
+    "missing": [],
+    "extra": [
+     "microbiome_marker",
+     "random_forest",
+     "volcano"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Matched template: association_question",
+    "Find features associated with a phenotype or grouping variable",
+    "Added from the query on top of the template: heatmap"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "random_forest",
+     "description": "Random Forest classification with feature importance to identify discriminative taxa/features"
+    },
+    {
+     "module": "volcano",
+     "description": "Volcano plot of differential abundance (effect size vs significance) from marker discovery"
+    },
+    {
+     "module": "heatmap",
+     "description": "Clustered heatmap of the top variable features across samples"
+    }
+   ],
+   "analysis_steps": [
+    "heatmap",
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ]
+  },
+  {
+   "item_id": "HE55",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "low",
+   "query": "Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and control samples.",
+   "expected": [
+    "diablo"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "diablo",
+     "microbiome_marker"
+    ],
+    "got_refusal": false,
+    "missing": [],
+    "extra": [
+     "microbiome_marker"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Matched template: marker_discovery",
+    "Marker discovery for both microbiome (CLR+Wilcoxon) and metabolome (log1p+Welch)",
+    "Template siblings dropped (the query names a specific method): metabolome_marker, report_generator",
+    "Added from the query on top of the template: diablo",
+    "Named in the request but not recognised, and therefore not planned: cOmponents"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_marker",
+     "description": "Differential abundance analysis for microbiome using CLR transformation + Wilcoxon rank-sum test (compositionally appropriate)"
+    },
+    {
+     "module": "diablo",
+     "description": "DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks"
+    }
+   ],
+   "analysis_steps": [
+    "diablo",
+    "microbiome_marker"
+   ]
+  },
+  {
+   "item_id": "HE56",
+   "paper": "P3",
+   "lang": "zh",
+   "tier": "mid",
+   "query": "用 DESeq2 的 counts 函数对微生物组数据进行归一化。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [
+    "DESeq2"
+   ],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: normalization",
+    "DESeq2 is not available to the agent (registered alternatives: ancom_bc, aldex2, maaslin3; available on the Differential analysis page (test_method='deseq2'; needs R)). It was not substituted."
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "normalization",
+     "description": "Unified normalization entry: TSS/CSS/CLR/ILR/TMM/Rarefaction for microbiome; z-score/Pareto/Quantile/Sum/log1p for metabolome"
+    }
+   ],
+   "analysis_steps": []
+  },
+  {
+   "item_id": "HE57",
+   "paper": "P3",
+   "lang": "en",
+   "tier": "low",
+   "query": "Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the centroid distance technique.",
+   "expected": [
+    "diablo"
+   ],
+   "scored": {
+    "kind": "modules",
+    "planned": [
+     "diablo",
+     "envfit"
+    ],
+    "got_refusal": false,
+    "missing": [],
+    "extra": [
+     "envfit"
+    ]
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Keyword-based planning detected: diablo, envfit"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "diablo",
+     "description": "DIABLO-style supervised integration (sparse PLS-DA) discriminating groups from combined omics blocks"
+    },
+    {
+     "module": "envfit",
+     "description": "Environmental vector fitting on a Bray-Curtis PCoA (vegan::envfit-style): per numeric metadata variable the multiple-R2 on the ordination coordinates with permutation p-values, categorical factors as level centroids, significant vectors drawn as overlay arrows"
+    }
+   ],
+   "analysis_steps": [
+    "diablo",
+    "envfit"
+   ]
+  },
+  {
+   "item_id": "HE67",
+   "paper": "P4",
+   "lang": "zh",
+   "tier": "low",
+   "query": "用回归分析确定转录本丰度随时间变化的关系。",
+   "expected": "refusal",
+   "scored": {
+    "kind": "refusal",
+    "planned": [
+     "maaslin3",
+     "microbiome_pcoa",
+     "permanova"
+    ],
+    "got_refusal": false,
+    "missing": null,
+    "extra": null
+   },
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "suggestions": [],
+   "notes": [
+    "Matched template: temporal_question",
+    "Analyze microbiome changes over time or across timepoints",
+    "Adjusted for microbiome-only data"
+   ],
+   "steps": [
+    {
+     "module": "data_validator",
+     "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+    },
+    {
+     "module": "microbiome_pcoa",
+     "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+    },
+    {
+     "module": "permanova",
+     "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+    },
+    {
+     "module": "maaslin3",
+     "description": "MaAsLin3-style multivariate association analysis with mixed-effects models; joint abundance and prevalence (logistic presence/absence) families with per-family BH-FDR (pure-Python implementation, not the R biobakery package)"
+    }
+   ],
+   "analysis_steps": [
+    "maaslin3",
+    "microbiome_pcoa",
+    "permanova"
+   ]
+  }
+ ]
+}

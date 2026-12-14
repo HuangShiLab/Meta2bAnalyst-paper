@@ -1,0 +1,361 @@
+{
+ "label": "heldout_E_it2",
+ "n_items": 70,
+ "n_module_items": 15,
+ "macro": {
+  "precision": 0.4796,
+  "recall": 0.6667,
+  "f1": 0.5178
+ },
+ "micro": {
+  "precision": 0.4167,
+  "recall": 0.6667,
+  "f1": 0.5128
+ },
+ "exact_items": 6,
+ "exact_rate_wilson95": [
+  0.198,
+  0.643
+ ],
+ "refusals_correct": 46,
+ "refusals_total": 55,
+ "refusal_rate_wilson95": [
+  0.717,
+  0.911
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 0.5476,
+    "recall": 0.7143,
+    "f1": 0.5953
+   },
+   "micro": {
+    "precision": 0.625,
+    "recall": 0.7143,
+    "f1": 0.6667
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.158,
+    0.75
+   ]
+  },
+  "mid": {
+   "n_module_items": 8,
+   "macro": {
+    "precision": 0.4201,
+    "recall": 0.625,
+    "f1": 0.45
+   },
+   "micro": {
+    "precision": 0.3125,
+    "recall": 0.625,
+    "f1": 0.4167
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.137,
+    0.694
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 8,
+   "macro": {
+    "precision": 0.4375,
+    "recall": 0.5,
+    "f1": 0.4584
+   },
+   "micro": {
+    "precision": 0.8,
+    "recall": 0.5,
+    "f1": 0.6154
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.137,
+    0.694
+   ]
+  },
+  "zh": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 0.5277,
+    "recall": 0.8571,
+    "f1": 0.5857
+   },
+   "micro": {
+    "precision": 0.3158,
+    "recall": 0.8571,
+    "f1": 0.4615
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.158,
+    0.75
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HE02",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ]
+  },
+  {
+   "item_id": "HE08",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "aldex2"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HE12",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "item_id": "HE22",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HE23",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "item_id": "HE32",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.111,
+   "f1": 0.2,
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE39",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "normalization"
+   ],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE40",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.333,
+   "f1": 0.5,
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_marker"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE42",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HE43",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HE45",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "item_id": "HE48",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HE50",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HE53",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "cross_correlation"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HE54",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.25,
+   "f1": 0.4,
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "planned": [
+    "heatmap",
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE55",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "planned": [
+    "diablo",
+    "microbiome_marker"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE56",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HE67",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "maaslin3",
+    "microbiome_pcoa",
+    "permanova"
+   ]
+  }
+ ]
+}

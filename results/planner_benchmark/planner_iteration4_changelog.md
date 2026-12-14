@@ -29,14 +29,52 @@ the iteration-3 planner (`dc776d572279…`) → `60646d33181c…`.
 |---|---|---|---|---|
 | Development (46 + 4) | tuned on it | 46/46 | 4/4 | 1.000 |
 | Parity probes (204) | fixed before inspection | 201/204 | — | — |
-| A (18 + 5) | not derived from A | 14/18 | 5/5 | 0.926 |
-| B (40 + 46) | not derived from B in this iteration | 33/40 | 42/46 | 0.908 |
-| C (12 + 23) | not derived from C in this iteration | 10/12 | 23/23 | 0.833 |
-| D (18 + 58) | **repair source** (in-distribution) | 18/18 | 47/58 | 1.000 |
-| E | blind | see `heldout_e_preregistration.md` | | |
+| A (18 + 5) | repaired in iteration 1, inherited | 14/18 | 5/5 | 0.926 |
+| B (40 + 46) | repaired in iteration 2, inherited | 33/40 | 42/46 | 0.908 |
+| C (12 + 23) | repaired in iteration 3, inherited | 10/12 | 23/23 | 0.833 |
+| D (18 + 58) | **repair source** | 18/18 | 47/58 | 1.000 |
+| E (15 + 55) | **blind** (pre-registered) | 5/15 | 46/55 | 0.496 |
 
 Backend test suite on the frozen candidate: 993 passed, 1 skipped
 (48 mechanism tests).
+
+## Set E: the blind result (2026-12-14, one run, `E_it4`)
+
+Pre-registered endpoints (`heldout_e_preregistration.md`): refusals correct of
+55, iteration 4 against iteration 3; exact module sets of 15, with at most one
+routed item lost.
+
+| Version | Exact (95% CI) | Macro-F1 | Refusals (95% CI) |
+|---|---|---|---|
+| Baseline | 4/15 (0.11–0.52) | 0.429 | 34/55 (0.49–0.73) |
+| Iteration 1 | 2/15 (0.04–0.38) | 0.385 | 40/55 (0.60–0.82) |
+| Iteration 2 | 6/15 (0.20–0.64) | 0.518 | 46/55 (0.72–0.91) |
+| Iteration 3 | 6/15 (0.20–0.64) | 0.518 | 46/55 (0.72–0.91) |
+| Iteration 4 | 5/15 (0.15–0.58) | 0.496 | 46/55 (0.72–0.91) |
+
+Rule mode and production mode (LLM endpoint disabled) agree on all 70 items
+for all five versions.
+
+**Reading as pre-specified: iteration 4 did not transfer to set E.** Refusal
+correctness is unchanged (46/55 against 46/55) and one routed item is lost
+(HE57). The same iteration raised its repair source, set D, by 21 points
+(35/58 to 47/58). This is the last iteration: 46/55 and 5/15 are the final
+blind numbers of the planner shipped with the platform.
+
+## Set-E failures of iteration 4 (19 of 70), by the planner's own account
+
+`heldout_E_it4_failure_reasons.json` (read-only; `scripts/heldout_failure_reasons.py`).
+
+| Kind | Items | What the planner returned |
+|---|---|---|
+| A template where one analysis was asked | 6 routed (HE32, HE39, HE40, HE54, HE55, HE57) | "Diversity analysis of the microbiome data" and "scale and normalise the metabolomics data" in a two-omics session return the nine-module template; PCA returns marker discovery plus PCA; a heatmap returns association plus heatmap; DIABLO returns DIABLO plus a marker module or `envfit` |
+| Nearest module for an unlisted tool or an ordinary statistic | 5 to refuse (HE02, HE12, HE23, HE45, HE67) | CD-HIT → `strain_analyzer`; two-way ANOVA across batches → `batch_correction`; MetScape / IPA → `pathway_kegg`; regression over time → temporal template; removing short reads → default pipeline |
+| Scaffolding-only plan, no refusal flag | 4 to refuse (HE42, HE48, HE50, HE56) | a filtering, normalizing or imputing word makes the planner plan only scaffolding (`normalization`, `imputation`) without `clarification_needed` |
+| Guard misfire: a supported request refused | 2 routed (HE22, HE53) | log transformation "for the ANOVA" → ordinary-statistics refusal; Spearman correlation between genera and metabolite features → named-but-unmapped refusal |
+| Plain clarification | 2 routed (HE08, HE43) | Welch's t-test on relative abundance (reference `aldex2`), fold changes with Bonferroni (reference `metabolome_marker`): no `unavailable_methods`, so in production these two would be handed to the LLM fallback, which was not measured |
+
+None of these was repaired: a repair written from set E would end the blind
+estimate of the shipped planner.
 
 ## Set-D failures left (11), classified by the author
 

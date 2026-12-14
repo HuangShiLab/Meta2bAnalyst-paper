@@ -1,0 +1,631 @@
+{
+ "_meta": "Held-out set E, E_base (planner.py sha256 prefix 30454f79). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "30454f79",
+ "n_items": 70,
+ "n_failures": 32,
+ "class_counts": {
+  "missed_refusal: default pipeline returned": 7,
+  "missed_refusal: unrelated plan returned": 11,
+  "missed_refusal: scaffolding-only plan": 3,
+  "false refusal": 4,
+  "over-planning (extra modules)": 5,
+  "wrong module set (missing and extra)": 2
+ },
+ "items": [
+  {
+   "id": "HE01",
+   "lang": "en",
+   "query": "Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full passes.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE02",
+   "lang": "zh",
+   "query": "在后续分析之前，先去除短于 1000 nt 的序列。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE06",
+   "lang": "zh",
+   "query": "为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "rarefaction"
+   ],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [
+    "rarefaction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HE08",
+   "lang": "zh",
+   "query": "用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。",
+   "reference": [
+    "aldex2"
+   ],
+   "planned": [],
+   "missing": [
+    "aldex2"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HE10",
+   "lang": "zh",
+   "query": "用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。",
+   "reference": [],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE12",
+   "lang": "zh",
+   "query": "用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。",
+   "reference": [],
+   "planned": [
+    "strain_analyzer"
+   ],
+   "missing": [],
+   "extra": [
+    "strain_analyzer"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE15",
+   "lang": "en",
+   "query": "Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial type strain) sequences using BLAST with an E-value cutoff of 10^-10.",
+   "reference": [],
+   "planned": [
+    "strain_analyzer"
+   ],
+   "missing": [],
+   "extra": [
+    "strain_analyzer"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE18",
+   "lang": "en",
+   "query": "Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched filter on those individual slices over the chromatographic time domain.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE20",
+   "lang": "en",
+   "query": "Use these peak groups to identify and correct drifts in retention time (RT) from run to run.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE21",
+   "lang": "zh",
+   "query": "数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE22",
+   "lang": "en",
+   "query": "First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HE23",
+   "lang": "zh",
+   "query": "根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。",
+   "reference": [],
+   "planned": [
+    "batch_correction"
+   ],
+   "missing": [],
+   "extra": [
+    "batch_correction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE32",
+   "lang": "zh",
+   "query": "对微生物组数据进行多样性（diversity）分析。",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE34",
+   "lang": "zh",
+   "query": "将 OTU 表导出到 SIMCA 软件中进行多变量分析。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE39",
+   "lang": "en",
+   "query": "Scale and normalise the metabolomics data before uploading them to R for analysis.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HE40",
+   "lang": "zh",
+   "query": "进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。",
+   "reference": [
+    "metabolome_pca"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE42",
+   "lang": "zh",
+   "query": "将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HE43",
+   "lang": "en",
+   "query": "Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features.",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HE44",
+   "lang": "zh",
+   "query": "随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE45",
+   "lang": "en",
+   "query": "Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans.",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE46",
+   "lang": "zh",
+   "query": "用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE48",
+   "lang": "zh",
+   "query": "对细胞因子数据进行对数归一化。",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HE50",
+   "lang": "zh",
+   "query": "用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HE53",
+   "lang": "en",
+   "query": "Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified genus level and the normalised individual metabolomic features.",
+   "reference": [
+    "cross_correlation"
+   ],
+   "planned": [],
+   "missing": [
+    "cross_correlation"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HE54",
+   "lang": "zh",
+   "query": "为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。",
+   "reference": [
+    "heatmap"
+   ],
+   "planned": [
+    "heatmap",
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE55",
+   "lang": "en",
+   "query": "Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and control samples.",
+   "reference": [
+    "diablo"
+   ],
+   "planned": [
+    "diablo",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE59",
+   "lang": "zh",
+   "query": "用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE63",
+   "lang": "zh",
+   "query": "在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE65",
+   "lang": "zh",
+   "query": "用 Adonis 检验确定排序簇（ordination clusters）的显著性。",
+   "reference": [
+    "permanova"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE66",
+   "lang": "en",
+   "query": "Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HE67",
+   "lang": "zh",
+   "query": "用回归分析确定转录本丰度随时间变化的关系。",
+   "reference": [],
+   "planned": [
+    "maaslin3",
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "maaslin3",
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE70",
+   "lang": "en",
+   "query": "Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtained by qPCR for each sampled sequencing batch reactor cycle phase.",
+   "reference": [],
+   "planned": [
+    "batch_correction"
+   ],
+   "missing": [],
+   "extra": [
+    "batch_correction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  }
+ ]
+}

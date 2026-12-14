@@ -36,10 +36,12 @@ VERSIONS = [
 ]
 #: set -> (items file, role, {version key: (run tag, blind?)})
 SETS = {
+    # A is in-distribution for every version after iteration 1 as well: each
+    # later version is built on the previous one and inherits the set-A repairs
     "A": ("heldout_a_items.json",
-          "repair source of iteration 1",
-          {"base": ("prefix", True), "it1": ("postfix", False), "it2": ("post2", True),
-           "it3": ("post3", True), "it4": ("post4", True)}),
+          "repair source of iteration 1 (inherited by every later version)",
+          {"base": ("prefix", True), "it1": ("postfix", False), "it2": ("post2", False),
+           "it3": ("post3", False), "it4": ("post4", False)}),
     "B": ("heldout_b_items.json",
           "authored blind to set A; repair source of iteration 2",
           {"base": ("prefix", True), "it1": ("postfix", True), "it2": ("post2", False),
