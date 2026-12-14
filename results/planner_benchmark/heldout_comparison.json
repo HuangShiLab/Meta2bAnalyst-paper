@@ -181,6 +181,49 @@
     }
    },
    "single_model": "not run (provider balance exhausted)"
+  },
+  {
+   "set": "Held-out set D",
+   "role": "authored blind to sets A, B and C",
+   "items": "18 module / 58 refusal",
+   "languages": {
+    "en": 38,
+    "zh": 38
+   },
+   "sources": 4,
+   "cells": {
+    "base": {
+     "exact": "5/18",
+     "exact_wilson95": "0.125–0.509",
+     "macro_f1": "0.470",
+     "micro_f1": "0.629",
+     "refusals": "30/58",
+     "relation": "blind",
+     "planner_sha256_prefix": "30454f79",
+     "run": "base"
+    },
+    "it2": {
+     "exact": "9/18",
+     "exact_wilson95": "0.29–0.71",
+     "macro_f1": "0.574",
+     "micro_f1": "0.743",
+     "refusals": "34/58",
+     "relation": "blind",
+     "planner_sha256_prefix": "879badb7",
+     "run": "it2"
+    },
+    "it3": {
+     "exact": "9/18",
+     "exact_wilson95": "0.29–0.71",
+     "macro_f1": "0.537",
+     "micro_f1": "0.727",
+     "refusals": "35/58",
+     "relation": "blind",
+     "planner_sha256_prefix": "dc776d57",
+     "run": "it3"
+    }
+   },
+   "single_model": "not run (provider balance exhausted)"
   }
  ],
  "planner_registry_parity": {

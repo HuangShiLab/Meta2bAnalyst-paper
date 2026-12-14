@@ -1,0 +1,778 @@
+{
+ "_meta": "Held-out set D, baseline (measured once, blind) (planner.py sha256 prefix 30454f79). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "30454f79",
+ "n_items": 76,
+ "n_failures": 41,
+ "class_counts": {
+  "missed_refusal: default pipeline returned": 11,
+  "missed_refusal: unrelated plan returned": 17,
+  "false refusal": 7,
+  "over-planning (extra modules)": 4,
+  "under-planning (modules missing)": 1,
+  "wrong module set (missing and extra)": 1
+ },
+ "items": [
+  {
+   "id": "HD02",
+   "lang": "zh",
+   "query": "将每个样本的 VFA 绝对浓度转换为摩尔比例。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD03",
+   "lang": "en",
+   "query": "Remove the four samples with low sequence output from the analysis.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD06",
+   "lang": "zh",
+   "query": "将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD11",
+   "lang": "en",
+   "query": "Exclude OTUs with fewer than 100 sequences across all samples from further analysis.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD14",
+   "lang": "zh",
+   "query": "用原始测序计数计算各分类学层级和 OTU 表的相对丰度。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD15",
+   "lang": "en",
+   "query": "Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented across treatment groups.",
+   "reference": [
+    "microbiome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "microbiome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD18",
+   "lang": "zh",
+   "query": "计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HD19",
+   "lang": "en",
+   "query": "Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups.",
+   "reference": [],
+   "planned": [
+    "dmi",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "dmi",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD20",
+   "lang": "zh",
+   "query": "用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。",
+   "reference": [],
+   "planned": [
+    "dmi",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "dmi",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD21",
+   "lang": "en",
+   "query": "Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present in the rumen.",
+   "reference": [],
+   "planned": [
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD22",
+   "lang": "zh",
+   "query": "在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。",
+   "reference": [],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD23",
+   "lang": "zh",
+   "query": "对序列 reads 进行预处理，去除引物标签和低质量序列。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD24",
+   "lang": "en",
+   "query": "Merge paired-end reads using PANDAseq software.",
+   "reference": [],
+   "planned": [
+    "paired_differential_test"
+   ],
+   "missing": [],
+   "extra": [
+    "paired_differential_test"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD26",
+   "lang": "en",
+   "query": "Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all community comparisons.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD27",
+   "lang": "zh",
+   "query": "使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。",
+   "reference": [
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HD28",
+   "lang": "en",
+   "query": "Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and Good's coverage, to assess the completeness of OTU representation in each sample.",
+   "reference": [
+    "microbiome_alpha",
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [
+    "unifrac"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HD32",
+   "lang": "en",
+   "query": "Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations.",
+   "reference": [
+    "permanova"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HD33",
+   "lang": "zh",
+   "query": "用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD34",
+   "lang": "en",
+   "query": "Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD38",
+   "lang": "en",
+   "query": "Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning method, with cut points at ±1 SD.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD42",
+   "lang": "zh",
+   "query": "使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。",
+   "reference": [],
+   "planned": [
+    "strain_analyzer"
+   ],
+   "missing": [],
+   "extra": [
+    "strain_analyzer"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD43",
+   "lang": "en",
+   "query": "Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a standard deviation of 30%-45% for insulin sensitivity change, a 2-sided alpha of 0.05 and a possible 15% dropout rate.",
+   "reference": [
+    "power_analysis"
+   ],
+   "planned": [],
+   "missing": [
+    "power_analysis"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD45",
+   "lang": "en",
+   "query": "Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank sum test, due to the presence of outliers for this outcome.",
+   "reference": [],
+   "planned": [
+    "outlier_detection"
+   ],
+   "missing": [],
+   "extra": [
+    "outlier_detection"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD47",
+   "lang": "en",
+   "query": "Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the baseline value.",
+   "reference": [],
+   "planned": [
+    "maaslin3"
+   ],
+   "missing": [],
+   "extra": [
+    "maaslin3"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD48",
+   "lang": "zh",
+   "query": "对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。",
+   "reference": [],
+   "planned": [
+    "outlier_detection"
+   ],
+   "missing": [],
+   "extra": [
+    "outlier_detection"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD49",
+   "lang": "en",
+   "query": "Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA sequencing data.",
+   "reference": [
+    "microbiome_alpha",
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HD50",
+   "lang": "zh",
+   "query": "进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。",
+   "reference": [],
+   "planned": [
+    "paired_differential_test"
+   ],
+   "missing": [],
+   "extra": [
+    "paired_differential_test"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD52",
+   "lang": "zh",
+   "query": "为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "heatmap",
+    "rarefaction"
+   ],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [
+    "heatmap",
+    "rarefaction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HD53",
+   "lang": "en",
+   "query": "Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance.",
+   "reference": [],
+   "planned": [
+    "enterotype"
+   ],
+   "missing": [],
+   "extra": [
+    "enterotype"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD55",
+   "lang": "en",
+   "query": "Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups using Wilcoxon rank sum tests.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD56",
+   "lang": "zh",
+   "query": "在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD58",
+   "lang": "en",
+   "query": "Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3).",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD60",
+   "lang": "en",
+   "query": "Remove samples with fewer than 5,000 reads from the analysis.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD61",
+   "lang": "zh",
+   "query": "将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD62",
+   "lang": "en",
+   "query": "Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD64",
+   "lang": "en",
+   "query": "Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD66",
+   "lang": "en",
+   "query": "Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD67",
+   "lang": "zh",
+   "query": "使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD68",
+   "lang": "en",
+   "query": "Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance of Malassezia species (predictor), with age, sex, BMI, virus presence in nasal blow samples, or pet exposure as covariates.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HD69",
+   "lang": "zh",
+   "query": "用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。",
+   "reference": [],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD75",
+   "lang": "zh",
+   "query": "首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  }
+ ]
+}
