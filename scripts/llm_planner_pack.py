@@ -38,7 +38,7 @@ def main() -> None:
         "catalogue_sha256": hashlib.sha256(CATALOGUE.read_bytes()).hexdigest(),
         "sets": {},
     }
-    for s in "abcdef" if (PB / "heldout_f_items.json").exists() else "abcde":
+    for s in [x for x in "abcdefgh" if (PB / f"heldout_{x}_items.json").exists()]:
         d = json.loads((PB / f"heldout_{s}_items.json").read_text())
         requests = []
         for it in d["items"]:
@@ -51,7 +51,9 @@ def main() -> None:
             })
         out = out_dir / f"set_{s.upper()}.input.json"
         payload = {"catalogue_file": CATALOGUE.name, "prompt_file": prompt.name, "requests": requests}
-        out.write_text(json.dumps(payload, ensure_ascii=False, indent=1))
+        text_new = json.dumps(payload, ensure_ascii=False, indent=1)
+        if not out.exists() or out.read_text() != text_new:
+            out.write_text(text_new)
         # nothing that reveals an answer may be in the file
         text = out.read_text()
         for banned in ('"ref"', "expect_refusal", "refusal_reason", "provenance", '"tier"', '"paper"'):

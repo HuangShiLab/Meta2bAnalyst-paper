@@ -6,6 +6,11 @@ The editing master is manuscript/meta2banalyst_manuscript.md. It cites with
   - numbers references in order of first appearance (Nature style),
   - fills {{REFERENCES}}, {{TABLE1}} (results/table1_heldout.md, generated from
     the frozen comparison) and {{E2E_SENTENCE}} (results/e2e_summary.json),
+  - fills every number placeholder {{N:path}} from results/paper_numbers.json
+    (scripts/paper_numbers.py) and every {{T:key}} with the number of the
+    Supplementary table of that key (results/si_table_numbers.json); a path
+    that does not exist stops the build; every resolved placeholder is recorded
+    in results/number_placeholders.json with its value,
   - writes manuscript/meta2banalyst_manuscript_numbered.md,
   - fails if the abstract exceeds 150 words, if the main text (Introduction to
     the end of the Discussion) exceeds the limit, if a citation key is unknown
@@ -89,6 +94,61 @@ def plain(md: str) -> str:
     return t
 
 
+WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+         11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen",
+         19: "nineteen", 20: "twenty"}
+
+
+def lookup(d, path: str):
+    for k in path.split("."):
+        d = d[k]
+    return d
+
+
+def fmt(val, f: str) -> str:
+    if f == "":
+        return str(val)
+    if f == "w":
+        return WORDS.get(val, str(val))
+    if f == "+d":
+        return f"{val:+d}".replace("-", "−")
+    if f == "p1":
+        return f"{val:.1f}"
+    if f == "pct":
+        return f"{round(val)}%"
+    if f == "of":                     # [k, n] -> "k of n"
+        return f"{val[0]} of {val[1]}"
+    if f == "ofw":                    # [k, n] -> "k of n" with the count in words
+        return f"{WORDS.get(val[0], val[0])} of {val[1]}"
+    if f == "join":                   # list of strings -> "a, b and c"
+        return val[0] if len(val) == 1 else ", ".join(val[:-1]) + " and " + val[-1]
+    if f == "signed":                 # list of ints -> "+9 and −1"
+        return fmt(["%+d" % x for x in val], "join").replace("-", "−")
+    if f == "ci":                     # [lo, hi] in points -> "+2.9 to +28.6"
+        return f"{val[0]:+.1f} to {val[1]:+.1f}".replace("-", "−")
+    if f == "pcts":                   # list of percents -> "28%, 21%, 4% and 0%"
+        return fmt([f"{round(x)}%" for x in val], "join")
+    raise SystemExit(f"unknown number format {f!r}")
+
+
+def fill_numbers(src: str) -> tuple[str, list]:
+    N = json.loads((ROOT / "results" / "paper_numbers.json").read_text())
+    T = json.loads((ROOT / "results" / "si_table_numbers.json").read_text())
+    record = []
+
+    def one(m):
+        kind, body = m.group(1), m.group(2)
+        path, _, f = body.partition("|")
+        val = lookup(N, path) if kind == "N" else T[path]
+        text = fmt(val, f) if kind == "N" else str(val)
+        record.append({"placeholder": m.group(0), "value": val, "text": text})
+        return text
+
+    out = re.sub(r"\{\{([NT]):([^}|]+)(?:\|([a-z0-9]+))?\}\}", one, src)
+    (ROOT / "results" / "number_placeholders.json").write_text(json.dumps(record, ensure_ascii=False, indent=1))
+    return out, record
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-main-words", type=int, default=5000)
@@ -104,6 +164,10 @@ def main() -> int:
     for k, v in fills.items():
         assert k in src or k != "{{TABLE1}}", f"{k} missing from the source"
         src = src.replace(k, v)
+
+    # ── every number from the computed file ────────────────────────────
+    src, record = fill_numbers(src)
+    print(f"{len(record)} number placeholders filled from results/paper_numbers.json")
 
     # ── references in order of first appearance ─────────────────────────
     order: list = []

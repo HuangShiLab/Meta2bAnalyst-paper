@@ -61,7 +61,8 @@ SOURCE = {"it1": "A", "it2": "B", "it3": "C", "it4": "D", "llmv1": "F"}
 PARTLY_EXPOSED = {("C", "it2")}
 TAGS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
         "B": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
-        "C": {"base": "base", "it1": "prefix", "it2": "postfix", "it3": "post3", "it4": "post4"}}
+        "C": {"base": "base", "it1": "prefix", "it2": "postfix", "it3": "post3", "it4": "post4"},
+        "D": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"}}
 SINCE = "2026-12-13 12:00"
 ITEMS = re.compile(r"^heldout(_([a-h]))?_items\.json$")
 PREREG = re.compile(r"^heldout_([a-h])_preregistration\.md$")

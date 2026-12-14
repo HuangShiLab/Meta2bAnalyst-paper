@@ -48,15 +48,16 @@ def load_score():
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=list("ABCDEF"), help="a held-out set")
+    ap.add_argument("--set", choices=list("ABCDEFGH"), help="a held-out set")
     ap.add_argument("--items", help="items file; default the held-out file of --set "
                                     "(the 50 development requests: results/planner_benchmark/items.json)")
     ap.add_argument("--name", help="stem of the output files; default the set letter (use DEV for the development set)")
     ap.add_argument("--version", type=int, required=True)
-    ap.add_argument("--plans", required=True)
+    ap.add_argument("--plans", required=True, nargs="+", help="the plans file, or the parts of it in order")
+    ap.add_argument("--run-tag", default="", help="suffix of the output names for a repeat run (rep2, rep3)")
     a = ap.parse_args()
     assert a.set or (a.items and a.name), "give --set, or --items with --name"
-    tag = f"llmv{a.version}"
+    tag = f"llmv{a.version}" + a.run_tag
     stem = a.set or a.name
     items_path = Path(a.items) if a.items else PB / f"heldout_{a.set.lower()}_items.json"
     items = json.loads(items_path.read_text())["items"]
@@ -70,22 +71,25 @@ def main() -> int:
 
     written: dict = {}
     run_problems = []
-    for n, line in enumerate(Path(a.plans).read_text().splitlines(), 1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            obj = json.loads(line)
-        except json.JSONDecodeError:
-            run_problems.append({"line": n, "problem": "not JSON", "text": line[:120]})
-            continue
-        if not isinstance(obj, dict) or "id" not in obj:
-            run_problems.append({"line": n, "problem": "no id", "text": line[:120]})
-            continue
-        if obj["id"] in written:
-            run_problems.append({"line": n, "problem": "duplicate id", "id": obj["id"]})
-            continue
-        written[obj["id"]] = obj
+    n_lines = 0
+    for plans in a.plans:
+        for n, line in enumerate(Path(plans).read_text().splitlines(), 1):
+            n_lines += 1
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                run_problems.append({"file": Path(plans).name, "line": n, "problem": "not JSON", "text": line[:120]})
+                continue
+            if not isinstance(obj, dict) or "id" not in obj:
+                run_problems.append({"file": Path(plans).name, "line": n, "problem": "no id", "text": line[:120]})
+                continue
+            if obj["id"] in written:
+                run_problems.append({"file": Path(plans).name, "line": n, "problem": "duplicate id", "id": obj["id"]})
+                continue
+            written[obj["id"]] = obj
 
     rows, unregistered = [], {}
     for it in items:
@@ -123,8 +127,9 @@ def main() -> int:
         "planner": f"language-model planner, prompt v{a.version}",
         "prompt_sha256": manifest["prompt_sha256"], "set": stem,
         "items_file": str(items_path.relative_to(ROOT)) if items_path.is_relative_to(ROOT) else str(items_path),
-        "input_sha256": (manifest["sets"][a.set] if a.set else manifest)[ "sha256"], "plans_file": Path(a.plans).name,
-        "n_items": len(items), "n_lines": len(written),
+        "input_sha256": (manifest["sets"][a.set] if a.set else manifest)["sha256"], "plans_files": [Path(x).name for x in a.plans],
+        "run_tag": a.run_tag,
+        "n_items": len(items), "n_lines": n_lines, "n_distinct_ids": len(written),
         "n_run_problems": len(run_problems), "run_problems": run_problems[:50],
         "n_items_with_unregistered_modules": len(unregistered), "unregistered_modules": unregistered,
     }
