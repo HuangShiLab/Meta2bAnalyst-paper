@@ -1,0 +1,1759 @@
+   bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+ (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+ 1    Integrative multi-omic analysis reveals oral microbiome-metabolome signatures of obesity
+ 2
+ 3    Ahmed A. Shibl1,2*, Tsedenia W. Denekew1*, Anique R. Ahmad1*, Salah Abdelrazig3, Christopher E.
+ 4    Leonor2, Lina Utenova1, Guihao Zhang1, Mamoun AbdelBaqi2, Yashaswi Malla1,4, Muhammad Arshad5,
+ 5    Marc Arnoux6, Nizar Drou5, Abdishakur Abdulle2, The UAE Healthy Future Study Investigators Group2,
+ 6    Raghib Ali2, Shady A. Amin3,7,8, Youssef Idaghdour2,5,9 & Aashish R. Jha1,2,7
+ 7
+ 8    Author Affiliations:
+      1
+ 9        Genetic Heritage Group, Program in Biology, New York University Abu Dhabi, UAE.
+      2
+10        Public Health Research Center, New York University Abu Dhabi, UAE.
+      3
+11        Marine Microbiomics Lab, Program in Biology, New York University Abu Dhabi, UAE.
+      4
+12        Computer Science Department, New York University Abu Dhabi, UAE.
+      5
+13        Center for Genomics and Systems Biology, Bioinformatics Core, New York University Abu Dhabi, UAE.
+      6
+14        Core Technology Platform, New York University Abu Dhabi, UAE.
+      7
+15        Center for Genomics and Systems Biology, New York University Abu Dhabi, UAE.
+      8
+16        Mubadala ACCESS Center, New York University Abu Dhabi, UAE.
+      9
+17        Environmental Genomics Lab, Program in Biology, New York University Abu Dhabi, UAE.
+18
+19    *These authors contributed equally to this work
+20    Correspondence: jhaar@nyu.edu
+
+
+
+
+                                                                                                                                             1
+   bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+ (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+21    Abstract
+22    Obesity is a major global health challenge and a leading risk factor for cardiometabolic disorders. The
+23    global surge in obesity, driven by industrialization and the widespread consumption of low-fiber, ultra-
+24    processed food, highlights an urgent need for deeper biological insights. While the gut microbiome has
+25    been studied in the context of obesity, the contribution of the oral microbiome—the second largest
+26    microbial ecosystem in the human body–remains largely underexplored. Here, we report findings from a
+27    deeply-phenotyped prospective-cohort of 628 Emirati adults, leveraging amplicon sequencing of
+28    mouthwash samples and multi-omics profiling and functional and metabolic activity analysis of 97 obese
+29    individuals and 95 matched controls, making this the most comprehensive multi-omics analysis of the oral
+30    microbiome. We identified significant differences in oral microbial diversity, composition, functional
+31    pathways, and metabolic profiles between obese and non-obese groups. Integrated multi-omics analysis of
+32    the 192 matched metagenomes and metabolome samples uncovered significant metabolic reprogramming
+33    and altered energy regulation in obesity. Specifically, the oral microbiome of obese participants were
+34    enriched for the proinflammatory Streptococcus parasanguinis and Actinomyces oris, and the lactate-
+35    producing Oribacterium sinus. Many microbial pathways involved in dietary carbohydrate metabolism,
+36    histidine degradation, as well as the production of obesogenic biomolecules were also enriched in obese
+37    participants; however, B-vitamin and heme production pathways were depleted. Consequently, metabolites
+38    resulting from these pathways such as lactate, histidine derivatives, choline, uridine, and uracil were
+39    elevated in obesity. These consistent microbiome-metabolite shifts were strongly associated with prominent
+40    obesity-associated cardiometabolic markers, including serum triglycerides and alkaline phosphatases,
+41    establishing a robust link between oral microbiome and obesity. These findings provide the most
+42    comprehensive insights into how disrupted microbial-metabolic cross-talk in the oral cavity may contribute
+43    to obesity and related cardiometabolic disease risk, underscoring the potential of targeting of oral
+44    microbiome-host interactions as a novel avenue for obesity prevention and intervention.
+45
+46    Keywords: Oral microbiome; host-microbiome interactions; multiomics; obesity; cardiometabolic diseases
+47
+
+
+
+
+                                                                                                                                             2
+   bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+ (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                             available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+48    Introduction
+49    The World Health Organization reports that nearly half of the global adult population (43%) is overweight,
+50    with 890 million individuals aged 18 or older classified as obese1. Obesity, characterized by excessive fat
+51    accumulation, is a major risk factor for a range of metabolic disorders, including diabetes, hypertension,
+52    and cardiovascular diseases2. The prevalence of adolescent obesity has surged fourfold in recent decades,
+53    representing an escalating global health challenge1,2. While genetic predisposition plays a role in weight
+54    gain3, the worldwide increase in obesity is largely attributed to changing dietary patterns accompanying
+55    industrialization, marked by increased consumption of ultra-processed, low-fiber foods2,3. This trend is
+56    especially evident in countries such as the United Arab Emirates (UAE), where rapid urbanization has
+57    catalyzed significant dietary and lifestyle shifts4, contributing to marked rise in obesity and cardiovascular
+58    mortality in the Emirati population5.
+59
+60    Disruption in the gut microbiome is recognized as a key driver of obesity development and progression6,7,
+61    along with obesity-associated comorbidities8,9 by modulating several physiological processes, including
+62    carbohydrate metabolism, energy homeostasis, vitamin production, and body weight regulation10,11.
+63    Although the role of the gut microbiome in obesity and other chronic diseases has been extensively studied9-
+      11
+64         , the potential contributions of the oral microbiome to systemic health and disease remain underexplored12.
+65    The oral cavity harbors a diverse array of microorganisms such as bacteria, archaea, viruses, and unicellular
+66    eukaryotes, which produce a variety of biomolecules13. This collective community of microorganisms and
+67    their products constitute the oral microbiome—the second largest microbial ecosystem in the human body
+68    after the gut14. Compounds generated by oral microbes can interact with the epithelial lining of the oral
+69    cavity, triggering various signaling mechanisms13. Additionally, these biomolecules can also enter the
+70    bloodstream by crossing the well vascularized buccal mucosa and interact with distant host tissues. Lifestyle
+71    and dietary factors, such as high sugar intake, processed food consumption, smoking, poor oral health, and
+72    antibiotics use can significantly affect the oral microbiome integrity15,16.
+73
+74    Emerging evidence links dysbiosis of the oral microbiome to several metabolic diseases, including
+75    obesity17. Obese individuals often show decreased overall microbial diversity, along with increased relative
+76    abundances of Bacillota (previously known as Firmicutes), periodontal pathogens, and pro-inflammatory
+77    bacteria in their oral microbiomes17,18. These microbial shifts may contribute to systemic inflammation and
+78    metabolic dysfunction19. Furthermore, obesity related shifts in oral microbial community composition20
+79    may induce alterations in the gut microbiome and collectively they can influence systemic changes in
+80    metabolic diseases21. Also, the practicality of sampling the oral microbiome makes it particularly appealing
+81    for large-scale and longitudinal studies. However, the insights gained from oral microbiome studies have
+
+
+
+                                                                                                                                             3
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+ 82    been constrained by small sample sizes and reliance on 16S ribosomal RNA (16S rRNA) gene amplicon
+ 83    sequencing22. Whole metagenomics shotgun sequencing offers a more robust method for identifying
+ 84    disease-associated species and their functions, whereas metabolomics detects shifts in oral metabolites that
+ 85    act as messengers, conveying information between the mouth and the host13,22. Integrating metagenomics
+ 86    and metabolomics provides a promising strategy for gaining a comprehensive understanding of how oral
+ 87    microbes contribute to diseases23. Here, we implement multiple methodologies to investigate the role of
+ 88    oral microbiome in obesity in a large cohort. First, we utilize 16S rRNA sequencing in a large discovery
+ 89    cohort comprising 628 individuals to identify various lifestyle and health associated factors contributing to
+ 90    oral microbiome variation, which led us to identify obesity as a significant contributor. Next, we conduct
+ 91    an in-depth obesity-focused multi-omics association analysis using shotgun metagenomics and untargeted
+ 92    metabolic profiling by liquid chromatography followed by mass spectrometry (LC-MS) on mouthwash
+ 93    samples from 192 individuals (97 obese and 95 matched healthy-weight controls). This makes our study
+ 94    the most compreshensive multi-omics analysis of the oral microbiome to date. Integrating these diverse
+ 95    datasets using a multi-omics framework allows us to identify distinct oral microbial species, bacterial
+ 96    enzymes, pathways, and metabolites altered in obesity. Finally, we successfully correlate these oral
+ 97    microbial and metabolic alterations with key obesity-associated clinical biomarkers derived from blood and
+ 98    urine samples, establishing a robust link between oral microbiome and obesity. These findings offer initial
+ 99    insights into how compositional, functional, and metabolic shifts in the oral microbiome may contribute to
+100    obesity.
+101
+102    Results
+103    Study design and cohort description
+104    The UAE Healthy Futures Study (UAEHFS) is a large, ongoing population-based prospective cohort study
+105    of 20,000 Emirati nationals aimed at identifying factors contributing to cardiometabolic diseases of
+106    significant public health concern24. In this study, we included a cohort of 669 consenting Emirati nationals
+107    aged 18-43 years (mean±SD= 24 ± 5.3 years) enrolled in the UAEHFS, from whom mouthwash samples
+108    were collected. Participants completed standardized survey questionnaires capturing demographic (age,
+109    sex, marital status, etc.) and lifestyle (smoking, exercise, etc.) attributes, and underwent clinical assessments
+110    for anthropometric and physiological traits (BMI, blood pressure, heart rate, etc.). Based on self reported
+111    questionnaires, 13% of participants reported a prior history of periodontal disease. However, ~95% brushed
+112    at least once daily and reported no current symptoms of poor overall health (e.g. mouth ulcers, loose teeth,
+113    or painful gums), suggesting that most participants had generally healthy oral conditions at the time of
+114    sampling. Additionally, we measured 58 clinical parameters from blood and urine (Fig. 1a). The average
+115    BMI and cholesterol levels in this cohort were 26.8 kg/m2 (SD= 6, range= 14.4-52.2 kg/m2) and 179 mg/dL
+
+
+
+                                                                                                                                              4
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+116    (SD= 38.3 mg/dL, range= 93-445 mg/dL), respectively. Consistent with previous reports on the broader
+117    Emirati population5,25, obesity (BMI ≥ 30, 30.4%) and hypercholesterolemia (blood cholesterol ≥ 200
+118    mg/dL, 28.4%) were the two most prevalent medical conditions in this cohort.
+119
+
+
+
+
+120
+121
+122    Figure 1. Study design, cardiometabolic conditions, and oral bacteria in the full cohort. a, A total of 669
+123    mouthwash samples were collected from the Emirati nationals enrolled in the ongoing UAEHFS for 16S rRNA gene
+124    sequencing (blue boxes). A total of 58 clinical biomarkers from blood and urine samples were assessed from these
+125    individuals (pink boxes) and a total of 145 demographic, lifestyle, and anthropometric variables were collected from
+126    self-completed questionnaires or physical exams (green boxes). In addition, a subset of 192 individuals that included
+127    97 obese and 95 matched healthy-weight individuals (controls) were used for shotgun metagenomics sequencing and
+128    untargeted LC-MS metabolomics. b, Relative abundances of the bacterial phyla in the mouthwash samples in 628
+129    participants retained after quality control shows the interindividual variation in oral microbiota. c, Alpha diversity
+130    calculated using Shannon’s Diversity Index is strongly correlated with the Bacillota-to-Bacteroidota ratio (BBR). For
+131    b and c, participants are sorted by the relative abundance of Bacteroidota on the x-axis. d, Postprandial-interval, BMI
+132    categories, smoking frequency were most strongly associated with oral microbiome composition. Tachycardia and
+133    anemia were also associated but their effect sizes were relatively small.
+134
+135    Effect of lifestyle and systemic health on the oral microbiome in the Emirati population
+
+
+
+                                                                                                                                              5
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+136    The diverse community of microbes residing in the oral cavity plays a crucial role in oral health13,26.
+137    However, the link between variations in oral microbiome and broader lifestyle and systemic health factors
+138    beyond the oral cavity remains largely unexplored22. Identifying lifestyle and health-related variables
+139    contributing to the oral microbiome is essential before conducting association studies, as these factors may
+140    act as confounders. To address this, we initially characterized the oral microbiome of 669 participants using
+141    16S rRNA amplicon sequencing, from which 628 passed our quality control criteria. Consistent with
+142    previous studies13, Bacillota (previously known as Firmicutes, 14.9-87.3%), Bacteroidota (previously
+143    known as Bacteroidetes, 2.7-61.5%), and Pseudomonadota (previously known as Proteobacteria, 0.09-
+144    63.6%) were the predominant phyla, collectively accounting for ~93% of reads across the 628 samples (Fig.
+145    1b). Oral microbial diversity, calculated using Shannon’s Diversity Index, was significantly associated with
+146    postprandial interval (P=4x10-5, GLM). Moreover, it was negatively correlated with the Bacillota-to-
+147    Bacteroidota ratio (BBR) (Fig. 1c, Spearman’s ρ= -0.71, P<2.2x10-16, Spearman’s Rank Correlation Test).
+148    Notably, we did not find consistent associations between oral microbial diversity and other anthropometric,
+149    demographic, lifestyle, or health factors examined.
+150
+151    A Principal Coordinate Analysis (PCoA) of the amplicon sequence variants (ASVs) from these participants,
+152    performed using weighted UniFrac distances, revealed that oral bacterial composition was significantly
+153    associated with BMI categories (P=0.018, EnvFit) along with other lifestyle factors such as postprandial
+154    interval and smoking. We assessed the relationship between oral microbiome composition and 27 non-
+155    collinear metadata variables—13 lifestyle and 14 health -related (see Methods)–using two complementary
+156    multivariable approaches. PERMANOVA evaluated differences in weighted UniFrac distances to test the
+157    overall effect of each variable, while EnvFit assessed contributions of these factors along the top three
+158    principal coordinate axes, helping to identify which factors most strongly contribute to community
+159    variation. We first applied a full model to 312 individuals with complete data for all 27 variables, identifying
+160    significant factors contributing to oral microbiome after adjusting for demography and lifestyle. To test
+161    robustness, we then applied a reduced model–retaining only the significant variables from the full model to
+162    a larger cohort of 618 individuals with available data. Across all these analyses, BMI consistently emerged
+163    as a significant factor associated with oral microbiome variation, highlighting it as a key variable for further
+164    investigation. Due to its high incidence in the UAE and its recognized clinical implications in the
+165    development of other cardiometabolic conditions27, we further investigated obesity’s contributions to the
+166    oral microbiome using multi-omics.
+167
+168
+169
+
+
+                                                                                                                                              6
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+170    Matched analysis highlights biomarkers of metabolic dysregulation in obesity
+171    To mitigate potential lifestyle related confounding factors, we identified 97 obese individuals (BMI≥30)
+172    and 95 individuals within a healthy BMI range (controls,18.5≤BMI≤24.9) matched for demography,
+173    lifestyle, and oral health variables (Methods).
+174
+
+
+
+
+175
+176
+177    Figure 2. Obesity associated cardiometabolic biomarkers in the matched cohort. a, PCA of clinical markers
+178    revealed significant differences between the obese and controls along the top two principal components. b, p-values
+179    of demographic and lifestyle variables independent of the clinical markers. 13. c, AUC curves for random forest
+180    classifier of obese (purple) and control (orange) individuals; d, clinical markers with high VIF in the random forest
+181    analysis differ significantly between the obese and control groups. TG: triglycerides, GGT: gamma-glutamyl
+182    transferase, ALT: alanine aminotransferase, ALP: alkaline phosphatase, GLUH: blood glucose level, and
+183    HbA1c: Hemoglobin A1c .
+184
+
+
+
+                                                                                                                                              7
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+185    Principal Component Analysis (PCA) of clinical biomarkers, followed by multiple regression modeling
+186    (EnvFit) revealed that among all demographic and lifestyle variables, only obesity was significantly
+187    associated with variation in the PCA space (P=2.7x10-3, EnvFit, Fig 2a,b). This confirms that matching
+188    effectively minimized potential confounders. A random forest classifier further distinguished obese from
+189    control participants with moderate accuracy (OOB= 34%; AUC= 0.84), with with high variable importance
+190    scores (VIF) for several obesity-related serum markers that were elevated in obese individuals–including
+191    triglycerides, gamma-glutamyl transferase (GGT), alanine aminotransferase (ALT), and alkaline
+192    phosphatase (ALP), and blood glucose levels (GLUH), and HbA1c (Fig. 2c.d). Triglycerides, frequently
+193    elevated in obesity due to insulin resistance and increased hepatic lipogenesis, are a hallmark of metabolic
+194    syndrome28. Elevated liver enzymes (GGT, ALT, and ALP) reflect hepatic stress in obesity29-31, while
+195    increased glucose and HbA1c indicate impaired glycemic control and heightened risk for type 2 diabetes32.
+196    Elevated levels of key cardiometabolic biomarkers in the serum of the obese group emphasize the role of
+197    obesity as a major contributor to cardiometabolic risk.
+198
+199    Obesity associated alterations in oral microbiome composition
+200    To characterize oral bacteria at the species level and compare functional potential of the oral microbiomes
+201    between obese and control groups, we performed shotgun metagenomics sequencing of the 192 samples,
+202    generating ~6.1 billion reads. After removing one sample with low sequencing depth, a total of 191
+203    samples (obese n=97, controls n=94) remained. Each sample was sequenced with an average of 31.7
+204    million reads, of which ~3.7 million reads mapped to oral bacteria. Analysis of the microbial community
+205    structure, inferred by mapping individual reads to species-specific marker genes using MetaPhlAn433,
+206    followed by Principal Coordinates Analysis (PCoA), revealed differences in oral bacterial composition
+207    between obese participants and controls (Fig. 3 a). A multivariate linear model implemented in
+208    MaAsLiN234 revealed a total of 26 out of 366 bacterial species that were differentially abundant between
+209    obese and control participants (FDR adjusted P<0.05, Fig. 3b). A random forest model using these
+210    differentially abundant species effectively differentiated between obese and controls with appreciable
+211    accuracy (Fig. 3c, OOB=33%, AUC=0.75). Bacteria enriched in obesity included inflammation
+212    associated species such as Streptococcus parasanguinis, S. gordonii, and S. infantis, and S. cristatus35; as
+213    well as Actinomyces oris, and A. massiliensis, which are linked to a spectrum of chronic and infectious
+214    diseases36. The elevated presence of these taxa may create a microenvironment conducive to the growth
+215    of cariogenic bacteria, including Lactobacillus gasseri and Limosilactobacillus fermentum37; which—
+216    although less frequently detected–were more abundant in the obese participants.
+217
+
+
+
+
+                                                                                                                                              8
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+218
+219    Figure 3. Obesity associated variation in the oral microbiota assessed using shotgun metagenomic sequencing.
+220    a, PCoA performed using Bray-Curtis distances at the species level for the 191 individuals (obese n=97, controls
+221    n=94) reveals small but significant differences in the oral microbiome composition between the obese and control
+222    groups. Each dot is an individual and color denotes obesity status (purple:obese, orange: controls). Size of the dot is
+223    scaled to the BMI of the individual. Boxplots reveal differences in the distributions of obese and control individuals
+224    across the two primary PCo axes. Both PCo 1 and 2 were associated with obese status (P = 0.035 and 0.0016
+225    respectively, GLM). b, Volcano plot showing 26 differentially abundant species between obese and controls. Key
+226    species are labeled. c, Receiver Operating Characteristics (AUC) curve for a random forest classifier trained using the
+227    26 differentially abundant species differentiates the obese (purple) from control (orange) individuals; d, Boxplots
+228    demonstrating differences in relative abundances of key obesity enriched species with FDR-adjusted P-values.
+229
+
+
+                                                                                                                                              9
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+230    Notably, several species of bacteria that are typically found in the oral cavity such as Capnocytophaga
+231    SGB2499, SR1 HOT 345 SGB6893, and Tannerella HOT 286 SGB2048 were depleted.
+232
+233    Amplicon sequencing confirmed these patterns. Specifically, obese participants showed a higher BBR
+234    (P=5x10-4, GLM), lower microbial diversity (P=0.031, GLM), and distinct microbial composition compared
+235    to controls (P<0.001, EnvFit). ASVs associated with with poor oral health, such as Streptococcus,
+236    Actinomyces, and Lactobacillus were enriched in obesity, while those linked to oral health, such as
+237    Haemophilus, Capnocytophaga, and Veillonella18,38, were depleted. These findings collectively underscore
+238    the distinct differences in various features of the oral microbial ecosystem in obesity, which are consistent
+239    with previous reports17,18,20.
+240
+241    Obesity associated functional changes correspond to metabolic alterations
+242    In addition to the shifts in oral microbial diversity and composition, we identified significant shifts in
+243    microbial metabolic capacity associated with obesity. Specifically, 94 out of 321 identified microbial
+244    metabolic pathways differed significantly between obese and control groups (Fig 4a, FDR-corrected
+245    P<0.05, MaAsLin2). At the enzyme level, 457 of the 1,824 microbial enzymes showed differential
+246    abundance between groups (FDR-corrected P<0.05) mirroring the observed pathway-level changes (Figure
+247    5). Of the 94 obesity-associated pathways, 53 pathways were enriched in the obese group with 45 mapping
+248    to key metabolic functions–including fermentation of dietary carbohydrates into lactate, histidine
+249    metabolism into imodazole propionate (IMP), uracil/uridine biosynthesis, and the production of obesogenic
+250    metabolites–several of which have been previously implicated in obesity39-47 (Fig. 5). Plasma lactate is
+251    often elevated in obesity and is linked to inflammation, insulin resistance, and cardiometabolic risk40-42.
+252    Obesity associated microbial histidine degradation pathways lead to biosynthesis of urocanic acid and IMP,
+253    which impair insulin signaling43,44. Aminoacids such as cystine, methionine, and leucine are elevated in
+254    obesity and associated with adipogenesis in obesity45-47. In contrast, 41 pathways, including several
+255    involved in B-vitamin biosynthesis, were depleted in obesity.
+256
+257    To investigate whether these microbial functional shifts contribute to metabolic changes in the oral
+258    environment, we performed untargeted LC-MS on all 191 samples and compared salivary metabolite
+259    profiles between obese participants and controls. To enrich for bacterial-derived metabolites, we
+260    centrifuged the saliva samples and discarded the supernatants, which typically contain host epithelial and
+261    dietary compounds. Metabolite profiling of the resulting bacterial cell pellets yielded 3,551 high-quality
+262    metabolite features after quality control (Methods). Multivariate analysis using orthogonal partial least
+
+
+
+
+                                                                                                                                            10
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+263    squares-discriminant analysis (OPLS-DA) revealed clear separation between obese individuals and controls
+264    (Fig 4b).
+
+
+
+
+265
+266    Figure 4. Obesity-associated oral microbial functional differences. a, Abundance of the 94 bacterial pathways
+267    significantly altered in obesity. The differentially abundant pathways are in rows, while each column represents an
+268    individual. The barplot below the heatmap indicates the obesity status of the individual. The numbers on the left
+269    column show the R2 values obtained from MaAsLiN2. Cells in blue indicate pathways enriched in obesity and those
+270    in yellow show obesity-depleted pathways. The dendrograms from unsupervised hierarchical clustering on the right
+271    cluster pathways according to obesity status. b, An orthogonal partial least squares-discriminant analysis (OPLS-DA)
+272    using the normalized abundances of all metabolites. Each circle is an individual, color coded by their obesity status.
+273    The orthogonal component and the top predictive component of the OPLS-DA are shown. The predictive component
+274    (t[1]) discriminates obese and control individuals. OPLS-DA cross-validation values were: R2X = 0.28, R2Y = 0.96
+275    and Q2 = 0.38. c, Bar graph depicting the Log2 fold change of 29 metabolites enriched in obesity. Metabolites resulting
+276    from obesity enriched pathways and enzymes as shown in Fig. 5 are labeled in red.
+277
+
+
+
+
+                                                                                                                                            11
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+278    Next, we annotated these features using curated bacterial metabolite databases, identifying 285 metabolites
+279    based on stringent criteria (Methods). These metabolites spanned various chemical classes, including
+280    organic acids, energy molecules, nucleotides, and carbohydrates. Importantly, they were strongly enriched
+281    for compounds commonly found in saliva and feces and showed no enrichment patterns consistent with
+282    dietary exposure. Notably, the two most significantly enriched pathways were histidine metabolism and
+283    arginine biosynthesis, both of which are canonical bacterial processes and not known to be active in oral
+284    epithelial cells48, further supporting their microbial origin.
+285
+286    To assess whether these metabolic shifts reflected underlying changes in microbial function, we performed
+287    a Procrustes analysis, comparing distance matrices of microbial functional profiles and metabolite profiles
+288    using the 285 annotated metabolites. This analysis revealed a high correlation (rho = 0.69, P=0.001,
+289    permutation test), suggesting that obesity-associated changes in the oral microbiome contribute to the
+290    observed metabolic differences. Consistent with this, 29 metabolites were found significantly different
+291    between the obese and control groups, all of which were enriched in the obese group (Fig 4c). Notably,
+292    nine of these metabolites correspond to known end products of microbial pathways and enzymes that were
+293    also enriched in the obese group (Fig 5), reinforcing the link between microbial metabolic activity and
+294    altered salivary metabolome in obesity.
+295
+296    The obese group showed enrichment of the superpathway of pyrimidine deoxyribonucleosides degradation
+297    (PWY0-1298), along with two key enzymes involved in uracil and uridine production: pyrimidine-
+298    nucleoside phosphorylase (E.C. 2.4.2.2) and uracil phosphoribosyltransferase (E.C. 2.4.2.9). Consistent
+299    with these findings, we also observed higher levels of salivary uracil and uridine in the obese group (Fig
+300    5). Lactobacilli, which were also enriched in the obese group, can convert uracil and 5-phospho-α-D-ribose
+301    1-diphosphate (PRPP) into uridine 5-monophosphate (UMP)49. UMP increases circulating uridine, which
+302    enhances hunger and higher caloric intake in humans39. Obese individuals also showed enrichment in
+303    pathways that convert nucleosides to PRPP. Key enzymes, including ribose-phosphate diphosphokinase
+304    (E.C. 2.7.6.1), amidophosphoribosyltransferase (E.C. 2.4.2.14), and 5-(carboxyamino)imidazole
+305    ribonucleotide synthase (E.C. 6.3.4.18), facilitate the conversion of PRPP into inosine 5-monophosphate
+306    (IMP), which plays a significant role in obesity-related insulin resistance50 and may contribute to non-
+307    alcoholic fatty liver disease51. Additionally, PRPP serves as a precursor in histidine biosynthesis. Notably,
+308    histidine is inversely associated with BMI52 and improves glycemic control when administered orally53,
+309    whereas its derivatives, 1-methylimidazole acetic acid54 and urocanic acid55—both of which are enriched
+310    in the saliva of our obese participants–are associated with obesity and obesity-related comorbidities (Fig
+311    5).
+
+
+
+                                                                                                                                            12
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+312
+313    Furthermore, the oral microbiome in the obese group was enriched for pathways related to lactate
+314    production, methionine metabolism, and farnesol biosynthesis (Fig 5). Pyruvate derived from metabolism
+315    of dietary sugars is catalyzed into lactate by L-lactase dehydrogenase (E.C. 1.1.1.27), an enzyme that was
+316    enriched in the obese group and correlated with higher levels of lactate in their saliva. Lactate accumulation
+317    in adipocytes is a key mediator of obesity-induced inflammation and systemic insulin resistance in mice56.
+318    Recent studies have linked elevated serum lactate levels with metabolic disorders57 and highlighted the
+319    potential role of adipose lactate as a signaling molecule in obesity40. Moreover, methionine metabolism has
+320    been associated with adiposity and weight gain58, while farnesol metabolism has been linked to sleep
+321    deprivation in obesity59. These findings collectively underscore the intricate connections between oral
+322    microbial pathways and metabolic dysregulation in obesity.
+323
+324    In addition, we detected an enrichment of retinol in the obese group, consistent with the enrichment of
+325    several pathways and enzymes related to the production of retinal, its precursor. Retinal is converted into
+326    retinol by beta-carotene 15,15'-dioxygenase (E.C. 1.13.11.63), which was also enriched in the obese
+327    participants (Fig 5). While the role of retinol in metabolic disease is emerging60, further studies are needed
+328    to clarify its role in obesity. Similarly, we detected elevated levels of diaminopimelate (DAP) in the obese
+329    group, which results from catalysis of aspartate by several enzymes (e.g. E.C. 1.17.1.8; 2.3.1.89; and
+330    3.5.1.47) within the L-lysine biosynthesis pathway (PWY-2941). In contrast, controls were enriched for
+331    diaminopimelate epimerase (E.C. 5.1.1.7), which converts DAP into lysine. The direct association between
+332    DAP and lysine with obesity is not well understood, although lysine has been shown to reduce body weight
+333    in mice fed a high-fat diet61. The roles of these molecules in obesity warrant further investigation.
+334
+335    Obese participants also showed a depletion of 41 pathways, many of which are involved in the biosynthesis
+336    of essential B-vitamins, including flavin (B2), pyridoxal 5-phosphate (B6), biotin (B7), and cobalamin
+337    (B12), as well as pathways involved in heme synthesis and nitrate reduction (Fig 5). B-vitamins are crucial
+338    for numerous human physiological processes and the proper functioning of microbial ecosystems62.
+339    Notably, considering precursors for Vitamin B12 biosynthesis, enzymes involved in the conversion of
+340    guanosine triphosphate to riboflavin (e.g. riboflavin synthase; E.C. 2.5.1.9), the subsequent conversion of
+341    dimethylbenzimidazole to α-ribazole-5'-phosphate (e.g. nicotinate nucleotide dimethyl benzimidazole
+342    phosphoribosyl transferase; E.C. 2.4.2.21), and production of adeonsylcobinamiede-GDP from
+343    uroporphyrinogen            (e.g.      uroporphyrinogen-III             C-methyltransferase;            E.C.       2.1.1.107        and
+344    adenosylcobinamide-phosphate guanylyltransferase; E.C. 2.7.7.62), were depleted in obese participants.
+345    Vitamin B12 and heme biosynthesis pathways share several enzymes63, and two enzymes involved in
+
+
+
+                                                                                                                                            13
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+346    converting uroporphyrinogen to heme (e.g. protoporphyrinogen IX dehydrogenase; E.C. 1.3.5.3 and
+347    coproporphyrinogen dehydrogenase; E.C. 1.3.98.3), were also depleted in obese participants. B12
+348    deficiency can alter host lipid metabolism and lower heme levels are linked to adipogenesis64, both
+349    contributing to obesity65. Additionally, vitamins B6 and B7 play key roles in energy production via
+350    carbohydrate and lipid metabolism66, potentially mitigating the severity of obesity67. Since humans cannot
+351    synthesize most vitamins, they rely on gut bacteria to generate these essential nutrients from dietary
+352    sources62. Our results suggest that the depletion of B vitamin producing bacteria from the oral cavity could
+353    impact energy metabolism, contributing to obesity, obesity-related comorbidities, and poor overall
+354    health67,68. To our knowledge, no publicly available oral microbiome datasets currently include both
+
+
+
+
+355    Figure 5. Obesity-associated oral microbial metabolic reprogramming. Of the 94 obesity associated pathways, 67
+356    were involved in seven categories shown in boxes above. These microbial pathways (BioCyc; black text) and obesity-
+357    associated enzymes (E.C. numbers; green text) are shown. Pathways and enzymes in purple boxes are enriched in the
+358    obese group and those in orange boxes are depleted. Metabolites enriched in the obese are in red, their fold changes
+359    in obese relative to controls are shown in Fig. 4c. Blue indicates metabolites detected in the dataset but their
+360    abundances did not differ significantly between obese and control groups. Intermediate metabolites potentially
+361    involved in these pathways but not detected in our dataset are shown in gray. TCA= Tricarboxylic Acid Cycle;
+362    DMAPP=dimethylallyl pyrophosphate; GPP=geranyl diphosphate; GGPP=geranylgeranyl diphosphate; PRPP=5-
+363    phospho-α-D-ribose 1-diphosphate; AIR=5-aminoimidazole ribonucleotide; ppGpp=guanosine tetraphosphate;
+364    FMN=flavin mononucleotide; DMB=dimethylbenzimidazole; GMP=guanosine monophosphate; GTP=guanosine
+365    triphosphate; IMP=inosine monophosphate.
+366
+
+
+
+
+                                                                                                                                            14
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+367    metagenomic and metabolomic data, limiting opportunities for external replication. Nonetheless, these
+368    findings lay a strong foundation for future functional validation via strain isolation and experimental assays.
+369
+370    The oral bacterial species contributing to obesity associated functional differences
+371    To evaluate the contribution of key species to microbial functions in obesity, we assessed potential
+372    correlations between differentially abundant bacterial pathways and the top 20% most abundant bacterial
+373    species. While no single bacterial species was exclusively associated with the 94 obesity-associated
+374    pathways, 7 out of the 26 bacterial species enriched in obesity correlated positively with obesity-enriched
+375    pathways and exhibited a strong negative correlation with the pathways depleted in obesity (FDR adjusted
+376    p<0.05, Spearman’s Rank Correlation Test). For instance, several pathways related to lactate production
+377    and purine or pyrimidine nucleoside metabolism were positively correlated with obesity enriched bacteria,
+378    including Gemella sanguinis, A. oris, S. parasanguinis, S. cristatus, and S. gordonii in the obese group.
+379    Conversely, these obese-enriched bacterial species showed a strong negative correlation with pathways
+380    related to B-vitamins.
+381
+382    Next, we generated 1,576 metagenome-assembled genomes (MAGs) from 191 samples, which included
+383    810 MAGs spanning 179 taxa from the obese individuals and 766 MAGs spanning 192 taxa from the
+384    controls. After dereplication, we retained 221 unique MAGs (uniMAGs, ANI≥95%) of medium or higher
+385    quality (based on MIMAG standards69, >50% completeness and <10% contamination on CheckM70). Forty-
+386    three of the 221 uniMAGs were not assigned to known species using the GTDB-tk v2 database (GTDB
+387    Release 226)71 and lacked a representative in UHGG ver272. These MAGs, belonging to diverse phyla,
+388    potentially represent novel bacterial species (novMAGs) (Fig. 6a). Most novMAGs belonged to the phyla
+389    Bacillota, Pseudomonadota, and Patescibacteria. Their global distribution revealed monophyletic distant
+390    branches in relation to the reference genomes from their corresponding groups, suggesting differences in
+391    gene content compared to the representative genomes (Fig. 6b).
+392
+393    Pangenome analysis of the uniMAGs along with their closest taxonomic representatives for gene clusters
+394    obtained from Clusters of Orthologous Groups (COG) and the Kyoto Encyclopedia of Genes and Genomes
+395    (KEGG) databases73,74 further revealed significant enrichment of COG functions and KEGG modules
+396    related to coenzyme transport and metabolism in MAGs from controls (FDR-corrected P<0.05, Fig. 6c).
+397    Specifically, several genes involved in cobalamin (vitamin B12) biosynthesis were enriched in
+398    Pseudomonadota MAGs obtained from the controls (FDR-corrected P<0.05, Fig. 6c,d) while
+399    Patescibacteria MAGs obtained from obese participants were enriched for genes involved in histidine
+400    degradation and uridine monophosphate biosynthesis (FDR-corrected P<0.05, Fig. 6c,e).
+
+
+
+                                                                                                                                            15
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+401    Figure 6. Taxonomic and functional diversity of MAGs recovered from obese and control individuals. a, A total
+402    of 221 uniMAGs of medium quality or higher (> 50% completion, <10% contamination) and according to MIMAG
+403    standards were recovered. The bars indicate uniMAGs obtained from each phylum and their percentages per phyla is
+404    shown in parenthesis. Blue bars denote novel MAGs and their percentages are listed to the right. Bacillota,
+405    Bacteroidota, and Actinomycetota had the most uniMAGs while Bacillota had the highest percentage of novMAGs
+406    (35%, n=28). b, The phylogenomic relationship between the 1,576 MAGs based on 74 single copy gene-set Hidden
+407    Markov Models (HMMs). The outer blue stars indicate novel MAGs and the red dots indicate uniMAGs. The outer
+408    bars indicate completeness (green) and contamination (red) for each MAG. Phyla are colored according to the legend.
+409    Branch colors indicate MAGs obtained from obese (purple) and control (orange) participants. c, COG and KEGG
+410    functions enriched in the MAGs obtained from the obese (top) and control (bottom) groups. In the obese group, a
+411    notable number of enriched genes with unknown functions came from Bacteroidota MAGs and MAGs from Bacillota
+412    were enriched for genes involved in energy metabolism. Whereas MAGs from controls showed enrichment of
+413    coenzyme transport and metabolism category, which included genes involved in cobalamin (vitamin B12)
+
+
+                                                                                                                                            16
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+414    biosynthesis. The categories Translation, Ribosomal structure and biogenesis, Transcription, Replication,
+415    Recombination and repair and cell wall/membrane/envelope biogenesis were grouped together into one category
+416    called Translation, transcription, replication, & cell membrane biogenesis. d-e, Pangenomic analysis for
+417    Pseudomonadota (d) and Patescibacteria (e) including dereplicated MAGs from obese (purple), controls (orange), and
+418    reference genomes (black). Gene clusters are organized according to a hierarchical clustering of their presence or
+419    absence (central dendrogram). Genomes are organized based on the presence or absence of gene clusters (top right
+420    dendrogram). Opacity denotes presence or absence of the COG function in each genome.
+421
+422    Previous metagenomics studies have detected cobalamine synthesis genes in diverse bacteria, including
+423    species common in gut75 and oral comunities63, which is consistent with our results. These results suggest
+424    that altered functional potential of the oral microbiota may contribute to metabolic perturbations in obesity.
+425
+426    Integrative multi-omic analysis reveals microbe-metabolomic signatures linked to obesity-associated
+427    clinical markers
+428    Associations between shifts in the microbiome, metabolites, and clinical phenotypes indicate that changes
+429    in the oral microbiome may significantly impact host physiology and vice versa. A comprehensive
+430    association analysis integrating microbiome, metabolite, and serum cardiometabolic biomarkers revealed
+431    plausible biological mechanisms by which oral bacteria may contribute to obesity. Bacteria-metabolite
+432    correlations revealed obesity-enriched species such as O. sinus were positively associated with acidic
+433    metabolites including lactate, which plays a major role as a signaling molecule in obesity40 leading to
+434    metabolic disorders57. Accordingly, lactate and these microbial species were positively correlated with
+435    serum triglycerides (Fig. 7a). Acidic metabolites may lower oral pH, which favors lactic acid bacteria
+436    growth. Streptococcus species, including S. parasanguinis, harbor a glycerophosphodiesterase enzyme
+437    (glpQ) that can metabolize dietary glycerophosphocholine into choline and glycerol-3-phosphate76. Choline
+438    is essential for survival and is incorporated into the bacterial cell wall by biofilm producing bacteria in the
+439    oral cavity77, while glycerol-3-phosphate is a triglyceride precursor. Consistent with these functions, S.
+440    parasanguinis and several other obesity-enriched bacterial species were positively associated with
+441    glycerophosphocholine, choline, and serum triglycerides (Fig. 7a,b).
+442
+443    Moreover, lactic acid bacteria possess histidine decarboxylase enzymes capable of breaking down histidine
+444    into imidazoles78. Consistent with this, S. parasangiunis, A. oris, L. gasseri, and L. fermentum were also
+445    positively associated with histidine and pyrimidine degradation pathways as well as their metabolic
+446    products such as imidazoles, urocanic acid, uracil, and uridine (Fig. 7a,d). Uracil and uridine regulate liver
+447    functions79 and urocanic acid, along with other histidine-derived metabolites, are linked to obesity related
+448    comorbidities54,55. Consequently, both uridine and uracil were associated with elevated ALP levels and
+449    urocanic acid correlated with elevated triglycerides. Conversely, common human oral cavity residents and
+450    obesity-depleted bacterial species such as Neisseria subflava, C. gingivalis, and SGB1455 showed an
+
+
+                                                                                                                                            17
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+451    inverse correlation with obesity-associated metabolites as well as molecular biomarkers (Fig. 6b-e).
+452    Instead, several of such bacteria were positively correlated with asparagine, a metabolite inversely
+453    associated with obesity in Middle-Eastern adults80.
+454
+455    We also evaluated bacteria-metabolite associations using hierarchical-all-against-all association testing
+456    (HAllA)81. This machine learning framework identifies covarying species-metabolite pairs in high-
+457    dimensional datasets and is well suited for detecting non-linear associations and handling sparsity, making
+458    it more robust than traditional correlation based methods. HAllA corroborated positive associations
+459    between O. sinus and Streptococcus species and acidic metabolites (Fig. 7e). In addition to corroborating
+460    microbiome-metabolite pairs described above, HAllA identified several additional bacteria-metabolite
+461    associations that are relevant for oral microbial ecology (Fig. 7e). For example, we found strong positive
+462    associations between several obesity-depleted bacteria and pyroglutamyl glycine, which serves as a nutrient
+463    source or signaling molecule for bacteria, can modulate protein function and stability through post-
+464    translational modifications82. Phosphoethanolamine was negatively associated with both obesity-enriched
+465    and depleted oral taxa, likely reflecting its broad utilization by oral bacteria for membrane biosynthesis and
+466    cell envelope remodeling.
+467
+468    Collectively, these results indicate that obesity-enriched oral bacteria change the oral environment and
+469    generate metabolites that can interfere with distant organ functions. In addition to these, we detected many
+470    more bacteria-metabolite-serum metabolic marker associations in this dataset, which may be relevant to
+471    obesity and warrant further exploration.
+
+
+
+
+                                                                                                                                            18
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+472    Figure 7. Microbiome-metabolite shifts are associated with serum cardiometabolic markers. a, Correlations
+473    between obesity-associated microbial species, metabolites, and cardiometabolic serum markers. Red lines indicate
+474    significant positive correlations, and blue lines represent negative correlations. Several obesity-enriched bacterial
+475    species (green outer segments) are positively associated with obesity enriched metabolites (blue outer segments) as
+476    well as serum cardiometabolic markers (pink outer segments). Obese depleted species (brown outer segments) are
+477    negatively associated with these metabolites and serum markers. b, Scatter plots showing positive associations
+478    between S. parasanguinis, choline, and serum triglycerides (top row), while C. gingivalis is negatively associated with
+479    both (bottom). c, O. sinus is positively associated with lactate and triglycerides (top). N. subflava, a common oral
+480    bacterium, has negative associations with both of these features (bottom). d, A. oris, urocanic acid, and triglycerides
+481    show positive correlations, while SGB1455, an uncharacterized species which is depleted in the obese is negatively
+482    associated with both (bottom). Violin plots demonstrate differential abundances of these metabolites and triglycerides
+483    between obese and controls. e, Key bacteria-metabolite associations identified by HAllA. PEP: Phosphoethanolamine,
+484    γ-Glu-ButAL: N-(4-oxobutyl)-L-glutamine, pEHG: pyroglutamyl glycine, GPC: glycerophosphocholine, 9-oxo-
+485    ODA: 9-oxo-10(e) 12(e)-octadecadienoic acid, NAcGlu: N-Acetyl-L-glutamic acid, MIAA: Methylimidazoleacetic
+486    acid, 4-HPLA: 4-hydroxyphenyllactic acid, PPA: phenylpyruvic acid.
+
+
+                                                                                                                                            19
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+487    Discussion
+488    This study represents the first and most comprehensive analysis of oral microbial perturbations in obesity
+489    to date, addressing critical gaps in understanding the role of the oral microbiome in systemic health.
+490    Previous studies have been limited by small sample sizes, inconsistent microbiome profiling and analysis
+491    techniques, and inadequate taxonomic resolution, making it challenging to interpret their results. For
+492    example, studies comparing obese and normal weight individuals in the US (14 obese, 19 controls) and
+493    Qatar (37 obese, 36 lean) showed no significant differences in oral microbial diversity and composition,
+494    likely due to insufficient sample sizes83,84. Although a larger study in 647 obese and 969 non-obese
+495    Americans corroborated these results38, a Chinese cohort (n=659) identified significant associations
+496    between BMI and beta diversity85. These inconsistencies, partly due to differences in microbiome profiling
+497    and bioinformatics techniques, underscore the need for large-scale, high-resolution studies. Additionally,
+498    lifestyle factors such as diet may contribute to discrepancies in findings, although such differences tend to
+499    be small compared to the gut microbiomes86. Furthermore, because of the use of 16S rRNA, oral
+500    microbiome analysis of most of these studies is limited to broad taxonomic levels. At the phylum level,
+501    Bacillota-to-Bacteroidota ratio is positively associated with obesity84,87 along with higher relative
+502    abundances of Streptococcus, Gamella, Oribacterium, Corynebacterium, Bifidobacterium, Lactobacillus,
+503    and Actinomyces38,83.
+504
+505    In this study, we generated a large, well-characterized, and deeply phenotyped cohort to overcome these
+506    challenges and provide new insights into the oral microbiome’s role in obesity. We observed a higher
+507    Bacillota-to-Bacteroidota ratio in obese participants, along with significant differences in microbial
+508    diversity and composition. Notably, pro-inflammatory species such as Streptococcus parasanguinis, S.
+509    gordonii, S. cristatus, Gamella sanguinis, Oribacterium sinus, Corynebacterium durum, L. gasseri, and
+510    Actinomyces oris were enriched in obesity, while several novel species of bacteria that are typically found
+511    in the oral cavity such as SR1 HOT 345 SGB6893, Capnocytophaga SGB2499, Tannerella HOT 286
+512    SGB2048, Bacteroidaceae bacterium SGB1469, GGB3385 SGB4471, and GGB1138 SGB1455 were
+513    depleted. Many of these microbes were also associated with serum metabolic markers diagnostic of obesity-
+514    related metabolic reprogramming, including elevated triglycerides and ALP, indicaing systemic
+515    inflammation in obesity.
+516
+517    All three obesity enriched Streptococcus species are natural members of the oral flora, playing a key role
+518    in oral biofilm formation and shaping the oral microbial ecosystem through quorum sensing. Their
+519    metabolic activities include fermenting dietary carbohydrate, which produces lactic acid and acidifies the
+520    oral cavity, creating an environment where opportunistic bacteria like S. parasanguinis can thrive. Chronic
+
+
+
+                                                                                                                                            20
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+521    acidification weakens the oral mucosal barrier by degrading mucin and disrupting the integrity of the
+522    epithelial layer, allowing metabolites produced in the oral cavity to enter the blood and reach distant
+523    organs13,88. Consistent with this, we found an enrichment of Oribacterium sinus, L. fermentum, and L.
+524    gasseri in the obese participants. These bacteria are known to produce lactic acid as an end product89. Obese
+525    participants were characterized by elevated levels of lactic acid, which upon entering the bloodstream, can
+526    increase triglyceride levels and trigger adipogenesis40,56, which are key features of obesity57,90.
+527
+528    Although some Streptococci are part of the normal oral flora, Streptococcus parasanguinis, S. gordonii,
+529    and S. cristatus have been linked to systemic inflammation in obesity and metabolic syndromes35. These
+530    bacteria contribute to the metabolism of glycerophosphocholine into choline and triglycerides, both of
+531    which are key factors in obesity-related metabolic disturbances and poor cardiovascular health outcomes91.
+532    Notably, the Emirati diet, rich in animal products such as eggs, meat, fish, and dairy, provides
+533    phosphatidylcholine and histidine, which are converted by microbial enzymes in the into metabolites such
+534    as TMA, TMAO, glycerophosphocholine, and choline92. Although these processes are usually attributed to
+535    the gut microbes, our results revealed that several of these obesity enriched bacteria are positively correlated
+536    with glycerophosphocholine, choline, and elevated serum triglycerides. This suggests that oral bacteria play
+537    a critical role in regulating host metabolism through diet, ultimately influencing cardiometabolic health.
+538
+539    Beyond lactic acid production, obesity-enriched bacteria, such as L. fermentum, are major histidine
+540    degraders and produce histamine, which is further converted into urocanic acid and imidazole compounds.
+541    Histidine is a crucial metabolite involved in immune regulation, protein synthesis, energy production,
+542    cellular metabolism, and overall homeostasis in the human body93,94. However, the degradation of histidine
+543    into histamine and imidazole compounds has been linked to inflammation, impaired appetite regulation,
+544    circadian rhythm disruption, and impaired insulin signaling91. Although histidine metabolism is commonly
+545    attributed to gut microbes, we observed several microbial pathways and enzymes involved in histidine
+546    metabolism were elevated in the oral microbiomes of the obese participants. This corresponded with higher
+547    levels of imidazole metabolites, indicating an increased histamine turnover, which could reflect an
+548    inflammatory response or metabolic dysregulation that is often seen in obesity95.
+549
+550    Furthermore, we also detected several metabolic pathways enriched in the obese group that link dietary
+551    carbohydrate metabolism with energy regulation. For example, carbohydrates from the diet can be
+552    converted into ribose-5-phosphate, which is then transformed into PRPP, which serves as a precursor for
+553    uracil and its derivative, uridine. Several pathways contributing to PRPP synthesis–including PRPP
+554    synthetase (E.C. 2.7.6.1), the key enzyme catalyzing PRPP formation–were elevated in the obese group.
+
+
+
+                                                                                                                                            21
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+555    Additionally, the superpathway of pyrimidine deoxyribonucleosides degradation (PWY0-1298), which
+556    potentially produces uracil and uridine, was also elevated in obese participants. Both uracil and uridine play
+557    a critical role in energy homeostasis79, promoting increased hunger and higher caloric intake39. Elevated
+558    levels of these metabolites have been associated with hyperglycemia and the generation of reactive oxygen
+559    species in obese rats96,97. Although the role of gut microbiome in energy metabolism is well established98,
+560    our findings suggest that disruptions in the oral microbiome may also contribute significantly to imbalances
+561    in energy homeostasis. These disruptions may trigger inflammatory responses and contribute to obesity-
+562    related comorbidities93-95.
+563
+564    In addition, several microbial pathways involved in B-vitamin synthesis were depleted in obesity, which
+565    may further contribute to metabolic dysfunction99. Previous studies have shown an inverse relationship
+566    between vitamin B12 and obesity100, while others have highlighted the role of gut microbiome in vitamin
+567    synthesis101. However, previous metagenomic studies have detected cobalamin biosynthesis genes and
+568    salvage pathways in a wide range of bacteria63. Yet, the link between the oral microbiome and vitamin B12
+569    biosynthesis remains largely unexplored. We observed that Pseudomonadota MAGs derived from the
+570    controls have vitamin B12 biosynthesis capacities. In particular, we find an enrichment of B vitamin related
+571    KEGG functions in control derived Lautropia mirabilis, Lautropia dentalis, and Ottowia sp., which are
+572    commonly found in the oral cavity. Moreover, the adenosylcobalamin salvage pathway was depleted in the
+573    obese group, potentially reducing the bioavailability of vitamin B12. While this warrants further
+574    investigation, our results suggest that a small fraction of oral bacteria may contribute to local production of
+575    vitamin B12 in the mouth. Depletion of these bacteria in obesity may lead to impaired heme synthesis,
+576    which is essential for oxygen sensing and electron transfer67 in red blood cells66. A reduction in heme may
+577    lead to accumulation of fatty acids and exacerbate obesity68.
+578
+579    While previous studies have extensively linked the gut microbiome to obesity6,102-104, limited research has
+580    explored the contribution of the oral microbiome to systemic diseases. This gap provided an opportunity to
+581    leverage the mouthwash samples, collected as part of the UAEHFS, a result of years of efforts in
+582    overcoming cultural barriers through extensive community engagement. Paired with blood, urine samples,
+583    and detailed lifestyle information, these mouthwash samples allowed us to integrate high-dimensional
+584    multi-omic datasets to investigate oral bacteria, their metabolic activities, and their interactions with
+585    cardiometabolic markers. We focused on obesity due to its global relevance as a significant risk factor for
+586    cardiovascular diseases1,2 and its high prevalence among young Emirati nationals5.
+587
+
+
+
+
+                                                                                                                                            22
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+588    Despite our best efforts, this study has several limitations that must be noted. First, we were unable to
+589    collect reliable dietary data from participants, highlighting the need for increased awareness regarding the
+590    role of diet in chronic diseases. We were also unable to completely eliminate the effect of smoking and
+591    post-prandial intervals, which affect both the microbiome and metabolome. Nevertheless, we identified
+592    numerous bacterial species, pathways, and specific enzymes that differed between obese and controls.
+593    These differences correlated with variations in respective metabolites as well as clinical parameters in the
+594    predicted directions, supporting microbiome-metabolite links in obesity. Second, a large portion of our
+595    sequencing reads mapped to the human genome, which likely hinders large-scale oral metagenomics
+596    research. Only 10% of the metagenomics reads were bacterial, limiting our ability to assemble MAGs
+597    representative of the oral microbiome. Despite these challenges, we assembled ~1500 metagenomes from
+598    ~200 bacterial species. Although this is fewer than expected based on 16S rRNA profiling from the same
+599    samples, we identified 43 MAGs (<0.5% of all MAGs) that had no close representative taxa in public
+600    databases, highlighting a substantial gap in our understanding of the taxonomical and functional diversity
+601    of human microbiomes, especially within underrepresented populations105,106. Finally, our metabolome
+602    likely represents only a subset of metabolites–primarily those most stable–due to sample collection
+603    limitations that may not have preserved volatile or less-stable metabolites. We also did not detect B vitamins
+604    in our metabolome, likely because saliva is a rich source of vitamin binding proteins secreted by salivary
+605    glands that bind free vitamins107. While these proteins may protect it from degradation in stomach, protein
+606    bound B vitamins in saliva samples is not detectable in the metabolome using LC-MS.
+607
+608    However, the oral metabolomic profiles we generated align closely with those from two previous studies
+609    involving small cohorts of patients with Type 2 diabetes mellitus (n=20)70 and depression-obesity
+610    comorbidity, though those studies lacked metagenomic data71. Future work focusing on improved sample
+611    preservation, depletion of human DNA, and deeper sequencing for better characterization of the oral
+612    microbiome will be essential to overcoming these limitations.
+613
+614    Our study utilizes an integrative framework to demonstrate alterations in oral microbiome composition,
+615    function, and metabolic activities of the oral microbiome in obesity. We offer evidence that obesity-related
+616    changes disrupt the carbohydrate and energy metabolic landscapes. Collectively, our findings expand
+617    current knowledge regarding the critical role of oral microbiome in obesity and offer initial insights into
+618    how bacterial cross-talk in the oral cavity may influence systemic disease beyond the oral health. Further
+619    research, especially studies incorporating diverse lifestyles, is needed to validate these findings on a global
+620    scale. Mechanistic investigations through longitudinal studies will offer a more comprehensive
+621    understanding of host-microbiome interactions and deepen our understanding into the biology of obesity.
+
+
+
+                                                                                                                                            23
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+622    These findings also hold potential for advancing microbiome-based prevention strategies and therapeutics
+623    to combat the global obesity epidemic. Finally, the robust associations between oral microbiome alterations
+624    and obesity in our cohort suggests the need to explore the role of oral microbiome in other complex diseases.
+625
+
+
+
+
+                                                                                                                                            24
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+626    Materials and Methods
+627    Ethics statement
+628    The UAE Healthy Future Study (UAEHFS) was conducted according to the guidelines of the Declaration
+629    of Helsinki, and the study protocol was approved by the Institutional Review Board of Abu Dhabi
+630    Department of Health, reference number DOH/HQD/2020/516 and NYUAD’S Research Ethics Committee
+631    (REC, REF:0072017R). All participants read and understood the information leaflet and signed the consent
+632    form prior to their recruitment.
+633
+634    Study design and mouthwash sample collection
+635    The UAEHFS is a cross-sectional prospective cohort study designed to investigate the biological
+636    mechanisms underlying chronic diseases in Emirati nationals. Mouthwash samples were collected with
+637    written consent between 2016 and 2020, as described previously in detail24. Participants refrained from
+638    eating at least 1 hour prior to sample collection. Briefly, participants swished 10 mL of 0.9% sterile saline
+639    vigorously for 30 seconds and spit into sterile barcoded tubes. These tubes were immediately transported
+640    to the lab and stored at -80°C until analysis. We conducted a pilot study to compare the oral microbiome
+641    from saliva versus mouthwash samples collected using this protocol. Our results show that mouthwash is
+642    as reliable as saliva in capturing the oral microbiome, which is consistent with previous studies108.
+643
+644    In addition to providing mouthwash samples, participants underwent physical and clinical exams, which
+645    included anthropometric measurements, blood pressure assessments, blood and urine tests, and self-
+646    completed a demographic and lifestyle questionnaire. Clinical parameters were used to define prevalent
+647    risk conditions within the cohort based on established criteria. Participants were categorized based on body
+648    mass index (BMI) as underweight (BMI < 18.5), healthy weight (18.5 ≤ BMI ≤ 24.9), overweight (25 ≤
+649    BMI ≤ 29.9), or obese (BMI ≥ 30) categories.
+650
+651    Blood and urine biomarker measurements
+652    Participants provided non-fasting blood and urine samples, which were analyzed for routine chemistry
+653    using the Beckman DXC600 (Beckman Coulter, USA) as described previously24. This provides us with
+654    biomarkers indicative of lipids, glycemic levels, liver and kidney function, serum electrolytes, and red blood
+655    cell indices.
+656
+657    DNA extraction
+658    The mouthwash samples underwent mechanical lysis using a Bead Ruptor 96 (Omni International, USA)
+659    followed by DNA extraction using the QIAGEN DNeasy Powersoil Pro Kit. To minimize cross-
+
+
+
+                                                                                                                                            25
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+660    contamination, DNA extraction was performed in individual tubes, with a negative control, containing only
+661    the extraction reagents but no mouthwash, included after every 4-5 samples. This process yielded 669
+662    mouthwash samples and 134 controls. DNA was eluted in nuclease-free water, and the concentration was
+663    measured using NanoDrop™ 2000 spectrophotometer (Thermo Scientific, USA). The DNA extraction
+664    protocol used in this study is available at DOI: https://dx.doi.org/10.17504/protocols.io.eq2ly7dyrlx9/v1.
+665
+666    16S rRNA gene sequencing
+667    DNA amplification targeting the V4-V5 region of the 16S rRNA gene was performed on all samples and
+668    controls using the universal primer set 515F/926R109. Forward primers were barcode-tagged for sample
+669    multiplexing. PCR products were visualized on an agarose gel, purified using AMPure beads (Beckman,
+670    USA), and quantified with the Qubit BR kit (Thermo Scientific, USA). No PCR bands were observed in
+671    any of the controls. Thus, these were excluded from further steps. The PCR products from the samples were
+672    normalized, pooled, and sequenced on an Illumina MiSeq to generate 2x300 paired-end reads.
+673
+674    16S rRNA amplicon processing
+675    A total of 8,850,022 paired-end reads were obtained from 669 samples. Quality assessment of the sequenced
+676    reads using FastQC revealed poor quality in the reverse reads, preventing their merge with the forward
+677    reads. Consequently, only forward reads were used for further analyses. Forward reads were processed with
+678    an in-house pipeline based on a previous study110, which implements DADA2111 to learn error rates,
+679    dereplicate amplicons, remove chimeras, identify amplicon sequence variants (ASVs), and construct a
+680    sequence table. The reads were trimmed to 150 bp to retain high quality sequences (Phred score >30). Reads
+681    containing N nucleotides or >2 expected errors were discarded (maxN = 0, maxEE = 2, truncQ = 2). ASVs
+682    were inferred from 5,936,465 high-quality reads, representing 67% of the initial dataset. Taxonomy was
+683    assigned using the RDP classifier112 utilizing the SILVA v138 training set as the reference. Multiple
+684    sequence alignment was conducted with DECIPHER113, and a maximum likelihood tree was built using the
+685    neighbor-joining method in phangorn114. Subsequent analyses were conducted in R v4.2.0 using the
+686    phyloseq package115. ASVs present in less than 5% of the samples were removed, leaving 5,851,506 reads
+687    that were assigned to 384 taxa. Three ASVs were identified as Eukaryota and one was unresolved at the
+688    phylum level. These four ASVs were excluded, resulting in 5,712,557 reads across 380 ASVs for
+689    subsequent analyses.
+690
+691    Identification of matched cohort and lifestyle and health-associated variable selection
+692    Out of the 669 participants in our study, we identified 97 individuals with obesity (BMI ≥ 30) and
+693    established a comparison group of 95 healthy weight controls (18.5 ≤ BMI ≤ 24.9). To ensure the
+
+
+
+                                                                                                                                            26
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+694    comparability of these groups, we first conducted a linear regression analysis to identify variables
+695    significantly associated with BMI. We removed highly multicollinear variables from this regression (VIF>
+696    10). We then used MatchIt v4.5.4 to match for sex, age, and other variables significantly associated with
+697    oral health. This ensured equal distribution of potential confounding variables that could influence the oral
+698    microbiome, such as postprandial interval, brushing frequency, and smoking frequency across both case
+699    and control groups.
+700
+701    Blood and urine marker analysis
+702    Principal component analysis (PCA) was performed on a set of 49 non-redundant blood and urine
+703    biomarkers, selected based on the availability of complete data across all 191 individuals in the matched
+704    cohort. PCA was conducted using the prcomp function in R. In an initial PCA, sex showed the strongest
+705    association with biomarker variation; therefore, we regressed out the effect of sex using the limma package
+706    and conducted all downstream analyses on the residualized biomarker data. Associations between metadata
+707    and biomarker composition were assessed using the envfit function. To evaluate the discriminatory power
+708    of biomarkers between control and obese individuals, a random forest classifier was trained on the
+709    residualized data, and performance was assessed using area under the receiver operating characteristic curve
+710    (AUC). Predictors with high variance inflation factors (VIF) were identified and retrieved from the model.
+711
+712    Metagenomics library preparation and sequencing
+713    We performed shotgun whole metagenomics sequencing for the 97 obese and 95 matched controls (n=192)
+714    at New York University Abu Dhabi Core Technology Platform Sequencing Center (Abu Dhabi, UAE)
+715    using Illumina DNA Library Preparation kit (Illumina, USA), following the manufacturer’s instructions
+716    using 300-450 ng of DNA in 30 µL volume. During the library preparation, a unique 10 base pair (bp) dual-
+717    indexed barcode was added to each sample. Sequencing libraries were size selected using AMPure XP
+718    beads (Beckman, USA) targeting a fragment length of 450 bp with insert size of 350 bp and checked using
+719    the Agilent 4200 TapeStation system. Paired-end sequencing (2x150 bp) was conducted on an Illumina
+720    NovaSeq6000 S4 flow cell. We obtained an average sequencing depth of 31,823,102 paired-end reads per
+721    sample. One sample producing low reads was excluded from subsequent analysis.
+722
+723
+724
+725    Metagenomic processing, taxonomic profiling, and functional characterization
+726    Paired-end libraries were demultiplexed using bcl2fastq2 v2.20.0.422 (Illumina), allowing up to one
+727    mismatch in the index barcode sequence (--barcode-mismatches 1). The resulting raw FASTQ reads were
+
+
+
+                                                                                                                                            27
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+728    quality trimmed with Trimmomatic v0.36 and processed with fastp115 in order to remove poly-G tails. After
+729    quality trimming, reads were assessed for quality using FastQC and a consolidated report was produced
+730    using MultiQC116. High quality reads were mapped to the human genome (hg38) with metaWRAP117 to
+731    remove human derived sequences.
+732
+733    Taxonomic profiling was conducted using MetaPhlAn v4.0.433 to generate relative abundances of microbial
+734    species identified in each sample. Functional characterization of the metagenomic reads was performed
+735    using HUMAnN 3.5118 using the ChocoPhlAn and UniRef90 databases (release 201901b). Reads per gene
+736    families were normalized for alignment quality and length using copies per million (CPM) units.
+737
+738    Metagenomic assembly and functional analyses
+739    MEGAHIT v1.2.9119 was used for independent de novo assembly of metagenomic samples and assembly
+740    quality was assessed with QUAST v5.0.2120. Genome bins were initially constructed from resulting
+741    scaffolds with >1,000 base pairs using three binning tools; CONCOCT121, MaxBin2122 and metaBAT2123.
+742    Subsequently, bins were refined and reassembled into metagenomically assembled genomes (MAGs) with
+743    metaWRAP117. CheckM v1.2.270 used to assess the quality of MAGs by estimating several criteria
+744    established by MIMAG69, including completion, contamination, and presence of various rRNA and tRNA
+745    genes. Final MAGs fulfilling the criteria of medium-quality (≥50% completeness and ≤10% contamination)
+746    bins and other MIMAG standards were used for subsequent analyses. Taxonomic classification of all MAGs
+747    was assigned using GTDB-Tk v2.4.1 (release R226)71. Open reading frame prediction and functional
+748    annotation of microbial genes was performed with Bakta v1.6.1124, which resulted in 2,447,523 complete
+749    genes.
+750
+751    MAGs were dereplicated using FastANI v1.32125 clustering with a cutoff of ≥95% Average Nucleotide
+752    Identity (ANI), resulting in 221 unique MAGs. A total of 74 dereplicated MAGs showed no species-level
+753    classification in GTDB-Tk and no clustered representatives and were considered novel species. The 74
+754    novel MAGs along with reference members of the same taxa in GTDB-Tk, were selected to generate
+755    alignments of their single-copy gene (SCGs) using hidden Markov model (HMM) profiles on GToTree
+756    v1.7.06126. Phylogenomic trees were inferred with FastTree v2.1.11127 and visualized on iToL128.
+757
+758    To better understand the metabolic capacity of the novel MAGs, DRAM v1.4.6 (Shaffer et al., 2020) was
+759    used to curate gene annotations and infer functional categories. Pangenomics analysis and identification of
+760    enriched functional pathways within the 221 dereplicated MAGs were performed using Anvi’o129 by
+
+
+
+
+                                                                                                                                            28
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+761    annotating all protein coding genes using Clusters of Orthologous Genes release 202074 and the Kyoto
+762    Encyclopedia of Genes and Genomes (KEGG) modules and classes73.
+763
+764    Untargeted metabolomics using LC-MS and LC-MS/MS
+765    Sample Preparation: A volume of 1 mL from the mouthwash samples (n=192) was added to an equal
+766    volume of acetonitrile (1:1 sample:acetonitrile). The sample were ultrasonicated for 5 minutes, centrifuged
+767    at 13,000 g, 4°C for 10 minutes and the supernatant (~800 µL) was collected and dried under nitrogen flow
+768    (RapidVap N2, Labconco, Kansas City, MO, USA). The dried extract of the samples were reconstituted in
+769    100 µL of 1:1 methanol:water. Blank samples (n=9) were included and treated in an identical manner as
+770    the samples. The reconstituted samples were stored at -80°C until analyzed. A pooled quality control (QC)
+771    sample was prepared by pooling equal volumes (20 µL) from each sample in the study, vortexed for 30 s
+772    and centrifuged at 13,000 g, 4⁰C for five minutes.
+773
+774    Analytical method: Untargeted metabolomics was employed using LC-MS to investigate the microbial
+775    metabolic profiles in the oral microbiome samples. Chromatography was performed using Vanquish
+776    UHPLC system (Thermo Fisher Scientific, Waltham, MA, USA) on a Zorbax RRHD HILIC Plus column
+777    (2.1 × 100 mm, 1.8 μm particle size, 95 Å, Agilent, Santa Clara, CA, USA) maintained at 40 °C. Mobile
+778    phases used were: (A) 0.1% formic acid, 10 mM ammonium formate in water and (B) 0.1% formic acid in
+779    acetonitrile. The gradient used was as follows: 0-10.5 min (5 to 60% A, 200 µL/min), 10.5-15 min (at 60%
+780    A, 200 µL/min), 15-17 min (60 to 5% A, 200 µL/min), 17-18 min (5% A, 200 to 300 µL/min), 18-31.50
+781    min (to equilibrate at 5% A, 300 µL/min) and 31.5-32 min (5% A, 300 to 200 µL/min). The injection
+782    volume was 5 µL and the samples were maintained at 4°C during the analysis. A Tribrid Orbitrap Mass
+783    Spectrometer (Fusion Lumos, Thermo Fisher Scientific, Waltham, MA, USA) was used in switching ESI+
+784    and ESI- modes for full LC-MS profiling and to generate data dependent MS/MS (ddMS/MS) accurate
+785    mass spectra for identification (most intense peaks). The operational parameters for both ESI modes were:
+786    spray voltage 3.5 kV, sheath, auxiliary and sweep gas flow rate were: 45, 8 and 1 (arbitrary units),
+787    respectively. Ion Transfer Tube and Vaporizer temperatures were maintained at 350 ⁰C and 300 ⁰C,
+788    respectively. Data were acquired in full scan mode with resolution 60,000 from m/z 50-1000. The ddMS/MS
+789    was performed at a resolution of 15,000 and stepped-normalized collision energies of 20, 30 and 50 at
+790    different mass range: m/z 50-250, m/z 250-500, m/z 500-750 and m/z 750-1000.
+791
+792    Metabolomics Analysis: The extracted samples were split into three different batches; each batch was
+793    randomized and analyzed in a single LC-MS analytical run. The pooled QC samples (n=6) were analyzed
+794    at the beginning of each batch to equilibrate the column prior analysis. The pooled QC sample injections
+
+
+
+                                                                                                                                            29
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+795    were interspaced throughout the run to check the stability, robustness, repeatability, and performance of the
+796    analytical system. The QC sample was also extensively analyzed (n > 6) with ddMS/MS to include different
+797    mass ranges, a targeted list of in-house database standards, a list of expected metabolites, and a list of
+798    metabolite peaks with no fragmentation. Data pre-processing for untargeted peak-picking, alignment, and
+799    deconvolution, and metabolite annotation was carried out using Compound Discoverer v3.3 (Thermo Fisher
+800    Scientific, USA). The confidence in metabolite annotation was assigned as Level 1-4 (L1-L4) based on the
+801    recommendation by Chemical Analysis Working Group, Metabolomics Standards Initiative (MSI)130
+802
+803    Statistical analyses
+804    Oral microbial diversity analyses using 16S rRNA amplicons
+805    Alpha diversity was assessed using species richness and Shannon’s Diversity Index, with reads rarefied to
+806    various depths between 1,000 and 10,000. For each depth, 100 iterations were performed and the mean
+807    values were used as the diversity estimates for each sample. Rarefaction curves indicated that 4,000 reads
+808    were sufficient to capture most of the bacterial diversity in this dataset. Samples with fewer than 4,000
+809    reads were excluded, resulting in a final dataset with a total of 5,606,877 reads (63% of initial reads) and
+810    380 ASVs from 628 samples. Comparison of alpha diversity metrics were performed by rarifying all
+811    samples to 4,000 reads. Kruskal–Wallis test was used to assess the differences in species richness between
+812    groups, with Dunn’s post-hoc applied for pairwise comparisons. A generalized linear mixed-effects model
+813    was used to identify covariates associated with Shannon Diversity Index, treating samples as a random
+814    effect.
+815
+816    Random forests classifier
+817    We used a random forest classifier using the randomForest package in R to differentiate between obese and
+818    control groups using ASVs as predictors. The data was partitioned into training (80%) and testing (20%)
+819    sets, the model was fit using ten-fold cross validation repeated three times using 500 trees. The performance
+820    of the classifier was assessed by generating area under the receiver operating characteristic curves (AUC)
+821    using ROCR package74. The top features distinguishing between the two groups were determined using the
+822    varImp function in the caret package.
+823    Oral microbial composition
+824    For the amplicon sequencing, beta diversity was assessed at the ASV level using unweighted UniFrac,
+825    weighted UniFrac, and Bray–Curtis distances calculated by log+1 transformation of non-rarefied 16S rRNA
+826    gene count data. Unsupervised clustering was performed with Principal Coordinate Analyses (PCoA) using
+827    the phyloseq package and visualized with the ggplot2 package in R. For the metagenomics data, microbial
+828    composition was assessed by PCoA performed using Bray–Curtis distances using the species level relative
+
+
+
+                                                                                                                                            30
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+829    abundances obtained from MetaPhlAn. PERMANOVA and EnvFit were performed with 10,000
+830    randomizations using the vegan package. Covariates with P < 0.05 were considered statistically significant.
+831    Generalized linear mixed effect models with samples as the random effect were used to identify covariates
+832    associated with the top 3 Principal Coordinate (PCo) axes.
+833
+834    Oral microbiome-obesity associations
+835    We first performed an association analysis using a full model that included 312 individuals, 27 non-
+836    collinear variables (VIF < 10), including 13 demography and lifestyle-related and 14 health-associated
+837    factors. This approach accounted for missing data while minimizing model overfitting, enabling us to
+838    evaluate the relationship between the oral microbiome and systemic health while adjusting for lifestyle-
+839    related factors. Association analyses were performed using analysis of the weighted UniFrac distances
+840    using two complementary approaches: PERMANOVA, which assesses microbiome distance-based
+841    differences between individuals, and EnvFit, which evaluates the top three principal coordinate dimensions
+842    explaining the greatest variation in the oral microbiome. To ensure the robustness of our findings, we
+843    repeated these analyses using a reduced model that included only the significant variables from the full
+844    model while incorporating the larger cohort of 618 individuals with available data. Across all these
+845    analyses, BMI emerged as a consistent factor associated with oral microbiome variation, highlighting it as
+846    a key variable for further investigation.
+847
+848    Differential abundance
+849    MaAsLin234 was used to identify ASVs, species, microbial pathways and enzymes that were differentially
+850    abundant between the obese and control groups. Multiple testing corrections were performed by computing
+851    the False Discovery Rates (FDRs) using the Benjamini–Hochberg method. Features with FDR-adjusted
+852    P< 0.05 were considered significant.
+853
+854    Metabolite abundances
+855    Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization. The dataset
+856    was then log transformed to restore normality. The metabolite (tR, m/z) pairs were exported with their
+857    normalized abundances for multivariate analysis (MVA) using Simca P16 (Sartorius Stedim Data Analytics
+858    AB, Sweden). The imported dataset of the samples in the study was mean-centered and unit-variance scaled.
+859    Principal component analysis (PCA), partial least squares - discriminant analysis (PLS‑DA) and orthogonal
+860    partial least squares - discriminant analysis (OPLS-DA) were used for checking the analytical performance
+861    and modeling the differences between samples. Variable importance in the projection (VIP)>1.0 of the
+862    OPLS-DA, correlation scaled loading absolute p(corr) value>0.4, and a Student t-Test p-value<0.05
+
+
+
+                                                                                                                                            31
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+863    adjusted with false discovery rate using the Benjamini-Hochberg approach were used to identify the
+864    significantly altered metabolites in the study. Metabolite enrichment for structural classes, tissues, and
+865    dietary factors was performed using MetaboAnalyst and FDR-adjusted p-values<0.05 were considered
+866    significant131.
+867
+868    Procrustes analyses
+869    To assess the relationship between microbial functional pathways and metabolite profiles, we performed
+870    Procrustes analysis, which evaluates the correlation between the distance matrices of two multivariate
+871    datasets by aligning their principal coordinate spaces and measuring structural similarity. We first
+872    constructed Bray-Curtis dissimilarity matrices for microbial functional pathways and metabolite profiles.
+873    Each dataset underwent Principal Coordinate Analysis (PCoA), and all available axes were used in
+874    Procrustes analysis, implemented in the vegan package in R. Procrustes analysis optimally rotates, scales,
+875    and translates one ordination space onto the other to maximize alignment, which was quantified using the
+876    Procrustes correlation coefficient (rho). To assess statistical significance, we conducted a permutation test
+877    with 1,000 permutations, randomly shuffling microbial and metabolite data points and recalculating the
+878    correlation each time. This was repeated to assess the relationship between microbial enzymes and
+879    metabolite profiles. The resulting P-values=0.0001 indicate that the observed correlation is highly unlikely
+880    to have occurred by chance, supporting a strong association between microbial enzymes, functional
+881    pathways, and metabolic composition.
+882
+883    Microbiome blood marker associations
+884    We computed pairwise Spearman’s correlations between 366 bacterial species, 321 pathways, 285
+885    metabolites, and 51 clinical markers. Multiple testing correction was performed by computing FDRs using
+886    the Benjamini-Hochberg method and FDR-adjusted P<0.05 were considered significant. Hierarchical
+887    clustering was applied to the correlation matrix to identify feature clusters. Enrichment of obesity related
+888    microbiome and clinical features in the clusters was evaluated with hypergeometric tests. An igraph object
+889    was created from the correlation matrix and global (degree centrality and betweenness) and cluster-specific
+890    (edge density and transitivity) network metrics were calculated. Central nodes in the network were inferred
+891    from global and cluster-specific metrics.
+892
+893    Acknowledgments
+894    This study is based upon work supported by Tamkeen under the Research Institute, New York University
+895    Abu Dhabi (NYUAD) (Grant No: G1206). We express our sincere gratitude to all volunteer participants,
+896    members of the Public Health Research Center (PHRC), and the Core Technology Platform Sequencing
+
+
+
+                                                                                                                                            32
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+897    Center at NYUAD. We would also like to acknowledge the NYUAD High-Performance Computing Core
+898    team for providing computational resources. We are grateful to Jayaram Radhakrishnan in the NYUAD
+899    Bioinformatics Core for assistance with data preprocessing and bioinformatics and the members of Genetic
+900    Heritage Group for helpful discussions and constructive critique throughout this study.
+901
+902    Author contributions
+903    Conceptualization: A.R.J, Sample collection: A.A., R.A, Y.I., and The UAE Healthy Future Study
+904    Investigators Group, Experiments: T.W.D., C.E.L., L.U., G.Z., M.A, M.A. Data analysis: A.A.S., T.W.D.,
+905    A.R.A., S.A, S.A.A, Y. M., M.A., N.D., and A.R.J. Interpretation: A.A.S., T.W.D., A.R.A., S.A, S.A.A,
+906    Y.I., and A.R.J. Original draft: A.A.S., T.W.D., A.R.A., S.A, and A.R.J. Writing and editing subsequent
+907    versions: A.A.S., T.W.D., A.R.A., S.A, S.A.A, Y.I., and A.R.J. Supervision: A.R.J, S.A.A., Y.I., R.A.
+908    Funding: A.R.J, Y.I., R.A. All authors discussed the results, contributed to the final manuscript, and have
+909    read and approved the submitted version.
+910
+911    Competing interests
+912    The authors declare no competing interests.
+913
+914    The UAE Healthy Future Study Investigators Group
+915    Scott Sherman, Muna Tahlak, May Raouf, Mahera Abdul-Rahman, Hamda Khansaheb, Abdullah Al
+916    Naeemi, Fayza Al Ameri, Abdullah Al Junaibi, Eiman Al Zaabi, Naima Oumeziane, Asma Al Nuaimi,
+917    Marina Bastaki, Huda Al Shamsi, Hiba Al Humaidan, Mohammed Al Houqani, Fatma Al Maskari, Juma
+918    Al Kaabi, Ayesha Al Dhaheri, Syed Shah, Luai Ahmed, Fatme Al Anouti, Tom Loney, Alawi al Sheikh
+919    Ali, Mohammed Hag-Ali, Habiba Al Safar, Abderrahim Oulhaj, Wael Al Mahmeed, Mahmoud Traina,
+920    Khalid Saleh, Asma Al Mannaei, Omniyat Al Hajeri, Erik Koornneef, Laila Abdel Wareth, Mai Ahmed
+921    Sultan Essa Aljaber, Basema Saddik, Ghuwaya Al Neyadi, Walid Zaher, Hayfa Hamed, Buthaina Abdulla,
+922    Jamila Yacoub, Ali Abdul Kareem Al Obaidli, Andrea Jabari, Amar Ahmad, Yvonne Valles, Fatima Al
+923    Maisary, Imane Morjane, Sara Al Balushi, Mitha Albalushi, Manal Taimah Kayed, Vinu Manikandan,
+924    Manal Al Balooshi, Ayesha Al Hosani, Khaloud Alremeithi, Thekra Al Zaabi, Tamadher Alameri, Maryam
+925    Abed Al Marri, Mariem Elhadj, Fatma Al Shuhoomi, Ghausia Begum, Klaithem Mohamed, Manar T. Al
+926    Shaikh, Hassan Sabour Abdrabo, and Judalyn Del Monte.
+927
+928
+
+
+
+
+                                                                                                                                            33
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+929    References
+930    1         WHO. Obesity and overweight (WHO 2024). . (https://www.who.int/news-room/fact-
+931              sheets/detail/obesity-and-overweight, 2024).
+932    2         Bluher, M. Obesity: global epidemiology and pathogenesis. Nat Rev Endocrinol 15, 288-298,
+933              doi:10.1038/s41574-019-0176-8 (2019).
+934    3         Loos, R. J. F. & Yeo, G. S. H. The genetics of obesity: from discovery to biology. Nat Rev Genet
+935              23, 120-133, doi:10.1038/s41576-021-00414-z (2022).
+936    4         Musaiger, A. O. & Abuirmeileh, N. M. Food consumption patterns of adults in the United Arab
+937              Emirates. J R Soc Promot Health 118, 146-150, doi:10.1177/146642409811800304 (1998).
+938    5         Mezhal, F. et al. High prevalence of cardiometabolic risk factors amongst young adults in the
+939              United Arab Emirates: the UAE Healthy Future Study. BMC Cardiovasc Disord 23, 137,
+940              doi:10.1186/s12872-023-03165-3 (2023).
+941    6         Turnbaugh, P. J. et al. An obesity-associated gut microbiome with increased capacity for energy
+942              harvest. Nature 444, 1027-1031, doi:10.1038/nature05414 (2006).
+943    7         Van Hul, M. & Cani, P. D. The gut microbiota in obesity and weight management: microbes as
+944              friends or foe? Nat Rev Endocrinol 19, 258-271, doi:10.1038/s41574-022-00794-0 (2023).
+945    8         Nicholson, J. K. et al. Host-gut microbiota metabolic interactions. Science 336, 1262-1267,
+946              doi:10.1126/science.1223813 (2012).
+947    9         Zhao, L. The gut microbiota and obesity: from correlation to causality. Nat Rev Microbiol 11, 639-
+948              647, doi:10.1038/nrmicro3089 (2013).
+949    10        Miyamoto, J. et al. Gut microbiota confers host resistance to obesity by metabolizing dietary
+950              polyunsaturated fatty acids. Nat Commun 10, 4007, doi:10.1038/s41467-019-11978-0 (2019).
+951    11        Sarmiento-Andrade, Y., Suarez, R., Quintero, B., Garrochamba, K. & Chapela, S. P. Gut
+952              microbiota and obesity: New insights. Front Nutr 9, 1018212, doi:10.3389/fnut.2022.1018212
+953              (2022).
+954    12        Hajishengallis, G. & Chavakis, T. Local and systemic mechanisms linking periodontal disease and
+955              inflammatory comorbidities. Nat Rev Immunol 21, 426-440, doi:10.1038/s41577-020-00488-6
+956              (2021).
+957    13        Baker, J. L., Mark Welch, J. L., Kauffman, K. M., McLean, J. S. & He, X. The oral microbiome:
+958              diversity, biogeography and human health. Nat Rev Microbiol 22, 89-104, doi:10.1038/s41579-
+959              023-00963-6 (2024).
+960    14        Group, N. H. W. et al. The NIH Human Microbiome Project. Genome Res 19, 2317-2323,
+961              doi:10.1101/gr.096651.109 (2009).
+
+
+
+
+                                                                                                                                            34
+    bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+  (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                              available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+962    15        Santonocito, S. et al. A Cross-Talk between Diet and the Oral Microbiome: Balance of Nutrition
+963              on Inflammation and Immune System's Response during Periodontitis. Nutrients 14,
+964              doi:10.3390/nu14122426 (2022).
+965    16        Ryu, E. P. et al. Nepali oral microbiomes reflect a gradient of lifestyles from traditional to
+966              industrialized. bioRxiv, doi:10.1101/2024.07.01.601557 (2024).
+967    17        Schamarek, I., Anders, L., Chakaroun, R. M., Kovacs, P. & Rohde-Zimmermann, K. The role of
+968              the oral microbiome in obesity and metabolic disease: potential systemic implications and effects
+969              on taste perception. Nutr J 22, 28, doi:10.1186/s12937-023-00856-7 (2023).
+970    18        Wu, Y., Chi, X., Zhang, Q., Chen, F. & Deng, X. Characterization of the salivary microbiome in
+971              people with obesity. PeerJ 6, e4458, doi:10.7717/peerj.4458 (2018).
+972    19        Lamont, R. J., Koo, H. & Hajishengallis, G. The oral microbiota: dynamic communities and host
+973              interactions. Nat Rev Microbiol 16, 745-759, doi:10.1038/s41579-018-0089-x (2018).
+974    20        Gasmi Benahmed, A. et al. Association between the gut and oral microbiome with obesity.
+975              Anaerobe 70, 102248, doi:10.1016/j.anaerobe.2020.102248 (2021).
+976    21        Arimatsu, K. et al. Oral pathobiont induces systemic inflammation and metabolic changes
+977              associated with alteration of gut microbiota. Sci Rep 4, 4828, doi:10.1038/srep04828 (2014).
+978    22        Baker, J. L. Illuminating the oral microbiome and its host interactions: recent advancements in
+979              omics and bioinformatics technologies in the context of oral microbiome research. FEMS Microbiol
+980              Rev 47, doi:10.1093/femsre/fuad051 (2023).
+981    23        Ma, W. et al. Gut microbiome composition and metabolic activity in women with diverticulitis.
+982              Nat Commun 15, 3612, doi:10.1038/s41467-024-47859-4 (2024).
+983    24        Abdulle, A. et al. The UAE healthy future study: a pilot for a prospective cohort study of 20,000
+984              United Arab Emirates nationals. BMC Public Health 18, 101, doi:10.1186/s12889-017-5012-2
+985              (2018).
+986    25        Azizi, F. et al. Metabolic health in the Middle East and north Africa. Lancet Diabetes Endocrinol
+987              7, 866-879, doi:10.1016/S2213-8587(19)30179-2 (2019).
+988    26        Baker, J. L. et al. Deep metagenomics examines the oral microbiome during dental caries, revealing
+989              novel      taxa     and      co-occurrences         with     host     molecules.        Genome        Res     31,     64-74,
+990              doi:10.1101/gr.265645.120 (2021).
+991    27        Bakhtiyari, M. et al. Contribution of obesity and cardiometabolic risk factors in developing
+992              cardiovascular disease: a population-based cohort study. Sci Rep 12, 1544, doi:10.1038/s41598-
+993              022-05536-w (2022).
+994    28        Smith, G. I. et al. Insulin resistance drives hepatic de novo lipogenesis in nonalcoholic fatty liver
+995              disease. J Clin Invest 130, 1453-1460, doi:10.1172/JCI134165 (2020).
+
+
+
+                                                                                                                                            35
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+ 996    29        Kashyap, P. & Farrugia, G. Oxidative stress: key player in gastrointestinal complications of
+ 997              diabetes. Neurogastroenterol Motil 23, 111-114, doi:10.1111/j.1365-2982.2010.01659.x (2011).
+ 998    30        Son, D. H., Ha, H. S. & Lee, Y. J. Association of Serum Alkaline Phosphatase with the TG/HDL
+ 999              Ratio and TyG Index in Korean Adults. Biomolecules 11, doi:10.3390/biom11060882 (2021).
+1000    31        Johansen, M. J. et al. The Effect of Overweight and Obesity on Liver Biochemical Markers in
+1001              Children and Adolescents. J Clin Endocrinol Metab 105, doi:10.1210/clinem/dgz010 (2020).
+1002    32        Deng, L., Jia, L., Wu, X. L. & Cheng, M. Association Between Body Mass Index and Glycemic
+1003              Control in Type 2 Diabetes Mellitus: A Cross-Sectional Study. Diabetes Metab Syndr Obes 18,
+1004              555-563, doi:10.2147/DMSO.S508365 (2025).
+1005    33        Blanco-Miguez, A. et al. Extending and improving metagenomic taxonomic profiling with
+1006              uncharacterized species using MetaPhlAn 4. Nat Biotechnol 41, 1633-1644, doi:10.1038/s41587-
+1007              023-01688-w (2023).
+1008    34        Mallick, H. et al. Multivariable association discovery in population-scale meta-omics studies. PLoS
+1009              Comput Biol 17, e1009442, doi:10.1371/journal.pcbi.1009442 (2021).
+1010    35        Bloch, S., Hager-Mair, F. F., Andrukhov, O. & Schaffer, C. Oral streptococci: modulators of health
+1011              and disease. Front Cell Infect Microbiol 14, 1357631, doi:10.3389/fcimb.2024.1357631 (2024).
+1012    36        Kononen, E. & Wade, W. G. Actinomyces and related organisms in human infections. Clin
+1013              Microbiol Rev 28, 419-442, doi:10.1128/CMR.00100-14 (2015).
+1014    37        Caufield, P. W., Schon, C. N., Saraithong, P., Li, Y. & Argimon, S. Oral Lactobacilli and Dental
+1015              Caries: A Model for Niche Adaptation in Humans. J Dent Res 94, 110S-118S,
+1016              doi:10.1177/0022034515576052 (2015).
+1017    38        Yang, Y. et al. Oral microbiome and obesity in a large study of low-income and African-American
+1018              populations. J Oral Microbiol 11, 1650597, doi:10.1080/20002297.2019.1650597 (2019).
+1019    39        Hanssen, R. et al. Circulating uridine dynamically and adaptively regulates food intake in humans.
+1020              Cell Rep Med 4, 100897, doi:10.1016/j.xcrm.2022.100897 (2023).
+1021    40        Feng, T. et al. Adipocyte-derived lactate is a signalling metabolite that potentiates adipose
+1022              macrophage inflammation via targeting PHD2. Nat Commun 13, 5208, doi:10.1038/s41467-022-
+1023              32871-3 (2022).
+1024    41        Juraschek, S. P., Selvin, E., Miller, E. R., Brancati, F. L. & Young, J. H. Plasma lactate and diabetes
+1025              risk in 8045 participants of the atherosclerosis risk in communities study. Ann Epidemiol 23, 791-
+1026              796 e794, doi:10.1016/j.annepidem.2013.09.005 (2013).
+1027    42        Jansson, P. A., Larsson, A., Smith, U. & Lonnroth, P. Lactate release from the subcutaneous tissue
+1028              in lean and obese men. J Clin Invest 93, 240-246, doi:10.1172/JCI116951 (1994).
+
+
+
+
+                                                                                                                                             36
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1029    43        Molinaro, A. et al. Imidazole propionate is increased in diabetes and associated with dietary
+1030              patterns and altered microbial ecology. Nat Commun 11, 5881, doi:10.1038/s41467-020-19589-w
+1031              (2020).
+1032    44        Koh, A. et al. Microbially Produced Imidazole Propionate Impairs Insulin Signaling through
+1033              mTORC1. Cell 175, 947-961 e917, doi:10.1016/j.cell.2018.09.055 (2018).
+1034    45        Saenz de Urturi, D. et al. Methionine adenosyltransferase 1a antisense oligonucleotides activate
+1035              the liver-brown adipose tissue axis preventing obesity and associated hepatosteatosis. Nat Commun
+1036              13, 1096, doi:10.1038/s41467-022-28749-z (2022).
+1037    46        Newgard, C. B. et al. A branched-chain amino acid-related metabolic signature that differentiates
+1038              obese and lean humans and contributes to insulin resistance. Cell Metab 9, 311-326,
+1039              doi:10.1016/j.cmet.2009.02.002 (2009).
+1040    47        Elshorbagy, A. K., Smith, A. D., Kozich, V. & Refsum, H. Cysteine and obesity. Obesity (Silver
+1041              Spring) 20, 473-481, doi:10.1038/oby.2011.93 (2012).
+1042    48        Jorth, P. et al. Metatranscriptomics of the human oral microbiome during health and disease. mBio
+1043              5, e01012-01014, doi:10.1128/mBio.01012-14 (2014).
+1044    49        Arsene-Ploetze, F., Nicoloff, H., Kammerer, B., Martinussen, J. & Bringel, F. Uracil salvage
+1045              pathway in Lactobacillus plantarum: Transcription and genetic studies. J Bacteriol 188, 4777-4786,
+1046              doi:10.1128/JB.00195-06 (2006).
+1047    50        Ye, J. Mechanism of insulin resistance in obesity: a role of ATP. Front Med 15, 372-382,
+1048              doi:10.1007/s11684-021-0862-5 (2021).
+1049    51        Testerman, T., Li, Z., Galuppo, B., Graf, J. & Santoro, N. Insights from shotgun metagenomics into
+1050              bacterial species and metabolic pathways associated with NAFLD in obese youth. Hepatol
+1051              Commun 6, 1962-1974, doi:10.1002/hep4.1944 (2022).
+1052    52        Li, Y. C. et al. Relationships of Dietary Histidine and Obesity in Northern Chinese Adults, an
+1053              Internet-Based Cross-Sectional Study. Nutrients 8, doi:10.3390/nu8070420 (2016).
+1054    53        Warmbrunn, M. V. et al. Oral histidine affects gut microbiota and MAIT cells improving glycemic
+1055              control        in       type       2       diabetes        patients.        Gut          Microbes       16,       2370616,
+1056              doi:10.1080/19490976.2024.2370616 (2024).
+1057    54        Rekha, B. et al. Chronic intake of 4-Methylimidazole induces Hyperinsulinemia and
+1058              Hypoglycaemia via Pancreatic Beta Cell Hyperplasia and Glucose Dyshomeostasis. Sci Rep 8,
+1059              17037, doi:10.1038/s41598-018-35071-6 (2018).
+1060    55        Liu, Y. et al. Interplay between dietary intake, gut microbiota, and metabolic profile in obese
+1061              adolescents:         Sex-dependent           differential        patterns.        Clin      Nutr      41,       2706-2719,
+1062              doi:10.1016/j.clnu.2022.10.009 (2022).
+
+
+
+                                                                                                                                             37
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1063    56        Lin, Y. et al. Lactate Is a Key Mediator That Links Obesity to Insulin Resistance via Modulating
+1064              Cytokine Production From Adipose Tissue. Diabetes 71, 637-652, doi:10.2337/db21-0535 (2022).
+1065    57        Leija, R. G. et al. Enteric and systemic postprandial lactate shuttle phases and dietary carbohydrate
+1066              carbon flow in humans. Nat Metab 6, 670-677, doi:10.1038/s42255-024-00993-1 (2024).
+1067    58        Elshorbagy, A. K., Kozich, V., Smith, A. D. & Refsum, H. Cysteine and obesity: consistency of
+1068              the evidence across epidemiologic, animal and cellular studies. Curr Opin Clin Nutr Metab Care
+1069              15, 49-57, doi:10.1097/MCO.0b013e32834d199f (2012).
+1070    59        Lee, J. et al. Integrated analysis of the microbiota-gut-brain axis in response to sleep deprivation
+1071              and        diet-induced          obesity.        Front         Endocrinol          (Lausanne)           14,       1117259,
+1072              doi:10.3389/fendo.2023.1117259 (2023).
+1073    60        Blaner, W. S. Vitamin A signaling and homeostasis in obesity, diabetes, and metabolic disorders.
+1074              Pharmacol Ther 197, 153-178, doi:10.1016/j.pharmthera.2019.01.006 (2019).
+1075    61        Lin, H. Y. et al. Enhanced amelioration of high-fat diet-induced fatty liver by docosahexaenoic
+1076              acid and lysine supplementations. Biomed Res Int 2014, 310981, doi:10.1155/2014/310981 (2014).
+1077    62        Tarracchini, C. et al. Exploring the vitamin biosynthesis landscape of the human gut microbiota.
+1078              mSystems, e0092924, doi:10.1128/msystems.00929-24 (2024).
+1079    63        Shelton, A. N. et al. Uneven distribution of cobamide biosynthesis and dependence in bacteria
+1080              predicted by comparative genomics. ISME J 13, 789-804, doi:10.1038/s41396-018-0304-9 (2019).
+1081    64        Moreno-Navarrete, J. M. et al. Heme Biosynthetic Pathway is Functionally Linked to Adipogenesis
+1082              via     Mitochondrial         Respiratory        Activity.      Obesity       (Silver     Spring)       25,     1723-1733,
+1083              doi:10.1002/oby.21956 (2017).
+1084    65        Boachie, J., Adaikalakoteswari, A., Samavat, J. & Saravanan, P. Low Vitamin B12 and Lipid
+1085              Metabolism:          Evidence        from       Pre-Clinical        and      Clinical      Studies.       Nutrients       12,
+1086              doi:10.3390/nu12071925 (2020).
+1087    66        Parra, M., Stahl, S. & Hellmann, H. Vitamin B(6) and Its Role in Cell Metabolism and Physiology.
+1088              Cells 7, doi:10.3390/cells7070084 (2018).
+1089    67        Belda, E. et al. Impairment of gut microbial biotin metabolism and host biotin status in severe
+1090              obesity: effect of biotin and prebiotic supplementation on improved metabolism. Gut 71, 2463-
+1091              2480, doi:10.1136/gutjnl-2021-325753 (2022).
+1092    68        Cox, L. M. & Blaser, M. J. Pathways in microbe-induced obesity. Cell Metab 17, 883-894,
+1093              doi:10.1016/j.cmet.2013.05.004 (2013).
+1094    69        Bowers, R. M. et al. Minimum information about a single amplified genome (MISAG) and a
+1095              metagenome-assembled genome (MIMAG) of bacteria and archaea. Nat Biotechnol 35, 725-731,
+1096              doi:10.1038/nbt.3893 (2017).
+
+
+
+                                                                                                                                             38
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1097    70        Parks, D. H., Imelfort, M., Skennerton, C. T., Hugenholtz, P. & Tyson, G. W. CheckM: assessing
+1098              the quality of microbial genomes recovered from isolates, single cells, and metagenomes. Genome
+1099              Res 25, 1043-1055, doi:10.1101/gr.186072.114 (2015).
+1100    71        Chaumeil, P. A., Mussig, A. J., Hugenholtz, P. & Parks, D. H. GTDB-Tk v2: memory friendly
+1101              classification       with     the    genome       taxonomy         database.      Bioinformatics        38,     5315-5316,
+1102              doi:10.1093/bioinformatics/btac672 (2022).
+1103    72        Almeida, A. et al. A unified catalog of 204,938 reference genomes from the human gut microbiome.
+1104              Nat Biotechnol 39, 105-114, doi:10.1038/s41587-020-0603-3 (2021).
+1105    73        Kanehisa, M., Furumichi, M., Sato, Y., Kawashima, M. & Ishiguro-Watanabe, M. KEGG for
+1106              taxonomy-based analysis of pathways and genomes. Nucleic Acids Res 51, D587-D592,
+1107              doi:10.1093/nar/gkac963 (2023).
+1108    74        Galperin, M. Y. et al. COG database update: focus on microbial diversity, model organisms, and
+1109              widespread pathogens. Nucleic Acids Res 49, D274-D281, doi:10.1093/nar/gkaa1018 (2021).
+1110    75        Magnusdottir, S., Ravcheev, D., de Crecy-Lagard, V. & Thiele, I. Systematic genome assessment
+1111              of B-vitamin biosynthesis suggests co-operation among gut microbes. Front Genet 6, 148,
+1112              doi:10.3389/fgene.2015.00148 (2015).
+1113    76        Geng, J. et al. Complete genome and transcriptomes of Streptococcus parasanguinis FW213:
+1114              phylogenic        relations      and     potential     virulence       mechanisms.         PLoS      One      7,    e34769,
+1115              doi:10.1371/journal.pone.0034769 (2012).
+1116    77        Tettelin, H. et al. Complete genome sequence of a virulent isolate of Streptococcus pneumoniae.
+1117              Science 293, 498-506, doi:10.1126/science.1061217 (2001).
+1118    78        Rossi, F. et al. Quantitative analysis of histidine decarboxylase gene (hdcA) transcription and
+1119              histamine production by Streptococcus thermophilus PRI60 under conditions relevant to cheese
+1120              making. Appl Environ Microbiol 77, 2817-2822, doi:10.1128/AEM.02531-10 (2011).
+1121    79        Jain, S. & Jacobson, K. A. Adipocyte purinergic receptors activated by uracil nucleotides as obesity
+1122              and type 2 diabetes targets. Curr Opin Pharmacol 63, 102190, doi:10.1016/j.coph.2022.102190
+1123              (2022).
+1124    80        Bagheri, M. et al. Plasma metabolomic profiling of amino acids and polar lipids in Iranian obese
+1125              adults. Lipids Health Dis 18, 94, doi:10.1186/s12944-019-1037-0 (2019).
+1126    81        Ghazi, A. R. et al. High-sensitivity pattern discovery in large, paired multiomic datasets.
+1127              Bioinformatics 38, i378-i385, doi:10.1093/bioinformatics/btac232 (2022).
+1128    82        Bochtler, M. et al. The Bacteroidetes Q-Rule: Pyroglutamate in Signal Peptidase I Substrates. Front
+1129              Microbiol 9, 230, doi:10.3389/fmicb.2018.00230 (2018).
+
+
+
+
+                                                                                                                                             39
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1130    83        Janem, W. F. et al. Salivary inflammatory markers and microbiome in normoglycemic lean and
+1131              obese children compared to obese children with type 2 diabetes. PLoS One 12, e0172647,
+1132              doi:10.1371/journal.pone.0172647 (2017).
+1133    84        Sohail, M. U., Elrayess, M. A., Al Thani, A. A., Al-Asmakh, M. & Yassine, H. M. Profiling the
+1134              Oral Microbiome and Plasma Biochemistry of Obese Hyperglycemic Subjects in Qatar.
+1135              Microorganisms 7, doi:10.3390/microorganisms7120645 (2019).
+1136    85        Lin, S. W. et al. Beta-diversity metrics of the upper digestive tract microbiome are associated with
+1137              body mass index. Obesity (Silver Spring) 23, 862-869, doi:10.1002/oby.21020 (2015).
+1138    86        Ryu, E. P. et al. Nepali oral microbiomes reflect a gradient of lifestyles from traditional to
+1139              industrialized. Microbiome 12, 228, doi:10.1186/s40168-024-01941-7 (2024).
+1140    87        Koliada, A. et al. Association between body mass index and Firmicutes/Bacteroidetes ratio in an
+1141              adult Ukrainian population. BMC Microbiol 17, 120, doi:10.1186/s12866-017-1027-1 (2017).
+1142    88        Senel, S. An Overview of Physical, Microbiological and Immune Barriers of Oral Mucosa. Int J
+1143              Mol Sci 22, doi:10.3390/ijms22157821 (2021).
+1144    89        Sizova, M. V. et al. Oribacterium parvum sp. nov. and Oribacterium asaccharolyticum sp. nov.,
+1145              obligately anaerobic bacteria from the human oral cavity, and emended description of the genus
+1146              Oribacterium. Int J Syst Evol Microbiol 64, 2642-2649, doi:10.1099/ijs.0.060988-0 (2014).
+1147    90        Li, X. et al. Lactate metabolism in human health and disease. Signal Transduct Target Ther 7, 305,
+1148              doi:10.1038/s41392-022-01151-3 (2022).
+1149    91        Skonieczna-Zydecka, K. et al. Gut Biofactory-Neurocompetent Metabolites within the
+1150              Gastrointestinal Tract. A Scoping Review. Nutrients 12, doi:10.3390/nu12113369 (2020).
+1151    92        Tacconi, E. et al. Microbiota Effect on Trimethylamine N-Oxide Production: From Cancer to
+1152              Fitness-A        Practical       Preventing         Recommendation             and      Therapies.        Nutrients       15,
+1153              doi:10.3390/nu15030563 (2023).
+1154    93        Kimura, K. et al. Histidine augments the suppression of hepatic glucose production by central
+1155              insulin action. Diabetes 62, 2266-2277, doi:10.2337/db12-1701 (2013).
+1156    94        Hasegawa, S. et al. Cysteine, histidine and glycine exhibit anti-inflammatory effects in human
+1157              coronary arterial endothelial cells. Clin Exp Immunol 167, 269-274, doi:10.1111/j.1365-
+1158              2249.2011.04519.x (2012).
+1159    95        Ratliff, J. C., Barber, J. A., Palmese, L. B., Reutenauer, E. L. & Tek, C. Association of prescription
+1160              H1 antihistamine use with obesity: results from the National Health and Nutrition Examination
+1161              Survey. Obesity (Silver Spring) 18, 2398-2400, doi:10.1038/oby.2010.176 (2010).
+
+
+
+
+                                                                                                                                             40
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1162    96        Chen, M. et al. Metabolomics insights into the modulatory effects of long-term compound
+1163              polysaccharide intake in high-fat diet-induced obese rats. Nutr Metab (Lond) 15, 8,
+1164              doi:10.1186/s12986-018-0246-2 (2018).
+1165    97        Kim, E. K. et al. Bacterial Nucleoside Catabolism Controls Quorum Sensing and Commensal-to-
+1166              Pathogen Transition in the Drosophila Gut. Cell Host Microbe 27, 345-357 e346,
+1167              doi:10.1016/j.chom.2020.01.025 (2020).
+1168    98        Montenegro, J. et al. Exploring the Influence of Gut Microbiome on Energy Metabolism in
+1169              Humans. Adv Nutr 14, 840-857, doi:10.1016/j.advnut.2023.03.015 (2023).
+1170    99        Thomas-Valdes, S., Tostes, M., Anunciacao, P. C., da Silva, B. P. & Sant'Ana, H. M. P. Association
+1171              between vitamin deficiency and metabolic disorders related to obesity. Crit Rev Food Sci Nutr 57,
+1172              3332-3343, doi:10.1080/10408398.2015.1117413 (2017).
+1173    100       Sun, Y. et al. Inverse Association Between Serum Vitamin B12 Concentration and Obesity Among
+1174              Adults in the United States. Front Endocrinol (Lausanne) 10, 414, doi:10.3389/fendo.2019.00414
+1175              (2019).
+1176    101       Guetterman, H. M. et al. Vitamin B-12 and the Gastrointestinal Microbiome: A Systematic Review.
+1177              Adv Nutr 13, 530-558, doi:10.1093/advances/nmab123 (2022).
+1178    102       Turnbaugh, P. J. et al. A core gut microbiome in obese and lean twins. Nature 457, 480-484,
+1179              doi:10.1038/nature07540 (2009).
+1180    103       Karlsson, F. H. et al. Gut metagenome in European women with normal, impaired and diabetic
+1181              glucose control. Nature 498, 99-103, doi:10.1038/nature12198 (2013).
+1182    104       Le Chatelier, E. et al. Richness of human gut microbiome correlates with metabolic markers.
+1183              Nature 500, 541-546, doi:10.1038/nature12506 (2013).
+1184    105       Carter, M. M. et al. Ultra-deep sequencing of Hadza hunter-gatherers recovers vanishing gut
+1185              microbes. Cell 186, 3111-3124 e3113, doi:10.1016/j.cell.2023.05.046 (2023).
+1186    106       Olm, M. R. et al. Robust variation in infant gut microbiome assembly across a spectrum of
+1187              lifestyles. Science 376, 1220-1223, doi:10.1126/science.abj2972 (2022).
+1188    107       Blakeley, M., Sobczynska-Malefora, A. & Carpenter, G. The Origins of Salivary Vitamin A,
+1189              Vitamin B(12) and Vitamin D-Binding Proteins. Nutrients 12, doi:10.3390/nu12123838 (2020).
+1190    108       Fan, X., Peters, B. A., Min, D., Ahn, J. & Hayes, R. B. Comparison of the oral microbiome in
+1191              mouthwash and whole saliva samples. PLoS One 13, e0194729, doi:10.1371/journal.pone.0194729
+1192              (2018).
+1193    109       Walters, W. et al. Improved Bacterial 16S rRNA Gene (V4 and V4-5) and Fungal Internal
+1194              Transcribed Spacer Marker Gene Primers for Microbial Community Surveys. mSystems 1,
+1195              doi:10.1128/mSystems.00009-15 (2016).
+
+
+
+                                                                                                                                             41
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1196    110       Jha, A. R. et al. Gut microbiome transition across a lifestyle gradient in Himalaya. PLoS Biol 16,
+1197              e2005396, doi:10.1371/journal.pbio.2005396 (2018).
+1198    111       Callahan, B. J. et al. DADA2: High-resolution sample inference from Illumina amplicon data. Nat
+1199              Methods 13, 581-583, doi:10.1038/nmeth.3869 (2016).
+1200    112       Wang, Q., Garrity, G. M., Tiedje, J. M. & Cole, J. R. Naive Bayesian classifier for rapid assignment
+1201              of rRNA sequences into the new bacterial taxonomy. Appl Environ Microbiol 73, 5261-5267,
+1202              doi:10.1128/AEM.00062-07 (2007).
+1203    113       Wright, E. S. DECIPHER: harnessing local sequence context to improve protein multiple sequence
+1204              alignment. BMC Bioinformatics 16, 322, doi:10.1186/s12859-015-0749-z (2015).
+1205    114       Schliep, K. P. phangorn: phylogenetic analysis in R. Bioinformatics 27, 592-593,
+1206              doi:10.1093/bioinformatics/btq706 (2011).
+1207    115       McMurdie, P. J. & Holmes, S. phyloseq: an R package for reproducible interactive analysis and
+1208              graphics of microbiome census data. PLoS One 8, e61217, doi:10.1371/journal.pone.0061217
+1209              (2013).
+1210    116       Ewels, P., Magnusson, M., Lundin, S. & Kaller, M. MultiQC: summarize analysis results for
+1211              multiple       tools     and     samples       in    a    single     report.     Bioinformatics         32,     3047-3048,
+1212              doi:10.1093/bioinformatics/btw354 (2016).
+1213    117       Uritskiy, G. V., DiRuggiero, J. & Taylor, J. MetaWRAP-a flexible pipeline for genome-resolved
+1214              metagenomic data analysis. Microbiome 6, 158, doi:10.1186/s40168-018-0541-1 (2018).
+1215    118       Beghini, F. et al. Integrating taxonomic, functional, and strain-level profiling of diverse microbial
+1216              communities with bioBakery 3. Elife 10, doi:10.7554/eLife.65088 (2021).
+1217    119       Li, D. et al. MEGAHIT v1.0: A fast and scalable metagenome assembler driven by advanced
+1218              methodologies and community practices. Methods 102, 3-11, doi:10.1016/j.ymeth.2016.02.020
+1219              (2016).
+1220    120       Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. QUAST: quality assessment tool for genome
+1221              assemblies. Bioinformatics 29, 1072-1075, doi:10.1093/bioinformatics/btt086 (2013).
+1222    121       Alneberg, J. et al. Binning metagenomic contigs by coverage and composition. Nat Methods 11,
+1223              1144-1146, doi:10.1038/nmeth.3103 (2014).
+1224    122       Wu, Y. W., Simmons, B. A. & Singer, S. W. MaxBin 2.0: an automated binning algorithm to
+1225              recover genomes from multiple metagenomic datasets. Bioinformatics 32, 605-607,
+1226              doi:10.1093/bioinformatics/btv638 (2016).
+1227    123       Kang, D. D. et al. MetaBAT 2: an adaptive binning algorithm for robust and efficient genome
+1228              reconstruction from metagenome assemblies. PeerJ 7, e7359, doi:10.7717/peerj.7359 (2019).
+
+
+
+
+                                                                                                                                             42
+     bioRxiv preprint doi: https://doi.org/10.1101/2025.06.22.659458; this version posted June 23, 2025. The copyright holder for this preprint
+   (which was not certified by peer review) is the author/funder, who has granted bioRxiv a license to display the preprint in perpetuity. It is made
+                                               available under a CC-BY-NC-ND 4.0 International license.
+
+
+
+
+1229    124       Schwengers, O. et al. Bakta: rapid and standardized annotation of bacterial genomes via alignment-
+1230              free sequence identification. Microb Genom 7, doi:10.1099/mgen.0.000685 (2021).
+1231    125       Jain, C., Rodriguez, R. L., Phillippy, A. M., Konstantinidis, K. T. & Aluru, S. High throughput
+1232              ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. Nat Commun 9, 5114,
+1233              doi:10.1038/s41467-018-07641-9 (2018).
+1234    126       Lee, M. D. GToTree: a user-friendly workflow for phylogenomics. Bioinformatics 35, 4162-4164,
+1235              doi:10.1093/bioinformatics/btz188 (2019).
+1236    127       Price, M. N., Dehal, P. S. & Arkin, A. P. FastTree 2--approximately maximum-likelihood trees for
+1237              large alignments. PLoS One 5, e9490, doi:10.1371/journal.pone.0009490 (2010).
+1238    128       Letunic, I. & Bork, P. Interactive tree of life (iTOL) v3: an online tool for the display and annotation
+1239              of phylogenetic and other trees. Nucleic Acids Res 44, W242-245, doi:10.1093/nar/gkw290 (2016).
+1240    129       Eren, A. M. et al. Community-led, integrated, reproducible multi-omics with anvi'o. Nat Microbiol
+1241              6, 3-6, doi:10.1038/s41564-020-00834-3 (2021).
+1242    130       Sumner, L. W. et al. Proposed minimum reporting standards for chemical analysis Chemical
+1243              Analysis Working Group (CAWG) Metabolomics Standards Initiative (MSI). Metabolomics 3,
+1244              211-221, doi:10.1007/s11306-007-0082-2 (2007).
+1245    131       Pang, Z. et al. MetaboAnalyst 6.0: towards a unified platform for metabolomics data processing,
+1246              analysis and interpretation. Nucleic Acids Res 52, W398-W406, doi:10.1093/nar/gkae253 (2024).
+1247
+
+
+
+
+                                                                                                                                             43
+
