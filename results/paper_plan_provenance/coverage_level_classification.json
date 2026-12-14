@@ -1,0 +1,1451 @@
+[
+ {
+  "paper": "huang2021_mbio",
+  "n": 1,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Raw 16S read preprocessing precedes any abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 2,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Clustering reads into OTUs against a reference database produces the OTU table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 3,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Agglomeration to genus level is a transformation applied to the taxon abundance table, though its product is a new table.",
+  "confident": false
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 4,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Peak integration and metabolite identification from raw spectra precede the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 5,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Pooled QC samples are run-time quality control of the LC-MS measurements.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 6,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Metabolite identification from MS/MS spectra precedes the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 7,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Imputation of missing values is applied to the metabolite peak table (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 8,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Normalisation of peak areas is applied to the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 9,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "salivary cytokines (Luminex)",
+  "reason": "Cytokine concentrations are computed from raw assay readouts, before any table, for a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 10,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PCoA is an ordination of distances derived from the microbiome abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 11,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "PCoA is an ordination of distances derived from the metabolite abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 12,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PERMANOVA is a variance test on distances derived from the microbiome table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 13,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "PERMANOVA is a variance test on distances derived from the metabolome table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 14,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "salivary cytokines (Luminex)",
+  "reason": "PERMANOVA variance test on per-sample cytokine profiles treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 15,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "CLR is a transformation applied to the taxon abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 16,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Differential abundance testing of microbial taxa is a statistic on a table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 17,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Differential abundance testing of metabolites is a statistic on a table.",
+  "confident": true
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 18,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "salivary cytokines (Luminex)",
+  "reason": "Differential abundance testing of per-sample cytokine levels treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 19,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Spearman correlation network across taxa, metabolites and cytokines is computed on abundance tables.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 1,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Demultiplexing of raw metagenome reads precedes any table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 2,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "viromics",
+  "reason": "Trimming of raw viromic reads is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 3,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "viromics",
+  "reason": "Viral genome assembly is assembly on a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 4,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "viromics",
+  "reason": "Taxonomy assignment from reads is pre-table work on a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 5,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Peak detection and alignment from raw LC-MS spectra precede the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 6,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Metabolite identification from spectra precedes the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 7,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Drift normalisation of feature intensities is a normalisation applied to the feature table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 8,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "metaproteomics",
+  "reason": "Peptide identification from mass spectra is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 9,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Demultiplexing and merging of raw 16S reads precedes the OTU table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 10,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Clustering reads into OTUs produces the OTU table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 11,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Taxonomy assignment of OTUs is pre-table work.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 12,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Mapping reads to OTUs produces the taxonomic abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 13,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Sample inclusion by mapped read depth is read quality control, though it could be read as a sample filter on the table.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 14,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Demultiplexing of raw RNA-seq reads is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 15,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome)",
+  "reason": "Exome read alignment and calibration is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 16,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome)",
+  "reason": "Variant calling never yields an abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 17,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome)",
+  "reason": "Variant filtering is pre-table genomic processing.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 18,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host epigenomics (RRBS)",
+  "reason": "RRBS alignment and QC metrics are processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 19,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Demultiplexing and trimming of raw metagenome and metatranscriptome reads precedes the profile tables.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 20,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Removing human reads from raw data is read quality control.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 21,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Taxonomic profiling from reads produces the species abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 22,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Functional profiling from reads produces the gene family abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 23,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Sample inclusion by read depth is read quality control, though it could be read as a sample filter on the table.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 24,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "PCoA is an ordination of distances from species and metabolite profile tables (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 25,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Summing stratified functional profiles per species is a transformation applied to an abundance table, but its product is a new table.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 26,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "metaproteomics",
+  "reason": "Gene family profiles are generated from peptides, a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 27,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Normalisation of species and metabolite profile tables before distance calculation (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 28,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "dietary intake metadata",
+  "reason": "A distance matrix computed from sample metadata.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 29,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Mantel tests on distance matrices derived from profile tables.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 30,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "PERMANOVA variance test on distances from species and metabolite profile tables (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 31,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Per-feature linear mixed model on transformed taxon, gene and metabolite abundances.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 32,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "viromics",
+  "reason": "Differential testing of viral presence/absence is a statistic on a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 33,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Differential expression of host genes is a statistic on a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 34,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Enrichment of host differentially expressed genes is a statistic on a data type the platform does not accept (full text checked to confirm host genes).",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 35,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome and microbiome taxa",
+  "reason": "Correlation between host gene expression and taxa needs the host expression table, a data type the platform does not accept.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 36,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome/SNPs)",
+  "reason": "LD pruning of SNPs is genomic processing that never yields an abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 37,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome/SNPs)",
+  "reason": "Identity-by-descent estimation and genetic PCs are genomic processing.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 38,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genotypes and microbiome taxa",
+  "reason": "Mixed model of taxa on SNP genotypes needs genotype data, a data type the platform does not accept.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 39,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genotypes and dietary metadata",
+  "reason": "Association test on SNP genotypes, a data type the platform does not accept, though it could be read as a regression on sample metadata.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 40,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Density plots of differentially abundant species and metabolite features.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 41,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Dysbiosis score is a score derived from Bray-Curtis distances of the species table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 42,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Metabolomic dysbiosis score from metabolite distances and its concordance with the metagenomic score (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 43,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Dysbiosis classification recomputed from species-table distances with another reference set.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 44,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Maximum-likelihood estimate of dysbiosis durations from a score derived from the species table.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 45,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Logistic regression of the dysbiosis score on a sample covariate.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 46,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Power-law model fitted to Bray-Curtis distances from metagenomic and metabolite tables (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 47,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Shift thresholds from density estimates of Bray-Curtis distances of metagenomic and metabolite profiles.",
+  "confident": true
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 48,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Algorithm that matches samples across measurement types using sample metadata, but it produces a sample set rather than a statistic.",
+  "confident": false
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 49,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Cross-measurement Spearman association testing on residuals of species and metabolite tables.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 1,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host genomics (exome)",
+  "reason": "Variant calling never yields an abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 2,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Alignment of RNA-seq reads is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 3,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Quality filtering and chimera removal of raw 16S reads.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 4,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "OTU picking against a reference database produces the OTU table.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 5,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Masking of human reads and trimming of raw mWGS reads.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 6,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Low-count gene filtering is preprocessing of a data type the platform does not accept, though it could be read as a transformation on a table.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 7,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Cell-type scores derived from RNA-seq expression, a data type the platform does not accept.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 8,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "LC-MS feature processing and filtering produce the metabolite feature table.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 9,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Imputation of missing values in the metabolite feature table.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 10,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "LOESS normalisation of metabolite feature signals.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 11,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Metabolite annotation from spectra precedes the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 12,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "proteomics (SWATH-MS)",
+  "reason": "Spectra scoring and run alignment to a peptide matrix is processing of a data type the platform does not accept.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 13,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "proteomics (SWATH-MS)",
+  "reason": "Batch correction of protein intensities is applied to a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 14,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "Luminex cytokines",
+  "reason": "Cross-batch correction of Luminex cytokine results treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 15,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Log transformation applied to metabolite intensities (and proteins), classed by its metabolite-table part.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 16,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Log transformation of transcript counts is processing of a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 17,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Prevalence filtering is a transformation applied to the taxa and gene abundance tables.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 18,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Arcsine transformation applied to taxa and gene abundance tables.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 19,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Dispersion statistic per analyte across omics tables including taxa and metabolites (quote too short; full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 20,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Variance decomposition of analyte levels by a mixed model across omics including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 21,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Variance explained by fixed factors for analytes across omics tables (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 22,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Ordination of distances between samples from omics tables including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 23,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Score derived from between-sample distances of omics profiles (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 24,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Repeated-measures correlation of analytes with time across omics including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 25,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Partial correlation of analytes with SSPG across omics including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 26,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Association of analytes with insulin-resistance status across omics including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 27,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "AUC test for differential analytes during stress events on metabolome and microbiome tables among others (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 28,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Linear regression with time as a benchmark on omics analytes; full text does not list the data types fully.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 29,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Paired t-test per event category on omics tables including metabolome and microbiome (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 30,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Size-factor normalisation of transcript counts is processing of a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 31,
+  "level": "before a table",
+  "data": "other",
+  "data_other": "host transcriptome (RNA-seq)",
+  "reason": "Differential expression testing of transcripts is a statistic on a data type the platform does not accept, so classed as before a table.",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 32,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Pathway enrichment of differentially abundant molecules including metabolites, classed by its metabolite part (full text checked).",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 33,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Clustering of temporal profiles of analytes from omics tables including taxa and metabolites.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 34,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Transformations applied to omics tables including microbiome and metabolome before classification (quote covers transcriptome only; full text checked).",
+  "confident": false
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 35,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "L1-regularised logistic regression and SVM classifiers on omics tables including microbiome and metabolome.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 36,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Within-individual correlation network across omics analytes including microbiome and host metabolome.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 37,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Between-individual partial correlation network across omics analytes including microbiome and host metabolome.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 38,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Correlation network between microbial taxa and host molecules including metabolites.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 39,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "SparCC correlation network on microbial taxon abundances.",
+  "confident": true
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 40,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Personal outlier detection on analyte values across omics tables including taxa and metabolites (full text checked).",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 1,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Quality assessment of raw reads.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 2,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "DADA2 denoising of raw reads produces the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 3,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Taxonomic assignment of ASVs is pre-table work.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 4,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Alignment and tree building of ASV sequences is sequence-level work that never yields an abundance table; the rule does not name it.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 5,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Low-prevalence ASV filtering is a transformation applied to the ASV table, though it could be read as part of building the final table.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 6,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "clinical and oral-health metadata",
+  "reason": "Regression screening of sample covariates.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 7,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "sample metadata",
+  "reason": "Cohort matching on sample metadata.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 8,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "blood and urine biomarkers",
+  "reason": "PCA of per-sample blood and urine biomarkers treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 9,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "blood and urine biomarkers",
+  "reason": "Regression-out of sex from the biomarker table treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 10,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "blood and urine biomarkers",
+  "reason": "EnvFit association of metadata with the biomarker data treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 11,
+  "level": "on a table",
+  "data": "other",
+  "data_other": "blood and urine biomarkers",
+  "reason": "Random forest classifier on per-sample blood and urine biomarkers treated as sample metadata; the rule does not say whether host marker panels count.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 12,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Demultiplexing of raw reads.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 13,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Trimming and quality control of raw reads.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 14,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Host read removal is read quality control.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 15,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Taxonomic profiling from reads produces the species abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 16,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Functional profiling from reads produces the gene family abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 17,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "De novo assembly and assembly quality check never yield an abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 18,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Genome binning and MAG refinement never yield an abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 19,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "MAG quality assessment is genome-level work.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 20,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Taxonomic classification of MAGs is genome-level annotation.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 21,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Gene prediction and annotation of MAGs is genome-level work.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 22,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "MAG dereplication is genome-level clustering.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 23,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Phylogenomic tree of MAGs is genome-level work.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 24,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Curation and categorisation of MAG gene annotations.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 25,
+  "level": "before a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Pangenomics of MAGs is genome-level annotation, not a sample abundance table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 26,
+  "level": "before a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Peak picking, alignment and annotation from raw LC-MS spectra precede the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 27,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Rarefied richness and Shannon diversity are statistics of the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 28,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Group test on richness scores derived from the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 29,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Mixed model of Shannon diversity scores derived from the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 30,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Random forest classifier on ASV abundances.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 31,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PCoA of UniFrac distances derived from the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 32,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PCoA of distances derived from the ASV table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 33,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Bray-Curtis distances from transformed ASV counts, then ordination.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 34,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PCoA of Bray-Curtis distances from species-level relative abundances.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 35,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PERMANOVA and EnvFit on microbial community distances.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 36,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "EnvFit of covariates on the microbial ordination.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 37,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Mixed model of ordination axes derived from the microbial table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 38,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "PERMANOVA and EnvFit on weighted UniFrac distances of the microbial table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 39,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Reduced-model association analysis on weighted UniFrac distances.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 40,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Differential abundance of ASVs, species, pathways and enzymes on tables.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 41,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Batch correction applied to the LC-MS peak table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 42,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Total sum normalisation applied to the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 43,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Log transformation applied to the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 44,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "PCA of metabolite abundances.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 45,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "PLS-DA is a classification model on the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 46,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "OPLS-DA is a classification model on the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 47,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Differential metabolite selection by model statistics and t-test on the metabolite table.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 48,
+  "level": "on a table",
+  "data": "metabolome",
+  "data_other": "",
+  "reason": "Enrichment test of metabolite sets.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 49,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Procrustes comparison of ordinations from microbial pathway and metabolite tables.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 50,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Pairwise Spearman correlations among species, pathway, metabolite and clinical tables.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 51,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Hierarchical clustering of the correlation matrix from species, pathway and metabolite tables.",
+  "confident": true
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 52,
+  "level": "on a table",
+  "data": "microbiome",
+  "data_other": "",
+  "reason": "Hypergeometric enrichment test on clusters of microbiome and clinical features; whether metabolites are also covered is unclear.",
+  "confident": false
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 53,
+  "level": "on a table",
+  "data": "both",
+  "data_other": "",
+  "reason": "Network metrics computed on the correlation matrix from multi-omics tables.",
+  "confident": true
+ }
+]
