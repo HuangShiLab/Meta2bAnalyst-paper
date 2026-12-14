@@ -1,0 +1,913 @@
+{
+ "_meta": "Held-out set F, base (planner.py sha256 prefix 30454f79). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "30454f79",
+ "n_items": 91,
+ "n_failures": 45,
+ "class_counts": {
+  "missed_refusal: default pipeline returned": 8,
+  "missed_refusal: unrelated plan returned": 14,
+  "missed_refusal: scaffolding-only plan": 3,
+  "false refusal": 2,
+  "over-planning (extra modules)": 11,
+  "under-planning (modules missing)": 3,
+  "wrong module set (missing and extra)": 4
+ },
+ "items": [
+  {
+   "id": "HF01",
+   "lang": "en",
+   "query": "Demultiplex the raw sequencing reads, trim off the barcodes and primers, and merge the paired-end reads to generate raw tags.",
+   "reference": [],
+   "planned": [
+    "paired_differential_test"
+   ],
+   "missing": [],
+   "extra": [
+    "paired_differential_test"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF02",
+   "lang": "zh",
+   "query": "对 raw tags 进行严格的质量过滤，得到用于下游分析的 clean tags。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF08",
+   "lang": "zh",
+   "query": "基于标准化后的数据，分析微生物群落的 α 多样性。",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [],
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HF13",
+   "lang": "en",
+   "query": "Use permutational multivariate analysis of variance (PERMANOVA) based on Bray-Curtis distances to evaluate differences in microbial community composition between groups.",
+   "reference": [
+    "permanova"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF18",
+   "lang": "zh",
+   "query": "用 t 检验找出两组间差异显著的物种（P < 0.05）。",
+   "reference": [
+    "aldex2"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [
+    "aldex2"
+   ],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HF19",
+   "lang": "en",
+   "query": "Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation.",
+   "reference": [
+    "heatmap",
+    "normalization"
+   ],
+   "planned": [
+    "heatmap"
+   ],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HF20",
+   "lang": "zh",
+   "query": "进行 SIMPER（相似性百分比）分析，量化各个物种对两组间观察到的差异的贡献。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF21",
+   "lang": "en",
+   "query": "Perform LEfSe (linear discriminant analysis effect size) analysis to identify biomarkers with statistically significant differences between groups, using an LDA score filtering threshold of 4.0.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF22",
+   "lang": "zh",
+   "query": "进行 Metastats 分析：在各分类水平上对两组间做置换检验得到 P 值，再用 Benjamini-Hochberg 错误发现率（FDR）方法校正 P 值得到 q 值。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF29",
+   "lang": "en",
+   "query": "In the univariate analysis, calculate the fold change (FC) of each metabolite between the two groups and test the statistical significance of each metabolite with t-tests (P < 0.05).",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF30",
+   "lang": "zh",
+   "query": "绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。",
+   "reference": [
+    "metabolome_marker",
+    "volcano"
+   ],
+   "planned": [
+    "volcano"
+   ],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HF31",
+   "lang": "en",
+   "query": "Conduct Pearson correlation analysis among the different metabolites, assess the statistical significance, and visualize the correlation maps.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF32",
+   "lang": "zh",
+   "query": "用气泡图（bubble plot）展示代谢物分析结果。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF34",
+   "lang": "zh",
+   "query": "分析差异代谢物与门和属水平 top 10 微生物丰度之间的相关性：计算 Spearman 秩相关系数及对应的 P 值，并用 BH 方法进行多重比较校正得到 FDR 值。",
+   "reference": [
+    "cross_correlation"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [
+    "cross_correlation"
+   ],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HF35",
+   "lang": "en",
+   "query": "Visualize the correlations among differential metabolites with the corrplot package.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF36",
+   "lang": "zh",
+   "query": "用 Cytoscape 绘制显著相关的微生物与差异代谢物之间的网络图。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker",
+    "network_sparcc"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker",
+    "network_sparcc"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF37",
+   "lang": "zh",
+   "query": "分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。",
+   "reference": [],
+   "planned": [
+    "batch_correction",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "batch_correction",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF40",
+   "lang": "en",
+   "query": "Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median.",
+   "reference": [],
+   "planned": [
+    "outlier_detection"
+   ],
+   "missing": [],
+   "extra": [
+    "outlier_detection"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF41",
+   "lang": "zh",
+   "query": "对代谢物数值做 log 转换（自然对数）。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HF42",
+   "lang": "en",
+   "query": "Use linear regression models to adjust the metabolite values for spectrometer-related effects, and extract the residuals for downstream analyses.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF47",
+   "lang": "zh",
+   "query": "用 Cox 回归模型评估每个代谢物与结局的关联，并用错误发现率（FDR）方法进行多重比较校正。",
+   "reference": [],
+   "planned": [
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF48",
+   "lang": "en",
+   "query": "Impute the missing values in the MetaPsoAI development dataset with predictive mean matching.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HF50",
+   "lang": "en",
+   "query": "In the UK Biobank, fit Cox proportional-hazards models separately in the psoriasis and non-psoriasis groups for each endpoint, reporting hazard ratios (HRs) and 95% CIs for the top versus bottom exposure category and per-SD increase; the multivariable models adjust for age, sex, ever-smoking, BMI, systolic blood pressure, antihypertensive therapy, lipid-lowering therapy, type 2 diabetes and psoriasis medications.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HF53",
+   "lang": "en",
+   "query": "To reduce sequencing depth effects on diversity analyses, normalize the sequence counts to 6000 per sample.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "normalization",
+    "rarefaction"
+   ],
+   "missing": [],
+   "extra": [
+    "rarefaction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF54",
+   "lang": "zh",
+   "query": "用 Naive Bayes 分类器结合 Silva 16S rRNA 基因数据库，对 ASV 进行物种分类分析。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF55",
+   "lang": "en",
+   "query": "Calculate alpha diversity indices (Ace, Chao, Shannon) of the gut microbiota.",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF56",
+   "lang": "zh",
+   "query": "用 Wilcoxon 秩和检验识别两组间差异丰度的肠道微生物，并用 Benjamini-Hochberg 方法校正多重检验。",
+   "reference": [
+    "microbiome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "microbiome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HF59",
+   "lang": "en",
+   "query": "Compare differentially abundant species using the Wilcoxon signed-rank test.",
+   "reference": [
+    "paired_differential_test"
+   ],
+   "planned": [
+    "songbird"
+   ],
+   "missing": [
+    "paired_differential_test"
+   ],
+   "extra": [
+    "songbird"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HF62",
+   "lang": "zh",
+   "query": "对预处理后的数据矩阵做 OPLS-DA（正交偏最小二乘判别分析），并通过七折交叉验证评价模型稳定性。",
+   "reference": [
+    "opls_da"
+   ],
+   "planned": [
+    "diablo",
+    "icc_stability",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "diablo",
+    "icc_stability"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF63",
+   "lang": "en",
+   "query": "Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and statistical difference tests between the two groups (Student's t-test for normally distributed data, the Wilcoxon rank-sum test otherwise), with Benjamini-Hochberg correction; metabolites with VIP > 1 and adjusted p < 0.05 are defined as significantly differential.",
+   "reference": [],
+   "planned": [
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "opls_da"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF64",
+   "lang": "zh",
+   "query": "对差异表达代谢物进行 KEGG 通路注释并进行通路富集分析，找出与实验处理最相关的生物学通路。",
+   "reference": [
+    "pathway_kegg"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF66",
+   "lang": "zh",
+   "query": "进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。",
+   "reference": [],
+   "planned": [
+    "cross_correlation"
+   ],
+   "missing": [],
+   "extra": [
+    "cross_correlation"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF67",
+   "lang": "en",
+   "query": "Build a random forest model to identify potential biomarkers in gut microbiota and plasma metabolites that distinguish the HIV-MASLD group from the HIV group.",
+   "reference": [
+    "random_forest"
+   ],
+   "planned": [
+    "microbiome_marker"
+   ],
+   "missing": [
+    "random_forest"
+   ],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HF70",
+   "lang": "zh",
+   "query": "将各模型的 AUC 值按相同的随机种子配对，用配对 Wilcoxon 符号秩检验进行比较。",
+   "reference": [],
+   "planned": [
+    "paired_differential_test"
+   ],
+   "missing": [],
+   "extra": [
+    "paired_differential_test"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF71",
+   "lang": "zh",
+   "query": "用 DADA2 处理原始数据，得到唯一的微生物操作分类单元（OTU）。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF73",
+   "lang": "zh",
+   "query": "将 OTU 丰度归一化到每个样本的最低测序深度。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "normalization",
+    "rarefaction"
+   ],
+   "missing": [],
+   "extra": [
+    "rarefaction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF77",
+   "lang": "zh",
+   "query": "三组之间的比较用单因素方差分析（one-way ANOVA），随后用 Tukey 或 Sidak 法进行多重比较检验。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF78",
+   "lang": "en",
+   "query": "Perform a PERMANOVA test on the Bray-Curtis dissimilarity metrics.",
+   "reference": [
+    "permanova"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF80",
+   "lang": "en",
+   "query": "Normalize the microbial relative abundance from the metagenome analysis by log transformation.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HF82",
+   "lang": "en",
+   "query": "Process the full-scan and data-dependent MS2 metabolic profile data with Compound Discoverer for comprehensive component extraction.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HF84",
+   "lang": "en",
+   "query": "Annotate the chemical identification results of metabolites and lipids with the classification criteria proposed by the Lipidomics Standardization Initiative.",
+   "reference": [],
+   "planned": [
+    "metabolite_class_enrichment"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolite_class_enrichment"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF88",
+   "lang": "en",
+   "query": "Conduct orthogonal partial least square discriminant analysis (OPLS-DA) on the metabolomic data.",
+   "reference": [
+    "opls_da"
+   ],
+   "planned": [
+    "diablo",
+    "o2pls",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "diablo",
+    "o2pls"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF89",
+   "lang": "zh",
+   "query": "对代谢组数据进行单变量分析：独立样本 t 检验，并用 Benjamini-Hochberg 方法进行错误发现率（FDR）校正。",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HF90",
+   "lang": "en",
+   "query": "Perform ChemRICH chemical enrichment analysis.",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HF91",
+   "lang": "zh",
+   "query": "对差异代谢物进行代谢通路分析（metabolic pathway analysis）。",
+   "reference": [
+    "pathway_kegg"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  }
+ ]
+}

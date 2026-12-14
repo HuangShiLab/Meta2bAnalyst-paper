@@ -38,7 +38,7 @@ def main() -> None:
         "catalogue_sha256": hashlib.sha256(CATALOGUE.read_bytes()).hexdigest(),
         "sets": {},
     }
-    for s in "abcde":
+    for s in "abcdef" if (PB / "heldout_f_items.json").exists() else "abcde":
         d = json.loads((PB / f"heldout_{s}_items.json").read_text())
         requests = []
         for it in d["items"]:

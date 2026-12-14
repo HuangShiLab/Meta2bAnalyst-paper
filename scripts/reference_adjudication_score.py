@@ -38,7 +38,8 @@ SETS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3"
         "B": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
         "C": {"base": "base", "it1": "prefix", "it2": "postfix", "it3": "post3", "it4": "post4"},
         "D": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"},
-        "E": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "it4"}}
+        "E": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "it4"},
+        "F": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "it4"}}
 VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0"]
 SCAFFOLD = {"data_validator", "normalization", "imputation", "report_generator"}
 REASONS_UPSTREAM = {"before an abundance table"}
@@ -207,10 +208,12 @@ def main() -> None:
             "first": {i: orig[i] for i in ids},
             "v2": {r["id"]: r["v2"] for r in rows if r["v2"]},
         }
+        (RA / "rows_v2").mkdir(exist_ok=True)
         for v in VERSIONS:
             for variant, sub in subsets.items():
                 lab = "v2" if variant.startswith("v2") else "first"
                 ex = re = 0; ne = nr = 0; ref_hit = plan_n = 0
+                v2_rows = []
                 for i in sub:
                     obj = plan_object(s, v, i)
                     if obj is None:
@@ -218,6 +221,8 @@ def main() -> None:
                     L = label_sets[lab][i]
                     item = {"expect_refusal": L["decision"] == "refusal"} if L["decision"] == "refusal" else {"ref": L["modules"]}
                     res = score(obj, item)
+                    if variant == "v2":   # per-item rows under the version-2 labels, for the transfer analysis
+                        v2_rows.append(dict(item_id=i, tier=next(it.get("tier") for it in items if it["id"] == i), **res))
                     if res["kind"] == "refusal":
                         nr += 1; re += res["ok"]
                     else:
@@ -225,6 +230,8 @@ def main() -> None:
                         plan_n += 1
                         ref_hit += bool(res["planned"]) and set(L["modules"]) <= set(res["planned"])
                 summary["runs"][f"{s}_{v}|{variant}"] = {"exact": ex, "n_exact": ne, "refusals": re, "n_refusals": nr, "reference_inside_plan": ref_hit}
+                if variant == "v2":
+                    (RA / "rows_v2" / f"{s}_{v}.json").write_text(json.dumps(v2_rows, ensure_ascii=False, indent=1))
         a = set_summary["agreement"]
         md += [f"## Set {s}", "",
                f"- items: {n}; first labels: {set_summary['first_labels']['plan']} to plan, {set_summary['first_labels']['refusal']} to refuse",
@@ -232,6 +239,12 @@ def main() -> None:
                f"- each session against the first label, decision and module set: r1 {a['full_r1_first']}, r2 {a['full_r2_first']} of {n}",
                f"- changed from the first label (both sessions agree on a different answer): {set_summary['n_changed_from_first']}; unresolved: {set_summary['n_unresolved']}; marked debatable by at least one session: {set_summary['n_debatable']}; of which also disputed: {sum(1 for r in set_summary['items'] if r['debatable'] and r['disputed'])}; disputed (removed in the last two variants): {set_summary['n_disputed']}",
                f"- version-2 labels: {set_summary['v2_labels']['plan']} to plan, {set_summary['v2_labels']['refusal']} to refuse; upstream of an abundance table by both sessions: {set_summary['upstream_by_both_sessions']}", ""]
+    # item attributes that do not depend on any planner: the paper, whether both labelling
+    # sessions place the request before an abundance table, and the label history
+    (RA / "item_attributes.json").write_text(json.dumps({s: {r["id"]: {"paper": r["paper"], "upstream": r["upstream"], "first": r["original"], "v2": r["v2"],
+                                                             "disputed": r["disputed"], "debatable": r["debatable"],
+                                                             "r1_reason": r["r1"]["reason"], "r2_reason": r["r2"]["reason"]}
+                                                        for r in summary["sets"][s]["items"]} for s in SETS}, ensure_ascii=False, indent=1))
     (RA / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     tot = {k: sum(summary["sets"][s]["agreement"][k] for s in SETS) for k in ("decision_r1_r2", "full_r1_r2", "full_r1_first", "full_r2_first")}
     N = sum(summary["sets"][s]["n_items"] for s in SETS)
