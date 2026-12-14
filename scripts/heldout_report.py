@@ -126,8 +126,42 @@ def main() -> None:
                        "description": f"{f['description']['pass']}/{f['description']['n']}",
                        "unrequested_plans_among_failed": f"{sum(1 for r in fails if r['planned'])}/{len(fails)}"}
 
+    # ── pooled over the cells that are blind / in-distribution for a version ─
+    pooled: dict = {}
+    for key, label, _ in VERSIONS:
+        for rel in ("blind", "in-distribution"):
+            e = n = r = m = 0
+            sets_ = []
+            for name, (_, _, runs) in SETS.items():
+                if key in runs and runs[key][1] == (rel == "blind"):
+                    agg = load(PB / f"heldout_{name}_{runs[key][0]}_aggregate.json")
+                    if agg:
+                        e += agg["exact_items"]; n += agg["n_module_items"]
+                        r += agg["refusals_correct"]; m += agg["refusals_total"]
+                        sets_.append(name)
+            if n:
+                pooled.setdefault(key, {})[rel] = {
+                    "sets": "".join(sets_), "exact": f"{e}/{n}", "exact_pct": round(100 * e / n, 1),
+                    "refusals": f"{r}/{m}", "refusals_pct": round(100 * r / m, 1)}
+
+    # ── rule mode against production mode on every measured item ──────────
+    agree = total = 0
+    for name, (_, _, runs) in SETS.items():
+        for key, (tag, _) in runs.items():
+            rule, prod = load(PB / f"heldout_{name}_{tag}_rule.json"), load(PB / f"heldout_{name}_{tag}_production.json")
+            if not rule or not prod:
+                continue
+            by_id = {x["item_id"]: x for x in prod}
+            for x in rule:
+                total += 1
+                y = by_id.get(x["item_id"])
+                agree += bool(y) and (x.get("planned"), x.get("got_refusal"), x.get("ok")) == (
+                    y.get("planned"), y.get("got_refusal"), y.get("ok"))
+
     (PB / "heldout_comparison.json").write_text(
-        json.dumps({"rows": rows, "planner_registry_parity": parity}, ensure_ascii=False, indent=1))
+        json.dumps({"rows": rows, "pooled": pooled,
+                    "rule_production_agreement": {"agree": agree, "total": total},
+                    "planner_registry_parity": parity}, ensure_ascii=False, indent=1))
 
     # ── wide table ──────────────────────────────────────────────────────
     head = ["| Set | Items | Language | Sources |"]
@@ -149,6 +183,16 @@ def main() -> None:
     md += ["", "† in-distribution: the set had been used to repair the planner before this version "
            "was frozen. Unmarked cells are blind: the version was frozen before the set's first run. "
            "The development benchmark has no pre-fix column: it is the set the planner was tuned on."]
+    if pooled:
+        md += ["", "| Planner version | Blind sets | Blind: exact | Blind: refusals | In-distribution sets | "
+               "In-distribution: exact | In-distribution: refusals |", "|---|---|---|---|---|---|---|"]
+        for key, label, _ in VERSIONS:
+            b, i = pooled.get(key, {}).get("blind"), pooled.get(key, {}).get("in-distribution")
+            md.append(f"| {label} | {b['sets'] if b else '–'} | {b['exact'] if b else '–'} | "
+                      f"{b['refusals'] if b else '–'} | {i['sets'] if i else '–'} | {i['exact'] if i else '–'} | "
+                      f"{i['refusals'] if i else '–'} |")
+        md += ["", f"Rule mode and production mode (LLM endpoint disabled) agree on {agree} of {total} "
+               "set × version × item results."]
     if parity:
         md += ["", "| Planner–registry parity probes | All probes | Module names, English | "
                "Module names, Chinese | Registry-description terms | Unrequested plans among failed probes |",

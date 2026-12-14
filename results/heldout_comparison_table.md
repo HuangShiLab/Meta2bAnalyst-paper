@@ -9,6 +9,16 @@
 
 † in-distribution: the set had been used to repair the planner before this version was frozen. Unmarked cells are blind: the version was frozen before the set's first run. The development benchmark has no pre-fix column: it is the set the planner was tuned on.
 
+| Planner version | Blind sets | Blind: exact | Blind: refusals | In-distribution sets | In-distribution: exact | In-distribution: refusals |
+|---|---|---|---|---|---|---|
+| Baseline | ABCDE | 47/103 | 106/187 | – | – | – |
+| Iteration 1 | BCDE | 35/85 | 112/182 | A | 15/18 | 5/5 |
+| Iteration 2 | CDE | 22/45 | 96/136 | AB | 45/58 | 46/51 |
+| Iteration 3 | DE | 15/33 | 81/113 | ABC | 56/70 | 70/74 |
+| Iteration 4 | E | 5/15 | 46/55 | ABCD | 75/88 | 117/132 |
+
+Rule mode and production mode (LLM endpoint disabled) agree on 1450 of 1450 set × version × item results.
+
 | Planner–registry parity probes | All probes | Module names, English | Module names, Chinese | Registry-description terms | Unrequested plans among failed probes |
 |---|---|---|---|---|---|
 | Baseline | 165/204 | 64/65 | 59/65 | 42/74 | 35/39 |
