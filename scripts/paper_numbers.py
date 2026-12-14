@@ -1,14 +1,18 @@
 """Every number the manuscript quotes, computed from the frozen files.
 
-Prints a readable sheet and writes results/paper_numbers.json. The text of
-the manuscript is written from this sheet, and scripts/check_claims.py
-verifies that every quoted figure still matches it.
+Writes results/paper_numbers.json. The manuscript source carries each number as
+a placeholder {{N:path}} and scripts/build_manuscript.py substitutes it, so a
+quoted figure cannot drift from the evidence; scripts/check_claims.py re-derives
+the placeholders' values and accounts for every numeral typed by hand.
 
-Usage:  python3 scripts/paper_numbers.py
+Usage:  python3 scripts/paper_numbers.py      (after heldout_timeline.py, heldout_transfer_analysis.py,
+                                                   build_supplementary.py, session_ledger.py)
 """
 from __future__ import annotations
 
+import datetime
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -16,155 +20,358 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 PB = RES / "planner_benchmark"
 RA = PB / "reference_adjudication"
-VERSIONS = ["base", "it1", "it2", "it3", "it4"]
-PLANNERS = VERSIONS + ["llmv0"]
-NAME = {"base": "baseline", "it1": "iter1", "it2": "iter2", "it3": "iter3", "it4": "iter4 (shipped)", "llmv0": "LM"}
+PP = RES / "paper_plan_provenance"
+RULE = ["base", "it1", "it2", "it3", "it4"]
+LM = ["llmv0", "llmv1"]
+PREV = {"it1": "base", "it2": "it1", "it3": "it2", "it4": "it3", "llmv1": "llmv0"}
+SRC = {"it1": "A", "it2": "B", "it3": "C", "it4": "D", "llmv1": "F"}
 
 
 def load(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def frac(k: int, n: int) -> float:
+    return round(100 * k / n, 1) if n else 0.0
+
+
 def main() -> None:
-    out = {}
     t = load(PB / "transfer_analysis.json")
-    ra = load(RA / "summary.json")
     tl = load(PB / "blinding_timeline.json")
+    ra = load(RA / "summary.json")
+    attrs = load(RA / "item_attributes.json")
+    led = load(RES / "session_ledger.json")
+    val = load(RES / "heldout_validation.json") or {}
     sets = sorted({k.split("|")[0] for k in t["cells"]["first"]})
-    assert set(sets) <= set(tl["sets"]), "run scripts/heldout_timeline.py first"
+    planners = [v for v in RULE + LM if any(f"{s}|{v}" in t["cells"]["first"] for s in sets)]
+    lm_present = [v for v in LM if v in planners]
+    items = {s: load(PB / f"heldout_{s.lower()}_items.json") for s in sets}
+    lookup = {s: {it["id"]: it for it in items[s]["items"]} for s in sets}
     tag = {(c["set"], c["version"]): c["tag"] for c in tl["cells"]}
-    items = {s: load(PB / f"heldout_{s.lower()}_items.json")["items"] for s in sets}
-    lookup = {s: {it["id"]: it for it in items[s]} for s in sets}
-    papers = {s: items[s][0].get("papers") or [] for s in sets}
-    paper_of = {s: {it["id"]: (it.get("paper") or (it.get("provenance") or {}).get("source") or "single") for it in items[s]} for s in sets}
-    print("=" * 100, "\nSETS")
+    paper_of = {s: {it["id"]: (it.get("paper") or (it.get("provenance") or {}).get("source") or "single") for it in items[s]["items"]} for s in sets}
+    N: dict = {}
+
+    # ── request sets ──────────────────────────────────────────────────────
     comp = {}
     for s in sets:
         c = Counter()
-        for it in items[s]:
+        for it in items[s]["items"]:
             ctx = it["ctx"]
             files = "+".join(sorted(f.split("_")[0] for f in ctx["files"] if "metadata" not in f))
-            c[ctx.get("available_data") or ("two-omics" if files == "metabolome+microbiome" else ("microbiome" if files == "microbiome" else ("metabolome" if files == "metabolome" else "empty")))] += 1
-        comp[s] = {"items": len(items[s]), "plan": sum(1 for i in items[s] if i.get("ref")), "refusal": sum(1 for i in items[s] if i.get("expect_refusal")),
-                   "lang": dict(Counter(i.get("lang") for i in items[s])), "sessions": dict(c), "papers": len(set(paper_of[s].values())),
-                   "tier": dict(Counter(i.get("tier") for i in items[s]))}
-        print(s, comp[s])
-    tot = {"items": sum(c["items"] for c in comp.values()), "plan": sum(c["plan"] for c in comp.values()), "refusal": sum(c["refusal"] for c in comp.values()),
-           "papers": sum(c["papers"] for c in comp.values()), "en": sum(c["lang"].get("en", 0) for c in comp.values()), "zh": sum(c["lang"].get("zh", 0) for c in comp.values())}
+            c[ctx.get("available_data") or ("two-omics" if files == "metabolome+microbiome" else files or "empty")] += 1
+        comp[s] = {"items": len(items[s]["items"]), "sources": len(set(paper_of[s].values())),
+                   "plan": sum(1 for i in items[s]["items"] if i.get("ref")), "refusal": sum(1 for i in items[s]["items"] if i.get("expect_refusal")),
+                   "en": sum(1 for i in items[s]["items"] if i.get("lang") == "en"), "zh": sum(1 for i in items[s]["items"] if i.get("lang") == "zh"),
+                   "sessions": dict(c), "upstream": sum(1 for i in items[s]["items"] if attrs.get(s, {}).get(i["id"], {}).get("upstream"))}
     sess = Counter()
     for c in comp.values():
         sess.update(c["sessions"])
-    print("TOTAL", tot, "sessions", dict(sess))
-    out["sets"] = {"per_set": comp, "total": tot, "sessions": dict(sess)}
+    reviews = 1 if "A" in comp else 0
+    N["sets"] = {"n": len(sets), "letters": ", ".join(sets), "items": sum(c["items"] for c in comp.values()),
+                 "sources": sum(c["sources"] for c in comp.values()), "research_papers": sum(c["sources"] for c in comp.values()) - reviews, "reviews": reviews,
+                 "plan": sum(c["plan"] for c in comp.values()), "refusal": sum(c["refusal"] for c in comp.values()),
+                 "en": sum(c["en"] for c in comp.values()), "zh": sum(c["zh"] for c in comp.values()),
+                 "microbiome_only": sess.get("microbiome_only", 0), "two_omics": sess.get("two-omics", 0),
+                 "metabolome_only": sess.get("metabolome_only", 0), "empty": sess.get("empty", 0),
+                 "isolated_n": sum(1 for s in sets if s != "A"), "isolated_items": sum(c["items"] for s, c in comp.items() if s != "A"),
+                 "prescribed_n": sum(1 for s in sets if s in ("F", "G", "H")), "prescribed_items": sum(c["items"] for s, c in comp.items() if s in ("F", "G", "H")),
+                 "min_sources": min(c["sources"] for c in comp.values()), "max_sources": max(c["sources"] for c in comp.values()),
+                 "per_set": comp, "upstream": sum(c["upstream"] for c in comp.values())}
 
-    print("=" * 100, "\nCELLS (first labels): exact/n ; refusals/n [Wilson]")
+    # ── cells, status ─────────────────────────────────────────────────────
+    N["cells"] = {s: {v: {"exact": t["cells"]["first"][f"{s}|{v}"]["exact"], "n_plan": t["cells"]["first"][f"{s}|{v}"]["n_plan"],
+                          "refusals": t["cells"]["first"][f"{s}|{v}"]["refusals"], "n_refusal": t["cells"]["first"][f"{s}|{v}"]["n_refusal"],
+                          "status": t["status"][f"{s}|{v}"]} for v in planners if f"{s}|{v}" in t["cells"]["first"]} for s in sets}
+    cells_tl = tl["cells"]
+    N["blinding"] = {"cells": len(cells_tl), "blind": sum(1 for c in cells_tl if c["status"] == "blind"),
+                     "qualified": sum(1 for c in cells_tl if c["status"].startswith("blind,")), "not_blind": sum(1 for c in cells_tl if c["status"] == "in-distribution"),
+                     "repair_source": sum(1 for c in cells_tl if c["status"] == "repair source"), "partly_exposed": sum(1 for c in cells_tl if c["partly_exposed"])}
+    every = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in RULE)]
+    every_lm = [s for s in every if all(t["status"].get(f"{s}|{v}") == "blind" for v in lm_present)]
+    rows_of = {}
     for s in sets:
-        print(s, " | ".join(f"{v}: {t['cells']['first'][f'{s}|{v}']['exact']}/{t['cells']['first'][f'{s}|{v}']['n_plan']}; "
-                              f"{t['cells']['first'][f'{s}|{v}']['refusals']}/{t['cells']['first'][f'{s}|{v}']['n_refusal']} {t['status'][f'{s}|{v}']}" for v in PLANNERS if f"{s}|{v}" in t["cells"]["first"]))
-    out["cells_first"] = t["cells"]["first"]
-    out["cells_v2"] = t["cells"].get("v2", {})
+        for v in planners:
+            f = PB / (f"heldout_{s}_{tag[(s, v)]}_rule.json" if v in RULE else f"heldout_{s}_{v}_rule.json")
+            if f.exists():
+                rows_of[(s, v)] = {x["item_id"]: x for x in json.loads(f.read_text())}
 
-    print("=" * 100, "\nITERATIONS on their repair source")
-    for k, e in t["transfer"]["first"].items():
-        src = e["sets"][e["repair_source"]]
-        b, sb = e["blind_pool"], e["strict_blind_pool"]
-        print(f"{k} (from {e['from']}; source {e['repair_source']}): refusals {src['refusals_before']}->{src['refusals_after']} of {src['n_refusal']} "
-              f"({src['refusal_points']} pts; open {src['open_refusal_failures_before']}, fixed {len(src['refusal_gained'])}); exact {src['exact_before']}->{src['exact_after']} of {src['n_plan']}")
-        print(f"   strict blind {sb['sets']}: refusals +{sb['refusal_gained']}/-{sb['refusal_lost']} (open {sb['open_refusal_failures_before']}, fixed {sb['open_fixed']} = "
-              f"{100 * sb['open_fixed'] / max(1, sb['open_refusal_failures_before']):.0f}%); exact {sb['exact_delta']:+d} of {sb['n_plan']}")
-        print(f"   every blind status {b['sets']}: refusals +{b['refusal_gained']}/-{b['refusal_lost']} (open {b['open_refusal_failures_before']}, fixed {b['open_fixed']} = "
-              f"{100 * b['open_fixed'] / max(1, b['open_refusal_failures_before']):.0f}%); exact {b['exact_delta']:+d} of {b['n_plan']}")
-        for s, d in e["sets"].items():
-            print(f"      {s} [{d['status']}]: ref +{len(d['refusal_gained'])}/-{len(d['refusal_lost'])} (open {d['open_refusal_failures_before']}); exact +{len(d['exact_gained'])}/-{len(d['exact_lost'])}"
-                  + (f" prereg: {d['preregistered']}" if d.get("preregistered") else ""))
-    out["transfer_first"] = t["transfer"]["first"]
-    out["transfer_v2"] = t["transfer"].get("v2", {})
+    def pooled(ss, versions):
+        plan = [(s, i) for s in ss for i in lookup[s] if lookup[s][i].get("ref")]
+        ref = [(s, i) for s in ss for i in lookup[s] if lookup[s][i].get("expect_refusal")]
+        ok = lambda v, si: bool(rows_of.get((si[0], v), {}).get(si[1], {}).get("ok"))
+        out = {"sets": ss, "n_papers": len({(s, paper_of[s][i]) for s in ss for i in lookup[s]}), "n_items": sum(len(lookup[s]) for s in ss),
+               "n_plan": len(plan), "n_refusal": len(ref)}
+        for v in versions:
+            if any((s, v) in rows_of for s in ss):
+                out[v] = {"exact": sum(ok(v, x) for x in plan), "refusals": sum(ok(v, x) for x in ref)}
+        for a, b in (("base", "it4"), ("base", "it1"), ("base", "it2"), ("base", "it3"), ("it4", "llmv0"), ("base", "llmv0"), ("llmv0", "llmv1"), ("it4", "llmv1"), ("base", "llmv1")):
+            if a in out and b in out:
+                out[f"{b}_vs_{a}"] = {"exact_gained": sum(ok(b, x) and not ok(a, x) for x in plan), "exact_lost": sum(ok(a, x) and not ok(b, x) for x in plan),
+                                      "refusal_gained": sum(ok(b, x) and not ok(a, x) for x in ref), "refusal_lost": sum(ok(a, x) and not ok(b, x) for x in ref),
+                                      "exact_points": round(100 * (out[b]["exact"] - out[a]["exact"]) / len(plan), 1),
+                                      "refusal_points": round(100 * (out[b]["refusals"] - out[a]["refusals"]) / len(ref), 1)}
+        return out
 
-    print("=" * 100, "\nPOOLS")
-    for name, p in t["pools"].items():
-        for v, r in p["versions"].items():
-            print(f"{name:45} {v:6} sets {','.join(p['sets']):10} papers {r['n_papers']:3}  exact {r['plan']['k']}/{r['plan']['n']} {r['plan']['cluster_bootstrap95']} {r['plan']['wilson']}  "
-                  f"refusals {r['refusal']['k']}/{r['refusal']['n']} {r['refusal']['cluster_bootstrap95']} {r['refusal']['wilson']}")
-    out["pools"] = t["pools"]
+    N["every"] = pooled(every, RULE)
+    N["every_lm"] = pooled(every_lm, RULE + lm_present)
+    N["sets_blind_rule"] = every
+    N["sets_blind_all"] = every_lm
+    N["ef"] = pooled([s for s in ("E", "F") if s in every], RULE + lm_present)       # for reference: the two sets of the first six that are blind to every rule-planner version
 
-    blind_all = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in VERSIONS)]
-    print("sets blind to every rule-planner version:", blind_all)
-    out["blind_to_every_version"] = blind_all
+    # ── repairs: on their own set and on strictly blind sets ──────────────
+    rep = []
+    for k in [v for v in planners if v in PREV]:
+        e = t["transfer"]["first"][k]
+        src = e["sets"].get(SRC[k]) if SRC[k] in e["sets"] else None
+        sb, b = e["strict_blind_pool"], e["blind_pool"]
+        rep.append({"name": k, "source": SRC[k], "sets": sb["sets"], "n_papers": len({(s, paper_of[s][i]) for s in sb["sets"] for i in lookup[s]}),
+                    "src_ref_before": src["refusals_before"] if src else None, "src_ref_after": src["refusals_after"] if src else None, "src_n_ref": src["n_refusal"] if src else None,
+                    "src_ref_points": src["refusal_points"] if src else None, "src_ex_before": src["exact_before"] if src else None, "src_ex_after": src["exact_after"] if src else None,
+                    "src_n_plan": src["n_plan"] if src else None, "src_ref_open": src["open_refusal_failures_before"] if src else None, "src_ref_fixed": len(src["refusal_gained"]) if src else None,
+                    "ref_gained": sb["refusal_gained"], "ref_lost": sb["refusal_lost"], "ref_net": sb["refusal_delta"], "n_ref": sb["n_refusal"],
+                    "open": sb["open_refusal_failures_before"], "fixed_gross": sb["open_fixed"],
+                    "pct_gross": round(100 * sb["open_fixed"] / sb["open_refusal_failures_before"]) if sb["open_refusal_failures_before"] else 0,
+                    "pct_net": round(100 * sb["refusal_delta"] / sb["open_refusal_failures_before"]) if sb["open_refusal_failures_before"] else 0,
+                    "ex_gained": sum(len(e["sets"][s]["exact_gained"]) for s in sb["sets"]), "ex_lost": sum(len(e["sets"][s]["exact_lost"]) for s in sb["sets"]), "ex_delta": sb["exact_delta"], "n_plan": sb["n_plan"],
+                    "wide_sets": b["sets"], "wide_ref_gained": b["refusal_gained"], "wide_ref_lost": b["refusal_lost"], "wide_open": b["open_refusal_failures_before"], "wide_fixed": b["open_fixed"],
+                    "wide_pct": round(100 * b["open_fixed"] / b["open_refusal_failures_before"]) if b["open_refusal_failures_before"] else 0,
+                    "wide_ex_delta": b["exact_delta"], "wide_n_plan": b["n_plan"]})
+    N["repairs"] = rep
+    N["repair"] = [r for r in rep if not r["name"].startswith("llm")]
+    N["lm_repair"] = [r for r in rep if r["name"].startswith("llm")]
 
-    print("=" * 100, "\nCUMULATIVE REPAIR: shipped against baseline, item level")
-    rows = {s: {v: {r["item_id"]: r for r in load(PB / f"heldout_{s}_{tag[(s, v)]}_rule.json")} for v in VERSIONS} for s in sets}
-    cum = {}
-    for group, ss in [("pooled " + "+".join(blind_all), blind_all)] + [(s, [s]) for s in blind_all]:
-        plan = [i for s in ss for i in lookup[s] if lookup[s][i].get("ref")]
-        ref = [i for s in ss for i in lookup[s] if lookup[s][i].get("expect_refusal")]
-        own = {i: s for s in ss for i in lookup[s]}
-        d = {v: {"exact": sum(1 for i in plan if rows[own[i]][v][i]["ok"]), "n_plan": len(plan),
-                 "refusals": sum(1 for i in ref if rows[own[i]][v][i]["ok"]), "n_refusal": len(ref)} for v in VERSIONS}
-        ok = lambda v, i: rows[own[i]][v][i]["ok"]
-        cum[group] = {"per_version": d,
-                      "exact_gained": [i for i in plan if ok("it4", i) and not ok("base", i)], "exact_lost": [i for i in plan if ok("base", i) and not ok("it4", i)],
-                      "refusal_gained": [i for i in ref if ok("it4", i) and not ok("base", i)], "refusal_lost": [i for i in ref if ok("base", i) and not ok("it4", i)]}
-        print(group, {v: (x["exact"], x["n_plan"], x["refusals"], x["n_refusal"]) for v, x in d.items()},
-              f"shipped against baseline: exact +{len(cum[group]['exact_gained'])}/-{len(cum[group]['exact_lost'])} refusals +{len(cum[group]['refusal_gained'])}/-{len(cum[group]['refusal_lost'])}")
-    out["cumulative"] = cum
+    # ── readings fixed before the run ────────────────────────────────────
+    pre = {"first": {}, "v2": {}}
+    for labels in ("first", "v2"):
+        for key, d in t.get("preregistered", {}).get(labels, {}).items():
+            sel, ab = key.split("|")
+            pre[labels][f"{sel.replace('+', '')}_{ab.replace('>', '_')}"] = {x: d[x] for x in ("refusals_before", "refusals_after", "n_refusal", "exact_before", "exact_after", "n_plan", "reading")}
+            pre[labels][f"{sel.replace('+', '')}_{ab.replace('>', '_')}"]["exact_lost"] = len(d["exact_lost"])
+    for k, s, name in (("it2", "C", "C_it1_it2"), ("it3", "D", "D_it2_it3"), ("it4", "E", "E_it3_it4")):
+        e = t["transfer"]["first"].get(k, {}).get("sets", {}).get(s)
+        if e:
+            pre["first"][name] = {x: e[x] for x in ("refusals_before", "refusals_after", "n_refusal", "exact_before", "exact_after", "n_plan", "status")}
+            pre["first"][name].update(reading=e.get("preregistered", ""), exact_lost=len(e["exact_lost"]))
+    N["prereg"] = pre
 
-    if ra:
-        print("=" * 100, "\nRE-LABELLING")
-        S = ra["sets"]
-        n = sum(x["n_items"] for x in S.values())
-        agg = {k: sum(x["agreement"][k] for x in S.values()) for k in next(iter(S.values()))["agreement"] if k.startswith(("decision_", "full_"))}
-        print("items", n, agg, "kappa r1-r2 by set", {s: x["agreement"]["kappa_decision_r1_r2"] for s, x in S.items()},
-              "changed", sum(x["n_changed_from_first"] for x in S.values()), "unresolved", sum(x["n_unresolved"] for x in S.values()), "disputed", sum(x["n_disputed"] for x in S.values()))
-        print("v2 plan/refusal per set", {s: x["v2_labels"] for s, x in S.items()})
-        for group, ss in (("every set", list(S)), ("blind to every version", [s for s in S if s in blind_all])):
-            for key in ("first", "v2", "first_minus_disputed", "v2_minus_disputed"):
-                line = []
-                for v in PLANNERS:
-                    if all(f"{s}_{v}|{key}" in ra["runs"] for s in ss):
-                        e = sum(ra["runs"][f"{s}_{v}|{key}"]["exact"] for s in ss); en = sum(ra["runs"][f"{s}_{v}|{key}"]["n_exact"] for s in ss)
-                        r_ = sum(ra["runs"][f"{s}_{v}|{key}"]["refusals"] for s in ss); rn = sum(ra["runs"][f"{s}_{v}|{key}"]["n_refusals"] for s in ss)
-                        line.append(f"{v} {e}/{en};{r_}/{rn}")
-                print(f"   {group:26} {key:22} " + "  ".join(line))
-        out["relabel"] = {"n": n, "agreement": agg, "changed": sum(x["n_changed_from_first"] for x in S.values()),
-                          "unresolved": sum(x["n_unresolved"] for x in S.values()), "disputed": sum(x["n_disputed"] for x in S.values()),
-                          "v2": {s: x["v2_labels"] for s, x in S.items()}, "runs": ra["runs"]}
+    # ── paired paper-level analysis ──────────────────────────────────────
+    def paired(name, a, b, labels="first"):
+        r = t["paired"].get(f"{labels}|{name}|{a}>{b}")
+        if not r:
+            return None
+        out = {"sets": r["sets"], "papers": r["papers"]}
+        for kind in ("plan", "refusal"):
+            x = r[kind]
+            out[kind] = {"k0": x["before"][0], "n0": x["before"][1], "k1": x["after"][0], "n1": x["after"][1], "diff": x["difference_points"],
+                         "ci": x["paired_cluster_bootstrap95_points"], "le0": x["share_of_resamples_below_zero"], "up": x["papers_up"], "down": x["papers_down"],
+                         "unchanged": x["papers_unchanged"], "gained": x["items_gained"], "lost": x["items_lost"]}
+        return out
 
-    ps = load(PB / "llm_planner" / "production_simulation_summary.json")
-    if ps:
-        print("=" * 100, "\nPRODUCTION-LIKE SIMULATION")
-        for k, x in ps.items():
-            print(f"   {k:7} handed {x['handed_to_model']:3} -> exact {x['exact']}/{x['n_plan']}, refusals {x['refusals']}/{x['n_refusal']}")
-        out["prodsim"] = ps
+    nm = "blind to every rule-planner version and to every prompt"
+    P = {}
+    for a, b in (("base", "it1"), ("base", "it2"), ("base", "it3"), ("base", "it4"), ("it3", "it4")):
+        P[f"{a}_{b}"] = paired("blind to every rule-planner version", a, b)
+    P["unflagged_base_it4"] = paired("blind to every rule-planner version, without the debatable requests", "base", "it4")
+    P["noapprox_base_it4"] = paired("blind to every rule-planner version, without requests whose reference rests on an approximation module", "base", "it4")
+    for s in every:
+        P[f"{s}_only_base_it4"] = paired(f"{s} only", "base", "it4")
+    for a, b in (("base", "it4"), ("it4", "llmv0"), ("base", "llmv0"), ("llmv0", "llmv1"), ("it4", "llmv1"), ("base", "llmv1")):
+        P[f"lm_{a}_{b}"] = paired(nm, a, b)
+        P[f"lm_{a}_{b}_unflagged"] = paired(nm + ", without the debatable requests", a, b)
+    N["paired"] = {k: v for k, v in P.items() if v}
+    N["sensitivity"] = {}
+    for key, short in (("blind to every rule-planner version, without the debatable requests", "rule_unflagged"),
+                       ("blind to every rule-planner version, without requests whose reference rests on an approximation module", "rule_noapprox"),
+                       (nm + ", without the debatable requests", "lm_unflagged"),
+                       (nm + ", without requests whose reference rests on an approximation module", "lm_noapprox")):
+        if f"first|{key}" in t["pools"]:
+            N["sensitivity"][short] = {v: {"exact": r["plan"]["k"], "n_plan": r["plan"]["n"], "refusals": r["refusal"]["k"], "n_refusal": r["refusal"]["n"]}
+                                       for v, r in t["pools"][f"first|{key}"]["versions"].items()}
 
-    print("=" * 100, "\nSTRATA (first labels)")
-    for key, d in t["strata"]["first"].items():
-        if key.split("|")[0] in blind_all or key.startswith(("E|", "F|")):
-            print(f"   {key:22} plan {d['plan'][0]}/{d['plan'][1]} refusals {d['refusal'][0]}/{d['refusal'][1]}")
-    out["strata_first"] = t["strata"]["first"]
+    # ── like-for-like pools with intervals ───────────────────────────────
+    def pool(name, v):
+        p = t["pools"].get(f"first|{name}")
+        if not p or v not in p["versions"]:
+            return None
+        r = p["versions"][v]
+        return {"exact": r["plan"]["k"], "n_plan": r["plan"]["n"], "exact_ci": [round(100 * x) for x in r["plan"]["cluster_bootstrap95"]],
+                "refusals": r["refusal"]["k"], "n_refusal": r["refusal"]["n"], "refusal_ci": [round(100 * x) for x in r["refusal"]["cluster_bootstrap95"]],
+                "n_papers": r["n_papers"], "sets": p["sets"]}
+    N["pool"] = {name: {v: pool(name, v) for v in planners} for name in ("blind to every rule-planner version", nm) if f"first|{name}" in t["pools"]}
 
-    print("=" * 100, "\nTAXONOMY of the shipped planner (fixed rule)")
+    # ── re-labelling ─────────────────────────────────────────────────────
+    S = ra["sets"]
+    N["relabel"] = {"n": sum(x["n_items"] for x in S.values()), "sets": len(S),
+                    "agree_decisions": sum(x["agreement"]["decision_r1_r2"] for x in S.values()), "agree_full": sum(x["agreement"]["full_r1_r2"] for x in S.values()),
+                    "agree_r1_first": sum(x["agreement"]["decision_r1_first"] for x in S.values()), "agree_r2_first": sum(x["agreement"]["decision_r2_first"] for x in S.values()),
+                    "changed": sum(x["n_changed_from_first"] for x in S.values()),
+                    "to_refusal": sum(1 for s in S for a in attrs.get(s, {}).values() if a.get("first") and a.get("v2") and a["first"]["decision"] == "plan" and a["v2"]["decision"] == "refusal"),
+                    "to_plan": sum(1 for s in S for a in attrs.get(s, {}).values() if a.get("first") and a.get("v2") and a["first"]["decision"] == "refusal" and a["v2"]["decision"] == "plan"),
+                    "modules_changed": sum(1 for s in S for a in attrs.get(s, {}).values() if a.get("first") and a.get("v2") and a["first"]["decision"] == a["v2"]["decision"] == "plan" and sorted(a["first"]["modules"]) != sorted(a["v2"]["modules"])),
+                    "unresolved": sum(x["n_unresolved"] for x in S.values()), "disputed": sum(x["n_disputed"] for x in S.values()),
+                    "kappa_min": min(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()), "kappa_max": max(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()),
+                    "kappa_first_min": min(x["agreement"]["kappa_decision_r1_first"] for x in S.values()), "kappa_first_max": max(x["agreement"]["kappa_decision_r1_first"] for x in S.values()),
+                    "per_set": {s: {"kappa": x["agreement"]["kappa_decision_r1_r2"], "kappa_first": x["agreement"]["kappa_decision_r1_first"], "changed": x["n_changed_from_first"]} for s, x in S.items()}}
+    runs = ra["runs"]
+
+    def rsum(ss, v, key):
+        if ss and all(f"{s}_{v}|{key}" in runs for s in ss):
+            return {"exact": sum(runs[f"{s}_{v}|{key}"]["exact"] for s in ss), "n_plan": sum(runs[f"{s}_{v}|{key}"]["n_exact"] for s in ss),
+                    "refusals": sum(runs[f"{s}_{v}|{key}"]["refusals"] for s in ss), "n_refusal": sum(runs[f"{s}_{v}|{key}"]["n_refusals"] for s in ss)}
+        return None
+    N["relabel"]["v2_every"] = {v: {k: rsum(every, v, k) for k in ("first", "v2", "first_minus_disputed")} for v in planners}
+    N["relabel"]["v2_every_lm"] = {v: {k: rsum(every_lm, v, k) for k in ("first", "v2")} for v in planners}
+    N["relabel"]["v2_all"] = {v: rsum(sets, v, "v2") for v in planners}
+
+    # ── debatable flags ──────────────────────────────────────────────────
+    deb = t.get("debatable", {})
+    N["debatable"] = {"n": sum(x["flagged"] for x in deb.values()), "items": sum(x["items"] for x in deb.values()),
+                      "plan_flagged": sum(x["plan_flagged"] for x in deb.values()), "plan_total": sum(x["plan_total"] for x in deb.values()),
+                      "refusal_flagged": sum(x["refusal_flagged"] for x in deb.values()), "refusal_total": sum(x["refusal_total"] for x in deb.values()),
+                      "every_plan_flagged": sum(deb[s]["plan_flagged"] for s in every if s in deb), "every_plan_total": sum(deb[s]["plan_total"] for s in every if s in deb),
+                      "every_refusal_flagged": sum(deb[s]["refusal_flagged"] for s in every if s in deb), "every_refusal_total": sum(deb[s]["refusal_total"] for s in every if s in deb),
+                      "per_set": {s: [x["flagged"], x["items"]] for s, x in deb.items()}}
+    N["debatable"]["pct"] = frac(N["debatable"]["n"], N["debatable"]["items"])
+
+    # ── approximation modules ────────────────────────────────────────────
+    ap = t.get("approximation", {})
+    N["approx"] = {"modules": len(t.get("approximation_modules", [])), "plan_items": sum(x["plan_items"] for x in ap.values()),
+                   "on_approx": sum(x["plan_items_on_an_approximation_module"] for x in ap.values()),
+                   "every_plan": sum(ap[s]["plan_items"] for s in every if s in ap), "every_on_approx": sum(ap[s]["plan_items_on_an_approximation_module"] for s in every if s in ap),
+                   "per_set": {s: [x["plan_items_on_an_approximation_module"], x["plan_items"]] for s, x in ap.items()}}
+    N["approx"]["unifrac_items"] = sum(1 for s in sets for i in items[s]["items"] if "unifrac" in (i.get("ref") or []))
+    N["approx"]["unifrac_sets"] = [s for s in sets if any("unifrac" in (i.get("ref") or []) for i in items[s]["items"])]
+
+    # ── strata ───────────────────────────────────────────────────────────
+    stt = t["strata"]["first"]
+
+    def strat(ss, name, v):
+        xs = [stt[f"{s}|{v}|{name}"] for s in ss if f"{s}|{v}|{name}" in stt]
+        return {"exact": sum(x["plan"][0] for x in xs), "n_plan": sum(x["plan"][1] for x in xs), "refusals": sum(x["refusal"][0] for x in xs), "n_refusal": sum(x["refusal"][1] for x in xs)} if xs else None
+    N["strata"] = {name: {v: strat(every, name, v) for v in planners} for name in ("upstream", "analysis-level", "en", "zh")}
+    reg = load(RES / "module_registry_dump.json")["modules"]
+    N["modules"] = {"n": len(reg), "categories": dict(Counter(m["category"] for m in reg.values()))}
+
+    # ── language-model planner ───────────────────────────────────────────
+    N["lm"] = {"per_set": {s: {v: N["cells"][s][v] for v in lm_present if v in N["cells"][s]} for s in sets},
+               "v0_blind_sets": [s for s in sets if t["status"].get(f"{s}|llmv0") == "blind"],
+               "v0_not_blind_sets": [s for s in sets if t["status"].get(f"{s}|llmv0") == "in-distribution"],
+               "v0_blind": pooled([s for s in sets if t["status"].get(f"{s}|llmv0") == "blind"], ["llmv0"])}
+    N["repeats"] = {k.replace("|", "_"): {"exact": [x["exact"] for x in r["runs"]], "refusals": [x["refusals"] for x in r["runs"]], "n_plan": r["n_plan"], "n_refusal": r["n_refusal"],
+                                         "differ": r["requests_where_runs_differ"], "n": r["n_requests"], "exact_range": r["exact_range"], "refusal_range": r["refusals_range"], "runs": r["n_runs"]}
+                    for k, r in t.get("repeats", {}).items()}
     tax = {}
     for s in sets:
-        f = PB / f"heldout_{s}_{tag[(s, 'it4')]}_taxonomy.json"
-        if f.exists():
-            x = load(f)
-            tax[s] = x["class_counts"]
-            print(f"   {s}: {x['n_failures']} failures: {x['class_counts']}")
-    out["taxonomy_shipped"] = tax
+        for v in planners:
+            f = PB / f"heldout_{s}_{tag[(s, v)] if v in RULE else v}_taxonomy.json"
+            if f.exists():
+                tax[f"{s}_{v}"] = load(f)["class_counts"]
+    N["taxonomy"] = tax
+    N["prodsim"] = load(PB / "llm_planner" / "production_simulation_summary.json") or {}
+    N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
+                        "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
 
-    print("=" * 100, "\nTIMELINE")
-    print("frozen", tl["frozen_at"])
-    for s in sets:
-        print("  ", s, {k: v["time"] for k, v in tl["sets"][s].items()}, "first run committed", tl["first_run_of_any_version"][s]["time"])
-    out["timeline"] = tl
+    # ── timeline ─────────────────────────────────────────────────────────
+    hm = lambda x: x[11:16] if x else None
+    gaps = [round((datetime.datetime.fromisoformat(a) - datetime.datetime.fromisoformat(b)).total_seconds() / 60) for a, b in zip([tl["frozen_at"][v] for v in RULE[2:]], [tl["frozen_at"][v] for v in RULE[1:-1]])]
+    N["timeline"] = {"frozen": {v: hm(x) for v, x in tl["frozen_at"].items()},
+                     "frozen_date": {v: x[:10] for v, x in tl["frozen_at"].items()},
+                     "software_commit": {v: hm(tl["versions"][v].get("software_commit_time")) for v in RULE if v in tl["versions"]},
+                     "software_lag_min": {v: tl["versions"][v].get("minutes_from_freeze_to_software_commit") for v in RULE if v in tl["versions"]},
+                     "evidenced_in": {v: tl["versions"][v]["frozen_evidence"]["repository"] for v in tl["versions"]},
+                     "sets": {s: {k: hm(x["time"]) for k, x in r.items()} for s, r in tl["sets"].items()},
+                     "first_run": {s: hm(x["time"]) for s, x in tl["first_run_of_any_version"].items()},
+                     "gaps_min": gaps, "gap_min": min(gaps), "gap_max": max(gaps),
+                     "cells_pass": sum(1 for c in cells_tl if c["check_passes"]), "cells": len(cells_tl), "author_read": {}}
+    for s, f, pat in (("E", "heldout_e_preregistration.md", r"first read by the planner author\s+at (\d\d:\d\d)"), ("F", "heldout_f_preregistration.md", r"read the item texts[^.]*?(\d\d:\d\d)")):
+        m = re.search(pat, (PB / f).read_text().replace("\n", " "))
+        N["timeline"]["author_read"][s] = m.group(1) if m else None
 
-    other = {"entities": load(RES / "paper_plan_provenance" / "entities_table.json")["totals"] if (RES / "paper_plan_provenance" / "entities_table.json").exists() else None,
-             "coverage": load(RES / "paper_plan_provenance" / "coverage_summary.json")["totals"] if (RES / "paper_plan_provenance" / "coverage_summary.json").exists() else None,
-             "probes": load(RES / "entity_cross_study_probes.json")["summary"] if (RES / "entity_cross_study_probes.json").exists() else None}
-    print("=" * 100, "\nOTHER", json.dumps(other)[:1500])
-    out["other"] = other
-    (RES / "paper_numbers.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-    print("\nwrote results/paper_numbers.json")
+    # ── paper plans ──────────────────────────────────────────────────────
+    ent = load(PP / "entities_table.json")
+    N["entities"] = {"totals": ent.get("totals"), "rows": len(ent["rows"]),
+                     "own_paper": dict(Counter(r["tier"] for r in ent["rows"] if r["run"].startswith("huang2021_mbio@")))}
+    cov = load(PP / "coverage_summary.json")
+    cls = {(x["paper"], x["n"]): x for x in load(PP / "coverage_level_classification.json")} if (PP / "coverage_level_classification.json").exists() else {}
+    c = Counter()
+    for p in cov["papers"]:
+        for it in p["items"]:
+            k = cls.get((p["paper"], it["n"]), {})
+            c["all_" + it["verdict"]] += 1
+            if k.get("level") == "before a table":
+                c["before"] += 1
+            if k.get("data") == "other":
+                c["other"] += 1
+            if not k.get("confident", True):
+                c["not_confident"] += 1
+            if k.get("level") == "on a table":
+                c["ontable_" + it["verdict"]] += 1
+                if k.get("data") in ("microbiome", "metabolome", "both"):
+                    c["ontable_mb_" + it["verdict"]] += 1
+                    if k.get("confident", True):
+                        c["ontable_mb_conf_" + it["verdict"]] += 1
+    steps = Counter()
+    for p in cov["papers"]:
+        steps["analysis"] += p["plan_steps_analysis"]
+        steps["unmatched"] += len(p["unmatched_steps"])
+    if (PP / "coverage" / "unaudited_steps_audit.jsonl").exists():
+        for l in (PP / "coverage" / "unaudited_steps_audit.jsonl").read_text().splitlines():
+            if l.strip():
+                steps["late_" + json.loads(l)["verdict"]] += 1
+    v = lambda pre: sum(c[pre + x] for x in ("planned, same", "planned, different", "planned, partial", "not planned"))
+    N["coverage"] = {"n": sum(p["analyses_in_methods"] for p in cov["papers"]), "same": sum(p["planned_same"] for p in cov["papers"]),
+                     "different": sum(p["planned_different_or_partial"] for p in cov["papers"]), "not_planned": sum(p["not_planned"] for p in cov["papers"]),
+                     "per_paper": {p["paper"]: [p["planned_same"], p["analyses_in_methods"]] for p in cov["papers"]},
+                     "before": c["before"], "other": c["other"], "not_confident": c["not_confident"],
+                     "ontable": v("ontable_"), "ontable_same": c["ontable_planned, same"], "ontable_not": c["ontable_not planned"],
+                     "ontable_diff": c["ontable_planned, different"], "ontable_part": c["ontable_planned, partial"],
+                     "ontable_mb": v("ontable_mb_"), "ontable_mb_same": c["ontable_mb_planned, same"],
+                     "ontable_mb_diff": c["ontable_mb_planned, different"] + c["ontable_mb_planned, partial"], "ontable_mb_not": c["ontable_mb_not planned"],
+                     "conf_n": v("ontable_mb_conf_"), "conf_same": c["ontable_mb_conf_planned, same"], "steps": dict(steps)}
+    N["coverage"]["pct_all"] = frac(N["coverage"]["same"], N["coverage"]["n"])
+    N["coverage"]["pct_mb"] = frac(N["coverage"]["ontable_mb_same"], N["coverage"]["ontable_mb"])
+    N["own"] = load(PP / "own_data_comparison.json")
+    bundled = [f for f in sorted(PP.glob("*@huang2021_261.json")) if "permanova_corrected" not in f.name]
+    oc = Counter(st["outcome"] for f in bundled for st in load(f)["steps"])
+    N["replay"] = {"runs": len(bundled), "steps": sum(oc.values()), "complete": oc.get("step_complete", 0), "error": oc.get("step_error", 0), "not_reached": oc.get("not reached", 0),
+                   "repairs": sum(1 for f in bundled for st in load(f)["steps"] if st.get("repair_attempted")),
+                   "corrections": sum(1 for f in bundled for st in load(f)["steps"] for x in (st.get("param_corrections") or []))}
+    own_run = PP / "lloydprice2019_ibd@hmp2_ibdmdb.json"
+    if own_run.exists():
+        o2 = Counter(st["outcome"] for st in load(own_run)["steps"])
+        N["replay"]["own_steps"] = sum(o2.values()); N["replay"]["own_complete"] = o2.get("step_complete", 0); N["replay"]["own_error"] = o2.get("step_error", 0)
+        N["replay"]["all_steps"] = sum(oc.values()) + sum(o2.values())
+    pr = load(RES / "entity_cross_study_probes.json")
+    probes = pr["probes"]
+    emp = [x for x in probes if x["source"] == "emp_release1"]
+    rest = [x for x in probes if x["source"] != "emp_release1"]
+    fh = [x for x in probes if x["verdict"] == "false hit"]
+    wc = [x for x in probes if x["verdict"] in ("right hit", "miss")]
+    no_c = [x for x in probes if x["verdict"] in ("no hit", "false hit")]
+    no_c_rest = [x for x in rest if x["verdict"] in ("no hit", "false hit")]
+    N["probes"] = {"n": len(probes), "schemas": len({x["source"] for x in probes}), "no_counterpart": len(no_c), "false_hits": len(fh), "rate": frac(len(fh), len(no_c)),
+                   "emp_n": len(emp), "emp_false": sum(1 for x in emp if x["verdict"] == "false hit"), "rest_n": len(rest), "rest_no_counterpart": len(no_c_rest),
+                   "rest_false": sum(1 for x in rest if x["verdict"] == "false hit"), "rest_rate": frac(sum(1 for x in rest if x["verdict"] == "false hit"), len(no_c_rest)),
+                   "name": sum(1 for x in fh if x["method"] == "exact"), "synonym": sum(1 for x in fh if x["method"] == "synonym"), "normalized": sum(1 for x in fh if x["method"] == "normalized"),
+                   "with_counterpart": len(wc), "right": sum(1 for x in wc if x["verdict"] == "right hit"), "right_exact": sum(1 for x in wc if x["verdict"] == "right hit" and x["method"] == "exact"),
+                   "misses": sum(1 for x in wc if x["verdict"] == "miss"),
+                   "miss_pairs": dict(Counter(f"{x['source']}:{x['column']} to {x['target']}" for x in wc if x["verdict"] == "miss"))}
+    N["null"] = load(RES / "null_calibration.json")
+    ts, ac, e2 = load(RES / "test_suite_summary.json"), load(RES / "sample_data_acceptance.json"), load(RES / "e2e_summary.json")
+    N["tests"] = {"passed": ts["passed"], "failed": ts["failed"], "skipped": ts["skipped"], "total": ts["total"], "planner": ts["planner_tests"]["tests_in_files_test_planner_py"]}
+    N["acceptance"] = {"passed": ac["n_passed"], "n": ac["n_datasets"]}
+    N["e2e"] = {"passed": e2["passed"], "total": e2["total"]}
+    lu = load(RES / "llm_usage_summary.json")
+    sc = lu["scenarios"]
+    N["usage"] = {k: x.get("calls") for k, x in sc.items() if isinstance(x, dict)}
+    N["usage"]["total_calls"] = sum(x.get("calls", 0) for x in sc.values() if isinstance(x, dict))
+    N["validation"] = {s: {"passed": x["passed"], "problems": len(x["problems"])} for s, x in val.items()}
+    plan_sess = [r for r in led["sessions"] if r["kind"] == "language-model planning" and r["tokens_total"]]
+    N["ledger"] = {"n": led["n_sessions"], "tokens_m": round(sum(r["tokens_total"] or 0 for r in led["sessions"]) / 1e6, 1),
+                   "out_k": round(sum(r["tokens_output"] or 0 for r in led["sessions"]) / 1e3),
+                   "planning_min": min(r["tokens_total"] for r in plan_sess) if plan_sess else None, "planning_max": max(r["tokens_total"] for r in plan_sess) if plan_sess else None}
+    (RES / "paper_numbers.json").write_text(json.dumps(N, ensure_ascii=False, indent=1) + "\n")
+    print("wrote results/paper_numbers.json with", len(N), "top-level keys")
 
 
 if __name__ == "__main__":

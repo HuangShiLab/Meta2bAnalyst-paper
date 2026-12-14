@@ -26,11 +26,11 @@ mpl.rcParams.update({
     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
     "svg.fonttype": "none",
     "pdf.fonttype": 42,
-    "font.size": 6.5,
-    "axes.titlesize": 7,
-    "axes.labelsize": 6.5,
-    "xtick.labelsize": 6,
-    "ytick.labelsize": 6,
+    "font.size": 7.5,
+    "axes.titlesize": 8,
+    "axes.labelsize": 7.5,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
     "axes.spines.right": False,
     "axes.spines.top": False,
     "axes.linewidth": 0.6,
@@ -39,7 +39,7 @@ mpl.rcParams.update({
     "xtick.major.size": 2.5,
     "ytick.major.size": 2.5,
     "legend.frameon": False,
-    "legend.fontsize": 6,
+    "legend.fontsize": 7,
     "hatch.linewidth": 0.5,
 })
 
@@ -62,15 +62,14 @@ W_DOUBLE = 183 * MM            # Nature double-column width
 
 STATUS_STYLE = {
     "blind": {"face": BLUE_TINT, "edge": BLUE, "hatch": None, "label": "blind"},
-    "blind, freeze recorded with the run": {"face": BLUE_TINT, "edge": BLUE, "hatch": "////", "label": "blind,\nfreeze recorded\nwith the run"},
-    "blind, partly exposed": {"face": BLUE_TINT, "edge": BLUE, "hatch": "...", "label": "blind,\npartly\nexposed"},
+    "blind, freeze recorded with the items": {"face": BLUE_TINT, "edge": BLUE, "hatch": "////", "label": "qualified: freeze recorded\nwith the set's items"},
     "in-distribution": {"face": AMBER_TINT, "edge": AMBER, "hatch": None, "label": "in-distribution"},
     "repair source": {"face": AMBER_MID, "edge": AMBER, "hatch": None, "label": "repair\nsource"},
 }
 VERSIONS = ["base", "it1", "it2", "it3", "it4"]
-PLANNERS = VERSIONS + ["llmv0"]
+PLANNERS = VERSIONS + ["llmv0", "llmv1"]
 VERSION_LABEL = {"base": "Baseline", "it1": "Iteration 1", "it2": "Iteration 2", "it3": "Iteration 3",
-                 "it4": "Iteration 4\n(shipped)", "llmv0": "Language\nmodel"}
+                 "it4": "Iteration 4", "llmv0": "Language\nmodel, v0", "llmv1": "Language\nmodel, v1"}
 
 
 def load(path: Path):
@@ -107,8 +106,9 @@ def arrow(ax, x1, y1, x2, y2, color=INK, dashed=False, lw=0.8, rad=0.0, style="-
 
 
 def save(fig, name: str, dpi: int = 600):
+    """Vector PDF/SVG, a 600-dpi TIFF and a 300-dpi PNG (the raster a reader is shown)."""
     paths = []
-    for ext, kw in (("pdf", {}), ("svg", {}), ("png", {"dpi": dpi}), ("tiff", {"dpi": dpi})):
+    for ext, kw in (("pdf", {}), ("svg", {}), ("png", {"dpi": 300}), ("tiff", {"dpi": dpi})):
         p = OUT / f"{name}.{ext}"
         fig.savefig(p, bbox_inches="tight", pad_inches=0.02, **({"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tiff" else {}))
         paths.append(p)

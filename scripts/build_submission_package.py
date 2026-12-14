@@ -31,7 +31,7 @@ RA = PB / "reference_adjudication"
 FIG = ROOT / "figures"
 PKG = ROOT / "submission_package"
 SD = R / "source_data"
-PLANNERS = ["base", "it1", "it2", "it3", "it4", "llmv0"]
+PLANNERS = ["base", "it1", "it2", "it3", "it4", "llmv0", "llmv1"]
 
 
 def load(p: Path):
@@ -77,7 +77,7 @@ def source_data() -> None:
               [[k, name, " ".join(e[name]["sets"]), e[name]["refusal_gained"], e[name]["refusal_lost"],
                 sum(len(e["sets"][s]["exact_gained"]) for s in e[name]["sets"]), sum(len(e["sets"][s]["exact_lost"]) for s in e[name]["sets"]),
                 e[name]["n_plan"], e[name]["open_refusal_failures_before"], e[name]["open_fixed"]]
-               for k, e in tr.items() for name in ("strict_blind_pool", "blind_pool")])
+               for k, e in tr.items() for name in ("strict_blind_pool", "blind_pool") if e[name]["sets"]])
     write_csv("Fig2c_pools.csv", ["pool", "planner", "sets", "papers", "exact", "n_to_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals_correct", "n_to_refuse",
                                   "refusal_bootstrap_low", "refusal_bootstrap_high"],
               [[name, v, " ".join(p["sets"]), r["n_papers"], r["plan"]["k"], r["plan"]["n"], *r["plan"]["cluster_bootstrap95"],
@@ -87,6 +87,16 @@ def source_data() -> None:
     write_csv("Fig2d_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
               [[s, v, *[t["cells"]["first"][f"{s}|{v}"]["decomposition"][k] for k in ("exact", "extra only", "part of reference", "refused", "without reference")]]
                for s in blind_all for v in ("it4", "llmv0")])
+
+    write_csv("Fig2e_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
+              [[key.split("|")[1], r["before_version"], r["after_version"], kind, x["before"][0], x["before"][1], x["after"][0], x["after"][1], x["difference_points"], *x["paired_cluster_bootstrap95_points"],
+                x["share_of_resamples_below_zero"], x["papers_up"], x["papers_down"], x["papers_unchanged"], x["items_gained"], x["items_lost"]]
+               for key, r in t.get("paired", {}).items() if key.startswith("first|") for kind in ("plan", "refusal") for x in [r[kind]]])
+    write_csv("Fig3b_repeats.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal", "requests_where_runs_differ", "n_requests"],
+              [[key.split("|")[0], key.split("|")[1], i + 1, x["exact"], r["n_plan"], x["refusals"], r["n_refusal"], r["requests_where_runs_differ"], r["n_requests"]]
+               for key, r in t.get("repeats", {}).items() for i, x in enumerate(r["runs"])])
+    write_csv("Fig1d_cells_status.csv", ["set", "planner", "status", "partly_exposed", "version_frozen", "frozen_evidenced_in", "items_committed", "run_committed"],
+              [[c["set"], c["version"], c["status"], c["partly_exposed"], c["version_frozen"], c["frozen_evidenced_in"], c["items_committed"], c["this_version_first_run_committed"]] for c in tl["cells"]])
 
     # Figure 3
     write_csv("Fig3a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
@@ -127,8 +137,8 @@ def sha(p: Path) -> str:
 
 
 def package() -> None:
-    for script in ("heldout_transfer_analysis.py", "heldout_timeline.py", "make_table_heldout.py", "paper_numbers.py", "build_manuscript.py",
-                   "build_supplementary.py", "build_docx.py"):
+    for script in ("heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "build_supplementary.py", "session_ledger.py",
+                   "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
     for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_relabel_v5.py", "make_fig4_plans_entities_v5.py"):
@@ -176,7 +186,7 @@ def package() -> None:
         "Built " + subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip() + " by scripts/build_submission_package.py.\n\n"
         "- text/manuscript.docx — main text with figures after the legends and tables at the end\n"
         "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–2\n"
-        "- text/supplementary_tables.docx — Tables S1–S34 (landscape)\n"
+        f"- text/supplementary_tables.docx — Tables S1–S{len(load(R / 'si_table_numbers.json'))} (landscape)\n"
         "- text/cover_letter.docx\n"
         "- figures/ — Figs. 1–4 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (600 dpi)\n"
         "- source_data/ — one CSV per figure panel\n"

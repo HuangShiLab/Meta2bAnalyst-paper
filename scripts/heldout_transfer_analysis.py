@@ -132,7 +132,7 @@ def main() -> None:
     debatable = {s: {i: bool(a.get("debatable")) for i, a in attrs.get(s, {}).items()} for s in SETS}
     planners = [v for v in RULE + LM if any(load(s, v, "first") for s in SETS)]
     out = {"cells": {}, "status": {}, "transfer": {}, "pools": {}, "paired": {}, "per_paper": {}, "strata": {}, "preregistered": {},
-           "debatable": {}, "approximation_modules": approx_modules, "repeats": {}}
+           "debatable": {}, "approximation_modules": approx_modules, "repeats": {}, "variants": {"first": {}, "v2": {}}}
     md = ["# Held-out evaluation: transfer matrix, pools, paired analysis, strata", ""]
     for labels in ("first", "v2"):
         rows = {(s, v): load(s, v, labels) for s in SETS for v in planners}
@@ -359,6 +359,20 @@ def main() -> None:
         for s in ("E", "F", "G", "H"):
             if s in SETS and strict(s, "base") and strict(s, "it4"):
                 paired("base", "it4", [s], f"{s} only")
+        # 4b. every cell under label variants (all requests; without the debatable; without the disputed)
+        var = {}
+        for (s, v), r in rows.items():
+            d = {}
+            for name, test in (("all", lambda i: True), ("not_debatable", lambda i: not debatable[s].get(i, False)),
+                               ("not_disputed", lambda i: not attrs.get(s, {}).get(i, {}).get("disputed", False)),
+                               ("not_debatable_not_disputed", lambda i: not debatable[s].get(i, False) and not attrs.get(s, {}).get(i, {}).get("disputed", False))):
+                dd = {}
+                for k in ("plan", "refusal"):
+                    ids_ = [i for i in lab[s] if i in r and lab[s][i][0] == k and test(i)]
+                    dd[k] = [sum(1 for i in ids_ if r[i]["ok"]), len(ids_)]
+                d[name] = dd
+            var[f"{s}|{v}"] = d
+        out["variants"][labels] = var
         # 5. per-paper view
         pp = {}
         for (s, v), r in rows.items():

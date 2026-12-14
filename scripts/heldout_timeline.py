@@ -55,7 +55,7 @@ SOFTWARE = ROOT.parent
 PB = ROOT / "results" / "planner_benchmark"
 RULE_VERSIONS = {"base": ("5d5039b", "30454f79"), "it1": ("e94dc99", "dabd9295"), "it2": ("313875b", "879badb7"),
                 "it3": ("4cc130d", "dc776d57"), "it4": ("d9a2199", "60646d33")}
-LM_PROMPTS = {"llmv0": ("a15c1706", "llm_planner/prompt_v0.md"), "llmv1": (None, "llm_planner/prompt_v1.md")}
+LM_PROMPTS = {"llmv0": ("a15c1706", "llm_planner/prompt_v0.md"), "llmv1": ("2b29fe22", "llm_planner/prompt_v1.md")}
 LM_PROMPTS = {k: v for k, v in LM_PROMPTS.items() if (PB / v[1]).exists()}
 SOURCE = {"it1": "A", "it2": "B", "it3": "C", "it4": "D", "llmv1": "F"}
 PARTLY_EXPOSED = {("C", "it2")}
