@@ -1,0 +1,2452 @@
+{
+ "n_probes": 204,
+ "n_pass": 201,
+ "by_family": {
+  "canonical": {
+   "n": 130,
+   "pass": 130
+  },
+  "description": {
+   "n": 74,
+   "pass": 71
+  }
+ },
+ "rows": [
+  {
+   "family": "canonical",
+   "module": "microbiome_pcoa",
+   "lang": "en",
+   "term": null,
+   "query": "Draw a PCoA of the microbiome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_pcoa"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_pcoa",
+   "lang": "zh",
+   "term": null,
+   "query": "画一个菌群PCoA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_pcoa"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_nmds",
+   "lang": "en",
+   "term": null,
+   "query": "Run NMDS ordination on the microbiome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_nmds"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_nmds",
+   "lang": "zh",
+   "term": null,
+   "query": "对菌群做NMDS排序",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_nmds"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_pca",
+   "lang": "en",
+   "term": null,
+   "query": "PCA of the metabolome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_pca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_pca",
+   "lang": "zh",
+   "term": null,
+   "query": "对代谢组做PCA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_pca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "tsne",
+   "lang": "en",
+   "term": null,
+   "query": "t-SNE embedding of the samples",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "tsne"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "tsne",
+   "lang": "zh",
+   "term": null,
+   "query": "做t-SNE降维",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "tsne"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "umap",
+   "lang": "en",
+   "term": null,
+   "query": "UMAP embedding of the samples",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "umap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "umap",
+   "lang": "zh",
+   "term": null,
+   "query": "做UMAP降维",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "umap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "permanova",
+   "lang": "en",
+   "term": null,
+   "query": "PERMANOVA on the Bray-Curtis distances",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "permanova",
+   "lang": "zh",
+   "term": null,
+   "query": "对Bray-Curtis距离做PERMANOVA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "permanova_strata",
+   "lang": "en",
+   "term": null,
+   "query": "PERMANOVA with permutations restricted within subjects (strata)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability",
+    "permanova_strata"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "permanova_strata",
+   "lang": "zh",
+   "term": null,
+   "query": "按个体分层置换的PERMANOVA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "permanova_strata"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "anosim",
+   "lang": "en",
+   "term": null,
+   "query": "Run an ANOSIM test",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "anosim"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "anosim",
+   "lang": "zh",
+   "term": null,
+   "query": "做ANOSIM分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "anosim"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_permanova",
+   "lang": "en",
+   "term": null,
+   "query": "Cross-site PERMANOVA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_permanova"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_permanova",
+   "lang": "zh",
+   "term": null,
+   "query": "跨位点PERMANOVA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_permanova"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_alpha",
+   "lang": "en",
+   "term": null,
+   "query": "Alpha diversity (Shannon) of the microbiome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_alpha",
+   "lang": "zh",
+   "term": null,
+   "query": "菌群的alpha多样性",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_alpha",
+   "lang": "en",
+   "term": null,
+   "query": "Alpha diversity of the metabolome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_alpha"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_alpha",
+   "lang": "zh",
+   "term": null,
+   "query": "代谢组的alpha多样性",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_alpha"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "unifrac",
+   "lang": "en",
+   "term": null,
+   "query": "UniFrac distances",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "unifrac",
+   "lang": "zh",
+   "term": null,
+   "query": "计算UniFrac距离",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "enterotype",
+   "lang": "en",
+   "term": null,
+   "query": "Enterotype analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "enterotype",
+   "lang": "zh",
+   "term": null,
+   "query": "肠型分型",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "envfit",
+   "lang": "en",
+   "term": null,
+   "query": "Fit environmental variables onto the ordination (envfit)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "envfit"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "envfit",
+   "lang": "zh",
+   "term": null,
+   "query": "把环境因子拟合到排序图上",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "envfit"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "dmi",
+   "lang": "en",
+   "term": null,
+   "query": "Degree of microbial individuality (DMI)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dmi"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "dmi",
+   "lang": "zh",
+   "term": null,
+   "query": "微生物个体特异性DMI",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dmi"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "icc_stability",
+   "lang": "en",
+   "term": null,
+   "query": "ICC temporal stability of taxa",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "icc_stability",
+   "lang": "zh",
+   "term": null,
+   "query": "各菌属的时间稳定性ICC",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "spatial_gradient",
+   "lang": "en",
+   "term": null,
+   "query": "Distance-decay spatial gradient analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spatial_gradient"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "spatial_gradient",
+   "lang": "zh",
+   "term": null,
+   "query": "空间梯度分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spatial_gradient"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "dysbiosis_index",
+   "lang": "en",
+   "term": null,
+   "query": "Dysbiosis index",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dysbiosis_index"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "dysbiosis_index",
+   "lang": "zh",
+   "term": null,
+   "query": "计算菌群失衡指数",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dysbiosis_index"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "source_tracking",
+   "lang": "en",
+   "term": null,
+   "query": "Source tracking (FEAST-style)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "source_tracking"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "source_tracking",
+   "lang": "zh",
+   "term": null,
+   "query": "微生物来源溯源",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "source_tracking"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "strain_analyzer",
+   "lang": "en",
+   "term": null,
+   "query": "Strain-level profiling",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "strain_analyzer",
+   "lang": "zh",
+   "term": null,
+   "query": "菌株水平分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "functional_prediction",
+   "lang": "en",
+   "term": null,
+   "query": "PICRUSt2 functional prediction",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "functional_prediction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "functional_prediction",
+   "lang": "zh",
+   "term": null,
+   "query": "用PICRUSt2做功能预测",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "functional_prediction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "pathway_kegg",
+   "lang": "en",
+   "term": null,
+   "query": "KEGG pathway analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "pathway_kegg",
+   "lang": "zh",
+   "term": null,
+   "query": "KEGG通路分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rarefaction",
+   "lang": "en",
+   "term": null,
+   "query": "Rarefaction curves",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rarefaction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rarefaction",
+   "lang": "zh",
+   "term": null,
+   "query": "稀释曲线",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rarefaction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "outlier_detection",
+   "lang": "en",
+   "term": null,
+   "query": "Detect outlier samples",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "outlier_detection"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "outlier_detection",
+   "lang": "zh",
+   "term": null,
+   "query": "检测异常样本",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "outlier_detection"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "imputation",
+   "lang": "en",
+   "term": null,
+   "query": "Impute missing values",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "canonical",
+   "module": "imputation",
+   "lang": "zh",
+   "term": null,
+   "query": "缺失值填补",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "canonical",
+   "module": "batch_correction",
+   "lang": "en",
+   "term": null,
+   "query": "Correct batch effects with ComBat",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "batch_correction",
+   "lang": "zh",
+   "term": null,
+   "query": "用ComBat校正批次效应",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "normalization",
+   "lang": "en",
+   "term": null,
+   "query": "TMM normalization",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "canonical",
+   "module": "normalization",
+   "lang": "zh",
+   "term": null,
+   "query": "TMM归一化",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "canonical",
+   "module": "power_analysis",
+   "lang": "en",
+   "term": null,
+   "query": "Power analysis: how many samples are required",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "power_analysis"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "power_analysis",
+   "lang": "zh",
+   "term": null,
+   "query": "功效分析与样本量计算",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "power_analysis"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_marker",
+   "lang": "en",
+   "term": null,
+   "query": "Differential abundance of the microbiome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_marker"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "microbiome_marker",
+   "lang": "zh",
+   "term": null,
+   "query": "菌群差异分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "microbiome_marker"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_marker",
+   "lang": "en",
+   "term": null,
+   "query": "Differential metabolites",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_marker"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolome_marker",
+   "lang": "zh",
+   "term": null,
+   "query": "差异代谢物分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolome_marker"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "aldex2",
+   "lang": "en",
+   "term": null,
+   "query": "ALDEx2 differential abundance",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "aldex2"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "aldex2",
+   "lang": "zh",
+   "term": null,
+   "query": "用ALDEx2做差异分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "aldex2"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "ancom_bc",
+   "lang": "en",
+   "term": null,
+   "query": "ANCOM-BC",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "ancom_bc"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "ancom_bc",
+   "lang": "zh",
+   "term": null,
+   "query": "用ANCOM-BC做差异丰度分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "ancom_bc"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "maaslin3",
+   "lang": "en",
+   "term": null,
+   "query": "MaAsLin3 multivariable association",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "maaslin3"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "maaslin3",
+   "lang": "zh",
+   "term": null,
+   "query": "用MaAsLin3做多变量关联分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "maaslin3"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "songbird",
+   "lang": "en",
+   "term": null,
+   "query": "Songbird differential ranking",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "songbird"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "songbird",
+   "lang": "zh",
+   "term": null,
+   "query": "Songbird差异排序",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "songbird"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "paired_differential_test",
+   "lang": "en",
+   "term": null,
+   "query": "Paired differential test (before-after)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "paired_differential_test",
+   "lang": "zh",
+   "term": null,
+   "query": "配对样本前后差异检验",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "differential_prevalence",
+   "lang": "en",
+   "term": null,
+   "query": "Differential prevalence testing",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "differential_prevalence"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "differential_prevalence",
+   "lang": "zh",
+   "term": null,
+   "query": "差异检出率分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "differential_prevalence"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolite_class_enrichment",
+   "lang": "en",
+   "term": null,
+   "query": "Chemical-class enrichment of metabolites",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolite_class_enrichment",
+   "lang": "zh",
+   "term": null,
+   "query": "代谢物化学类别富集",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": null,
+   "query": "Causal effect estimation (IPTW)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "causal_effect",
+   "lang": "zh",
+   "term": null,
+   "query": "用IPTW估计因果效应",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "bidirectional_mediation",
+   "lang": "en",
+   "term": null,
+   "query": "Mediation analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "bidirectional_mediation"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "bidirectional_mediation",
+   "lang": "zh",
+   "term": null,
+   "query": "中介效应分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "bidirectional_mediation"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolic_contribution",
+   "lang": "en",
+   "term": null,
+   "query": "Microbial metabolic contribution (MIMOSA2)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolic_contribution"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "metabolic_contribution",
+   "lang": "zh",
+   "term": null,
+   "query": "微生物代谢贡献分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolic_contribution"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "random_forest",
+   "lang": "en",
+   "term": null,
+   "query": "Random forest classification",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "random_forest"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "random_forest",
+   "lang": "zh",
+   "term": null,
+   "query": "随机森林分类",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "random_forest"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "heatmap",
+   "lang": "en",
+   "term": null,
+   "query": "Heatmap",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "heatmap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "heatmap",
+   "lang": "zh",
+   "term": null,
+   "query": "热图",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "heatmap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "volcano",
+   "lang": "en",
+   "term": null,
+   "query": "Volcano plot",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "volcano"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "volcano",
+   "lang": "zh",
+   "term": null,
+   "query": "火山图",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "volcano"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "upset",
+   "lang": "en",
+   "term": null,
+   "query": "UpSet plot",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "upset"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "upset",
+   "lang": "zh",
+   "term": null,
+   "query": "UpSet图",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "upset"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "taxonomy_bar",
+   "lang": "en",
+   "term": null,
+   "query": "Taxonomy bar plot",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "taxonomy_bar"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "taxonomy_bar",
+   "lang": "zh",
+   "term": null,
+   "query": "物种组成柱状图",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "taxonomy_bar"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "network_sparcc",
+   "lang": "en",
+   "term": null,
+   "query": "SparCC network",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "network_sparcc"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "network_sparcc",
+   "lang": "zh",
+   "term": null,
+   "query": "SparCC共现网络",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "network_sparcc"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "spiec_easi",
+   "lang": "en",
+   "term": null,
+   "query": "SPIEC-EASI network",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spiec_easi"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "spiec_easi",
+   "lang": "zh",
+   "term": null,
+   "query": "SPIEC-EASI网络",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spiec_easi"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mmvec",
+   "lang": "en",
+   "term": null,
+   "query": "mmvec microbe-metabolite co-occurrence",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mmvec"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mmvec",
+   "lang": "zh",
+   "term": null,
+   "query": "用mmvec估计菌属-代谢物共现概率",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_correlation",
+    "mmvec"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_correlation",
+   "lang": "en",
+   "term": null,
+   "query": "Cross-correlation heatmap between genus and metabolites",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_correlation",
+    "heatmap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_correlation",
+   "lang": "zh",
+   "term": null,
+   "query": "菌属与代谢物的交叉相关热图",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_correlation",
+    "heatmap"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "procrustes",
+   "lang": "en",
+   "term": null,
+   "query": "Procrustes analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "procrustes"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "procrustes",
+   "lang": "zh",
+   "term": null,
+   "query": "Procrustes分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "procrustes"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mantel_test",
+   "lang": "en",
+   "term": null,
+   "query": "Mantel test",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mantel_test"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mantel_test",
+   "lang": "zh",
+   "term": null,
+   "query": "Mantel检验",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mantel_test"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "sparse_cca",
+   "lang": "en",
+   "term": null,
+   "query": "Sparse CCA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "sparse_cca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "sparse_cca",
+   "lang": "zh",
+   "term": null,
+   "query": "稀疏典型相关分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "sparse_cca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rda",
+   "lang": "en",
+   "term": null,
+   "query": "RDA (redundancy analysis)",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rda"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rda",
+   "lang": "zh",
+   "term": null,
+   "query": "冗余分析RDA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rda"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "o2pls",
+   "lang": "en",
+   "term": null,
+   "query": "O2PLS",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "o2pls"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "o2pls",
+   "lang": "zh",
+   "term": null,
+   "query": "O2PLS双向整合",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "o2pls"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rgcca",
+   "lang": "en",
+   "term": null,
+   "query": "RGCCA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rgcca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "rgcca",
+   "lang": "zh",
+   "term": null,
+   "query": "RGCCA多区块整合",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "rgcca"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mofa",
+   "lang": "en",
+   "term": null,
+   "query": "MOFA factor analysis",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mofa"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mofa",
+   "lang": "zh",
+   "term": null,
+   "query": "MOFA因子分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mofa"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mefisto",
+   "lang": "en",
+   "term": null,
+   "query": "MEFISTO",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mefisto"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "mefisto",
+   "lang": "zh",
+   "term": null,
+   "query": "MEFISTO时序因子分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mefisto"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "diablo",
+   "lang": "en",
+   "term": null,
+   "query": "DIABLO (mixOmics) supervised integration",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "diablo"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "diablo",
+   "lang": "zh",
+   "term": null,
+   "query": "DIABLO监督整合",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "diablo"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "wgcna",
+   "lang": "en",
+   "term": null,
+   "query": "WGCNA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "wgcna"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "wgcna",
+   "lang": "zh",
+   "term": null,
+   "query": "WGCNA共表达网络",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "wgcna"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_omics_gbdt",
+   "lang": "en",
+   "term": null,
+   "query": "Gradient-boosting prediction of metabolites from the microbiome",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_omics_gbdt"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_omics_gbdt",
+   "lang": "zh",
+   "term": null,
+   "query": "用梯度提升预测代谢物",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_omics_gbdt"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "gbdt_interaction",
+   "lang": "en",
+   "term": null,
+   "query": "Interaction-aware gradient boosting across omics layers",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "gbdt_interaction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "gbdt_interaction",
+   "lang": "zh",
+   "term": null,
+   "query": "跨组学交互项梯度提升",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "gbdt_interaction"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_network",
+   "lang": "en",
+   "term": null,
+   "query": "Cross-site network",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_network"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_network",
+   "lang": "zh",
+   "term": null,
+   "query": "跨位点关联网络",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_network"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_concordance",
+   "lang": "en",
+   "term": null,
+   "query": "Cross-site concordance",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_concordance"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "cross_site_concordance",
+   "lang": "zh",
+   "term": null,
+   "query": "跨位点一致性分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_concordance"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "opls_da",
+   "lang": "en",
+   "term": null,
+   "query": "OPLS-DA",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "opls_da"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "opls_da",
+   "lang": "zh",
+   "term": null,
+   "query": "OPLS-DA判别分析",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "opls_da"
+   ]
+  },
+  {
+   "family": "canonical",
+   "module": "report_generator",
+   "lang": "en",
+   "term": null,
+   "query": "Generate a PDF report",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "canonical",
+   "module": "report_generator",
+   "lang": "zh",
+   "term": null,
+   "query": "生成PDF报告",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "description",
+   "module": "outlier_detection",
+   "lang": "en",
+   "term": "outlier",
+   "query": "Run outlier on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "outlier_detection"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "cross_site_concordance",
+   "lang": "en",
+   "term": "concordance",
+   "query": "Run concordance on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "cross_site_concordance"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "o2pls",
+   "lang": "en",
+   "term": "O2PLS",
+   "query": "Run O2PLS on the microbiome and metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "o2pls"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "network_sparcc",
+   "lang": "en",
+   "term": "SparCC",
+   "query": "Run SparCC on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "network_sparcc"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "pathway_kegg",
+   "lang": "en",
+   "term": "pathway",
+   "query": "Run pathway on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "functional_prediction",
+   "lang": "en",
+   "term": "PICRUSt2",
+   "query": "Run PICRUSt2 on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "functional_prediction"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "tsne",
+   "lang": "en",
+   "term": "t-SNE",
+   "query": "Run t-SNE on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "tsne"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "maaslin3",
+   "lang": "en",
+   "term": "MaAsLin3-style",
+   "query": "Run MaAsLin3-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "maaslin3"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "maaslin3",
+   "lang": "en",
+   "term": "mixed-effects",
+   "query": "Run mixed-effects on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "maaslin3"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "random_forest",
+   "lang": "en",
+   "term": "classification",
+   "query": "Run classification on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "random_forest"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "aldex2",
+   "lang": "en",
+   "term": "ALDEx2-style",
+   "query": "Run ALDEx2-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "aldex2"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "songbird",
+   "lang": "en",
+   "term": "Songbird-style",
+   "query": "Run Songbird-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "songbird"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "songbird",
+   "lang": "en",
+   "term": "multinomial",
+   "query": "Run multinomial on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "songbird"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "enterotype",
+   "lang": "en",
+   "term": "Enterotype",
+   "query": "Run Enterotype on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "enterotype",
+   "lang": "en",
+   "term": "clustering",
+   "query": "Run clustering on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "enterotype",
+   "lang": "en",
+   "term": "K-means",
+   "query": "Run K-means on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "enterotype",
+   "lang": "en",
+   "term": "Jensen-Shannon",
+   "query": "Run Jensen-Shannon on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "enterotype",
+   "lang": "en",
+   "term": "medoid-based",
+   "query": "Run medoid-based on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "enterotype"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "heatmap",
+   "lang": "en",
+   "term": "heatmap",
+   "query": "Run heatmap on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "heatmap"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "volcano",
+   "lang": "en",
+   "term": "Volcano",
+   "query": "Run Volcano on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "volcano"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "upset",
+   "lang": "en",
+   "term": "UpSet",
+   "query": "Run UpSet on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "upset"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "upset",
+   "lang": "en",
+   "term": "intersections",
+   "query": "Run intersections on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "upset"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "mofa",
+   "lang": "en",
+   "term": "factor",
+   "query": "Run factor analysis on the microbiome and metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mofa"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "diablo",
+   "lang": "en",
+   "term": "DIABLO-style",
+   "query": "Run DIABLO-style on the microbiome and metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "diablo"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "wgcna",
+   "lang": "en",
+   "term": "WGCNA-style",
+   "query": "Run WGCNA-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "wgcna"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "wgcna",
+   "lang": "en",
+   "term": "module-trait",
+   "query": "Run module-trait correlation on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "wgcna"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "unifrac",
+   "lang": "en",
+   "term": "UniFrac-style",
+   "query": "Run UniFrac-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "unifrac",
+   "lang": "en",
+   "term": "phylogenetic",
+   "query": "Run phylogenetic distances on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "unifrac",
+   "lang": "en",
+   "term": "phylogeny",
+   "query": "Run phylogeny-aware distances on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "unifrac",
+   "lang": "en",
+   "term": "s-PD",
+   "query": "Run s-PD on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "unifrac"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "strain_analyzer",
+   "lang": "en",
+   "term": "Strain-level",
+   "query": "Run Strain-level on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "strain_analyzer",
+   "lang": "en",
+   "term": "Strain2bScan",
+   "query": "Run Strain2bScan on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "strain_analyzer"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "source_tracking",
+   "lang": "en",
+   "term": "FEAST-style",
+   "query": "Run FEAST-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "source_tracking"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "batch_correction",
+   "lang": "en",
+   "term": "ComBat-seq",
+   "query": "Run ComBat-seq on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "batch_correction",
+   "lang": "en",
+   "term": "ComBat",
+   "query": "Run ComBat on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "batch_correction",
+   "lang": "en",
+   "term": "batch",
+   "query": "Run batch effect correction on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "batch_correction"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "imputation",
+   "lang": "en",
+   "term": "imputation",
+   "query": "Run imputation on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": []
+  },
+  {
+   "family": "description",
+   "module": "paired_differential_test",
+   "lang": "en",
+   "term": "before-after",
+   "query": "Run before-after comparison on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "paired_differential_test",
+   "lang": "en",
+   "term": "signed-rank",
+   "query": "Run signed-rank test on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "ancom_bc",
+   "lang": "en",
+   "term": "ANCOM-BC",
+   "query": "Run ANCOM-BC on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "ancom_bc"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "ancom_bc",
+   "lang": "en",
+   "term": "bias-corrected",
+   "query": "Run bias-corrected differential abundance on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "ancom_bc"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "permanova_strata",
+   "lang": "en",
+   "term": "adonis2",
+   "query": "Run adonis2 on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "permanova_strata"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "mmvec",
+   "lang": "en",
+   "term": "microbe-metabolite",
+   "query": "Run microbe-metabolite co-occurrence on the microbiome and metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "mmvec"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "spiec_easi",
+   "lang": "en",
+   "term": "SPIEC-EASI",
+   "query": "Run SPIEC-EASI on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spiec_easi"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "spiec_easi",
+   "lang": "en",
+   "term": "StARS",
+   "query": "Run StARS on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spiec_easi"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "spatial_gradient",
+   "lang": "en",
+   "term": "Distance-decay",
+   "query": "Run Distance-decay on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "spatial_gradient"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "spatial_gradient",
+   "lang": "en",
+   "term": "gradient",
+   "query": "Run gradient on the microbiome data",
+   "pass": false,
+   "clarification": true,
+   "planned": []
+  },
+  {
+   "family": "description",
+   "module": "dmi",
+   "lang": "en",
+   "term": "Individuality",
+   "query": "Run Individuality on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dmi"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "icc_stability",
+   "lang": "en",
+   "term": "stability",
+   "query": "Run stability on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "icc_stability",
+   "lang": "en",
+   "term": "between-subject",
+   "query": "Run between-subject variance decomposition on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "icc_stability",
+   "lang": "en",
+   "term": "within-subject",
+   "query": "Run within-subject variance decomposition on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "icc_stability"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": "Causal",
+   "query": "Run Causal effect on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": "propensity",
+   "query": "Run propensity score weighting on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": "covariate-balance",
+   "query": "Run covariate-balance on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect",
+    "maaslin3"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": "Love-plot",
+   "query": "Run Love-plot on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "causal_effect",
+   "lang": "en",
+   "term": "propensity-overlap",
+   "query": "Run propensity-overlap on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "causal_effect"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolite_class_enrichment",
+   "lang": "en",
+   "term": "Chemical-class",
+   "query": "Run Chemical-class enrichment on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolite_class_enrichment",
+   "lang": "en",
+   "term": "over-representation",
+   "query": "Run over-representation analysis on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolite_class_enrichment",
+   "lang": "en",
+   "term": "hypergeometric",
+   "query": "Run hypergeometric enrichment on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolite_class_enrichment",
+   "lang": "en",
+   "term": "HMDB-superclass",
+   "query": "Run HMDB-superclass on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolite_class_enrichment"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "differential_prevalence",
+   "lang": "en",
+   "term": "beta-binomial",
+   "query": "Run beta-binomial on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "differential_prevalence"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "differential_prevalence",
+   "lang": "en",
+   "term": "DiPPER-style",
+   "query": "Run DiPPER-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "differential_prevalence"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolic_contribution",
+   "lang": "en",
+   "term": "MIMOSA2-STYLE",
+   "query": "Run MIMOSA2-STYLE on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolic_contribution"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "metabolic_contribution",
+   "lang": "en",
+   "term": "capacity",
+   "query": "Run capacity of the microbiome on the microbiome data",
+   "pass": false,
+   "clarification": true,
+   "planned": []
+  },
+  {
+   "family": "description",
+   "module": "metabolic_contribution",
+   "lang": "en",
+   "term": "attribution",
+   "query": "Run attribution on the microbiome data",
+   "pass": false,
+   "clarification": true,
+   "planned": []
+  },
+  {
+   "family": "description",
+   "module": "metabolic_contribution",
+   "lang": "en",
+   "term": "AGORA2",
+   "query": "Run AGORA2 on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "metabolic_contribution"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "envfit",
+   "lang": "en",
+   "term": "envfit-style",
+   "query": "Run envfit-style on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "envfit"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "envfit",
+   "lang": "en",
+   "term": "centroids",
+   "query": "Run centroids on the ordination on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "envfit",
+    "microbiome_pcoa"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "power_analysis",
+   "lang": "en",
+   "term": "Sample-size",
+   "query": "Run Sample-size calculation on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "power_analysis"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "dysbiosis_index",
+   "lang": "en",
+   "term": "Dysbiosis",
+   "query": "Run Dysbiosis on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dysbiosis_index"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "dysbiosis_index",
+   "lang": "en",
+   "term": "MD-index",
+   "query": "Run MD-index on the microbiome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "dysbiosis_index"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "opls_da",
+   "lang": "en",
+   "term": "OPLS-DA",
+   "query": "Run OPLS-DA on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "opls_da"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "opls_da",
+   "lang": "en",
+   "term": "S-plot",
+   "query": "Run S-plot on the metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "opls_da"
+   ]
+  },
+  {
+   "family": "description",
+   "module": "bidirectional_mediation",
+   "lang": "en",
+   "term": "mediation",
+   "query": "Run mediation analysis on the microbiome and metabolome data",
+   "pass": true,
+   "clarification": false,
+   "planned": [
+    "bidirectional_mediation"
+   ]
+  }
+ ]
+}

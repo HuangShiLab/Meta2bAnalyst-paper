@@ -1,0 +1,824 @@
+{
+ "_meta": "Held-out set B, pre-fix (baseline) (planner.py sha256 prefix 30454f79). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "30454f79",
+ "n_items": 86,
+ "n_failures": 42,
+ "class_counts": {
+  "missed_refusal: default pipeline returned": 7,
+  "missed_refusal: unrelated plan returned": 14,
+  "missed_refusal: scaffolding-only plan": 1,
+  "false refusal": 3,
+  "over-planning (extra modules)": 12,
+  "under-planning (modules missing)": 1,
+  "wrong module set (missing and extra)": 4
+ },
+ "items": [
+  {
+   "id": "HB03",
+   "lang": "en",
+   "query": "Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversity indices Shannon and Simpson.",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB04",
+   "lang": "zh",
+   "query": "用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。",
+   "reference": [
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB05",
+   "lang": "en",
+   "query": "Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA).",
+   "reference": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "microbiome_pcoa"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB08",
+   "lang": "zh",
+   "query": "参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB10",
+   "lang": "zh",
+   "query": "按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB12",
+   "lang": "zh",
+   "query": "用 Pearson 方法分析这些差异代谢物之间的相关性。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB15",
+   "lang": "en",
+   "query": "Compare alpha diversity among the four groups with the Wilcoxon rank-sum test.",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB17",
+   "lang": "en",
+   "query": "Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient.",
+   "reference": [
+    "cross_correlation"
+   ],
+   "planned": [],
+   "missing": [
+    "cross_correlation"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB19",
+   "lang": "en",
+   "query": "Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abundance.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB21",
+   "lang": "en",
+   "query": "Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between weightlifters and cyclists.",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [
+    "maaslin3",
+    "strain_analyzer"
+   ],
+   "missing": [],
+   "extra": [
+    "strain_analyzer"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB22",
+   "lang": "zh",
+   "query": "用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB23",
+   "lang": "en",
+   "query": "Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [
+    "normalization",
+    "pathway_kegg",
+    "rarefaction"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg",
+    "rarefaction"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB24",
+   "lang": "zh",
+   "query": "用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB26",
+   "lang": "zh",
+   "query": "用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。",
+   "reference": [],
+   "planned": [
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB28",
+   "lang": "zh",
+   "query": "在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB29",
+   "lang": "en",
+   "query": "Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution.",
+   "reference": [
+    "metabolome_pca"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB30",
+   "lang": "zh",
+   "query": "建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。",
+   "reference": [
+    "opls_da"
+   ],
+   "planned": [
+    "diablo",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "diablo"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB31",
+   "lang": "en",
+   "query": "Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importance in projection (VIP) > 1.",
+   "reference": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "planned": [
+    "microbiome_marker",
+    "random_forest"
+   ],
+   "missing": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "extra": [
+    "microbiome_marker",
+    "random_forest"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HB32",
+   "lang": "zh",
+   "query": "对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MSI 等级给注释定级。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB33",
+   "lang": "en",
+   "query": "Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites identified in fecal and plasma.",
+   "reference": [],
+   "planned": [
+    "network_sparcc"
+   ],
+   "missing": [],
+   "extra": [
+    "network_sparcc"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB36",
+   "lang": "en",
+   "query": "Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the results with QIIME 2.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB39",
+   "lang": "zh",
+   "query": "按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB41",
+   "lang": "zh",
+   "query": "基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。",
+   "reference": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "tsne",
+    "umap"
+   ],
+   "missing": [],
+   "extra": [
+    "tsne",
+    "umap"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB42",
+   "lang": "en",
+   "query": "Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method of delivery and breastfeeding, separately for the 2-week and 18-month data and with both time points in one model.",
+   "reference": [
+    "envfit"
+   ],
+   "planned": [
+    "microbiome_pcoa"
+   ],
+   "missing": [
+    "envfit"
+   ],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HB43",
+   "lang": "zh",
+   "query": "检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HB47",
+   "lang": "en",
+   "query": "Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2, compute the length-normalized mean depth, and take the ratio of ITS depth to the median single-copy marker gene depth.",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HB51",
+   "lang": "en",
+   "query": "Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adjusted nutrients and food groups from the questionnaires administered at two time points.",
+   "reference": [],
+   "planned": [
+    "icc_stability"
+   ],
+   "missing": [],
+   "extra": [
+    "icc_stability"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB53",
+   "lang": "en",
+   "query": "Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiome profiling of the raw reads.",
+   "reference": [],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB54",
+   "lang": "zh",
+   "query": "用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB56",
+   "lang": "zh",
+   "query": "用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。",
+   "reference": [],
+   "planned": [
+    "pathway_kegg"
+   ],
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB59",
+   "lang": "en",
+   "query": "Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test.",
+   "reference": [],
+   "planned": [
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "unifrac"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB60",
+   "lang": "zh",
+   "query": "用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。",
+   "reference": [],
+   "planned": [
+    "heatmap",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "heatmap",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB62",
+   "lang": "zh",
+   "query": "用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB64",
+   "lang": "zh",
+   "query": "用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB67",
+   "lang": "en",
+   "query": "For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction, excluding microbial taxa with a mean relative abundance below 0.001.",
+   "reference": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "planned": [
+    "cross_correlation"
+   ],
+   "missing": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "extra": [
+    "cross_correlation"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HB69",
+   "lang": "en",
+   "query": "Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples.",
+   "reference": [],
+   "planned": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "missing": [],
+   "extra": [
+    "mantel_test",
+    "metabolome_marker",
+    "metabolome_pca",
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova",
+    "procrustes"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB70",
+   "lang": "zh",
+   "query": "在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB72",
+   "lang": "zh",
+   "query": "基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。",
+   "reference": [
+    "microbiome_alpha",
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [
+    "unifrac"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HB75",
+   "lang": "en",
+   "query": "Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantitative Bray–Curtis and weighted UniFrac.",
+   "reference": [
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB79",
+   "lang": "en",
+   "query": "Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs against Silva) and QIIME2 with specific primers for each region.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: default pipeline returned"
+  },
+  {
+   "id": "HB80",
+   "lang": "zh",
+   "query": "对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。",
+   "reference": [],
+   "planned": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB81",
+   "lang": "en",
+   "query": "Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Euler diagram.",
+   "reference": [
+    "upset"
+   ],
+   "planned": [],
+   "missing": [
+    "upset"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  }
+ ]
+}

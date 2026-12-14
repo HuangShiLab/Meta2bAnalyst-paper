@@ -1,0 +1,84 @@
+{
+ "_meta": "Held-out set A, after iteration 2 (planner.py sha256 prefix 879badb7). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "879badb7",
+ "n_items": 23,
+ "n_failures": 4,
+ "class_counts": {
+  "over-planning (extra modules)": 2,
+  "under-planning (modules missing)": 2
+ },
+ "items": [
+  {
+   "id": "HO-L1",
+   "lang": "en",
+   "query": "Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "microbiome_alpha",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "unifrac"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HO-L6",
+   "lang": "zh",
+   "query": "对差异代谢物做代谢通路富集分析",
+   "reference": [
+    "metabolite_class_enrichment"
+   ],
+   "planned": [
+    "metabolite_class_enrichment",
+    "metabolome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HO-M2",
+   "lang": "en",
+   "query": "Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites",
+   "reference": [
+    "microbiome_alpha",
+    "rarefaction"
+   ],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [
+    "rarefaction"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HO-M7",
+   "lang": "en",
+   "query": "Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change",
+   "reference": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "planned": [
+    "opls_da"
+   ],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  }
+ ]
+}
