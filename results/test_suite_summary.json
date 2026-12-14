@@ -1,10 +1,17 @@
 {
-  "_meta": "Full backend pytest run of 2026-12-05 inside the deployment container (docker exec meta2banalyst-backend-1 python -m pytest tests/ -q), after the registry-description update and the BIOM robustness fixes (+2 regression tests; author-initiated format audit, 2026-12-05). Reproduce with the same command; the Redis failure is environment-dependent (LRU eviction under containerized runs).",
-  "date": "2026-12-05",
-  "command": "python -m pytest tests/ -q",
-  "total": 699,
-  "passed": 697,
-  "failed": 1,
-  "skipped": 1,
-  "known_failure": "environment-dependent Redis LRU eviction (unrelated to analysis code)"
+ "_meta": "Full backend pytest run of 2026-12-14 on the shipped planner (iteration 4, planner.py sha256 60646d33), inside a container created from the deployment image (meta2banalyst-backend:local) whose app/ and tests/ directories were verified file-by-file (sha256) to be identical to software-repo commit d9a2199: python -m pytest tests -q -p no:cacheprovider. No failure; the one skip is environment-dependent. History: the 2026-12-05 run of the pre-iteration planner had 699 tests, 697 passed, 1 failed for a known environment-dependent reason (Redis LRU eviction under containerized runs), 1 skipped.",
+ "date": "2026-12-14",
+ "software_commit": "d9a2199",
+ "planner_sha256_prefix": "60646d33",
+ "command": "python -m pytest tests -q -p no:cacheprovider",
+ "total": 994,
+ "passed": 993,
+ "failed": 0,
+ "skipped": 1,
+ "duration_s": 207.88,
+ "planner_tests": {
+  "tests_in_files_test_planner_py": 357,
+  "mechanism_tests_iterations_2_to_4": 48,
+  "how_counted": "pytest --collect-only on backend/tests/test_planner*.py in the same container"
+ }
 }

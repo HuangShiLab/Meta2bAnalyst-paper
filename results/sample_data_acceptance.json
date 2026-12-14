@@ -1,23 +1,24 @@
 {
- "_meta": "Sample-data acceptance harness (2026-12-05, live stack on localhost:8080, student01 account): every dataset in sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). scripts/sample_data_acceptance.py. Honest clarification counts as a pass by design (moving-pictures ships metadata only; the urine metabolome files carry saliva sample IDs upstream, so the platform runs the usable part and discloses the unloaded layer).",
- "date": "2026-12-05",
+ "_meta": "Sample-data acceptance harness, re-run 2026-12-14 on the live stack (localhost:8080, student01 account) after the shipped planner (iteration 4, sha256 60646d33) was deployed to the backend container and the backend restarted: every dataset in sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). scripts/sample_data_acceptance.py. Honest clarification counts as a pass by design (moving-pictures ships metadata only; the urine metabolome files carry saliva sample IDs upstream, so the platform runs the usable part and discloses the unloaded layer). The 2026-12-05 run (10/10, before the held-out iterations) is kept in the git history of this file.",
+ "date": "2026-12-14",
+ "planner_sha256_prefix": "60646d33",
  "n_datasets": 10,
  "n_passed": 10,
  "datasets": [
   {
    "dataset": "microbiome/mBio-261",
    "passed": true,
-   "detail": "steps ok (['step1_validate', 'step5_microbiome_alpha', 'step2_mb_marker', 'step4_report']...)"
+   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_microbiome_alpha', 'step4_report']...)"
   },
   {
    "dataset": "metabolome/Matched-261",
    "passed": true,
-   "detail": "steps ok (['step1_validate', 'step5_metabolome_pca', 'step3_met_marker', 'step4_report']...)"
+   "detail": "steps ok (['step1_validate', 'step4_metabolome_pca', 'step3_met_marker', 'step4_report']...)"
   },
   {
    "dataset": "multi-omics/mBio-dual",
    "passed": true,
-   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step3_met_marker', 'step4_report']...)"
+   "detail": "steps ok (['step1_validate', 'step5_cross_correlation', 'step2_mb_marker', 'step3_met_marker']...)"
   },
   {
    "dataset": "multi-site/saliva",
@@ -32,7 +33,7 @@
   {
    "dataset": "collections/hmp2-mbx",
    "passed": true,
-   "detail": "steps ok (['step1_validate', 'step4_metabolome_pca']...)"
+   "detail": "steps ok (['step1_validate', 'step2_metabolome_pca']...)"
   },
   {
    "dataset": "collections/hmp2-mgx",
