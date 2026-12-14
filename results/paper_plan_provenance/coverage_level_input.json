@@ -1,0 +1,968 @@
+[
+ {
+  "paper": "huang2021_mbio",
+  "n": 1,
+  "analysis": "16S raw-read preprocessing (QIIME 1.9.1 pipeline)",
+  "quote": "raw sequences were pre-processed following the standard QIIME (v.1.9.1) pipeline (37)"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 2,
+  "analysis": "OTU clustering at 97% similarity against OralCore database",
+  "quote": "Clustering of OTUs was conducted at the 97% similarity level using the OralCore database (38)"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 3,
+  "analysis": "Genus-level agglomeration of taxonomically assigned sequences",
+  "quote": "Taxonomically assigned sequences were further agglomerated at the genus level for structural comparison of microbiomes."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 4,
+  "analysis": "Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM)",
+  "quote": "Tracefinder (Thermo, USA) was applied for metabolite identification and peak integration. The peaks were manually checked for the analysis."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 5,
+  "analysis": "Pooled QC samples for system stability (targeted and untargeted batches)",
+  "quote": "Pooled QC samples were inserted in the batch to ensure system stability."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 6,
+  "analysis": "Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence",
+  "quote": "Tracefinder (Thermo, USA) was used for metabolite identification based on MS/MS fragment matching. LS score was applied to confirm the confidence of metabolite identification."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 7,
+  "analysis": "Missing-value imputation (half of minimum value)",
+  "quote": "The missing values were replaced with half of the minimum values in all the samples."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 8,
+  "analysis": "Peak-area normalization relative to mean total area per sample",
+  "quote": "Peak areas were normalized relative to the mean of the total area of a sample."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 9,
+  "analysis": "Cytokine concentration from five-parameter standard-curve fit (xPONENT)",
+  "quote": "Cytokine concentrations were calculated by xPONENT build 4.2.1441.0 (Luminex Corp.) using a five-parameter fit algorithm."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 10,
+  "analysis": "PCoA of plaque microbiome",
+  "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 11,
+  "analysis": "PCoA of plaque metabolome",
+  "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package."
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 12,
+  "analysis": "PERMANOVA variance explained, plaque microbiome (each variable fitted independently)",
+  "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 13,
+  "analysis": "PERMANOVA variance explained, plaque metabolome (each variable fitted independently)",
+  "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 14,
+  "analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+  "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 15,
+  "analysis": "CLR transformation of microbial taxonomic profiles",
+  "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 16,
+  "analysis": "Differential abundance of microbial taxa between time points or groups",
+  "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 17,
+  "analysis": "Differential abundance of plaque metabolites between time points or groups",
+  "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 18,
+  "analysis": "Differential abundance of salivary cytokines between time points or groups",
+  "quote": "The transformed abundances were then used to perform differential abundance analyses between time points or groups using custom R functions"
+ },
+ {
+  "paper": "huang2021_mbio",
+  "n": 19,
+  "analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+  "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05)."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 1,
+  "analysis": "Metagenome read demultiplexing and BAM/FASTQ generation (Picard)",
+  "quote": "Post-sequencing de-multiplexing and generation of BAM and FASTQ files were generated using the Picard suite"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 2,
+  "analysis": "Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk)",
+  "quote": "Demultiplexed reads were further processed by trimming off barcodes, semi-random primer sequences, and Illumina adapters."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 3,
+  "analysis": "Putative viral genome assembly (clustering/mapping assembly)",
+  "quote": "the viral analysis pipeline uses a clustering algorithm creates putative viral genomes using a mapping assembly strategy"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 4,
+  "analysis": "Viral taxonomy assignment",
+  "quote": "Viral taxonomies were assigned using a scoring system that incorporates nucleotide and translated nucleotide alignment results in a per-base fashion"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 5,
+  "analysis": "LC–MS peak processing (Progenesis QI)",
+  "quote": "processed using Progenesis QIsoftware (v 2.0, Nonlinear Dynamics) to detect and de-isotope peaks, perform chromatographic retention time alignment, and integrate peak areas"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 6,
+  "analysis": "Metabolite identification by retention time and mass matching",
+  "quote": "Identification of nontargeted metabolite LC–MS peaks was conducted by: i) matching measured retention times and masses to mixtures of reference metabolites"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 7,
+  "analysis": "Metabolite temporal drift normalisation with pooled reference samples",
+  "quote": "Temporal drift was monitored and normalized with the intensities of features measured in the pooled reference samples."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 8,
+  "analysis": "Peptide identification and protein roll-up (MSGF+, target–decoy FDR)",
+  "quote": "Mass spectra from the resulting analyses were evaluated using the MSGF+ software59 v10072 using the HMP 1 gut reference genomes"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 9,
+  "analysis": "16S read demultiplexing and pair merging (USEARCH)",
+  "quote": "Read pairs were demultiplexed and merged using USEARCH v7.0.109064"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 10,
+  "analysis": "16S OTU clustering at 97% similarity (UPARSE)",
+  "quote": "Sequences were clustered into OTUs at a similarity threshold of 97% using the UPARSE algorithm65"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 11,
+  "analysis": "OTU taxonomy assignment (SILVA V4 subset)",
+  "quote": "OTUs were subsequently mapped to a subset of the SILVA database66 containing only sequences from the V4 region of the 16S rRNA gene to determine taxonomies."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 12,
+  "analysis": "Taxonomic profiles by mapping reads to OTUs",
+  "quote": "Abundances were then recovered by mapping the demultiplexed reads to the UPARSE OTUs, producing the final taxonomic profiles."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 13,
+  "analysis": "16S sample QC filter (at least 1,000 mapped reads)",
+  "quote": "The 150 samples with ≥1,000 mapped reads were used in downstream analyses."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 14,
+  "analysis": "Host RNA-seq demultiplexing and lane aggregation (Picard pipeline)",
+  "quote": "Data were organized using the Broad Institute Picard Pipeline which includes de-multiplexing and lane aggregation."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 15,
+  "analysis": "Exome read alignment and pre-processing (Picard/GATK pipeline)",
+  "quote": "Output from Illumina software was processed by the Picard pipeline to yield BAM files containing calibrated, aligned reads."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 16,
+  "analysis": "Per-sample variant calling and joint genotyping (GATK)",
+  "quote": "variant discovery (including per-sample variant calling and joint genotyping)"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 17,
+  "analysis": "Variant filtering to callset (GATK)",
+  "quote": "variant filtering to produce callset ready for downstream genetic analysis, using Genome Analysis Toolkit (GATK)"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 18,
+  "analysis": "RRBS alignment and QC metrics (Picard)",
+  "quote": "Samples were analysed with Picard 2.9.4 using default parameters, resulting in a mean alignment rate to the human genome hg19 of 95.1%."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 19,
+  "analysis": "MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts)",
+  "quote": "sequencing reads from each sample in a pool were demultiplexed based on their associated barcode sequence using custom scripts"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 20,
+  "analysis": "Human-read filtering (KneadData)",
+  "quote": "reads mapping to the human genome were first filtered out using KneadData 0.7.0"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 21,
+  "analysis": "Taxonomic profiling (MetaPhlAn2)",
+  "quote": "Taxonomic profiles of shotgun metagenomes were generated using MetaPhlAn272 v2.6.0"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 22,
+  "analysis": "Functional profiling (HUMAnN2)",
+  "quote": "Functional profiling was performed by HUMAnN273 v0.11.0"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 23,
+  "analysis": "MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance)",
+  "quote": "only samples (metagenomes and metatranscriptomes) with at least 1 million reads (after human filtering) and at least one non-zero microbial abundance detected by MetaPhlAn2 were used"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 24,
+  "analysis": "Principal coordinates analysis (cmdscale)",
+  "quote": "Principal coordinates plots were generated with the cmdscale function in the R package stats."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 25,
+  "analysis": "Species-level functional summaries and transcription ratios",
+  "quote": "Functional profiles per clade (typically species) were further quantified by summing the total sum-normalized stratified abundance attributed to each organism"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 26,
+  "analysis": "Metaproteomic gene family profiles (peptides to UniRef90 via Diamond)",
+  "quote": "Gene family profiles were generated from metaproteomic peptides using UniRef90 identifiers by mapping peptide sequences to the Diamond-annotated reference in HUMAnN2 v0.11.0"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 27,
+  "analysis": "Normalisation of profiles before dissimilarity calculation",
+  "quote": "Profiles were first normalized before calculation of dissimilarities."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 28,
+  "analysis": "Dietary distance matrix (ordinal intake frequencies, Manhattan distance)",
+  "quote": "Dietary distance matrices were calculated by ordering the dietary intake frequencies from less to more frequent, assigning integers to these levels, and calculating the Manhattan distance."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 29,
+  "analysis": "Mantel tests of covariation between measurement types (inter-individual and within-subject)",
+  "quote": "Quantifications of covariation between measurement types in Fig. 1e were done using Mantel tests."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 30,
+  "analysis": "PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis)",
+  "quote": "Quantifications of variance explained in Fig. 1f were calculated using PERMANOVA with the adonis function in the R package Vegan"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 31,
+  "analysis": "Differential abundance by per-feature linear mixed-effects model",
+  "quote": "Transformed abundances were then fit with the following per-feature linear mixed-effects model"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 32,
+  "analysis": "Viral presence/absence differential testing (logistic random-effects model)",
+  "quote": "except for viruses, where a logistic random effects model was considered with the glmer function from the lmer R package"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 33,
+  "analysis": "Differential host gene expression (edgeR glmQLFit)",
+  "quote": "Differentially expressed human genes between disease groups were quantified using a quasi-likelihood negative binomial generalized log-linear model (glmQLFit)"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 34,
+  "analysis": "KEGG enrichment of differentially expressed host genes (hypergeometric test)",
+  "quote": "Gene enrichment analysis was performed on differentially expressed genes against the KEGG database82 using a one-sided hypergeometric test in the package limma83."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 35,
+  "analysis": "Partial Spearman association of host gene expression with biopsy taxa",
+  "quote": "Associations between host gene expression and biopsy taxonomic profiles were assessed using partial Spearman correlation, accounting for BMI, age at consent, sex and diagnosis."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 36,
+  "analysis": "Linkage-disequilibrium pruning of SNPs (PLINK)",
+  "quote": "Pruning was first performed in HMP2 using the –indep-pairwise 1500 150 0.1 command in PLINK85"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 37,
+  "analysis": "Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK)",
+  "quote": "we performed genome-wide estimation of identity-by-descent allele sharing on the combined data set using the –genome function in PLINK"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 38,
+  "analysis": "SNP–taxon association linear mixed-effects model",
+  "quote": "We used the following linear mixed effect model with the SNP as a predictor variable, coded with an additive genetic model"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 39,
+  "analysis": "LCT SNP association with dairy intake (mixed-effects model)",
+  "quote": "Associations between the rs1042712 SNP of the LCT locus89 and self-reported milk intake from dietary recall forms were tested using the same mixed effect model."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 40,
+  "analysis": "Weighted kernel density ridgeline plots of differentially abundant features",
+  "quote": "the bandwidth for kernel density estimation was selected independently for the portion of each feature above the detection limit"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 41,
+  "analysis": "Dysbiosis score and classification (median Bray–Curtis to non-IBD reference)",
+  "quote": "The dysbiosis score of a given sample was then defined as the median Bray–Curtis dissimilarity to this reference sample set, excluding samples that came from the same subject"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 42,
+  "analysis": "Metabolomic dysbiosis score and concordance with metagenomic dysbiosis",
+  "quote": "we defined a metabolomic dysbiosis score as the median Bray–Curtis dissimilarity of one metabolomic profile to the non-IBD metabolomic profiles (after the 20th week)"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 43,
+  "analysis": "Sensitivity of dysbiosis classification to reference set (HMP1-II)",
+  "quote": "we also performed the dysbiosis classification using the HMP1-II stool samples10 as the reference sample set instead of the non-IBD samples"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 44,
+  "analysis": "Censored maximum-likelihood estimates of dysbiosis durations and intervals",
+  "quote": "Estimates of the durations of and time between dysbioses were then obtained from a censored maximum likelihood estimator for the mean of an exponential distribution."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 45,
+  "analysis": "Dysbiosis versus disease location in CD (logistic random-effects regression)",
+  "quote": "an F-test of no significance was used with a Kenward–Roger approximation of degrees of freedom91 in a logistic random effects regression that models dysbiosis as the binary outcome"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 46,
+  "analysis": "Power-law fits of Bray–Curtis dissimilarity versus time lag",
+  "quote": "were performed by fitting a power-law curve with free intercept by least-squares using the neldermead function from the R package nloptr"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 47,
+  "analysis": "Microbiome and metabolome shift detection by kernel density thresholds",
+  "quote": "kernel density estimates were generated for the distribution of Bray–Curtis dissimilarities between profiles from different individuals without IBD"
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 48,
+  "analysis": "Lenient cross-measurement temporal sample matching",
+  "quote": "For a given set of measurement types to be matched for a particular subject, find the first time window in which all measurement types have at least one produced sample."
+ },
+ {
+  "paper": "lloydprice2019_ibd",
+  "n": 49,
+  "analysis": "Cross-measurement association testing (covariate residualisation, HAllA Spearman)",
+  "quote": "Spearman associations using HAllA 0.8.17 (hierarchical all-against-all association testing"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 1,
+  "analysis": "Exome variant calling",
+  "quote": "Variant calling was performed using an in-house developed automated pipeline52."
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 2,
+  "analysis": "RNA-seq alignment and quantification",
+  "quote": "The TopHat package53 was used to align the reads to the hg19 reference genome"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 3,
+  "analysis": "16S read processing and quality control",
+  "quote": "Reads were further processed by removing sequences with low quality (average qual <35) and ambiguous bases (Ns). Chimeric amplicons were removed using UChime"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 4,
+  "analysis": "16S OTU picking and taxonomic assignment",
+  "quote": "amplicon sequences were clustered and operational taxonomic units (OTU) picked by Usearch against GreenGenes database"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 5,
+  "analysis": "mWGS read processing",
+  "quote": "Downstream processing of the mWGS reads included a) identification and masking of human reads"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 6,
+  "analysis": "Transcriptome low-count gene filtering",
+  "quote": "For data preprocessing, we first removed genes with average read counts over all samples smaller than 0.5."
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 7,
+  "analysis": "xCell PBMC cell-type deconvolution",
+  "quote": "We also used the xCell algorithm56 to deconvolute PBMC cell types based on RNA-seq data"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 8,
+  "analysis": "LC–MS feature processing and filtering",
+  "quote": "processed using Progenesis QI (Nonlinear Dynamics). Metabolic features from blanks and that did not show sufficient linearity upon dilution were discarded."
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 9,
+  "analysis": "KNN imputation of metabolomics missing values",
+  "quote": "missing values were imputed using the k-nearest neighbours method"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 10,
+  "analysis": "LOESS normalisation of MS signal drift",
+  "quote": "Each metabolic feature signal drift with time was independently corrected by fitting a LOESS curve to the MS signal measured in QCs"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 11,
+  "analysis": "Metabolite annotation",
+  "quote": "among which 431 were identified by matching retention time and fragmentation spectra to authentic standards or by comparing fragmentation spectra to public repositories."
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 12,
+  "analysis": "SWATH proteomics processing and quantification",
+  "quote": "Peak groups from individual runs were statistically scored with pyProphet59 and all runs were aligned using TRIC60 to produce a final data matrix with 1% FDR at peptide level"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 13,
+  "analysis": "Proteomics batch correction by PC subtraction",
+  "quote": "To reduce batch effects, we performed subtraction of the principal components showing a major batch bias using Perseus61 1.4.2.40"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 14,
+  "analysis": "Luminex cross-batch correction",
+  "quote": "Results from different batches were further corrected using controls and replicates shared between batches"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 15,
+  "analysis": "Log transformation of metabolite and protein intensities",
+  "quote": "Metabolites and protein MS intensities were log-transformed"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 16,
+  "analysis": "log2(n + 1) transformation of transcript counts",
+  "quote": "while transcripts read counts were log2(n + 1) transformed"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 17,
+  "analysis": "Microbial taxa and gene prevalence filtering",
+  "quote": "Only microbial taxa that were present (>0) or microbial genes with >0.1% abundance in more than a half of the entire collection (>400)"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 18,
+  "analysis": "Arcsine transformation of microbial taxa and genes",
+  "quote": "Microbial taxa and genes were arcsine transformed for downstream linear analyses62,63"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 19,
+  "analysis": "Cohort and individual interquartile range",
+  "quote": "To evaluate the dispersion pattern of values per analyte across the whole cohort and within each subject, we used IQR to describe this variation"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 20,
+  "analysis": "Healthy baseline variance decomposition (LME, ICC)",
+  "quote": "lmer(Exp ~ 1 + Days + A1C + SSPG + FPG + (1|SubjectID), data = data set, REML = FALSE)"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 21,
+  "analysis": "Variance explained by fixed factors (ANOVA)",
+  "quote": "Variations explained by fixed factors (Days, A1C, SSPG and FPG) were extracted by anova()"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 22,
+  "analysis": "NMDS of healthy visits",
+  "quote": "The distance among healthy visits were calculated using Manhattan method in metaMDSdist() function from R vegan package and the MDS analysis using metaMDS() with k = 2"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 23,
+  "analysis": "Individuality score",
+  "quote": "We calculated an individuality score (ind_score) by using the median value of healthy baselines in each individual and averaging pairwise distance among all individuals"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 24,
+  "analysis": "Association with time (rmcorr)",
+  "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 25,
+  "analysis": "Association with SSPG (partial Pearson correlation)",
+  "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 26,
+  "analysis": "Insulin-resistant versus insulin-sensitive association in healthy baseline",
+  "quote": "insulin-resistant/insulin-sensitive classification was first applied as dummy variables (insulin-sensitive as 0, insulin-resistant as 1) before further analyses"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 27,
+  "analysis": "AUC test for differential 'omics during stress events",
+  "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) test"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 28,
+  "analysis": "Linear regression with time covariate (benchmark for AUC test)",
+  "quote": "we compared the AUC performance with one of the standard methods for longitudinal analysis, that is, linear regression (LR) analysis with the time covariate"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 29,
+  "analysis": "Paired t-test per event category",
+  "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 30,
+  "analysis": "Transcriptome size-factor normalisation and log(x + 0.5)",
+  "quote": "Transcriptome data were normalized according to size factor and converted into the log space by log(Xij + 0.5) for downstream analyses"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 31,
+  "analysis": "DESeq2 comparison for stage-wise transcript tests",
+  "quote": "we compared the performance of the paired t-test with the DESeq2 method for differential analyses of transcriptome data"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 32,
+  "analysis": "Ingenuity pathway analysis",
+  "quote": "We applied ingenuity pathway analysis (IPA)67 to search for enriched pathways in our list of differentially expressed ’omics molecules"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 33,
+  "analysis": "Fuzzy c-means clustering of temporal patterns",
+  "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 34,
+  "analysis": "Classifier data preparation (VST, size factor, z-transformation)",
+  "quote": "For the transcriptome data, we applied VST (variance stabilization transformation) from the DeSeq2 algorithm55"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 35,
+  "analysis": "L1-regularised logistic regression and SVM classification",
+  "quote": "We executed LR and SVM for our prediction models, as implemented in python package sklearn. For both methods, l1 regularization is used to encourage the sparsity of the learned coefficient"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 36,
+  "analysis": "Within-individual correlation network (rmcorr)",
+  "quote": "Within-individual correlations (at the personal level). This takes all the healthy visits per subject into account, and used linear mixed effect models to account for repeated samplings"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 37,
+  "analysis": "Between-individual correlation network (partial correlation)",
+  "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression pcor.test() function"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 38,
+  "analysis": "Microbiome–host network (CLR + rmcorr)",
+  "quote": "we accounted for compositional effects via CLR and repeated measurements via rmcorr (CLR + rmcorr). For all microbiome–host networks (Fig. 5c, d), we used this approach"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 39,
+  "analysis": "SparCC microbial–microbial network",
+  "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)"
+ },
+ {
+  "paper": "zhou2019_prediabetes",
+  "n": 40,
+  "analysis": "Personal outlier analysis",
+  "quote": "Outlier analysis. To account for healthy baseline variability, only subjects with at least three healthy visits were included in the analysis."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 1,
+  "analysis": "Read quality assessment of 16S reads (FastQC)",
+  "quote": "Quality assessment of the sequenced reads using FastQC revealed poor quality in the reverse reads, preventing their merge with the forward reads."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 2,
+  "analysis": "ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal)",
+  "quote": "processed with an in-house pipeline based on a previous study110, which implements DADA2111 to learn error rates, dereplicate amplicons, remove chimeras, identify amplicon sequence variants (ASVs)"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 3,
+  "analysis": "Taxonomic assignment of ASVs (RDP classifier, SILVA v138)",
+  "quote": "Taxonomy was assigned using the RDP classifier112 utilizing the SILVA v138 training set as the reference."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 4,
+  "analysis": "Sequence alignment (DECIPHER) and phylogenetic tree (phangorn)",
+  "quote": "Multiple sequence alignment was conducted with DECIPHER113, and a maximum likelihood tree was built using the neighbor-joining method in phangorn114."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 5,
+  "analysis": "Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs",
+  "quote": "ASVs present in less than 5% of the samples were removed, leaving 5,851,506 reads that were assigned to 384 taxa."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 6,
+  "analysis": "Linear regression with VIF screening for BMI-associated variables",
+  "quote": "we first conducted a linear regression analysis to identify variables significantly associated with BMI. We removed highly multicollinear variables from this regression"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 7,
+  "analysis": "Cohort matching (MatchIt)",
+  "quote": "We then used MatchIt v4.5.4 to match for sex, age, and other variables significantly associated with oral health."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 8,
+  "analysis": "PCA of blood and urine biomarkers (prcomp)",
+  "quote": "Principal component analysis (PCA) was performed on a set of 49 non-redundant blood and urine biomarkers"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 9,
+  "analysis": "Removal of sex effect from biomarkers (limma)",
+  "quote": "we regressed out the effect of sex using the limma package and conducted all downstream analyses on the residualized biomarker data"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 10,
+  "analysis": "EnvFit of metadata on biomarker composition",
+  "quote": "Associations between metadata and biomarker composition were assessed using the envfit function."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 11,
+  "analysis": "Random forest classifier on blood and urine biomarkers (AUC)",
+  "quote": "a random forest classifier was trained on the residualized data, and performance was assessed using area under the receiver operating characteristic curve (AUC)"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 12,
+  "analysis": "Demultiplexing of metagenomic reads (bcl2fastq2)",
+  "quote": "Paired-end libraries were demultiplexed using bcl2fastq2 v2.20.0.422 (Illumina), allowing up to one mismatch in the index barcode sequence"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 13,
+  "analysis": "Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC)",
+  "quote": "quality trimmed with Trimmomatic v0.36 and processed with fastp115 in order to remove poly-G tails. After quality trimming, reads were assessed for quality using FastQC"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 14,
+  "analysis": "Host read removal (metaWRAP, hg38)",
+  "quote": "High quality reads were mapped to the human genome (hg38) with metaWRAP117 to remove human derived sequences."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 15,
+  "analysis": "Taxonomic profiling (MetaPhlAn v4)",
+  "quote": "Taxonomic profiling was conducted using MetaPhlAn v4.0.433 to generate relative abundances of microbial species identified in each sample."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 16,
+  "analysis": "Functional profiling (HUMAnN 3.5, CPM-normalised gene families)",
+  "quote": "Functional characterization of the metagenomic reads was performed using HUMAnN 3.5118 using the ChocoPhlAn and UniRef90 databases (release 201901b)."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 17,
+  "analysis": "De novo assembly (MEGAHIT) and assembly quality check (QUAST)",
+  "quote": "MEGAHIT v1.2.9119 was used for independent de novo assembly of metagenomic samples and assembly quality was assessed with QUAST v5.0.2120."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 18,
+  "analysis": "Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP)",
+  "quote": "Genome bins were initially constructed from resulting scaffolds with >1,000 base pairs using three binning tools; CONCOCT121, MaxBin2122 and metaBAT2123."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 19,
+  "analysis": "MAG quality assessment (CheckM, MIMAG criteria)",
+  "quote": "CheckM v1.2.270 used to assess the quality of MAGs by estimating several criteria established by MIMAG69, including completion, contamination"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 20,
+  "analysis": "MAG taxonomic classification (GTDB-Tk)",
+  "quote": "Taxonomic classification of all MAGs was assigned using GTDB-Tk v2.4.1 (release R226)"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 21,
+  "analysis": "Gene prediction and functional annotation of MAGs (Bakta)",
+  "quote": "Open reading frame prediction and functional annotation of microbial genes was performed with Bakta v1.6.1"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 22,
+  "analysis": "MAG dereplication (FastANI, 95% ANI) and novel-species designation",
+  "quote": "MAGs were dereplicated using FastANI v1.32125 clustering with a cutoff of ≥95% Average Nucleotide Identity (ANI), resulting in 221 unique MAGs."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 23,
+  "analysis": "Phylogenomic tree of MAGs (GToTree, FastTree)",
+  "quote": "alignments of their single-copy gene (SCGs) using hidden Markov model (HMM) profiles on GToTree v1.7.06126. Phylogenomic trees were inferred with FastTree v2.1.11127"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 24,
+  "analysis": "MAG annotation curation and functional categories (DRAM)",
+  "quote": "DRAM v1.4.6 (Shaffer et al., 2020) was used to curate gene annotations and infer functional categories."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 25,
+  "analysis": "Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG)",
+  "quote": "Pangenomics analysis and identification of enriched functional pathways within the 221 dereplicated MAGs were performed using Anvi’o"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 26,
+  "analysis": "LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels)",
+  "quote": "Data pre-processing for untargeted peak-picking, alignment, and deconvolution, and metabolite annotation was carried out using Compound Discoverer v3.3"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 27,
+  "analysis": "Rarefaction curves and rarefied alpha diversity (richness, Shannon)",
+  "quote": "Alpha diversity was assessed using species richness and Shannon’s Diversity Index, with reads rarefied to various depths between 1,000 and 10,000. For each depth, 100 iterations were performed"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 28,
+  "analysis": "Kruskal-Wallis test on species richness across groups with Dunn post-hoc",
+  "quote": "Kruskal–Wallis test was used to assess the differences in species richness between groups, with Dunn’s post-hoc applied for pairwise comparisons."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 29,
+  "analysis": "Generalised linear mixed model of Shannon diversity on covariates",
+  "quote": "A generalized linear mixed-effects model was used to identify covariates associated with Shannon Diversity Index, treating samples as a random effect."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 30,
+  "analysis": "Random forest classifier on ASVs, obese vs control (AUC, varImp)",
+  "quote": "The data was partitioned into training (80%) and testing (20%) sets, the model was fit using ten-fold cross validation repeated three times using 500 trees."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 31,
+  "analysis": "Beta diversity PCoA, unweighted UniFrac (ASV level)",
+  "quote": "beta diversity was assessed at the ASV level using unweighted UniFrac, weighted UniFrac, and Bray–Curtis distances"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 32,
+  "analysis": "Beta diversity PCoA, weighted UniFrac (ASV level)",
+  "quote": "Unsupervised clustering was performed with Principal Coordinate Analyses (PCoA) using the phyloseq package and visualized with the ggplot2 package in R."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 33,
+  "analysis": "Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts)",
+  "quote": "weighted UniFrac, and Bray–Curtis distances calculated by log+1 transformation of non-rarefied 16S rRNA gene count data"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 34,
+  "analysis": "PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn)",
+  "quote": "For the metagenomics data, microbial composition was assessed by PCoA performed using Bray–Curtis distances using the species level relative abundances obtained from MetaPhlAn."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 35,
+  "analysis": "PERMANOVA of oral microbial composition on covariates (10,000 randomizations)",
+  "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package. Covariates with P < 0.05 were considered statistically significant."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 36,
+  "analysis": "EnvFit of covariates on ordination axes (10,000 randomizations)",
+  "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 37,
+  "analysis": "Generalised linear mixed model of top 3 PCo axes on covariates",
+  "quote": "Generalized linear mixed effect models with samples as the random effect were used to identify covariates associated with the top 3 Principal Coordinate (PCo) axes."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 38,
+  "analysis": "Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312)",
+  "quote": "Association analyses were performed using analysis of the weighted UniFrac distances using two complementary approaches: PERMANOVA, which assesses microbiome distance-based"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 39,
+  "analysis": "Reduced-model association analysis repeated in 618 individuals",
+  "quote": "we repeated these analyses using a reduced model that included only the significant variables from the full model while incorporating the larger cohort of 618 individuals"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 40,
+  "analysis": "Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR)",
+  "quote": "MaAsLin234 was used to identify ASVs, species, microbial pathways and enzymes that were differentially abundant between the obese and control groups."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 41,
+  "analysis": "Batch-to-batch correction of LC-MS peaks",
+  "quote": "Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 42,
+  "analysis": "Total sum normalisation of metabolites",
+  "quote": "Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 43,
+  "analysis": "Log transformation of metabolite abundances",
+  "quote": "The dataset was then log transformed to restore normality."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 44,
+  "analysis": "PCA of metabolites (mean-centred, unit-variance scaled; Simca P16)",
+  "quote": "The imported dataset of the samples in the study was mean-centered and unit-variance scaled. Principal component analysis (PCA)"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 45,
+  "analysis": "PLS-DA of metabolites (obese vs control)",
+  "quote": "Principal component analysis (PCA), partial least squares - discriminant analysis (PLS‑DA) and orthogonal"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 46,
+  "analysis": "OPLS-DA of metabolites (obese vs control)",
+  "quote": "partial least squares - discriminant analysis (OPLS-DA) were used for checking the analytical performance and modeling the differences between samples"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 47,
+  "analysis": "Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR)",
+  "quote": "Variable importance in the projection (VIP)>1.0 of the OPLS-DA, correlation scaled loading absolute p(corr) value>0.4, and a Student t-Test p-value<0.05"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 48,
+  "analysis": "Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst)",
+  "quote": "Metabolite enrichment for structural classes, tissues, and dietary factors was performed using MetaboAnalyst and FDR-adjusted p-values<0.05 were considered significant"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 49,
+  "analysis": "Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations)",
+  "quote": "We first constructed Bray-Curtis dissimilarity matrices for microbial functional pathways and metabolite profiles. Each dataset underwent Principal Coordinate Analysis (PCoA)"
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 50,
+  "analysis": "Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR)",
+  "quote": "We computed pairwise Spearman’s correlations between 366 bacterial species, 321 pathways, 285 metabolites, and 51 clinical markers."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 51,
+  "analysis": "Hierarchical clustering of the correlation matrix",
+  "quote": "Hierarchical clustering was applied to the correlation matrix to identify feature clusters."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 52,
+  "analysis": "Hypergeometric enrichment of obesity-related features in clusters",
+  "quote": "Enrichment of obesity related microbiome and clinical features in the clusters was evaluated with hypergeometric tests."
+ },
+ {
+  "paper": "shibl2025_oral_obesity",
+  "n": 53,
+  "analysis": "Correlation network metrics (igraph: degree, betweenness, edge density, transitivity)",
+  "quote": "An igraph object was created from the correlation matrix and global (degree centrality and betweenness) and cluster-specific (edge density and transitivity) network metrics were calculated."
+ }
+]
