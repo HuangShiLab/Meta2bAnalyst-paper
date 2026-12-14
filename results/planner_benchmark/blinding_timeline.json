@@ -1,0 +1,469 @@
+{
+ "derived": "git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8",
+ "sets": {
+  "A": {
+   "items": {
+    "commit": "0bb14be",
+    "time": "2026-12-13 23:52:32"
+   }
+  },
+  "B": {
+   "items": {
+    "commit": "9b620e7",
+    "time": "2026-12-14 09:52:02"
+   }
+  },
+  "C": {
+   "items": {
+    "commit": "20771a9",
+    "time": "2026-12-14 10:46:36"
+   },
+   "preregistration": {
+    "commit": "20771a9",
+    "time": "2026-12-14 10:46:36"
+   }
+  },
+  "D": {
+   "items": {
+    "commit": "ff15395",
+    "time": "2026-12-14 11:12:06"
+   },
+   "preregistration": {
+    "commit": "98a7dbf",
+    "time": "2026-12-14 11:15:22"
+   }
+  },
+  "E": {
+   "items": {
+    "commit": "ad5e5b3",
+    "time": "2026-12-14 11:52:30"
+   },
+   "preregistration": {
+    "commit": "ad5e5b3",
+    "time": "2026-12-14 11:52:30"
+   }
+  },
+  "F": {
+   "authoring brief": {
+    "commit": "491d65a",
+    "time": "2026-12-14 13:51:37"
+   },
+   "items": {
+    "commit": "c8d5f0d",
+    "time": "2026-12-14 14:59:18"
+   },
+   "preregistration": {
+    "commit": "c8d5f0d",
+    "time": "2026-12-14 14:59:18"
+   }
+  }
+ },
+ "first_run_of_any_version": {
+  "A": {
+   "commit": "0bb14be",
+   "time": "2026-12-13 23:52:32"
+  },
+  "B": {
+   "commit": "ce00f57",
+   "time": "2026-12-14 09:56:13"
+  },
+  "C": {
+   "commit": "399350d",
+   "time": "2026-12-14 10:54:51"
+  },
+  "D": {
+   "commit": "4a84f8e",
+   "time": "2026-12-14 11:18:56"
+  },
+  "E": {
+   "commit": "1232e25",
+   "time": "2026-12-14 12:04:10"
+  },
+  "F": {
+   "commit": "9c46235",
+   "time": "2026-12-14 15:13:07"
+  }
+ },
+ "versions": {
+  "base": {
+   "planner_sha256_prefix": "30454f79",
+   "software_commit": "5d5039b",
+   "software_commit_time": "2026-12-14 09:17:33",
+   "content_first_in_software": {
+    "commit": "73d5fd4",
+    "time": "2026-12-04 10:22:44"
+   },
+   "hash_first_recorded_in_paper": {
+    "commit": "328ba8e",
+    "time": "2026-12-14 09:17:45"
+   },
+   "registry_same_as_shipped": true
+  },
+  "it1": {
+   "planner_sha256_prefix": "dabd9295",
+   "software_commit": "e94dc99",
+   "software_commit_time": "2026-12-14 10:45:14",
+   "content_first_in_software": {
+    "commit": "e94dc99",
+    "time": "2026-12-14 10:45:14"
+   },
+   "hash_first_recorded_in_paper": {
+    "commit": "7903c73",
+    "time": "2026-12-14 10:02:02"
+   },
+   "registry_same_as_shipped": true
+  },
+  "it2": {
+   "planner_sha256_prefix": "879badb7",
+   "software_commit": "313875b",
+   "software_commit_time": "2026-12-14 10:56:16",
+   "content_first_in_software": {
+    "commit": "313875b",
+    "time": "2026-12-14 10:56:16"
+   },
+   "hash_first_recorded_in_paper": {
+    "commit": "20771a9",
+    "time": "2026-12-14 10:46:36"
+   },
+   "registry_same_as_shipped": true
+  },
+  "it3": {
+   "planner_sha256_prefix": "dc776d57",
+   "software_commit": "4cc130d",
+   "software_commit_time": "2026-12-14 11:18:54",
+   "content_first_in_software": {
+    "commit": "4cc130d",
+    "time": "2026-12-14 11:18:54"
+   },
+   "hash_first_recorded_in_paper": {
+    "commit": "ff15395",
+    "time": "2026-12-14 11:12:06"
+   },
+   "registry_same_as_shipped": true
+  },
+  "it4": {
+   "planner_sha256_prefix": "60646d33",
+   "software_commit": "d9a2199",
+   "software_commit_time": "2026-12-14 12:13:42",
+   "content_first_in_software": {
+    "commit": "d9a2199",
+    "time": "2026-12-14 12:13:42"
+   },
+   "hash_first_recorded_in_paper": {
+    "commit": "a1e7dac",
+    "time": "2026-12-14 11:39:38"
+   },
+   "registry_same_as_shipped": true
+  }
+ },
+ "frozen_at": {
+  "base": "2026-12-04 10:22:44",
+  "it1": "2026-12-14 10:02:02",
+  "it2": "2026-12-14 10:46:36",
+  "it3": "2026-12-14 11:12:06",
+  "it4": "2026-12-14 11:39:38"
+ },
+ "cells": [
+  {
+   "set": "A",
+   "version": "base",
+   "tag": "prefix",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-13 23:52:32",
+   "this_version_first_run_committed": "2026-12-13 23:52:32",
+   "check_passes": true
+  },
+  {
+   "set": "A",
+   "version": "it1",
+   "tag": "postfix",
+   "status": "repair source",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-13 23:52:32",
+   "this_version_first_run_committed": "2026-12-14 10:02:02",
+   "check_passes": null
+  },
+  {
+   "set": "A",
+   "version": "it2",
+   "tag": "post2",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-13 23:52:32",
+   "this_version_first_run_committed": "2026-12-14 10:54:51",
+   "check_passes": null
+  },
+  {
+   "set": "A",
+   "version": "it3",
+   "tag": "post3",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-13 23:52:32",
+   "this_version_first_run_committed": "2026-12-14 11:12:06",
+   "check_passes": null
+  },
+  {
+   "set": "A",
+   "version": "it4",
+   "tag": "post4",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-13 23:52:32",
+   "this_version_first_run_committed": "2026-12-14 11:39:38",
+   "check_passes": null
+  },
+  {
+   "set": "B",
+   "version": "base",
+   "tag": "prefix",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-14 09:52:02",
+   "this_version_first_run_committed": "2026-12-14 09:56:13",
+   "check_passes": true
+  },
+  {
+   "set": "B",
+   "version": "it1",
+   "tag": "postfix",
+   "status": "blind, freeze recorded with the run",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-14 09:52:02",
+   "this_version_first_run_committed": "2026-12-14 10:02:02",
+   "check_passes": true
+  },
+  {
+   "set": "B",
+   "version": "it2",
+   "tag": "post2",
+   "status": "repair source",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-14 09:52:02",
+   "this_version_first_run_committed": "2026-12-14 10:54:51",
+   "check_passes": null
+  },
+  {
+   "set": "B",
+   "version": "it3",
+   "tag": "post3",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-14 09:52:02",
+   "this_version_first_run_committed": "2026-12-14 11:12:06",
+   "check_passes": null
+  },
+  {
+   "set": "B",
+   "version": "it4",
+   "tag": "post4",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-14 09:52:02",
+   "this_version_first_run_committed": "2026-12-14 11:39:38",
+   "check_passes": null
+  },
+  {
+   "set": "C",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-14 10:46:36",
+   "this_version_first_run_committed": "2026-12-14 10:54:51",
+   "check_passes": true
+  },
+  {
+   "set": "C",
+   "version": "it1",
+   "tag": "prefix",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-14 10:46:36",
+   "this_version_first_run_committed": "2026-12-14 10:54:51",
+   "check_passes": true
+  },
+  {
+   "set": "C",
+   "version": "it2",
+   "tag": "postfix",
+   "status": "blind, partly exposed",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-14 10:46:36",
+   "this_version_first_run_committed": "2026-12-14 10:54:51",
+   "check_passes": true
+  },
+  {
+   "set": "C",
+   "version": "it3",
+   "tag": "post3",
+   "status": "repair source",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-14 10:46:36",
+   "this_version_first_run_committed": "2026-12-14 11:12:06",
+   "check_passes": null
+  },
+  {
+   "set": "C",
+   "version": "it4",
+   "tag": "post4",
+   "status": "in-distribution",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-14 10:46:36",
+   "this_version_first_run_committed": "2026-12-14 11:39:38",
+   "check_passes": null
+  },
+  {
+   "set": "D",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-14 11:12:06",
+   "this_version_first_run_committed": "2026-12-14 11:18:56",
+   "check_passes": true
+  },
+  {
+   "set": "D",
+   "version": "it1",
+   "tag": "it1",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-14 11:12:06",
+   "this_version_first_run_committed": "2026-12-14 11:18:56",
+   "check_passes": true
+  },
+  {
+   "set": "D",
+   "version": "it2",
+   "tag": "it2",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-14 11:12:06",
+   "this_version_first_run_committed": "2026-12-14 11:18:56",
+   "check_passes": true
+  },
+  {
+   "set": "D",
+   "version": "it3",
+   "tag": "it3",
+   "status": "blind",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-14 11:12:06",
+   "this_version_first_run_committed": "2026-12-14 11:18:56",
+   "check_passes": true
+  },
+  {
+   "set": "D",
+   "version": "it4",
+   "tag": "post4",
+   "status": "repair source",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-14 11:12:06",
+   "this_version_first_run_committed": "2026-12-14 11:39:38",
+   "check_passes": null
+  },
+  {
+   "set": "E",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-14 11:52:30",
+   "this_version_first_run_committed": "2026-12-14 12:04:10",
+   "check_passes": true
+  },
+  {
+   "set": "E",
+   "version": "it1",
+   "tag": "it1",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-14 11:52:30",
+   "this_version_first_run_committed": "2026-12-14 12:04:10",
+   "check_passes": true
+  },
+  {
+   "set": "E",
+   "version": "it2",
+   "tag": "it2",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-14 11:52:30",
+   "this_version_first_run_committed": "2026-12-14 12:04:10",
+   "check_passes": true
+  },
+  {
+   "set": "E",
+   "version": "it3",
+   "tag": "it3",
+   "status": "blind",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-14 11:52:30",
+   "this_version_first_run_committed": "2026-12-14 12:04:10",
+   "check_passes": true
+  },
+  {
+   "set": "E",
+   "version": "it4",
+   "tag": "it4",
+   "status": "blind",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-14 11:52:30",
+   "this_version_first_run_committed": "2026-12-14 12:04:10",
+   "check_passes": true
+  },
+  {
+   "set": "F",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "version_frozen": "2026-12-04 10:22:44",
+   "items_committed": "2026-12-14 14:59:18",
+   "this_version_first_run_committed": "2026-12-14 15:13:07",
+   "check_passes": true
+  },
+  {
+   "set": "F",
+   "version": "it1",
+   "tag": "it1",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:02:02",
+   "items_committed": "2026-12-14 14:59:18",
+   "this_version_first_run_committed": "2026-12-14 15:13:07",
+   "check_passes": true
+  },
+  {
+   "set": "F",
+   "version": "it2",
+   "tag": "it2",
+   "status": "blind",
+   "version_frozen": "2026-12-14 10:46:36",
+   "items_committed": "2026-12-14 14:59:18",
+   "this_version_first_run_committed": "2026-12-14 15:13:07",
+   "check_passes": true
+  },
+  {
+   "set": "F",
+   "version": "it3",
+   "tag": "it3",
+   "status": "blind",
+   "version_frozen": "2026-12-14 11:12:06",
+   "items_committed": "2026-12-14 14:59:18",
+   "this_version_first_run_committed": "2026-12-14 15:13:07",
+   "check_passes": true
+  },
+  {
+   "set": "F",
+   "version": "it4",
+   "tag": "it4",
+   "status": "blind",
+   "version_frozen": "2026-12-14 11:39:38",
+   "items_committed": "2026-12-14 14:59:18",
+   "this_version_first_run_committed": "2026-12-14 15:13:07",
+   "check_passes": true
+  }
+ ],
+ "registry_identical_in_all_versions": true
+}

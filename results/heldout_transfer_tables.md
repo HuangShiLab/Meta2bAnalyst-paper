@@ -13,7 +13,7 @@
 | A | it4 | in-distribution | 18 | 14 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 16 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
 | A | llmv0 | blind | 18 | 14 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 15 | 1 | 2 | 0 | 1 | 0.917 | 0.889 |
 | B | base | blind | 40 | 20 | [0.352, 0.648] | 24/46 | [0.381, 0.659] | 32 | 12 | 1 | 3 | 4 | 0.658 | 0.812 |
-| B | it1 | blind | 40 | 20 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 32 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
+| B | it1 | blind, freeze recorded with the run | 40 | 20 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 32 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
 | B | it2 | repair source | 40 | 31 | [0.625, 0.877] | 41/46 | [0.77, 0.953] | 36 | 5 | 1 | 2 | 1 | 0.863 | 0.912 |
 | B | it3 | in-distribution | 40 | 32 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 36 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
 | B | it4 | in-distribution | 40 | 33 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 37 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
@@ -36,64 +36,82 @@
 | E | it3 | blind | 15 | 5 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 10 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | it4 | blind | 15 | 5 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 10 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | llmv0 | blind | 15 | 14 | [0.702, 0.988] | 52/55 | [0.851, 0.981] | 15 | 1 | 0 | 0 | 0 | 0.967 | 1.0 |
+| F | base | blind | 36 | 16 | [0.295, 0.604] | 30/55 | [0.415, 0.67] | 27 | 11 | 2 | 2 | 5 | 0.622 | 0.778 |
+| F | it1 | blind | 36 | 17 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 27 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
+| F | it2 | blind | 36 | 20 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 28 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
+| F | it3 | blind | 36 | 23 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 28 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
+| F | it4 | blind | 36 | 23 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 28 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
+| F | llmv0 | blind | 36 | 34 | [0.819, 0.985] | 46/55 | [0.717, 0.911] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
 
 ### Transfer matrix (items; gained and lost)
 
 | iteration | set | status | refusals before → after | gained | lost | points | exact before → after | gained | lost | open refusal failures before | pre-registered reading |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | it1 | A | repair source | 3 → 5 of 5 | 2 | 0 | 40.0 | 11 → 15 of 18 | 5 | 1 | 2 |  |
-| it1 | B | blind | 24 → 25 of 46 | 5 | 4 | 2.2 | 20 → 20 of 40 | 2 | 2 | 22 |  |
+| it1 | B | blind, freeze recorded with the run | 24 → 25 of 46 | 5 | 4 | 2.2 | 20 → 20 of 40 | 2 | 2 | 22 |  |
 | it1 | C | blind | 15 → 15 of 23 | 1 | 1 | 0.0 | 7 → 7 of 12 | 0 | 0 | 8 |  |
 | it1 | D | blind | 30 → 32 of 58 | 5 | 3 | 3.4 | 5 → 6 of 18 | 1 | 0 | 28 |  |
 | it1 | E | blind | 34 → 40 of 55 | 8 | 2 | 10.9 | 4 → 2 of 15 | 0 | 2 | 21 |  |
-| it1 | **blind pool (B, C, D, E)** | blind | — | +19 / −10 | | | Δ exact -1 of 85 | | | | |
+| it1 | F | blind | 30 → 35 of 55 | 9 | 4 | 9.1 | 16 → 17 of 36 | 1 | 0 | 25 |  |
+| it1 | **pool of every blind status (B, C, D, E, F)** | blind | — | +28 / −14 | | | Δ exact +0 of 121 | | | 104 | |
+| it1 | **strictly blind pool (C, D, E, F)** | blind | — | +23 / −10 | | | Δ exact +0 of 81 | | | 82 | |
 | it1 | **repair source A** | in-distribution |  | Δ +2 of 5 | | 40.0 | Δ exact +4 of 18 | | | | |
 | it2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 15 → 14 of 18 | 0 | 1 | 0 |  |
 | it2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 34.8 | 20 → 31 of 40 | 11 | 0 | 21 |  |
 | it2 | C | blind, partly exposed | 15 → 16 of 23 | 1 | 0 | 4.3 | 7 → 7 of 12 | 0 | 0 | 8 | transferred without loss |
 | it2 | D | blind | 32 → 34 of 58 | 2 | 0 | 3.4 | 6 → 9 of 18 | 3 | 0 | 26 |  |
 | it2 | E | blind | 40 → 46 of 55 | 7 | 1 | 10.9 | 2 → 5 of 15 | 3 | 0 | 15 |  |
-| it2 | **blind pool (C, D, E)** | blind | — | +10 / −1 | | | Δ exact +6 of 45 | | | | |
+| it2 | F | blind | 35 → 36 of 55 | 4 | 3 | 1.8 | 17 → 20 of 36 | 3 | 0 | 20 |  |
+| it2 | **pool of every blind status (C, D, E, F)** | blind | — | +14 / −4 | | | Δ exact +9 of 81 | | | 69 | |
+| it2 | **strictly blind pool (D, E, F)** | blind | — | +13 / −4 | | | Δ exact +9 of 69 | | | 61 | |
 | it2 | **repair source B** | in-distribution |  | Δ +16 of 46 | | 34.8 | Δ exact +11 of 40 | | | | |
 | it3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 14 of 18 | 0 | 0 | 0 |  |
 | it3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 2.2 | 31 → 32 of 40 | 1 | 0 | 5 |  |
 | it3 | C | repair source | 16 → 23 of 23 | 7 | 0 | 30.4 | 7 → 10 of 12 | 3 | 0 | 7 |  |
 | it3 | D | blind | 34 → 35 of 58 | 1 | 0 | 1.7 | 9 → 9 of 18 | 1 | 1 | 24 | transferred without loss |
 | it3 | E | blind | 46 → 46 of 55 | 0 | 0 | 0.0 | 5 → 5 of 15 | 0 | 0 | 9 |  |
-| it3 | **blind pool (D, E)** | blind | — | +1 / −0 | | | Δ exact +0 of 33 | | | | |
+| it3 | F | blind | 36 → 37 of 55 | 1 | 0 | 1.8 | 20 → 23 of 36 | 3 | 0 | 19 |  |
+| it3 | **pool of every blind status (D, E, F)** | blind | — | +2 / −0 | | | Δ exact +3 of 69 | | | 52 | |
 | it3 | **repair source C** | in-distribution |  | Δ +7 of 23 | | 30.4 | Δ exact +3 of 12 | | | | |
 | it4 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 14 of 18 | 0 | 0 | 0 |  |
 | it4 | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 0.0 | 32 → 33 of 40 | 1 | 0 | 4 |  |
 | it4 | C | in-distribution | 23 → 23 of 23 | 0 | 0 | 0.0 | 10 → 10 of 12 | 0 | 0 | 0 |  |
 | it4 | D | repair source | 35 → 47 of 58 | 12 | 0 | 20.7 | 9 → 18 of 18 | 9 | 0 | 23 |  |
 | it4 | E | blind | 46 → 46 of 55 | 0 | 0 | 0.0 | 5 → 5 of 15 | 0 | 0 | 9 | failure to transfer |
-| it4 | **blind pool (E)** | blind | — | +0 / −0 | | | Δ exact +0 of 15 | | | | |
+| it4 | F | blind | 37 → 37 of 55 | 0 | 0 | 0.0 | 23 → 23 of 36 | 0 | 0 | 18 |  |
+| it4 | **pool of every blind status (E, F)** | blind | — | +0 / −0 | | | Δ exact +0 of 51 | | | 27 | |
 | it4 | **repair source D** | in-distribution |  | Δ +12 of 58 | | 20.7 | Δ exact +9 of 18 | | | | |
 
 ### Like-for-like pools (sets blind to both versions; cluster bootstrap over papers in brackets)
 
 | pool | planner | sets | papers | exact | [bootstrap] | refusals | [bootstrap] |
 |---|---|---|---|---|---|---|---|
-| blind to base | base | A, B, C, D, E | 25 | 47/103 | [0.367, 0.56] | 106/187 | [0.513, 0.621] |
-| blind to it1 | it1 | B, C, D, E | 18 | 35/85 | [0.301, 0.534] | 112/182 | [0.541, 0.685] |
-| blind to it2 | it2 | C, D, E | 12 | 21/45 | [0.314, 0.649] | 96/136 | [0.595, 0.806] |
-| blind to it3 | it3 | D, E | 8 | 14/33 | [0.234, 0.727] | 81/113 | [0.582, 0.838] |
-| blind to it4 | it4 | E | 4 | 5/15 | [0.1, 0.857] | 46/55 | [0.781, 0.905] |
-| blind to llmv0 | llmv0 | A, B, C, D, E | 25 | 77/103 | [0.639, 0.854] | 178/187 | [0.905, 0.989] |
-| base vs it1, both blind | base | B, C, D, E | 18 | 36/85 | [0.321, 0.538] | 103/182 | [0.505, 0.624] |
-| base vs it1, both blind | it1 | B, C, D, E | 18 | 35/85 | [0.301, 0.534] | 112/182 | [0.541, 0.685] |
-| base vs it2, both blind | base | C, D, E | 12 | 16/45 | [0.237, 0.478] | 79/136 | [0.52, 0.646] |
-| base vs it2, both blind | it2 | C, D, E | 12 | 21/45 | [0.314, 0.649] | 96/136 | [0.595, 0.806] |
-| base vs it3, both blind | base | D, E | 8 | 9/33 | [0.167, 0.375] | 64/113 | [0.509, 0.619] |
-| base vs it3, both blind | it3 | D, E | 8 | 14/33 | [0.234, 0.727] | 81/113 | [0.582, 0.838] |
-| base vs it4, both blind | base | E | 4 | 4/15 | [0.167, 0.429] | 34/55 | [0.537, 0.658] |
-| base vs it4, both blind | it4 | E | 4 | 5/15 | [0.1, 0.857] | 46/55 | [0.781, 0.905] |
-| base vs llmv0, both blind | base | A, B, C, D, E | 25 | 47/103 | [0.367, 0.56] | 106/187 | [0.513, 0.621] |
-| base vs llmv0, both blind | llmv0 | A, B, C, D, E | 25 | 77/103 | [0.639, 0.854] | 178/187 | [0.905, 0.989] |
-| it3 vs it4, both blind | it3 | E | 4 | 5/15 | [0.1, 0.857] | 46/55 | [0.781, 0.905] |
-| it3 vs it4, both blind | it4 | E | 4 | 5/15 | [0.1, 0.857] | 46/55 | [0.781, 0.905] |
-| it3 vs llmv0, both blind | it3 | D, E | 8 | 14/33 | [0.234, 0.727] | 81/113 | [0.582, 0.838] |
-| it3 vs llmv0, both blind | llmv0 | D, E | 8 | 30/33 | [0.833, 0.978] | 105/113 | [0.852, 0.983] |
+| blind to base | base | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | 136/242 | [0.518, 0.606] |
+| blind to it1 | it1 | B, C, D, E, F | 22 | 52/121 | [0.34, 0.519] | 147/237 | [0.557, 0.683] |
+| strictly blind to it1 | it1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | 122/191 | [0.568, 0.709] |
+| blind to it2 | it2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | 132/191 | [0.607, 0.768] |
+| strictly blind to it2 | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
+| blind to it3 | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
+| blind to it4 | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
+| blind to llmv0 | llmv0 | A, B, C, D, E, F | 29 | 111/139 | [0.697, 0.886] | 224/242 | [0.878, 0.966] |
+| base vs it1, both blind | base | B, C, D, E, F | 22 | 52/121 | [0.345, 0.516] | 133/237 | [0.514, 0.607] |
+| base vs it1, both blind | it1 | B, C, D, E, F | 22 | 52/121 | [0.34, 0.519] | 147/237 | [0.557, 0.683] |
+| base vs it1, both strictly blind | base | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | 109/191 | [0.525, 0.619] |
+| base vs it1, both strictly blind | it1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | 122/191 | [0.568, 0.709] |
+| base vs it2, both blind | base | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | 109/191 | [0.525, 0.619] |
+| base vs it2, both blind | it2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | 132/191 | [0.607, 0.768] |
+| base vs it2, both strictly blind | base | D, E, F | 12 | 25/69 | [0.257, 0.45] | 94/168 | [0.517, 0.599] |
+| base vs it2, both strictly blind | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
+| base vs it3, both blind | base | D, E, F | 12 | 25/69 | [0.257, 0.45] | 94/168 | [0.517, 0.599] |
+| base vs it3, both blind | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
+| base vs it4, both blind | base | E, F | 8 | 20/51 | [0.279, 0.5] | 64/110 | [0.533, 0.626] |
+| base vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
+| base vs llmv0, both blind | base | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | 136/242 | [0.518, 0.606] |
+| base vs llmv0, both blind | llmv0 | A, B, C, D, E, F | 29 | 111/139 | [0.697, 0.886] | 224/242 | [0.878, 0.966] |
+| it3 vs it4, both blind | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
+| it3 vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
+| it3 vs llmv0, both blind | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
+| it3 vs llmv0, both blind | llmv0 | D, E, F | 12 | 64/69 | [0.878, 0.983] | 151/168 | [0.829, 0.953] |
 
 ### Per paper
 
@@ -249,6 +267,30 @@
 | E | llmv0 | E:P2 | 1/1 | 10/11 |
 | E | llmv0 | E:P3 | 8/9 | 19/21 |
 | E | llmv0 | E:P4 | 2/2 | 10/10 |
+| F | base | F:P1 | 8/15 | 12/21 |
+| F | base | F:P2 | 2/3 | 5/11 |
+| F | base | F:P3 | 3/10 | 6/10 |
+| F | base | F:P4 | 3/8 | 7/13 |
+| F | it1 | F:P1 | 8/15 | 11/21 |
+| F | it1 | F:P2 | 2/3 | 6/11 |
+| F | it1 | F:P3 | 4/10 | 8/10 |
+| F | it1 | F:P4 | 3/8 | 10/13 |
+| F | it2 | F:P1 | 8/15 | 14/21 |
+| F | it2 | F:P2 | 2/3 | 5/11 |
+| F | it2 | F:P3 | 6/10 | 7/10 |
+| F | it2 | F:P4 | 4/8 | 10/13 |
+| F | it3 | F:P1 | 10/15 | 15/21 |
+| F | it3 | F:P2 | 2/3 | 5/11 |
+| F | it3 | F:P3 | 6/10 | 7/10 |
+| F | it3 | F:P4 | 5/8 | 10/13 |
+| F | it4 | F:P1 | 10/15 | 15/21 |
+| F | it4 | F:P2 | 2/3 | 5/11 |
+| F | it4 | F:P3 | 6/10 | 7/10 |
+| F | it4 | F:P4 | 5/8 | 10/13 |
+| F | llmv0 | F:P1 | 13/15 | 20/21 |
+| F | llmv0 | F:P2 | 3/3 | 7/11 |
+| F | llmv0 | F:P3 | 10/10 | 8/10 |
+| F | llmv0 | F:P4 | 8/8 | 11/13 |
 
 ### Analysis-level against upstream requests
 
@@ -314,6 +356,18 @@
 | E | it4 | upstream | 0/0 | 27/29 |
 | E | llmv0 | analysis-level | 14/15 | 23/26 |
 | E | llmv0 | upstream | 0/0 | 29/29 |
+| F | base | analysis-level | 16/36 | 18/37 |
+| F | base | upstream | 0/0 | 12/18 |
+| F | it1 | analysis-level | 17/36 | 22/37 |
+| F | it1 | upstream | 0/0 | 13/18 |
+| F | it2 | analysis-level | 20/36 | 20/37 |
+| F | it2 | upstream | 0/0 | 16/18 |
+| F | it3 | analysis-level | 23/36 | 20/37 |
+| F | it3 | upstream | 0/0 | 17/18 |
+| F | it4 | analysis-level | 23/36 | 20/37 |
+| F | it4 | upstream | 0/0 | 17/18 |
+| F | llmv0 | analysis-level | 34/36 | 28/37 |
+| F | llmv0 | upstream | 0/0 | 18/18 |
 
 ## Labels: v2
 
@@ -328,7 +382,7 @@
 | A | it4 | in-distribution | 9 | 9 | [0.701, 1.0] | 5/11 | [0.213, 0.72] | 9 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | A | llmv0 | blind | 9 | 9 | [0.701, 1.0] | 5/11 | [0.213, 0.72] | 9 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | B | base | blind | 14 | 4 | [0.117, 0.546] | 25/68 | [0.263, 0.486] | 8 | 4 | 2 | 2 | 2 | 0.512 | 0.643 |
-| B | it1 | blind | 14 | 5 | [0.163, 0.612] | 27/68 | [0.289, 0.516] | 9 | 4 | 1 | 3 | 1 | 0.512 | 0.679 |
+| B | it1 | blind, freeze recorded with the run | 14 | 5 | [0.163, 0.612] | 27/68 | [0.289, 0.516] | 9 | 4 | 1 | 3 | 1 | 0.512 | 0.679 |
 | B | it2 | repair source | 14 | 10 | [0.454, 0.883] | 42/68 | [0.499, 0.724] | 11 | 1 | 2 | 1 | 0 | 0.893 | 0.857 |
 | B | it3 | in-distribution | 14 | 10 | [0.454, 0.883] | 43/68 | [0.514, 0.737] | 11 | 1 | 2 | 1 | 0 | 0.893 | 0.857 |
 | B | it4 | in-distribution | 14 | 11 | [0.524, 0.924] | 43/68 | [0.514, 0.737] | 12 | 1 | 2 | 0 | 0 | 0.964 | 0.929 |
@@ -351,64 +405,82 @@
 | E | it3 | blind | 11 | 3 | [0.097, 0.566] | 46/57 | [0.687, 0.889] | 6 | 3 | 0 | 4 | 1 | 0.359 | 0.545 |
 | E | it4 | blind | 11 | 3 | [0.097, 0.566] | 46/57 | [0.687, 0.889] | 6 | 3 | 0 | 4 | 1 | 0.359 | 0.545 |
 | E | llmv0 | blind | 11 | 10 | [0.623, 0.984] | 51/57 | [0.789, 0.951] | 11 | 1 | 0 | 0 | 0 | 0.955 | 1.0 |
+| F | base | blind | 36 | 17 | [0.32, 0.63] | 29/51 | [0.433, 0.695] | 28 | 11 | 1 | 2 | 5 | 0.622 | 0.792 |
+| F | it1 | blind | 36 | 17 | [0.32, 0.63] | 34/51 | [0.53, 0.78] | 28 | 11 | 1 | 4 | 3 | 0.653 | 0.792 |
+| F | it2 | blind | 36 | 20 | [0.396, 0.705] | 35/51 | [0.55, 0.797] | 28 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
+| F | it3 | blind | 36 | 23 | [0.476, 0.775] | 36/51 | [0.57, 0.813] | 28 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
+| F | it4 | blind | 36 | 23 | [0.476, 0.775] | 36/51 | [0.57, 0.813] | 28 | 5 | 1 | 5 | 2 | 0.736 | 0.792 |
+| F | llmv0 | blind | 36 | 36 | [0.904, 1.0] | 46/51 | [0.79, 0.957] | 36 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 
 ### Transfer matrix (items; gained and lost)
 
 | iteration | set | status | refusals before → after | gained | lost | points | exact before → after | gained | lost | open refusal failures before | pre-registered reading |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | it1 | A | repair source | 4 → 5 of 11 | 2 | 1 | 9.1 | 6 → 8 of 9 | 2 | 0 | 7 |  |
-| it1 | B | blind | 25 → 27 of 68 | 6 | 4 | 2.9 | 4 → 5 of 14 | 2 | 1 | 43 |  |
+| it1 | B | blind, freeze recorded with the run | 25 → 27 of 68 | 6 | 4 | 2.9 | 4 → 5 of 14 | 2 | 1 | 43 |  |
 | it1 | C | blind | 17 → 17 of 26 | 1 | 1 | 0.0 | 5 → 5 of 7 | 0 | 0 | 9 |  |
 | it1 | D | blind | 30 → 32 of 58 | 5 | 3 | 3.4 | 4 → 4 of 15 | 0 | 0 | 28 |  |
 | it1 | E | blind | 34 → 40 of 57 | 8 | 2 | 10.5 | 1 → 1 of 11 | 0 | 0 | 23 |  |
-| it1 | **blind pool (B, C, D, E)** | blind | — | +20 / −10 | | | Δ exact +1 of 47 | | | | |
+| it1 | F | blind | 29 → 34 of 51 | 9 | 4 | 9.8 | 17 → 17 of 36 | 1 | 1 | 22 |  |
+| it1 | **pool of every blind status (B, C, D, E, F)** | blind | — | +29 / −14 | | | Δ exact +1 of 83 | | | 125 | |
+| it1 | **strictly blind pool (C, D, E, F)** | blind | — | +23 / −10 | | | Δ exact +0 of 69 | | | 82 | |
 | it1 | **repair source A** | in-distribution |  | Δ +1 of 11 | | 9.1 | Δ exact +2 of 9 | | | | |
 | it2 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 0.0 | 8 → 9 of 9 | 1 | 0 | 6 |  |
 | it2 | B | repair source | 27 → 42 of 68 | 16 | 1 | 22.1 | 5 → 10 of 14 | 5 | 0 | 41 |  |
 | it2 | C | blind, partly exposed | 17 → 18 of 26 | 1 | 0 | 3.8 | 5 → 5 of 7 | 0 | 0 | 9 | transferred without loss |
 | it2 | D | blind | 32 → 34 of 58 | 2 | 0 | 3.4 | 4 → 7 of 15 | 3 | 0 | 26 |  |
 | it2 | E | blind | 40 → 46 of 57 | 7 | 1 | 10.5 | 1 → 3 of 11 | 2 | 0 | 17 |  |
-| it2 | **blind pool (C, D, E)** | blind | — | +10 / −1 | | | Δ exact +5 of 33 | | | | |
+| it2 | F | blind | 34 → 35 of 51 | 4 | 3 | 2.0 | 17 → 20 of 36 | 3 | 0 | 17 |  |
+| it2 | **pool of every blind status (C, D, E, F)** | blind | — | +14 / −4 | | | Δ exact +8 of 69 | | | 69 | |
+| it2 | **strictly blind pool (D, E, F)** | blind | — | +13 / −4 | | | Δ exact +8 of 62 | | | 60 | |
 | it2 | **repair source B** | in-distribution |  | Δ +15 of 68 | | 22.1 | Δ exact +5 of 14 | | | | |
 | it3 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 0.0 | 9 → 9 of 9 | 0 | 0 | 6 |  |
 | it3 | B | in-distribution | 42 → 43 of 68 | 1 | 0 | 1.5 | 10 → 10 of 14 | 0 | 0 | 26 |  |
 | it3 | C | repair source | 18 → 25 of 26 | 7 | 0 | 26.9 | 5 → 7 of 7 | 2 | 0 | 8 |  |
 | it3 | D | blind | 34 → 35 of 58 | 1 | 0 | 1.7 | 7 → 6 of 15 | 0 | 1 | 24 | transferred without loss |
 | it3 | E | blind | 46 → 46 of 57 | 0 | 0 | 0.0 | 3 → 3 of 11 | 0 | 0 | 11 |  |
-| it3 | **blind pool (D, E)** | blind | — | +1 / −0 | | | Δ exact -1 of 26 | | | | |
+| it3 | F | blind | 35 → 36 of 51 | 1 | 0 | 2.0 | 20 → 23 of 36 | 3 | 0 | 16 |  |
+| it3 | **pool of every blind status (D, E, F)** | blind | — | +2 / −0 | | | Δ exact +2 of 62 | | | 51 | |
 | it3 | **repair source C** | in-distribution |  | Δ +7 of 26 | | 26.9 | Δ exact +2 of 7 | | | | |
 | it4 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 0.0 | 9 → 9 of 9 | 0 | 0 | 6 |  |
 | it4 | B | in-distribution | 43 → 43 of 68 | 0 | 0 | 0.0 | 10 → 11 of 14 | 1 | 0 | 25 |  |
 | it4 | C | in-distribution | 25 → 24 of 26 | 0 | 1 | -3.8 | 7 → 7 of 7 | 0 | 0 | 1 |  |
 | it4 | D | repair source | 35 → 47 of 58 | 12 | 0 | 20.7 | 6 → 14 of 15 | 8 | 0 | 23 |  |
 | it4 | E | blind | 46 → 46 of 57 | 0 | 0 | 0.0 | 3 → 3 of 11 | 0 | 0 | 11 | failure to transfer |
-| it4 | **blind pool (E)** | blind | — | +0 / −0 | | | Δ exact +0 of 11 | | | | |
+| it4 | F | blind | 36 → 36 of 51 | 0 | 0 | 0.0 | 23 → 23 of 36 | 0 | 0 | 15 |  |
+| it4 | **pool of every blind status (E, F)** | blind | — | +0 / −0 | | | Δ exact +0 of 47 | | | 26 | |
 | it4 | **repair source D** | in-distribution |  | Δ +12 of 58 | | 20.7 | Δ exact +8 of 15 | | | | |
 
 ### Like-for-like pools (sets blind to both versions; cluster bootstrap over papers in brackets)
 
 | pool | planner | sets | papers | exact | [bootstrap] | refusals | [bootstrap] |
 |---|---|---|---|---|---|---|---|
-| blind to base | base | A, B, C, D, E | 25 | 20/56 | [0.213, 0.508] | 110/220 | [0.433, 0.56] |
-| blind to it1 | it1 | B, C, D, E | 18 | 15/47 | [0.178, 0.467] | 116/209 | [0.479, 0.627] |
-| blind to it2 | it2 | C, D, E | 12 | 15/33 | [0.256, 0.696] | 98/141 | [0.602, 0.784] |
-| blind to it3 | it3 | D, E | 8 | 9/26 | [0.167, 0.579] | 81/115 | [0.589, 0.809] |
-| blind to it4 | it4 | E | 4 | 3/11 | [0.0, 0.857] | 46/57 | [0.75, 0.905] |
-| blind to llmv0 | llmv0 | A, B, C, D, E | 25 | 50/56 | [0.797, 0.967] | 188/220 | [0.788, 0.909] |
-| base vs it1, both blind | base | B, C, D, E | 18 | 14/47 | [0.154, 0.449] | 106/209 | [0.438, 0.57] |
-| base vs it1, both blind | it1 | B, C, D, E | 18 | 15/47 | [0.178, 0.467] | 116/209 | [0.479, 0.627] |
-| base vs it2, both blind | base | C, D, E | 12 | 10/33 | [0.143, 0.5] | 81/141 | [0.527, 0.631] |
-| base vs it2, both blind | it2 | C, D, E | 12 | 15/33 | [0.256, 0.696] | 98/141 | [0.602, 0.784] |
-| base vs it3, both blind | base | D, E | 8 | 5/26 | [0.056, 0.323] | 64/115 | [0.514, 0.597] |
-| base vs it3, both blind | it3 | D, E | 8 | 9/26 | [0.167, 0.579] | 81/115 | [0.589, 0.809] |
-| base vs it4, both blind | base | E | 4 | 1/11 | [0.0, 0.375] | 34/57 | [0.537, 0.636] |
-| base vs it4, both blind | it4 | E | 4 | 3/11 | [0.0, 0.857] | 46/57 | [0.75, 0.905] |
-| base vs llmv0, both blind | base | A, B, C, D, E | 25 | 20/56 | [0.213, 0.508] | 110/220 | [0.433, 0.56] |
-| base vs llmv0, both blind | llmv0 | A, B, C, D, E | 25 | 50/56 | [0.797, 0.967] | 188/220 | [0.788, 0.909] |
-| it3 vs it4, both blind | it3 | E | 4 | 3/11 | [0.0, 0.857] | 46/57 | [0.75, 0.905] |
-| it3 vs it4, both blind | it4 | E | 4 | 3/11 | [0.0, 0.857] | 46/57 | [0.75, 0.905] |
-| it3 vs llmv0, both blind | it3 | D, E | 8 | 9/26 | [0.167, 0.579] | 81/115 | [0.589, 0.809] |
-| it3 vs llmv0, both blind | llmv0 | D, E | 8 | 24/26 | [0.833, 1.0] | 104/115 | [0.81, 0.982] |
+| blind to base | base | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | 139/271 | [0.457, 0.562] |
+| blind to it1 | it1 | B, C, D, E, F | 22 | 32/83 | [0.266, 0.485] | 150/260 | [0.506, 0.648] |
+| strictly blind to it1 | it1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
+| blind to it2 | it2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
+| strictly blind to it2 | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| blind to it3 | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| blind to it4 | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| blind to llmv0 | llmv0 | A, B, C, D, E, F | 29 | 86/92 | [0.861, 0.983] | 234/271 | [0.804, 0.914] |
+| base vs it1, both blind | base | B, C, D, E, F | 22 | 31/83 | [0.234, 0.5] | 135/260 | [0.461, 0.571] |
+| base vs it1, both blind | it1 | B, C, D, E, F | 22 | 32/83 | [0.266, 0.485] | 150/260 | [0.506, 0.648] |
+| base vs it1, both strictly blind | base | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
+| base vs it1, both strictly blind | it1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
+| base vs it2, both blind | base | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
+| base vs it2, both blind | it2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
+| base vs it2, both strictly blind | base | D, E, F | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
+| base vs it2, both strictly blind | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| base vs it3, both blind | base | D, E, F | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
+| base vs it3, both blind | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| base vs it4, both blind | base | E, F | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
+| base vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| base vs llmv0, both blind | base | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | 139/271 | [0.457, 0.562] |
+| base vs llmv0, both blind | llmv0 | A, B, C, D, E, F | 29 | 86/92 | [0.861, 0.983] | 234/271 | [0.804, 0.914] |
+| it3 vs it4, both blind | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it3 vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it3 vs llmv0, both blind | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| it3 vs llmv0, both blind | llmv0 | D, E, F | 12 | 60/62 | [0.909, 1.0] | 150/166 | [0.829, 0.964] |
 
 ### Per paper
 
@@ -564,6 +636,30 @@
 | E | llmv0 | E:P2 | 1/1 | 10/11 |
 | E | llmv0 | E:P3 | 5/6 | 18/22 |
 | E | llmv0 | E:P4 | 2/2 | 10/10 |
+| F | base | F:P1 | 9/14 | 11/20 |
+| F | base | F:P2 | 2/3 | 5/10 |
+| F | base | F:P3 | 3/11 | 6/9 |
+| F | base | F:P4 | 3/8 | 7/12 |
+| F | it1 | F:P1 | 8/14 | 10/20 |
+| F | it1 | F:P2 | 2/3 | 6/10 |
+| F | it1 | F:P3 | 4/11 | 8/9 |
+| F | it1 | F:P4 | 3/8 | 10/12 |
+| F | it2 | F:P1 | 8/14 | 13/20 |
+| F | it2 | F:P2 | 2/3 | 5/10 |
+| F | it2 | F:P3 | 6/11 | 7/9 |
+| F | it2 | F:P4 | 4/8 | 10/12 |
+| F | it3 | F:P1 | 10/14 | 14/20 |
+| F | it3 | F:P2 | 2/3 | 5/10 |
+| F | it3 | F:P3 | 6/11 | 7/9 |
+| F | it3 | F:P4 | 5/8 | 10/12 |
+| F | it4 | F:P1 | 10/14 | 14/20 |
+| F | it4 | F:P2 | 2/3 | 5/10 |
+| F | it4 | F:P3 | 6/11 | 7/9 |
+| F | it4 | F:P4 | 5/8 | 10/12 |
+| F | llmv0 | F:P1 | 14/14 | 20/20 |
+| F | llmv0 | F:P2 | 3/3 | 7/10 |
+| F | llmv0 | F:P3 | 11/11 | 8/9 |
+| F | llmv0 | F:P4 | 8/8 | 11/12 |
 
 ### Analysis-level against upstream requests
 
@@ -629,3 +725,15 @@
 | E | it4 | upstream | 0/0 | 27/29 |
 | E | llmv0 | analysis-level | 10/11 | 22/28 |
 | E | llmv0 | upstream | 0/0 | 29/29 |
+| F | base | analysis-level | 17/36 | 17/33 |
+| F | base | upstream | 0/0 | 12/18 |
+| F | it1 | analysis-level | 17/36 | 21/33 |
+| F | it1 | upstream | 0/0 | 13/18 |
+| F | it2 | analysis-level | 20/36 | 19/33 |
+| F | it2 | upstream | 0/0 | 16/18 |
+| F | it3 | analysis-level | 23/36 | 19/33 |
+| F | it3 | upstream | 0/0 | 17/18 |
+| F | it4 | analysis-level | 23/36 | 19/33 |
+| F | it4 | upstream | 0/0 | 17/18 |
+| F | llmv0 | analysis-level | 36/36 | 28/33 |
+| F | llmv0 | upstream | 0/0 | 18/18 |

@@ -43,10 +43,18 @@ labelled every item under `RULE.md` (sha256 prefix `cdd2009a`).
 - changed from the first label (both sessions agree on a different answer): 5; unresolved: 2; marked debatable by at least one session: 15; of which also disputed: 7; disputed (removed in the last two variants): 7
 - version-2 labels: 11 to plan, 57 to refuse; upstream of an abundance table by both sessions: 29
 
+## Set F
+
+- items: 91; first labels: 36 to plan, 55 to refuse
+- the two sessions agree on the decision for 87 of 91 (kappa 0.91) and on decision and module set for 87
+- each session against the first label, decision and module set: r1 85, r2 85 of 91
+- changed from the first label (both sessions agree on a different answer): 4; unresolved: 4; marked debatable by at least one session: 34; of which also disputed: 8; disputed (removed in the last two variants): 8
+- version-2 labels: 36 to plan, 51 to refuse; upstream of an abundance table by both sessions: 18
+
 ## All sets
 
-- 290 items; the two sessions agree on the decision for 279 and on decision and module set for 276; against the first label, r1 239, r2 244
-- changed from the first label: 41; unresolved: 14; disputed: 55
+- 381 items; the two sessions agree on the decision for 366 and on decision and module set for 363; against the first label, r1 324, r2 329
+- changed from the first label: 45; unresolved: 18; disputed: 63
 
 ## Every frozen run under the four variants (exact / refusal items correct)
 
@@ -82,3 +90,9 @@ labelled every item under `RULE.md` (sha256 prefix `cdd2009a`).
 | E | it3 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 |
 | E | it4 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 |
 | E | llmv0 | 14/15; 52/55 | 10/11; 51/57 | 9/10; 51/53 | 9/10; 51/53 |
+| F | base | 16/36; 30/55 | 17/36; 29/51 | 14/32; 29/51 | 14/32; 29/51 |
+| F | it1 | 17/36; 35/55 | 17/36; 34/51 | 15/32; 34/51 | 15/32; 34/51 |
+| F | it2 | 20/36; 36/55 | 20/36; 35/51 | 18/32; 35/51 | 18/32; 35/51 |
+| F | it3 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 |
+| F | it4 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 |
+| F | llmv0 | 34/36; 46/55 | 36/36; 46/51 | 32/32; 46/51 | 32/32; 46/51 |

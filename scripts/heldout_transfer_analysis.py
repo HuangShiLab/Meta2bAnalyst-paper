@@ -54,6 +54,12 @@ INHERITED_IN_DISTRIBUTION = {"A": {"it1", "it2", "it3", "it4"}, "B": {"it2", "it
                              "C": {"it3", "it4"}, "D": {"it4"}, "E": set(), "F": set()}
 #: set C was partly exposed while iteration 2 was being finished (its pre-registration)
 PARTLY_EXPOSED = {("C", "it2")}
+#: iteration 1 was derived from set A alone, but its hash is first evidenced in
+#: the commit that also holds its first run on set B (10:02), after set B had
+#: been committed (09:52) and measured on the baseline (09:56); the record
+#: cannot show that the file was fixed before set B was seen
+#: (results/planner_benchmark/BLINDING_TIMELINE.md)
+LATE_FREEZE = {("B", "it1")}
 PREREGISTERED = {("C", "it2"): (12,), ("D", "it3"): (18,), ("E", "it4"): (15,)}
 SEED = 20261214
 
@@ -77,6 +83,8 @@ def status(s: str, v: str) -> str:
         return "in-distribution"
     if (s, v) in PARTLY_EXPOSED:
         return "blind, partly exposed"
+    if (s, v) in LATE_FREEZE:
+        return "blind, freeze recorded with the run"
     return "blind"
 
 
@@ -188,6 +196,19 @@ def main() -> None:
                 "n_plan": sum(entry["sets"][s]["n_plan"] for s in blind)}
             src = entry["sets"].get(SOURCE[k]) if SOURCE[k] in SETS else None
             entry["source"] = {x: src[x] for x in ("refusal_delta", "n_refusal", "refusal_points", "exact_delta", "n_plan")} if src else None
+            strict = [s for s in blind if entry["sets"][s]["status"] == "blind"]
+            entry["strict_blind_pool"] = {
+                "sets": strict,
+                "refusal_delta": sum(entry["sets"][s]["refusal_delta"] for s in strict),
+                "n_refusal": sum(entry["sets"][s]["n_refusal"] for s in strict),
+                "refusal_gained": sum(len(entry["sets"][s]["refusal_gained"]) for s in strict),
+                "refusal_lost": sum(len(entry["sets"][s]["refusal_lost"]) for s in strict),
+                "exact_delta": sum(entry["sets"][s]["exact_delta"] for s in strict),
+                "n_plan": sum(entry["sets"][s]["n_plan"] for s in strict),
+                "open_refusal_failures_before": sum(entry["sets"][s]["open_refusal_failures_before"] for s in strict),
+                "open_fixed": sum(len(entry["sets"][s]["refusal_gained"]) for s in strict)}
+            entry["blind_pool"]["open_refusal_failures_before"] = sum(entry["sets"][s]["open_refusal_failures_before"] for s in blind)
+            entry["blind_pool"]["open_fixed"] = entry["blind_pool"]["refusal_gained"]
             transfer[k] = entry
         out["transfer"][labels] = transfer
         # 3. like-for-like pools with a cluster bootstrap over papers
@@ -222,11 +243,18 @@ def main() -> None:
                     res[v][kind]["wilson"] = wilson(res[v][kind]["k"], res[v][kind]["n"])
             out["pools"][f"{labels}|{name}"] = {"sets": sets, "versions": res}
         for v in RULE + ["llmv0"]:
-            pool([v], [s for s in SETS if status(s, v).startswith("blind")], f"blind to {v}")
+            wide = [s for s in SETS if status(s, v).startswith("blind")]
+            pool([v], wide, f"blind to {v}")
+            strict = [s for s in SETS if status(s, v) == "blind"]
+            if strict != wide:
+                pool([v], strict, f"strictly blind to {v}")
         for a, b in (("base", "it1"), ("base", "it2"), ("base", "it3"), ("base", "it4"), ("base", "llmv0"), ("it3", "it4"), ("it3", "llmv0")):
             sets = [s for s in SETS if blind_to_both(s, a, b)]
             if sets:
                 pool([a, b], sets, f"{a} vs {b}, both blind")
+            strict = [s for s in SETS if status(s, a) == "blind" and status(s, b) == "blind"]
+            if strict and strict != sets:
+                pool([a, b], strict, f"{a} vs {b}, both strictly blind")
         # 4. per-paper view
         pp = {}
         for (s, v), r in rows.items():
@@ -274,7 +302,10 @@ def main() -> None:
                 md.append(f"| {k} | {s} | {d['status']} | {d['refusals_before']} → {d['refusals_after']} of {d['n_refusal']} | {len(d['refusal_gained'])} | {len(d['refusal_lost'])} | {d['refusal_points']} | {d['exact_before']} → {d['exact_after']} of {d['n_plan']} | {len(d['exact_gained'])} | {len(d['exact_lost'])} | {d['open_refusal_failures_before']} | {d.get('preregistered', '')} |")
             b = e["blind_pool"]; so = e["source"]
             if so:
-                md.append(f"| {k} | **blind pool ({', '.join(b['sets'])})** | blind | — | +{b['refusal_gained']} / −{b['refusal_lost']} | | | Δ exact {b['exact_delta']:+d} of {b['n_plan']} | | | | |")
+                md.append(f"| {k} | **pool of every blind status ({', '.join(b['sets'])})** | blind | — | +{b['refusal_gained']} / −{b['refusal_lost']} | | | Δ exact {b['exact_delta']:+d} of {b['n_plan']} | | | {b['open_refusal_failures_before']} | |")
+                sb = e["strict_blind_pool"]
+                if sb["sets"] != b["sets"]:
+                    md.append(f"| {k} | **strictly blind pool ({', '.join(sb['sets'])})** | blind | — | +{sb['refusal_gained']} / −{sb['refusal_lost']} | | | Δ exact {sb['exact_delta']:+d} of {sb['n_plan']} | | | {sb['open_refusal_failures_before']} | |")
                 md.append(f"| {k} | **repair source {e['repair_source']}** | in-distribution | {so['refusals_before'] if 'refusals_before' in so else ''} | Δ {so['refusal_delta']:+d} of {so['n_refusal']} | | {so['refusal_points']} | Δ exact {so['exact_delta']:+d} of {so['n_plan']} | | | | |")
         md += ["", "### Like-for-like pools (sets blind to both versions; cluster bootstrap over papers in brackets)", "", "| pool | planner | sets | papers | exact | [bootstrap] | refusals | [bootstrap] |", "|---|---|---|---|---|---|---|---|"]
         for name, p in out["pools"].items():

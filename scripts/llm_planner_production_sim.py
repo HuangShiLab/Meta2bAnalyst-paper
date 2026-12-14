@@ -35,7 +35,7 @@ SETS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3"
         "B": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
         "C": {"base": "base", "it1": "prefix", "it2": "postfix", "it3": "post3", "it4": "post4"},
         "D": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"},
-        "E": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"},
+        "E": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "it4"},
         "F": {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "it4"}}
 
 
