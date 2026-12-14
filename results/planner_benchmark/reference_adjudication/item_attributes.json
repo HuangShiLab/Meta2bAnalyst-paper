@@ -1,0 +1,4952 @@
+{
+ "A": {
+  "HO-L1": {
+   "paper": "Thompson et al. 2017 Nature (EMP)",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HO-L2": {
+   "paper": "Thompson et al. 2017 Nature (EMP)",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-L3": {
+   "paper": "McDonald et al. 2018 mSystems (AGP)",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HO-L4": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "ancom_bc"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HO-L5": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "opls_da"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HO-L6": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolite_class_enrichment"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "missing data layer"
+  },
+  "HO-M1": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "functional_prediction",
+     "pathway_kegg"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "functional_prediction",
+     "pathway_kegg"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M2": {
+   "paper": "Caporaso et al. 2011 Genome Biol (Moving Pictures)",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "rarefaction"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "normalization"
+    ]
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M3": {
+   "paper": "McDonald et al. 2018 mSystems (AGP)",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova",
+     "unifrac"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M4": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "maaslin3"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M5": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "random_forest"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "random_forest"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M6": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "enterotype"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HO-M7": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "opls_da"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M8": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "microbiome_pcoa",
+     "permanova"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "microbiome_pcoa",
+     "permanova"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-M9": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_marker",
+     "random_forest"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_marker",
+     "random_forest"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-H1": {
+   "paper": "Li et al. 2025 Front Microbiol",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-H2": {
+   "paper": "2025 field review (PMC12010094) citing the method",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "mmvec"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "mmvec"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-H3": {
+   "paper": "2025 field review (PMC12010094) citing the method",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolic_contribution"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolic_contribution"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HO-R1": {
+   "paper": "Caporaso et al. 2011 Genome Biol (Moving Pictures)",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HO-R2": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HO-R3": {
+   "paper": "Thomas et al. 2019 Nat Med",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "before an abundance table"
+  },
+  "HO-R4": {
+   "paper": "Cosma et al. 2025 PLOS ONE",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HO-R5": {
+   "paper": "Cosma et al. 2025 PLOS ONE",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  }
+ },
+ "B": {
+  "HB01": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB02": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB03": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": ""
+  },
+  "HB04": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB05": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca",
+     "microbiome_pcoa"
+    ]
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB06": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB07": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB08": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB09": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB10": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "opls_da"
+    ]
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB11": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "volcano"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB12": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB13": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "pathway_kegg"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": ""
+  },
+  "HB14": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HB15": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB16": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB17": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB18": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB19": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB20": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "strain_analyzer"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB21": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "maaslin3"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB22": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB23": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB24": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB25": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "maaslin3"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB26": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB27": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB28": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB29": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB30": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "opls_da"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "opls_da"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB31": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "opls_da"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "opls_da"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB32": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB33": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB34": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB35": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB36": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB37": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB38": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HB39": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HB40": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB41": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB42": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "envfit"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB43": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "maaslin3"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB44": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "maaslin3"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB45": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB46": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB47": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB48": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB49": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB50": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HB51": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HB52": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB53": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB54": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB55": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB56": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB57": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "network_sparcc"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB58": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB59": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB60": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB61": {
+   "paper": "P5",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB62": {
+   "paper": "P5",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB63": {
+   "paper": "P5",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB64": {
+   "paper": "P5",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB65": {
+   "paper": "P5",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB66": {
+   "paper": "P5",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB67": {
+   "paper": "P5",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "microbiome_marker"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker",
+     "microbiome_marker"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB68": {
+   "paper": "P5",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB69": {
+   "paper": "P5",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB70": {
+   "paper": "P6",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB71": {
+   "paper": "P6",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB72": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "unifrac"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB73": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB74": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB75": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB76": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB77": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB78": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "taxonomy_bar"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "taxonomy_bar"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HB79": {
+   "paper": "P6",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB80": {
+   "paper": "P6",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HB81": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "upset"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HB82": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB83": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB84": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "functional_prediction"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB85": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "pathway_kegg"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HB86": {
+   "paper": "P6",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "heatmap"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  }
+ },
+ "C": {
+  "HC01": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC02": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC03": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC04": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HC05": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HC06": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HC07": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC08": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC09": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC10": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": ""
+  },
+  "HC11": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "aldex2"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HC12": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "network_sparcc"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "network_sparcc"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC13": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "network_sparcc"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HC14": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HC15": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HC16": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC17": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HC18": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC19": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "anosim"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "anosim"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC20": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "mantel_test"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "missing data layer"
+  },
+  "HC21": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC22": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC23": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC24": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC25": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HC26": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC27": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC28": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC29": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC30": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC31": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC32": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC33": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HC34": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HC35": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": ""
+  }
+ },
+ "D": {
+  "HD01": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD02": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD03": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD04": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD05": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD06": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD07": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD08": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD09": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD10": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD11": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD12": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "rarefaction"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "rarefaction"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD13": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD14": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD15": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_marker"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_marker"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD16": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD17": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD18": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD19": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD20": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD21": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD22": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD23": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD24": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD25": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD26": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD27": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa",
+     "unifrac"
+    ]
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD28": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD29": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD30": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD31": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD32": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD33": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD34": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD35": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD36": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD37": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD38": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD39": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD40": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD41": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD42": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "before an abundance table"
+  },
+  "HD43": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "power_analysis"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "power_analysis"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD44": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD45": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD46": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD47": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD48": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD49": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "unifrac"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha",
+     "unifrac"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD50": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD51": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "heatmap"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD52": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD53": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD54": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "missing data layer",
+   "r2_reason": "missing data layer"
+  },
+  "HD55": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD56": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD57": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD58": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD59": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD60": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HD61": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD62": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD63": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD64": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD65": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "heatmap"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "heatmap"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD66": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD67": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD68": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD69": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD70": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD71": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD72": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HD73": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HD74": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HD75": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HD76": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "missing data layer"
+  }
+ },
+ "E": {
+  "HE01": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE02": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE03": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE04": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE05": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE06": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE07": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE08": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "aldex2"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "aldex2"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE09": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE10": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE11": {
+   "paper": "P1",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HE12": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE13": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE14": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE15": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE16": {
+   "paper": "P1",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE17": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE18": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE19": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE20": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE21": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE22": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE23": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE24": {
+   "paper": "P2",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE25": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE26": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE27": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE28": {
+   "paper": "P2",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE29": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE30": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE31": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE32": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE33": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE34": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE35": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE36": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE37": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE38": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE39": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE40": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE41": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker"
+    ]
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE42": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HE43": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_marker"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE44": {
+   "paper": "P3",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE45": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE46": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE47": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "before an abundance table"
+  },
+  "HE48": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE49": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE50": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE51": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE52": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE53": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "cross_correlation"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE54": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "heatmap"
+    ]
+   },
+   "v2": null,
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": ""
+  },
+  "HE55": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "diablo"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "diablo"
+    ]
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE56": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "named method not in catalogue",
+   "r2_reason": "named method not in catalogue"
+  },
+  "HE57": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "diablo"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HE58": {
+   "paper": "P3",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "diablo"
+    ]
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": true,
+   "debatable": true,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HE59": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE60": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE61": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE62": {
+   "paper": "P4",
+   "upstream": true,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "before an abundance table",
+   "r2_reason": "before an abundance table"
+  },
+  "HE63": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE64": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE65": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "v2": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ]
+   },
+   "disputed": false,
+   "debatable": true,
+   "r1_reason": "",
+   "r2_reason": ""
+  },
+  "HE66": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE67": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE68": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "ordinary statistics on non-omics variables",
+   "r2_reason": "ordinary statistics on non-omics variables"
+  },
+  "HE69": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  },
+  "HE70": {
+   "paper": "P4",
+   "upstream": false,
+   "first": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "v2": {
+    "decision": "refusal",
+    "modules": []
+   },
+   "disputed": false,
+   "debatable": false,
+   "r1_reason": "not an analysis the catalogue carries out",
+   "r2_reason": "not an analysis the catalogue carries out"
+  }
+ }
+}
