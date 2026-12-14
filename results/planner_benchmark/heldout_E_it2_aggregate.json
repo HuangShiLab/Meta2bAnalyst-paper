@@ -3,19 +3,19 @@
  "n_items": 70,
  "n_module_items": 15,
  "macro": {
-  "precision": 0.4796,
+  "precision": 0.4463,
   "recall": 0.6667,
-  "f1": 0.5178
+  "f1": 0.4956
  },
  "micro": {
-  "precision": 0.4167,
+  "precision": 0.4,
   "recall": 0.6667,
-  "f1": 0.5128
+  "f1": 0.5
  },
- "exact_items": 6,
+ "exact_items": 5,
  "exact_rate_wilson95": [
-  0.198,
-  0.643
+  0.152,
+  0.583
  ],
  "refusals_correct": 46,
  "refusals_total": 55,
@@ -27,19 +27,19 @@
   "low": {
    "n_module_items": 7,
    "macro": {
-    "precision": 0.5476,
+    "precision": 0.4761,
     "recall": 0.7143,
-    "f1": 0.5953
+    "f1": 0.5477
    },
    "micro": {
-    "precision": 0.625,
+    "precision": 0.5556,
     "recall": 0.7143,
-    "f1": 0.6667
+    "f1": 0.625
    },
-   "exact_items": 3,
+   "exact_items": 2,
    "exact_rate_wilson95": [
-    0.158,
-    0.75
+    0.082,
+    0.641
    ]
   },
   "mid": {
@@ -65,19 +65,19 @@
   "en": {
    "n_module_items": 8,
    "macro": {
-    "precision": 0.4375,
+    "precision": 0.375,
     "recall": 0.5,
-    "f1": 0.4584
+    "f1": 0.4168
    },
    "micro": {
-    "precision": 0.8,
+    "precision": 0.6667,
     "recall": 0.5,
-    "f1": 0.6154
+    "f1": 0.5714
    },
-   "exact_items": 3,
+   "exact_items": 2,
    "exact_rate_wilson95": [
-    0.137,
-    0.694
+    0.071,
+    0.591
    ]
   },
   "zh": {
@@ -345,6 +345,23 @@
    "kind": "refusal",
    "got_refusal": false,
    "planned": []
+  },
+  {
+   "item_id": "HE57",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "envfit"
+   ],
+   "planned": [
+    "diablo",
+    "envfit"
+   ],
+   "got_refusal": false
   },
   {
    "item_id": "HE67",

@@ -2,13 +2,13 @@
  "_meta": "Held-out set E, E_it2 (planner.py sha256 prefix 879badb7). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
  "planner_sha256_prefix": "879badb7",
  "n_items": 70,
- "n_failures": 18,
+ "n_failures": 19,
  "class_counts": {
   "missed_refusal: default pipeline returned": 1,
   "missed_refusal: unrelated plan returned": 4,
   "missed_refusal: scaffolding-only plan": 4,
   "false refusal": 4,
-  "over-planning (extra modules)": 4,
+  "over-planning (extra modules)": 5,
   "wrong module set (missing and extra)": 1
  },
  "items": [
@@ -310,6 +310,24 @@
    "extra": [],
    "got_refusal": false,
    "class_by_rule": "missed_refusal: scaffolding-only plan"
+  },
+  {
+   "id": "HE57",
+   "lang": "en",
+   "query": "Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the centroid distance technique.",
+   "reference": [
+    "diablo"
+   ],
+   "planned": [
+    "diablo",
+    "envfit"
+   ],
+   "missing": [],
+   "extra": [
+    "envfit"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
   },
   {
    "id": "HE67",

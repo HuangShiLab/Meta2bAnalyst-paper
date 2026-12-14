@@ -93,7 +93,7 @@
   "item_id": "HE08",
   "mode": "production",
   "tier": "mid",
-  "elapsed": 0.04,
+  "elapsed": 0.03,
   "kind": "modules",
   "ok": false,
   "recall": 0.0,
@@ -706,14 +706,17 @@
   "tier": "low",
   "elapsed": 0.0,
   "kind": "modules",
-  "ok": true,
+  "ok": false,
   "recall": 1.0,
-  "precision": 1.0,
-  "f1": 1.0,
+  "precision": 0.5,
+  "f1": 0.667,
   "missing": [],
-  "extra": [],
+  "extra": [
+   "envfit"
+  ],
   "planned": [
-   "diablo"
+   "diablo",
+   "envfit"
   ],
   "got_refusal": false
  },

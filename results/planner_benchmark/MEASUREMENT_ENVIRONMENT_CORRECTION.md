@@ -56,3 +56,44 @@ with the 56-module registry plans `diablo` alone.
 4. Aggregate and taxonomy files of the six cells are regenerated from the
    corrected rows with the unchanged scripts.
 5. No item, reference answer or scoring code is touched by this correction.
+
+## Results of the corrected runs (2026-12-14 13:24–13:27 HKT, `scripts/heldout_remeasure_env.py`)
+
+Containers `m2b-c0` to `m2b-c4`: the same image with the whole `backend/app`
+tree of 5d5039b, e94dc99, 313875b, 4cc130d and d9a2199; `planner.py` and
+`module_registry.py` verified by SHA-256 against each commit.
+
+- The 19 unaffected cells reproduce their frozen rows **item for item**, in
+  rule mode and in production mode (1,450 of 1,450 set x version x item results
+  in each mode; the `elapsed` field is not compared).
+- Four of the six wrong cells did not change: C _ baseline, D _ baseline,
+  E _ baseline, D _ iteration 2 give the same planned set and clarification
+  flag on every item with either registry.
+- Two cells changed on one item each, E _ iteration 2 and E _ iteration 3:
+
+| cell | item | stale run (56 modules) | corrected run (66 modules) |
+|---|---|---|---|
+| E _ iteration 2 | HE57 | planned `diablo` (exact) | planned `diablo`, `envfit` (one module added) |
+| E _ iteration 3 | HE57 | planned `diablo` (exact) | planned `diablo`, `envfit` (one module added) |
+
+| cell | exact, stale -> corrected | refusals correct, stale -> corrected |
+|---|---|---|
+| C _ baseline | 7/12 -> 7/12 | 15/23 -> 15/23 |
+| D _ baseline | 5/18 -> 5/18 | 30/58 -> 30/58 |
+| E _ baseline | 4/15 -> 4/15 | 34/55 -> 34/55 |
+| D _ iteration 2 | 9/18 -> 9/18 | 34/58 -> 34/58 |
+| E _ iteration 2 | 6/15 -> **5/15** | 46/55 -> 46/55 |
+| E _ iteration 3 | 6/15 -> **5/15** | 46/55 -> 46/55 |
+
+The exact-match row of set E therefore reads 4, 2, 5, 5, 5 of 15 for the
+baseline and iterations 1 to 4 (first reported as 4, 2, 6, 6, 5). HE57 is the
+request whose reference is `diablo`: with `envfit` absent from the registry the
+planner could not add it. The stale files are kept unchanged in
+`results/planner_benchmark/superseded_stale_registry/`. Aggregates, taxonomies,
+the comparison report, the tables and the figures were regenerated from the
+corrected rows. The clarification flags (`results/planner_benchmark/flags/`)
+were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
+1,450 results.
+
+Consequence for the record: from here on a frozen version is run only in a
+container that holds its commit's whole application tree.

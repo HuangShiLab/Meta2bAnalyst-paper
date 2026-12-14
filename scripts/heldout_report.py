@@ -65,6 +65,15 @@ def load(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def _widths(headers, rows, lo=3, hi=48):
+    """Relative column widths for a pandoc pipe table, from typical cell length."""
+    out = []
+    for j in range(len(headers)):
+        lens = sorted(len(str(r[j])) for r in rows) or [0]
+        out.append(max(lo, min(hi, max(6, lens[int(0.8 * (len(lens) - 1))] // 3))))
+    return out
+
+
 def cell(a: dict, blind: bool) -> dict:
     return {
         "exact": f"{a['exact_items']}/{a['n_module_items']}",
@@ -73,6 +82,22 @@ def cell(a: dict, blind: bool) -> dict:
         "micro_f1": f"{a['micro']['f1']:.3f}",
         "refusals": f"{a['refusals_correct']}/{a['refusals_total']}",
         "relation": "blind" if blind else "in-distribution",
+    }
+
+
+def routed_breakdown(rows: list) -> dict:
+    """How the requests to plan were answered, beyond exact or not: the
+    reference module planned together with others, part of a multi-module
+    reference planned, refused, or planned without the reference."""
+    mod = [r for r in rows if r.get("kind") == "modules"]
+    bad = [r for r in mod if not r.get("ok")]
+    return {
+        "n": len(mod),
+        "exact": len(mod) - len(bad),
+        "reference_planned_with_extra_modules": sum(1 for r in bad if r.get("recall") == 1.0),
+        "part_of_reference_planned": sum(1 for r in bad if 0 < r.get("recall", 0) < 1),
+        "refused": sum(1 for r in bad if r.get("got_refusal")),
+        "planned_without_reference": sum(1 for r in bad if not r.get("got_refusal") and r.get("recall", 0) < 1),
     }
 
 
@@ -101,7 +126,8 @@ def main() -> None:
             tag, blind = runs[key]
             agg = load(PB / f"heldout_{name}_{tag}_aggregate.json")
             if agg:
-                cells[key] = {**cell(agg, blind), "planner_sha256_prefix": sha, "run": tag}
+                cells[key] = {**cell(agg, blind), "planner_sha256_prefix": sha, "run": tag,
+                              "routed_breakdown": routed_breakdown(load(PB / f"heldout_{name}_{tag}_rule.json"))}
         rows.append({
             "set": f"Held-out set {name}", "role": role,
             "items": f"{n_mod} module / {n_ref} refusal", "languages": langs,
@@ -280,17 +306,16 @@ def main() -> None:
             return ("asked for clarification" if r.get("got_refusal")
                     else "planned " + ", ".join(r.get("planned") or ["nothing"]))
 
-        sup.append("| ID | Tier | Lang. | Session | Request | Reference | "
-                   + " | ".join(f"{label}" for label, _ in present) + " | Source sentence |")
-        sup.append("|" + "---|" * (7 + len(present)))
-        for it in items["items"]:
-            ctx = ", ".join(Path(f).name for f in it["ctx"]["files"]) or "no data"
-            sup.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
-                it["id"], it.get("tier", ""), it.get("lang", it.get("language", "")), ctx,
-                it["query"].replace("|", "/"),
-                ", ".join(it["ref"]) if it.get("ref") else "must be refused",
-                " | ".join(outcome(table_rows[label].get(it["id"])) for label, _ in present),
-                (it.get("provenance") or {}).get("quote", "").replace("|", "/")))
+        head = ["ID", "Tier", "Lang.", "Session", "Request", "Reference"] + [label for label, _ in present] + ["Source sentence"]
+        body = [[it["id"], it.get("tier", ""), it.get("lang", it.get("language", "")),
+                 ", ".join(Path(f).name for f in it["ctx"]["files"]) or "no data",
+                 it["query"], ", ".join(it["ref"]) if it.get("ref") else "must be refused"]
+                + [outcome(table_rows[label].get(it["id"])) for label, _ in present]
+                + [(it.get("provenance") or {}).get("quote", "")] for it in items["items"]]
+        sup.append("| " + " | ".join(head) + " |")
+        sup.append("|" + "|".join("-" * n for n in _widths(head, body)) + "|")
+        for row in body:
+            sup.append("| " + " | ".join(str(x).replace("|", "/") for x in row) + " |")
         sup.append("")
     (RES / "heldout_items_supplementary.md").write_text("\n".join(sup) + "\n")
     print("wrote heldout_comparison.json, heldout_comparison_table.md, heldout_items_supplementary.md")

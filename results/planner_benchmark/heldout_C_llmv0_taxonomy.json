@@ -1,0 +1,57 @@
+{
+ "_meta": "Held-out set C, language-model planner, prompt v0 (measured once) (planner.py sha256 prefix llm-prompt-v0). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "llm-prompt-v0",
+ "n_items": 35,
+ "n_failures": 3,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 1,
+  "false refusal": 2
+ },
+ "items": [
+  {
+   "id": "HC11",
+   "lang": "zh",
+   "query": "用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对数阈值设为 3.0。",
+   "reference": [
+    "aldex2"
+   ],
+   "planned": [],
+   "missing": [
+    "aldex2"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HC17",
+   "lang": "zh",
+   "query": "用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HC20",
+   "lang": "en",
+   "query": "Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test.",
+   "reference": [
+    "mantel_test"
+   ],
+   "planned": [],
+   "missing": [
+    "mantel_test"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  }
+ ]
+}

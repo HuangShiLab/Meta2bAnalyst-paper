@@ -1,0 +1,72 @@
+{
+ "_meta": "Held-out set E, language-model planner, prompt v0 (measured once) (planner.py sha256 prefix llm-prompt-v0). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "llm-prompt-v0",
+ "n_items": 70,
+ "n_failures": 4,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 2,
+  "missed_refusal: scaffolding-only plan": 1,
+  "over-planning (extra modules)": 1
+ },
+ "items": [
+  {
+   "id": "HE24",
+   "lang": "en",
+   "query": "Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise combinations in both positive and negative modes.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE32",
+   "lang": "zh",
+   "query": "对微生物组数据进行多样性（diversity）分析。",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_pcoa"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HE41",
+   "lang": "en",
+   "query": "Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin.",
+   "reference": [],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HE56",
+   "lang": "zh",
+   "query": "用 DESeq2 的 counts 函数对微生物组数据进行归一化。",
+   "reference": [],
+   "planned": [],
+   "missing": [],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: scaffolding-only plan"
+  }
+ ]
+}

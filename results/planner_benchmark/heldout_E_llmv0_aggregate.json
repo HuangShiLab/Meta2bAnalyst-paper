@@ -1,0 +1,146 @@
+{
+ "label": "heldout_E_llmv0",
+ "n_items": 70,
+ "n_module_items": 15,
+ "macro": {
+  "precision": 0.9667,
+  "recall": 1.0,
+  "f1": 0.9778
+ },
+ "micro": {
+  "precision": 0.9375,
+  "recall": 1.0,
+  "f1": 0.9677
+ },
+ "exact_items": 14,
+ "exact_rate_wilson95": [
+  0.702,
+  0.988
+ ],
+ "refusals_correct": 52,
+ "refusals_total": 55,
+ "refusal_rate_wilson95": [
+  0.851,
+  0.981
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 7,
+   "exact_rate_wilson95": [
+    0.646,
+    1.0
+   ]
+  },
+  "mid": {
+   "n_module_items": 8,
+   "macro": {
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.9584
+   },
+   "micro": {
+    "precision": 0.8889,
+    "recall": 1.0,
+    "f1": 0.9412
+   },
+   "exact_items": 7,
+   "exact_rate_wilson95": [
+    0.529,
+    0.978
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 8,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 8,
+   "exact_rate_wilson95": [
+    0.676,
+    1.0
+   ]
+  },
+  "zh": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 0.9286,
+    "recall": 1.0,
+    "f1": 0.9524
+   },
+   "micro": {
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.9333
+   },
+   "exact_items": 6,
+   "exact_rate_wilson95": [
+    0.487,
+    0.974
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HE24",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "metabolome_marker"
+   ]
+  },
+  {
+   "item_id": "HE32",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HE41",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "metabolome_marker"
+   ]
+  },
+  {
+   "item_id": "HE56",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "_meta": "Held-out set D, language-model planner, prompt v0 (measured once) (planner.py sha256 prefix llm-prompt-v0). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "llm-prompt-v0",
+ "n_items": 76,
+ "n_failures": 7,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 5,
+  "false refusal": 1,
+  "over-planning (extra modules)": 1
+ },
+ "items": [
+  {
+   "id": "HD27",
+   "lang": "zh",
+   "query": "使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。",
+   "reference": [
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HD29",
+   "lang": "zh",
+   "query": "绘制 Venn 图，展示所有样本中共有的属。",
+   "reference": [],
+   "planned": [
+    "upset"
+   ],
+   "missing": [],
+   "extra": [
+    "upset"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD30",
+   "lang": "en",
+   "query": "Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore sites.",
+   "reference": [],
+   "planned": [
+    "source_tracking"
+   ],
+   "missing": [],
+   "extra": [
+    "source_tracking"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD34",
+   "lang": "en",
+   "query": "Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD37",
+   "lang": "zh",
+   "query": "用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。",
+   "reference": [],
+   "planned": [
+    "envfit"
+   ],
+   "missing": [],
+   "extra": [
+    "envfit"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD52",
+   "lang": "zh",
+   "query": "为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HD53",
+   "lang": "en",
+   "query": "Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance.",
+   "reference": [],
+   "planned": [
+    "enterotype"
+   ],
+   "missing": [],
+   "extra": [
+    "enterotype"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  }
+ ]
+}

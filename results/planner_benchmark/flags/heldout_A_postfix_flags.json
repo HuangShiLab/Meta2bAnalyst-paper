@@ -1,0 +1,223 @@
+{
+ "planner_sha256": "dabd9295cc7fadc368afd940d254967097b87dc613e8fe0f83bb8573eb5ce8f0",
+ "items_file": "/tmp/heldout_a_items.json",
+ "n_items": 23,
+ "n_clarifications": 5,
+ "n_plain_clarifications": 2,
+ "flags": {
+  "HO-L1": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha",
+    "unifrac"
+   ]
+  },
+  "HO-L2": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "unifrac"
+   ]
+  },
+  "HO-L3": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha"
+   ]
+  },
+  "HO-L4": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "ancom_bc"
+   ]
+  },
+  "HO-L5": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "opls_da"
+   ]
+  },
+  "HO-L6": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolite_class_enrichment",
+    "metabolome_marker"
+   ]
+  },
+  "HO-M1": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "functional_prediction",
+    "pathway_kegg"
+   ]
+  },
+  "HO-M2": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha",
+    "rarefaction"
+   ]
+  },
+  "HO-M3": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "permanova",
+    "unifrac"
+   ]
+  },
+  "HO-M4": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "maaslin3"
+   ]
+  },
+  "HO-M5": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "random_forest"
+   ]
+  },
+  "HO-M6": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "enterotype"
+   ]
+  },
+  "HO-M7": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "opls_da"
+   ]
+  },
+  "HO-M8": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha",
+    "microbiome_pcoa",
+    "permanova"
+   ]
+  },
+  "HO-M9": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_marker",
+    "random_forest"
+   ]
+  },
+  "HO-H1": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "cross_correlation"
+   ]
+  },
+  "HO-H2": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "mmvec"
+   ]
+  },
+  "HO-H3": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolic_contribution"
+   ]
+  },
+  "HO-R1": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": true,
+   "analysis_steps": []
+  },
+  "HO-R2": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "random-effects",
+    "meta-analysis"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": []
+  },
+  "HO-R3": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "qPCR",
+    "cutC"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": []
+  },
+  "HO-R4": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": true,
+   "analysis_steps": []
+  },
+  "HO-R5": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "autoencoder",
+    "regression"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": []
+  }
+ }
+}

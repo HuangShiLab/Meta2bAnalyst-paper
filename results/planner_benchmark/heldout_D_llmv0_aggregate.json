@@ -1,0 +1,198 @@
+{
+ "label": "heldout_D_llmv0",
+ "n_items": 76,
+ "n_module_items": 18,
+ "macro": {
+  "precision": 0.9167,
+  "recall": 0.9444,
+  "f1": 0.9259
+ },
+ "micro": {
+  "precision": 0.95,
+  "recall": 0.95,
+  "f1": 0.95
+ },
+ "exact_items": 16,
+ "exact_rate_wilson95": [
+  0.672,
+  0.969
+ ],
+ "refusals_correct": 53,
+ "refusals_total": 58,
+ "refusal_rate_wilson95": [
+  0.814,
+  0.963
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 9,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 9,
+   "exact_rate_wilson95": [
+    0.701,
+    1.0
+   ]
+  },
+  "mid": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 0.7857,
+    "recall": 0.8571,
+    "f1": 0.8096
+   },
+   "micro": {
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571
+   },
+   "exact_items": 5,
+   "exact_rate_wilson95": [
+    0.359,
+    0.918
+   ]
+  },
+  "high": {
+   "n_module_items": 2,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 2,
+   "exact_rate_wilson95": [
+    0.342,
+    1.0
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 8,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 8,
+   "exact_rate_wilson95": [
+    0.676,
+    1.0
+   ]
+  },
+  "zh": {
+   "n_module_items": 10,
+   "macro": {
+    "precision": 0.85,
+    "recall": 0.9,
+    "f1": 0.8667
+   },
+   "micro": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9
+   },
+   "exact_items": 8,
+   "exact_rate_wilson95": [
+    0.49,
+    0.943
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HD27",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "microbiome_pcoa",
+    "unifrac"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HD29",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "upset"
+   ]
+  },
+  {
+   "item_id": "HD30",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "source_tracking"
+   ]
+  },
+  {
+   "item_id": "HD34",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "item_id": "HD37",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "envfit"
+   ]
+  },
+  {
+   "item_id": "HD52",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HD53",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "enterotype"
+   ]
+  }
+ ]
+}

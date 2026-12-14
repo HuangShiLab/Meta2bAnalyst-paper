@@ -1,0 +1,159 @@
+{
+ "label": "heldout_C_llmv0",
+ "n_items": 35,
+ "n_module_items": 12,
+ "macro": {
+  "precision": 0.8333,
+  "recall": 0.8333,
+  "f1": 0.8333
+ },
+ "micro": {
+  "precision": 1.0,
+  "recall": 0.8333,
+  "f1": 0.9091
+ },
+ "exact_items": 10,
+ "exact_rate_wilson95": [
+  0.552,
+  0.953
+ ],
+ "refusals_correct": 22,
+ "refusals_total": 23,
+ "refusal_rate_wilson95": [
+  0.79,
+  0.992
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 9,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 9,
+   "exact_rate_wilson95": [
+    0.701,
+    1.0
+   ]
+  },
+  "mid": {
+   "n_module_items": 2,
+   "macro": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "micro": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "exact_items": 0,
+   "exact_rate_wilson95": [
+    0.0,
+    0.658
+   ]
+  },
+  "high": {
+   "n_module_items": 1,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 1,
+   "exact_rate_wilson95": [
+    0.207,
+    1.0
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 7,
+   "macro": {
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231
+   },
+   "exact_items": 6,
+   "exact_rate_wilson95": [
+    0.487,
+    0.974
+   ]
+  },
+  "zh": {
+   "n_module_items": 5,
+   "macro": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889
+   },
+   "exact_items": 4,
+   "exact_rate_wilson95": [
+    0.376,
+    0.964
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HC11",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "aldex2"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HC17",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "item_id": "HC20",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "mantel_test"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  }
+ ]
+}

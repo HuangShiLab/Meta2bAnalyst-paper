@@ -41,7 +41,15 @@
      "refusals": "3/5",
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
-     "run": "prefix"
+     "run": "prefix",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 11,
+      "reference_planned_with_extra_modules": 1,
+      "part_of_reference_planned": 1,
+      "refused": 1,
+      "planned_without_reference": 5
+     }
     },
     "it1": {
      "exact": "15/18",
@@ -51,7 +59,15 @@
      "refusals": "5/5",
      "relation": "in-distribution",
      "planner_sha256_prefix": "dabd9295",
-     "run": "postfix"
+     "run": "postfix",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 15,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 1,
+      "refused": 0,
+      "planned_without_reference": 1
+     }
     },
     "it2": {
      "exact": "14/18",
@@ -61,7 +77,15 @@
      "refusals": "5/5",
      "relation": "in-distribution",
      "planner_sha256_prefix": "879badb7",
-     "run": "post2"
+     "run": "post2",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 14,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 2,
+      "refused": 0,
+      "planned_without_reference": 2
+     }
     },
     "it3": {
      "exact": "14/18",
@@ -71,7 +95,15 @@
      "refusals": "5/5",
      "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
-     "run": "post3"
+     "run": "post3",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 14,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 2,
+      "refused": 0,
+      "planned_without_reference": 2
+     }
     },
     "it4": {
      "exact": "14/18",
@@ -81,7 +113,15 @@
      "refusals": "5/5",
      "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
-     "run": "post4"
+     "run": "post4",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 14,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 2,
+      "refused": 0,
+      "planned_without_reference": 2
+     }
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -104,7 +144,15 @@
      "refusals": "24/46",
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
-     "run": "prefix"
+     "run": "prefix",
+     "routed_breakdown": {
+      "n": 40,
+      "exact": 20,
+      "reference_planned_with_extra_modules": 12,
+      "part_of_reference_planned": 1,
+      "refused": 3,
+      "planned_without_reference": 5
+     }
     },
     "it1": {
      "exact": "20/40",
@@ -114,7 +162,15 @@
      "refusals": "25/46",
      "relation": "blind",
      "planner_sha256_prefix": "dabd9295",
-     "run": "postfix"
+     "run": "postfix",
+     "routed_breakdown": {
+      "n": 40,
+      "exact": 20,
+      "reference_planned_with_extra_modules": 12,
+      "part_of_reference_planned": 0,
+      "refused": 6,
+      "planned_without_reference": 2
+     }
     },
     "it2": {
      "exact": "31/40",
@@ -124,7 +180,15 @@
      "refusals": "41/46",
      "relation": "in-distribution",
      "planner_sha256_prefix": "879badb7",
-     "run": "post2"
+     "run": "post2",
+     "routed_breakdown": {
+      "n": 40,
+      "exact": 31,
+      "reference_planned_with_extra_modules": 5,
+      "part_of_reference_planned": 1,
+      "refused": 2,
+      "planned_without_reference": 2
+     }
     },
     "it3": {
      "exact": "32/40",
@@ -134,7 +198,15 @@
      "refusals": "42/46",
      "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
-     "run": "post3"
+     "run": "post3",
+     "routed_breakdown": {
+      "n": 40,
+      "exact": 32,
+      "reference_planned_with_extra_modules": 4,
+      "part_of_reference_planned": 1,
+      "refused": 2,
+      "planned_without_reference": 2
+     }
     },
     "it4": {
      "exact": "33/40",
@@ -144,7 +216,15 @@
      "refusals": "42/46",
      "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
-     "run": "post4"
+     "run": "post4",
+     "routed_breakdown": {
+      "n": 40,
+      "exact": 33,
+      "reference_planned_with_extra_modules": 4,
+      "part_of_reference_planned": 1,
+      "refused": 1,
+      "planned_without_reference": 2
+     }
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -167,7 +247,15 @@
      "refusals": "15/23",
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
-     "run": "base"
+     "run": "base",
+     "routed_breakdown": {
+      "n": 12,
+      "exact": 7,
+      "reference_planned_with_extra_modules": 1,
+      "part_of_reference_planned": 0,
+      "refused": 2,
+      "planned_without_reference": 2
+     }
     },
     "it1": {
      "exact": "7/12",
@@ -177,7 +265,15 @@
      "refusals": "15/23",
      "relation": "blind",
      "planner_sha256_prefix": "dabd9295",
-     "run": "prefix"
+     "run": "prefix",
+     "routed_breakdown": {
+      "n": 12,
+      "exact": 7,
+      "reference_planned_with_extra_modules": 1,
+      "part_of_reference_planned": 0,
+      "refused": 2,
+      "planned_without_reference": 2
+     }
     },
     "it2": {
      "exact": "7/12",
@@ -187,7 +283,15 @@
      "refusals": "16/23",
      "relation": "blind",
      "planner_sha256_prefix": "879badb7",
-     "run": "postfix"
+     "run": "postfix",
+     "routed_breakdown": {
+      "n": 12,
+      "exact": 7,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 0,
+      "refused": 2,
+      "planned_without_reference": 1
+     }
     },
     "it3": {
      "exact": "10/12",
@@ -197,7 +301,15 @@
      "refusals": "23/23",
      "relation": "in-distribution",
      "planner_sha256_prefix": "dc776d57",
-     "run": "post3"
+     "run": "post3",
+     "routed_breakdown": {
+      "n": 12,
+      "exact": 10,
+      "reference_planned_with_extra_modules": 0,
+      "part_of_reference_planned": 0,
+      "refused": 2,
+      "planned_without_reference": 0
+     }
     },
     "it4": {
      "exact": "10/12",
@@ -207,7 +319,15 @@
      "refusals": "23/23",
      "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
-     "run": "post4"
+     "run": "post4",
+     "routed_breakdown": {
+      "n": 12,
+      "exact": 10,
+      "reference_planned_with_extra_modules": 0,
+      "part_of_reference_planned": 0,
+      "refused": 1,
+      "planned_without_reference": 1
+     }
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -230,7 +350,15 @@
      "refusals": "30/58",
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
-     "run": "base"
+     "run": "base",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 5,
+      "reference_planned_with_extra_modules": 4,
+      "part_of_reference_planned": 1,
+      "refused": 7,
+      "planned_without_reference": 2
+     }
     },
     "it1": {
      "exact": "6/18",
@@ -240,7 +368,15 @@
      "refusals": "32/58",
      "relation": "blind",
      "planner_sha256_prefix": "dabd9295",
-     "run": "it1"
+     "run": "it1",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 6,
+      "reference_planned_with_extra_modules": 4,
+      "part_of_reference_planned": 0,
+      "refused": 6,
+      "planned_without_reference": 2
+     }
     },
     "it2": {
      "exact": "9/18",
@@ -250,7 +386,15 @@
      "refusals": "34/58",
      "relation": "blind",
      "planner_sha256_prefix": "879badb7",
-     "run": "it2"
+     "run": "it2",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 9,
+      "reference_planned_with_extra_modules": 2,
+      "part_of_reference_planned": 0,
+      "refused": 6,
+      "planned_without_reference": 1
+     }
     },
     "it3": {
      "exact": "9/18",
@@ -260,7 +404,15 @@
      "refusals": "35/58",
      "relation": "blind",
      "planner_sha256_prefix": "dc776d57",
-     "run": "it3"
+     "run": "it3",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 9,
+      "reference_planned_with_extra_modules": 1,
+      "part_of_reference_planned": 0,
+      "refused": 7,
+      "planned_without_reference": 1
+     }
     },
     "it4": {
      "exact": "18/18",
@@ -270,7 +422,15 @@
      "refusals": "47/58",
      "relation": "in-distribution",
      "planner_sha256_prefix": "60646d33",
-     "run": "post4"
+     "run": "post4",
+     "routed_breakdown": {
+      "n": 18,
+      "exact": 18,
+      "reference_planned_with_extra_modules": 0,
+      "part_of_reference_planned": 0,
+      "refused": 0,
+      "planned_without_reference": 0
+     }
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -293,7 +453,15 @@
      "refusals": "34/55",
      "relation": "blind",
      "planner_sha256_prefix": "30454f79",
-     "run": "base"
+     "run": "base",
+     "routed_breakdown": {
+      "n": 15,
+      "exact": 4,
+      "reference_planned_with_extra_modules": 5,
+      "part_of_reference_planned": 0,
+      "refused": 4,
+      "planned_without_reference": 2
+     }
     },
     "it1": {
      "exact": "2/15",
@@ -303,27 +471,51 @@
      "refusals": "40/55",
      "relation": "blind",
      "planner_sha256_prefix": "dabd9295",
-     "run": "it1"
+     "run": "it1",
+     "routed_breakdown": {
+      "n": 15,
+      "exact": 2,
+      "reference_planned_with_extra_modules": 7,
+      "part_of_reference_planned": 0,
+      "refused": 4,
+      "planned_without_reference": 2
+     }
     },
     "it2": {
-     "exact": "6/15",
-     "exact_wilson95": "0.198–0.643",
-     "macro_f1": "0.518",
-     "micro_f1": "0.513",
+     "exact": "5/15",
+     "exact_wilson95": "0.152–0.583",
+     "macro_f1": "0.496",
+     "micro_f1": "0.500",
      "refusals": "46/55",
      "relation": "blind",
      "planner_sha256_prefix": "879badb7",
-     "run": "it2"
+     "run": "it2",
+     "routed_breakdown": {
+      "n": 15,
+      "exact": 5,
+      "reference_planned_with_extra_modules": 5,
+      "part_of_reference_planned": 0,
+      "refused": 4,
+      "planned_without_reference": 1
+     }
     },
     "it3": {
-     "exact": "6/15",
-     "exact_wilson95": "0.198–0.643",
-     "macro_f1": "0.518",
-     "micro_f1": "0.513",
+     "exact": "5/15",
+     "exact_wilson95": "0.152–0.583",
+     "macro_f1": "0.496",
+     "micro_f1": "0.500",
      "refusals": "46/55",
      "relation": "blind",
      "planner_sha256_prefix": "dc776d57",
-     "run": "it3"
+     "run": "it3",
+     "routed_breakdown": {
+      "n": 15,
+      "exact": 5,
+      "reference_planned_with_extra_modules": 5,
+      "part_of_reference_planned": 0,
+      "refused": 4,
+      "planned_without_reference": 1
+     }
     },
     "it4": {
      "exact": "5/15",
@@ -333,7 +525,15 @@
      "refusals": "46/55",
      "relation": "blind",
      "planner_sha256_prefix": "60646d33",
-     "run": "it4"
+     "run": "it4",
+     "routed_breakdown": {
+      "n": 15,
+      "exact": 5,
+      "reference_planned_with_extra_modules": 5,
+      "part_of_reference_planned": 0,
+      "refused": 4,
+      "planned_without_reference": 1
+     }
     }
    },
    "single_model": "not run (provider balance exhausted)"
@@ -368,8 +568,8 @@
   "it2": {
    "blind": {
     "sets": "CDE",
-    "exact": "22/45",
-    "exact_pct": 48.9,
+    "exact": "21/45",
+    "exact_pct": 46.7,
     "refusals": "96/136",
     "refusals_pct": 70.6
    },
@@ -384,8 +584,8 @@
   "it3": {
    "blind": {
     "sets": "DE",
-    "exact": "15/33",
-    "exact_pct": 45.5,
+    "exact": "14/33",
+    "exact_pct": 42.4,
     "refusals": "81/113",
     "refusals_pct": 71.7
    },
