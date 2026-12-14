@@ -1,0 +1,99 @@
+{
+ "data": {
+  "mgx": {
+   "features": 932,
+   "samples": 1638
+  },
+  "mbx": {
+   "features": 2000,
+   "samples": 546
+  },
+  "metadata_rows": 2184
+ },
+ "shared_sample_ids_mgx_mbx": 0,
+ "S1": {
+  "paper": "CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26)",
+  "independent": {
+   "gini_simpson_mean": {
+    "CD": 0.9117,
+    "UC": 0.9042,
+    "nonIBD": 0.9157
+   },
+   "shannon_mean": {
+    "CD": 2.8474,
+    "UC": 2.8754,
+    "nonIBD": 2.9582
+   },
+   "CD_vs_nonIBD_p": 3.317295207585015e-08,
+   "UC_vs_nonIBD_p": 0.06138484345879167
+  },
+  "platform_plan_as_generated": {
+   "module": "microbiome_alpha",
+   "test": "Kruskal-Wallis test",
+   "shannon_p": 1.1878792501571782e-09,
+   "simpson_p": 2.217111195476875e-07
+  },
+  "reading": "agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent"
+ },
+ "S2": {
+  "paper": "inter-individual variation is largest; IBD phenotype captures little variation",
+  "independent_unstratified": {
+   "pseudo_F": 4.76,
+   "R2": 0.0118,
+   "p": 0.001,
+   "n_samples": 800,
+   "note": "computed on a random subset of 800 samples for speed"
+  },
+  "platform_plan_as_generated": {
+   "outcome": "step_error",
+   "error": "subject column 'subject' not found in metadata"
+  },
+  "platform_one_parameter_set_by_hand": {
+   "pseudo_f": 9.575382085760808,
+   "r_squared": 0.011577399464620892,
+   "pvalue": 0.419,
+   "significant": false,
+   "n_samples": 1638,
+   "n_permutations": 999
+  },
+  "reading": "agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42)"
+ },
+ "S3": {
+  "paper": "no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect)",
+  "independent_no_random_effect": {
+   "model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates",
+   "n_species": 932,
+   "n_FDR_below_0.05": 904
+  },
+  "platform_plan_as_generated": {
+   "module": "maaslin3",
+   "n_significant": 810
+  },
+  "platform_volcano_step": {
+   "test_method": "mannwhitney",
+   "transformation": "clr",
+   "UC significant": 0,
+   "nonIBD significant": 0,
+   "n_significant_total": 0
+  },
+  "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper"
+ },
+ "S4": {
+  "paper": "metabolite pools were less diverse in individuals with IBD",
+  "independent_shannon_of_intensities": {
+   "mean": {
+    "CD": 3.1097,
+    "UC": 3.1071,
+    "nonIBD": 2.5146
+   },
+   "kruskal_p": 9.226742496306486e-06
+  },
+  "platform_plan_as_generated": {
+   "module": "metabolome_alpha",
+   "statistics_returned": {
+    "type": "analysis_result"
+   }
+  },
+  "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic"
+ }
+}
