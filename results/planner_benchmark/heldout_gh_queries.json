@@ -1,0 +1,63 @@
+{
+  "_meta": "Written 2026-12-14 by an isolated session that was given only the platform's scope statement, the Europe PMC query syntax and the list of papers already used; it saw no request, no reference answer, no planner output and no result, and it did not run the searches. Set G (2022-01-01 to 2024-06-30) is meant to sample studies built on one data layer or on the most widespread pairing: a human gut clinical study with 16S amplicon plus untargeted metabolomics, an amplicon-only oral microbiome study, an untargeted metabolomics-only clinical study, and a targeted (including widely targeted) metabolomics-only plant study. Set H (2024-07-01 to 2026-11-30) is meant to sample the shotgun and targeted side and non-clinical systems: shotgun metagenomics plus metabolomics of the gut, a rodent intervention study with 16S plus targeted SCFA or bile acid quantification, a livestock study with 16S plus untargeted metabolomics, and a shotgun-only environmental metagenome study. Together the eight searches cover 16S-only, shotgun-only, untargeted-only and targeted-only studies and the three multi-omics pairings, across human, animal, plant and environmental systems.",
+  "sets": {
+    "G": {
+      "window": "2022-01-01 TO 2024-06-30",
+      "searches": [
+        {
+          "n": 1,
+          "query": "(\"gut microbiota\" OR \"gut microbiome\") AND \"16S rRNA\" AND (\"untargeted metabolomics\" OR \"untargeted metabolomic\" OR \"non-targeted metabolomics\" OR \"serum metabolomics\" OR \"plasma metabolomics\" OR \"fecal metabolomics\" OR \"faecal metabolomics\") AND (patients OR \"case-control\" OR cohort)",
+          "layer_requirement": "The paper must contain both a 16S rRNA amplicon microbiome layer and an untargeted metabolomics layer, each measured in human samples (for example stool, serum, plasma or urine).",
+          "meant_to_sample": "A human clinical case-control or cohort study that relates the gut microbiome to untargeted metabolomics, the most widespread microbiome-plus-metabolome design."
+        },
+        {
+          "n": 2,
+          "query": "(\"oral microbiome\" OR \"oral microbiota\" OR \"salivary microbiome\" OR subgingival OR \"dental plaque\") AND (\"16S rRNA\" OR \"amplicon sequencing\") AND (caries OR periodontitis OR periodontal OR gingivitis OR \"oral squamous cell carcinoma\" OR \"oral cancer\")",
+          "layer_requirement": "The paper must contain a 16S rRNA amplicon microbiome layer from oral samples (saliva, dental plaque, subgingival sites, root canals or oral mucosa) and neither a shotgun metagenomic layer nor a metabolomics layer.",
+          "meant_to_sample": "An amplicon-only study of the oral microbiome in dental or oral disease, representing requests that need only 16S diversity and differential-abundance analyses at a non-gut body site."
+        },
+        {
+          "n": 3,
+          "query": "(\"untargeted metabolomics\" OR \"untargeted metabolomic\" OR \"non-targeted metabolomics\" OR \"non-targeted metabolomic\") AND (\"OPLS-DA\" OR \"PLS-DA\" OR \"differential metabolites\") AND (serum OR plasma OR urine) AND (patients OR \"case-control\" OR cohort) NOT (microbiota OR microbiome OR metagenomic OR metagenomics OR 16S)",
+          "layer_requirement": "The paper must contain an untargeted metabolomics layer measured in a human biofluid (serum, plasma or urine) and no microbiome sequencing data of any kind.",
+          "meant_to_sample": "A clinical case-control or biomarker study based on untargeted metabolomics of a human biofluid alone, representing metabolome-only requests without any microbial data."
+        },
+        {
+          "n": 4,
+          "query": "(\"widely targeted metabolomics\" OR \"widely targeted metabolomic\" OR \"broadly targeted metabolomics\" OR \"targeted metabolomics\" OR \"targeted metabolomic\") AND (\"tandem mass spectrometry\" OR \"multiple reaction monitoring\" OR \"UPLC-QTRAP\" OR \"UHPLC-QTRAP\") AND (tea OR rice OR wheat OR maize OR tomato OR grape OR fruit OR fruits OR seeds OR leaves OR roots) NOT (microbiota OR microbiome OR metagenomic OR metagenomics)",
+          "layer_requirement": "The paper must contain a targeted metabolomics layer (quantification of a predefined metabolite panel by LC-MS/MS, including widely or broadly targeted profiling) and no microbiome sequencing data of any kind.",
+          "meant_to_sample": "A plant or crop study that uses targeted or widely targeted tandem-MS metabolomics alone, representing metabolome-only requests from agricultural and food research."
+        }
+      ]
+    },
+    "H": {
+      "window": "2024-07-01 TO 2026-11-30",
+      "searches": [
+        {
+          "n": 1,
+          "query": "(\"shotgun metagenomic\" OR \"shotgun metagenomics\" OR \"shotgun metagenome\" OR \"metagenomic sequencing\") AND (metabolomics OR metabolomic OR metabolome) AND (\"functional profiling\" OR \"functional genes\" OR KEGG OR MetaCyc OR \"metabolic pathways\") AND (gut OR intestinal OR fecal OR faecal OR feces OR faeces OR stool OR cecal OR cecum OR rumen)",
+          "layer_requirement": "The paper must contain both a shotgun metagenomic layer with taxonomic and functional (gene or pathway) profiling and a metabolomics layer (untargeted or targeted) measured on the same study system.",
+          "meant_to_sample": "A gut metagenome-plus-metabolome study in humans or animals, representing integrated analyses that combine shotgun functional profiles with metabolite profiles."
+        },
+        {
+          "n": 2,
+          "query": "(\"16S rRNA\" OR \"gut microbiota\" OR \"intestinal microbiota\") AND (\"short-chain fatty acids\" OR \"short chain fatty acids\" OR SCFAs OR SCFA OR \"bile acids\") AND (\"GC-MS\" OR \"gas chromatography\" OR \"targeted metabolomics\" OR \"targeted metabolomic\") AND (mice OR mouse OR rats OR rat OR murine) AND (treatment OR intervention OR diet OR probiotic OR \"fecal microbiota transplantation\")",
+          "layer_requirement": "The paper must contain both a 16S rRNA amplicon microbiome layer and a targeted metabolomics layer, meaning quantification of a predefined metabolite panel such as SCFAs by GC-MS or bile acids by LC-MS/MS.",
+          "meant_to_sample": "A rodent intervention or treatment study that combines 16S sequencing with targeted SCFA or bile acid quantification, a design common in pharmacology and nutrition research."
+        },
+        {
+          "n": 3,
+          "query": "(\"16S rRNA\" OR \"gut microbiota\" OR \"intestinal microbiota\") AND (\"untargeted metabolomics\" OR \"untargeted metabolomic\" OR \"non-targeted metabolomics\" OR \"serum metabolomics\" OR \"fecal metabolomics\" OR \"cecal metabolomics\" OR \"rumen metabolomics\") AND (broiler* OR chicken* OR piglet* OR swine OR calves OR cattle OR lamb* OR goat*) AND (growth OR \"feed efficiency\" OR \"growth performance\" OR diarrhea)",
+          "layer_requirement": "The paper must contain both a 16S rRNA amplicon microbiome layer and an untargeted metabolomics layer from a livestock or poultry experiment (for example broilers, pigs, cattle or sheep).",
+          "meant_to_sample": "An animal-production study that relates the gut, cecal or rumen microbiome to untargeted metabolomics under a feeding or feed-additive treatment, representing agricultural multi-omics requests."
+        },
+        {
+          "n": 4,
+          "query": "(\"shotgun metagenomic\" OR \"shotgun metagenomics\" OR \"shotgun metagenome\" OR \"whole metagenome\") AND (\"functional genes\" OR \"functional profiling\" OR \"carbohydrate-active enzymes\" OR CAZymes OR CAZyme OR \"nitrogen cycling\" OR \"carbon cycling\" OR KEGG OR MetaCyc) AND (soil OR rhizosphere OR sediments OR wastewater OR \"activated sludge\")",
+          "layer_requirement": "The paper must contain a shotgun metagenomic layer with functional gene or pathway profiling of an environmental microbial community and neither a 16S amplicon layer nor a metabolomics layer.",
+          "meant_to_sample": "A shotgun-metagenomics-only study of an environmental community (soil, rhizosphere, sediment or wastewater) centred on functional gene content, representing metagenome-only requests outside host-associated systems."
+        }
+      ]
+    }
+  }
+}
