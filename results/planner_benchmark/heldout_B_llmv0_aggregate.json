@@ -1,0 +1,368 @@
+{
+ "label": "heldout_B_llmv0",
+ "n_items": 86,
+ "n_module_items": 40,
+ "macro": {
+  "precision": 0.6,
+  "recall": 0.625,
+  "f1": 0.6083
+ },
+ "micro": {
+  "precision": 0.9286,
+  "recall": 0.6047,
+  "f1": 0.7324
+ },
+ "exact_items": 23,
+ "exact_rate_wilson95": [
+  0.422,
+  0.715
+ ],
+ "refusals_correct": 46,
+ "refusals_total": 46,
+ "refusal_rate_wilson95": [
+  0.923,
+  1.0
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 27,
+   "macro": {
+    "precision": 0.7037,
+    "recall": 0.7037,
+    "f1": 0.7037
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.7037,
+    "f1": 0.8261
+   },
+   "exact_items": 19,
+   "exact_rate_wilson95": [
+    0.515,
+    0.841
+   ]
+  },
+  "mid": {
+   "n_module_items": 10,
+   "macro": {
+    "precision": 0.4,
+    "recall": 0.5,
+    "f1": 0.4334
+   },
+   "micro": {
+    "precision": 0.75,
+    "recall": 0.4615,
+    "f1": 0.5714
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.108,
+    0.603
+   ]
+  },
+  "high": {
+   "n_module_items": 3,
+   "macro": {
+    "precision": 0.3333,
+    "recall": 0.3333,
+    "f1": 0.3333
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   },
+   "exact_items": 1,
+   "exact_rate_wilson95": [
+    0.061,
+    0.792
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 24,
+   "macro": {
+    "precision": 0.5,
+    "recall": 0.5417,
+    "f1": 0.5139
+   },
+   "micro": {
+    "precision": 0.8667,
+    "recall": 0.5,
+    "f1": 0.6341
+   },
+   "exact_items": 11,
+   "exact_rate_wilson95": [
+    0.279,
+    0.649
+   ]
+  },
+  "zh": {
+   "n_module_items": 16,
+   "macro": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.7647,
+    "f1": 0.8667
+   },
+   "exact_items": 12,
+   "exact_rate_wilson95": [
+    0.505,
+    0.898
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HB03",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB05",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "metabolome_pca"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HB09",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "opls_da"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "opls_da"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HB10",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB20",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "strain_analyzer"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB21",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB23",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB25",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB28",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB31",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB40",
+   "tier": "high",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB42",
+   "tier": "high",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "envfit"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB43",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB67",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB75",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "unifrac"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB81",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "upset"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HB85",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "pathway_kegg"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  }
+ ]
+}

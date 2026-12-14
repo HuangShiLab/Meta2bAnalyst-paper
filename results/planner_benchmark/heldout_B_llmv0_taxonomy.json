@@ -1,0 +1,277 @@
+{
+ "_meta": "Held-out set B, language-model planner, prompt v0 (measured once) (planner.py sha256 prefix llm-prompt-v0). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "llm-prompt-v0",
+ "n_items": 86,
+ "n_failures": 17,
+ "class_counts": {
+  "false refusal": 15,
+  "over-planning (extra modules)": 2
+ },
+ "items": [
+  {
+   "id": "HB03",
+   "lang": "en",
+   "query": "Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversity indices Shannon and Simpson.",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [],
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB05",
+   "lang": "en",
+   "query": "Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA).",
+   "reference": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "microbiome_pcoa"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB09",
+   "lang": "en",
+   "query": "Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome.",
+   "reference": [
+    "metabolome_pca"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "opls_da"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB10",
+   "lang": "zh",
+   "query": "按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB20",
+   "lang": "zh",
+   "query": "用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。",
+   "reference": [
+    "strain_analyzer"
+   ],
+   "planned": [],
+   "missing": [
+    "strain_analyzer"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB21",
+   "lang": "en",
+   "query": "Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between weightlifters and cyclists.",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [],
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB23",
+   "lang": "en",
+   "query": "Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples.",
+   "reference": [
+    "normalization"
+   ],
+   "planned": [],
+   "missing": [
+    "normalization"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB25",
+   "lang": "en",
+   "query": "Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, no transformation, NEGBIN model with 'Class' as fixed effect, and Benjamini-Hochberg FDR adjustment.",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [],
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB28",
+   "lang": "zh",
+   "query": "在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。",
+   "reference": [
+    "metabolome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB31",
+   "lang": "en",
+   "query": "Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importance in projection (VIP) > 1.",
+   "reference": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB40",
+   "lang": "en",
+   "query": "Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations and regressions controlling for child sex, race, family SES, method of delivery and breastfeeding (separately per time point, plus one model with both time points).",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [],
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB42",
+   "lang": "en",
+   "query": "Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method of delivery and breastfeeding, separately for the 2-week and 18-month data and with both time points in one model.",
+   "reference": [
+    "envfit"
+   ],
+   "planned": [],
+   "missing": [
+    "envfit"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB43",
+   "lang": "zh",
+   "query": "检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [],
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB67",
+   "lang": "en",
+   "query": "For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction, excluding microbial taxa with a mean relative abundance below 0.001.",
+   "reference": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB75",
+   "lang": "en",
+   "query": "Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantitative Bray–Curtis and weighted UniFrac.",
+   "reference": [
+    "unifrac"
+   ],
+   "planned": [],
+   "missing": [
+    "unifrac"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB81",
+   "lang": "en",
+   "query": "Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Euler diagram.",
+   "reference": [
+    "upset"
+   ],
+   "planned": [],
+   "missing": [
+    "upset"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB85",
+   "lang": "en",
+   "query": "Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for differential enrichment (KEGG Orthology, KO) using the non-parametric t-test performed on QIIME.",
+   "reference": [
+    "pathway_kegg"
+   ],
+   "planned": [],
+   "missing": [
+    "pathway_kegg"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  }
+ ]
+}

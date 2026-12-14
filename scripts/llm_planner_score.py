@@ -48,12 +48,23 @@ def load_score():
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", required=True, choices=list("ABCDE"))
+    ap.add_argument("--set", choices=list("ABCDE"), help="a held-out set")
+    ap.add_argument("--items", help="items file; default the held-out file of --set "
+                                    "(the 50 development requests: results/planner_benchmark/items.json)")
+    ap.add_argument("--name", help="stem of the output files; default the set letter (use DEV for the development set)")
     ap.add_argument("--version", type=int, required=True)
     ap.add_argument("--plans", required=True)
     a = ap.parse_args()
+    assert a.set or (a.items and a.name), "give --set, or --items with --name"
     tag = f"llmv{a.version}"
-    items = json.loads((PB / f"heldout_{a.set.lower()}_items.json").read_text())["items"]
+    stem = a.set or a.name
+    items_path = Path(a.items) if a.items else PB / f"heldout_{a.set.lower()}_items.json"
+    items = json.loads(items_path.read_text())["items"]
+    for it in items:                      # the development file names the fields differently
+        if "reference" in it:
+            it["ref"] = it["reference"]
+        if not it.get("expect_refusal"):
+            it.pop("expect_refusal", None)
     catalogue = {line.split(" [", 1)[0].strip() for line in CATALOGUE.read_text().splitlines() if line.strip()}
     score = load_score()
 
@@ -104,19 +115,20 @@ def main() -> int:
             row["unregistered_modules"] = unregistered[it["id"]]
         rows.append(row)
 
-    (PB / f"heldout_{a.set}_{tag}_rule.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+    (PB / f"heldout_{stem}_{tag}_rule.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     manifest = json.loads((LP / f"v{a.version}" / "INPUT_MANIFEST.json").read_text())
     run = {
         "planner": f"language-model planner, prompt v{a.version}",
-        "prompt_sha256": manifest["prompt_sha256"], "set": a.set,
-        "input_sha256": manifest["sets"][a.set]["sha256"], "plans_file": Path(a.plans).name,
+        "prompt_sha256": manifest["prompt_sha256"], "set": stem,
+        "items_file": str(items_path.relative_to(ROOT)) if items_path.is_relative_to(ROOT) else str(items_path),
+        "input_sha256": (manifest["sets"][a.set] if a.set else manifest)[ "sha256"], "plans_file": Path(a.plans).name,
         "n_items": len(items), "n_lines": len(written),
         "n_run_problems": len(run_problems), "run_problems": run_problems[:50],
         "n_items_with_unregistered_modules": len(unregistered), "unregistered_modules": unregistered,
     }
     (PB / f"heldout_{a.set}_{tag}_run.json").write_text(json.dumps(run, ensure_ascii=False, indent=1))
     mod = [r for r in rows if r["kind"] == "modules"]; ref = [r for r in rows if r["kind"] == "refusal"]
-    print(f"set {a.set}, prompt v{a.version}: lines {len(written)}/{len(items)}; run problems {len(run_problems)}; "
+    print(f"{stem}, prompt v{a.version}: lines {len(written)}/{len(items)}; run problems {len(run_problems)}; "
           f"unregistered module names in {len(unregistered)} items")
     print(f"  exact {sum(1 for r in mod if r['ok'])}/{len(mod)}; refusals correct {sum(1 for r in ref if r['ok'])}/{len(ref)}")
     return 0 if not run_problems else 1

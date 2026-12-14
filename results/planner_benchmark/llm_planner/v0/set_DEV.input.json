@@ -1,0 +1,517 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v0.md",
+ "requests": [
+  {
+   "id": "L01",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对菌群做alpha多样性分析"
+  },
+  {
+   "id": "L02",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Compute alpha diversity for the microbiome"
+  },
+  {
+   "id": "L03",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "画一个PCoA看样本分组"
+  },
+  {
+   "id": "L04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "做稀释曲线rarefaction"
+  },
+  {
+   "id": "L05",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "计算UniFrac距离矩阵"
+  },
+  {
+   "id": "L06",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "对代谢组做PCA降维"
+  },
+  {
+   "id": "L07",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "计算每个样本的代谢物丰富度指数"
+  },
+  {
+   "id": "L08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "比较两组之间的菌群差异"
+  },
+  {
+   "id": "L09",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "画物种丰度热图"
+  },
+  {
+   "id": "L10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用SparCC构建微生物共现网络"
+  },
+  {
+   "id": "L11",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "做肠型分型enterotype分析"
+  },
+  {
+   "id": "M01",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "比较两组菌群差异并做alpha多样性分析"
+  },
+  {
+   "id": "M02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "做PCoA并用PERMANOVA检验分组显著性"
+  },
+  {
+   "id": "M03",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "组间beta多样性距离做PERMANOVA检验"
+  },
+  {
+   "id": "M04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "做LEfSe分析找生物标志物"
+  },
+  {
+   "id": "M05",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用ANCOM-BC做差异丰度分析"
+  },
+  {
+   "id": "M06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用MaAsLin3做多变量关联分析"
+  },
+  {
+   "id": "M07",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用ALDEx2做差异分析"
+  },
+  {
+   "id": "M08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对不同批次的数据做批次效应校正"
+  },
+  {
+   "id": "M09",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "配对样本前后差异检验"
+  },
+  {
+   "id": "M10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用SPIEC-EASI构建菌群网络"
+  },
+  {
+   "id": "M11",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "做OPLS-DA筛选差异代谢物"
+  },
+  {
+   "id": "M12",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "两组差异代谢物分析并画火山图"
+  },
+  {
+   "id": "M13",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "检测代谢组数据中的异常样本"
+  },
+  {
+   "id": "M14",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用FEAST做菌群溯源分析"
+  },
+  {
+   "id": "M15",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用PICRUSt2做功能预测"
+  },
+  {
+   "id": "M16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "计算菌群失调指数MD-index"
+  },
+  {
+   "id": "M17",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Build an NMDS ordination of the community data"
+  },
+  {
+   "id": "H01",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "分析菌群与代谢物的关联"
+  },
+  {
+   "id": "H02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用mmvec分析微生物与代谢物的条件共存关系"
+  },
+  {
+   "id": "H03",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "做MOFA多组学因子分析"
+  },
+  {
+   "id": "H04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用DIABLO做多组学整合分类"
+  },
+  {
+   "id": "H05",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用sparse CCA分析两组学关联"
+  },
+  {
+   "id": "H06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "做O2PLS双向整合分析"
+  },
+  {
+   "id": "H07",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用RGCCA做典型关联分析"
+  },
+  {
+   "id": "H08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "做中介分析：菌群通过代谢物影响表型"
+  },
+  {
+   "id": "H09",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用GBDT建模菌群对代谢物的预测"
+  },
+  {
+   "id": "H10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "分析菌群与代谢物的交互作用GBDT协同效应"
+  },
+  {
+   "id": "H11",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Mantel检验菌群距离与代谢组距离的相关"
+  },
+  {
+   "id": "H12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Procrustes分析比较两个组学排序一致性"
+  },
+  {
+   "id": "H13",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "WGCNA代谢物共表达模块分析"
+  },
+  {
+   "id": "H14",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用MEFISTO做跨组学时空因子分解"
+  },
+  {
+   "id": "H15",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "纵向随访数据做菌群稳定性ICC分析"
+  },
+  {
+   "id": "H16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "按受试者做分层PERMANOVA"
+  },
+  {
+   "id": "H17",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "估计处理对结局的因果效应IPTW加权"
+  },
+  {
+   "id": "H18",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "做RDA环境因子约束排序"
+  },
+  {
+   "id": "H19",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Run a strain-level analysis of the dominant species"
+  },
+  {
+   "id": "R01",
+   "lang": "zh",
+   "session_files": [
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "比较两组之间的菌群差异"
+  },
+  {
+   "id": "R02",
+   "lang": "zh",
+   "session_files": [],
+   "available_data": null,
+   "request": "帮我全面分析一下这批数据"
+  },
+  {
+   "id": "R03",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用DESeq2做差异丰度分析"
+  }
+ ]
+}
