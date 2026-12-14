@@ -1,0 +1,121 @@
+{
+ "label": "rule_iteration4",
+ "n_items": 50,
+ "n_module_items": 46,
+ "macro": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0
+ },
+ "micro": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0
+ },
+ "exact_items": 46,
+ "exact_rate_wilson95": [
+  0.923,
+  1.0
+ ],
+ "refusals_correct": 4,
+ "refusals_total": 4,
+ "refusal_rate_wilson95": [
+  0.51,
+  1.0
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 11,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 11,
+   "exact_rate_wilson95": [
+    0.741,
+    1.0
+   ]
+  },
+  "mid": {
+   "n_module_items": 16,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 16,
+   "exact_rate_wilson95": [
+    0.806,
+    1.0
+   ]
+  },
+  "high": {
+   "n_module_items": 19,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 19,
+   "exact_rate_wilson95": [
+    0.832,
+    1.0
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 3,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.438,
+    1.0
+   ]
+  },
+  "zh": {
+   "n_module_items": 43,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 43,
+   "exact_rate_wilson95": [
+    0.918,
+    1.0
+   ]
+  }
+ },
+ "non_perfect": []
+}

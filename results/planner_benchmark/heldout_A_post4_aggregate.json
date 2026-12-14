@@ -1,0 +1,188 @@
+{
+ "label": "A_post4",
+ "n_items": 23,
+ "n_module_items": 18,
+ "macro": {
+  "precision": 0.9444,
+  "recall": 0.9444,
+  "f1": 0.926
+ },
+ "micro": {
+  "precision": 0.92,
+  "recall": 0.92,
+  "f1": 0.92
+ },
+ "exact_items": 14,
+ "exact_rate_wilson95": [
+  0.548,
+  0.91
+ ],
+ "refusals_correct": 5,
+ "refusals_total": 5,
+ "refusal_rate_wilson95": [
+  0.566,
+  1.0
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 6,
+   "macro": {
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.889
+   },
+   "micro": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   },
+   "exact_items": 4,
+   "exact_rate_wilson95": [
+    0.3,
+    0.903
+   ]
+  },
+  "mid": {
+   "n_module_items": 9,
+   "macro": {
+    "precision": 1.0,
+    "recall": 0.8889,
+    "f1": 0.926
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333
+   },
+   "exact_items": 7,
+   "exact_rate_wilson95": [
+    0.453,
+    0.937
+   ]
+  },
+  "high": {
+   "n_module_items": 3,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.438,
+    1.0
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 12,
+   "macro": {
+    "precision": 0.9583,
+    "recall": 0.9167,
+    "f1": 0.9167
+   },
+   "micro": {
+    "precision": 0.9412,
+    "recall": 0.8889,
+    "f1": 0.9143
+   },
+   "exact_items": 9,
+   "exact_rate_wilson95": [
+    0.468,
+    0.911
+   ]
+  },
+  "zh": {
+   "n_module_items": 6,
+   "macro": {
+    "precision": 0.9167,
+    "recall": 1.0,
+    "f1": 0.9445
+   },
+   "micro": {
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.9333
+   },
+   "exact_items": 5,
+   "exact_rate_wilson95": [
+    0.436,
+    0.97
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HO-L1",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "unifrac"
+   ],
+   "planned": [
+    "microbiome_alpha",
+    "unifrac"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-L6",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolite_class_enrichment",
+    "metabolome_marker"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M2",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.5,
+   "precision": 1.0,
+   "f1": 0.667,
+   "missing": [
+    "rarefaction"
+   ],
+   "extra": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M7",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.5,
+   "precision": 1.0,
+   "f1": 0.667,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [
+    "opls_da"
+   ],
+   "got_refusal": false
+  }
+ ]
+}

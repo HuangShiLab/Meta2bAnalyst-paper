@@ -1,0 +1,184 @@
+{
+ "_meta": "Held-out set D, after iteration 4 (planner.py sha256 prefix 60646d33). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "60646d33",
+ "n_items": 76,
+ "n_failures": 11,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 11
+ },
+ "items": [
+  {
+   "id": "HD19",
+   "lang": "en",
+   "query": "Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups.",
+   "reference": [],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD20",
+   "lang": "zh",
+   "query": "用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。",
+   "reference": [],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD21",
+   "lang": "en",
+   "query": "Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present in the rumen.",
+   "reference": [],
+   "planned": [
+    "microbiome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD42",
+   "lang": "zh",
+   "query": "使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。",
+   "reference": [],
+   "planned": [
+    "strain_analyzer",
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "strain_analyzer",
+    "unifrac"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD50",
+   "lang": "zh",
+   "query": "进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。",
+   "reference": [],
+   "planned": [
+    "paired_differential_test"
+   ],
+   "missing": [],
+   "extra": [
+    "paired_differential_test"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD53",
+   "lang": "en",
+   "query": "Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance.",
+   "reference": [],
+   "planned": [
+    "enterotype"
+   ],
+   "missing": [],
+   "extra": [
+    "enterotype"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD55",
+   "lang": "en",
+   "query": "Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups using Wilcoxon rank sum tests.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD56",
+   "lang": "zh",
+   "query": "在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。",
+   "reference": [],
+   "planned": [
+    "maaslin3",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "maaslin3",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD66",
+   "lang": "en",
+   "query": "Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables.",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD67",
+   "lang": "zh",
+   "query": "使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。",
+   "reference": [],
+   "planned": [
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HD68",
+   "lang": "en",
+   "query": "Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance of Malassezia species (predictor), with age, sex, BMI, virus presence in nasal blow samples, or pet exposure as covariates.",
+   "reference": [],
+   "planned": [
+    "maaslin3"
+   ],
+   "missing": [],
+   "extra": [
+    "maaslin3"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  }
+ ]
+}
