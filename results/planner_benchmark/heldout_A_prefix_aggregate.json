@@ -1,0 +1,272 @@
+{
+ "label": "A_prefix_rule",
+ "n_items": 23,
+ "n_module_items": 18,
+ "macro": {
+  "precision": 0.7037,
+  "recall": 0.6944,
+  "f1": 0.6926
+ },
+ "micro": {
+  "precision": 0.95,
+  "recall": 0.76,
+  "f1": 0.8444
+ },
+ "exact_items": 11,
+ "exact_rate_wilson95": [
+  0.386,
+  0.797
+ ],
+ "refusals_correct": 3,
+ "refusals_total": 5,
+ "refusal_rate_wilson95": [
+  0.231,
+  0.882
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 6,
+   "macro": {
+    "precision": 0.6667,
+    "recall": 0.6667,
+    "f1": 0.6667
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8
+   },
+   "exact_items": 4,
+   "exact_rate_wilson95": [
+    0.3,
+    0.903
+   ]
+  },
+  "mid": {
+   "n_module_items": 9,
+   "macro": {
+    "precision": 0.7408,
+    "recall": 0.7222,
+    "f1": 0.7186
+   },
+   "micro": {
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667
+   },
+   "exact_items": 5,
+   "exact_rate_wilson95": [
+    0.267,
+    0.811
+   ]
+  },
+  "high": {
+   "n_module_items": 3,
+   "macro": {
+    "precision": 0.6667,
+    "recall": 0.6667,
+    "f1": 0.6667
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.6667,
+    "f1": 0.8
+   },
+   "exact_items": 2,
+   "exact_rate_wilson95": [
+    0.208,
+    0.939
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 12,
+   "macro": {
+    "precision": 0.8333,
+    "recall": 0.7917,
+    "f1": 0.8056
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.8333,
+    "f1": 0.9091
+   },
+   "exact_items": 9,
+   "exact_rate_wilson95": [
+    0.468,
+    0.911
+   ]
+  },
+  "zh": {
+   "n_module_items": 6,
+   "macro": {
+    "precision": 0.4445,
+    "recall": 0.5,
+    "f1": 0.4667
+   },
+   "micro": {
+    "precision": 0.8,
+    "recall": 0.5714,
+    "f1": 0.6667
+   },
+   "exact_items": 2,
+   "exact_rate_wilson95": [
+    0.097,
+    0.7
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HO-L5",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "opls_da"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HO-L6",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "metabolite_class_enrichment"
+   ],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M1",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.667,
+   "f1": 0.8,
+   "missing": [],
+   "extra": [
+    "microbiome_marker"
+   ],
+   "planned": [
+    "functional_prediction",
+    "microbiome_marker",
+    "pathway_kegg"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M4",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M6",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "enterotype"
+   ],
+   "extra": [
+    "icc_stability"
+   ],
+   "planned": [
+    "icc_stability"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-M7",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.5,
+   "precision": 1.0,
+   "f1": 0.667,
+   "missing": [
+    "metabolome_marker"
+   ],
+   "extra": [],
+   "planned": [
+    "opls_da"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-H2",
+   "tier": "high",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "mmvec"
+   ],
+   "extra": [
+    "network_sparcc"
+   ],
+   "planned": [
+    "network_sparcc"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HO-R2",
+   "tier": "refusal",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ]
+  },
+  {
+   "item_id": "HO-R5",
+   "tier": "refusal",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "cross_correlation",
+    "mantel_test",
+    "metabolome_pca",
+    "microbiome_pcoa",
+    "procrustes"
+   ]
+  }
+ ]
+}

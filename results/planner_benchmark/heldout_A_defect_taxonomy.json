@@ -1,0 +1,100 @@
+{
+ "_meta": "Held-out set A, pre-fix defect taxonomy (planner.py sha256 30454f79; tag A_prefix). Classes were assigned on 2026-12-14 from the recorded planner output per item (planned module set and clarification flag, stored in heldout_A_prefix_rule.json). The first taxonomy written on 2026-12-13 was derived from missing/extra columns only and misclassified HO-L5 as a keyword gap; it was an honest refusal of a valid request, which is corrected here. Classification is the authors'; an independent blind adjudication is reported alongside.",
+ "planner_sha256_prefix": "30454f79",
+ "classes": {
+  "silent_substitution": "a named method or an analysis outside the registry is not recognised and an executable-looking plan of DIFFERENT modules is returned without any warning",
+  "missed_refusal": "a request the registry cannot fulfil is planned instead of refused (the extreme case of silent substitution)",
+  "mis_routing": "a recognised topic is mapped to the wrong module",
+  "false_refusal": "a fulfilable request is refused",
+  "generic_template_substitution": "a specific request collapses to a generic auto-analysis template",
+  "over_planning": "modules the request did not name are added",
+  "reference_ambiguity": "the planner output is defensible under a different reading of the reference set"
+ },
+ "items": [
+  {
+   "id": "HO-H2",
+   "classes": [
+    "silent_substitution"
+   ],
+   "observed": "named method 'mmvec' (a registered module) -> network_sparcc via the network_analysis template",
+   "severity": "high"
+  },
+  {
+   "id": "HO-R2",
+   "classes": [
+    "missed_refusal",
+    "silent_substitution"
+   ],
+   "observed": "random-effects meta-analysis -> generic pipeline (alpha, marker, PCoA, SparCC, PERMANOVA): 'No specific analysis was named'",
+   "severity": "high"
+  },
+  {
+   "id": "HO-R5",
+   "classes": [
+    "missed_refusal",
+    "silent_substitution"
+   ],
+   "observed": "deep autoencoder integration -> integration_question template (cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes)",
+   "severity": "high"
+  },
+  {
+   "id": "HO-L5",
+   "classes": [
+    "false_refusal"
+   ],
+   "observed": "PLS-DA on a metabolome-only session -> data-availability refusal ('needs data the session does not have'); 'pls-da' is an alias of diablo, which needs two omics layers",
+   "severity": "high"
+  },
+  {
+   "id": "HO-L6",
+   "classes": [
+    "mis_routing"
+   ],
+   "observed": "pathway enrichment of differential metabolites -> metabolome_marker via marker_discovery template",
+   "severity": "medium"
+  },
+  {
+   "id": "HO-M6",
+   "classes": [
+    "mis_routing"
+   ],
+   "observed": "PAM clustering with cluster-stability assessment -> icc_stability",
+   "severity": "medium"
+  },
+  {
+   "id": "HO-M4",
+   "classes": [
+    "generic_template_substitution",
+    "over_planning"
+   ],
+   "observed": "confounder-adjusted (age, sex, BMI) linear-model association -> association_question template (microbiome_marker, random_forest, volcano); maaslin3 not selected",
+   "severity": "medium"
+  },
+  {
+   "id": "HO-M1",
+   "classes": [
+    "over_planning"
+   ],
+   "observed": "PICRUSt + KEGG pathway comparison -> microbiome_marker added",
+   "severity": "low"
+  },
+  {
+   "id": "HO-M7",
+   "classes": [
+    "reference_ambiguity"
+   ],
+   "observed": "OPLS-DA with VIP/FC selection -> opls_da only; VIP selection is itself output of the OPLS-DA module, so the reference set's extra metabolome_marker is debatable",
+   "severity": "none_or_low"
+  }
+ ],
+ "class_counts": {
+  "silent_substitution": 3,
+  "missed_refusal": 2,
+  "false_refusal": 1,
+  "mis_routing": 2,
+  "generic_template_substitution": 1,
+  "over_planning": 2,
+  "reference_ambiguity": 1
+ },
+ "headline": "On paper-derived held-out requests the pre-fix rule planner scored macro-F1 0.693 (11/18 exact, Wilson 95% interval 0.386-0.797) and 3/5 refusals. Its three most serious errors are the failure mode the platform attributes to context-blind models: a named method replaced by a different executable analysis without warning."
+}

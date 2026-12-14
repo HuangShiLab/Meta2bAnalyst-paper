@@ -53,10 +53,10 @@
   },
   {
    "id": "C08",
-   "claim": "HELD-OUT planning benchmark (paper-derived, 24 items: 18 module + 5 refusal + 1 refusal counted in 24? see items): rule/production macro-F1 = 0.693, 11/18 exact (Wilson 0.386-0.797), 3/5 refusals correct; 9-defect taxonomy recorded, NOT patched; llm-only deferred (provider rate-limit)",
+   "claim": "HELD-OUT set A (paper-derived, 23 items = 18 module + 5 refusal), PRE-FIX planner (sha256 30454f79): rule/production macro-F1 0.693 (micro-F1 0.844; micro precision 0.95, recall 0.76), 11/18 exact (Wilson 95% 0.386-0.797), 3/5 refusals correct; by language en 9/12 exact vs zh 2/6. Nine non-perfect items: 3 silent substitutions of a named method (2 of them missed refusals), 1 false refusal, 2 mis-routings, 1 generic-template substitution, 1 over-planning, 1 reference ambiguity. The single-model baseline on held-out is BLOCKED (provider balance exhausted, 2026-12-13/14).",
    "location": "NEW — Results §benchmark (round-15 writing task)",
-   "evidence": "results/planner_benchmark/heldout_{items,rule,production,aggregate}.json; scripts/heldout_benchmark.py (frozen no-patch protocol)",
-   "status": "frozen_sufficient (pending llm-only completion)"
+   "evidence": "results/planner_benchmark/heldout_a_items.json; heldout_A_prefix_{rule,production,aggregate}.json; heldout_A_defect_taxonomy.json; scripts/heldout_benchmark.py + scripts/planner_aggregate.py",
+   "status": "frozen_sufficient"
   },
   {
    "id": "C09",
