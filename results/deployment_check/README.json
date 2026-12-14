@@ -1,0 +1,11 @@
+{
+ "_meta": "Checks run on 2026-12-14 inside the live backend container (meta2banalyst-backend-1) after the shipped planner (iteration 4, planner.py sha256 60646d33) was copied in and the backend was restarted: planner_parity.py (planner_registry_parity_deployed.json) and planner_benchmark.py in rule and in production mode with the LLM endpoint disabled (development_rule_deployed.json, development_production_deployed.json).",
+ "date": "2026-12-14",
+ "planner_sha256_prefix": "60646d33",
+ "software_commit": "d9a2199",
+ "files": {
+  "development_production_deployed.json": "a6aad29ed85257e351f216fb1a85abbc25581186f500745274213e6cee1580ef",
+  "development_rule_deployed.json": "5ef885a24a2ef0b0b24d8a75c5c6181dfabb4d691d22de675e35a11201e6eb7a",
+  "planner_registry_parity_deployed.json": "d3778eabd14c153beba23e5af2caa9d8fd7b4c9e3937576a2a5624137db98062"
+ }
+}

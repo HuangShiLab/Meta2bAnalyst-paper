@@ -4,7 +4,44 @@
 > tables change. Frozen snapshots get a tag (`paper-YYYY-MM-DD-<milestone>`)
 > and a manifest with checksums.
 
-## Active manuscript
+## Active manuscript — v4 (2026-12-14)
+
+- `manuscript/meta2banalyst_manuscript.md` — editing master (citations as
+  `[[key]]` tokens). `scripts/build_manuscript.py` numbers the references,
+  fills Table 1 and the end-to-end sentence, checks the word limits and writes
+  `manuscript/meta2banalyst_manuscript_numbered.md`; `scripts/build_docx.py`
+  builds the DOCX files; `scripts/build_supplementary.py` builds
+  `results/supplementary_tables.md` and `manuscript/SUPPLEMENTARY_INFORMATION.md`;
+  `scripts/build_submission_package.py` assembles `submission_package/`
+  (not versioned; manifest in `results/submission_package_manifest.json`).
+- `results/claim_evidence_matrix.json` — every claim with its evidence;
+  `scripts/check_claims.py` recomputes the checkable ones (107 checks).
+- Story line and the corrections made in v4: `archive/storyline_decision_r16.md`.
+  v3.3 is kept as `archive/meta2banalyst_manuscript_v3.3.md`.
+
+### Held-out planner evaluation (results/planner_benchmark/)
+
+| File | Written by | Note |
+|---|---|---|
+| `heldout_{a..e}_items.json` | blind authoring sessions (B–E), round 15 (A) | request sets with verbatim provenance; validated by `scripts/validate_heldout_items.py` |
+| `heldout_{c,d,e}_preregistration.md` | authors | committed before the first run of the set (commits 20771a9, 98a7dbf, ad5e5b3); set B's item file was committed before its first run (9b620e7) |
+| `heldout_{A..E}_{run}_{rule,production}.json` | `scripts/heldout_benchmark.py` in containers holding the frozen planners | one run per set, version and mode |
+| `heldout_{A..E}_{run}_aggregate.json` | `scripts/planner_aggregate.py` | |
+| `heldout_{A..E}_{run}_taxonomy.json` | `scripts/heldout_taxonomy.py` | fixed failure classes |
+| `heldout_E_it4_failure_reasons.json` | `scripts/heldout_failure_reasons.py` | the shipped planner's account of its 19 set-E failures |
+| `heldout_comparison.json` | `scripts/heldout_report.py` | every set × version cell, pooled totals, set descriptions, gains, rule/production agreement, parity |
+| `planner_iteration{2,3,4}_changelog.md`, `iteration{2,3,4}_patches/` | authors | mechanisms and the items that exposed them |
+| `../planner_registry_parity_{prefix,postfix,post2,post3,post4}.json` | `scripts/planner_parity.py` (software repo) | 204 probes per version |
+| `../table1_heldout.md`, `../heldout_comparison_table.md`, `../heldout_items_supplementary.md` | `scripts/make_table_heldout.py`, `scripts/heldout_report.py` | main-text and supplementary tables |
+| `../source_data/Fig2*.csv` | `scripts/build_submission_package.py` | figure source data |
+| `../deployment_check/`, `../e2e_summary.json`, `../test_suite_summary.json`, `../sample_data_acceptance.json` | deployment checks of 2026-12-14 | shipped planner, software commit d9a2199 |
+
+### Figures
+
+- Figure 2: `figures/src/make_fig2_heldout.py` → `figures/numbered/fig2_planner_evaluation.*`
+- Submission numbering (Figs. 1–3, Supplementary Figs. 1–2): `figures/submission/`
+
+## Previous manuscript
 
 - `manuscript/meta2banalyst_manuscript.md` — v3 working draft (two-pillar
   story: three acquisition paths + reliability engineering). 2026-12-05:

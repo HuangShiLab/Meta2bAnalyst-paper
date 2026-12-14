@@ -158,8 +158,57 @@ def main() -> None:
                 agree += bool(y) and (x.get("planned"), x.get("got_refusal"), x.get("ok")) == (
                     y.get("planned"), y.get("got_refusal"), y.get("ok"))
 
+    # ── what each set contains, and the gain each iteration made ─────────
+    sets_out = {}
+    referenced = set()
+    for name, (items_file, role, runs) in SETS.items():
+        items = load(PB / items_file)
+        if not items:
+            continue
+        langs, sess, tiers = {}, {}, {}
+        for i in items["items"]:
+            langs[i.get("lang")] = langs.get(i.get("lang"), 0) + 1
+            tiers[i.get("tier")] = tiers.get(i.get("tier"), 0) + 1
+            referenced |= set(i.get("ref") or [])
+            files = i["ctx"]["files"]
+            key = ("none" if not files else i["ctx"].get("available_data")
+                   or ("two-omics" if len(files) >= 3 else "one-omics"))
+            sess[key] = sess.get(key, 0) + 1
+        sets_out[name] = {
+            "items": len(items["items"]),
+            "to_plan": sum(1 for i in items["items"] if i.get("ref")),
+            "to_refuse": sum(1 for i in items["items"] if i.get("expect_refusal")),
+            "languages": langs, "sessions": sess, "tiers": tiers,
+            "papers": [{"first_author": p["citation"].split(",")[0], "year": p.get("year"), "url": p.get("url")}
+                       for p in (items.get("papers") or [])],
+            "preregistration_document": (PB / f"heldout_{name.lower()}_preregistration.md").name
+            if (PB / f"heldout_{name.lower()}_preregistration.md").exists() else None,
+        }
+    gains = {}
+    source = {"it1": "A", "it2": "B", "it3": "C", "it4": "D"}
+    next_blind = {"it1": "B", "it2": "C", "it3": "D", "it4": "E"}
+    keys_ = [k for k, _, _ in VERSIONS]
+    for k in keys_[1:]:
+        prev = keys_[keys_.index(k) - 1]
+        def get(s, v):
+            return load(PB / f"heldout_{s}_{SETS[s][2][v][0]}_aggregate.json")
+        a0, a1 = get(source[k], prev), get(source[k], k)
+        entry = {"repair_source": source[k],
+                 "on_repair_source": {"before": f"{a0['refusals_correct']}/{a0['refusals_total']}",
+                                      "after": f"{a1['refusals_correct']}/{a1['refusals_total']}",
+                                      "gain_points": round(100 * (a1["refusals_correct"] - a0["refusals_correct"]) / a1["refusals_total"], 1)}}
+        b0, b1 = get(next_blind[k], prev), get(next_blind[k], k)
+        if b0 and b1:
+            entry["next_blind_set"] = next_blind[k]
+            entry["on_next_blind_set"] = {"before": f"{b0['refusals_correct']}/{b0['refusals_total']}",
+                                          "after": f"{b1['refusals_correct']}/{b1['refusals_total']}",
+                                          "gain_points": round(100 * (b1["refusals_correct"] - b0["refusals_correct"]) / b1["refusals_total"], 1)}
+        gains[k] = entry
+
     (PB / "heldout_comparison.json").write_text(
-        json.dumps({"rows": rows, "pooled": pooled,
+        json.dumps({"rows": rows, "pooled": pooled, "sets": sets_out,
+                    "modules_referenced_by_held_out_references": len(referenced),
+                    "gains": gains,
                     "rule_production_agreement": {"agree": agree, "total": total},
                     "planner_registry_parity": parity}, ensure_ascii=False, indent=1))
 

@@ -414,6 +414,267 @@
    }
   }
  },
+ "sets": {
+  "A": {
+   "items": 23,
+   "to_plan": 18,
+   "to_refuse": 5,
+   "languages": {
+    "en": 16,
+    "zh": 7
+   },
+   "sessions": {
+    "microbiome_only": 16,
+    "metabolome_only": 3,
+    "two-omics": 4
+   },
+   "tiers": {
+    "low": 6,
+    "mid": 9,
+    "high": 3,
+    "refusal": 5
+   },
+   "papers": [],
+   "preregistration_document": null
+  },
+  "B": {
+   "items": 86,
+   "to_plan": 40,
+   "to_refuse": 46,
+   "languages": {
+    "en": 43,
+    "zh": 43
+   },
+   "sessions": {
+    "two-omics": 41,
+    "none": 4,
+    "microbiome_only": 41
+   },
+   "tiers": {
+    "mid": 29,
+    "low": 53,
+    "high": 4
+   },
+   "papers": [
+    {
+     "first_author": "Liu L",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12146292/"
+    },
+    {
+     "first_author": "Aya V",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12048592/"
+    },
+    {
+     "first_author": "Vogel SC",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060658/"
+    },
+    {
+     "first_author": "Xie Z",
+     "year": 2023,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10720197/"
+    },
+    {
+     "first_author": "Nishimoto Y",
+     "year": 2023,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10600518/"
+    },
+    {
+     "first_author": "Azaroual SE",
+     "year": 2022,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8904503/"
+    }
+   ],
+   "preregistration_document": null
+  },
+  "C": {
+   "items": 35,
+   "to_plan": 12,
+   "to_refuse": 23,
+   "languages": {
+    "en": 17,
+    "zh": 18
+   },
+   "sessions": {
+    "microbiome_only": 29,
+    "metabolome_only": 4,
+    "none": 1,
+    "two-omics": 1
+   },
+   "tiers": {
+    "low": 30,
+    "mid": 4,
+    "high": 1
+   },
+   "papers": [
+    {
+     "first_author": "Kageyama S",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12488677/"
+    },
+    {
+     "first_author": "Deng Y",
+     "year": 2024,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949921/"
+    },
+    {
+     "first_author": "Zhu L",
+     "year": 2025,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12504170/"
+    },
+    {
+     "first_author": "Suwarsa O",
+     "year": 2021,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8610230/"
+    }
+   ],
+   "preregistration_document": "heldout_c_preregistration.md"
+  },
+  "D": {
+   "items": 76,
+   "to_plan": 18,
+   "to_refuse": 58,
+   "languages": {
+    "en": 38,
+    "zh": 38
+   },
+   "sessions": {
+    "two-omics": 22,
+    "microbiome_only": 54
+   },
+   "tiers": {
+    "low": 41,
+    "mid": 33,
+    "high": 2
+   },
+   "papers": [
+    {
+     "first_author": "McGovern E",
+     "year": 2018,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6097346/"
+    },
+    {
+     "first_author": "Nakatsu CH",
+     "year": 2019,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6527805/"
+    },
+    {
+     "first_author": "Yu EW",
+     "year": 2020,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7062239/"
+    },
+    {
+     "first_author": "Yuan H",
+     "year": 2023,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477953/"
+    }
+   ],
+   "preregistration_document": "heldout_d_preregistration.md"
+  },
+  "E": {
+   "items": 70,
+   "to_plan": 15,
+   "to_refuse": 55,
+   "languages": {
+    "en": 35,
+    "zh": 35
+   },
+   "sessions": {
+    "microbiome_only": 28,
+    "metabolome_only": 12,
+    "two-omics": 30
+   },
+   "tiers": {
+    "low": 44,
+    "mid": 25,
+    "high": 1
+   },
+   "papers": [
+    {
+     "first_author": "Pootakham W",
+     "year": 2017,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5459821/"
+    },
+    {
+     "first_author": "Xiao JF",
+     "year": 2012,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3719870/"
+    },
+    {
+     "first_author": "Clos-Garcia M",
+     "year": 2019,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6710987/"
+    },
+    {
+     "first_author": "Johnston J",
+     "year": 2020,
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499039/"
+    }
+   ],
+   "preregistration_document": "heldout_e_preregistration.md"
+  }
+ },
+ "modules_referenced_by_held_out_references": 32,
+ "gains": {
+  "it1": {
+   "repair_source": "A",
+   "on_repair_source": {
+    "before": "3/5",
+    "after": "5/5",
+    "gain_points": 40.0
+   },
+   "next_blind_set": "B",
+   "on_next_blind_set": {
+    "before": "24/46",
+    "after": "25/46",
+    "gain_points": 2.2
+   }
+  },
+  "it2": {
+   "repair_source": "B",
+   "on_repair_source": {
+    "before": "25/46",
+    "after": "41/46",
+    "gain_points": 34.8
+   },
+   "next_blind_set": "C",
+   "on_next_blind_set": {
+    "before": "15/23",
+    "after": "16/23",
+    "gain_points": 4.3
+   }
+  },
+  "it3": {
+   "repair_source": "C",
+   "on_repair_source": {
+    "before": "16/23",
+    "after": "23/23",
+    "gain_points": 30.4
+   },
+   "next_blind_set": "D",
+   "on_next_blind_set": {
+    "before": "34/58",
+    "after": "35/58",
+    "gain_points": 1.7
+   }
+  },
+  "it4": {
+   "repair_source": "D",
+   "on_repair_source": {
+    "before": "35/58",
+    "after": "47/58",
+    "gain_points": 20.7
+   },
+   "next_blind_set": "E",
+   "on_next_blind_set": {
+    "before": "46/55",
+    "after": "46/55",
+    "gain_points": 0.0
+   }
+  }
+ },
  "rule_production_agreement": {
   "agree": 1450,
   "total": 1450

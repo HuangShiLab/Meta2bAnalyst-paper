@@ -45,8 +45,8 @@ def style(src: str, dst: str) -> None:
             pass
 
     paras = d.paragraphs
-    ti = next(i for i, p in enumerate(paras)
-              if p.text.strip().startswith('Meta2bAnalyst:'))
+    # the title paragraph: the manuscript title, or the first heading (SI)
+    ti = next((i for i, p in enumerate(paras) if p.text.strip().startswith('Meta2bAnalyst')), 0)
     for r in paras[ti].runs:
         r.font.size = Pt(15)
         r.font.bold = True

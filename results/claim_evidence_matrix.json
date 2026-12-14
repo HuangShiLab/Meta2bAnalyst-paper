@@ -1,165 +1,41 @@
 {
- "_meta": "Claim-to-evidence matrix (round 15, 2026-12-13). Every manuscript claim maps to a frozen artifact and a status: frozen_sufficient (claim is backed by recomputable evidence), needs_recompute (evidence exists but is not yet frozen as an artifact), or user_gated (requires user-provided resource or an external action). This file is the Stage-1 gate of the analyze->write->review->optimize loop: no 'needs_recompute' item may remain open when the manuscript is declared submission-ready.",
- "date": "2026-12-13",
+ "_meta": "Claim-to-evidence matrix, manuscript v4 (2026-12-14). Every quantitative claim in the main text maps to frozen files under results/. scripts/check_claims.py recomputes each machine-checkable number from those files and fails on any difference. status: frozen_sufficient | user_gated. 'location' names the v4 section.",
+ "date": "2026-12-14",
  "claims": [
-  {
-   "id": "C01",
-   "claim": "66 modules under a registry-executor contract (spec + binding enforced by a standing test)",
-   "location": "Results §registry; Table 1",
-   "evidence": "results/module_registry_dump.json; results/module_service_map.json; backend test suite (registration-contract test)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C02",
-   "claim": "Module execution 63/66 complete; 3 named context preconditions; per-module engine disclosure (R bridge vs disclosed Python fallback)",
-   "location": "Results §registry; Methods §evaluation",
-   "evidence": "results/module_exec_matrix.json (engine fields)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C03",
-   "claim": "R-bridge deployment reality: 5/8 bridged packages installed and execute R when an R-backed method is selected; others run disclosed fallbacks with r_engine_used=false",
-   "location": "Results §registry; Methods §module library",
-   "evidence": "results/r_bridge_deployment.json; live probes (permanova R::vegan::adonis2, paired ALDEx2 R::ALDEx2)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C04",
-   "claim": "Nine input-format families live-verified through the production parser (incl. BIOM list/string taxonomy, Tag2bMap ingest-only)",
-   "location": "Results §ingestion",
-   "evidence": "results/format_live_check.json; parser regression tests",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C05",
-   "claim": "All 11 normalization methods execute (6 microbiome + 5 metabolome)",
-   "location": "Results §ingestion",
-   "evidence": "results/normalization_live_check.json (11/11, 2026-12-13)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C06",
-   "claim": "Full export surface: tables CSV/XLSX/JSON/BIOM/TSV, figures PNG/SVG/PDF/HTML, comprehensive PDF report with embedded figures (both plot_data and plots keys)",
-   "location": "Results §ingestion; architecture",
-   "evidence": "results/export_surface_check.json (11/11 checks; report 6pp/2 images, plots-dict path)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C07",
-   "claim": "Development planning benchmark: production answers all 46 module items exactly and all 4 refusal items with zero LLM calls; context-blind single-model baseline macro-F1 0.874 / micro-F1 0.748",
-   "location": "Results §benchmark; Abstract",
-   "evidence": "results/planner_benchmark/{items,rule_final,production_final,llm_only_glm47,aggregate,cost}.json",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C08",
-   "claim": "HELD-OUT set A (paper-derived, 23 items = 18 module + 5 refusal), PRE-FIX planner (sha256 30454f79): rule/production macro-F1 0.693 (micro-F1 0.844; micro precision 0.95, recall 0.76), 11/18 exact (Wilson 95% 0.386-0.797), 3/5 refusals correct; by language en 9/12 exact vs zh 2/6. Nine non-perfect items: 3 silent substitutions of a named method (2 of them missed refusals), 1 false refusal, 2 mis-routings, 1 generic-template substitution, 1 over-planning, 1 reference ambiguity. The single-model baseline on held-out is BLOCKED (provider balance exhausted, 2026-12-13/14).",
-   "location": "NEW — Results §benchmark (round-15 writing task)",
-   "evidence": "results/planner_benchmark/heldout_a_items.json; heldout_A_prefix_{rule,production,aggregate}.json; heldout_A_defect_taxonomy.json; scripts/heldout_benchmark.py + scripts/planner_aggregate.py",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C09",
-   "claim": "Entity-resolution cascade: 32 adversarial probes, 31 correct, 0 mis-resolution",
-   "location": "Results §reliability",
-   "evidence": "results/entity_resolution_eval.json",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C10",
-   "claim": "Null calibration: differential-prevalence tail rate 0.049; enrichment conservative (0.020/GFDR 0.017); envfit 0.043 + KS pass; IPTW coverage 95.5%/95.8%",
-   "location": "Results §new modules",
-   "evidence": "results/null_calibration.json",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C11",
-   "claim": "paper2agent: four landmark papers, 49/60 steps executed; all 11 non-executed steps traced to absent study-specific metadata columns; workflow integrity preserved",
-   "location": "Results §paper2agent; Fig 3; Table 2",
-   "evidence": "results/paper2agent_{huang2021,generalization}_report.md; frozen plan fixtures + regression suite",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C12",
-   "claim": "Huang direction anchor (subject-stratified PERMANOVA pseudo-F 2.49, R2 0.194, p 0.001) and mediation planted-chain recovery",
-   "location": "Results §paper2agent; Fig 2",
-   "evidence": "results/paper2agent_huang2021_report.md; results/zhang2026_mediation/ground_truth.json; figures/src/make_fig2*",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C13",
-   "claim": "Five playbooks instantiate and execute on landmark public datasets: 13/13, 13/13, 13/13, 5/5, 9/9; adversarial role-resolution boundary behaves per contract (6 latent defects found and fixed)",
-   "location": "Results §playbooks",
-   "evidence": "playbook JSONs (13/13/13/5/9 verified vs code); backend playbook instantiation/execution tests; archive round records",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C14",
-   "claim": "LLM cost metering: production benchmark 0 calls; paper-to-plan ~8.2k tokens mean; per-user daily quota; anonymized log extract published",
-   "location": "Results §cost; Methods §metering",
-   "evidence": "results/llm_usage_summary.json; results/planner_benchmark/cost.json; llm_client quota code",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C15",
-   "claim": "Sample-data acceptance: 10/10 datasets through the real API path (incl. 2 honest clarifications by design)",
-   "location": "Methods §evaluation (iv)",
-   "evidence": "results/sample_data_acceptance.json",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C16",
-   "claim": "Backend suite 699 tests / 697 passing / 1 known env failure / 1 skip; browser e2e 41/41",
-   "location": "Abstract; Methods §evaluation (i)",
-   "evidence": "results/test_suite_summary.json; frontend e2e specs (software repo)",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C17",
-   "claim": "UniFrac and metabolic-contribution modules are disclosed approximations; every output carries provenance",
-   "location": "Methods §module library; Discussion",
-   "evidence": "tests/test_phylogenetic_disclosure.py; registry dump descriptions; APPROX class in service map",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C18",
-   "claim": "Deployment: single Docker Compose stack, intranet multi-user with per-user storage and daily LLM quotas; headless-browser figure rasterization bundled in the image",
-   "location": "Architecture §",
-   "evidence": "docker/backend.Dockerfile L68-100 (Playwright chromium + smoke test); auth quota code; M2B_LLM_DAILY_QUOTA",
-   "status": "frozen_sufficient"
-  },
-  {
-   "id": "C19",
-   "claim": "Zenodo Docker image snapshot DOI",
-   "location": "Data availability",
-   "evidence": "requires Zenodo upload (external publish action)",
-   "status": "user_gated"
-  },
-  {
-   "id": "C20",
-   "claim": "Funding statement",
-   "location": "Acknowledgements",
-   "evidence": "requires author-provided grant numbers",
-   "status": "user_gated"
-  },
-  {
-   "id": "C21",
-   "claim": "Second-model (non-glm) planning baseline",
-   "location": "Discussion §boundaries",
-   "evidence": "requires user-provided API key for an additional provider",
-   "status": "user_gated"
-  },
-  {
-   "id": "C22",
-   "claim": "Fig S1 platform screenshots; graphical abstract",
-   "location": "SI",
-   "evidence": "requires billing-safe screenshots / design pass",
-   "status": "user_gated"
-  }
+  {"id": "C01", "claim": "66 registered modules under a registry-executor contract (a module is plannable only with both a specification and an executor binding; enforced by a standing test)", "location": "Results 'A registry-executor contract'; Methods 'Agent layer'; Supplementary Table S1", "evidence": "results/module_registry_dump.json (n_modules 66); results/module_service_map.json; backend/tests registration-contract test", "status": "frozen_sufficient"},
+  {"id": "C02", "claim": "Categories: preprocessing 6, individual-omics 23, marker 10, integration 20, visualization 7; acceptance matrix 63/66 execute, 3 context preconditions", "location": "Results 'A registry-executor contract'", "evidence": "results/module_registry_dump.json; results/module_exec_matrix.json", "status": "frozen_sufficient"},
+  {"id": "C03", "claim": "Provenance: 8 R-bridge, 45 Python implementations, 11 native, 2 disclosed approximations; 5 of 8 bridged packages installed in the reference image", "location": "Results 'A registry-executor contract'; Methods 'Module library'; Supplementary Table S14", "evidence": "results/module_service_map.json; results/r_bridge_deployment.json; results/supplementary_tables.md Table S14", "status": "frozen_sufficient"},
+  {"id": "C04", "claim": "Seven input families audited live through the production parser (BIOM 1.0 and 2.x, Tag2bMap, Strain2bScan, Mothur, MetaPhlAn, HUMAnN3); 2bRAD-M and generic TSV/CSV covered by parser regression tests; eleven normalization methods and the export surface verified live", "location": "Results 'A registry-executor contract'; Methods 'Data ingestion'", "evidence": "results/format_live_check.json; results/normalization_live_check.json; results/export_surface_check.json", "status": "frozen_sufficient"},
+  {"id": "C05", "claim": "paper2agent: four papers, plans of 11-19 steps, 49 of 60 steps executed; 7 failed on absent study-specific columns, 4 cascade-skipped; report always generated", "location": "Results 'paper2agent and playbooks'; Fig. 3a", "evidence": "results/paper2agent_huang2021_report.md; results/paper2agent_generalization_report.md; results/fig3_validation_data.json", "status": "frozen_sufficient"},
+  {"id": "C06", "claim": "Huang direction anchor: PERMANOVA pseudo-F 2.49, R2 0.194, p 0.001 (999 permutations); Procrustes r 0.301, p 0.001 (paper r 0.53)", "location": "Results 'paper2agent and playbooks'", "evidence": "results/paper2agent_huang2021_report.md", "status": "frozen_sufficient"},
+  {"id": "C07", "claim": "Five playbooks execute to completion (13/13, 13/13, 13/13, 5/5, 9/9); boundary matrix on EMP, AGP, HMP2; six latent defects fixed", "location": "Results 'paper2agent and playbooks'; Fig. 3b,c; Table 2", "evidence": "results/fig3_validation_data.json; backend/tests playbook tests; software-repo round records", "status": "frozen_sufficient"},
+  {"id": "C08", "claim": "23 paper-plan regression tests and 16 playbook tests", "location": "Results 'paper2agent and playbooks'; Methods 'Tests'", "evidence": "backend/tests (software repo d9a2199); results/test_suite_summary.json", "status": "frozen_sufficient"},
+  {"id": "C09", "claim": "Entity resolution: 32 perturbed design-column lookups on five real metadata schemas (2-76 columns); 31 resolved to the intended column, 0 to a wrong one; thresholds 0.80 and 0.03", "location": "Results 'A deterministic reliability layer'; Methods 'Reliability layer'", "evidence": "results/entity_resolution_eval.json; scripts/entity_resolution_eval.py", "status": "frozen_sufficient"},
+  {"id": "C10", "claim": "Development benchmark: 50 requests (47 zh, 3 en; 46 module, 4 refusal); rule planner 46/46 exact (Wilson 0.923-1.00), 4/4 refusals, macro-F1 1.000, 0 LLM calls; single model macro-F1 0.874, 35/46, 2/4; 50 calls, 123,107 tokens", "location": "Abstract; Introduction; Results 'The development benchmark and parity probes'; Fig. 2f", "evidence": "results/planner_benchmark/{items,rule_final,llm_only_glm47,aggregate,cost}.json", "status": "frozen_sufficient"},
+  {"id": "C11", "claim": "Parity probes: 204 (130 module-name + 74 description-term); baseline 165/204 with unrequested plans in 35 of 39 failures; iterations 1-4 201/204; 3 accepted refusals", "location": "Results 'The development benchmark and parity probes'; Fig. 2d", "evidence": "results/planner_registry_parity_{prefix,postfix,post2,post3,post4}.json; results/planner_benchmark/heldout_comparison.json (planner_registry_parity)", "status": "frozen_sufficient"},
+  {"id": "C12", "claim": "Held-out sets: 290 requests (103 to plan, 187 to refuse) from 24 research papers (plus one review behind two set-A requests); en 149 / zh 141; sessions 168 microbiome-only, 98 two-omics, 19 metabolome-only, 5 without data", "location": "Results 'Blind held-out sets'; Methods 'Held-out request sets'", "evidence": "results/planner_benchmark/heldout_{a..e}_items.json; heldout_comparison.json (sets); scripts/validate_heldout_items.py", "status": "frozen_sufficient"},
+  {"id": "C13", "claim": "Every set x version cell of Table 1 (25 cells) and the pooled blind / in-distribution totals", "location": "Results 'Blind held-out sets'; Table 1; Supplementary Table S5; Fig. 2a,b", "evidence": "results/planner_benchmark/heldout_comparison.json (rows, pooled); results/table1_heldout.md (generated by scripts/make_table_heldout.py)", "status": "frozen_sufficient"},
+  {"id": "C14", "claim": "Gain in refusal correctness per iteration: on the repair source +40.0, +34.8, +30.4, +20.7 points; on the next blind set +2.2, +4.3, +1.7, 0.0 points (reported as 40, 35, 30, 21 and 2, 4, 2, 0)", "location": "Abstract; Introduction; Results 'Blind held-out sets'; Fig. 2c", "evidence": "heldout_comparison.json (gains)", "status": "frozen_sufficient"},
+  {"id": "C15", "claim": "Set E, blind for all five versions: refusals 34, 40, 46, 46, 46 of 55; exact 4, 2, 6, 6, 5 of 15; shipped planner 46/55 (Wilson 0.717-0.911), 5/15 (0.152-0.583), macro-F1 0.496", "location": "Abstract; Introduction; Results 'Blind held-out sets'; Discussion", "evidence": "results/planner_benchmark/heldout_E_{base,it1,it2,it3,it4}_aggregate.json", "status": "frozen_sufficient"},
+  {"id": "C16", "claim": "Pooled blind refusal accuracy 106/187, 112/182, 96/136, 81/113 (57, 62, 71, 72 per cent); in-distribution 5/5, 46/51, 70/74, 117/132 (100, 90, 95, 89 per cent)", "location": "Results 'Blind held-out sets'; Discussion; Table 1", "evidence": "heldout_comparison.json (pooled)", "status": "frozen_sufficient"},
+  {"id": "C17", "claim": "Rule mode and production mode (LLM endpoint disabled) agree on 1450 of 1450 set x version x request results", "location": "Results 'Blind held-out sets'; Fig. 2 legend; Table 1 note", "evidence": "heldout_comparison.json (rule_production_agreement); per-request row files", "status": "frozen_sufficient"},
+  {"id": "C18", "claim": "Shipped planner on set E: 19 failures in five kinds - template 6, nearest module 5, preprocessing only 4, guard misfire 2, plain clarification 2", "location": "Results 'What the shipped planner still gets wrong'; Fig. 2e; Supplementary Table S6", "evidence": "results/planner_benchmark/heldout_E_it4_taxonomy.json; heldout_E_it4_failure_reasons.json; scripts/heldout_failure_reasons.py", "status": "frozen_sufficient"},
+  {"id": "C19", "claim": "Sets B-E authored by isolated agent sessions and committed before their first run; pre-registrations with endpoints for C, D, E; blinding limits disclosed (set C topics seen during iteration 2; author chose the search topics)", "location": "Methods 'Evaluation protocol', 'Blinding record'", "evidence": "results/planner_benchmark/heldout_{c,d,e}_preregistration.md; git commits 9b620e7, 20771a9, 98a7dbf, ad5e5b3", "status": "frozen_sufficient"},
+  {"id": "C20", "claim": "Five frozen planner versions with SHA-256 prefixes 30454f79, dabd9295, 879badb7, dc776d57, 60646d33", "location": "Methods 'Planner versions'", "evidence": "software repo commits 5d5039b, e94dc99, 313875b, 4cc130d, d9a2199; results/planner_benchmark/planner_iteration{2,3,4}_changelog.md", "status": "frozen_sufficient"},
+  {"id": "C21", "claim": "32 of the 66 modules are the reference of at least one held-out request", "location": "Discussion (limits)", "evidence": "heldout_comparison.json (modules_referenced_by_held_out_references)", "status": "frozen_sufficient"},
+  {"id": "C22", "claim": "New and upgraded modules: planted-structure tests (mediation: indirect 1.44 planted, 1.65 recovered, bootstrap 0.95-2.40); null calibration (0.049 per feature, 0.095 per run, 0.020, 0.043; IPTW coverage 95.5% and 95.8% of 400)", "location": "Results 'New modules and their calibration'; Methods 'Null calibration'", "evidence": "results/null_calibration.json; results/zhang2026_mediation/ground_truth.json", "status": "frozen_sufficient"},
+  {"id": "C23", "claim": "Backend test suite on the shipped planner: 993 passed, 1 skipped, 0 failed (357 in planner test files, 48 mechanism tests)", "location": "Methods 'Tests, regression and acceptance'", "evidence": "results/test_suite_summary.json", "status": "frozen_sufficient"},
+  {"id": "C24", "claim": "Sample-data acceptance 10/10 on the deployed planner", "location": "Methods 'Tests, regression and acceptance'", "evidence": "results/sample_data_acceptance.json", "status": "frozen_sufficient"},
+  {"id": "C25", "claim": "Deployed backend: parity 201/204; development benchmark 46/46 and 4/4 in rule and production mode, identical to the frozen per-item results", "location": "Methods 'Tests, regression and acceptance'; Data availability", "evidence": "results/deployment_check/", "status": "frozen_sufficient"},
+  {"id": "C26", "claim": "Browser end-to-end flows against the deployed stack (count and outcome)", "location": "Methods 'Tests, regression and acceptance'", "evidence": "results/e2e_summary.json", "status": "frozen_sufficient"},
+  {"id": "C27", "claim": "Planning and execution are separate endpoints in the web interface; a one-call analysis endpoint plans and executes in a single request", "location": "Methods 'System architecture'; Discussion", "evidence": "backend/app/api/routes/agent.py (/plan, /execute, /analyze); frontend/src/pages/Agent.tsx", "status": "frozen_sufficient"},
+  {"id": "C28", "claim": "UniFrac and metabolic-contribution modules are disclosed approximations; four of ten new/upgraded modules are re-implementations", "location": "Discussion (limits); Methods 'Module library'", "evidence": "results/module_service_map.json; results/r_bridge_deployment.json", "status": "frozen_sufficient"},
+  {"id": "C29", "claim": "Zenodo Docker image DOI", "location": "Data availability", "evidence": "external publish action; not done", "status": "user_gated"},
+  {"id": "C30", "claim": "Funding statement", "location": "Declarations", "evidence": "author-provided grant numbers needed", "status": "user_gated"},
+  {"id": "C31", "claim": "Second-model (non-GLM) planning baseline", "location": "Discussion (limits)", "evidence": "needs a user-provided API key", "status": "user_gated"},
+  {"id": "C32", "claim": "LLM fallback of the production planner on the held-out sets (provider balance exhausted; HTTP 429 on 2026-12-14)", "location": "Results; Discussion (limits); Methods 'Use of large language models'", "evidence": "needs provider balance; stated as not measured", "status": "user_gated"},
+  {"id": "C33", "claim": "Held-out set authored by independent human experts (all blind sets were authored by LLM agent sessions)", "location": "Discussion (limits)", "evidence": "needs domain experts outside the author team", "status": "user_gated"},
+  {"id": "C34", "claim": "Author review of the LLM-use statement and of the manuscript before submission", "location": "Methods 'Use of large language models'; Declarations", "evidence": "author confirmation needed", "status": "user_gated"}
  ],
- "summary": {
-  "frozen_sufficient": 19,
-  "needs_recompute": 0,
-  "user_gated": 4
- }
+ "summary": {"n_claims": 34, "frozen_sufficient": 28, "user_gated": 6}
 }

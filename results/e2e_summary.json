@@ -1,0 +1,14 @@
+{
+ "_meta": "Playwright browser end-to-end suite of the software repository run on 2026-12-14 against the deployed stack (E2E_BASE_URL=http://localhost:8080, chromium, 2 workers) after the shipped planner (iteration 4, 60646d33) was deployed and the stale upload-page spec was rewritten for the current interface (software commit 8435ba8). The one failure is the paper2agent full-chain flow: plan generation needs the LLM endpoint, which answered HTTP 429 after three backoff retries (backend log, 04:24-04:25 UTC) because the provider balance is exhausted; the sibling flow 'paper upload yields a plan card or a graceful error, never a crash' passed.",
+ "date": "2026-12-14",
+ "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test --workers 2 --grep-invert capture",
+ "total": 61,
+ "passed": 60,
+ "failed": 1,
+ "skipped": 0,
+ "failing": [
+  "e2e/paper2agent.spec.ts:74 Paper2Agent full chain: PDF -> plan -> confirm -> streamed execution completes"
+ ],
+ "cause": "LLM HTTP 429 (provider balance exhausted); environment, not code",
+ "sentence": "Browser-level end-to-end tests drove the real interface against the deployed stack: 60 of 61 flows passed; the one failure is the paper2agent full-chain flow, which requires LLM plan generation and stopped on an HTTP 429 response from the provider."
+}

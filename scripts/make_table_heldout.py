@@ -46,7 +46,7 @@ def main() -> None:
            "used to repair the planner before the version was frozen (set A for every version after iteration 1, which "
            "inherit its repairs). Unmarked cells are blind: the version was frozen and hashed before the set's first run. "
            f"Rule mode and production mode with the LLM endpoint disabled agreed on {agree['agree']} of {agree['total']} "
-           "set × version × request results; 95% intervals are in Supplementary Table S3."]
+           "set × version × request results; 95% intervals are in Supplementary Table S5."]
     (RES / "table1_heldout.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
