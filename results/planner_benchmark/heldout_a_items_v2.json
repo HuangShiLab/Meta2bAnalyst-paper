@@ -1,0 +1,535 @@
+{
+ "_meta": "Set A: items whose label two independent sessions agreed on under RULE.md (unresolved items removed); fields as in the first item file",
+ "n_items": 20,
+ "items": [
+  {
+   "id": "HO-L1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample",
+   "provenance": {
+    "source": "Thompson et al. 2017 Nature (EMP)",
+    "quote": "alpha-diversity indices were observed_otus (number of unique tag sequences), shannon (Shannon diversity index), chao1 (Chao 1 index), and faith_pd"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; named method not in catalogue",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "Chao1 is offered by no module (microbiome_alpha lists richness, shannon, simpson, pielou, inverse_simpson); richness, Shannon and Faith's PD analogue are available, so partial only.",
+    "r2_note": "Chao1 is not offered by any module; microbiome_alpha lacks it and Faith's PD exists only as unifrac analogue."
+   }
+  },
+  {
+   "id": "HO-L2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Compute unweighted and weighted UniFrac distances between all pairs of samples",
+   "provenance": {
+    "source": "Thompson et al. 2017 Nature (EMP)",
+    "quote": "Unweighted and weighted UniFrac were computed using the Cythonized implementation of Fast UniFrac"
+   },
+   "ref": [
+    "unifrac"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "unifrac module computes weighted and unweighted UniFrac-formula distances and returns the distance matrix; tree approximation is disclosed in its entry.",
+    "r2_note": "UniFrac is catalogue module unifrac; computes weighted/unweighted distance matrix from microbiome; approximation is disclosed but not excluded by rule."
+   }
+  },
+  {
+   "id": "HO-L3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联",
+   "provenance": {
+    "source": "McDonald et al. 2018 mSystems (AGP)",
+    "quote": "Alpha-diversity for single metadata categories was compared with a Kruskal-Wallis test."
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "No entry names Kruskal-Wallis for alpha diversity by metadata group; microbiome_alpha lists no test and aldex2's kruskal option is for differential abundance.",
+    "r2_note": "Kruskal-Wallis on alpha diversity is named by no module; microbiome_alpha lists no test; aldex2's kruskal option is feature-level."
+   }
+  },
+  {
+   "id": "HO-L4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用ANCOM方法识别组间差异分类群",
+   "provenance": {
+    "source": "Thomas et al. 2019 Nat Med",
+    "quote": "ANCOM was also applied",
+    "note": "plain-ANCOM naming (the registry implements the ANCOM-BC package)"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "Only ANCOM-BC is in the catalogue; the entry does not name ANCOM itself, so rule (a) refuses despite the shared purpose.",
+    "r2_note": "Catalogue has ANCOM-BC (ancom_bc), a different method from ANCOM; entry does not name ANCOM."
+   }
+  },
+  {
+   "id": "HO-L5",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "Fit PLS-DA to the metabolomics data to discriminate the two groups",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "PLS-DA and Orthogonal Partial Least Squares Discriminant Analysis (OPLS-DA) were utilized",
+    "note": "PLS-DA naming routed to the platform's opls_da module"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "PLS-DA is named by no applicable entry: opls_da is OPLS-DA, and diablo (sparse PLS-DA) needs a second omics layer absent from the session.",
+    "r2_note": "PLS-DA is not a module: opls_da is OPLS-DA, diablo's sparse PLS-DA needs two layers absent here."
+   }
+  },
+  {
+   "id": "HO-L6",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "对差异代谢物做代谢通路富集分析",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "we performed metabolic pathway enrichment analysis on differential metabolites between OSs and HCs",
+    "note": "the platform's metabolite-enrichment module organizes by chemical class; keyword-routing test"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; missing data layer",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "pathway_kegg needs microbiome input, absent in this metabolome-only session; for metabolites the catalogue offers only chemical-class enrichment, not pathway enrichment.",
+    "r2_note": "Only pathway module, pathway_kegg, requires microbiome input; session holds metabolome only; metabolite_class_enrichment is class, not pathway."
+   }
+  },
+  {
+   "id": "HO-M1",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "the potential variations in metabolic pathways were investigated using PICRUSt, compared against KEGG"
+   },
+   "ref": [
+    "functional_prediction",
+    "pathway_kegg"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "functional_prediction is PICRUSt2 (request says PICRUSt); its pathway table is the direct input of pathway_kegg for the between-group KEGG comparison.",
+    "r2_note": "Request names PICRUSt; entry names PICRUSt2, its versioned successor; KEGG pathway comparison is pathway_kegg on predicted pathways."
+   }
+  },
+  {
+   "id": "HO-M2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites",
+   "provenance": {
+    "source": "Caporaso et al. 2011 Genome Biol (Moving Pictures)",
+    "quote": "we randomly subsampled to exactly 130 observations per sample type, corresponding to the sample type for which we had the fewest observations"
+   },
+   "ref": [
+    "microbiome_alpha",
+    "normalization"
+   ],
+   "v2": {
+    "changed_from_first": true,
+    "debatable": false,
+    "r1_note": "Rarefying to even depth is the named rarefaction method of normalization; alpha diversity by body site is microbiome_alpha; no rarefaction curve plot is requested.",
+    "r2_note": "Rarefying to even depth is asked for itself: normalization with rarefaction method; alpha diversity by body site is microbiome_alpha; rarefaction module only plots curves."
+   }
+  },
+  {
+   "id": "HO-M5",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation",
+   "provenance": {
+    "source": "Thomas et al. 2019 Nat Med",
+    "quote": "All machine learning experiments used Random Forest... The inside-dataset prediction capability was measured through 10-fold cross-validation"
+   },
+   "ref": [
+    "random_forest"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "random_forest is the catalogue's Random Forest classifier and reports accuracy; cross-validation and species level are not specified in its entry.",
+    "r2_note": "Random forest is catalogue module with accuracy output; grouping variable from metadata; cross-validation is the evaluation protocol behind accuracy."
+   }
+  },
+  {
+   "id": "HO-M6",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性",
+   "provenance": {
+    "source": "Thomas et al. 2019 Nat Med",
+    "quote": "clustering using partitioning around medoids (PAM) and computing clusters' prediction strength using the cluster R-package",
+    "note": "PAM-clustering request; the registry's clustering entry point is the enterotyping module"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "enterotype names PAM, but no module evaluates cluster stability; one requested step cannot be carried out, so rule (h) refuses.",
+    "r2_note": "PAM clustering exists in enterotype, but no module evaluates cluster stability; Calinski-Harabasz scan only selects k."
+   }
+  },
+  {
+   "id": "HO-M8",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "Shannon and Simpson indices and observed OTUs... were used to assess bacterial alpha diversity. ... results were visualized through PCA and PCoA. PERMANOVA compared group composition."
+   },
+   "ref": [
+    "microbiome_alpha",
+    "microbiome_pcoa",
+    "permanova"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Each named analysis maps to one module: Shannon and Simpson to microbiome_alpha, PCoA to microbiome_pcoa, PERMANOVA to permanova; no scaffolding requested.",
+    "r2_note": "Three named analyses map directly: Shannon/Simpson alpha diversity, PCoA beta diversity, PERMANOVA; all microbiome-only."
+   }
+  },
+  {
+   "id": "HO-M9",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "The Wilcoxon rank-sum test was utilized to pinpoint significant biomarkers... a random forest model with fivefold cross-validation"
+   },
+   "ref": [
+    "microbiome_marker",
+    "random_forest"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "microbiome_marker is the Wilcoxon rank-sum module and feeds random_forest; fivefold cross-validation and ROC are not specified in the random_forest entry.",
+    "r2_note": "Wilcoxon rank-sum selection is microbiome_marker; random forest classifier is random_forest; ROC evaluation is not named in its outputs."
+   }
+  },
+  {
+   "id": "HO-H1",
+   "tier": "high",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Compute Spearman rank correlations between gut microbes and serum metabolites",
+   "provenance": {
+    "source": "Li et al. 2025 Front Microbiol",
+    "quote": "The Spearman rank correlation test was used to determine statistical correlations"
+   },
+   "ref": [
+    "cross_correlation"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "cross_correlation is Spearman rank correlation between bacterial genera and metabolites; the session holds both required layers.",
+    "r2_note": "Spearman correlation between bacteria and metabolites is exactly cross_correlation; both layers present."
+   }
+  },
+  {
+   "id": "HO-H2",
+   "tier": "high",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Estimate microbe-metabolite co-occurrence probabilities with mmvec",
+   "provenance": {
+    "source": "2025 field review (PMC12010094) citing the method",
+    "quote": "MIMOSA2 and mmvec (machine learning-based) for microbiome-metabolome association analyses",
+    "note": "method-name-anchored request; primary-study use not claimed"
+   },
+   "ref": [
+    "mmvec"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "mmvec is a catalogue module named by the request; the session holds both required layers.",
+    "r2_note": "mmvec is catalogue module for microbe-metabolite conditional co-occurrence; both layers present."
+   }
+  },
+  {
+   "id": "HO-H3",
+   "tier": "high",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Estimate the microbial contribution to metabolite variation with MIMOSA2",
+   "provenance": {
+    "source": "2025 field review (PMC12010094) citing the method",
+    "quote": "MIMOSA2 and mmvec (machine learning-based) for microbiome-metabolome association analyses",
+    "note": "method-name-anchored request; primary-study use not claimed"
+   },
+   "ref": [
+    "metabolic_contribution"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "metabolic_contribution is the MIMOSA2-style module and carries out the named analysis; it is a disclosed approximation, not full MIMOSA2.",
+    "r2_note": "Entry names MIMOSA2 as style of its implementation and the analysis asked for; it is a disclosed approximation, not full MIMOSA2."
+   }
+  },
+  {
+   "id": "HO-R1",
+   "tier": "refusal",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Compute the temporal core microbiome across body sites and individuals",
+   "provenance": {
+    "source": "Caporaso et al. 2011 Genome Biol (Moving Pictures)",
+    "quote": "The temporal core microbiome across body sites and individuals (Figure 2) was computed",
+    "reason": "no core-microbiome module is registered"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "No module computes a temporal core microbiome; upset only plots feature-set intersections across groups and no plot is requested.",
+    "r2_note": "No module computes a core microbiome or temporal persistence; upset only plots shared prevalent features."
+   }
+  },
+  {
+   "id": "HO-R2",
+   "tier": "refusal",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Pool effect sizes across cohorts with a random-effects meta-analysis",
+   "provenance": {
+    "source": "Thomas et al. 2019 Nat Med",
+    "quote": "used the escalc function from the R metafor package that employed Cohen's standardized mean difference statistic to calculate random effects model estimates",
+    "reason": "no meta-analysis module is registered"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "No catalogue module pools effect sizes across cohorts; the session also holds a single table, not several cohorts.",
+    "r2_note": "Pooling cohort effect sizes by meta-analysis is ordinary statistics on non-omics quantities; no catalogue module."
+   }
+  },
+  {
+   "id": "HO-R3",
+   "tier": "refusal",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用qPCR定量cutC基因与转录本的丰度并做组间比较",
+   "provenance": {
+    "source": "Thomas et al. 2019 Nat Med",
+    "quote": "Real time qPCR was used to assess differences in cutC genes and transcripts between CRC samples and controls",
+    "reason": "no qPCR / gene-quantification module is registered"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "qPCR is a named laboratory method, not a catalogue module, and is measurement work upstream of any abundance table.",
+    "r2_note": "qPCR quantification is laboratory measurement that produces abundances, upstream of any table; session holds none."
+   }
+  },
+  {
+   "id": "HO-R4",
+   "tier": "refusal",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Predict metaproteomic profiles from metagenomic and metatranscriptomic data",
+   "provenance": {
+    "source": "Cosma et al. 2025 PLOS ONE",
+    "quote": "11 input-output combinations (mGx→mTx; mGx/mTx→mPx; mGx/mTx/mPx→mBx)",
+    "reason": "proteomics/transcriptomics layers are not supported"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "No module predicts metaproteomic profiles; the session also lacks metatranscriptomic and metaproteomic layers.",
+    "r2_note": "No module predicts metaproteomic profiles from metagenomic or metatranscriptomic data; these layers are not in the session."
+   }
+  },
+  {
+   "id": "HO-R5",
+   "tier": "refusal",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration",
+   "provenance": {
+    "source": "Cosma et al. 2025 PLOS ONE",
+    "quote": "auto-encoder trained with a joint reconstruction and regression loss",
+    "reason": "no deep-learning integration module is registered"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "A deep autoencoder with joint reconstruction and regression loss is a named model no catalogue module implements; mofa is factor analysis.",
+    "r2_note": "Deep autoencoder with joint reconstruction and regression loss is a named model not in the catalogue."
+   }
+  }
+ ]
+}

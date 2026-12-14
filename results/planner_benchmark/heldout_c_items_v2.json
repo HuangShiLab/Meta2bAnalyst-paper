@@ -1,0 +1,869 @@
+{
+ "_meta": "Set C: items whose label two independent sessions agreed on under RULE.md (unresolved items removed); fields as in the first item file",
+ "n_items": 33,
+ "items": [
+  {
+   "id": "HC01",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Quality-filter the raw 16S rRNA gene reads from my saliva samples: remove reads shorter than 200 bases, reads with an average quality score of 25 or below, and reads that do not include the correct forward and reverse primer sequences.",
+   "provenance": {
+    "quote": "Quality filtering of all raw sequence reads was performed using a script manually written in R software (version 4.2.3). The reads that exhibited <200 bases, had an average quality score ≤25, or did not include the correct forward and reverse primer sequences were excluded from the analysis.",
+    "section": "2.3. DNA extraction and 16S rRNA gene analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Quality filtering of raw reads is work before an abundance table (rule c).",
+    "r2_note": "Quality filtering of raw 16S reads is read processing upstream of the abundance table (rule c)."
+   }
+  },
+  {
+   "id": "HC02",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "对质控后的剩余 reads 进行拆分：根据 reads 前端的 tag 序列把 reads 分配到各样本，并切除正向和反向引物序列。",
+   "provenance": {
+    "quote": "The remaining reads were demultiplexed by examining the tag sequence at the forward end and the forward and reverse primer sequences were trimmed.",
+    "section": "2.3. DNA extraction and 16S rRNA gene analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Demultiplexing by tag sequence and primer trimming is read processing before an abundance table (rule c).",
+    "r2_note": "Demultiplexing reads by tag and trimming primers is read processing before an abundance table (rule c)."
+   }
+  },
+  {
+   "id": "HC03",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Cluster the quality-checked reads against the 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsearch cluster-features-closed-reference plugin in QIIME 2, and generate an abundance table of the salivary microbiota.",
+   "provenance": {
+    "quote": "The quality-checked reads (fastq.gz) were imported into QIIME 2 (version 2023.2.0) and directly clustered against 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsearch cluster-features-closed-reference plugin in QIIME 2",
+    "section": "2.3. DNA extraction and 16S rRNA gene analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Clustering reads into an abundance table is upstream work (rule c); QIIME 2 and vsearch are also not catalogue modules.",
+    "r2_note": "Clustering reads into OTUs to build the abundance table is upstream work; vsearch and QIIME 2 are not catalogue modules."
+   }
+  },
+  {
+   "id": "HC04",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用唾液微生物群数据构建检测牙周炎的机器学习模型：数据集只包含年龄、性别和每个分类单元的相对丰度，采用五折分层交叉验证（StratifiedKFold），在每个训练/验证划分的训练集上拟合 LightGBM，在验证集上评估 AUC、敏感度和特异度，并按 Youden 指数计算最佳截断值；交叉验证重复 10 次。",
+   "provenance": {
+    "quote": "Over all five-fold training/validation splits, the model was fitted to the training set using LightGBM (version 4.5.0). Performance metrics, including the area under the receiver operating characteristic curve (AUC), sensitivity, and specificity, were assessed using the validation set.",
+    "section": "2.5. Machine learning analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "LightGBM and StratifiedKFold are named and not in the catalogue; random_forest only shares the purpose (rule a).",
+    "r2_note": "LightGBM is named; random_forest shares only a purpose and no entry names LightGBM. GBDT modules also need two layers."
+   }
+  },
+  {
+   "id": "HC05",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Tune the LightGBM hyperparameters (initially objective=binary, metric=auc, is_unbalance=True, force_col_wise=True) with the LightGBMTunerCV function (n_splits=3) from the Optuna library, then fit the model on the training set with the best parameters.",
+   "provenance": {
+    "quote": "Hyperparameters were primarily set as objective=binary, metric=auc, is_unbalance=True, and force_col_wise=True, and further tuned using the LightGBMTunerCV function (n_splits=3) from the Optuna library (version 4.0.0)",
+    "section": "2.5. Machine learning analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "LightGBM and Optuna tuning are named and not in the catalogue (rule a).",
+    "r2_note": "LightGBM tuning with Optuna LightGBMTunerCV is a named model and tool outside the catalogue."
+   }
+  },
+  {
+   "id": "HC06",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 SHAP 解释训练好的牙周炎预测模型：计算每个训练模型（共 50 个模型）中所有特征的 SHAP 值，并对每个特征计算绝对 SHAP 值的均值作为特征重要性。",
+   "provenance": {
+    "quote": "We computed the SHAP values of all the features in each trained model (50 models) fitted to the training set, and we calculated the mean of the absolute SHAP values for each feature",
+    "section": "2.5. Machine learning analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "SHAP is a named method not in the catalogue; random_forest feature importance is a different method (rule a).",
+    "r2_note": "SHAP is a named method not in the catalogue; random_forest feature importance is not named as SHAP."
+   }
+  },
+  {
+   "id": "HC07",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 QIIME2 处理根际土和 bulk 土的细菌 16S 和真菌 ITS 扩增子原始序列：去除接头和引物序列后，按各样本特异的 barcode 把原始序列组装到对应样本。",
+   "provenance": {
+    "quote": "after the elimination of adaptors and primer sequences, the raw sequences were assembled for each sample based on the distinctive barcode.",
+    "section": "DNA extraction, amplicon sequencing, and data processing"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Adapter and primer removal and barcode assignment of raw sequences is read processing before an abundance table (rule c).",
+    "r2_note": "Removing adapters and primers and assigning raw reads by barcode is read processing before an abundance table."
+   }
+  },
+  {
+   "id": "HC08",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Allocate the clean sequences to amplicon sequence variants (ASVs) utilizing DADA2 in QIIME2 (97% similarity).",
+   "provenance": {
+    "quote": "The clean sequences, exhibiting a similarity of 97%, were then allocated to amplicon sequence variants (ASVs) utilizing DADA2 (Callahan et al., 2016)",
+    "section": "DNA extraction, amplicon sequencing, and data processing"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Allocating clean sequences to ASVs with DADA2 is before an abundance table (rule c).",
+    "r2_note": "DADA2 allocation of clean reads to ASVs is read processing that produces the abundance table."
+   }
+  },
+  {
+   "id": "HC09",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 SILVA 参考数据库（version 132）和 UNITE 数据库（version 10.05）分别对细菌和真菌 ASV 的代表序列进行物种分类注释。",
+   "provenance": {
+    "quote": "their representative sequences were classified using the SILVA reference database (version 132) and the UNITE database (version 10.05) for bacteria and fungi, respectively",
+    "section": "DNA extraction, amplicon sequencing, and data processing"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Classifying ASV representative sequences against SILVA and UNITE is taxonomic assignment, before an abundance table (rule c).",
+    "r2_note": "Taxonomic assignment of ASV sequences against SILVA and UNITE is annotation before an abundance table."
+   }
+  },
+  {
+   "id": "HC11",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对数阈值设为 3.0。",
+   "provenance": {
+    "quote": "Initially, a non-factorial parametric Kruskal-Wallis (KW) sum-rank test was employed to identify significant differences in abundance, with a significance threshold of 0.05. Subsequently, LEfSe was conducted using LDA to assess the impact of each component's (species) abundance on the observed differences. A logarithmic LDA score threshold of 3.0 was set to discriminate features.",
+    "section": "Biomarkers identified by LEfSe analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": false,
+    "r1_note": "LEfSe (KW test then LDA) is named and not in the catalogue; marker modules only share the purpose (rule a).",
+    "r2_note": "LEfSe with LDA effect size is named; aldex2 only shares the Kruskal-Wallis option."
+   }
+  },
+  {
+   "id": "HC12",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Examine the relationships between bacteria and fungi with a co-occurrence analysis using the SparCC method, keeping correlations with an absolute value of 0.3 or above and Benjamini-Hochberg adjusted P-values below 0.05.",
+   "provenance": {
+    "quote": "To examine the relationships between bacteria and fungi, a co-occurrence analysis was conducted using the SparCC method implemented in the SpiecEasi package (Friedman and Alm, 2012).",
+    "section": "Network analysis"
+   },
+   "ref": [
+    "network_sparcc"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "SparCC co-occurrence network is carried out by network_sparcc, whose entry names SparCC; the microbiome layer suffices.",
+    "r2_note": "SparCC is named and is the network_sparcc module; bacteria and fungi are taxa of the single microbiome table."
+   }
+  },
+  {
+   "id": "HC13",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "计算共现网络的一系列拓扑属性，包括度（degree）、模块性（modularity）、中介中心性（betweenness centrality）和平均路径长度。",
+   "provenance": {
+    "quote": "A range of network topological properties, including degree, modularity, betweenness centrality, and average path length, were computed in the R package igraph.",
+    "section": "Network analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "No module specification computes network topological properties such as modularity or path length; cross_site_network hubs need two layers.",
+    "r2_note": "No catalogue module computes degree, modularity, betweenness or path length of a co-occurrence network; igraph is not named in the request."
+   }
+  },
+  {
+   "id": "HC14",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "From the co-occurrence network, select the subnetworks based on the biomarkers identified by LEfSe analysis and their associated nodes.",
+   "provenance": {
+    "quote": "The subnetworks based on biomarkers identified by LEfSe analysis and their associated nodes were selected by Cytoscape (version 3.8.1).",
+    "section": "Network analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "LEfSe is named and not in the catalogue; subnetwork selection from biomarkers is also not a catalogue analysis (rule a).",
+    "r2_note": "Selecting subnetworks around biomarker nodes (a Cytoscape step) is not carried out by any catalogue module."
+   }
+  },
+  {
+   "id": "HC15",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "通过计算模块内连通性（Zi）和模块间连通性（Pi）判定共现网络中的关键种（keystone species）：Zi ≥ 2.5 且 Pi ≥ 0.62 为 network hubs，Zi ≥ 2.5 且 Pi < 0.62 为 module hubs，Zi < 2.5 且 Pi ≥ 0.62 为 connectors。",
+   "provenance": {
+    "quote": "The determination of keystone species within the networks involved the calculation of within-module connectivity (Zi) and among-module connectivity (Pi).",
+    "section": "Network analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Within- and among-module connectivity (Zi, Pi) for keystone species is computed by no catalogue module.",
+    "r2_note": "Within- and among-module connectivity (Zi, Pi) for keystone species is not carried out by any catalogue module."
+   }
+  },
+  {
+   "id": "HC16",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Calculate the community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index.",
+   "provenance": {
+    "quote": "The community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index, were calculated using the vegan package.",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "microbiome_alpha"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Alpha diversity indices (Shannon, richness, Pielou) are carried out by microbiome_alpha; the request names no tool.",
+    "r2_note": "Shannon, richness and Pielou are alpha diversity metrics of microbiome_alpha; the session holds microbiome only."
+   }
+  },
+  {
+   "id": "HC17",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。",
+   "provenance": {
+    "quote": "The differences in alpha diversity indices and soil properties among bulk, healthy rhizosphere, and diseased rhizosphere soils were tested using ANOVA.",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "ANOVA on soil physicochemical properties is ordinary statistics on non-omics variables; a group test on alpha diversity is not offered either.",
+    "r2_note": "ANOVA across three groups of soil properties is ordinary statistics on non-omics variables; no module tests groups on diversity indices either."
+   }
+  },
+  {
+   "id": "HC18",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Perform a principal coordinate analysis (PCoA) based on Bray-Curtis distance to visualize the community structure differences.",
+   "provenance": {
+    "quote": "Principal coordinate analysis (PCoA) based on Bray-Curtis distance was performed and visualized the community structure differences.",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "microbiome_pcoa"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Bray-Curtis PCoA of community structure is carried out by microbiome_pcoa.",
+    "r2_note": "Bray-Curtis PCoA is exactly the microbiome_pcoa module, which returns the plot."
+   }
+  },
+  {
+   "id": "HC19",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "基于 Bray-Curtis 距离做 ANOSIM 分析（999 次置换，vegan R 包的 anosim），检验 bulk 土、健康根际土和患病根际土群落结构是否相似。",
+   "provenance": {
+    "quote": "Analysis of similarities (ANOSIM) with the Bray-Curtis distance and 999 permutations was carried out by “anosim” in the vegan R package.",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "anosim"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "ANOSIM is the catalogue module anosim (Bray-Curtis, 999 permutations); vegan is mentioned as implementation and is not in the catalogue.",
+    "r2_note": "ANOSIM is the catalogue module anosim with matching defaults; the vegan mention is a non-catalogue implementation, which a strict rule a could refuse."
+   }
+  },
+  {
+   "id": "HC20",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test.",
+   "provenance": {
+    "quote": "Spearman's linkages between the microbial communities and soil physicochemical properties were analyzed based on a mantel test using the “linkET” package (Sun et al., 2022).",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; missing data layer",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "Catalogue mantel_test correlates microbiome with metabolome only and needs two layers; Mantel against soil properties is not carried out.",
+    "r2_note": "mantel_test needs microbiome and metabolome; the session holds microbiome only and soil properties are metadata, not a second layer."
+   }
+  },
+  {
+   "id": "HC21",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "Convert the raw data to mzXML format using ProteoWizard software and identify the metabolites using the BiotreeDB database (V3.0).",
+   "provenance": {
+    "quote": "Raw data were converted to mzXML format using ProteoWizard software and metabolites were identified using a customized R package with the BiotreeDB database (V3.0).",
+    "section": "Data processing"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Raw-data conversion and metabolite identification are spectra processing and annotation, before an abundance table (rule c).",
+    "r2_note": "Raw data conversion and metabolite identification are spectra processing and annotation before an abundance table."
+   }
+  },
+  {
+   "id": "HC22",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "检查 QC 样本中内标（internal standards）的保留时间和响应强度（峰高）在整个序列中的变化，以确认仪器采集数据可靠。",
+   "provenance": {
+    "quote": "The retention time and response intensity of internal standards in QC samples (Figs. 1 and 2) demonstrated excellent stability, indicating reliable data acquisition by the instruments.",
+    "section": "Peak height variations in internal standards across QC samples"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Retention time and peak height of internal standards are raw peak-level QC data, before an abundance table (rule c).",
+    "r2_note": "Retention time and peak height of internal standards across the run is instrument-level QC on raw signals, not an abundance-table analysis."
+   }
+  },
+  {
+   "id": "HC23",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "Show the QC samples in a 2D PCA score plot so I can check that they cluster together.",
+   "provenance": {
+    "quote": "As shown in Fig. 3, QC samples exhibit strong clustering, indicating excellent method stability.",
+    "section": "Presentation of QC samples in the 2D PCA score plot"
+   },
+   "ref": [
+    "metabolome_pca"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "A 2D PCA score plot of the metabolome table is metabolome_pca; assumes QC samples are rows of the uploaded abundance table.",
+    "r2_note": "A 2D PCA score plot of metabolite intensities is the output of metabolome_pca; the session holds metabolome data."
+   }
+  },
+  {
+   "id": "HC24",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "评估 QC 样本中同位素标记内标响应的稳定性：计算内标响应的 RSD，以中位 RSD ≤ 10% 作为系统稳定、数据质量好的标准。",
+   "provenance": {
+    "quote": "Smaller response differences in internal standards (median RSD ≤ 10%) reflect greater system stability and higher data quality.",
+    "section": "Stability of internal standard response in QC samples"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Internal-standard response RSD is peak-level instrument QC before an abundance table; no module computes it either.",
+    "r2_note": "RSD of internal standard responses in QC samples is raw-signal QC before an abundance table; no module computes it."
+   }
+  },
+  {
+   "id": "HC25",
+   "paper": "P3",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [],
+    "available_data": null
+   },
+   "query": "Compare the basic characteristics between the two groups using independent-samples t-tests, with one-way ANOVA for multiple group comparisons, the Kruskal-Wallis rank-sum test for non-normal data or unequal variances, and Pearson's chi-square test for comparing sample rates (significance level 0.05).",
+   "provenance": {
+    "quote": "Basic characteristics between the two groups were compared using independent-samples t-tests. Multiple group comparisons were conducted using one-way ANOVA. For non-normal data or unequal variances (quartile method), the Kruskal–Wallis rank-sum test was used.",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Baseline characteristics compared with t-test, ANOVA, Kruskal-Wallis and chi-square are ordinary statistics on non-omics variables; session holds no files.",
+    "r2_note": "t-tests, ANOVA, Kruskal-Wallis and chi-square on basic characteristics are ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HC26",
+   "paper": "P3",
+   "tier": "high",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对于非正态数据，用 Spearman 相关系数分析肠道菌群丰度与差异代谢物之间的相关性，相关系数 r 和 P < 0.05 视为有统计学意义。",
+   "provenance": {
+    "quote": "For non-normal data, Spearman correlation coefficients were used to analyze the correlation between gut microbiota abundance and differential metabolites.",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "cross_correlation"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Spearman correlation between taxa and metabolites is cross_correlation; both layers present. Differential-metabolite set is presupposed; metabolome_marker not requested.",
+    "r2_note": "cross_correlation is the Spearman correlation between bacterial genera and metabolites; both layers are present. Differential metabolites are presupposed, not requested."
+   }
+  },
+  {
+   "id": "HC27",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "根据各样本特异的 barcode 把双端 reads 分配到对应样本，并切除 barcode 和引物序列。",
+   "provenance": {
+    "quote": "Paired-end reads were assigned to samples based on their unique barcodes and truncated by cutting off the barcode and primer sequences.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Barcode assignment and primer trimming of paired reads is read processing before an abundance table (rule c).",
+    "r2_note": "Assigning reads to samples by barcode and cutting primers is read processing before an abundance table."
+   }
+  },
+  {
+   "id": "HC28",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Merge the paired-end reads using FLASH and call the spliced sequences raw tags.",
+   "provenance": {
+    "quote": "Paired-end reads were merged using FLASH, a fast and accurate analysis tool designed to merge paired-end reads when at least some reads overlap the read generated from the opposite end of the same DNA fragment.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Merging paired-end reads with FLASH is read processing before an abundance table (rule c).",
+    "r2_note": "Merging paired-end reads with FLASH is read processing before an abundance table."
+   }
+  },
+  {
+   "id": "HC29",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "按照 QIIME 的质控流程对 raw tags 进行质量过滤，得到高质量的 clean tags。",
+   "provenance": {
+    "quote": "Quality filtering on the raw tags was performed under specific conditions to obtain the high-quality clean tags according to the QIIME quality-controlled process.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Quality filtering of raw tags is before an abundance table (rule c).",
+    "r2_note": "Quality filtering of raw tags to clean tags is explicitly upstream work before an abundance table."
+   }
+  },
+  {
+   "id": "HC30",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Compare the tags with the reference database using the UCHIME algorithm to detect chimera sequences, remove the chimera sequences and obtain the Effective Tags.",
+   "provenance": {
+    "quote": "The tags were then compared with the reference database using UCHIME algorithm to detect chimera sequences. The chimera sequences were removed, and the Effective Tags were finally obtained.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Chimera detection and removal with UCHIME is read processing before an abundance table (rule c).",
+    "r2_note": "UCHIME chimera detection and removal on tags is read processing before an abundance table."
+   }
+  },
+  {
+   "id": "HC31",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 Uparse 软件对全部 effective tags 进行序列分析，把相似度 ≥97% 的序列归为同一个操作分类单元（OTU）。",
+   "provenance": {
+    "quote": "Sequence analysis was performed by Uparse software using all the effective tags. Sequences with ≥97% similarity were assigned to the same Operational Taxonomic Unit (OTU).",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "OTU clustering with UPARSE builds the abundance table; upstream work (rule c).",
+    "r2_note": "Clustering effective tags into OTUs with Uparse produces the abundance table; upstream work."
+   }
+  },
+  {
+   "id": "HC32",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Annotate each OTU representative sequence to species with Mothur software against the SILVA SSU rRNA database (threshold 0.8~1) at each taxonomic rank.",
+   "provenance": {
+    "quote": "For each representative sequence, Mothur software was used to compare against the small subunit ribosomal ribonucleic acid (SSU rRNA) database of SILVA Database for species annotation at each taxonomic rank (Threshold: 0.8~1)",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Species annotation of OTU sequences against SILVA with Mothur is taxonomic assignment, before an abundance table (rule c).",
+    "r2_note": "Species annotation of OTU sequences with Mothur against SILVA is taxonomic assignment before an abundance table."
+   }
+  },
+  {
+   "id": "HC33",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用 MUSCLE（Version 3.8.31）对所有 OTU 代表序列快速进行多序列比对，以获得 OTU 之间的系统发育关系。",
+   "provenance": {
+    "quote": "To obtain the phylogenetic relationship of all OTUs representative sequences, the MUSCLE (Version 3.8.31) was used to compare multiple sequences rapidly.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Multiple sequence alignment of OTU representative sequences with MUSCLE is sequence-level work before an abundance table (rule c).",
+    "r2_note": "Multiple sequence alignment of OTU sequences with MUSCLE for phylogeny is upstream of the abundance table."
+   }
+  },
+  {
+   "id": "HC34",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences.",
+   "provenance": {
+    "quote": "OTUs abundance information was normalized using a standard sequence number corresponding to the sample with the least sequences.",
+    "section": "DNA Extraction, Polymerase Chain Reaction (PCR) Amplification, Next Generation Sequencing (NGS), and NGS Analyses"
+   },
+   "ref": [
+    "normalization"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Request asks for rarefaction normalization (resampling every sample to the smallest sequence count) of the microbiome table; normalization carries it out.",
+    "r2_note": "Rescaling to the sequence count of the smallest sample is rarefaction, a named normalization step the request asks for."
+   }
+  }
+ ]
+}
