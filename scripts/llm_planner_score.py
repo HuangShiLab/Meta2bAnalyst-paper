@@ -128,7 +128,7 @@ def main() -> int:
         "n_run_problems": len(run_problems), "run_problems": run_problems[:50],
         "n_items_with_unregistered_modules": len(unregistered), "unregistered_modules": unregistered,
     }
-    (PB / f"heldout_{a.set}_{tag}_run.json").write_text(json.dumps(run, ensure_ascii=False, indent=1))
+    (PB / f"heldout_{stem}_{tag}_run.json").write_text(json.dumps(run, ensure_ascii=False, indent=1))
     mod = [r for r in rows if r["kind"] == "modules"]; ref = [r for r in rows if r["kind"] == "refusal"]
     print(f"{stem}, prompt v{a.version}: lines {len(written)}/{len(items)}; run problems {len(run_problems)}; "
           f"unregistered module names in {len(unregistered)} items")

@@ -1,0 +1,118 @@
+"""Shared drawing helpers for the v5 main-text figures (Fig. 1-4).
+
+Every figure script reads frozen result files under results/ and writes
+figures/submission/<name>.{pdf,svg,png,tiff}. Nothing is typed by hand.
+Run from the figures/src directory:  python3 make_fig<N>_<name>_v5.py
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib as mpl
+
+mpl.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]          # paper repository
+RES = ROOT / "results"
+PB = RES / "planner_benchmark"
+OUT = ROOT / "figures" / "submission"
+OUT.mkdir(parents=True, exist_ok=True)
+
+mpl.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
+    "svg.fonttype": "none",
+    "pdf.fonttype": 42,
+    "font.size": 6.5,
+    "axes.titlesize": 7,
+    "axes.labelsize": 6.5,
+    "xtick.labelsize": 6,
+    "ytick.labelsize": 6,
+    "axes.spines.right": False,
+    "axes.spines.top": False,
+    "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6,
+    "xtick.major.size": 2.5,
+    "ytick.major.size": 2.5,
+    "legend.frameon": False,
+    "legend.fontsize": 6,
+    "hatch.linewidth": 0.5,
+})
+
+INK = "#2B2B2B"
+GRAY = "#7A7A7A"
+LGRAY = "#C9C9C9"
+BLUE = "#3E6FB0"
+BLUE_TINT = "#E6EEF7"
+GRAY_TINT = "#F1F1F1"
+GREEN = "#3C8C55"
+GREEN_TINT = "#E7F2EA"
+AMBER = "#B8862B"
+AMBER_TINT = "#FBF1DC"
+AMBER_MID = "#EFD49A"
+RED = "#B4473C"
+RED_TINT = "#F6E3E0"
+
+MM = 1 / 25.4
+W_DOUBLE = 183 * MM            # Nature double-column width
+
+STATUS_STYLE = {
+    "blind": {"face": BLUE_TINT, "edge": BLUE, "hatch": None, "label": "blind"},
+    "blind, freeze recorded with the run": {"face": BLUE_TINT, "edge": BLUE, "hatch": "////", "label": "blind,\nfreeze recorded\nwith the run"},
+    "blind, partly exposed": {"face": BLUE_TINT, "edge": BLUE, "hatch": "...", "label": "blind,\npartly\nexposed"},
+    "in-distribution": {"face": AMBER_TINT, "edge": AMBER, "hatch": None, "label": "in-distribution"},
+    "repair source": {"face": AMBER_MID, "edge": AMBER, "hatch": None, "label": "repair\nsource"},
+}
+VERSIONS = ["base", "it1", "it2", "it3", "it4"]
+PLANNERS = VERSIONS + ["llmv0"]
+VERSION_LABEL = {"base": "Baseline", "it1": "Iteration 1", "it2": "Iteration 2", "it3": "Iteration 3",
+                 "it4": "Iteration 4\n(shipped)", "llmv0": "Language\nmodel"}
+
+
+def load(path: Path):
+    return json.loads(path.read_text())
+
+
+def sets_in(t: dict, labels: str = "first") -> list[str]:
+    return sorted({k.split("|")[0] for k in t["cells"][labels]})
+
+
+def blind_to_all(t: dict) -> list[str]:
+    """Sets on which every rule-planner version has the unqualified status blind."""
+    return [s for s in sets_in(t) if all(t["status"].get(f"{s}|{v}") == "blind" for v in VERSIONS)]
+
+
+def panel_label(ax, letter, dx: float = 0.0, dy: float = 0.0):
+    ax.text(dx, 1 + dy, letter, transform=ax.transAxes, fontsize=8, fontweight="bold",
+            va="bottom", ha="left", color=INK)
+
+
+def box(ax, x, y, w, h, text, face, edge=BLUE, fs=6, lw=0.8, ha="center"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.5,rounding_size=1.2",
+                                facecolor=face, edgecolor=edge, linewidth=lw))
+    if ha == "center":
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=INK, linespacing=1.3)
+    else:
+        ax.text(x + 1.2, y + h / 2, text, ha="left", va="center", fontsize=fs, color=INK, linespacing=1.3)
+
+
+def arrow(ax, x1, y1, x2, y2, color=INK, dashed=False, lw=0.8, rad=0.0, style="-|>", ms=6):
+    ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style, mutation_scale=ms, linewidth=lw,
+                                 color=color, linestyle=(0, (3, 2)) if dashed else "solid",
+                                 connectionstyle=f"arc3,rad={rad}", shrinkA=1.0, shrinkB=1.0))
+
+
+def save(fig, name: str, dpi: int = 600):
+    paths = []
+    for ext, kw in (("pdf", {}), ("svg", {}), ("png", {"dpi": dpi}), ("tiff", {"dpi": dpi})):
+        p = OUT / f"{name}.{ext}"
+        fig.savefig(p, bbox_inches="tight", pad_inches=0.02, **({"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tiff" else {}))
+        paths.append(p)
+    w = fig.get_size_inches()[0] / MM
+    print(f"{name}: width {w:.0f} mm -> " + ", ".join(p.name for p in paths))
+    plt.close(fig)
+    return paths

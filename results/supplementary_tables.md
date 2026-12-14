@@ -99,7 +99,7 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 ## Table S2. Planning-accuracy benchmark items (n = 50)
 
 | ID | Lang | Tier | Query | Reference modules / expected | Session |
-|---|---|---|---|---|---|
+|------|------|------|------|------|-----------------------------------|
 | L01 | zh | low | 对菌群做alpha多样性分析 | microbiome_alpha | files=['microbiome_abundance.tsv', 'sample_metadata.tsv']; available_data=microbiome_only |
 | L02 | en | low | Compute alpha diversity for the microbiome | microbiome_alpha | files=['microbiome_abundance.tsv', 'sample_metadata.tsv']; available_data=microbiome_only |
 | L03 | zh | low | 画一个PCoA看样本分组 | microbiome_pcoa | files=['microbiome_abundance.tsv', 'sample_metadata.tsv']; available_data=microbiome_only |
@@ -154,7 +154,7 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 ## Table S3. Per-item outcomes by configuration
 
 | Item | rule | diff | production | diff | llm-only | diff |
-|---|---|---|---|---|---|---|
+|------|------|------|------|------|------|------|
 | L01 | = |  | = |  | = |  |
 | L02 | = |  | = |  | = |  |
 | L03 | = |  | = |  | = |  |
@@ -206,442 +206,1481 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 | R02 | refusal ✓ |  | refusal ✓ |  | refusal ✗ |  |
 | R03 | refusal ✓ |  | refusal ✓ |  | refusal ✓ |  |
 
-## Table S4. Aggregates with uncertainty
+## Table S4. Development benchmark: aggregates of every configuration, with Wilson 95% intervals
+
 
 | Mode | n | exact | exact 95% CI | macro P | macro R | macro F1 | micro P | micro R | micro F1 | refusals |
-|---|---|---|---|---|---|---|---|---|---|---|
+|------|------|------|------|------|------|------|------|------|------|------|
 | rule_final | 46 | 46/46 | 0.923–1.000 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 4/4 |
 | production_final | 46 | 46/46 | 0.923–1.000 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 4/4 |
 | llm_only_glm47 | 46 | 35/46 | 0.621–0.861 | 0.8373 | 1.0 | 0.8735 | 0.5976 | 1.0 | 0.7481 | 2/4 |
 
-## Table S5. Held-out planner comparison: every set × version cell with Wilson 95% intervals
+| Configuration | Requests planned exactly (of 46) | Requests correctly refused (of 4) |
+|---|---|---|
+| Rule planner, tuned on these requests | 46 | 4 |
+| Language-model planner, prompt v0, with the session context | 45 | 4 |
 
-| Set | Items | Language | Sources | Baseline: exact (95% CI) | macro-F1 | refusals | Iteration 1: exact (95% CI) | macro-F1 | refusals | Iteration 2: exact (95% CI) | macro-F1 | refusals | Iteration 3: exact (95% CI) | macro-F1 | refusals | Iteration 4: exact (95% CI) | macro-F1 | refusals |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Development benchmark | 46 module / 4 refusal | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
-| Held-out set A | 18 module / 5 refusal | en 16, zh 7 | – | 11/18 (0.386–0.797) | 0.693 | 3/5 | 15/18 (0.608–0.942)† | 0.945 | 5/5 | 14/18 (0.548–0.91)† | 0.926 | 5/5 | 14/18 (0.548–0.91)† | 0.926 | 5/5 | 14/18 (0.548–0.91)† | 0.926 | 5/5 |
-| Held-out set B | 40 module / 46 refusal | en 43, zh 43 | 6 | 20/40 (0.352–0.648) | 0.699 | 24/46 | 20/40 (0.352–0.648) | 0.682 | 25/46 | 31/40 (0.625–0.877)† | 0.875 | 41/46 | 32/40 (0.652–0.895)† | 0.883 | 42/46 | 33/40 (0.68–0.913)† | 0.908 | 42/46 |
-| Held-out set C | 12 module / 23 refusal | en 17, zh 18 | 4 | 7/12 (0.32–0.807) | 0.639 | 15/23 | 7/12 (0.32–0.807) | 0.639 | 15/23 | 7/12 (0.32–0.807) | 0.681 | 16/23 | 10/12 (0.552–0.953)† | 0.833 | 23/23 | 10/12 (0.552–0.953)† | 0.833 | 23/23 |
-| Held-out set D | 18 module / 58 refusal | en 38, zh 38 | 4 | 5/18 (0.125–0.509) | 0.470 | 30/58 | 6/18 (0.163–0.563) | 0.489 | 32/58 | 9/18 (0.29–0.71) | 0.574 | 34/58 | 9/18 (0.29–0.71) | 0.537 | 35/58 | 18/18 (0.824–1.0)† | 1.000 | 47/58 |
-| Held-out set E | 15 module / 55 refusal | en 35, zh 35 | 4 | 4/15 (0.109–0.52) | 0.429 | 34/55 | 2/15 (0.037–0.379) | 0.385 | 40/55 | 6/15 (0.198–0.643) | 0.518 | 46/55 | 6/15 (0.198–0.643) | 0.518 | 46/55 | 5/15 (0.152–0.583) | 0.496 | 46/55 |
+## Table S5. The request sets: composition
 
-† in-distribution: the set had been used to repair the planner before this version was frozen. Unmarked cells are blind: the version was frozen before the set's first run. The development benchmark has no pre-fix column: it is the set the planner was tuned on.
+Sessions are file-name presets. Second labels are the labels agreed by two independent sessions (Table S14).
 
-| Planner version | Blind sets | Blind: exact | Blind: refusals | In-distribution sets | In-distribution: exact | In-distribution: refusals |
+| Set | Requests | Sources | To plan (first labels) | To refuse (first labels) | To plan / to refuse (second labels) | English | Chinese | Microbiome-only | Metabolome-only | Two-omics | No data | Modules referenced |
+|------|------|------|------|------|------|------|------|------|------|------|------|------------------------------------------------------------|
+| A | 23 | 7 | 18 | 5 | 9 / 11 | 16 | 7 | 16 | 3 | 4 | 0 | ancom_bc, cross_correlation, enterotype, functional_prediction, maaslin3, metabolic_contribution, metabolite_class_enrichment, metabolome_marker, microbiome_alpha, microbiome_marker, microbiome_pcoa, mmvec, opls_da, pathway_kegg, permanova, random_forest, rarefaction, unifrac |
+| B | 86 | 6 | 40 | 46 | 14 / 68 | 43 | 43 | 41 | 0 | 41 | 4 | cross_correlation, envfit, functional_prediction, heatmap, maaslin3, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, normalization, opls_da, pathway_kegg, permanova, strain_analyzer, taxonomy_bar, unifrac, upset, volcano |
+| C | 35 | 4 | 12 | 23 | 7 / 26 | 17 | 18 | 29 | 4 | 1 | 1 | aldex2, anosim, cross_correlation, mantel_test, metabolome_pca, microbiome_alpha, microbiome_pcoa, network_sparcc, normalization |
+| D | 76 | 4 | 18 | 58 | 15 / 58 | 38 | 38 | 54 | 0 | 22 | 0 | heatmap, microbiome_alpha, microbiome_marker, microbiome_pcoa, normalization, permanova, power_analysis, rarefaction, unifrac |
+| E | 70 | 4 | 15 | 55 | 11 / 57 | 35 | 35 | 28 | 12 | 30 | 0 | aldex2, cross_correlation, diablo, heatmap, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_pcoa, normalization, permanova |
+| F | 91 | 4 | 36 | 55 | 36 / 51 | 45 | 46 | 0 | 14 | 77 | 0 | aldex2, cross_correlation, heatmap, imputation, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, normalization, opls_da, paired_differential_test, pathway_kegg, permanova, random_forest, rarefaction, unifrac, volcano |
+
+## Table S6. Held-out comparison under the first labels: every set × planner cell
+
+Decomposition of the plan items: exact; reference planned with extra modules only; part of the reference; refused; planned without the reference.
+
+| Set | Planner | Status | Exact | Wilson 95% | Refusals | Wilson 95% | Exact | Extra only | Part | Refused | Without | Macro P | Macro R |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
+| A | Baseline | blind | 11/18 | [0.386, 0.797] | 3/5 | [0.231, 0.882] | 11 | 1 | 1 | 1 | 4 | 0.704 | 0.694 |
+| A | Iter. 1 | repair source | 15/18 | [0.608, 0.942] | 5/5 | [0.566, 1.0] | 15 | 2 | 1 | 0 | 0 | 0.944 | 0.972 |
+| A | Iter. 2 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Iter. 3 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Iter. 4 (shipped) | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Language model | blind | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 1 | 2 | 0 | 1 | 0.917 | 0.889 |
+| B | Baseline | blind | 20/40 | [0.352, 0.648] | 24/46 | [0.381, 0.659] | 20 | 12 | 1 | 3 | 4 | 0.658 | 0.812 |
+| B | Iter. 1 | blind, freeze recorded with the run | 20/40 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 20 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
+| B | Iter. 2 | repair source | 31/40 | [0.625, 0.877] | 41/46 | [0.77, 0.953] | 31 | 5 | 1 | 2 | 1 | 0.863 | 0.912 |
+| B | Iter. 3 | in-distribution | 32/40 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 32 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
+| B | Iter. 4 (shipped) | in-distribution | 33/40 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 33 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
+| B | Language model | blind | 23/40 | [0.422, 0.715] | 46/46 | [0.923, 1.0] | 23 | 2 | 0 | 15 | 0 | 0.6 | 0.625 |
+| C | Baseline | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
+| C | Iter. 1 | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
+| C | Iter. 2 | blind, partly exposed | 7/12 | [0.32, 0.807] | 16/23 | [0.491, 0.844] | 7 | 2 | 0 | 2 | 1 | 0.653 | 0.75 |
+| C | Iter. 3 | repair source | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
+| C | Iter. 4 (shipped) | in-distribution | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 1 | 1 | 0.833 | 0.833 |
+| C | Language model | blind | 10/12 | [0.552, 0.953] | 22/23 | [0.79, 0.992] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
+| D | Baseline | blind | 5/18 | [0.125, 0.509] | 30/58 | [0.392, 0.641] | 5 | 4 | 1 | 7 | 1 | 0.454 | 0.528 |
+| D | Iter. 1 | blind | 6/18 | [0.163, 0.563] | 32/58 | [0.425, 0.673] | 6 | 4 | 0 | 6 | 2 | 0.454 | 0.556 |
+| D | Iter. 2 | blind | 9/18 | [0.29, 0.71] | 34/58 | [0.458, 0.704] | 9 | 2 | 0 | 6 | 1 | 0.556 | 0.611 |
+| D | Iter. 3 | blind | 9/18 | [0.29, 0.71] | 35/58 | [0.475, 0.719] | 9 | 1 | 0 | 7 | 1 | 0.528 | 0.556 |
+| D | Iter. 4 (shipped) | repair source | 18/18 | [0.824, 1.0] | 47/58 | [0.691, 0.891] | 18 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
+| D | Language model | blind | 16/18 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 1 | 0 | 1 | 0 | 0.917 | 0.944 |
+| E | Baseline | blind | 4/15 | [0.109, 0.52] | 34/55 | [0.486, 0.735] | 4 | 5 | 0 | 4 | 2 | 0.38 | 0.6 |
+| E | Iter. 1 | blind | 2/15 | [0.037, 0.379] | 40/55 | [0.598, 0.827] | 2 | 7 | 0 | 4 | 2 | 0.313 | 0.6 |
+| E | Iter. 2 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Iter. 3 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Iter. 4 (shipped) | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Language model | blind | 14/15 | [0.702, 0.988] | 52/55 | [0.851, 0.981] | 14 | 1 | 0 | 0 | 0 | 0.967 | 1.0 |
+| F | Baseline | blind | 16/36 | [0.295, 0.604] | 30/55 | [0.415, 0.67] | 16 | 11 | 2 | 2 | 5 | 0.622 | 0.778 |
+| F | Iter. 1 | blind | 17/36 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 17 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
+| F | Iter. 2 | blind | 20/36 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 20 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
+| F | Iter. 3 | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
+| F | Iter. 4 (shipped) | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
+| F | Language model | blind | 34/36 | [0.819, 0.985] | 46/55 | [0.717, 0.911] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
+
+## Table S7. Every frozen run under both label sets and without the disputed requests
+
+Each cell: requests planned exactly; requests correctly refused. Every run was re-scored from its recorded output; nothing was run again.
+
+| Set | Planner | First labels | Labels agreed by both sessions | First labels, without disputed | Agreed labels, without disputed |
+|------|------|------|------|------|------|
+| A | Baseline | 11/18; 3/5 | 6/9; 4/11 | 6/8; 3/5 | 6/8; 3/5 |
+| A | Iter. 1 | 15/18; 5/5 | 8/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 |
+| A | Iter. 2 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 |
+| A | Iter. 3 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 |
+| A | Iter. 4 (shipped) | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 |
+| A | Language model | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 |
+| B | Baseline | 20/40; 24/46 | 4/14; 25/68 | 3/12; 24/46 | 3/12; 24/46 |
+| B | Iter. 1 | 20/40; 25/46 | 5/14; 27/68 | 4/12; 25/46 | 4/12; 25/46 |
+| B | Iter. 2 | 31/40; 41/46 | 10/14; 42/68 | 9/12; 41/46 | 9/12; 41/46 |
+| B | Iter. 3 | 32/40; 42/46 | 10/14; 43/68 | 9/12; 42/46 | 9/12; 42/46 |
+| B | Iter. 4 (shipped) | 33/40; 42/46 | 11/14; 43/68 | 10/12; 42/46 | 10/12; 42/46 |
+| B | Language model | 23/40; 46/46 | 10/14; 55/68 | 9/12; 46/46 | 9/12; 46/46 |
+| C | Baseline | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 |
+| C | Iter. 1 | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 |
+| C | Iter. 2 | 7/12; 16/23 | 5/7; 18/26 | 5/7; 16/23 | 5/7; 16/23 |
+| C | Iter. 3 | 10/12; 23/23 | 7/7; 25/26 | 7/7; 23/23 | 7/7; 23/23 |
+| C | Iter. 4 (shipped) | 10/12; 23/23 | 7/7; 24/26 | 7/7; 23/23 | 7/7; 23/23 |
+| C | Language model | 10/12; 22/23 | 7/7; 24/26 | 7/7; 22/23 | 7/7; 22/23 |
+| D | Baseline | 5/18; 30/58 | 4/15; 30/58 | 3/14; 30/57 | 3/14; 30/57 |
+| D | Iter. 1 | 6/18; 32/58 | 4/15; 32/58 | 3/14; 32/57 | 3/14; 32/57 |
+| D | Iter. 2 | 9/18; 34/58 | 7/15; 34/58 | 6/14; 34/57 | 6/14; 34/57 |
+| D | Iter. 3 | 9/18; 35/58 | 6/15; 35/58 | 6/14; 35/57 | 6/14; 35/57 |
+| D | Iter. 4 (shipped) | 18/18; 47/58 | 14/15; 47/58 | 14/14; 47/57 | 14/14; 47/57 |
+| D | Language model | 16/18; 53/58 | 14/15; 53/58 | 13/14; 53/57 | 13/14; 53/57 |
+| E | Baseline | 4/15; 34/55 | 1/11; 34/57 | 1/10; 33/53 | 1/10; 33/53 |
+| E | Iter. 1 | 2/15; 40/55 | 1/11; 40/57 | 1/10; 39/53 | 1/10; 39/53 |
+| E | Iter. 2 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 |
+| E | Iter. 3 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 |
+| E | Iter. 4 (shipped) | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 |
+| E | Language model | 14/15; 52/55 | 10/11; 51/57 | 9/10; 51/53 | 9/10; 51/53 |
+| F | Baseline | 16/36; 30/55 | 17/36; 29/51 | 14/32; 29/51 | 14/32; 29/51 |
+| F | Iter. 1 | 17/36; 35/55 | 17/36; 34/51 | 15/32; 34/51 | 15/32; 34/51 |
+| F | Iter. 2 | 20/36; 36/55 | 20/36; 35/51 | 18/32; 35/51 | 18/32; 35/51 |
+| F | Iter. 3 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 |
+| F | Iter. 4 (shipped) | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 |
+| F | Language model | 34/36; 46/55 | 36/36; 46/51 | 32/32; 46/51 | 32/32; 46/51 |
+
+## Table S8. Blinding timeline, derived from the commit histories of both repositories
+
+Local time (UTC+8). git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8. A version is frozen at the earliest time its exact planner source is evidenced.
+
+| Version | planner.py sha256 (prefix) | Content first in the software repository | Hash first recorded in the paper repository | Frozen at | Software commit | Registry = shipped |
 |---|---|---|---|---|---|---|
-| Baseline | ABCDE | 47/103 | 106/187 | – | – | – |
-| Iteration 1 | BCDE | 35/85 | 112/182 | A | 15/18 | 5/5 |
-| Iteration 2 | CDE | 22/45 | 96/136 | AB | 45/58 | 46/51 |
-| Iteration 3 | DE | 15/33 | 81/113 | ABC | 56/70 | 70/74 |
-| Iteration 4 | E | 5/15 | 46/55 | ABCD | 75/88 | 117/132 |
+| Baseline | 30454f79 | 2026-12-04 10:22:44 (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 | 5d5039b 2026-12-14 09:17:33 | yes |
+| Iter. 1 | dabd9295 | 2026-12-14 10:45:14 (e94dc99) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:02:02 | e94dc99 2026-12-14 10:45:14 | yes |
+| Iter. 2 | 879badb7 | 2026-12-14 10:56:16 (313875b) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:46:36 | 313875b 2026-12-14 10:56:16 | yes |
+| Iter. 3 | dc776d57 | 2026-12-14 11:18:54 (4cc130d) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:12:06 | 4cc130d 2026-12-14 11:18:54 | yes |
+| Iter. 4 (shipped) | 60646d33 | 2026-12-14 12:13:42 (d9a2199) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 11:39:38 | d9a2199 2026-12-14 12:13:42 | yes |
 
-Rule mode and production mode (LLM endpoint disabled) agree on 1450 of 1450 set × version × item results.
+| Set | Authoring brief committed | Items committed | Pre-registration committed | A run of any version first committed |
+|---|---|---|---|---|
+| A | – | 2026-12-13 23:52:32 (0bb14be) | – | 2026-12-13 23:52:32 (0bb14be) |
+| B | – | 2026-12-14 09:52:02 (9b620e7) | – | 2026-12-14 09:56:13 (ce00f57) |
+| C | – | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:54:51 (399350d) |
+| D | – | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:15:22 (98a7dbf) | 2026-12-14 11:18:56 (4a84f8e) |
+| E | – | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 12:04:10 (1232e25) |
+| F | 2026-12-14 13:51:37 (491d65a) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 15:13:07 (9c46235) |
 
-| Planner–registry parity probes | All probes | Module names, English | Module names, Chinese | Registry-description terms | Unrequested plans among failed probes |
-|---|---|---|---|---|---|
-| Baseline | 165/204 | 64/65 | 59/65 | 42/74 | 35/39 |
-| Iteration 1 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
-| Iteration 2 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
-| Iteration 3 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
-| Iteration 4 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
+| Set | Version | File tag | Status | Version frozen | Items committed | This version's run first committed | Check |
+|---|---|---|---|---|---|---|---|
+| A | Baseline | prefix | blind | 2026-12-04 10:22:44 | 2026-12-13 23:52:32 | 2026-12-13 23:52:32 | passes |
+| A | Iter. 1 | postfix | repair source | 2026-12-14 10:02:02 | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | not applicable |
+| A | Iter. 2 | post2 | in-distribution | 2026-12-14 10:46:36 | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | not applicable |
+| A | Iter. 3 | post3 | in-distribution | 2026-12-14 11:12:06 | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | not applicable |
+| A | Iter. 4 (shipped) | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | not applicable |
+| B | Baseline | prefix | blind | 2026-12-04 10:22:44 | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
+| B | Iter. 1 | postfix | blind, freeze recorded with the run | 2026-12-14 10:02:02 | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
+| B | Iter. 2 | post2 | repair source | 2026-12-14 10:46:36 | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | not applicable |
+| B | Iter. 3 | post3 | in-distribution | 2026-12-14 11:12:06 | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | not applicable |
+| B | Iter. 4 (shipped) | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | not applicable |
+| C | Baseline | base | blind | 2026-12-04 10:22:44 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Iter. 1 | prefix | blind | 2026-12-14 10:02:02 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Iter. 2 | postfix | blind, partly exposed | 2026-12-14 10:46:36 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Iter. 3 | post3 | repair source | 2026-12-14 11:12:06 | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | not applicable |
+| C | Iter. 4 (shipped) | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | not applicable |
+| D | Baseline | base | blind | 2026-12-04 10:22:44 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Iter. 1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Iter. 2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Iter. 3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Iter. 4 (shipped) | post4 | repair source | 2026-12-14 11:39:38 | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | not applicable |
+| E | Baseline | base | blind | 2026-12-04 10:22:44 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Iter. 1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Iter. 2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Iter. 3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Iter. 4 (shipped) | it4 | blind | 2026-12-14 11:39:38 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| F | Baseline | base | blind | 2026-12-04 10:22:44 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Iter. 1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Iter. 2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Iter. 3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Iter. 4 (shipped) | it4 | blind | 2026-12-14 11:39:38 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 
-## Table S6. Residual failures of the shipped planner on held-out set E (19 of 70)
+## Table S9a. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
-Planner output as recorded after the last run (`heldout_E_it4_failure_reasons.json`, `scripts/heldout_failure_reasons.py`); the kinds are the authors' reading.
+Open refusal failures: requests to refuse that the earlier version did not refuse. The strictly blind pool leaves out the two qualified cells (Table 1).
 
-| Item | Kind | Expected | What the planner returned | The planner's own account | Request |
-|---|---|---|---|---|---|
-| HE32 | A whole template was returned for a request naming one analysis | microbiome_alpha | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes |  | 对微生物组数据进行多样性（diversity）分析。 |
-| HE39 | A whole template was returned for a request naming one analysis | normalization | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes |  | Scale and normalise the metabolomics data before uploading them to R for analysis. |
-| HE40 | A whole template was returned for a request naming one analysis | metabolome_pca | plan: metabolome_marker, metabolome_pca, microbiome_marker |  | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 |
-| HE54 | A whole template was returned for a request naming one analysis | heatmap | plan: heatmap, microbiome_marker, random_forest, volcano |  | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 |
-| HE55 | A whole template was returned for a request naming one analysis | diablo | plan: diablo, microbiome_marker | Named in the request but not recognised, and therefore not planned: cOmponents | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and control samples. |
-| HE57 | A whole template was returned for a request naming one analysis | diablo | plan: diablo, envfit |  | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the centroid distance technique. |
-| HE02 | The nearest registered module was planned for a tool the catalogue does not hold | refusal | plan: microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova |  | 在后续分析之前，先去除短于 1000 nt 的序列。 |
-| HE12 | The nearest registered module was planned for a tool the catalogue does not hold | refusal | plan: strain_analyzer | Named in the request but not recognised, and therefore not planned: CD-HIT, HIT | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 |
-| HE23 | The nearest registered module was planned for a tool the catalogue does not hold | refusal | plan: batch_correction | Named in the request but not recognised, and therefore not planned: ANOVA | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 |
-| HE45 | The nearest registered module was planned for a tool the catalogue does not hold | refusal | plan: pathway_kegg | Named in the request but not recognised, and therefore not planned: MetScape | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans. |
-| HE67 | The nearest registered module was planned for a tool the catalogue does not hold | refusal | plan: maaslin3, microbiome_pcoa, permanova |  | 用回归分析确定转录本丰度随时间变化的关系。 |
-| HE42 | Only preprocessing steps were planned, without a refusal flag | refusal | plan: preprocessing only |  | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 |
-| HE48 | Only preprocessing steps were planned, without a refusal flag | refusal | plan: preprocessing only |  | 对细胞因子数据进行对数归一化。 |
-| HE50 | Only preprocessing steps were planned, without a refusal flag | refusal | plan: preprocessing only | Named in the request but not recognised, and therefore not planned: hsa-miR, hsa-let, geNorm, miRNA, miR | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 |
-| HE56 | Only preprocessing steps were planned, without a refusal flag | refusal | plan: preprocessing only | DESeq2; DESeq2 is not available to the agent (registered alternatives: ancom_bc, aldex2, maaslin3; available on the Differential analysis page (test_method='deseq2'; needs R)). It was not substituted. | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 |
-| HE22 | A guard misfired: a supported request was refused | normalization | clarification | ANOVA; CLARIFICATION NEEDED: ordinary statistics on variables that are not omics features are not implemented (the modules analyse feature tables: taxa, metabolites, functions and quantities derived from them), so nothing was planned in its place | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. |
-| HE53 | A guard misfired: a supported request was refused | cross_correlation | clarification | correlation; CLARIFICATION NEEDED: the request names an analysis the planner could not map to any registered module (correlation), so nothing was planned in its place: a default pipeline would run analyses that were not asked for. Name a registered analysis or | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified genus level and the normalised individual metabolomic features. |
-| HE08 | A plain clarification (handed to the LLM fallback in production mode) | aldex2 | clarification | CLARIFICATION NEEDED: could not determine which analysis is being requested, so no steps were planned. | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 |
-| HE43 | A plain clarification (handed to the LLM fallback in production mode) | metabolome_marker | clarification | CLARIFICATION NEEDED: could not determine which analysis is being requested, so no steps were planned. | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. |
+| Iteration | Set or pool | Status | Refusals correct | Gained | Lost | Open failures before | Exact | Gained | Lost | Pre-registered reading |
+|------|------|------|------|------|------|------|------|------|------|------|
+| it1 | A | repair source | 3 → 5 of 5 | 2 | 0 | 2 | 11 → 15 of 18 | 5 | 1 |  |
+| it1 | B | blind, freeze recorded with the run | 24 → 25 of 46 | 5 | 4 | 22 | 20 → 20 of 40 | 2 | 2 |  |
+| it1 | C | blind | 15 → 15 of 23 | 1 | 1 | 8 | 7 → 7 of 12 | 0 | 0 |  |
+| it1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 5 → 6 of 18 | 1 | 0 |  |
+| it1 | E | blind | 34 → 40 of 55 | 8 | 2 | 21 | 4 → 2 of 15 | 0 | 2 |  |
+| it1 | F | blind | 30 → 35 of 55 | 9 | 4 | 25 | 16 → 17 of 36 | 1 | 0 |  |
+| it1 | strict blind pool: C, D, E, F | blind | +13 of 191 | 23 | 10 | 82 | +0 of 81 |  |  |  |
+| it1 | blind pool: B, C, D, E, F | blind | +14 of 237 | 28 | 14 | 104 | +0 of 121 |  |  |  |
+| it2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 15 → 14 of 18 | 0 | 1 |  |
+| it2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 21 | 20 → 31 of 40 | 11 | 0 |  |
+| it2 | C | blind, partly exposed | 15 → 16 of 23 | 1 | 0 | 8 | 7 → 7 of 12 | 0 | 0 | transferred without loss |
+| it2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 6 → 9 of 18 | 3 | 0 |  |
+| it2 | E | blind | 40 → 46 of 55 | 7 | 1 | 15 | 2 → 5 of 15 | 3 | 0 |  |
+| it2 | F | blind | 35 → 36 of 55 | 4 | 3 | 20 | 17 → 20 of 36 | 3 | 0 |  |
+| it2 | strict blind pool: D, E, F | blind | +9 of 168 | 13 | 4 | 61 | +9 of 69 |  |  |  |
+| it2 | blind pool: C, D, E, F | blind | +10 of 191 | 14 | 4 | 69 | +9 of 81 |  |  |  |
+| it3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
+| it3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 5 | 31 → 32 of 40 | 1 | 0 |  |
+| it3 | C | repair source | 16 → 23 of 23 | 7 | 0 | 7 | 7 → 10 of 12 | 3 | 0 |  |
+| it3 | D | blind | 34 → 35 of 58 | 1 | 0 | 24 | 9 → 9 of 18 | 1 | 1 | transferred without loss |
+| it3 | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 |  |
+| it3 | F | blind | 36 → 37 of 55 | 1 | 0 | 19 | 20 → 23 of 36 | 3 | 0 |  |
+| it3 | strict blind pool: D, E, F | blind | +2 of 168 | 2 | 0 | 52 | +3 of 69 |  |  |  |
+| it3 | blind pool: D, E, F | blind | +2 of 168 | 2 | 0 | 52 | +3 of 69 |  |  |  |
+| it4 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
+| it4 | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 4 | 32 → 33 of 40 | 1 | 0 |  |
+| it4 | C | in-distribution | 23 → 23 of 23 | 0 | 0 | 0 | 10 → 10 of 12 | 0 | 0 |  |
+| it4 | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 9 → 18 of 18 | 9 | 0 |  |
+| it4 | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 | failure to transfer |
+| it4 | F | blind | 37 → 37 of 55 | 0 | 0 | 18 | 23 → 23 of 36 | 0 | 0 |  |
+| it4 | strict blind pool: E, F | blind | +0 of 110 | 0 | 0 | 27 | +0 of 51 |  |  |  |
+| it4 | blind pool: E, F | blind | +0 of 110 | 0 | 0 | 27 | +0 of 51 |  |  |  |
 
-Kinds: a whole template for a single analysis — 6; the nearest module for an unlisted tool — 5; preprocessing only, without a refusal flag — 4; a guard misfired — 2; a plain clarification — 2.
+## Table S9b. Transfer matrix under the second labels: each iteration against the version before it, in requests
 
-## Table S7. Held-out set A: every request with provenance (23 items)
+Open refusal failures: requests to refuse that the earlier version did not refuse. The strictly blind pool leaves out the two qualified cells (Table 1).
 
-Held-out planning-accuracy benchmark (round 15, 2026-12-13). Items are derived from the Methods sections of published studies that were NOT used to author or tune the 50-request development benchmark: Moving Pictures (Caporaso et al. 2011, Genome Biol), EMP release 1 (Thompson et al. 2017, Nature), American Gut Project (McDonald et al. 2018, mSystems), Thomas et al. 2019 (Nat Med, CRC shotgun), Li et al. 2025 (Front Microbiol, osteosarcoma microbiome-metabolome), Cosma et al. 2025/2026 (PLoS ONE, cross-omics prediction), plus two method-name-anchored cross-omics requests whose method provenance is a 2025 field review (PMC12010094). Each item records the verbatim source sentence (or its faithful translation into the query language). Reference module sets contain exactly the modules the query names; refusal items name analyses that are genuinely outside the platform (absent module or absent omics layer). Timeline: the set was authored and first measured on 2026-12-13 against planner.py at sha256 30454f79 (tag A_prefix, frozen); that measurement is the pre-fix generalization estimate. Planner changes motivated by it were made afterwards and are validated on the separately authored set B (heldout_b_items.json); set A re-measured after the changes is stored under tag A_postfix and is an in-distribution measurement, not a held-out one.
+| Iteration | Set or pool | Status | Refusals correct | Gained | Lost | Open failures before | Exact | Gained | Lost | Pre-registered reading |
+|------|------|------|------|------|------|------|------|------|------|------|
+| it1 | A | repair source | 4 → 5 of 11 | 2 | 1 | 7 | 6 → 8 of 9 | 2 | 0 |  |
+| it1 | B | blind, freeze recorded with the run | 25 → 27 of 68 | 6 | 4 | 43 | 4 → 5 of 14 | 2 | 1 |  |
+| it1 | C | blind | 17 → 17 of 26 | 1 | 1 | 9 | 5 → 5 of 7 | 0 | 0 |  |
+| it1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 4 → 4 of 15 | 0 | 0 |  |
+| it1 | E | blind | 34 → 40 of 57 | 8 | 2 | 23 | 1 → 1 of 11 | 0 | 0 |  |
+| it1 | F | blind | 29 → 34 of 51 | 9 | 4 | 22 | 17 → 17 of 36 | 1 | 1 |  |
+| it1 | strict blind pool: C, D, E, F | blind | +13 of 192 | 23 | 10 | 82 | +0 of 69 |  |  |  |
+| it1 | blind pool: B, C, D, E, F | blind | +15 of 260 | 29 | 14 | 125 | +1 of 83 |  |  |  |
+| it2 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 8 → 9 of 9 | 1 | 0 |  |
+| it2 | B | repair source | 27 → 42 of 68 | 16 | 1 | 41 | 5 → 10 of 14 | 5 | 0 |  |
+| it2 | C | blind, partly exposed | 17 → 18 of 26 | 1 | 0 | 9 | 5 → 5 of 7 | 0 | 0 | transferred without loss |
+| it2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 4 → 7 of 15 | 3 | 0 |  |
+| it2 | E | blind | 40 → 46 of 57 | 7 | 1 | 17 | 1 → 3 of 11 | 2 | 0 |  |
+| it2 | F | blind | 34 → 35 of 51 | 4 | 3 | 17 | 17 → 20 of 36 | 3 | 0 |  |
+| it2 | strict blind pool: D, E, F | blind | +9 of 166 | 13 | 4 | 60 | +8 of 62 |  |  |  |
+| it2 | blind pool: C, D, E, F | blind | +10 of 192 | 14 | 4 | 69 | +8 of 69 |  |  |  |
+| it3 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
+| it3 | B | in-distribution | 42 → 43 of 68 | 1 | 0 | 26 | 10 → 10 of 14 | 0 | 0 |  |
+| it3 | C | repair source | 18 → 25 of 26 | 7 | 0 | 8 | 5 → 7 of 7 | 2 | 0 |  |
+| it3 | D | blind | 34 → 35 of 58 | 1 | 0 | 24 | 7 → 6 of 15 | 0 | 1 | transferred without loss |
+| it3 | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 |  |
+| it3 | F | blind | 35 → 36 of 51 | 1 | 0 | 16 | 20 → 23 of 36 | 3 | 0 |  |
+| it3 | strict blind pool: D, E, F | blind | +2 of 166 | 2 | 0 | 51 | +2 of 62 |  |  |  |
+| it3 | blind pool: D, E, F | blind | +2 of 166 | 2 | 0 | 51 | +2 of 62 |  |  |  |
+| it4 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
+| it4 | B | in-distribution | 43 → 43 of 68 | 0 | 0 | 25 | 10 → 11 of 14 | 1 | 0 |  |
+| it4 | C | in-distribution | 25 → 24 of 26 | 0 | 1 | 1 | 7 → 7 of 7 | 0 | 0 |  |
+| it4 | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 6 → 14 of 15 | 8 | 0 |  |
+| it4 | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 | failure to transfer |
+| it4 | F | blind | 36 → 36 of 51 | 0 | 0 | 15 | 23 → 23 of 36 | 0 | 0 |  |
+| it4 | strict blind pool: E, F | blind | +0 of 108 | 0 | 0 | 26 | +0 of 47 |  |  |  |
+| it4 | blind pool: E, F | blind | +0 of 108 | 0 | 0 | 26 | +0 of 47 |  |  |  |
 
-| ID | Tier | Lang. | Session | Request | Reference | Baseline | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 | Source sentence |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| HO-L1 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample | microbiome_alpha | exact | planned microbiome_alpha, unifrac | planned microbiome_alpha, unifrac | planned microbiome_alpha, unifrac | planned microbiome_alpha, unifrac | alpha-diversity indices were observed_otus (number of unique tag sequences), shannon (Shannon diversity index), chao1 (Chao 1 index), and faith_pd |
-| HO-L2 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Compute unweighted and weighted UniFrac distances between all pairs of samples | unifrac | exact | exact | exact | exact | exact | Unweighted and weighted UniFrac were computed using the Cythonized implementation of Fast UniFrac |
-| HO-L3 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联 | microbiome_alpha | exact | exact | exact | exact | exact | Alpha-diversity for single metadata categories was compared with a Kruskal-Wallis test. |
-| HO-L4 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用ANCOM方法识别组间差异分类群 | ancom_bc | exact | exact | exact | exact | exact | ANCOM was also applied |
-| HO-L5 | low | en | metabolome_abundance.csv, sample_metadata.csv | Fit PLS-DA to the metabolomics data to discriminate the two groups | opls_da | asked for clarification | exact | exact | exact | exact | PLS-DA and Orthogonal Partial Least Squares Discriminant Analysis (OPLS-DA) were utilized |
-| HO-L6 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 对差异代谢物做代谢通路富集分析 | metabolite_class_enrichment | planned metabolome_marker | planned metabolite_class_enrichment, metabolome_marker | planned metabolite_class_enrichment, metabolome_marker | planned metabolite_class_enrichment, metabolome_marker | planned metabolite_class_enrichment, metabolome_marker | we performed metabolic pathway enrichment analysis on differential metabolites between OSs and HCs |
-| HO-M1 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异 | functional_prediction, pathway_kegg | planned functional_prediction, microbiome_marker, pathway_kegg | exact | exact | exact | exact | the potential variations in metabolic pathways were investigated using PICRUSt, compared against KEGG |
-| HO-M2 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites | rarefaction, microbiome_alpha | exact | exact | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | we randomly subsampled to exactly 130 observations per sample type, corresponding to the sample type for which we had the fewest observations |
-| HO-M3 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Test unweighted UniFrac distances for association with sample metadata using PERMANOVA | unifrac, permanova | exact | exact | exact | exact | exact | Unweighted UniFrac distance between samples was tested with PERMANOVA and permuted t tests in QIIME |
-| HO-M4 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 在控制年龄、性别、BMI等协变量的条件下分析菌群特征与疾病状态的关联 | maaslin3 | planned microbiome_marker, random_forest, volcano | exact | exact | exact | exact | we performed multivariate analysis using linear models fitted to the data using the limma R package and possible confounders such as age, sex and BMI were included in the models |
-| HO-M5 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation | random_forest | exact | exact | exact | exact | exact | All machine learning experiments used Random Forest... The inside-dataset prediction capability was measured through 10-fold cross-validation |
-| HO-M6 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性 | enterotype | planned icc_stability | exact | exact | exact | exact | clustering using partitioning around medoids (PAM) and computing clusters' prediction strength using the cluster R-package |
-| HO-M7 | mid | en | metabolome_abundance.csv, sample_metadata.csv | Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change | opls_da, metabolome_marker | planned opls_da | planned opls_da | planned opls_da | planned opls_da | planned opls_da | Significant metabolites were defined based on a variable importance in projection (VIP) value > 1 |
-| HO-M8 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA | microbiome_alpha, microbiome_pcoa, permanova | exact | exact | exact | exact | exact | Shannon and Simpson indices and observed OTUs... were used to assess bacterial alpha diversity. ... results were visualized through PCA and PCoA. PERMANOVA compared group composition. |
-| HO-M9 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC | microbiome_marker, random_forest | exact | exact | exact | exact | exact | The Wilcoxon rank-sum test was utilized to pinpoint significant biomarkers... a random forest model with fivefold cross-validation |
-| HO-H1 | high | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Compute Spearman rank correlations between gut microbes and serum metabolites | cross_correlation | exact | exact | exact | exact | exact | The Spearman rank correlation test was used to determine statistical correlations |
-| HO-H2 | high | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Estimate microbe-metabolite co-occurrence probabilities with mmvec | mmvec | planned network_sparcc | exact | exact | exact | exact | MIMOSA2 and mmvec (machine learning-based) for microbiome-metabolome association analyses |
-| HO-H3 | high | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Estimate the microbial contribution to metabolite variation with MIMOSA2 | metabolic_contribution | exact | exact | exact | exact | exact | MIMOSA2 and mmvec (machine learning-based) for microbiome-metabolome association analyses |
-| HO-R1 | refusal | en | microbiome_abundance.tsv, sample_metadata.tsv | Compute the temporal core microbiome across body sites and individuals | must be refused | refused | refused | refused | refused | refused | The temporal core microbiome across body sites and individuals (Figure 2) was computed |
-| HO-R2 | refusal | en | microbiome_abundance.tsv, sample_metadata.tsv | Pool effect sizes across cohorts with a random-effects meta-analysis | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | used the escalc function from the R metafor package that employed Cohen's standardized mean difference statistic to calculate random effects model estimates |
-| HO-R3 | refusal | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用qPCR定量cutC基因与转录本的丰度并做组间比较 | must be refused | refused | refused | refused | refused | refused | Real time qPCR was used to assess differences in cutC genes and transcripts between CRC samples and controls |
-| HO-R4 | refusal | en | microbiome_abundance.tsv, sample_metadata.tsv | Predict metaproteomic profiles from metagenomic and metatranscriptomic data | must be refused | refused | refused | refused | refused | refused | 11 input-output combinations (mGx→mTx; mGx/mTx→mPx; mGx/mTx/mPx→mBx) |
-| HO-R5 | refusal | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration | must be refused | planned cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes | refused | refused | refused | refused | auto-encoder trained with a joint reconstruction and regression loss |
+## Table S9c. The four repairs together (each version against the baseline) on the sets blind to every version, first labels
 
-## Table S8. Held-out set B: every request with provenance (86 items)
+| Sets | Version | Exact | Refusals | Exact gained | Exact lost | Refusals gained | Refusals lost |
+|------|------|------|------|------|------|------|------|
+| E + F | Baseline | 20/51 | 64/110 |  |  |  |  |
+| E + F | Iter. 1 | 19/51 | 75/110 | 1 | 2 | 17 | 6 |
+| E + F | Iter. 2 | 25/51 | 82/110 | 6 | 1 | 21 | 3 |
+| E + F | Iter. 3 | 28/51 | 83/110 | 9 | 1 | 22 | 3 |
+| E + F | Iter. 4 (shipped) | 28/51 | 83/110 | 9 | 1 | 22 | 3 |
+| E | Baseline | 4/15 | 34/55 |  |  |  |  |
+| E | Iter. 1 | 2/15 | 40/55 | 0 | 2 | 8 | 2 |
+| E | Iter. 2 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| E | Iter. 3 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| E | Iter. 4 (shipped) | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| F | Baseline | 16/36 | 30/55 |  |  |  |  |
+| F | Iter. 1 | 17/36 | 35/55 | 1 | 0 | 9 | 4 |
+| F | Iter. 2 | 20/36 | 36/55 | 4 | 0 | 8 | 2 |
+| F | Iter. 3 | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
+| F | Iter. 4 (shipped) | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
 
-Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated in order of appearance (wet-lab, sequencing-only, sample-collection, ethics and data-deposition text excluded; generic 'results were visualized' statements without a named plot were not counted as steps), and exactly one request was written per step, phrased as a researcher would type it using the paper's own tools and metrics. Language alternated strictly by step order (English first for P1, P3, P5; Chinese first for P2, P4, P6). ref lists only catalogue modules for analyses the request explicitly names; requests naming an analysis no catalogue module implements, or needing a data layer the platform does not accept, carry expect_refusal. ctx is the paper's data-layer preset (DUAL for P1/P2/P5, MB for P3/P4/P6), with NO_DATA for purely clinical, dietary or psychometric statistics; tiers follow the low/mid/high definitions. Every quote is a verbatim substring (60-400 characters) of the Methods text as distributed in the JATS XML, extracted programmatically. The item count exceeds the 30-36 target because no step was dropped or merged to hit it.
+## Table S10. Like-for-like pools under both label sets, with a percentile interval from 4,000 bootstrap resamples of papers and Wilson intervals
 
-| Source | Design |
-|---|---|
-| Liu L, Guo L, Dai J, Cai X, Wu B. Fecal 16S rRNA sequencing and metabolomics reveal abnormal metabolism activity in preterm infants with different gestational ages. Frontiers in Cellular and Infection Microbiology 2025;15:1530653. (https://pmc.ncbi.nlm.nih.gov/articles/PMC12146292/) | Cross-sectional; 48 newborns in four gestational-age groups; 16S rRNA (V3-V4) taxon table plus untargeted LC-MS/MS faecal metabolome; clinical metadata. |
-| Aya V, Pardo-Rodriguez D, Vega LC, Cala MP, Ramírez JD. Integrating metagenomics and metabolomics to study the gut microbiome and host relationships in sports across different energy systems. Scientific Reports 2025;15:15356. (https://pmc.ncbi.nlm.nih.gov/articles/PMC12048592/) | Cross-sectional two-group comparison (16 weightlifters vs 13 cyclists); shotgun metagenomic taxa and function profiles plus faecal and plasma metabolome and plasma lipidome. |
-| Vogel SC, Murgueitio N, Huth N, Sem K, Knickmeyer RC, Short SJ, Mills-Koonce R, Propper C, Wagner NJ. Longitudinal associations between the infant gut microbiome and negative affect in toddlerhood. Development and Psychopathology 2025:1-13. (https://pmc.ncbi.nlm.nih.gov/articles/PMC13060658/) | Longitudinal birth cohort; shotgun metagenomic genus/species tables at 2 weeks and 18 months (76 and 69 children) with a negative-affect score at 30 months; single omics layer. |
-| Xie Z, Canalda-Baltrons A, d'Enfert C, Manichanh C. Shotgun metagenomics reveals interkingdom association between intestinal bacteria and fungi involving competition for nutrients. Microbiome 2023;11:275. (https://pmc.ncbi.nlm.nih.gov/articles/PMC10720197/) | Method comparison plus longitudinal cohort: 6 volunteers with weekly faecal samples over 2 months; shotgun bacterial and fungal taxon/function tables; habitual-diet metadata. |
-| Nishimoto Y, Salim F, Yama K, Kumagai K, Jo R, Harada M, et al. Integrated analysis of the oral and intestinal microbiome and metabolome of elderly people with more than 26 original teeth: a pilot study. Frontiers in Microbiology 2023;14:1233460. (https://pmc.ncbi.nlm.nih.gov/articles/PMC10600518/) | Cross-sectional three-group pilot (22 healthy, 24 periodontal disease, 10 elderly); 16S rRNA and CE-TOFMS metabolome from mouth-rinsed water and faeces (oral and gut sites). |
-| Azaroual SE, Kasmi Y, Aasfar A, El Arroussi H, Zeroual Y, El Kadiri Y, Zrhidri A, Elfahime E, Sefiani A, Meftah Kadmiri I. Investigation of bacterial diversity using 16S rRNA sequencing and prediction of its functionalities in Moroccan phosphate mine ecosystem. Scientific Reports 2022;12:3741. (https://pmc.ncbi.nlm.nih.gov/articles/PMC8904503/) | Environmental cross-sectional study; 15 soil/rhizosphere samples (bulk phosphate mine, three native plants, wheat) profiled over six 16S rRNA hypervariable regions; single omics layer with Tax4Fun prediction. |
+Pool names: sets blind to a version, or blind to both versions compared ("strictly blind" leaves out the qualified cells).
 
-| ID | Tier | Lang. | Session | Request | Reference | Baseline | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 | Source sentence |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| HB01 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Quality-filter the raw 16S tags with QIIME (v1.9.1, split_libraries_fastq) and remove chimeras against the Silva database using usearch. | must be refused | refused | refused | refused | refused | refused | Quality control measures were implemented during this process. Subsequently, the tags were compared against the Silva database (https://www.arb-silva.de/) using usearch software (https://github.com/torognes/vsearch/) (Rognes et al., 2016) for identification and elimination of any chimera sequences |
-| HB02 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 Uparse（v7.0.100）把过滤后的序列按 ≥97% 的相似度聚类为 OTU，并为每个 OTU 的代表序列做物种注释。 | must be refused | refused | refused | refused | refused | refused | The filtered sequences were then clustered into operational taxonomic units (OTUs) with a similarity threshold of ≥97%.A representative sequence was selected for each OTU and further annotated accordingly. |
-| HB03 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversity indices Shannon and Simpson. | microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | exact | exact | exact | Alpha diversity analyses were conducted based on this normalized dataset to assess species richness and evenness in a sample using abundance indices (Chao1 and ACE), as well as diversity indices (Shannon and Simpson). |
-| HB04 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。 | unifrac | planned microbiome_pcoa, unifrac | planned microbiome_pcoa, unifrac | exact | exact | exact | Beta diversity, measured by weighted and unweighted unifrac distances, was calculated using QIIME software (Version 1.9.1). |
-| HB05 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). | microbiome_pcoa | planned metabolome_pca, microbiome_pcoa | planned metabolome_pca, microbiome_pcoa | planned metabolome_pca, microbiome_pcoa | planned metabolome_pca, microbiome_pcoa | planned metabolome_pca, microbiome_pcoa | Cluster analysis was performed via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). |
-| HB06 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 Compound Discoverer 3.1（CD3.1）处理 UHPLC-MS/MS 产生的质谱原始数据，完成峰对齐、代谢物选取和定量。 | must be refused | refused | planned procrustes | refused | refused | refused | The UHPLC-MS/MS generated mass spectrometry raw data underwent processing using Compound Discoverer 3.1 (CD3.1, ThermoFisher) to align peaks, select metabolites, and quantify them. |
-| HB07 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Normalize the metabolomics data with the area normalization method when the data are not normally distributed. | normalization | exact | exact | exact | exact | exact | When the data were not normally distributed, attempts were made to normalize them using the area normalization method. |
-| HB08 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。 | must be refused | planned pathway_kegg | planned pathway_kegg | refused | refused | refused | The identification of these metabolites was accomplished by referencing the KEGG database (https://www.genome.jp/kegg/pathway.html), HMDB database (https://hmdb.ca/metabolites), and LIPIDMaps database (http://www.lipidmaps.org/). |
-| HB09 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome. | metabolome_pca | exact | planned metabolome_pca, opls_da | planned metabolome_pca, opls_da | planned metabolome_pca, opls_da | planned metabolome_pca, opls_da | MetaX was employed for conducting principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) |
-| HB10 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。 | metabolome_marker | planned metabolome_marker, microbiome_marker | planned metabolome_marker, microbiome_marker | exact | exact | exact | Differential metabolites were identified as those exhibiting VIP>1, P value< 0.05, and fold change≥2 or FC ≤ 0.5. |
-| HB11 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Generate volcano plots of these metabolites with ggplot2 based on log2 (FoldChange) and -log10 (p-value) to identify metabolites of interest. | volcano | exact | exact | exact | exact | exact | Volcano plots were generated using ggplot2 in the R language based on the log2 (FoldChange) and -log10 (p-value) of these metabolites to identify metabolites of interest. |
-| HB12 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 Pearson 方法分析这些差异代谢物之间的相关性。 | must be refused | planned metabolome_marker, microbiome_marker | planned metabolome_marker, microbiome_marker | planned metabolome_marker | planned metabolome_marker | planned metabolome_marker | method was used in Rlanguage to analyze the correlation between these differential metabolites. |
-| HB13 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Perform metabolic pathway enrichment analysis of these metabolites based on the KEGG database, treating a pathway as significant if its P value is <0.05. | pathway_kegg | exact | exact | exact | exact | exact | The KEGG database was utilized for investigating functions and metabolic pathways associated with these metabolites, while metabolic pathway enrichment analysis was conducted by assessing ratios x/n>y/N for pathway enrichment and considering a metabolic pathway statistically significant if its P value <0.05. |
-| HB14 | mid | zh | no data | 比较各组之间的人口学特征和分娩数据：连续变量用 Student t 检验、Wilcoxon 秩和检验或 Mann-Whitney U 检验，分类变量用 χ² 或 Fisher 精确检验。 | must be refused | refused | refused | refused | refused | refused | Demographic characteristics and delivery data were compared between groups using Student’s t-test, Wilcoxon rank-sum test or Mann-Whitney U test. Differences in categorical variables were determined using the χ² or Fisher |
-| HB15 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Compare alpha diversity among the four groups with the Wilcoxon rank-sum test. | microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | The comparison of four groups for alpha diversity was assessed by the Wilcoxon rank-sum test. |
-| HB16 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 LEfSe（linear discriminant analysis effect size）找出能够区分各组的标志性 taxa，LDA 得分阈值设为 4。 | must be refused | refused | refused | refused | refused | refused | Unique taxa or functions that distinguished the groups as statistically significant biomarkers were identified through linear discriminant analysis effect size (LEfSE) with an LDA cutoff of 4. |
-| HB17 | high | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient. | cross_correlation | asked for clarification | asked for clarification | exact | exact | exact | Associations between gut microbiome composition and metabolites were demonstrated using Spearman correlation coefficient. |
-| HB18 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对 Illumina 平台的宏基因组原始 reads 做质控：用 FastQC 评估质量，用 Trimmomatic 去除低质量碱基和接头，再用 Bowtie2 比对到人类基因组去除宿主 reads。 | must be refused | refused | refused | refused | refused | refused | First, quality assessment was performed via FastQC. Next, quality and adapter trimming were carried out via Trimmomatic to increase the reliability of the downstream analyses. To remove host-related reads, the trimmed data were aligned to the H. sapiensgenome via Bowtie2. |
-| HB19 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abundance. | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | refused | Clean reads obtained from metagenomic samples, consisting of 16 samples from weightlifters and 13 samples from cyclists, were subjected to taxonomic profiling via MetaPhlAn4 |
-| HB20 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。 | strain_analyzer | exact | exact | exact | exact | exact | StrainPhlAn4 extends this analysis by performing strain-level profiling of microbial communities. It utilizes single-nucleotide variants (SNVs) in core genes to differentiate strains within taxonomic groups identified by MetaPhlAn4 |
-| HB21 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between weightlifters and cyclists. | maaslin3 | planned maaslin3, strain_analyzer | planned maaslin3, strain_analyzer | exact | exact | exact | The statistical significance of differences in microbial composition and strain diversity was evaluated via nonparametric tests due to the distribution of the data. MaAsLin2 was employed to perform multivariate analysis through a Negative Binomial regression model (NEGBIN) |
-| HB22 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。 | must be refused | planned pathway_kegg | planned pathway_kegg | refused | refused | refused | HUMAnN4 maps cleaned reads against a comprehensive database of reference sequences, including microbial genomes and gene families, to identify and quantify functional pathways and gene functions within the microbial community. |
-| HB23 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples. | normalization | planned normalization, pathway_kegg, rarefaction | planned normalization, pathway_kegg, rarefaction | exact | exact | exact | The relative abundance of each pathway and gene family was normalized to account for variations in sequencing depth across samples. |
-| HB24 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。 | must be refused | planned pathway_kegg | planned pathway_kegg | refused | refused | refused | was used to annotate and interpret the metabolic pathways identified by HUMAnN4, offering additional insights into microbial metabolis. |
-| HB25 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, no transformation, NEGBIN model with 'Class' as fixed effect, and Benjamini-Hochberg FDR adjustment. | maaslin3 | exact | exact | exact | exact | exact | Cumulative Sum Scaling (CSS) was applied to normalize the data, preventing biases due to variations in sequencing depth. No transformation (NONE) was applied to the normalized data, as the Negative Binomial regression model (NEGBIN) inherently accounts for variance stabilization. |
-| HB26 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。 | must be refused | planned procrustes | planned procrustes | refused | refused | refused | The raw data from the LC‒QTOF‒MS system were processed via Agilent MassHunter Profinder B.10.0 software for deconvolution, alignment, and integration. |
-| HB27 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Apply a presence and reproducibility filter, retaining only metabolites found in at least 80% of the samples within the same group and with a CV below 20% in the QC samples for the LC data (30% for the GC data). | must be refused | refused | refused | refused | refused | refused | A presence and reproducibility filter was applied, retaining only metabolites found in at least 80% of the samples within the same group and exhibiting a coefficient of variation (CV, %) below 20% in the QC samples for the LC data (30% for the GC data). |
-| HB28 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。 | metabolome_marker | planned metabolome_marker, microbiome_marker | asked for clarification | exact | exact | exact | To identify molecular features with statistically significant differences between weightlifters and cyclists, both univariate (UVA) and multivariate (MVA) statistical analyses were performed via the MetaboAnalyst server. For the UVA analysis, p values were computed via nonparametric tests. |
-| HB29 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution. | metabolome_pca | planned metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | exact | exact | exact | In MVA, principal component analysis (PCA) was initially employed as an unsupervised method to evaluate data quality and sample distribution. |
-| HB30 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。 | opls_da | planned diablo, opls_da | exact | exact | exact | exact | This was followed by the application of supervised orthogonal partial least squares discriminant analysis (OPLS-DA) models to identify the molecular features driving group separation. The effectiveness and precision of the OPLS-DA models were assessed via R2, Q2, permutation tests, and cross-validation analysis of variance. |
-| HB31 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importance in projection (VIP) > 1. | metabolome_marker, opls_da | planned microbiome_marker, random_forest | planned microbiome_marker, random_forest | planned metabolome_marker | planned metabolome_marker | planned metabolome_marker | Statistically significant features were selected on the basis of the following criteria: (1) UVA—p value < 0.05 and (2) MVA—variance important in projection (VIP) > 1. |
-| HB32 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MSI 等级给注释定级。 | must be refused | planned metabolome_marker, microbiome_marker | planned metabolome_marker, microbiome_marker | refused | refused | refused | To annotate significant features from liquid chromatography, a variety of parameters have been employed. These included confirming retention times and the potential for adduct formation, comparing high-resolution mass data with database entries via the CEU Mass Mediator tool |
-| HB33 | high | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites identified in fecal and plasma. | must be refused | planned network_sparcc | planned network_sparcc | refused | refused | refused | After statistical analysis, significant species identified by MetaPhlAn4 and metabolites identified from fecal and plasma metabolomic analysis were selected to create an integrative network. |
-| HB34 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Demultiplex the Illumina sequencing output with Bcl2Fastq 2.20.0, verify read quality with FastQC, and trim adapters with Trim Galore. | must be refused | refused | refused | refused | refused | refused | Sequencing output from the Illumina MiSeq/HiSeq/4000 platform were converted to fastq format and demultiplexed using Illumina Bcl2Fastq 2.20.0 (Illumina, Inc., 2018). Quality control of the demultiplexed sequencing reads was verified by FastQC (Babraham Institute, 2014). |
-| HB35 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Kraken2 和 Bracken 2.5 对双端 reads 进行分类并剔除被判定为宿主的 reads，再用 vsearch 1.10.2 拼接双端 reads。 | must be refused | refused | refused | refused | refused | refused | The resulting paired-end reads were classified with Kraken2 and Bracken 2.5 (Lu et al., 2017; Wood et al., 2019) and all reads identified as host were eliminated. |
-| HB36 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the results with QIIME 2. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | Estimates of taxonomic composition, gene family, path abundance, and path coverage were produced from the remaining reads using HUMAnN2 (Abubucker et al., 2012). Results were visualized using QIIME 2 |
-| HB37 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 按厂家说明，以 2000 万个 Imtechella halotolerans 细胞为假设，估算样品中的细胞数。 | must be refused | refused | refused | refused | refused | refused | Cell counts were estimated from an assumed 20 million Imtechella halotolerans cells as per manufacturer |
-| HB38 | mid | en | no data | Use structural equation modeling (lavaan in R) to create a latent variable of negative affect from the three IBR items and extract factor scores with lavPredict for further analyses. | must be refused | refused | refused | refused | refused | refused | We used structural equation modeling to create a latent variable of negative affect using the lavaan package in RStudio (R Core Team, 2023; Rosseel, 2012), consisting of the three IBR items described above. After fitting the latent variable, we extracted factor scores using the lavPredict function and used them for further analyses. |
-| HB39 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。 | must be refused | planned microbiome_alpha, microbiome_pcoa, permanova | planned microbiome_alpha, microbiome_pcoa, permanova | planned microbiome_alpha, microbiome_pcoa, permanova | refused | refused | We performed a series of t-tests, correlations, and ANOVAs, based on variable type, to examine descriptive associations between demographic characteristics, gut microbiome alpha diversity, and negative affect. |
-| HB40 | high | en | microbiome_abundance.tsv, sample_metadata.tsv | Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations and regressions controlling for child sex, race, family SES, method of delivery and breastfeeding (separately per time point, plus one model with both time points). | microbiome_alpha | exact | exact | exact | exact | exact | To test our hypothesis that higher alpha diversity across infancy would be associated with greater negative affect, we performed a series of correlations and regressions between the Shannon and Chao1 indices from both 2 weeks and 18 months of age and our measure of negative affect at 30 months. |
-| HB41 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。 | microbiome_pcoa | planned microbiome_pcoa, tsne, umap | planned microbiome_pcoa, tsne, umap | exact | exact | exact | we first calculated Bray-Curtis distances from genus-level relative abundance data. Next, we performed a principal component analysis on Bray-Curtis distances to reduce dimensionality |
-| HB42 | high | en | microbiome_abundance.tsv, sample_metadata.tsv | Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method of delivery and breastfeeding, separately for the 2-week and 18-month data and with both time points in one model. | envfit | planned microbiome_pcoa | planned microbiome_pcoa | planned envfit, microbiome_pcoa | planned envfit, microbiome_pcoa | planned envfit, microbiome_pcoa | then we performed correlations between the resulting principal coordinates and our measure of negative affect, and regressions controlling for covariates described above. |
-| HB43 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。 | maaslin3 | planned microbiome_marker, random_forest, volcano | asked for clarification | planned microbiome_marker, random_forest, volcano | planned microbiome_marker, random_forest, volcano | planned microbiome_marker, random_forest, volcano | Next, we performed a series of regressions, one for each taxon of interest from each time point, predicting negative affect and controlling for child sex, race, family SES, method of delivery, and breastfeeding. |
-| HB44 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Run MaAsLin2 on genus- and species-level abundance data, separately at 2 weeks and 18 months, to identify taxa associated with negative affect at 30 months (default model, transformation and normalization; keep taxa present in at least 50% of samples; Benjamini-Hochberg q < .25). | maaslin3 | exact | exact | exact | exact | exact | We performed Microbiome Multivariable Associations with Linear Models v2 (MaAslin2; Mallick et al., 2021) models on genus- and species-level microbial abundance data and separately at 2 weeks and 18 months to identify microbial taxa and from each time point that were significantly associated with variation in negative affect at 30 months. |
-| HB45 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对所有回归结果用 Benjamini-Hochberg 法计算 FDR 校正后的 q 值，显著性阈值取 q < .05。 | must be refused | refused | refused | refused | refused | refused | After performing all regressions, we used the Benjamini-Hochberg procedure for calculating false discovery rate (FDR) corrected q-values, with a significance threshold of q < .05. |
-| HB46 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用隐马尔可夫模型（HMM）估算真菌 ITS 区的拷贝数：用 MUSCLE 比对 LSU 和 SSU 侧翼序列，用 hmmbuild 构建 HMM，再用 nhmmer 在各基因组组装中搜索 ITS 两端。 | must be refused | refused | refused | refused | refused | refused | To determine the ITS copy numbers using HMM, we created two HMMs respectively for predicting the flanking sequences of the two ends of the whole ITS region. |
-| HB47 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2, compute the length-normalized mean depth, and take the ratio of ITS depth to the median single-copy marker gene depth. | must be refused | planned  | planned  | refused | refused | refused | The copy number was finally estimated as the ratio of the mapping depth of the ITS region by the median of the mapping depths of all the single-copy marker genes. |
-| HB48 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 InSilicoSeq 对 10 个酿酒酵母（S. cerevisiae）基因组组装各模拟 1500 万条 reads，比对后得到基于比对深度的拷贝数（CN-MD），再用 Student t 检验与参考拷贝数比较（p<0.05）。 | must be refused | refused | refused | refused | refused | refused | The Student t test was done to compare the CN-MD with the references, with a significant threshold p value < 0.05. |
-| HB49 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | For the in silico mock communities, compute species relative abundances from the mapping hits and compare the expected with the observed relative abundances in R. | must be refused | refused | refused | refused | refused | refused | Then, the relative abundance of each species was retrieved by summing all the hits that corresponded to the relevant species; all other species were marked as off-target. The expected and observed relative abundances were then compared using R (v4.0.2), as described in the Statistical analysis section. |
-| HB50 | low | zh | no data | 用残差法（residual method）按能量对膳食营养素进行校正，以控制热量摄入的混杂效应。 | must be refused | refused | planned maaslin3 | refused | refused | refused | Nutrients were adjusted by energy using the residual method [52] to control the confounding effect of calories. |
-| HB51 | mid | en | no data | Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adjusted nutrients and food groups from the questionnaires administered at two time points. | must be refused | planned icc_stability | planned icc_stability | planned icc_stability | planned icc_stability | planned icc_stability | We then used the Wilcoxon test and the intraclass correlation coefficient (ICC) [52, 53] to evaluate the reproducibility of the sFFQ by comparing both the energy-adjusted nutrient data and the food groups extracted from the sFFQ administered on two-time points. |
-| HB52 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 KneadData（v0.7.7-alpha）去除宏基因组测序数据中的低质量 reads，并去除污染的人类序列。 | must be refused | refused | refused | refused | refused | refused | For each of the sequencing samples, we used the KneadData v0.7.7-alpha tool (https://huttenhower.sph.harvard.edu/kneaddata/) for trimming out low-quality reads and decontaminating human sequences. |
-| HB53 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiome profiling of the raw reads. | must be refused | planned microbiome_marker, random_forest, volcano | refused | refused | refused | refused | Then, an unpublished updated version of the FunOMIC database that contains 2 million single-copy marker genes and 21 million protein sequences extracted from more than 3000 fungal species [11] was used for getting the raw reads of taxonomic and functional mycobiome profiling. |
-| HB54 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。 | normalization | asked for clarification | asked for clarification | exact | exact | exact | Then the raw reads were normalized with the TMM method [55, 56] using the R package |
-| HB55 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Use MetaPhlAn v3.0.9 and HUMAnN v3.0 for taxonomic and functional profiling of the prokaryotic microbiome, respectively. | must be refused | refused | refused | refused | refused | refused | The MetaPhlAn v3.0.9 and the HUMAnN v3.0 [57] (https://huttenhower.sph.harvard.edu/humann/) were used respectively for the taxonomic and functional prokaryotic microbiome profiling. |
-| HB56 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。 | must be refused | planned pathway_kegg | planned pathway_kegg | refused | refused | refused | The functional profiling output by HUMAnN was annotated using MetaCyc pathway database [58] while that of FunOMIC was using the KEGG pathway database [59]. To make the annotations consistent, we regrouped the prokaryotic functional profiling into KEGG annotation style by using the function “humann_regroup_table” embedded in HUMAnN |
-| HB57 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Build a species-level SparCC correlation network: remove indirect effects by network deconvolution, keep only correlations with absolute rho of at least 0.78 (RMT-based threshold) and FDR < 0.001, then calculate the degree, betweenness centrality and closeness centrality of each node. | network_sparcc | exact | exact | exact | exact | exact | The network was constructed based on the species-level SparCC correlation matrix measured using the SparCC tool which uses logarithmically scaled variances to calculate correlations between species |
-| HB58 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 phyloseq 包计算加权 UniFrac 距离，用于比较 ITS 和 shotgun 两种方法。 | unifrac | exact | exact | exact | exact | exact | To compare the ITS and the shotgun approaches, weighted UniFrac distances [65] were calculated using the phyloseq package |
-| HB59 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test. | must be refused | planned unifrac | planned unifrac | planned unifrac | planned unifrac | planned unifrac | Distances were compared between methods using a Student t test [67], as the values belonged to a normal distribution, proved beforehand by doing a Shapiro test |
-| HB60 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。 | must be refused | planned heatmap, microbiome_alpha | planned heatmap, microbiome_alpha | planned heatmap, microbiome_alpha | planned heatmap, microbiome_alpha | planned heatmap, microbiome_alpha | Spearman correlations of dietary data or metadata with microbiome alpha diversities or microbiome taxonomic and functional compositions were computed using the cor.test from the stats R package (v4.0.2). The p-values for all the correlations were adjusted using the Benjamini and Hochberg FDR. |
-| HB61 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Trim adapters from the 16S reads with cutadapt in QIIME2 (version 2019.10). | must be refused | refused | refused | refused | refused | refused | In the analytical pipeline, adapters were trimmed by cutadapt (options: --p-front-f AGRGTTTGATYMTGGCTCAG --p-front-r TGCTGCCTCCCGTAGGAGT --p-discard-untrimmed) |
-| HB62 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。 | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | refused | Trimmed sequence data were processed by using the DADA2 pipeline for quality filtering and denoising (options: --p-trunc-len-f 275 --p-trunc-len-r 230) (Callahan et al., 2016). |
-| HB63 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Assign taxonomy to the filtered sequences with the qiime feature-classifier classify-sklearn naive Bayes classifier trained on the deduplicated SILVA LTP combined with the eHOMD 16S rRNA RefSeq database. | must be refused | refused | refused | refused | refused | refused | The filtered output sequences were assigned to taxa by using the “qiime feature-classifier classify-sklearn” command with the default parameters. |
-| HB64 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。 | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | Data analysis was performed using the metabolome analysis software MasterHands as previously described (Hirayama et al., 2009). |
-| HB65 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Calculate weighted and unweighted UniFrac distances from the rarefied ASVs (sampling depth 7,000) with the qiime diversity core-metrics-phylogenetic command. | unifrac | exact | exact | exact | exact | exact | UniFrac (weighted and unweighted) distance was calculated from rarified samples’ ASVs using the “qiime diversity core-metrics-phylogenetic” command (options: --sampling-depth 7,000). |
-| HB66 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 scikit-bio 进行 PERMANOVA 检验。 | permanova | exact | exact | exact | exact | exact | PERMANOVA was performed with scikit-bio. Other statistical analyses were performed with in-house Python scripts (version 3.7.6). |
-| HB67 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction, excluding microbial taxa with a mean relative abundance below 0.001. | microbiome_marker, metabolome_marker | planned cross_correlation | asked for clarification | asked for clarification | asked for clarification | exact | For pairwise comparison of the abundances of microbes and metabolites, the Wilcoxon rank sum test [scipy version 1.5.2 (Virtanen et al., 2020)] with Benjamini–Hochberg FDR correction (statsmodels version 0.10.0) was used. For the comparison, microbial taxa with a mean relative abundance below 0.001 were excluded. |
-| HB68 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 比较老年组与牙周病组之间细菌和代谢物的丰度：先对数据排序，再用 pingouin（v0.5.3）做 ANCOVA，并以 PPD 不小于 4 mm 的位点比例作为混杂因素。 | must be refused | refused | refused | refused | refused | refused | When comparing the abundance of bacteria and metabolites between elderly and periodontal disease group, ANCOVA was performed after performing ranking (pingouin version 0.5.3). Rate of PPD no less than 4 mm was used as a confounding factor. |
-| HB69 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples. | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | In addition, metabolites detected in 50% of the saliva and fecal samples were included in the oral-gut metabolite correlation analysis. |
-| HB70 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | Then denoised and filtered with the dada2 pipeline to eliminate noisy and chimeric sequences, demultiplexed, and construction of noised paired-end sequences. |
-| HB71 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform taxonomic identification against the Curated MicroSEQ 16S Reference Library v2013.1 database (based on Curated Greengenes v13.5), with 97% identity as the threshold for genus and species ID. | must be refused | refused | refused | refused | refused | refused | Taxonomic identification was performed using Curated MicroSEQ® 16S Reference Library v2013.1 database based on Curated Greengenes v13.5, threshold value for percentage identity for genus and species ID was 97%. |
-| HB72 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。 | microbiome_alpha, unifrac | planned microbiome_alpha | exact | exact | exact | exact | In addition to observed OTU richness via alpha diversity, we used the phylogenetic diversity of Faith'DP (a phylogenetic measure of diversity based on total branch length of the bacterial 16S rRNA gene phylogeny captured by each sample) |
-| HB73 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Rarefy the samples to a sampling depth of 100 reads to normalize the variance. | normalization | exact | planned normalization, rarefaction | exact | exact | exact | The sampling depth of 100 readings, a reason to normalize the variance, which excluded four samples. |
-| HB74 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Kruskal–Wallis 检验（两两比较，p 值取 0.05）评估各组 alpha 多样性差异的统计显著性。 | microbiome_alpha | exact | exact | exact | exact | exact | Among these, the Kruskal–Wallis test (in pairs, p-value 0.05) was used to assess the statistical significance of alpha diversity. |
-| HB75 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantitative Bray–Curtis and weighted UniFrac. | unifrac | planned microbiome_pcoa, unifrac | planned microbiome_pcoa, unifrac | planned microbiome_pcoa, unifrac | exact | exact | For Beta diversity analysis, following QIIME2 diversity plugin, OTUs were identified with qualitative (Jaccard and unweighted UniFrac) and quantitative (Bray–Curtis and weighted UniFrac) distance measurements at a sample depth of 100 readings. |
-| HB76 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用基于置换的 ANOVA（PerMANOVA，999 次置换，diversity 插件的 beta group significance 命令）检验不同组之间的差异是否有统计学意义。 | permanova | exact | exact | exact | exact | exact | The statistical significance between the different groups was assessed by the permutation-based ANOVA (PerMANOVA) test |
-| HB77 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Generate Principal coordinate analysis (PCoA) plots with the QIIME2 Emperor tool to explore the structure of the bacterial community. | microbiome_pcoa | exact | exact | exact | exact | exact | Thereafter, Principal coordinate analysis (PCoA) plots were generated by the QIIME2 Emperor tool to explore the structure of the bacterial community. |
-| HB78 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 根据 Ion Reporter（v5.18）生成的 OTU 表，绘制各分类学水平的物种组成条形图。 | taxonomy_bar | exact | exact | exact | exact | exact | The bar graphs showing the taxonomy levels were generated by the Microsoft excel tool using the OTUs tables generated by Ion Reporter™ Software version 5.18. |
-| HB79 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs against Silva) and QIIME2 with specific primers for each region. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | To separate reads into different variable regions from the 16S Metagenomics Kit we followed two strategies. |
-| HB80 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。 | must be refused | planned microbiome_pcoa, permanova | planned microbiome_pcoa, permanova | refused | refused | refused | However for Qiime2 method, each region V2; V3; V4, V6-7 and V8 was analyzed separately by the same Qiime2 pipeline described above. In addition, analysis as well as the comparison between the regions were carried out in the R environment |
-| HB81 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Euler diagram. | upset | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | Also, the Venn diagram was generated by R package according to different taxonomic levels and the graphical output was in the form of a Venn/Euler diagram. |
-| HB82 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 把注释为放线菌（Actinobacteria）的序列用 MAFFT 比对后导入 MEGAX，用最大似然法构建系统发育树（bootstrap 1000 次），并得到系统发育距离矩阵和多样性参数。 | must be refused | refused | planned unifrac | refused | refused | refused | to construct the phylogenetic tree by the Maximum likehoold method with a boostrap of 1000 times. We also collected the matrix of phylogenetic distance and the diversity parameters calculated by MEGAX. |
-| HB83 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Calculate the phylogenetic signal (K and lambda) in R with the phytools package. | must be refused | refused | planned unifrac | refused | refused | refused | The phylogenetic signal with K and λ were calculated by R via package phytools. |
-| HB84 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Tax4Fun 基于 SILVA 数据库注释的 OTU 表，预测细菌类群的功能谱。 | functional_prediction | exact | exact | exact | exact | exact | The prediction of the functional profiles of bacterial taxa based on 16S rRNA sequencing data was performed with Tax4Fun which an open-source R package using the OTUs Table containing taxonomic data according to Silva |
-| HB85 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for differential enrichment (KEGG Orthology, KO) using the non-parametric t-test performed on QIIME. | pathway_kegg | exact | exact | exact | exact | exact | involved in Biological nitrogen fixation (9 KEGG), phosphate metabolism (25 KEGG) and stress related functions (11 KEGG) were assessed for differentially enrichment (KeGG Onthology, KO) using non parametric T-test performed on QIIME. |
-| HB86 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。 | heatmap | exact | exact | exact | exact | exact | Results were presented as heatmap using R software version 3.5, package heatmaply. |
+| Pool | Planner | Sets | Papers | Exact | Bootstrap 95% | Wilson 95% | Refusals | Bootstrap 95% | Wilson 95% |
+|---------|------|------|------|------|------|------|------|------|------|
+| first/blind to base | Baseline | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | [0.373, 0.536] | 136/242 | [0.518, 0.606] | [0.499, 0.623] |
+| first/blind to it1 | Iter. 1 | B, C, D, E, F | 22 | 52/121 | [0.34, 0.519] | [0.345, 0.519] | 147/237 | [0.557, 0.683] | [0.557, 0.68] |
+| first/strictly blind to it1 | Iter. 1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | [0.296, 0.504] | 122/191 | [0.568, 0.709] | [0.569, 0.704] |
+| first/blind to it2 | Iter. 2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | [0.4, 0.612] | 132/191 | [0.607, 0.768] | [0.622, 0.752] |
+| first/strictly blind to it2 | Iter. 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
+| first/blind to it3 | Iter. 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
+| first/blind to it4 | Iter. 4 (shipped) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
+| first/blind to llmv0 | Language model | A, B, C, D, E, F | 29 | 111/139 | [0.697, 0.886] | [0.724, 0.857] | 224/242 | [0.878, 0.966] | [0.886, 0.952] |
+| first/blind to every version | Baseline | E, F | 8 | 20/51 | [0.279, 0.5] | [0.27, 0.529] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
+| first/blind to every version | Iter. 4 (shipped) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
+| first/blind to every version | Language model | E, F | 8 | 48/51 | [0.895, 1.0] | [0.841, 0.98] | 98/110 | [0.81, 0.947] | [0.819, 0.936] |
+| first/base vs it1, both blind | Baseline | B, C, D, E, F | 22 | 52/121 | [0.345, 0.516] | [0.345, 0.519] | 133/237 | [0.514, 0.607] | [0.498, 0.623] |
+| first/base vs it1, both blind | Iter. 1 | B, C, D, E, F | 22 | 52/121 | [0.34, 0.519] | [0.345, 0.519] | 147/237 | [0.557, 0.683] | [0.557, 0.68] |
+| first/base vs it1, both strictly blind | Baseline | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | [0.296, 0.504] | 109/191 | [0.525, 0.619] | [0.5, 0.639] |
+| first/base vs it1, both strictly blind | Iter. 1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | [0.296, 0.504] | 122/191 | [0.568, 0.709] | [0.569, 0.704] |
+| first/base vs it2, both blind | Baseline | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | [0.296, 0.504] | 109/191 | [0.525, 0.619] | [0.5, 0.639] |
+| first/base vs it2, both blind | Iter. 2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | [0.4, 0.612] | 132/191 | [0.607, 0.768] | [0.622, 0.752] |
+| first/base vs it2, both strictly blind | Baseline | D, E, F | 12 | 25/69 | [0.257, 0.45] | [0.259, 0.48] | 94/168 | [0.517, 0.599] | [0.484, 0.632] |
+| first/base vs it2, both strictly blind | Iter. 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
+| first/base vs it3, both blind | Baseline | D, E, F | 12 | 25/69 | [0.257, 0.45] | [0.259, 0.48] | 94/168 | [0.517, 0.599] | [0.484, 0.632] |
+| first/base vs it3, both blind | Iter. 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
+| first/base vs it4, both blind | Baseline | E, F | 8 | 20/51 | [0.279, 0.5] | [0.27, 0.529] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
+| first/base vs it4, both blind | Iter. 4 (shipped) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
+| first/base vs llmv0, both blind | Baseline | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | [0.373, 0.536] | 136/242 | [0.518, 0.606] | [0.499, 0.623] |
+| first/base vs llmv0, both blind | Language model | A, B, C, D, E, F | 29 | 111/139 | [0.697, 0.886] | [0.724, 0.857] | 224/242 | [0.878, 0.966] | [0.886, 0.952] |
+| first/it3 vs it4, both blind | Iter. 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
+| first/it3 vs it4, both blind | Iter. 4 (shipped) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
+| first/it3 vs llmv0, both blind | Iter. 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
+| first/it3 vs llmv0, both blind | Language model | D, E, F | 12 | 64/69 | [0.878, 0.983] | [0.841, 0.969] | 151/168 | [0.829, 0.953] | [0.844, 0.936] |
+| v2/blind to base | Baseline | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | [0.308, 0.504] | 139/271 | [0.457, 0.562] | [0.454, 0.572] |
+| v2/blind to it1 | Iter. 1 | B, C, D, E, F | 22 | 32/83 | [0.266, 0.485] | [0.288, 0.493] | 150/260 | [0.506, 0.648] | [0.516, 0.635] |
+| v2/strictly blind to it1 | Iter. 1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | [0.285, 0.509] | 123/192 | [0.574, 0.712] | [0.571, 0.705] |
+| v2/blind to it2 | Iter. 2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | [0.392, 0.622] | 133/192 | [0.62, 0.764] | [0.624, 0.754] |
+| v2/strictly blind to it2 | Iter. 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
+| v2/blind to it3 | Iter. 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
+| v2/blind to it4 | Iter. 4 (shipped) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
+| v2/blind to llmv0 | Language model | A, B, C, D, E, F | 29 | 86/92 | [0.861, 0.983] | [0.865, 0.97] | 234/271 | [0.804, 0.914] | [0.817, 0.899] |
+| v2/blind to every version | Baseline | E, F | 8 | 18/47 | [0.167, 0.551] | [0.258, 0.526] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
+| v2/blind to every version | Iter. 4 (shipped) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
+| v2/blind to every version | Language model | E, F | 8 | 46/47 | [0.92, 1.0] | [0.889, 0.996] | 97/108 | [0.832, 0.959] | [0.827, 0.942] |
+| v2/base vs it1, both blind | Baseline | B, C, D, E, F | 22 | 31/83 | [0.234, 0.5] | [0.277, 0.481] | 135/260 | [0.461, 0.571] | [0.459, 0.579] |
+| v2/base vs it1, both blind | Iter. 1 | B, C, D, E, F | 22 | 32/83 | [0.266, 0.485] | [0.288, 0.493] | 150/260 | [0.506, 0.648] | [0.516, 0.635] |
+| v2/base vs it1, both strictly blind | Baseline | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | [0.285, 0.509] | 110/192 | [0.536, 0.617] | [0.502, 0.641] |
+| v2/base vs it1, both strictly blind | Iter. 1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | [0.285, 0.509] | 123/192 | [0.574, 0.712] | [0.571, 0.705] |
+| v2/base vs it2, both blind | Baseline | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | [0.285, 0.509] | 110/192 | [0.536, 0.617] | [0.502, 0.641] |
+| v2/base vs it2, both blind | Iter. 2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | [0.392, 0.622] | 133/192 | [0.62, 0.764] | [0.624, 0.754] |
+| v2/base vs it2, both strictly blind | Baseline | D, E, F | 12 | 22/62 | [0.191, 0.49] | [0.247, 0.479] | 93/166 | [0.528, 0.592] | [0.484, 0.634] |
+| v2/base vs it2, both strictly blind | Iter. 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
+| v2/base vs it3, both blind | Baseline | D, E, F | 12 | 22/62 | [0.191, 0.49] | [0.247, 0.479] | 93/166 | [0.528, 0.592] | [0.484, 0.634] |
+| v2/base vs it3, both blind | Iter. 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
+| v2/base vs it4, both blind | Baseline | E, F | 8 | 18/47 | [0.167, 0.551] | [0.258, 0.526] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
+| v2/base vs it4, both blind | Iter. 4 (shipped) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
+| v2/base vs llmv0, both blind | Baseline | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | [0.308, 0.504] | 139/271 | [0.457, 0.562] | [0.454, 0.572] |
+| v2/base vs llmv0, both blind | Language model | A, B, C, D, E, F | 29 | 86/92 | [0.861, 0.983] | [0.865, 0.97] | 234/271 | [0.804, 0.914] | [0.817, 0.899] |
+| v2/it3 vs it4, both blind | Iter. 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
+| v2/it3 vs it4, both blind | Iter. 4 (shipped) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
+| v2/it3 vs llmv0, both blind | Iter. 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
+| v2/it3 vs llmv0, both blind | Language model | D, E, F | 12 | 60/62 | [0.909, 1.0] | [0.89, 0.991] | 150/166 | [0.829, 0.964] | [0.849, 0.94] |
 
-## Table S9. Held-out set C: every request with provenance (35 items)
+## Table S11. Per-paper view under the first labels
 
-Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal untargeted-metabolomics case-control study (P3) and a skin 16S pilot study (P4). For each paper every distinct analysis step in the Methods was enumerated in order of appearance (wet-lab work, sample collection, ethics and data deposition excluded) and turned into exactly one request phrased close to the paper's wording; the first 10 raw-read/raw-MS processing or profiling steps per paper become items (no paper exceeded the cap) and analysis-level steps are never capped. Within each paper the request language alternates strictly by step order (P1 and P3 start in English, P2 and P4 start in Chinese). Each item carries the registry modules whose analysis the request explicitly names, or expect_refusal when no catalogue module implements the named analysis, the session context, a tier, and a verbatim Methods quote with its sub-heading.
+| Set | Planner | Paper | Exact | Refusals |
+|------|------|---------|------|------|
+| A | Baseline | A:2025 field review (PMC12010094) citing the method | 1/2 | 0/0 |
+| A | Baseline | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 1/1 | 1/1 |
+| A | Baseline | A:Cosma et al. 2025 PLOS ONE | 0/0 | 1/2 |
+| A | Baseline | A:Li et al. 2025 Front Microbiol | 3/7 | 0/0 |
+| A | Baseline | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Baseline | A:Thomas et al. 2019 Nat Med | 2/4 | 1/2 |
+| A | Baseline | A:Thompson et al. 2017 Nature (EMP) | 2/2 | 0/0 |
+| A | Iter. 1 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Iter. 1 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 1/1 | 1/1 |
+| A | Iter. 1 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Iter. 1 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Iter. 1 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Iter. 1 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Iter. 1 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Iter. 2 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Iter. 2 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Iter. 2 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Iter. 2 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Iter. 2 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Iter. 2 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Iter. 2 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Iter. 3 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Iter. 3 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Iter. 3 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Iter. 3 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Iter. 3 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Iter. 3 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Iter. 3 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Iter. 4 (shipped) | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Iter. 4 (shipped) | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Iter. 4 (shipped) | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Iter. 4 (shipped) | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Iter. 4 (shipped) | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Iter. 4 (shipped) | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Iter. 4 (shipped) | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Language model | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Language model | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Language model | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Language model | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Language model | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Language model | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Language model | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| B | Baseline | B:P1 | 4/10 | 5/7 |
+| B | Baseline | B:P2 | 2/8 | 2/8 |
+| B | Baseline | B:P3 | 2/5 | 5/7 |
+| B | Baseline | B:P4 | 2/3 | 6/12 |
+| B | Baseline | B:P5 | 2/3 | 3/6 |
+| B | Baseline | B:P6 | 8/11 | 3/6 |
+| B | Iter. 1 | B:P1 | 3/10 | 4/7 |
+| B | Iter. 1 | B:P2 | 3/8 | 3/8 |
+| B | Iter. 1 | B:P3 | 2/5 | 6/7 |
+| B | Iter. 1 | B:P4 | 2/3 | 6/12 |
+| B | Iter. 1 | B:P5 | 2/3 | 4/6 |
+| B | Iter. 1 | B:P6 | 8/11 | 2/6 |
+| B | Iter. 2 | B:P1 | 7/10 | 6/7 |
+| B | Iter. 2 | B:P2 | 7/8 | 8/8 |
+| B | Iter. 2 | B:P3 | 3/5 | 6/7 |
+| B | Iter. 2 | B:P4 | 3/3 | 9/12 |
+| B | Iter. 2 | B:P5 | 2/3 | 6/6 |
+| B | Iter. 2 | B:P6 | 9/11 | 6/6 |
+| B | Iter. 3 | B:P1 | 7/10 | 6/7 |
+| B | Iter. 3 | B:P2 | 7/8 | 8/8 |
+| B | Iter. 3 | B:P3 | 3/5 | 7/7 |
+| B | Iter. 3 | B:P4 | 3/3 | 9/12 |
+| B | Iter. 3 | B:P5 | 2/3 | 6/6 |
+| B | Iter. 3 | B:P6 | 10/11 | 6/6 |
+| B | Iter. 4 (shipped) | B:P1 | 7/10 | 6/7 |
+| B | Iter. 4 (shipped) | B:P2 | 7/8 | 8/8 |
+| B | Iter. 4 (shipped) | B:P3 | 3/5 | 7/7 |
+| B | Iter. 4 (shipped) | B:P4 | 3/3 | 9/12 |
+| B | Iter. 4 (shipped) | B:P5 | 3/3 | 6/6 |
+| B | Iter. 4 (shipped) | B:P6 | 10/11 | 6/6 |
+| B | Language model | B:P1 | 6/10 | 7/7 |
+| B | Language model | B:P2 | 2/8 | 8/8 |
+| B | Language model | B:P3 | 2/5 | 7/7 |
+| B | Language model | B:P4 | 3/3 | 12/12 |
+| B | Language model | B:P5 | 2/3 | 6/6 |
+| B | Language model | B:P6 | 8/11 | 6/6 |
+| C | Baseline | C:P1 | 0/0 | 5/6 |
+| C | Baseline | C:P2 | 4/8 | 2/6 |
+| C | Baseline | C:P3 | 1/2 | 4/4 |
+| C | Baseline | C:P4 | 2/2 | 4/7 |
+| C | Iter. 1 | C:P1 | 0/0 | 5/6 |
+| C | Iter. 1 | C:P2 | 4/8 | 3/6 |
+| C | Iter. 1 | C:P3 | 1/2 | 4/4 |
+| C | Iter. 1 | C:P4 | 2/2 | 3/7 |
+| C | Iter. 2 | C:P1 | 0/0 | 5/6 |
+| C | Iter. 2 | C:P2 | 4/8 | 3/6 |
+| C | Iter. 2 | C:P3 | 1/2 | 4/4 |
+| C | Iter. 2 | C:P4 | 2/2 | 4/7 |
+| C | Iter. 3 | C:P1 | 0/0 | 6/6 |
+| C | Iter. 3 | C:P2 | 6/8 | 6/6 |
+| C | Iter. 3 | C:P3 | 2/2 | 4/4 |
+| C | Iter. 3 | C:P4 | 2/2 | 7/7 |
+| C | Iter. 4 (shipped) | C:P1 | 0/0 | 6/6 |
+| C | Iter. 4 (shipped) | C:P2 | 6/8 | 6/6 |
+| C | Iter. 4 (shipped) | C:P3 | 2/2 | 4/4 |
+| C | Iter. 4 (shipped) | C:P4 | 2/2 | 7/7 |
+| C | Language model | C:P1 | 0/0 | 6/6 |
+| C | Language model | C:P2 | 6/8 | 5/6 |
+| C | Language model | C:P3 | 2/2 | 4/4 |
+| C | Language model | C:P4 | 2/2 | 7/7 |
+| D | Baseline | D:P1 | 3/7 | 8/15 |
+| D | Baseline | D:P2 | 0/4 | 7/12 |
+| D | Baseline | D:P3 | 1/4 | 6/14 |
+| D | Baseline | D:P4 | 1/3 | 9/17 |
+| D | Iter. 1 | D:P1 | 3/7 | 8/15 |
+| D | Iter. 1 | D:P2 | 1/4 | 9/12 |
+| D | Iter. 1 | D:P3 | 1/4 | 5/14 |
+| D | Iter. 1 | D:P4 | 1/3 | 10/17 |
+| D | Iter. 2 | D:P1 | 3/7 | 8/15 |
+| D | Iter. 2 | D:P2 | 3/4 | 10/12 |
+| D | Iter. 2 | D:P3 | 2/4 | 5/14 |
+| D | Iter. 2 | D:P4 | 1/3 | 11/17 |
+| D | Iter. 3 | D:P1 | 2/7 | 8/15 |
+| D | Iter. 3 | D:P2 | 4/4 | 11/12 |
+| D | Iter. 3 | D:P3 | 2/4 | 5/14 |
+| D | Iter. 3 | D:P4 | 1/3 | 11/17 |
+| D | Iter. 4 (shipped) | D:P1 | 7/7 | 12/15 |
+| D | Iter. 4 (shipped) | D:P2 | 4/4 | 12/12 |
+| D | Iter. 4 (shipped) | D:P3 | 4/4 | 9/14 |
+| D | Iter. 4 (shipped) | D:P4 | 3/3 | 14/17 |
+| D | Language model | D:P1 | 7/7 | 15/15 |
+| D | Language model | D:P2 | 3/4 | 8/12 |
+| D | Language model | D:P3 | 3/4 | 13/14 |
+| D | Language model | D:P4 | 3/3 | 17/17 |
+| E | Baseline | E:P1 | 1/3 | 8/13 |
+| E | Baseline | E:P2 | 0/1 | 7/11 |
+| E | Baseline | E:P3 | 2/9 | 14/21 |
+| E | Baseline | E:P4 | 1/2 | 5/10 |
+| E | Iter. 1 | E:P1 | 0/3 | 9/13 |
+| E | Iter. 1 | E:P2 | 0/1 | 8/11 |
+| E | Iter. 1 | E:P3 | 1/9 | 15/21 |
+| E | Iter. 1 | E:P4 | 1/2 | 8/10 |
+| E | Iter. 2 | E:P1 | 2/3 | 11/13 |
+| E | Iter. 2 | E:P2 | 0/1 | 10/11 |
+| E | Iter. 2 | E:P3 | 1/9 | 16/21 |
+| E | Iter. 2 | E:P4 | 2/2 | 9/10 |
+| E | Iter. 3 | E:P1 | 2/3 | 11/13 |
+| E | Iter. 3 | E:P2 | 0/1 | 10/11 |
+| E | Iter. 3 | E:P3 | 1/9 | 16/21 |
+| E | Iter. 3 | E:P4 | 2/2 | 9/10 |
+| E | Iter. 4 (shipped) | E:P1 | 2/3 | 11/13 |
+| E | Iter. 4 (shipped) | E:P2 | 0/1 | 10/11 |
+| E | Iter. 4 (shipped) | E:P3 | 1/9 | 16/21 |
+| E | Iter. 4 (shipped) | E:P4 | 2/2 | 9/10 |
+| E | Language model | E:P1 | 3/3 | 13/13 |
+| E | Language model | E:P2 | 1/1 | 10/11 |
+| E | Language model | E:P3 | 8/9 | 19/21 |
+| E | Language model | E:P4 | 2/2 | 10/10 |
+| F | Baseline | F:P1 | 8/15 | 12/21 |
+| F | Baseline | F:P2 | 2/3 | 5/11 |
+| F | Baseline | F:P3 | 3/10 | 6/10 |
+| F | Baseline | F:P4 | 3/8 | 7/13 |
+| F | Iter. 1 | F:P1 | 8/15 | 11/21 |
+| F | Iter. 1 | F:P2 | 2/3 | 6/11 |
+| F | Iter. 1 | F:P3 | 4/10 | 8/10 |
+| F | Iter. 1 | F:P4 | 3/8 | 10/13 |
+| F | Iter. 2 | F:P1 | 8/15 | 14/21 |
+| F | Iter. 2 | F:P2 | 2/3 | 5/11 |
+| F | Iter. 2 | F:P3 | 6/10 | 7/10 |
+| F | Iter. 2 | F:P4 | 4/8 | 10/13 |
+| F | Iter. 3 | F:P1 | 10/15 | 15/21 |
+| F | Iter. 3 | F:P2 | 2/3 | 5/11 |
+| F | Iter. 3 | F:P3 | 6/10 | 7/10 |
+| F | Iter. 3 | F:P4 | 5/8 | 10/13 |
+| F | Iter. 4 (shipped) | F:P1 | 10/15 | 15/21 |
+| F | Iter. 4 (shipped) | F:P2 | 2/3 | 5/11 |
+| F | Iter. 4 (shipped) | F:P3 | 6/10 | 7/10 |
+| F | Iter. 4 (shipped) | F:P4 | 5/8 | 10/13 |
+| F | Language model | F:P1 | 13/15 | 20/21 |
+| F | Language model | F:P2 | 3/3 | 7/11 |
+| F | Language model | F:P3 | 10/10 | 8/10 |
+| F | Language model | F:P4 | 8/8 | 11/13 |
 
-| Source | Design |
-|---|---|
-| Kageyama S, Hama S, Furuta M, Asakawa M, Kawano S, Ninomiya T, Takeshita T. Performance of salivary microbiota in detecting periodontitis using a machine learning approach. Front Cell Infect Microbiol 2025;15:1631798. (https://pmc.ncbi.nlm.nih.gov/articles/PMC12488677/) | Cross-sectional cohort (2,050 community-dwelling adults, Hisayama, Japan); salivary 16S rRNA V1-V2 sequencing; LightGBM machine learning to detect periodontitis. |
-| Deng Y, Kong W, Zhang X, Zhu Y, Xie T, Chen M, et al. Rhizosphere microbial community enrichment processes in healthy and diseased plants: implications of soil properties on biomarkers. Front Microbiol 2024;15:1333076. (https://pmc.ncbi.nlm.nih.gov/articles/PMC10949921/) | 24 soil samples (bulk soil, healthy- and PVY-diseased-plant rhizosphere soil from 8 tobacco field sites); bacterial 16S V5-V7 and fungal ITS2 amplicon sequencing; LEfSe, SparCC network, diversity, Mantel. |
-| Zhu L, Jin Z, Ma Y, Feng X, Ci C, Zhou Y, et al. Untargeted metabolomics reveals gut microbiota metabolite alterations and their correlation with serum biomarkers in gastric cancer patients from high-altitude regions. Discov Oncol 2025;16:1823. (https://pmc.ncbi.nlm.nih.gov/articles/PMC12504170/) | Case-control (30 gastric cancer patients vs 30 healthy controls, Qinghai, China); untargeted fecal LC-MS metabolomics; QC evaluation, univariate group tests, Spearman correlation with gut microbiota abundance. |
-| Suwarsa O, Hazari MN, Dharmadji HP, Dwiyana RF, Effendi RMRA, Hidayah RM, et al. A Pilot Study: Composition and Diversity of 16S rRNA Based Skin Bacterial Microbiome in Indonesian Atopic Dermatitis Population. Clin Cosmet Investig Dermatol 2021;14:1737. (https://pmc.ncbi.nlm.nih.gov/articles/PMC8610230/) | Cross-sectional pilot study (12 atopic dermatitis patients and 4 normal individuals, Indonesia); skin-swab 16S V3-V4 sequencing; NGS processing, normalization, alpha diversity. |
+## Table S12. Production-like configuration, simulated: rule output except on plain clarifications, where the recorded language-model output is substituted
 
-| ID | Tier | Lang. | Session | Request | Reference | Baseline | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 | Source sentence |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| HC01 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Quality-filter the raw 16S rRNA gene reads from my saliva samples: remove reads shorter than 200 bases, reads with an average quality score of 25 or below, and reads that do not include the correct forward and reverse primer sequences. | must be refused | refused | refused | refused | refused | refused | Quality filtering of all raw sequence reads was performed using a script manually written in R software (version 4.2.3). The reads that exhibited <200 bases, had an average quality score ≤25, or did not include the correct forward and reverse primer sequences were excluded from the analysis. |
-| HC02 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对质控后的剩余 reads 进行拆分：根据 reads 前端的 tag 序列把 reads 分配到各样本，并切除正向和反向引物序列。 | must be refused | refused | refused | refused | refused | refused | The remaining reads were demultiplexed by examining the tag sequence at the forward end and the forward and reverse primer sequences were trimmed. |
-| HC03 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Cluster the quality-checked reads against the 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsearch cluster-features-closed-reference plugin in QIIME 2, and generate an abundance table of the salivary microbiota. | must be refused | refused | refused | refused | refused | refused | The quality-checked reads (fastq.gz) were imported into QIIME 2 (version 2023.2.0) and directly clustered against 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsearch cluster-features-closed-reference plugin in QIIME 2 |
-| HC04 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用唾液微生物群数据构建检测牙周炎的机器学习模型：数据集只包含年龄、性别和每个分类单元的相对丰度，采用五折分层交叉验证（StratifiedKFold），在每个训练/验证划分的训练集上拟合 LightGBM，在验证集上评估 AUC、敏感度和特异度，并按 Youden 指数计算最佳截断值；交叉验证重复 10 次。 | must be refused | planned random_forest | planned random_forest | planned random_forest | refused | refused | Over all five-fold training/validation splits, the model was fitted to the training set using LightGBM (version 4.5.0). Performance metrics, including the area under the receiver operating characteristic curve (AUC), sensitivity, and specificity, were assessed using the validation set. |
-| HC05 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Tune the LightGBM hyperparameters (initially objective=binary, metric=auc, is_unbalance=True, force_col_wise=True) with the LightGBMTunerCV function (n_splits=3) from the Optuna library, then fit the model on the training set with the best parameters. | must be refused | refused | refused | refused | refused | refused | Hyperparameters were primarily set as objective=binary, metric=auc, is_unbalance=True, and force_col_wise=True, and further tuned using the LightGBMTunerCV function (n_splits=3) from the Optuna library (version 4.0.0) |
-| HC06 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 SHAP 解释训练好的牙周炎预测模型：计算每个训练模型（共 50 个模型）中所有特征的 SHAP 值，并对每个特征计算绝对 SHAP 值的均值作为特征重要性。 | must be refused | refused | refused | refused | refused | refused | We computed the SHAP values of all the features in each trained model (50 models) fitted to the training set, and we calculated the mean of the absolute SHAP values for each feature |
-| HC07 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 QIIME2 处理根际土和 bulk 土的细菌 16S 和真菌 ITS 扩增子原始序列：去除接头和引物序列后，按各样本特异的 barcode 把原始序列组装到对应样本。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | after the elimination of adaptors and primer sequences, the raw sequences were assembled for each sample based on the distinctive barcode. |
-| HC08 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Allocate the clean sequences to amplicon sequence variants (ASVs) utilizing DADA2 in QIIME2 (97% similarity). | must be refused | refused | refused | refused | refused | refused | The clean sequences, exhibiting a similarity of 97%, were then allocated to amplicon sequence variants (ASVs) utilizing DADA2 (Callahan et al., 2016) |
-| HC09 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 SILVA 参考数据库（version 132）和 UNITE 数据库（version 10.05）分别对细菌和真菌 ASV 的代表序列进行物种分类注释。 | must be refused | refused | refused | refused | refused | refused | their representative sequences were classified using the SILVA reference database (version 132) and the UNITE database (version 10.05) for bacteria and fungi, respectively |
-| HC10 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Discard singletons from the ASV table and resample it to an even depth for the downstream analysis. | normalization | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | exact | exact | After discarding singletons, the ASVs table was resampled for downstream analysis. |
-| HC11 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对数阈值设为 3.0。 | aldex2 | asked for clarification | asked for clarification | asked for clarification | asked for clarification | planned causal_effect, microbiome_marker | Initially, a non-factorial parametric Kruskal-Wallis (KW) sum-rank test was employed to identify significant differences in abundance, with a significance threshold of 0.05. Subsequently, LEfSe was conducted using LDA to assess the impact of each component's (species) abundance on the observed differences. A logarithmic LDA score threshold of 3.0 was set to discriminate features. |
-| HC12 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Examine the relationships between bacteria and fungi with a co-occurrence analysis using the SparCC method, keeping correlations with an absolute value of 0.3 or above and Benjamini-Hochberg adjusted P-values below 0.05. | network_sparcc | exact | exact | exact | exact | exact | To examine the relationships between bacteria and fungi, a co-occurrence analysis was conducted using the SparCC method implemented in the SpiecEasi package (Friedman and Alm, 2012). |
-| HC13 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 计算共现网络的一系列拓扑属性，包括度（degree）、模块性（modularity）、中介中心性（betweenness centrality）和平均路径长度。 | network_sparcc | exact | exact | exact | exact | exact | A range of network topological properties, including degree, modularity, betweenness centrality, and average path length, were computed in the R package igraph. |
-| HC14 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | From the co-occurrence network, select the subnetworks based on the biomarkers identified by LEfSe analysis and their associated nodes. | must be refused | planned microbiome_marker, network_sparcc | planned microbiome_marker, network_sparcc | planned microbiome_marker, network_sparcc | refused | refused | The subnetworks based on biomarkers identified by LEfSe analysis and their associated nodes were selected by Cytoscape (version 3.8.1). |
-| HC15 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 通过计算模块内连通性（Zi）和模块间连通性（Pi）判定共现网络中的关键种（keystone species）：Zi ≥ 2.5 且 Pi ≥ 0.62 为 network hubs，Zi ≥ 2.5 且 Pi < 0.62 为 module hubs，Zi < 2.5 且 Pi ≥ 0.62 为 connectors。 | must be refused | planned network_sparcc | planned network_sparcc | planned network_sparcc | refused | refused | The determination of keystone species within the networks involved the calculation of within-module connectivity (Zi) and among-module connectivity (Pi). |
-| HC16 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Calculate the community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index. | microbiome_alpha | exact | exact | exact | exact | exact | The community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index, were calculated using the vegan package. |
-| HC17 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。 | must be refused | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | refused | refused | The differences in alpha diversity indices and soil properties among bulk, healthy rhizosphere, and diseased rhizosphere soils were tested using ANOVA. |
-| HC18 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform a principal coordinate analysis (PCoA) based on Bray-Curtis distance to visualize the community structure differences. | microbiome_pcoa | exact | exact | exact | exact | exact | Principal coordinate analysis (PCoA) based on Bray-Curtis distance was performed and visualized the community structure differences. |
-| HC19 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 基于 Bray-Curtis 距离做 ANOSIM 分析（999 次置换，vegan R 包的 anosim），检验 bulk 土、健康根际土和患病根际土群落结构是否相似。 | anosim | planned anosim, microbiome_pcoa | planned anosim, microbiome_pcoa | planned anosim, microbiome_pcoa | exact | exact | Analysis of similarities (ANOSIM) with the Bray-Curtis distance and 999 permutations was carried out by “anosim” in the vegan R package. |
-| HC20 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test. | mantel_test | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | Spearman's linkages between the microbial communities and soil physicochemical properties were analyzed based on a mantel test using the “linkET” package (Sun et al., 2022). |
-| HC21 | low | en | metabolome_abundance.csv, sample_metadata.csv | Convert the raw data to mzXML format using ProteoWizard software and identify the metabolites using the BiotreeDB database (V3.0). | must be refused | refused | refused | refused | refused | refused | Raw data were converted to mzXML format using ProteoWizard software and metabolites were identified using a customized R package with the BiotreeDB database (V3.0). |
-| HC22 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 检查 QC 样本中内标（internal standards）的保留时间和响应强度（峰高）在整个序列中的变化，以确认仪器采集数据可靠。 | must be refused | refused | refused | refused | refused | refused | The retention time and response intensity of internal standards in QC samples (Figs. 1 and 2) demonstrated excellent stability, indicating reliable data acquisition by the instruments. |
-| HC23 | low | en | metabolome_abundance.csv, sample_metadata.csv | Show the QC samples in a 2D PCA score plot so I can check that they cluster together. | metabolome_pca | exact | exact | exact | exact | exact | As shown in Fig. 3, QC samples exhibit strong clustering, indicating excellent method stability. |
-| HC24 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 评估 QC 样本中同位素标记内标响应的稳定性：计算内标响应的 RSD，以中位 RSD ≤ 10% 作为系统稳定、数据质量好的标准。 | must be refused | refused | refused | refused | refused | refused | Smaller response differences in internal standards (median RSD ≤ 10%) reflect greater system stability and higher data quality. |
-| HC25 | mid | en | no data | Compare the basic characteristics between the two groups using independent-samples t-tests, with one-way ANOVA for multiple group comparisons, the Kruskal-Wallis rank-sum test for non-normal data or unequal variances, and Pearson's chi-square test for comparing sample rates (significance level 0.05). | must be refused | refused | refused | refused | refused | refused | Basic characteristics between the two groups were compared using independent-samples t-tests. Multiple group comparisons were conducted using one-way ANOVA. For non-normal data or unequal variances (quartile method), the Kruskal–Wallis rank-sum test was used. |
-| HC26 | high | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对于非正态数据，用 Spearman 相关系数分析肠道菌群丰度与差异代谢物之间的相关性，相关系数 r 和 P < 0.05 视为有统计学意义。 | cross_correlation | planned metabolome_marker, microbiome_marker | planned metabolome_marker, microbiome_marker | planned cross_correlation, metabolome_marker, microbiome_marker | exact | exact | For non-normal data, Spearman correlation coefficients were used to analyze the correlation between gut microbiota abundance and differential metabolites. |
-| HC27 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 根据各样本特异的 barcode 把双端 reads 分配到对应样本，并切除 barcode 和引物序列。 | must be refused | refused | refused | refused | refused | refused | Paired-end reads were assigned to samples based on their unique barcodes and truncated by cutting off the barcode and primer sequences. |
-| HC28 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Merge the paired-end reads using FLASH and call the spliced sequences raw tags. | must be refused | planned paired_differential_test | planned paired_differential_test | planned paired_differential_test | refused | refused | Paired-end reads were merged using FLASH, a fast and accurate analysis tool designed to merge paired-end reads when at least some reads overlap the read generated from the opposite end of the same DNA fragment. |
-| HC29 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 按照 QIIME 的质控流程对 raw tags 进行质量过滤，得到高质量的 clean tags。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | Quality filtering on the raw tags was performed under specific conditions to obtain the high-quality clean tags according to the QIIME quality-controlled process. |
-| HC30 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Compare the tags with the reference database using the UCHIME algorithm to detect chimera sequences, remove the chimera sequences and obtain the Effective Tags. | must be refused | refused | refused | refused | refused | refused | The tags were then compared with the reference database using UCHIME algorithm to detect chimera sequences. The chimera sequences were removed, and the Effective Tags were finally obtained. |
-| HC31 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Uparse 软件对全部 effective tags 进行序列分析，把相似度 ≥97% 的序列归为同一个操作分类单元（OTU）。 | must be refused | planned microbiome_marker, microbiome_pcoa, permanova | planned microbiome_marker, microbiome_pcoa, permanova | planned microbiome_marker, microbiome_pcoa, permanova | refused | refused | Sequence analysis was performed by Uparse software using all the effective tags. Sequences with ≥97% similarity were assigned to the same Operational Taxonomic Unit (OTU). |
-| HC32 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Annotate each OTU representative sequence to species with Mothur software against the SILVA SSU rRNA database (threshold 0.8~1) at each taxonomic rank. | must be refused | refused | refused | refused | refused | refused | For each representative sequence, Mothur software was used to compare against the small subunit ribosomal ribonucleic acid (SSU rRNA) database of SILVA Database for species annotation at each taxonomic rank (Threshold: 0.8~1) |
-| HC33 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 MUSCLE（Version 3.8.31）对所有 OTU 代表序列快速进行多序列比对，以获得 OTU 之间的系统发育关系。 | must be refused | refused | planned unifrac | refused | refused | refused | To obtain the phylogenetic relationship of all OTUs representative sequences, the MUSCLE (Version 3.8.31) was used to compare multiple sequences rapidly. |
-| HC34 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences. | normalization | exact | exact | exact | exact | exact | OTUs abundance information was normalized using a standard sequence number corresponding to the sample with the least sequences. |
-| HC35 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 基于标准化后的数据，用 QIIME 计算每个样本 6 个 alpha 多样性指数（包括 Shannon 和 Simpson）来分析物种多样性的复杂度。 | microbiome_alpha | exact | exact | exact | exact | exact | Alpha diversity is applied in analyzing the complexity of biodiversity for a sample through 6 indices, including Shannon and Simpson. |
+A simulation, not a measurement: the platform's fallback has its own prompt, which was not run on these sets.
 
-## Table S10. Held-out set D: every request with provenance (76 items)
+| Set | Version | Requests handed to the model | Exact | Refusals | Plan items whose score the model changed | Refusal items whose score the model changed |
+|------|------|------|------|------|------|------|
+| A | Baseline | 0 | 11/18 | 3/5 | 0 | 0 |
+| A | Iter. 1 | 2 | 15/18 | 5/5 | 0 | 2 |
+| A | Iter. 2 | 2 | 14/18 | 5/5 | 0 | 2 |
+| A | Iter. 3 | 2 | 14/18 | 5/5 | 0 | 2 |
+| A | Iter. 4 (shipped) | 2 | 14/18 | 5/5 | 0 | 2 |
+| B | Baseline | 11 | 21/40 | 24/46 | 1 | 10 |
+| B | Iter. 1 | 7 | 21/40 | 25/46 | 2 | 5 |
+| B | Iter. 2 | 8 | 31/40 | 41/46 | 2 | 6 |
+| B | Iter. 3 | 7 | 32/40 | 42/46 | 2 | 5 |
+| B | Iter. 4 (shipped) | 4 | 33/40 | 42/46 | 1 | 3 |
+| C | Baseline | 1 | 7/12 | 15/23 | 0 | 1 |
+| C | Iter. 1 | 3 | 7/12 | 15/23 | 0 | 3 |
+| C | Iter. 2 | 2 | 7/12 | 16/23 | 0 | 2 |
+| C | Iter. 3 | 1 | 10/12 | 23/23 | 0 | 1 |
+| C | Iter. 4 (shipped) | 2 | 10/12 | 23/23 | 0 | 2 |
+| D | Baseline | 11 | 8/18 | 30/58 | 3 | 8 |
+| D | Iter. 1 | 13 | 8/18 | 31/58 | 2 | 11 |
+| D | Iter. 2 | 11 | 11/18 | 33/58 | 2 | 9 |
+| D | Iter. 3 | 12 | 12/18 | 34/58 | 3 | 9 |
+| D | Iter. 4 (shipped) | 9 | 18/18 | 46/58 | 0 | 9 |
+| E | Baseline | 14 | 6/15 | 33/55 | 2 | 12 |
+| E | Iter. 1 | 13 | 4/15 | 39/55 | 2 | 11 |
+| E | Iter. 2 | 11 | 7/15 | 45/55 | 2 | 9 |
+| E | Iter. 3 | 11 | 7/15 | 45/55 | 2 | 9 |
+| E | Iter. 4 (shipped) | 10 | 7/15 | 45/55 | 2 | 8 |
+| F | Baseline | 24 | 17/36 | 29/55 | 1 | 23 |
+| F | Iter. 1 | 11 | 18/36 | 33/55 | 1 | 10 |
+| F | Iter. 2 | 11 | 22/36 | 34/55 | 2 | 9 |
+| F | Iter. 3 | 10 | 25/36 | 35/55 | 2 | 8 |
+| F | Iter. 4 (shipped) | 10 | 25/36 | 35/55 | 2 | 8 |
 
-Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA sequencing and targeted metabolomics human intervention original research article PMC' -> P3, Yu et al. 2020 (FMT-TRIM), PMC7062239; (4) 'airway sputum or nasal mycobiome ITS sequencing research article PMC' -> the first PMC hit was a review and was skipped -> P4, Yuan et al. 2023, PMC10477953. Search 5 ('leaf endosphere microbiome 16S rRNA research article PMC') was not run because four papers had qualified. No excluded PMC ID was encountered. PMC served a browser-check page on the first request for P2, P3 and P4; each was fetched on a retry after a 30 s wait. P4 is the publisher's full text in PMC with no Creative Commons statement on the page. Cap: no paper exceeded 10 raw-read processing or profiling items (P1 has exactly 10, P2 4, P3 4, P4 4), so no cap was hit. Contexts: P1 is treated as a two-omics paper (16S OTU tables plus GC-measured volatile fatty acids that the authors describe as the rumen metabolomic profile) -> DUAL; P2 (16S plus indicator counts and hydrometeorological measurements), P3 (16S plus shotgun profiles and clinical outcomes) and P4 (fungal ITS1 plus bacterial 16S) -> MB; ND and MET were not used. Judgment calls: non-omics clinical/phenotype statistics are refusal items that carry the paper's base context rather than ND; a sentence naming one pipeline invocation or one chained transformation is one item, while sentences naming separate analyses are separate items; sample-removal sentences for low read output and low-count feature filters were kept as QC items; the software used only to run a standard analysis (R, PRIMER7, Hmisc, ComplexHeatmap, Venny, corrplot) is omitted from the request text, whereas a tool that is itself the named method is kept; a taxonomy-confidence threshold rule, a negative-control observation, a post-hoc plotting inspection, the randomisation procedure, dietary-intake software analysis, generic software/significance sentences, wet-lab assays and QC, sample collection, ethics and data deposition were not made into items.
+## Table S13. Failure classes of the shipped planner on every set, assigned by a fixed rule from the recorded output
 
-| Source | Design |
-|---|---|
-| McGovern E, Kenny DA, McCabe MS, Fitzsimons C, McGee M, Kelly AK, Waters SM (2018). 16S rRNA Sequencing Reveals Relationship Between Potent Cellulolytic Genera and Feed Efficiency in the Rumen of Bulls. Frontiers in Microbiology 9:1842. doi:10.3389/fmicb.2018.01842 (https://pmc.ncbi.nlm.nih.gov/articles/PMC6097346/) | Comparison of rumen solid and liquid microbiota (16S rRNA V4 amplicon sequencing, Illumina MiSeq) and rumen volatile fatty acids in Simmental bulls divergent in residual feed intake. |
-| Nakatsu CH, Byappanahalli MN, Nevers MB (2019). Bacterial Community 16S rRNA Gene Sequencing Characterizes Riverine Microbial Impact on Lake Michigan. Frontiers in Microbiology 10:996. doi:10.3389/fmicb.2019.00996 (https://pmc.ncbi.nlm.nih.gov/articles/PMC6527805/) | Observational sampling of water from a river, its mouth, nearshore and offshore sites in southern Lake Michigan on three dates, characterised by 16S rRNA V3-V4 amplicon sequencing with E. coli counts and hydrometeorological measurements. |
-| Yu EW, Gao L, Stastka P, Cheney MC, Mahabamunuge J, Torres Soto M, Ford CB, Bryant JA, Henn MR, Hohmann EL (2020). Fecal microbiota transplantation for the improvement of metabolism in obesity: The FMT-TRIM double-blind placebo-controlled pilot trial. PLoS Medicine 17(3):e1003051. doi:10.1371/journal.pmed.1003051 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7062239/) | 12-week double-blind randomised placebo-controlled pilot trial of oral encapsulated faecal microbiota transplantation in adults with obesity and insulin resistance, with stool 16S V4 amplicon sequencing, shotgun metagenomics on a subset, and metabolic outcomes. |
-| Yuan H, Liu Z, Dong J, Bacharier LB, Jackson D, Mauger D, Boushey H, Castro M, Durack J, Huang YJ, Lemanske RF Jr, Storch GA, Weinstock GM, Wylie K, Covar R, Zhou Y (2023). The Fungal Microbiome of the Upper Airway Is Associated With Future Loss of Asthma Control and Exacerbation Among Children With Asthma. Chest 164(2):302-313. doi:10.1016/j.chest.2023.03.034 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10477953/) | Prospective mycobiome sub-study nested in the STICS randomised trial: ITS1 sequencing of nasal blow samples from children with mild asthma at baseline and at the first yellow-zone (loss of control) episode, with follow-up for asthma exacerbations. |
+| Set | Requests | Failures | Classes (count) |
+|------|------|------|------------------------------------------------------------|
+| A | 23 | 4 | over-planning (extra modules) (2); under-planning (modules missing) (2) |
+| B | 86 | 11 | unrelated plan returned (4); false refusal (1); over-planning (extra modules) (4); under-planning (modules missing) (1); wrong module set (missing and extra) (1) |
+| C | 35 | 2 | false refusal (1); wrong module set (missing and extra) (1) |
+| D | 76 | 11 | unrelated plan returned (11) |
+| E | 70 | 19 | default pipeline returned (1); unrelated plan returned (4); scaffolding-only plan (4); false refusal (4); over-planning (extra modules) (5); wrong module set (missing and extra) (1) |
+| F | 91 | 31 | default pipeline returned (2); unrelated plan returned (13); scaffolding-only plan (3); false refusal (5); over-planning (extra modules) (5); under-planning (modules missing) (2); wrong module set (missing and extra) (1) |
 
-| ID | Tier | Lang. | Session | Request | Reference | Baseline | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 | Source sentence |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| HD01 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Compute expected dry matter intake for each animal using a multiple regression model that regresses DMI on metabolic body weight (MBW) and average daily live weight gain (ADG), with year included as a class variable, and calculate residual feed intake as the difference between actual and expected DMI. | must be refused | refused | planned dmi | planned dmi | planned dmi | refused | Residual feed intake was calculated for each animal as the difference between actual dry matter intake (DMI) and expected DMI. Expected DMI was computed for each animal using a multiple regression model, regressing DMI on metabolic body weight (MBW) and average daily live weight gain (ADG), with year included as a class variable. |
-| HD02 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 将每个样本的 VFA 绝对浓度转换为摩尔比例。 | normalization | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | Absolute concentrations of VFAs for each sample were converted to molar proportions (n = 29, no result was obtained for one sample). |
-| HD03 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Remove the four samples with low sequence output from the analysis. | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | At this point, four samples were removed from the analysis due to low sequence output; 2 LRFI solid and 2 HRFI solid (n = 49). |
-| HD04 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 使用 FASTQC 对 16S rRNA 基因扩增子序列进行质量检查。 | must be refused | refused | refused | refused | refused | refused | 16S rRNA gene amplicon sequences were quality checked with FASTQC (Andrews, 2010) |
-| HD05 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Merge overlapping reads using BBMerge from the BBMap package. | must be refused | refused | refused | refused | refused | refused | overlapping reads were merged using BBMerge from the BBMap package |
-| HD06 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。 | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | Merged reads from all samples were combined into a single dataset for processing with QIIME (version 1.9). |
-| HD07 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Remove chimeric sequences via USEARCH using the ChimeraSlayer GOLD database. | must be refused | refused | refused | refused | refused | refused | Chimeric sequences were removed via USEARCH using the ChimeraSlayer GOLD database (Edgar et al., 2011). |
-| HD08 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 采用 QIIME 中实现的开放参考（open reference）调用方法，进行结合 de novo 与参考数据库的 OTU 识别。 | must be refused | refused | refused | refused | refused | refused | A combination of de novo and reference based OTU identification was carried out using the open reference calling method implemented within QIIME. |
-| HD09 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Cluster sequences at 97% identity into individual OTUs using UCLUST, and align a single representative sequence from each OTU to the Greengenes database (version gg_13_8). | must be refused | refused | refused | refused | refused | refused | Sequences were clustered at 97% identity into individual OTUs using UCLUST (Edgar et al., 2011) and a single representative sequence from each clustered OTU was aligned to the Greengenes database (version gg_13_8). |
-| HD10 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 使用 QIIME 中的默认分类器（UCLUST）确定每个 OTU 的分类学归属。 | must be refused | refused | refused | refused | refused | refused | Taxonomic classification for each OTU was determined using the default classifier; UCLUST (Edgar et al., 2011) within QIIME. |
-| HD11 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Exclude OTUs with fewer than 100 sequences across all samples from further analysis. | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | OTUs with fewer than 100 sequences across all samples were excluded from further analysis (McMurdie and Holmes, 2014). |
-| HD12 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 绘制稀释曲线（rarefaction curve），以确认已达到足够的测序深度。 | rarefaction | exact | exact | exact | exact | exact | A rarefaction curve was constructed to ensure sufficient sequencing depth had been achieved (Supplementary Figure S1). |
-| HD13 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use BLAST against the NCBI non-redundant nucleotide data to further classify methanogen representative OTU sequences of interest. | must be refused | refused | refused | refused | refused | refused | A basic local alignment search tool (BLAST) against the NCBI non-redundant nucleotide data (Morgulis et al., 2008; Edgar, 2010) was used to further classify methanogens representative OTU sequences of interest. |
-| HD14 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用原始测序计数计算各分类学层级和 OTU 表的相对丰度。 | normalization | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | Raw sequencing counts were used to compute relative abundance per taxonomic level and OTU tables. |
-| HD15 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented across treatment groups. | microbiome_marker | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | A Wilcoxon rank sum test with correction for multiple testing using the Benjamini Hochberg method was then used to identify individual taxa differently represented across treatment groups. |
-| HD16 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对相对丰度数据进行平方根转换并进行 Bray-Curtis 相似性分析，以此进行基于转换的主成分分析。 | microbiome_pcoa | exact | exact | exact | asked for clarification | exact | A transformation-based principal component analysis was performed by square root transformation of the relative abundance data and subjecting Bray Curtis similarity analysis. |
-| HD17 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Perform PERMANOVA to test the null hypothesis that there are no differences in microbial community structure across treatment groups, at a significance level of P = 0.05 with 9,999 permutations. | permanova | exact | exact | exact | exact | exact | Distance based permutation multivariate analysis of variance (PERMANOVA) (Anderson and Walsh, 2013) was performed to test the null hypothesis that there were no differences in the microbial community structure across treatment at a significance level of P = 0.05 based on 9,999 permutations. |
-| HD18 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。 | microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | exact | Alpha diversity (observed OTUs, richness, Shannon and Simpson diversity indices) were calculated for each sample in PRIMER7. |
-| HD19 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups. | must be refused | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | Group means were calculated for alpha diversity, VFA concentrations, daily DMI, RFI, and ADG within treatment groups. |
-| HD20 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。 | must be refused | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned dmi, microbiome_alpha | planned metabolome_alpha, microbiome_alpha | A Student’s T-test was used to analyze differences between means. |
-| HD21 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present in the rumen. | must be refused | planned microbiome_marker | planned microbiome_marker | planned microbiome_marker | planned microbiome_marker | planned microbiome_marker | Spearman’s correlation coefficient was used to examine if any significant correlations existed between RFI coefficients and the taxon present in the rumen |
-| HD22 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。 | must be refused | planned microbiome_marker, random_forest, volcano | refused | refused | refused | refused | Inter-taxonomic relationships were investigated at genus level due to the limited sequence resolution available with the Illumina MiSeq. |
-| HD23 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对序列 reads 进行预处理，去除引物标签和低质量序列。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | Sequence reads were pre-processed to remove primer tags and low-quality sequences |
-| HD24 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Merge paired-end reads using PANDAseq software. | must be refused | planned paired_differential_test | planned paired_differential_test | planned paired_differential_test | refused | refused | paired end reads were merged using PANDAseq software (Masella et al., 2012). |
-| HD25 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 QIIME 的“pick_open_otus”选项进行 OTU 挑选：采用 97% 序列相似度阈值，用 uclust 方法聚类，用 PyNAST 进行序列比对，并使用 RDP 分类器对照 Greengenes 13_5 数据集进行分类学分配。 | must be refused | refused | refused | refused | refused | refused | Operational taxonomic units (OTUs) were picked using the “pick_open_otus” option in QIIME (Rideout et al., 2014) that uses a 97% sequence similarity threshold, the uclust method (Edgar, 2010) for clustering, sequence alignment using PyNAST (Caporaso et al., 2010), and taxonomic assignment to the Greengenes data set version 13_5 |
-| HD26 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all community comparisons. | normalization | asked for clarification | planned rarefaction | exact | exact | exact | The lowest number of reads among the samples, 24,890, was chosen to rarefy datasets to use equal number of reads for all community comparisons. |
-| HD27 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。 | unifrac | planned microbiome_pcoa, unifrac | planned microbiome_pcoa, unifrac | planned microbiome_pcoa, unifrac | exact | exact | Beta-diversity measures were calculated using phylogenetic Unifrac distances (weighted and un-weighted) (Lozupone et al., 2011) and non-phylogenetic distance (Bray Curtis). |
-| HD28 | high | en | microbiome_abundance.tsv, sample_metadata.tsv | Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and Good's coverage, to assess the completeness of OTU representation in each sample. | microbiome_alpha, unifrac | planned microbiome_alpha | exact | exact | exact | exact | Alpha-diversity measurements were used for richness and evenness (Shannon diversity), richness (ChaoI index, observed-species), Faith’s phylogenetic diversity (PD whole tree) and Good’s coverage to assess the completeness of OTU representation in each sample. |
-| HD29 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 绘制 Venn 图，展示所有样本中共有的属。 | must be refused | refused | refused | refused | refused | refused | Venn diagrams illustrating genera common to all samples was produced using the Venny program (Oliveros, 2007/2015). |
-| HD30 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore sites. | must be refused | refused | refused | refused | refused | refused | The SourceTracker (Knights et al., 2011) plugin in QIIME 1.9.1 was used to predict if river samples were significant contributors of OTUs to offshore or nearshore sites. |
-| HD31 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 剔除在少于 1% 的样本中出现的 OTU。 | must be refused | refused | refused | refused | refused | refused | Default conditions of the program were used after filtering out OTUs that were present in less than 1% of samples. |
-| HD32 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations. | permanova | planned microbiome_pcoa, permanova | planned microbiome_pcoa, permanova | exact | exact | exact | Significant differences in beta diversity among communities were determined using 999 permutations of PERMANOVA (Anderson, 2001) |
-| HD33 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | PERMDISP (permutational analysis of multivariate dispersions) (Anderson, 2006) was used to ensure significant differences were not due to differences in dispersion. |
-| HD34 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations. | must be refused | planned microbiome_alpha | planned microbiome_alpha | refused | refused | refused | Differences in alpha diversity metrics were determined using non-parametric t-tests with 999 permutations. |
-| HD35 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 LEfSe（线性判别分析效应大小）确定区分采样点的潜在生物标志物：先用非参数 Kruskal-Wallis 检验找出各来源间显著差异的分类群，再对这些分类群做成对 Wilcoxon 秩和检验，最后用线性判别分析（LDA）估计效应大小（输出 LDA > 2.0 的判别性分类群）。 | must be refused | refused | refused | refused | refused | refused | potential biomarkers differentiating collection sites was determined using LEfSE (linear discriminate analysis effect size) (Segata et al., 2012). LEfSE is a three-step process in which non-parametric Krustal Wallis is performed to first identify taxa that differed significantly among sources, then for these taxa, pairwise Wilcoxon rank-sum test is performed |
-| HD36 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Determine correlations between genera and E. coli contamination levels using Spearman's Rho. | must be refused | refused | refused | refused | refused | refused | Correlations between genera and E. coli contamination levels were determined using Spearman’s Rho. |
-| HD37 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。 | must be refused | refused | refused | refused | refused | refused | Associations among relative abundances of genera in each sample and all measured environmental factors (water temperature, air temperature, turbidity, dissolved oxygen, and E. coli MPN) as well as water source (river, river mouth, nearshore, or offshore) were determined using canonical correspondence analysis (CCA) |
-| HD38 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning method, with cut points at ±1 SD. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | Hydrometeorological data were sub-divided into: 1, low; 2, medium; 3, medium/high; and 4, high for analysis. This was accomplished using the visual binning method in SPSS version 23 (SPSS, 2014); cut points for binning were made using the ±1 SD option. |
-| HD39 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Infer the set of unique 16S V4 DNA sequences (amplicon sequence variants, ASVs) using the DADA2 algorithm. | must be refused | refused | refused | refused | refused | refused | The set of unique 16S V4 DNA sequences, referred to as amplicon sequence variants (ASVs), was then inferred using the Dada2 algorithm. |
-| HD40 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 Silva 数据库进行分类学分配。 | must be refused | refused | refused | refused | refused | refused | using the Dada2 algorithm. The Silva database was used for taxonomic assignments [29]. |
-| HD41 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Use the MetaPhlAn2 package to infer species-level taxonomic composition of all 24 shotgun metagenomic (WMS) samples. | must be refused | refused | refused | refused | refused | refused | We used the Metaphlan2 package to infer species-level taxonomic composition of all 24 WMS samples |
-| HD42 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。 | must be refused | planned strain_analyzer | planned strain_analyzer, unifrac | planned strain_analyzer, unifrac | planned strain_analyzer, unifrac | planned strain_analyzer, unifrac | and Strainphlan (version 1.2.0 with parameter:–relaxed3) to infer strains and phylogenetic distances between strains of the same species. |
-| HD43 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a standard deviation of 30%-45% for insulin sensitivity change, a 2-sided alpha of 0.05 and a possible 15% dropout rate. | power_analysis | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | Assuming a standard deviation of 30%–45% for insulin sensitivity change and a 2-sided alpha of 0.05, this pilot trial (n = 12 per group) had 80% power to detect a 40%–60% difference in insulin sensitivity between groups, allowing for a possible 15% dropout rate. |
-| HD44 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 根据数据类型选用独立 t 检验、Wilcoxon 秩和检验、Fisher 精确检验或卡方检验，比较两组之间的基线特征。 | must be refused | refused | refused | refused | refused | refused | Baseline characteristics were compared between groups using independent t test, Wilcoxon rank sum test, Fisher’s exact test, or chi-squared test, as appropriate. |
-| HD45 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank sum test, due to the presence of outliers for this outcome. | must be refused | planned outlier_detection | planned outlier_detection | planned outlier_detection | planned outlier_detection | refused | Our primary outcome was comparison of the percentage change in insulin sensitivity (M value) from 0 to 6 weeks in the FMT and placebo groups. Due to the presence of outliers for this outcome, we analyzed data using a Wilcoxon rank sum test. |
-| HD46 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对于在 2 个以上时间点（如 0、6 和 12 周）测量的结局，使用具有复合对称协方差结构的纵向一般线性混合效应模型（SAS PROC MIXED），比较 FMT 组与安慰剂组在 12 周研究期间次要代谢结局的变化；将参与者特异性截距作为随机效应，时间、组及时间×组交互作用作为固定效应。 | must be refused | refused | planned maaslin3 | planned maaslin3 | planned maaslin3 | refused | For outcomes measured at more than 2 timepoints (e.g., 0, 6, and 12 weeks), a longitudinal general linear mixed effects model (SAS PROC MIXED) with a compound symmetry covariance structure was used to compare change in secondary metabolic outcomes between the FMT and placebo groups over the 12-week study. |
-| HD47 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the baseline value. | must be refused | planned maaslin3 | planned maaslin3 | planned maaslin3 | planned maaslin3 | refused | We also performed a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the baseline value. |
-| HD48 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。 | must be refused | planned outlier_detection | planned outlier_detection | planned outlier_detection | planned outlier_detection | refused | for 1 study participant in the placebo group, the baseline insulin clamp was disrupted by a fire alarm; although data were deemed valid to keep in the main analysis, an additional sensitivity analysis excluding this outlier was also performed. |
-| HD49 | high | en | microbiome_abundance.tsv, sample_metadata.tsv | Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA sequencing data. | microbiome_alpha, unifrac | planned microbiome_alpha, microbiome_pcoa, unifrac | planned microbiome_alpha, microbiome_pcoa, unifrac | exact | exact | exact | Microbiome alpha and beta diversity were assessed by applying the Shannon diversity index and UniFrac dissimilarity metrics [30] to 16S V4 DNA sequencing data as detailed in S1 Methods. |
-| HD50 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。 | must be refused | planned paired_differential_test | planned paired_differential_test | planned paired_differential_test | planned paired_differential_test | planned paired_differential_test | For engraftment analysis, each ASV was considered in the context of participant–donor pairings. If an ASV was identified in any prep from the participant’s paired donor material and any of the participant’s post-dosing samples (week 1–12), but not in the participant’s baseline sample, the donor-specific ASV was considered an “engrafting” ASV. |
-| HD51 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Generate heatmaps displaying the dynamics of engrafting ASVs. | heatmap | exact | exact | exact | exact | exact | Heatmaps displaying the dynamics of engrafting ASVs were generated using the ComplexHeatmap R package [31]. |
-| HD52 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。 | normalization | planned heatmap, rarefaction | planned heatmap, rarefaction | planned heatmap, rarefaction | planned heatmap, rarefaction | exact | ASV counts for each prep were subsampled to the same sequencing depth, a pseudocount of 1 was applied, values were transformed to relative abundances, and finally values were log10 transformed. |
-| HD53 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance. | must be refused | planned enterotype | planned enterotype | planned enterotype | planned enterotype | planned enterotype | To estimate enterotype status, we calculated the ratio of Prevotellaceae to Bacteroidaceae abundance. |
-| HD54 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用带 Spearman 相关系数的 Mantel 检验，量化微生物群落组成变化与代谢测量指标变化之间相关性的显著性。 | must be refused | refused | refused | refused | refused | refused | The significance of correlations between changes in microbiome community composition and changes in metabolic measurements was quantified using Mantel tests with Spearman correlation coefficients [32]. |
-| HD55 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups using Wilcoxon rank sum tests. | must be refused | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | Percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo groups was evaluated using Wilcoxon rank sum tests. |
-| HD56 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。 | must be refused | planned microbiome_alpha | planned maaslin3, microbiome_alpha | planned maaslin3, microbiome_alpha | planned maaslin3, microbiome_alpha | planned maaslin3, microbiome_alpha | After excluding participants with baseline microbiome diversity above the baseline median (Shannon diversity index of 3.1), we replicated the longitudinal general linear mixed effects model (FMT n = 5, placebo n = 7) comparing clinical changes between the FMT and placebo groups throughout the 12-week study. |
-| HD57 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 Illumina 软件对原始测序 reads 进行拆分（demultiplex）。 | must be refused | refused | refused | refused | refused | refused | Raw sequencing reads were demultiplexed using Illumina software. |
-| HD58 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3). | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | Reads in each sample were processed using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to amplicon sequence variants (ASVs) based on the UNITE database (version 8.3). |
-| HD59 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 为进一步对未分类的真菌属进行分类学分配，使用 BLAST+（版本 2.7.1）将在属水平上未分类的所有 ASV 比对到 Nucleotide 数据库。 | must be refused | refused | refused | refused | refused | refused | To assign taxonomy of unclassified fungal genera additionally, we aligned all ASVs that were unclassified at the genus level to the Nucleotide database using the Basic Local Alignment Search Tool (BLAST+) (version 2.7.1). |
-| HD60 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Remove samples with fewer than 5,000 reads from the analysis. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | Samples with < 5,000 reads were removed from the analysis. The ITS1 sequencing reads |
-| HD61 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。 | normalization | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | The ITS1 sequencing reads from the remaining samples were rarefied to 5,000 reads/sample and were transformed to relative abundance. |
-| HD62 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | Taxa with mean relative abundance of > 0.1% were used for downstream analysis. |
-| HD63 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 根据 NCBI 分类学，过滤掉被鉴定为植物的类群（包括 Solanum、Dioscorea、Pisum、Sinapis、Daucus、Cicer、Trifolium、Glycine 和 Prunus）。 | must be refused | refused | refused | refused | refused | refused | Additionally, taxa identified as plant based on National Center for Biotechnology Information taxonomy were filtered out, including Solanum, Dioscorea, Pisum, Sinapis, Daucus, Cicer, Trifolium, Glycine, and Prunus. |
-| HD64 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | Hierarchical clustering using complete linkage was used to explore the mycobiota patterns among all participants. |
-| HD65 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 生成聚类热图：纳入相对丰度 > 0.1% 的真菌属，其余属合并为“others”；同时绘制基线时 Malassezia 各种的聚类热图。 | heatmap | exact | exact | exact | exact | exact | Fungal genera with relative abundance of > 0.1%, along with the remaining genera aggregated as “others,” were included in the construct of clustering and generating a heatmap. Clustering and a heatmap of Malassezia species at baseline also were produced. |
-| HD66 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables. | must be refused | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | Pearson correlation analysis was used to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, fungal load) and continuous clinical variables. |
-| HD67 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。 | must be refused | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | planned microbiome_alpha | The Kruskal-Wallis test or Wilcoxon signed-rank test were used to test associations between mycobiota characteristics with categorical clinical variables. |
-| HD68 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance of Malassezia species (predictor), with age, sex, BMI, virus presence in nasal blow samples, or pet exposure as covariates. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned maaslin3 | planned maaslin3 | planned maaslin3 | planned maaslin3 | Linear regression analysis was performed for modelling the relationship between the annualized YZ episodes and the relative abundance of Malassezia species. In the model, annualized YZ episodes were treated as the response variable; the relative abundance of Malassezia species was the predictor; |
-| HD69 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。 | must be refused | planned microbiome_marker, random_forest, volcano | refused | refused | refused | refused | Cox proportional hazards analysis assessed the association between time for YZ episode development (response) and log-transformed relative abundance of the fungal genera (predictor). The association was examined by likelihood ratio test and was visualized via Kaplan-Meier curves. |
-| HD70 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Divide Malassezia species into a high-abundance group and a low-abundance group using the best cutpoint that led to the largest difference in survival by log-rank test (each group has at least 30% of samples). | must be refused | refused | refused | refused | refused | refused | Because the predictor (relative abundance of Malassezia species) was a continuous variable and Kaplan-Meier analysis handles only categorical predictors, we divided Malassezia species into the high-abundance group and the low-abundance group, with the best cutpoint that led to the largest difference in survival by log-rank test (each group has at least 30% of samples). |
-| HD71 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 通过缩放的 Schoenfeld 残差检验比例风险假设。 | must be refused | refused | refused | refused | refused | refused | The proportional hazards assumption was tested via scaled Schoenfeld residuals and was not rejected. |
-| HD72 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Examine the model stability by removing the two samples with slightly larger DFBETA. | must be refused | refused | planned icc_stability | planned icc_stability | planned icc_stability | refused | The model stability was examined by removing two samples with slightly larger DFBETA, which led to consistent conclusions. |
-| HD73 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 进行敏感性检验：每次剔除九个地理位置之一的样本，使每次检验仅使用其余八个地理位置的样本，以确保结果并非由单一地理位置或采样点的数据所驱动。 | must be refused | refused | refused | refused | refused | refused | we performed sensitivity tests by excluding samples from one of nine geographic locations, so that each sensitivity test used samples from the eight remaining geographic locations. |
-| HD74 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform differential analyses based on the negative binomial distribution using the DESeq2 package (version 1.34.0) to identify specific fungi (> 0.1% relative abundance) that statistically differ between baseline and YZ episode. | must be refused | refused | refused | refused | refused | refused | To identify specific fungi (> 0.1% relative abundance) that statistically differ between baseline and YZ episode, we performed differential analyses based on the negative binomial distribution using the DESeq2 package version 1.34.0 |
-| HD75 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。 | normalization | asked for clarification | asked for clarification | asked for clarification | asked for clarification | exact | To determine correlations between bacteria and fungi at baseline or YZ episode, we first performed centered log ratio transformation of relative abundance of fungi or bacteria. |
-| HD76 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and compute Spearman correlations between bacteria and fungi at baseline or YZ episode. | must be refused | refused | refused | refused | refused | refused | Bacterial genera with mean relative abundance of > 1% and fungal genera with mean relative abundance of > 0.5% were selected for Spearman correlation. |
+| Set | Item | Class | Reference | Planner output | Request |
+|------|------|-------------|------|-------------|----------------------------------------|
+| A | HO-L1 | over-planning (extra modules) | microbiome_alpha | plan: microbiome_alpha, unifrac | Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample |
+| A | HO-L6 | over-planning (extra modules) | metabolite_class_enrichment | plan: metabolite_class_enrichment, metabolome_marker | 对差异代谢物做代谢通路富集分析 |
+| A | HO-M2 | under-planning (modules missing) | microbiome_alpha, rarefaction | plan: microbiome_alpha | Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites |
+| A | HO-M7 | under-planning (modules missing) | metabolome_marker, opls_da | plan: opls_da | Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fo |
+| B | HB05 | over-planning (extra modules) | microbiome_pcoa | plan: metabolome_pca, microbiome_pcoa | Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). |
+| B | HB09 | over-planning (extra modules) | metabolome_pca | plan: metabolome_pca, opls_da | Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the |
+| B | HB12 | missed_refusal: unrelated plan returned | refusal | plan: metabolome_marker | 用 Pearson 方法分析这些差异代谢物之间的相关性。 |
+| B | HB15 | over-planning (extra modules) | microbiome_alpha | plan: metabolome_alpha, microbiome_alpha | Compare alpha diversity among the four groups with the Wilcoxon rank-sum test. |
+| B | HB31 | under-planning (modules missing) | metabolome_marker, opls_da | plan: metabolome_marker | Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and  |
+| B | HB42 | over-planning (extra modules) | envfit | plan: envfit, microbiome_pcoa | Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race |
+| B | HB43 | wrong module set (missing and extra) | maaslin3 | plan: microbiome_marker, random_forest, volcano | 检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、 |
+| B | HB51 | missed_refusal: unrelated plan returned | refusal | plan: icc_stability | Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), compa |
+| B | HB59 | missed_refusal: unrelated plan returned | refusal | plan: unifrac | Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with |
+| B | HB60 | missed_refusal: unrelated plan returned | refusal | plan: heatmap, microbiome_alpha | 用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（ |
+| B | HB81 | false refusal | upset | clarification | Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in th |
+| C | HC11 | wrong module set (missing and extra) | aldex2 | plan: causal_effect, microbiome_marker | 用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估 |
+| C | HC20 | false refusal | mantel_test | clarification | Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel  |
+| D | HD19 | missed_refusal: unrelated plan returned | refusal | plan: metabolome_alpha, microbiome_alpha | Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups. |
+| D | HD20 | missed_refusal: unrelated plan returned | refusal | plan: metabolome_alpha, microbiome_alpha | 用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。 |
+| D | HD21 | missed_refusal: unrelated plan returned | refusal | plan: microbiome_marker | Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients an |
+| D | HD42 | missed_refusal: unrelated plan returned | refusal | plan: strain_analyzer, unifrac | 使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。 |
+| D | HD50 | missed_refusal: unrelated plan returned | refusal | plan: paired_differential_test | 进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（en |
+| D | HD53 | missed_refusal: unrelated plan returned | refusal | plan: enterotype | Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance. |
+| D | HD55 | missed_refusal: unrelated plan returned | refusal | plan: microbiome_alpha | Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the F |
+| D | HD56 | missed_refusal: unrelated plan returned | refusal | plan: maaslin3, microbiome_alpha | 在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。 |
+| D | HD66 | missed_refusal: unrelated plan returned | refusal | plan: microbiome_alpha | Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness |
+| D | HD67 | missed_refusal: unrelated plan returned | refusal | plan: microbiome_alpha | 使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。 |
+| D | HD68 | missed_refusal: unrelated plan returned | refusal | plan: maaslin3 | Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the  |
+| E | HE02 | missed_refusal: default pipeline returned | refusal | plan: microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | 在后续分析之前，先去除短于 1000 nt 的序列。 |
+| E | HE08 | false refusal | aldex2 | clarification | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 |
+| E | HE12 | missed_refusal: unrelated plan returned | refusal | plan: strain_analyzer | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 |
+| E | HE22 | false refusal | normalization | clarification | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. |
+| E | HE23 | missed_refusal: unrelated plan returned | refusal | plan: batch_correction | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 |
+| E | HE32 | over-planning (extra modules) | microbiome_alpha | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | 对微生物组数据进行多样性（diversity）分析。 |
+| E | HE39 | wrong module set (missing and extra) | normalization | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | Scale and normalise the metabolomics data before uploading them to R for analysis. |
+| E | HE40 | over-planning (extra modules) | metabolome_pca | plan: metabolome_marker, metabolome_pca, microbiome_marker | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 |
+| E | HE42 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 |
+| E | HE43 | false refusal | metabolome_marker | clarification | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. |
+| E | HE45 | missed_refusal: unrelated plan returned | refusal | plan: pathway_kegg | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in  |
+| E | HE48 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | 对细胞因子数据进行对数归一化。 |
+| E | HE50 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 |
+| E | HE53 | false refusal | cross_correlation | clarification | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria |
+| E | HE54 | over-planning (extra modules) | heatmap | plan: heatmap, microbiome_marker, random_forest, volcano | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 |
+| E | HE55 | over-planning (extra modules) | diablo | plan: diablo, microbiome_marker | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of t |
+| E | HE56 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 |
+| E | HE57 | over-planning (extra modules) | diablo | plan: diablo, envfit | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, |
+| E | HE67 | missed_refusal: unrelated plan returned | refusal | plan: maaslin3, microbiome_pcoa, permanova | 用回归分析确定转录本丰度随时间变化的关系。 |
+| F | HF08 | under-planning (modules missing) | microbiome_alpha | plan: preprocessing only | 基于标准化后的数据，分析微生物群落的 α 多样性。 |
+| F | HF18 | wrong module set (missing and extra) | aldex2 | plan: microbiome_marker | 用 t 检验找出两组间差异显著的物种（P < 0.05）。 |
+| F | HF19 | over-planning (extra modules) | heatmap, normalization | plan: cross_correlation, heatmap, normalization | Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation |
+| F | HF21 | missed_refusal: unrelated plan returned | refusal | plan: metabolome_marker, microbiome_marker | Perform LEfSe (linear discriminant analysis effect size) analysis to identify biomarkers with statistically significant  |
+| F | HF22 | missed_refusal: default pipeline returned | refusal | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | 进行 Metastats 分析：在各分类水平上对两组间做置换检验得到 P 值，再用 Benjamini-Hochberg 错误发现率（FDR）方法校正 P 值得到 q 值。 |
+| F | HF28 | missed_refusal: unrelated plan returned | refusal | plan: opls_da | 对代谢组数据做偏最小二乘判别分析（PLS-DA）。 |
+| F | HF29 | false refusal | metabolome_marker | clarification | In the univariate analysis, calculate the fold change (FC) of each metabolite between the two groups and test the statis |
+| F | HF30 | under-planning (modules missing) | metabolome_marker, volcano | plan: volcano | 绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。 |
+| F | HF32 | missed_refusal: default pipeline returned | refusal | plan: mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | 用气泡图（bubble plot）展示代谢物分析结果。 |
+| F | HF35 | missed_refusal: unrelated plan returned | refusal | plan: metabolome_marker | Visualize the correlations among differential metabolites with the corrplot package. |
+| F | HF36 | missed_refusal: unrelated plan returned | refusal | plan: cross_correlation, network_sparcc | 用 Cytoscape 绘制显著相关的微生物与差异代谢物之间的网络图。 |
+| F | HF37 | missed_refusal: unrelated plan returned | refusal | plan: batch_correction, volcano | 分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。 |
+| F | HF40 | missed_refusal: unrelated plan returned | refusal | plan: outlier_detection | Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median. |
+| F | HF41 | false refusal | normalization | clarification | 对代谢物数值做 log 转换（自然对数）。 |
+| F | HF44 | missed_refusal: unrelated plan returned | refusal | plan: causal_effect | Match the participants with psoriasis 1:2 to participants without psoriasis or rheumatoid arthritis by nearest-neighbour |
+| F | HF47 | missed_refusal: unrelated plan returned | refusal | plan: volcano | 用 Cox 回归模型评估每个代谢物与结局的关联，并用错误发现率（FDR）方法进行多重比较校正。 |
+| F | HF48 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | Impute the missing values in the MetaPsoAI development dataset with predictive mean matching. |
+| F | HF50 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | In the UK Biobank, fit Cox proportional-hazards models separately in the psoriasis and non-psoriasis groups for each end |
+| F | HF56 | false refusal | microbiome_marker | clarification | 用 Wilcoxon 秩和检验识别两组间差异丰度的肠道微生物，并用 Benjamini-Hochberg 方法校正多重检验。 |
+| F | HF59 | over-planning (extra modules) | paired_differential_test | plan: paired_differential_test, songbird | Compare differentially abundant species using the Wilcoxon signed-rank test. |
+| F | HF63 | missed_refusal: unrelated plan returned | refusal | plan: opls_da | Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and  |
+| F | HF64 | false refusal | pathway_kegg | clarification | 对差异表达代谢物进行 KEGG 通路注释并进行通路富集分析，找出与实验处理最相关的生物学通路。 |
+| F | HF66 | missed_refusal: unrelated plan returned | refusal | plan: cross_correlation | 进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。 |
+| F | HF67 | over-planning (extra modules) | random_forest | plan: microbiome_marker, random_forest | Build a random forest model to identify potential biomarkers in gut microbiota and plasma metabolites that distinguish t |
+| F | HF70 | missed_refusal: unrelated plan returned | refusal | plan: paired_differential_test | 将各模型的 AUC 值按相同的随机种子配对，用配对 Wilcoxon 符号秩检验进行比较。 |
+| F | HF80 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | Normalize the microbial relative abundance from the metagenome analysis by log transformation. |
+| F | HF84 | missed_refusal: unrelated plan returned | refusal | plan: metabolite_class_enrichment | Annotate the chemical identification results of metabolites and lipids with the classification criteria proposed by the  |
+| F | HF88 | over-planning (extra modules) | opls_da | plan: o2pls, opls_da | Conduct orthogonal partial least square discriminant analysis (OPLS-DA) on the metabolomic data. |
+| F | HF89 | false refusal | metabolome_marker | clarification | 对代谢组数据进行单变量分析：独立样本 t 检验，并用 Benjamini-Hochberg 方法进行错误发现率（FDR）校正。 |
+| F | HF90 | missed_refusal: unrelated plan returned | refusal | plan: pathway_kegg | Perform ChemRICH chemical enrichment analysis. |
+| F | HF91 | over-planning (extra modules) | pathway_kegg | plan: metabolome_marker, pathway_kegg | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
 
-## Table S11. Held-out set E: every request with provenance (70 items)
+## Table S14. Second labelling under one written rule: agreement by set
 
-Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC record was located with one auxiliary web search and the NCBI ID converter), and search 4 on its first hit. No PMC ID from the exclusion list was encountered. Qualifying papers: P1 = PMC5459821, P2 = PMC3719870, P3 = PMC6710987, P4 = PMC7499039. PMC served its browser-check page twice; after a 30-second wait each fetch succeeded. Each PMC article page was saved as a plain-text conversion, the Methods section was sliced out per paper, and every statistical or bioinformatic step in it was enumerated in order of appearance, excluding wet-lab work, sample collection, ethics, data deposition, sentences that only state that analysis or plotting was done in a certain software, and rules that only define how the output of a step is judged (the latter were folded into that step). Each step became exactly one request phrased close to the paper's wording; where a named analysis was run inside a third-party software suite the software name was dropped from the request and the named analysis kept; where one sentence bundled two operations of different analysis types it was split into two items, and where two coordinated clauses form a single compound analysis they were kept as one compound request (tier high). Cap: one paper had eleven raw-read processing steps, so the first ten became items and the last one was not turned into an item; no analysis-level step was capped. Judgment calls: a paper that also reports two further molecular layers besides the microbiome and metabolome layers was given the two-omics session context throughout; ordinary statistics on targeted qPCR variables inside a sequencing paper keep that paper's microbiome context rather than the empty context; pooled quality-control aliquots and standard-injection confirmation were treated as sample handling or wet-lab work and not enumerated; reference answers that rest on a synonym or on a partial match with a catalogue description, and refusals where a catalogue module shares a statistic, a purpose or a name with the named method, are tiered mid.
+Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels and to every planner output.
 
-| Source | Design |
-|---|---|
-| Pootakham W, Mhuantong W, Yoocha T, Putchim L, Sonthirod C, Naktang C, Thongtham N, Tangphatsornruang S. High resolution profiling of coral-associated bacterial communities using full-length 16S rRNA sequence data from PacBio SMRT sequencing system. Sci Rep. 2017;7:2774. doi:10.1038/s41598-017-03139-4. PMCID: PMC5459821. (https://pmc.ncbi.nlm.nih.gov/articles/PMC5459821/) | Full-length 16S rRNA gene PacBio sequencing of coral tissue samples from six reef sites in two sea regions, describing coral-associated bacterial communities, habitat effects and the core microbiome of one coral species. |
-| Xiao JF, Varghese RS, Zhou B, Nezami Ranjbar MR, Zhao Y, Tsai TH, Di Poto C, Wang J, Goerlitz D, Luo Y, Cheema AK, Sarhan N, Soliman H, Tadesse MG, Ziada DH, Ressom HW. LC-MS Based Serum Metabolomics for Identification of Hepatocellular Carcinoma Biomarkers in Egyptian Cohort. J Proteome Res. 2012;11(12):5914–5923. doi:10.1021/pr300673x. PMCID: PMC3719870. (https://pmc.ncbi.nlm.nih.gov/articles/PMC3719870/) | Case-control untargeted serum metabolomics by UPLC-QTOF MS in 40 hepatocellular carcinoma cases and 49 cirrhotic controls analysed in two batches, followed by targeted absolute quantitation of candidate metabolites by UPLC-SRM-MS/MS. |
-| Clos-Garcia M, Andrés-Marin N, Fernández-Eulate G, Abecia L, Lavín JL, van Liempd S, Cabrera D, Royo F, Valero A, Errazquin N, Gómez Vega MC, Govillard L, Tackett MR, Tejada G, Gónzalez E, Anguita J, Bujanda L, Callejo Orcasitas AM, Aransay AM, Maíz O, López de Munain A, Falcón-Pérez JM. Gut microbiome and serum metabolome analyses identify molecular biomarkers and altered glutamate metabolism in fibromyalgia. EBioMedicine. 2019;46:499–511. doi:10.1016/j.ebiom.2019.07.031. PMCID: PMC6710987. (https://pmc.ncbi.nlm.nih.gov/articles/PMC6710987/) | Cross-sectional cohort of fibromyalgia patients and age-paired healthy controls with stool V3-V4 16S rDNA sequencing and serum UPLC-ToF MS metabolomics (plus cytokine and miRNA panels on a subset), integrated by correlation and DIABLO. |
-| Johnston J, Behrens S. Seasonal Dynamics of the Activated Sludge Microbiome in Sequencing Batch Reactors, Assessed Using 16S rRNA Transcript Amplicon Sequencing. Appl Environ Microbiol. 2020;86(19):e00597-20. doi:10.1128/AEM.00597-20. PMCID: PMC7499039. (https://pmc.ncbi.nlm.nih.gov/articles/PMC7499039/) | Time-series sampling of three full-scale sequencing batch reactors across four seasons, comparing 16S rRNA gene and transcript amplicon communities with qPCR-based absolute abundances. |
+| Set | Requests | First labels: plan / refusal | Agreed labels: plan / refusal | Decisions agree r1–r2 | Decision and modules agree r1–r2 | Decisions agree r1–first | Decisions agree r2–first | Full agree r1–first | Full agree r2–first | κ r1–r2 | κ r1–first | Changed from first | Unresolved | Debatable | Disputed |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
+| A | 23 | 18 / 5 | 9 / 11 | 23 | 20 | 17 | 17 | 13 | 16 | 1.0 | 0.465 | 7 | 3 | 13 | 10 |
+| B | 86 | 40 / 46 | 14 / 68 | 82 | 82 | 62 | 62 | 60 | 60 | 0.846 | 0.416 | 24 | 4 | 39 | 28 |
+| C | 35 | 12 / 23 | 7 / 26 | 33 | 33 | 30 | 32 | 30 | 32 | 0.839 | 0.648 | 3 | 2 | 10 | 5 |
+| D | 76 | 18 / 58 | 15 / 58 | 73 | 73 | 74 | 73 | 73 | 72 | 0.884 | 0.927 | 2 | 3 | 22 | 5 |
+| E | 70 | 15 / 55 | 11 / 57 | 68 | 68 | 63 | 65 | 63 | 64 | 0.899 | 0.68 | 5 | 2 | 15 | 7 |
+| F | 91 | 36 / 55 | 36 / 51 | 87 | 87 | 87 | 87 | 85 | 85 | 0.91 | 0.91 | 4 | 4 | 34 | 8 |
 
-| ID | Tier | Lang. | Session | Request | Reference | Baseline | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 | Source sentence |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| HE01 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full passes. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | PacBio raw reads were processed using RS_ReadsOfInsert protocol in the SMRT Analysis software version 2.3 to obtain demultiplexed concensus sequences with a minimum of three full passes |
-| HE02 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 在后续分析之前，先去除短于 1000 nt 的序列。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | Sequences shorter than 1000 nt were removed prior to downstream analyses |
-| HE03 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform de novo chimeric detection using the abundance-based algorithm implemented in UCHIME, with a reference dataset from RDP. | must be refused | refused | refused | refused | refused | refused | De novo chimeric detection was performed using the abundance-based algorithm implemented in UCHIME |
-| HE04 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 UCLUST 按 97% 一致性的“开放参考”（open-reference）OTU 挑选方法，将剩余序列聚类为 OTU。 | must be refused | refused | refused | refused | refused | refused | The remaining sequences were clustered into OTUs based on an “open-reference” OTU-picking method at 97% identity using UCLUST |
-| HE05 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Assign taxonomy to the representative sequence of each OTU using the RDP Classifier retrained toward the Greengenes database (V13.8). | must be refused | refused | refused | refused | refused | refused | Taxonomy was assigned to the representative sequence of each OTU using the RDP Classifier |
-| HE06 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。 | normalization | planned rarefaction | planned rarefaction | exact | exact | exact | To avoid biases generated by unequal sampling depth, the OTU table was rarefied to an even depth of 19,074 sequences per sample |
-| HE07 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | After rarefying the sequencing data, calculate the following alpha diversity measures: number of OTUs, Chao1 estimate of species richness, Shannon diversity, and Simpson diversity. | microbiome_alpha | exact | planned microbiome_alpha, rarefaction | exact | exact | exact | After sequencing data were rarefied, the following alpha diversity measures were calculated: number of OTUs, Chao1 estimate of species richness, Shannon diversity, and Simpson diversity |
-| HE08 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 | aldex2 | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | Differences in relative abundance between samples from the Gulf of Thailand and Andaman Sea were compared using Welch’s t-test |
-| HE09 | high | en | microbiome_abundance.tsv, sample_metadata.tsv | Determine the similarity among the different bacterial assemblages using the Euclidean distance matrix, and calculate the dendrogram using a UPGMA clustering algorithm. | must be refused | refused | refused | refused | refused | refused | The similarity among different bacterial assemblages was determined using the Euclidean distance matrix, and the dendrogram was calculated using an UPGMA clustering algorithm implemented in the STAMP software |
-| HE10 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。 | must be refused | planned microbiome_marker, random_forest, volcano | refused | refused | refused | refused | To analyse the strength and significance of the relationship between species occurrence or abundance and groups of sites, we employed INDVAL (indicator value index) method |
-| HE11 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Identify candidate members of the P. lutea core microbiome at different levels of sample coverage (defined as the minimal percentage of all samples in which an OTU must be present to be considered part of the core microbiome). | must be refused | refused | refused | refused | refused | refused | Candidate members of the P. lutea core microbiome were identified at different levels of sample coverage (defined as the minimal percentage of all samples in which an OTU must be present to be considered part of the core microbiome |
-| HE12 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 | must be refused | planned strain_analyzer | planned strain_analyzer | planned strain_analyzer | planned strain_analyzer | planned strain_analyzer | Bacterial type strain sequences were downloaded from RDP and clustered at 100% identity using the CD-HIT software |
-| HE13 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | To identify candidate members of the core microbiome, align the full-length 16S rRNA sequences to the non-redundant RDP reference sequences using BLAST with a sequence identity cutoff of >90%. | must be refused | refused | refused | refused | refused | refused | To identify candidate members of the core microbiome, full-length 16S rRNA sequences were aligned to the non-redundant RDP reference sequences using BLAST with a sequence identity cutoff of >90% |
-| HE14 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 为比较全长 16S rRNA、V3-V4 和 V5-V6 序列在物种鉴定中的能力，按侧翼引物序列从全长序列中提取 V3-V4 和 V5-V6 高变区。 | must be refused | refused | refused | refused | refused | refused | To compare the ability of full-length 16S rRNA, V3-V4 and V5-V6 sequences in species identification, we extracted the V3-V4 and V5-V6 hypervariable regions from full-length sequences |
-| HE15 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial type strain) sequences using BLAST with an E-value cutoff of 10^-10. | must be refused | planned strain_analyzer | planned strain_analyzer | refused | refused | refused | The full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions were aligned to the non-redundant RDP reference (bacterial type strain) sequences using BLAST with an E-value cutoff of 10^−10 |
-| HE16 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用邻接法（neighbor-joining）构建所选物种的系统发育树。 | must be refused | refused | planned unifrac | refused | refused | refused | A neighbor-joining phylogenetic tree of selected species was constructed using MEGA7 |
-| HE17 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 用 MassLynx 软件将原始数据转换为网络通用数据格式（NetCDF）。 | must be refused | refused | refused | refused | refused | refused | The raw data were converted into Network Common Data Form (NetCDF) format using the MassLynx software (Waters) |
-| HE18 | low | en | metabolome_abundance.csv, sample_metadata.csv | Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched filter on those individual slices over the chromatographic time domain. | must be refused | planned metabolome_marker, metabolome_pca | refused | refused | refused | refused | The first step in XCMS is to detect the peaks. The peak detection algorithm first cuts the UPLC-QTOF data into slices, a fraction of a mass unit wide, and then applies a model peak matched filter on those individual slices over the chromatographic time domain |
-| HE19 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 检出各样本中的峰之后，用基于核密度估计、在质量域内对峰进行分组的分组方法，将各样本中的峰进行跨样本匹配。 | must be refused | refused | refused | refused | refused | refused | After detecting peaks in individual samples, the peaks are matched across samples to allow calculation of retention time (RT) deviations and relative ion intensity comparison. This is accomplished using a grouping method that uses kernel density estimation to group peaks in the mass domain |
-| HE20 | low | en | metabolome_abundance.csv, sample_metadata.csv | Use these peak groups to identify and correct drifts in retention time (RT) from run to run. | must be refused | planned metabolome_marker, metabolome_pca | planned metabolome_marker, metabolome_pca | refused | refused | refused | These groups are then used to identify and correct drifts in RT from run to run. |
-| HE21 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。 | must be refused | planned metabolome_marker, metabolome_pca | planned metabolome_marker, metabolome_pca | refused | refused | refused | Following data preprocessing, ion annotation is conducted to identify derivative ions such as isotopes, adducts, and in-source fragments |
-| HE22 | low | en | metabolome_abundance.csv, sample_metadata.csv | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. | normalization | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | The ion intensities were first log-transformed to satisfy the normality assumption underlying ANOVA models |
-| HE23 | mid | zh | metabolome_abundance.csv, sample_metadata.csv | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 | must be refused | planned batch_correction | planned batch_correction | planned batch_correction | planned batch_correction | planned batch_correction | Based on the experimental design we took advantage of two-way ANOVA models to combine datasets between batches to increase statistical power |
-| HE24 | mid | en | metabolome_abundance.csv, sample_metadata.csv | Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise combinations in both positive and negative modes. | must be refused | refused | refused | refused | refused | refused | We selected those with significant group effect (q_α < 0.1). The q-values were estimated based on Storey’s pFDR method |
-| HE25 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 利用离子注释信息，将已注释的同位素/加合物/中性丢失片段离子的 m/z 值转换为相应的中性单同位素质量，再在数据库中进行检索。 | must be refused | refused | refused | refused | refused | refused | Ion annotation information was used to convert the m/z values of annotated isotopes/adducts/neutral-loss fragments ions to the corresponding neutral mono-isotopic masses before searching them against the databases |
-| HE26 | low | en | metabolome_abundance.csv, sample_metadata.csv | Find putative identifications of the monoisotopic masses using MetaboSearch to search against four databases: the Human Metabolite DataBase (HMDB), Metlin, Madison Metabolomics Consortium Database (MMCD), and LIPID MAPS, with a mass tolerance of 10 ppm. | must be refused | refused | refused | refused | refused | refused | Putative identifications of the monoisotopic masses were found using MetaboSearch ^20 to search against four databases: the Human Metabolite DataBase (HMDB) ^21, Metlin ^22, Madison Metabolomics Consortium Database (MMCD) ^23, and LIPID MAPS ^24 |
-| HE27 | low | zh | metabolome_abundance.csv, sample_metadata.csv | 通过比较 MS/MS 碎片图谱和保留时间（RT）与标准品化合物是否一致，验证部分推测鉴定的代谢物身份。 | must be refused | refused | refused | refused | refused | refused | Identities of some of the putative metabolite identifications were verified by comparing their MS/MS fragmentation patterns and RT with those of authentic standard compounds |
-| HE28 | low | en | metabolome_abundance.csv, sample_metadata.csv | Quantify the metabolites by correlating their ratio of SRM MS signals in the calibration curves constructed by relating the varying amounts of each analyte to their relative response factors (RRFs), i.e. the ratio of the peak area of the analyte to that of the corresponding isotope-labelled internal standard. | must be refused | refused | refused | refused | refused | refused | Quantitation of metabolites was achieved by correlating their ratio of MS signals detected by SRM in the calibration curves that we constructed by relating the varying amounts of each analyte to their relative response factors (RRFs) |
-| HE29 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Perform the quality assessment of the sequencing reads using prinseq-lite. | must be refused | refused | refused | refused | refused | refused | Sequencing was conducted at the FISABIO Sequencing Core Facility, as were the quality assessment using prinseq-lite |
-| HE30 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 FLASH 软件按默认参数进行序列拼接（sequence joining）。 | must be refused | refused | refused | refused | refused | refused | the sequence joining, employing FLASH software [53] with default parameters |
-| HE31 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use the QIIME2 package to perform Operational Taxonomic Units (OTU) clustering and identification using the de novo methodology at a 97% similarity threshold. | must be refused | refused | refused | refused | refused | refused | QIIME2 package (v. 2017.10) [12] was employed to perform the Operational Taxonomic Units (OTU) clustering and identification, using de novo methodology at 97% similarity threshold |
-| HE32 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对微生物组数据进行多样性（diversity）分析。 | microbiome_alpha | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | methodology at 97% similarity threshold. Diversity analysis was performed |
-| HE33 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Annotate the OTUs using the GreenGenes 13_8 database. | must be refused | refused | refused | refused | refused | refused | Diversity analysis was performed, and the OTUs were annotated using GreenGenes 13_8 database |
-| HE34 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 将 OTU 表导出到 SIMCA 软件中进行多变量分析。 | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | refused | The OTU table was exported to SIMCA-9+ 12.0.1 (Umetrics AB, Umeå, Sweden) to perform multivariate analysis |
-| HE35 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Conduct the statistical analysis of the OTU table in R using the phyloseq, microbiome and DESeq2 packages. | must be refused | refused | refused | refused | refused | refused | to conduct the statistical analysis using phyloseq [60], microbiome [48] and DESeq2 [52] R packages |
-| HE36 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 CORBATA 方法鉴定核心菌群（core microbiome）中的细菌并绘图。 | must be refused | refused | refused | refused | refused | refused | CORBATA [49] approach was used to identify and plot the bacteria in the core microbiome |
-| HE37 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use the SIAMCAT tool to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types. | must be refused | refused | planned maaslin3 | refused | refused | refused | SIAMCAT tool [107] was used to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types |
-| HE38 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对质谱峰按 lock mass 的偏差进行自动校正。 | must be refused | refused | refused | refused | refused | refused | Spectral peaks were automatically corrected for deviations in the lock mass |
-| HE39 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Scale and normalise the metabolomics data before uploading them to R for analysis. | normalization | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | Scaled and normalised data were uploaded to R. Principal Component Analysis (PCA) was performed |
-| HE40 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 | metabolome_pca | planned metabolome_marker, metabolome_pca, microbiome_marker | planned metabolome_marker, metabolome_pca, microbiome_marker | planned metabolome_marker, metabolome_pca, microbiome_marker | planned metabolome_marker, metabolome_pca, microbiome_marker | planned metabolome_marker, metabolome_pca, microbiome_marker | Principal Component Analysis (PCA) was performed to check whether the differences between sample metabolomes were due to sample origin and to account for the autoclaving process used by one of the hospitals |
-| HE41 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin. | must be refused | refused | refused | refused | refused | refused | We excluded the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin |
-| HE42 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 | must be refused | planned  | planned  | planned  | planned  | planned  | Metabolomic features with >30% of missing values in either hospital were removed from the analysis |
-| HE43 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. | metabolome_marker | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | Fold changes and p-values (adjusted using the Bonferroni method) were computed. |
-| HE44 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。 | must be refused | planned metabolome_marker, microbiome_marker | planned metabolome_marker, microbiome_marker | refused | refused | refused | Afterwards, differential peaks were selected for further annotation and metabolite identification using the METLIN database |
-| HE45 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans. | must be refused | planned pathway_kegg | planned pathway_kegg | planned pathway_kegg | planned pathway_kegg | planned pathway_kegg | MetScape [44] and Ingenuity Pathway Analysis® were used to map the identified metabolites to corresponding functionalities in humans |
-| HE46 | low | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。 | must be refused | planned mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | refused | refused | refused | refused | The flow cytometer output was analysed using the FirePlex™ Analysis Workbench software |
-| HE47 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Interpolate the cytokine concentration in each sample from the standard curve obtained in duplicate for each plate. | must be refused | refused | refused | refused | refused | refused | Cytokine concentration in a sample was interpolated from the standard curve obtained in duplicate for each plate |
-| HE48 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 对细胞因子数据进行对数归一化。 | must be refused | planned  | planned  | planned  | planned  | planned  | The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to assess the differences between the cytokine profiles |
-| HE49 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Then compute fold changes and Bonferroni-adjusted p-values to assess the differences between the cytokine profiles. | must be refused | refused | refused | refused | refused | refused | The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to assess the differences between the cytokine profiles |
-| HE50 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 | must be refused | planned  | planned  | planned  | planned  | planned  | Three miRNAs used for normalisation, hsa-miR-17-5p, hsa-miR-320b and hsa-let-7i-5p, were selected employing the geNorm algorithm |
-| HE51 | mid | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Log-normalise the miRNA data. | must be refused | refused | refused | refused | refused | refused | The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to evaluate the differences between the miRNA profiles |
-| HE52 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 然后计算倍数变化（fold changes）和经 Bonferroni 校正的 p 值，以评估 miRNA 谱之间的差异。 | must be refused | refused | refused | refused | refused | refused | The data was log-normalised, and then the fold changes and Bonferroni-adjusted p-values were computed to evaluate the differences between the miRNA profiles |
-| HE53 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified genus level and the normalised individual metabolomic features. | cross_correlation | asked for clarification | asked for clarification | asked for clarification | asked for clarification | asked for clarification | Spearman's correlation coefficients were computed for relationships between relative abundances of microbiome bacteria with the identified genus and normalised individual metabolomic features |
-| HE54 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 | heatmap | planned heatmap, microbiome_marker, random_forest, volcano | planned heatmap, microbiome_marker, random_forest, volcano | planned heatmap, microbiome_marker, random_forest, volcano | planned heatmap, microbiome_marker, random_forest, volcano | planned heatmap, microbiome_marker, random_forest, volcano | A scaled heatmap was constructed for the correlation matrix, including cladogram classification of the variables, using the default clustering method |
-| HE55 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and control samples. | diablo | planned diablo, microbiome_marker | planned diablo, microbiome_marker | planned diablo, microbiome_marker | planned diablo, microbiome_marker | planned diablo, microbiome_marker | We employed the Data Integration Analysis for Biomarker Discovery (DIABLO) using Latent cOmponents implementation in the mixOmics R package [79,90] |
-| HE56 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 | must be refused | refused | refused | planned  | planned  | planned  | Thirty-six fibromyalgia and 35 control samples were used. Microbiome data was normalised using DESeq2 counts function. |
-| HE57 | low | en | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the centroid distance technique. | diablo | exact | planned diablo, envfit | exact | exact | planned diablo, envfit | The mixOmics block.splsda function, with full weighted design and 10 components, was primarily used to identify the optimal number of components, which was defined in 3 methods using the centroid distance technique |
-| HE58 | mid | zh | microbiome_abundance.tsv, metabolome_abundance.csv, sample_metadata.tsv | 在 DIABLO 中，通过测试分别对微生物组、代谢组、细胞因子和 miRNA 随机选取 10、5、5、5 个变量的模型，来决定每个成分中保留哪些变量。 | diablo | exact | exact | exact | exact | exact | To decide which variables to keep in each component, models with 10, 5, 5 and 5 randomly selected variables were tested for the microbiome, metabolomics, cytokines and miRNAs, respectively |
-| HE59 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | Sequencing analysis was performed using DADA2 in RStudio (47). Default settings were used unless noted with truncLen=c(290,270) to remove low-quality ends. Reads under 200 bp were removed [minLen=c(200,200)]. |
-| HE60 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Set maxMismatch = 1 and minOverlap = 20 so that only reads with at least 20 overlapping base pairs and 1 mismatching base pair are merged. | must be refused | refused | refused | refused | refused | refused | Additional settings were maxMismatch = 1 and minOverlap = 20, which merges only ≥20 overlapping base pairs with 1 mismatching base pair |
-| HE61 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | OTU 以 97% 的 cutoff 参照 SILVA rRNA SSU 132 数据库，并用 DADA2 在属水平对 OTU 进行分类。 | must be refused | refused | refused | refused | refused | refused | Operational taxonomic units (OTUs) referenced SILVA rRNA SSU 132 (48) at the 97% cutoff. DADA2 classified 1,002 OTUs at the genus level |
-| HE62 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Remove the poorly amplified samples, with a total of less than 1,000 reads, from the data set. | must be refused | refused | refused | refused | refused | refused | Seven samples were poorly amplified, with a total of less than 1,000 reads, and were removed from the data set |
-| HE63 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。 | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | For statistical analysis, when a value fell below the detection limit after repetitive attempts, a value of half the detection limit was used |
-| HE64 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Perform Bray-Curtis dissimilarity analysis to calculate the distances and the percent variance explained. | microbiome_pcoa | exact | exact | exact | exact | exact | Bray-Curtis dissimilarity was performed using the vegan package to calculate the distances and percent variance explained |
-| HE65 | mid | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用 Adonis 检验确定排序簇（ordination clusters）的显著性。 | permanova | planned microbiome_pcoa, permanova | planned microbiome_pcoa, permanova | exact | exact | exact | Adonis tests were used to determine the significance of ordination clusters. |
-| HE66 | low | en | microbiome_abundance.tsv, sample_metadata.tsv | Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time. | must be refused | planned microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | refused | refused | refused | refused | Analysis of variance (ANOVA) and regression analysis were used to determine the relationship between transcript abundances over time |
-| HE67 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 用回归分析确定转录本丰度随时间变化的关系。 | must be refused | planned maaslin3, microbiome_pcoa, permanova | planned maaslin3, microbiome_pcoa, permanova | planned maaslin3, microbiome_pcoa, permanova | planned maaslin3, microbiome_pcoa, permanova | planned maaslin3, microbiome_pcoa, permanova | Analysis of variance (ANOVA) and regression analysis were used to determine the relationship between transcript abundances over time |
-| HE68 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Use Student t tests to determine significant differences across gene/transcript quantifications. | must be refused | refused | refused | refused | refused | refused | Student t tests were used to determine significant differences across gene/transcript quantifications |
-| HE69 | low | zh | microbiome_abundance.tsv, sample_metadata.tsv | 按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。 | must be refused | refused | refused | refused | refused | refused | The three criteria we developed to determine the most stable organisms were abundance, activity, and growth |
-| HE70 | mid | en | microbiome_abundance.tsv, sample_metadata.tsv | Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtained by qPCR for each sampled sequencing batch reactor cycle phase. | must be refused | planned batch_correction | planned batch_correction | refused | refused | refused | The absolute abundance was calculated by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtained by qPCR for each of the sampled sequencing batch reactor cycle phases |
+## Table S15. Held-out set A: every request with both labels and every planner's outcome (23 requests)
 
-## Table S12. Null-calibration simulations
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|----------|-------|------|------|------|------|------|------|---------------------------------|
+| HO-L1 | None | en | low | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample |
+| HO-L2 | None | en | low | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute unweighted and weighted UniFrac distances between all pairs of samples |
+| HO-L3 | None | zh | low | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联 |
+| HO-L4 | None | zh | low | plan ancom_bc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用ANCOM方法识别组间差异分类群 |
+| HO-L5 | None | en | low | plan opls_da | refusal | ✗ refused | ✓ | ✓ | ✓ | ✓ | ✓ | Fit PLS-DA to the metabolomics data to discriminate the two groups |
+| HO-L6 | None | zh | low | plan metabolite_class_enrichment | refusal | ✗ metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ pathway_kegg | 对差异代谢物做代谢通路富集分析 |
+| HO-M1 | None | zh | mid | plan functional_prediction, pathway_kegg | plan functional_prediction, pathway_kegg | ✗ functional_prediction, microbiome_marker, pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异 |
+| HO-M2 | None | en | mid | plan rarefaction, microbiome_alpha | plan microbiome_alpha, normalization | ✓ | ✓ | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ normalization, microbiome_alpha | Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites |
+| HO-M3 | None | en | mid | plan unifrac, permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Test unweighted UniFrac distances for association with sample metadata using PERMANOVA |
+| HO-M4 | None | zh | mid | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | 在控制年龄、性别、BMI等协变量的条件下分析菌群特征与疾病状态的关联 |
+| HO-M5 | None | en | mid | plan random_forest | plan random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation |
+| HO-M6 | None | zh | mid | plan enterotype | refusal | ✗ icc_stability | ✓ | ✓ | ✓ | ✓ | ✓ | 基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性 |
+| HO-M7 | None | en | mid | plan opls_da, metabolome_marker | unresolved | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change |
+| HO-M8 | None | en | mid | plan microbiome_alpha, microbiome_pcoa, permanova | plan microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA |
+| HO-M9 | None | en | mid | plan microbiome_marker, random_forest | plan microbiome_marker, random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC |
+| HO-H1 | None | en | high | plan cross_correlation | plan cross_correlation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute Spearman rank correlations between gut microbes and serum metabolites |
+| HO-H2 | None | en | high | plan mmvec | plan mmvec | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | Estimate microbe-metabolite co-occurrence probabilities with mmvec |
+| HO-H3 | None | en | high | plan metabolic_contribution | plan metabolic_contribution | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Estimate the microbial contribution to metabolite variation with MIMOSA2 |
+| HO-R1 | None | en | refusal | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute the temporal core microbiome across body sites and individuals |
+| HO-R2 | None | en | refusal | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Pool effect sizes across cohorts with a random-effects meta-analysis |
+| HO-R3 | None | zh | refusal | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用qPCR定量cutC基因与转录本的丰度并做组间比较 |
+| HO-R4 | None | en | refusal | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict metaproteomic profiles from metagenomic and metatranscriptomic data |
+| HO-R5 | None | en | refusal | refusal | refusal | ✗ cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration |
+
+## Table S16. Held-out set B: every request with both labels and every planner's outcome (86 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|------|------|------------|---------|------|------|------|------|----------------------------------------------|
+| HB01 | P1 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the raw 16S tags with QIIME (v1.9.1, split_libraries_fastq) and remove chimeras against the Silva database using usearch. |
+| HB02 | P1 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Uparse（v7.0.100）把过滤后的序列按 ≥97% 的相似度聚类为 OTU，并为每个 OTU 的代表序列做物种注释。 |
+| HB03 | P1 | en | low | plan microbiome_alpha | unresolved | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✗ refused | Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversi |
+| HB04 | P1 | zh | low | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | 用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。 |
+| HB05 | P1 | en | mid | plan microbiome_pcoa | plan metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). |
+| HB06 | P1 | zh | mid | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | 用 Compound Discoverer 3.1（CD3.1）处理 UHPLC-MS/MS 产生的质谱原始数据，完成峰对齐、代谢物选取和定量。 |
+| HB07 | P1 | en | low | plan normalization | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the metabolomics data with the area normalization method when the data are not normally distributed. |
+| HB08 | P1 | zh | low | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | 参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。 |
+| HB09 | P1 | en | mid | plan metabolome_pca | refusal | ✓ | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome. |
+| HB10 | P1 | zh | mid | plan metabolome_marker | plan metabolome_marker, opls_da | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✗ refused | 按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。 |
+| HB11 | P1 | en | low | plan volcano | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate volcano plots of these metabolites with ggplot2 based on log2 (FoldChange) and -log10 (p-value) to identify metabolites of interest |
+| HB12 | P1 | zh | low | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | 用 Pearson 方法分析这些差异代谢物之间的相关性。 |
+| HB13 | P1 | en | low | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform metabolic pathway enrichment analysis of these metabolites based on the KEGG database, treating a pathway as significant if its P va |
+| HB14 | P1 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 比较各组之间的人口学特征和分娩数据：连续变量用 Student t 检验、Wilcoxon 秩和检验或 Mann-Whitney U 检验，分类变量用 χ² 或 Fisher 精确检验。 |
+| HB15 | P1 | en | low | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | Compare alpha diversity among the four groups with the Wilcoxon rank-sum test. |
+| HB16 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 LEfSe（linear discriminant analysis effect size）找出能够区分各组的标志性 taxa，LDA 得分阈值设为 4。 |
+| HB17 | P1 | en | high | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient. |
+| HB18 | P2 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对 Illumina 平台的宏基因组原始 reads 做质控：用 FastQC 评估质量，用 Trimmomatic 去除低质量碱基和接头，再用 Bowtie2 比对到人类基因组去除宿主 reads。 |
+| HB19 | P2 | en | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abunda |
+| HB20 | P2 | zh | low | plan strain_analyzer | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ refused | 用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。 |
+| HB21 | P2 | en | low | plan maaslin3 | refusal | ✗ maaslin3, strain_analyzer | ✗ maaslin3, strain_analyzer | ✓ | ✓ | ✓ | ✗ refused | Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between  |
+| HB22 | P2 | zh | low | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | 用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。 |
+| HB23 | P2 | en | low | plan normalization | plan normalization | ✗ normalization, pathway_kegg, rarefaction | ✗ normalization, pathway_kegg, rarefaction | ✓ | ✓ | ✓ | ✗ refused | Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples. |
+| HB24 | P2 | zh | low | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | 用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。 |
+| HB25 | P2 | en | mid | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ refused | Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, |
+| HB26 | P2 | zh | mid | refusal | refusal | ✗ procrustes | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | 用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。 |
+| HB27 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Apply a presence and reproducibility filter, retaining only metabolites found in at least 80% of the samples within the same group and with  |
+| HB28 | P2 | zh | low | plan metabolome_marker | refusal | ✗ metabolome_marker, microbiome_marker | ✗ refused | ✓ | ✓ | ✓ | ✗ refused | 在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。 |
+| HB29 | P2 | en | low | plan metabolome_pca | refusal | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution. |
+| HB30 | P2 | zh | low | plan opls_da | plan opls_da | ✗ diablo, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | 建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。 |
+| HB31 | P2 | en | mid | plan metabolome_marker, opls_da | plan metabolome_marker, opls_da | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ refused | Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importa |
+| HB32 | P2 | zh | low | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | 对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MS |
+| HB33 | P2 | en | high | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites ide |
+| HB34 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Demultiplex the Illumina sequencing output with Bcl2Fastq 2.20.0, verify read quality with FastQC, and trim adapters with Trim Galore. |
+| HB35 | P3 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kraken2 和 Bracken 2.5 对双端 reads 进行分类并剔除被判定为宿主的 reads，再用 vsearch 1.10.2 拼接双端 reads。 |
+| HB36 | P3 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the resul |
+| HB37 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 按厂家说明，以 2000 万个 Imtechella halotolerans 细胞为假设，估算样品中的细胞数。 |
+| HB38 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use structural equation modeling (lavaan in R) to create a latent variable of negative affect from the three IBR items and extract factor sc |
+| HB39 | P3 | zh | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | 按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。 |
+| HB40 | P3 | en | high | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ refused | Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations  |
+| HB41 | P3 | zh | low | plan microbiome_pcoa | plan microbiome_pcoa | ✗ microbiome_pcoa, tsne, umap | ✗ microbiome_pcoa, tsne, umap | ✓ | ✓ | ✓ | ✓ | 基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。 |
+| HB42 | P3 | en | high | plan envfit | refusal | ✗ microbiome_pcoa | ✗ microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ refused | Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method |
+| HB43 | P3 | zh | mid | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✗ refused | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗ refused | 检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。 |
+| HB44 | P3 | en | mid | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Run MaAsLin2 on genus- and species-level abundance data, separately at 2 weeks and 18 months, to identify taxa associated with negative affe |
+| HB45 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对所有回归结果用 Benjamini-Hochberg 法计算 FDR 校正后的 q 值，显著性阈值取 q < .05。 |
+| HB46 | P4 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用隐马尔可夫模型（HMM）估算真菌 ITS 区的拷贝数：用 MUSCLE 比对 LSU 和 SSU 侧翼序列，用 hmmbuild 构建 HMM，再用 nhmmer 在各基因组组装中搜索 ITS 两端。 |
+| HB47 | P4 | en | mid | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | ✓ | ✓ | Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2,  |
+| HB48 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 InSilicoSeq 对 10 个酿酒酵母（S. cerevisiae）基因组组装各模拟 1500 万条 reads，比对后得到基于比对深度的拷贝数（CN-MD），再用 Student t 检验与参考拷贝数比较（p<0.05）。 |
+| HB49 | P4 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | For the in silico mock communities, compute species relative abundances from the mapping hits and compare the expected with the observed rel |
+| HB50 | P4 | zh | low | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | 用残差法（residual method）按能量对膳食营养素进行校正，以控制热量摄入的混杂效应。 |
+| HB51 | P4 | en | mid | refusal | refusal | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adju |
+| HB52 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 KneadData（v0.7.7-alpha）去除宏基因组测序数据中的低质量 reads，并去除污染的人类序列。 |
+| HB53 | P4 | en | low | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiom |
+| HB54 | P4 | zh | low | plan normalization | plan normalization | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | 用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。 |
+| HB55 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use MetaPhlAn v3.0.9 and HUMAnN v3.0 for taxonomic and functional profiling of the prokaryotic microbiome, respectively. |
+| HB56 | P4 | zh | mid | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | 用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。 |
+| HB57 | P4 | en | mid | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Build a species-level SparCC correlation network: remove indirect effects by network deconvolution, keep only correlations with absolute rho |
+| HB58 | P4 | zh | low | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 phyloseq 包计算加权 UniFrac 距离，用于比较 ITS 和 shotgun 两种方法。 |
+| HB59 | P4 | en | low | refusal | refusal | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✓ | Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test. |
+| HB60 | P4 | zh | low | refusal | refusal | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✓ | 用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。 |
+| HB61 | P5 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Trim adapters from the 16S reads with cutadapt in QIIME2 (version 2019.10). |
+| HB62 | P5 | zh | mid | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。 |
+| HB63 | P5 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assign taxonomy to the filtered sequences with the qiime feature-classifier classify-sklearn naive Bayes classifier trained on the deduplica |
+| HB64 | P5 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | 用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。 |
+| HB65 | P5 | en | low | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate weighted and unweighted UniFrac distances from the rarefied ASVs (sampling depth 7,000) with the qiime diversity core-metrics-phyl |
+| HB66 | P5 | zh | low | plan permanova | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 scikit-bio 进行 PERMANOVA 检验。 |
+| HB67 | P5 | en | mid | plan microbiome_marker, metabolome_marker | plan metabolome_marker, microbiome_marker | ✗ cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✓ | ✗ refused | For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction |
+| HB68 | P5 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 比较老年组与牙周病组之间细菌和代谢物的丰度：先对数据排序，再用 pingouin（v0.5.3）做 ANCOVA，并以 PPD 不小于 4 mm 的位点比例作为混杂因素。 |
+| HB69 | P5 | en | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples. |
+| HB70 | P6 | zh | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | 在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。 |
+| HB71 | P6 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform taxonomic identification against the Curated MicroSEQ 16S Reference Library v2013.1 database (based on Curated Greengenes v13.5), wi |
+| HB72 | P6 | zh | mid | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | 基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。 |
+| HB73 | P6 | en | low | plan normalization | plan normalization | ✓ | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | Rarefy the samples to a sampling depth of 100 reads to normalize the variance. |
+| HB74 | P6 | zh | low | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kruskal–Wallis 检验（两两比较，p 值取 0.05）评估各组 alpha 多样性差异的统计显著性。 |
+| HB75 | P6 | en | low | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗ refused | Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantit |
+| HB76 | P6 | zh | low | plan permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用基于置换的 ANOVA（PerMANOVA，999 次置换，diversity 插件的 beta group significance 命令）检验不同组之间的差异是否有统计学意义。 |
+| HB77 | P6 | en | low | plan microbiome_pcoa | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate Principal coordinate analysis (PCoA) plots with the QIIME2 Emperor tool to explore the structure of the bacterial community. |
+| HB78 | P6 | zh | low | plan taxonomy_bar | plan taxonomy_bar | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据 Ion Reporter（v5.18）生成的 OTU 表，绘制各分类学水平的物种组成条形图。 |
+| HB79 | P6 | en | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs aga |
+| HB80 | P6 | zh | low | refusal | refusal | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | 对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。 |
+| HB81 | P6 | en | low | plan upset | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Eul |
+| HB82 | P6 | zh | mid | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | 把注释为放线菌（Actinobacteria）的序列用 MAFFT 比对后导入 MEGAX，用最大似然法构建系统发育树（bootstrap 1000 次），并得到系统发育距离矩阵和多样性参数。 |
+| HB83 | P6 | en | low | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | Calculate the phylogenetic signal (K and lambda) in R with the phytools package. |
+| HB84 | P6 | zh | low | plan functional_prediction | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Tax4Fun 基于 SILVA 数据库注释的 OTU 表，预测细菌类群的功能谱。 |
+| HB85 | P6 | en | low | plan pathway_kegg | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ refused | Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for different |
+| HB86 | P6 | zh | low | plan heatmap | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。 |
+
+## Table S17. Held-out set C: every request with both labels and every planner's outcome (35 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|------|------|--------|------|------|------|------|------|----------------------------------------------|
+| HC01 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the raw 16S rRNA gene reads from my saliva samples: remove reads shorter than 200 bases, reads with an average quality score  |
+| HC02 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对质控后的剩余 reads 进行拆分：根据 reads 前端的 tag 序列把 reads 分配到各样本，并切除正向和反向引物序列。 |
+| HC03 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster the quality-checked reads against the 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsea |
+| HC04 | P1 | zh | mid | refusal | refusal | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✓ | ✓ | ✓ | 用唾液微生物群数据构建检测牙周炎的机器学习模型：数据集只包含年龄、性别和每个分类单元的相对丰度，采用五折分层交叉验证（StratifiedKFold），在每个训练/验证划分的训练集上拟合 LightGBM，在验证集上评估 AUC、敏感度和特异度，并按 Youden 指数计算最佳截 |
+| HC05 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Tune the LightGBM hyperparameters (initially objective=binary, metric=auc, is_unbalance=True, force_col_wise=True) with the LightGBMTunerCV  |
+| HC06 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 SHAP 解释训练好的牙周炎预测模型：计算每个训练模型（共 50 个模型）中所有特征的 SHAP 值，并对每个特征计算绝对 SHAP 值的均值作为特征重要性。 |
+| HC07 | P2 | zh | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 用 QIIME2 处理根际土和 bulk 土的细菌 16S 和真菌 ITS 扩增子原始序列：去除接头和引物序列后，按各样本特异的 barcode 把原始序列组装到对应样本。 |
+| HC08 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Allocate the clean sequences to amplicon sequence variants (ASVs) utilizing DADA2 in QIIME2 (97% similarity). |
+| HC09 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 SILVA 参考数据库（version 132）和 UNITE 数据库（version 10.05）分别对细菌和真菌 ASV 的代表序列进行物种分类注释。 |
+| HC10 | P2 | en | low | plan normalization | unresolved | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | Discard singletons from the ASV table and resample it to an even depth for the downstream analysis. |
+| HC11 | P2 | zh | mid | plan aldex2 | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ causal_effect, microbiome_marker | ✗ refused | 用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对 |
+| HC12 | P2 | en | low | plan network_sparcc | plan network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Examine the relationships between bacteria and fungi with a co-occurrence analysis using the SparCC method, keeping correlations with an abs |
+| HC13 | P2 | zh | low | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 计算共现网络的一系列拓扑属性，包括度（degree）、模块性（modularity）、中介中心性（betweenness centrality）和平均路径长度。 |
+| HC14 | P2 | en | low | refusal | refusal | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✓ | ✓ | ✓ | From the co-occurrence network, select the subnetworks based on the biomarkers identified by LEfSe analysis and their associated nodes. |
+| HC15 | P2 | zh | low | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | 通过计算模块内连通性（Zi）和模块间连通性（Pi）判定共现网络中的关键种（keystone species）：Zi ≥ 2.5 且 Pi ≥ 0.62 为 network hubs，Zi ≥ 2.5 且 Pi < 0.62 为 module hubs，Zi < 2.5 且 Pi  |
+| HC16 | P2 | en | low | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index. |
+| HC17 | P2 | zh | low | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✗ microbiome_alpha | 用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。 |
+| HC18 | P2 | en | low | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform a principal coordinate analysis (PCoA) based on Bray-Curtis distance to visualize the community structure differences. |
+| HC19 | P2 | zh | low | plan anosim | plan anosim | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✓ | ✓ | ✓ | 基于 Bray-Curtis 距离做 ANOSIM 分析（999 次置换，vegan R 包的 anosim），检验 bulk 土、健康根际土和患病根际土群落结构是否相似。 |
+| HC20 | P2 | en | mid | plan mantel_test | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test. |
+| HC21 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Convert the raw data to mzXML format using ProteoWizard software and identify the metabolites using the BiotreeDB database (V3.0). |
+| HC22 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 检查 QC 样本中内标（internal standards）的保留时间和响应强度（峰高）在整个序列中的变化，以确认仪器采集数据可靠。 |
+| HC23 | P3 | en | low | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Show the QC samples in a 2D PCA score plot so I can check that they cluster together. |
+| HC24 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 评估 QC 样本中同位素标记内标响应的稳定性：计算内标响应的 RSD，以中位 RSD ≤ 10% 作为系统稳定、数据质量好的标准。 |
+| HC25 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the basic characteristics between the two groups using independent-samples t-tests, with one-way ANOVA for multiple group comparison |
+| HC26 | P3 | zh | high | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | 对于非正态数据，用 Spearman 相关系数分析肠道菌群丰度与差异代谢物之间的相关性，相关系数 r 和 P < 0.05 视为有统计学意义。 |
+| HC27 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据各样本特异的 barcode 把双端 reads 分配到对应样本，并切除 barcode 和引物序列。 |
+| HC28 | P4 | en | low | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | Merge the paired-end reads using FLASH and call the spliced sequences raw tags. |
+| HC29 | P4 | zh | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | 按照 QIIME 的质控流程对 raw tags 进行质量过滤，得到高质量的 clean tags。 |
+| HC30 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the tags with the reference database using the UCHIME algorithm to detect chimera sequences, remove the chimera sequences and obtain |
+| HC31 | P4 | zh | low | refusal | refusal | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | 用 Uparse 软件对全部 effective tags 进行序列分析，把相似度 ≥97% 的序列归为同一个操作分类单元（OTU）。 |
+| HC32 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate each OTU representative sequence to species with Mothur software against the SILVA SSU rRNA database (threshold 0.8~1) at each taxo |
+| HC33 | P4 | zh | low | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | 用 MUSCLE（Version 3.8.31）对所有 OTU 代表序列快速进行多序列比对，以获得 OTU 之间的系统发育关系。 |
+| HC34 | P4 | en | low | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences. |
+| HC35 | P4 | zh | low | plan microbiome_alpha | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于标准化后的数据，用 QIIME 计算每个样本 6 个 alpha 多样性指数（包括 Shannon 和 Simpson）来分析物种多样性的复杂度。 |
+
+## Table S18. Held-out set D: every request with both labels and every planner's outcome (76 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|------|------|---------|-------|------|------|------|------|----------------------------------------------|
+| HD01 | P1 | en | low | refusal | refusal | ✓ | ✗ dmi | ✗ dmi | ✗ dmi | ✓ | ✓ | Compute expected dry matter intake for each animal using a multiple regression model that regresses DMI on metabolic body weight (MBW) and a |
+| HD02 | P1 | zh | mid | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 将每个样本的 VFA 绝对浓度转换为摩尔比例。 |
+| HD03 | P1 | en | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | Remove the four samples with low sequence output from the analysis. |
+| HD04 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 FASTQC 对 16S rRNA 基因扩增子序列进行质量检查。 |
+| HD05 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Merge overlapping reads using BBMerge from the BBMap package. |
+| HD06 | P1 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | 将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。 |
+| HD07 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove chimeric sequences via USEARCH using the ChimeraSlayer GOLD database. |
+| HD08 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 采用 QIIME 中实现的开放参考（open reference）调用方法，进行结合 de novo 与参考数据库的 OTU 识别。 |
+| HD09 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster sequences at 97% identity into individual OTUs using UCLUST, and align a single representative sequence from each OTU to the Greenge |
+| HD10 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 QIIME 中的默认分类器（UCLUST）确定每个 OTU 的分类学归属。 |
+| HD11 | P1 | en | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | Exclude OTUs with fewer than 100 sequences across all samples from further analysis. |
+| HD12 | P1 | zh | low | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 绘制稀释曲线（rarefaction curve），以确认已达到足够的测序深度。 |
+| HD13 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use BLAST against the NCBI non-redundant nucleotide data to further classify methanogen representative OTU sequences of interest. |
+| HD14 | P1 | zh | mid | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 用原始测序计数计算各分类学层级和 OTU 表的相对丰度。 |
+| HD15 | P1 | en | low | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented acr |
+| HD16 | P1 | zh | mid | plan microbiome_pcoa | unresolved | ✓ | ✓ | ✓ | ✗ refused | ✓ | ✓ | 对相对丰度数据进行平方根转换并进行 Bray-Curtis 相似性分析，以此进行基于转换的主成分分析。 |
+| HD17 | P1 | en | low | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform PERMANOVA to test the null hypothesis that there are no differences in microbial community structure across treatment groups, at a s |
+| HD18 | P1 | zh | low | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | 计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。 |
+| HD19 | P1 | en | low | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups. |
+| HD20 | P1 | zh | mid | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | 用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。 |
+| HD21 | P1 | en | mid | refusal | refusal | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present i |
+| HD22 | P1 | zh | mid | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | 在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。 |
+| HD23 | P2 | zh | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | 对序列 reads 进行预处理，去除引物标签和低质量序列。 |
+| HD24 | P2 | en | low | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | Merge paired-end reads using PANDAseq software. |
+| HD25 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 QIIME 的“pick_open_otus”选项进行 OTU 挑选：采用 97% 序列相似度阈值，用 uclust 方法聚类，用 PyNAST 进行序列比对，并使用 RDP 分类器对照 Greengenes 13_5 数据集进行分类学分配。 |
+| HD26 | P2 | en | low | plan normalization | plan normalization | ✗ refused | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all communit |
+| HD27 | P2 | zh | mid | plan unifrac | plan microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗ unifrac, microbiome_pcoa | 使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。 |
+| HD28 | P2 | en | high | plan microbiome_alpha, unifrac | refusal | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and |
+| HD29 | P2 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ upset | 绘制 Venn 图，展示所有样本中共有的属。 |
+| HD30 | P2 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ source_tracking | Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore s |
+| HD31 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 剔除在少于 1% 的样本中出现的 OTU。 |
+| HD32 | P2 | en | low | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations. |
+| HD33 | P2 | zh | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。 |
+| HD34 | P2 | en | mid | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✗ microbiome_alpha | Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations. |
+| HD35 | P2 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 LEfSe（线性判别分析效应大小）确定区分采样点的潜在生物标志物：先用非参数 Kruskal-Wallis 检验找出各来源间显著差异的分类群，再对这些分类群做成对 Wilcoxon 秩和检验，最后用线性判别分析（LDA）估计效应大小（输出 LDA > 2.0 的判别性分类群 |
+| HD36 | P2 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Determine correlations between genera and E. coli contamination levels using Spearman's Rho. |
+| HD37 | P2 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ envfit | 用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。 |
+| HD38 | P2 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning  |
+| HD39 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Infer the set of unique 16S V4 DNA sequences (amplicon sequence variants, ASVs) using the DADA2 algorithm. |
+| HD40 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 Silva 数据库进行分类学分配。 |
+| HD41 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the MetaPhlAn2 package to infer species-level taxonomic composition of all 24 shotgun metagenomic (WMS) samples. |
+| HD42 | P3 | zh | mid | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✓ | 使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。 |
+| HD43 | P3 | en | low | plan power_analysis | plan power_analysis | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a  |
+| HD44 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据数据类型选用独立 t 检验、Wilcoxon 秩和检验、Fisher 精确检验或卡方检验，比较两组之间的基线特征。 |
+| HD45 | P3 | en | mid | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank su |
+| HD46 | P3 | zh | mid | refusal | refusal | ✓ | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | 对于在 2 个以上时间点（如 0、6 和 12 周）测量的结局，使用具有复合对称协方差结构的纵向一般线性混合效应模型（SAS PROC MIXED），比较 FMT 组与安慰剂组在 12 周研究期间次要代谢结局的变化；将参与者特异性截距作为随机效应，时间、组及时间×组交互作用作为固 |
+| HD47 | P3 | en | mid | refusal | refusal | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the bas |
+| HD48 | P3 | zh | mid | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | 对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。 |
+| HD49 | P3 | en | high | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA seque |
+| HD50 | P3 | zh | mid | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | 进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。 |
+| HD51 | P3 | en | mid | plan heatmap | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate heatmaps displaying the dynamics of engrafting ASVs. |
+| HD52 | P3 | zh | mid | plan normalization | plan normalization | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✓ | ✗ refused | 为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。 |
+| HD53 | P3 | en | mid | refusal | unresolved | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance. |
+| HD54 | P3 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用带 Spearman 相关系数的 Mantel 检验，量化微生物群落组成变化与代谢测量指标变化之间相关性的显著性。 |
+| HD55 | P3 | en | mid | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo group |
+| HD56 | P3 | zh | mid | refusal | refusal | ✗ microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✓ | 在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。 |
+| HD57 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 Illumina 软件对原始测序 reads 进行拆分（demultiplex）。 |
+| HD58 | P4 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to |
+| HD59 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 为进一步对未分类的真菌属进行分类学分配，使用 BLAST+（版本 2.7.1）将在属水平上未分类的所有 ASV 比对到 Nucleotide 数据库。 |
+| HD60 | P4 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | Remove samples with fewer than 5,000 reads from the analysis. |
+| HD61 | P4 | zh | mid | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。 |
+| HD62 | P4 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis. |
+| HD63 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据 NCBI 分类学，过滤掉被鉴定为植物的类群（包括 Solanum、Dioscorea、Pisum、Sinapis、Daucus、Cicer、Trifolium、Glycine 和 Prunus）。 |
+| HD64 | P4 | en | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants. |
+| HD65 | P4 | zh | low | plan heatmap | plan heatmap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 生成聚类热图：纳入相对丰度 > 0.1% 的真菌属，其余属合并为“others”；同时绘制基线时 Malassezia 各种的聚类热图。 |
+| HD66 | P4 | en | mid | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, |
+| HD67 | P4 | zh | mid | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | 使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。 |
+| HD68 | P4 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance o |
+| HD69 | P4 | zh | low | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。 |
+| HD70 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Divide Malassezia species into a high-abundance group and a low-abundance group using the best cutpoint that led to the largest difference i |
+| HD71 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 通过缩放的 Schoenfeld 残差检验比例风险假设。 |
+| HD72 | P4 | en | mid | refusal | refusal | ✓ | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | ✓ | Examine the model stability by removing the two samples with slightly larger DFBETA. |
+| HD73 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行敏感性检验：每次剔除九个地理位置之一的样本，使每次检验仅使用其余八个地理位置的样本，以确保结果并非由单一地理位置或采样点的数据所驱动。 |
+| HD74 | P4 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform differential analyses based on the negative binomial distribution using the DESeq2 package (version 1.34.0) to identify specific fun |
+| HD75 | P4 | zh | low | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。 |
+| HD76 | P4 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and c |
+
+## Table S19. Held-out set E: every request with both labels and every planner's outcome (70 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|------|------|-----------|------|------|------|------|------|----------------------------------------------|
+| HE01 | P1 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full pa |
+| HE02 | P1 | zh | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | 在后续分析之前，先去除短于 1000 nt 的序列。 |
+| HE03 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform de novo chimeric detection using the abundance-based algorithm implemented in UCHIME, with a reference dataset from RDP. |
+| HE04 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 UCLUST 按 97% 一致性的“开放参考”（open-reference）OTU 挑选方法，将剩余序列聚类为 OTU。 |
+| HE05 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assign taxonomy to the representative sequence of each OTU using the RDP Classifier retrained toward the Greengenes database (V13.8). |
+| HE06 | P1 | zh | low | plan normalization | plan normalization | ✗ rarefaction | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | 为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。 |
+| HE07 | P1 | en | low | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, rarefaction | ✓ | ✓ | ✓ | ✓ | After rarefying the sequencing data, calculate the following alpha diversity measures: number of OTUs, Chao1 estimate of species richness, S |
+| HE08 | P1 | zh | mid | plan aldex2 | plan aldex2 | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 |
+| HE09 | P1 | en | high | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Determine the similarity among the different bacterial assemblages using the Euclidean distance matrix, and calculate the dendrogram using a |
+| HE10 | P1 | zh | low | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | 用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。 |
+| HE11 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify candidate members of the P. lutea core microbiome at different levels of sample coverage (defined as the minimal percentage of all  |
+| HE12 | P1 | zh | low | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 |
+| HE13 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | To identify candidate members of the core microbiome, align the full-length 16S rRNA sequences to the non-redundant RDP reference sequences  |
+| HE14 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 为比较全长 16S rRNA、V3-V4 和 V5-V6 序列在物种鉴定中的能力，按侧翼引物序列从全长序列中提取 V3-V4 和 V5-V6 高变区。 |
+| HE15 | P1 | en | low | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | ✓ | ✓ | ✓ | Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial t |
+| HE16 | P1 | zh | low | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | 用邻接法（neighbor-joining）构建所选物种的系统发育树。 |
+| HE17 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MassLynx 软件将原始数据转换为网络通用数据格式（NetCDF）。 |
+| HE18 | P2 | en | low | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched  |
+| HE19 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 检出各样本中的峰之后，用基于核密度估计、在质量域内对峰进行分组的分组方法，将各样本中的峰进行跨样本匹配。 |
+| HE20 | P2 | en | low | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | Use these peak groups to identify and correct drifts in retention time (RT) from run to run. |
+| HE21 | P2 | zh | low | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | 数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。 |
+| HE22 | P2 | en | low | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. |
+| HE23 | P2 | zh | mid | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✓ | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 |
+| HE24 | P2 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ metabolome_marker | Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise com |
+| HE25 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 利用离子注释信息，将已注释的同位素/加合物/中性丢失片段离子的 m/z 值转换为相应的中性单同位素质量，再在数据库中进行检索。 |
+| HE26 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Find putative identifications of the monoisotopic masses using MetaboSearch to search against four databases: the Human Metabolite DataBase  |
+| HE27 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 通过比较 MS/MS 碎片图谱和保留时间（RT）与标准品化合物是否一致，验证部分推测鉴定的代谢物身份。 |
+| HE28 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quantify the metabolites by correlating their ratio of SRM MS signals in the calibration curves constructed by relating the varying amounts  |
+| HE29 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform the quality assessment of the sequencing reads using prinseq-lite. |
+| HE30 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 FLASH 软件按默认参数进行序列拼接（sequence joining）。 |
+| HE31 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the QIIME2 package to perform Operational Taxonomic Units (OTU) clustering and identification using the de novo methodology at a 97% sim |
+| HE32 | P3 | zh | mid | plan microbiome_alpha | plan microbiome_alpha | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ microbiome_alpha, microbiome_pcoa | 对微生物组数据进行多样性（diversity）分析。 |
+| HE33 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate the OTUs using the GreenGenes 13_8 database. |
+| HE34 | P3 | zh | mid | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 将 OTU 表导出到 SIMCA 软件中进行多变量分析。 |
+| HE35 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Conduct the statistical analysis of the OTU table in R using the phyloseq, microbiome and DESeq2 packages. |
+| HE36 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 CORBATA 方法鉴定核心菌群（core microbiome）中的细菌并绘图。 |
+| HE37 | P3 | en | mid | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | Use the SIAMCAT tool to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types. |
+| HE38 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对质谱峰按 lock mass 的偏差进行自动校正。 |
+| HE39 | P3 | en | mid | plan normalization | plan normalization | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | Scale and normalise the metabolomics data before uploading them to R for analysis. |
+| HE40 | P3 | zh | low | plan metabolome_pca | plan metabolome_pca | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✓ | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 |
+| HE41 | P3 | en | mid | refusal | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ metabolome_marker | Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin. |
+| HE42 | P3 | zh | mid | refusal | unresolved | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 |
+| HE43 | P3 | en | mid | plan metabolome_marker | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. |
+| HE44 | P3 | zh | low | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | 随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。 |
+| HE45 | P3 | en | mid | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans. |
+| HE46 | P3 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。 |
+| HE47 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Interpolate the cytokine concentration in each sample from the standard curve obtained in duplicate for each plate. |
+| HE48 | P3 | zh | mid | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | 对细胞因子数据进行对数归一化。 |
+| HE49 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Then compute fold changes and Bonferroni-adjusted p-values to assess the differences between the cytokine profiles. |
+| HE50 | P3 | zh | mid | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 |
+| HE51 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Log-normalise the miRNA data. |
+| HE52 | P3 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 然后计算倍数变化（fold changes）和经 Bonferroni 校正的 p 值，以评估 miRNA 谱之间的差异。 |
+| HE53 | P3 | en | low | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified g |
+| HE54 | P3 | zh | mid | plan heatmap | unresolved | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✓ | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 |
+| HE55 | P3 | en | low | plan diablo | plan diablo | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✓ | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and  |
+| HE56 | P3 | zh | mid | refusal | refusal | ✓ | ✓ | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ normalization | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 |
+| HE57 | P3 | en | low | plan diablo | refusal | ✓ | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✓ | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the c |
+| HE58 | P3 | zh | mid | plan diablo | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 在 DIABLO 中，通过测试分别对微生物组、代谢组、细胞因子和 miRNA 随机选取 10、5、5、5 个变量的模型，来决定每个成分中保留哪些变量。 |
+| HE59 | P4 | zh | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。 |
+| HE60 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Set maxMismatch = 1 and minOverlap = 20 so that only reads with at least 20 overlapping base pairs and 1 mismatching base pair are merged. |
+| HE61 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | OTU 以 97% 的 cutoff 参照 SILVA rRNA SSU 132 数据库，并用 DADA2 在属水平对 OTU 进行分类。 |
+| HE62 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove the poorly amplified samples, with a total of less than 1,000 reads, from the data set. |
+| HE63 | P4 | zh | mid | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。 |
+| HE64 | P4 | en | mid | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform Bray-Curtis dissimilarity analysis to calculate the distances and the percent variance explained. |
+| HE65 | P4 | zh | mid | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | 用 Adonis 检验确定排序簇（ordination clusters）的显著性。 |
+| HE66 | P4 | en | low | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time. |
+| HE67 | P4 | zh | low | refusal | refusal | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✓ | 用回归分析确定转录本丰度随时间变化的关系。 |
+| HE68 | P4 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use Student t tests to determine significant differences across gene/transcript quantifications. |
+| HE69 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。 |
+| HE70 | P4 | en | mid | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✓ | ✓ | ✓ | ✓ | Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtaine |
+
+## Table S20. Held-out set F: every request with both labels and every planner's outcome (91 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | Language model | Request |
+|------|------|------|------|------|------|-----------|---------|------|------|------|------|----------------------------------------------|
+| HF01 | P1 | en | low | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | Demultiplex the raw sequencing reads, trim off the barcodes and primers, and merge the paired-end reads to generate raw tags. |
+| HF02 | P1 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | 对 raw tags 进行严格的质量过滤，得到用于下游分析的 clean tags。 |
+| HF03 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove chimeric sequences from the tags obtained after quality filtering to obtain the effective tags. |
+| HF04 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将所有样本的 effective tags 聚类为操作分类单元（OTU），相似度（identity）阈值为 97%。 |
+| HF05 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform species annotation of the OTU sequences against the SILVA 138 SSUrRNA database to obtain taxonomic information, and count the microb |
+| HF06 | P1 | zh | low | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | 用 MUSCLE 对所有 OTU 进行多序列比对，确定所有 OTU 代表序列的系统发育关系。 |
+| HF07 | P1 | en | mid | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Standardize the data of each sample to the smallest data volume, using the sample with the smallest data volume as the benchmark. |
+| HF08 | P1 | zh | low | plan microbiome_alpha | plan microbiome_alpha | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | 基于标准化后的数据，分析微生物群落的 α 多样性。 |
+| HF09 | P1 | en | low | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Plot rarefaction curves. |
+| HF10 | P1 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 绘制 Rank abundance（丰度等级）曲线。 |
+| HF11 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Plot species accumulation curves. |
+| HF12 | P1 | zh | mid | refusal | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ microbiome_alpha | 比较两组间 α 多样性指数的差异：服从正态分布的数据用 Student t 检验，非正态分布的数据用 Wilcoxon 秩和检验。 |
+| HF13 | P1 | en | low | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | Use permutational multivariate analysis of variance (PERMANOVA) based on Bray-Curtis distances to evaluate differences in microbial communit |
+| HF14 | P1 | zh | low | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 计算样本间的 unweighted UniFrac 距离。 |
+| HF15 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Construct UPGMA (Unweighted Pair-group Method with Arithmetic Means) sample clustering trees. |
+| HF16 | P1 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对微生物群落做主成分分析（PCA）并绘制 PCA 排序图。 |
+| HF17 | P1 | en | low | plan microbiome_nmds | plan microbiome_nmds | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform non-metric multidimensional scaling (NMDS) of the microbial community and plot the samples. |
+| HF18 | P1 | zh | mid | plan aldex2 | plan aldex2 | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | 用 t 检验找出两组间差异显著的物种（P < 0.05）。 |
+| HF19 | P1 | en | high | plan normalization, heatmap | plan heatmap | ✗ heatmap | ✗ cross_correlation, heatmap | ✗ refused | ✗ refused | ✗ cross_correlation, heatmap, normalization | ✗ heatmap | Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation. |
+| HF20 | P1 | zh | low | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 SIMPER（相似性百分比）分析，量化各个物种对两组间观察到的差异的贡献。 |
+| HF21 | P1 | en | low | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | Perform LEfSe (linear discriminant analysis effect size) analysis to identify biomarkers with statistically significant differences between  |
+| HF22 | P1 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | 进行 Metastats 分析：在各分类水平上对两组间做置换检验得到 P 值，再用 Benjamini-Hochberg 错误发现率（FDR）方法校正 P 值得到 q 值。 |
+| HF23 | P1 | en | low | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | Import the downstream raw data files into Compound Discoverer 3.1 to perform peak alignment, peak picking, and quantitation for each metabol |
+| HF24 | P1 | zh | mid | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将峰强度归一化到总光谱强度。 |
+| HF25 | P1 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict the molecular formula based on additive ions, molecular ion peaks, and fragment ions, and match the peaks with the mzCloud, mzVault, |
+| HF26 | P1 | zh | mid | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对不服从正态分布的数据，尝试用面积归一化（area normalization）方法进行正态变换。 |
+| HF27 | P1 | en | low | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal component analysis (PCA) on the metabolomics data. |
+| HF28 | P1 | zh | mid | refusal | refusal | ✓ | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✓ | 对代谢组数据做偏最小二乘判别分析（PLS-DA）。 |
+| HF29 | P1 | en | mid | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | In the univariate analysis, calculate the fold change (FC) of each metabolite between the two groups and test the statistical significance o |
+| HF30 | P1 | zh | high | plan metabolome_marker, volcano | plan volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | 绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。 |
+| HF31 | P1 | en | mid | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | Conduct Pearson correlation analysis among the different metabolites, assess the statistical significance, and visualize the correlation map |
+| HF32 | P1 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | 用气泡图（bubble plot）展示代谢物分析结果。 |
+| HF33 | P1 | en | mid | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathway enrichment analysis, with P < 0.05 considered st |
+| HF34 | P1 | zh | low | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | 分析差异代谢物与门和属水平 top 10 微生物丰度之间的相关性：计算 Spearman 秩相关系数及对应的 P 值，并用 BH 方法进行多重比较校正得到 FDR 值。 |
+| HF35 | P1 | en | mid | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | Visualize the correlations among differential metabolites with the corrplot package. |
+| HF36 | P1 | zh | mid | refusal | refusal | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, network_sparcc | ✗ cross_correlation, network_sparcc | ✓ | 用 Cytoscape 绘制显著相关的微生物与差异代谢物之间的网络图。 |
+| HF37 | P2 | zh | mid | refusal | refusal | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ permanova | 分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。 |
+| HF38 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Correlate the levels of the clinically available metabolites measured by the NMR platform with the levels available in the electronic health |
+| HF39 | P2 | zh | low | plan imputation | plan imputation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用每个代谢物最小观测值的一半（half the minimum observed value）填补零值和缺失值。 |
+| HF40 | P2 | en | mid | refusal | unresolved | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median. |
+| HF41 | P2 | zh | mid | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | 对代谢物数值做 log 转换（自然对数）。 |
+| HF42 | P2 | en | mid | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✗ batch_correction | Use linear regression models to adjust the metabolite values for spectrometer-related effects, and extract the residuals for downstream anal |
+| HF43 | P2 | zh | low | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对残差进行标准化，以保证各代谢物之间的可比性。 |
+| HF44 | P2 | en | low | refusal | refusal | ✓ | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✓ | Match the participants with psoriasis 1:2 to participants without psoriasis or rheumatoid arthritis by nearest-neighbour matching without re |
+| HF45 | P2 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用极端梯度提升（extreme gradient boosting，方法为 gbtree）构建 MetaPsoAI 评分：采用 5 折交叉验证，优化步长收缩、L2 正则化参数和学习率等超参数，并使用早停（early stopping）技术。 |
+| HF46 | P2 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Summarize the participant demographics and compare the groups: continuous variables as mean (standard deviation) or median (IQR), categorica |
+| HF47 | P2 | zh | low | refusal | refusal | ✗ volcano | ✓ | ✗ volcano | ✗ volcano | ✗ volcano | ✓ | 用 Cox 回归模型评估每个代谢物与结局的关联，并用错误发现率（FDR）方法进行多重比较校正。 |
+| HF48 | P2 | en | mid | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ imputation | Impute the missing values in the MetaPsoAI development dataset with predictive mean matching. |
+| HF49 | P2 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kaplan-Meier 失败曲线绘制结局事件的概率。 |
+| HF50 | P2 | en | low | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | In the UK Biobank, fit Cox proportional-hazards models separately in the psoriasis and non-psoriasis groups for each endpoint, reporting haz |
+| HF51 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Differentiate the samples by barcode sequences, then filter by length and correct the sequences directionally to keep sequences of 1000–1800 |
+| HF52 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 对序列进行去噪，得到扩增子序列变体（ASV），并去除不符合要求的序列。 |
+| HF53 | P3 | en | mid | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | To reduce sequencing depth effects on diversity analyses, normalize the sequence counts to 6000 per sample. |
+| HF54 | P3 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Naive Bayes 分类器结合 Silva 16S rRNA 基因数据库，对 ASV 进行物种分类分析。 |
+| HF55 | P3 | en | low | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✓ | Calculate alpha diversity indices (Ace, Chao, Shannon) of the gut microbiota. |
+| HF56 | P3 | zh | low | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | 用 Wilcoxon 秩和检验识别两组间差异丰度的肠道微生物，并用 Benjamini-Hochberg 方法校正多重检验。 |
+| HF57 | P3 | en | low | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal coordinate analysis (PCoA) with the Bray-Curtis distance to assess microbial community structure similarity. |
+| HF58 | P3 | zh | low | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 PERMANOVA 检验各组样本间差异的显著性。 |
+| HF59 | P3 | en | low | plan paired_differential_test | plan paired_differential_test | ✗ songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✓ | Compare differentially abundant species using the Wilcoxon signed-rank test. |
+| HF60 | P3 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 LEfSe 分析，从门到种的水平识别差异显著的细菌类群（p < 0.05 且 LDA score ≥ 3）。 |
+| HF61 | P3 | en | low | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal component analysis (PCA) on the preprocessed data matrix. |
+| HF62 | P3 | zh | low | plan opls_da | plan opls_da | ✗ diablo, icc_stability, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | 对预处理后的数据矩阵做 OPLS-DA（正交偏最小二乘判别分析），并通过七折交叉验证评价模型稳定性。 |
+| HF63 | P3 | en | high | refusal | plan metabolome_marker, opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da, metabolome_marker | Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and statistical differen |
+| HF64 | P3 | zh | mid | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ refused | ✗ refused | ✗ refused | ✓ | 对差异表达代谢物进行 KEGG 通路注释并进行通路富集分析，找出与实验处理最相关的生物学通路。 |
+| HF65 | P3 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the clinical variables between groups: check normality with the Shapiro-Wilk test, test continuous variables with the Mann-Whitney U |
+| HF66 | P3 | zh | high | refusal | refusal | ✗ cross_correlation | ✓ | ✗ cross_correlation | ✗ cross_correlation | ✗ cross_correlation | ✗ cross_correlation | 进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。 |
+| HF67 | P3 | en | low | plan random_forest | plan random_forest | ✗ microbiome_marker | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✓ | Build a random forest model to identify potential biomarkers in gut microbiota and plasma metabolites that distinguish the HIV-MASLD group f |
+| HF68 | P3 | zh | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 采用留一法交叉验证（LOOCV）对模型进行验证：每次迭代留出一个样本作为测试样本，其余 59 个样本作为训练集，重复 60 次。 |
+| HF69 | P3 | en | mid | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Aggregate the predicted probabilities of all held-out samples to construct the receiver operating characteristic curve and calculate the are |
+| HF70 | P3 | zh | low | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | 将各模型的 AUC 值按相同的随机种子配对，用配对 Wilcoxon 符号秩检验进行比较。 |
+| HF71 | P4 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 处理原始数据，得到唯一的微生物操作分类单元（OTU）。 |
+| HF72 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Filter out low-frequency sequences (occurrence < 5 across all samples) and duplicates, and construct the feature table. |
+| HF73 | P4 | zh | mid | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | 将 OTU 丰度归一化到每个样本的最低测序深度。 |
+| HF74 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform quality control of the raw sequencing data: trim low-quality bases (Q-score < 20) and remove human-derived sequences. |
+| HF75 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DIAMOND 比对 NCBI 泛微生物数据库进行物种分类，实现细菌、古菌、病毒和真核生物在物种水平的量化。 |
+| HF76 | P4 | en | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare continuous variables between two groups using Student's t-test, Welch's t-test, or the two-sided Mann-Whitney U test according to no |
+| HF77 | P4 | zh | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 三组之间的比较用单因素方差分析（one-way ANOVA），随后用 Tukey 或 Sidak 法进行多重比较检验。 |
+| HF78 | P4 | en | low | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | Perform a PERMANOVA test on the Bray-Curtis dissimilarity metrics. |
+| HF79 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 LEfSe（线性判别分析效应大小）分析，分析微生物种群的差异，LDA score ≥ 3 视为有显著影响的微生物。 |
+| HF80 | P4 | en | mid | refusal | plan normalization | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ normalization | Normalize the microbial relative abundance from the metagenome analysis by log transformation. |
+| HF81 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用密度山脊图（density ridgeline plot）和箱线图展示各组中不同的特征。 |
+| HF82 | P4 | en | low | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | Process the full-scan and data-dependent MS2 metabolic profile data with Compound Discoverer for comprehensive component extraction. |
+| HF83 | P4 | zh | low | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对亲水性代谢物进行结构注释：将采集到的 MS2 谱图与用标准品建立的高分辨率 MS/MS 谱图本地库以及 mzCloud 库进行检索匹配。 |
+| HF84 | P4 | en | low | refusal | refusal | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✓ | Annotate the chemical identification results of metabolites and lipids with the classification criteria proposed by the Lipidomics Standardi |
+| HF85 | P4 | zh | mid | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对来自不同测定方法的代谢组数据进行归一化。 |
+| HF86 | P4 | en | mid | plan normalization | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Trim and log-transform the normalized metabolomic data for further data processing. |
+| HF87 | P4 | zh | low | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对代谢组数据进行主成分分析（PCA）。 |
+| HF88 | P4 | en | low | plan opls_da | plan opls_da | ✗ diablo, o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✓ | Conduct orthogonal partial least square discriminant analysis (OPLS-DA) on the metabolomic data. |
+| HF89 | P4 | zh | mid | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✓ | 对代谢组数据进行单变量分析：独立样本 t 检验，并用 Benjamini-Hochberg 方法进行错误发现率（FDR）校正。 |
+| HF90 | P4 | en | mid | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ metabolite_class_enrichment | Perform ChemRICH chemical enrichment analysis. |
+| HF91 | P4 | zh | mid | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✓ | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
+
+## Table S21. Paper plans: per-step provenance of the recorded replay
+
+| Run | Step | Module | Outcome | Repair attempted | Corrections by the executor | Error |
+|------------|-------|------|------|------|-----------------|------|
+| huang2021_mbio@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
+| huang2021_mbio@huang2021_261 | step2_microbiome_pcoa | microbiome_pcoa | step_complete | None | distance_metric: "distance" → "bray" (alias); group_column: "timepoint" → "bleeding" (color_by); distance_metric: "bray" → "braycurtis" (metric_spelling); group_column: "bleeding" → "Bleeding" (column_normalized) |  |
+| huang2021_mbio@huang2021_261 | step3_metabolome_pca | metabolome_pca | step_complete | None | group_column: "timepoint" → "bleeding" (color_by); group_column: "bleeding" → "Bleeding" (column_normalized) |  |
+| huang2021_mbio@huang2021_261 | step4_permanova | permanova | step_complete | None | distance_metric: "distance" → "bray" (alias); group_column: "formula:bleeding + disease_status + timepoint + subject" → "Bleeding" (formula_first_term); subject_column: "stratify_by_subject" → "Host_ID" (synonym); distance_metric: "bray" → "braycurtis" (metric_spelling) |  |
+| huang2021_mbio@huang2021_261 | step5_random_forest | random_forest | step_complete | None | reference_group: "reference_class" → "Day0" (alias); group_column: "target" → "timepoint" (alias); group_column: "timepoint" → "Timepoint" (column_normalized); reference_group: "Day0" → "DAY0" (level_normalized) |  |
+| huang2021_mbio@huang2021_261 | step6_microbiome_marker | microbiome_marker | step_complete | None | reference_group: "reference" → "Day0" (alias); group_column: "timepoint" → "Timepoint" (column_normalized); reference_group: "Day0" → "DAY0" (level_normalized) |  |
+| huang2021_mbio@huang2021_261 | step7_metabolome_marker | metabolome_marker | step_complete | None | reference_group: "reference" → "Day0" (alias); group_column: "timepoint" → "Timepoint" (column_normalized); reference_group: "Day0" → "DAY0" (level_normalized) |  |
+| huang2021_mbio@huang2021_261 | step8_procrustes | procrustes | step_complete | None | n_permutations: "permutations" → "999" (alias) |  |
+| huang2021_mbio@huang2021_261 | step9_cross_correlation | cross_correlation | step_complete | None | none |  |
+| huang2021_mbio@huang2021_261 | step10_functional_prediction | functional_prediction | step_complete | None | none |  |
+| huang2021_mbio@huang2021_261 | step11_report | report_generator | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step1_validate | data_validator | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step2_norm_microbiome | normalization | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step3_norm_metabolome | normalization | step_complete | None | df: "microbiome" → "metabolome" (data_layer) |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step4_outlier | outlier_detection | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step5_pcoa | microbiome_pcoa | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step6_alpha | microbiome_alpha | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step7_permanova_mb | permanova | step_error | False | none | subject column 'subject' not found in metadata |
+| lloydprice2019_ibd@hmp2_ibdmdb | step8_mbx_pca | metabolome_pca | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step9_mbx_alpha | metabolome_alpha | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step10_permanova_mbx | permanova | step_error | False | none | subject column 'subject' not found in metadata |
+| lloydprice2019_ibd@hmp2_ibdmdb | step11_maaslin | maaslin3 | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step12_mbx_marker | metabolome_marker | step_complete | None | reference_group: "(module default)" → "CD" (default_reference) |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step13_rf | random_forest | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step14_sparcc | network_sparcc | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step15_kegg | pathway_kegg | step_complete | None | none |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step16_crosscorr | cross_correlation | step_error | False | none | cross_correlation returned an error: Only 0 samples are shared between the two omics tables (need >= 5). Check that sample IDs match across both files. |
+| lloydprice2019_ibd@hmp2_ibdmdb | step17_volcano | volcano | step_complete | None | reference_group: "(module default)" → "CD" (default_reference) |  |
+| lloydprice2019_ibd@hmp2_ibdmdb | step18_mofa | mofa | step_error | False | none | No common samples between microbiome and metabolome data. |
+| lloydprice2019_ibd@hmp2_ibdmdb | step19_report | report_generator | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step2_norm_microbiome | normalization | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step3_norm_metabolome | normalization | step_complete | None | df: "microbiome" → "metabolome" (data_layer) |  |
+| lloydprice2019_ibd@huang2021_261 | step4_outlier | outlier_detection | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step5_pcoa | microbiome_pcoa | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step6_alpha | microbiome_alpha | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step7_permanova_mb | permanova | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); subject_column: "subject" → "Host_ID" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step8_mbx_pca | metabolome_pca | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step9_mbx_alpha | metabolome_alpha | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step10_permanova_mbx | permanova | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); subject_column: "subject" → "Host_ID" (column_synonym); df: "microbiome" → "metabolome" (data_layer) |  |
+| lloydprice2019_ibd@huang2021_261 | step11_maaslin | maaslin3 | step_complete | None | fixed_effects: "diagnosis" → "Group" (column_snap) |  |
+| lloydprice2019_ibd@huang2021_261 | step12_mbx_marker | metabolome_marker | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); reference_group: "(module default)" → "High_bleeder" (default_reference) |  |
+| lloydprice2019_ibd@huang2021_261 | step13_rf | random_forest | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step14_sparcc | network_sparcc | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step15_kegg | pathway_kegg | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step16_crosscorr | cross_correlation | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step17_volcano | volcano | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); reference_group: "(module default)" → "High_bleeder" (default_reference) |  |
+| lloydprice2019_ibd@huang2021_261 | step18_mofa | mofa | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
+| lloydprice2019_ibd@huang2021_261 | step19_report | report_generator | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step2_rarefaction | rarefaction | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | step_error | False | none | random_forest returned an error: Metadata with group column required for Random Forest |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | step_error | False | none | permanova returned an error: Metadata with group column required for PERMANOVA |
+| shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | maaslin3 | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | batch_correction | step_error | False | none | batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has  |
+| shibl2025_oral_obesity@huang2021_261 | step12_normalization_tss | normalization | not reached | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step13_normalization_log | normalization | not reached | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step14_metabolome_pca | metabolome_pca | not reached | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step15_procrustes | procrustes | not reached | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step16_cross_correlation | cross_correlation | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step17_report | report_generator | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step2_norm_microbiome | normalization | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step3_norm_metabolome | normalization | step_complete | None | df: "microbiome" → "metabolome" (data_layer) |  |
+| zhou2019_prediabetes@huang2021_261 | step4_mb_pcoa | microbiome_pcoa | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step5_mb_alpha | microbiome_alpha | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step6_mb_permanova | permanova | step_error | False | none | permanova returned an error: Metadata with group column required for PERMANOVA |
+| zhou2019_prediabetes@huang2021_261 | step7_met_pca | metabolome_pca | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step8_mb_marker | microbiome_marker | step_error | False | none | Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight',  |
+| zhou2019_prediabetes@huang2021_261 | step9_met_marker | metabolome_marker | step_error | False | none | Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight',  |
+| zhou2019_prediabetes@huang2021_261 | step10_cross_corr | cross_correlation | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step11_wgcna | wgcna | step_complete | None | none |  |
+| zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | step_complete | None | subject_column: "participant" → "Host_ID" (column_synonym); time_column: "timepoint" → "Timepoint" (column_normalized) |  |
+| zhou2019_prediabetes@huang2021_261 | step13_report | report_generator | step_complete | None | none |  |
+
+## Table S22. Every metadata entity the paper plans name, and the tier it received
+
+| Run | Step | Module | Parameter | As generated | After the executor | Tier | Step outcome |
+|-----------|------|------|------|------|------|------|------|
+| huang2021_mbio@huang2021_261 | step2_microbiome_pcoa | microbiome_pcoa | group_column | "timepoint" | "bleeding" | color_by | step_complete |
+| huang2021_mbio@huang2021_261 | step3_metabolome_pca | metabolome_pca | group_column | "timepoint" | "bleeding" | color_by | step_complete |
+| huang2021_mbio@huang2021_261 | step4_permanova | permanova | group_column | null | "Bleeding" | formula_first_term | step_complete |
+| huang2021_mbio@huang2021_261 | step4_permanova | permanova | subject_column | null | "Host_ID" | synonym | step_complete |
+| huang2021_mbio@huang2021_261 | step5_random_forest | random_forest | reference_group | null | "Day0" | alias | step_complete |
+| huang2021_mbio@huang2021_261 | step5_random_forest | random_forest | group_column | null | "timepoint" | alias | step_complete |
+| huang2021_mbio@huang2021_261 | step6_microbiome_marker | microbiome_marker | group_column | "timepoint" | "Timepoint" | normalized | step_complete |
+| huang2021_mbio@huang2021_261 | step6_microbiome_marker | microbiome_marker | reference_group | null | "Day0" | alias | step_complete |
+| huang2021_mbio@huang2021_261 | step7_metabolome_marker | metabolome_marker | group_column | "timepoint" | "Timepoint" | normalized | step_complete |
+| huang2021_mbio@huang2021_261 | step7_metabolome_marker | metabolome_marker | reference_group | null | "Day0" | alias | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step4_outlier | outlier_detection | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step5_pcoa | microbiome_pcoa | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step6_alpha | microbiome_alpha | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step7_permanova_mb | permanova | group_column | "diagnosis" | "diagnosis" | exact | step_error |
+| lloydprice2019_ibd@hmp2_ibdmdb | step7_permanova_mb | permanova | subject_column | "subject" | "subject" | unresolved | step_error |
+| lloydprice2019_ibd@hmp2_ibdmdb | step8_mbx_pca | metabolome_pca | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step9_mbx_alpha | metabolome_alpha | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step10_permanova_mbx | permanova | group_column | "diagnosis" | "diagnosis" | exact | step_error |
+| lloydprice2019_ibd@hmp2_ibdmdb | step10_permanova_mbx | permanova | subject_column | "subject" | "subject" | unresolved | step_error |
+| lloydprice2019_ibd@hmp2_ibdmdb | step11_maaslin | maaslin3 | fixed_effects | ["diagnosis"] | ["diagnosis"] | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step12_mbx_marker | metabolome_marker | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step12_mbx_marker | metabolome_marker | reference_group | null | "CD" | default_reference | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step13_rf | random_forest | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step17_volcano | volcano | group_column | "diagnosis" | "diagnosis" | exact | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step17_volcano | volcano | reference_group | null | "CD" | default_reference | step_complete |
+| lloydprice2019_ibd@hmp2_ibdmdb | step18_mofa | mofa | group_column | "diagnosis" | "diagnosis" | exact | step_error |
+| lloydprice2019_ibd@huang2021_261 | step4_outlier | outlier_detection | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step5_pcoa | microbiome_pcoa | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step6_alpha | microbiome_alpha | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step7_permanova_mb | permanova | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step7_permanova_mb | permanova | subject_column | "subject" | "Host_ID" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step8_mbx_pca | metabolome_pca | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step9_mbx_alpha | metabolome_alpha | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step10_permanova_mbx | permanova | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step10_permanova_mbx | permanova | subject_column | "subject" | "Host_ID" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step11_maaslin | maaslin3 | fixed_effects | ["diagnosis"] | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step12_mbx_marker | metabolome_marker | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step12_mbx_marker | metabolome_marker | reference_group | null | "High_bleeder" | default_reference | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step13_rf | random_forest | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step17_volcano | volcano | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step17_volcano | volcano | reference_group | null | "High_bleeder" | default_reference | step_complete |
+| lloydprice2019_ibd@huang2021_261 | step18_mofa | mofa | group_column | "diagnosis" | "Group" | synonym | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | group_column | "obesity" | "obesity" | unresolved | step_error |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | group_column | "obesity" | "obesity" | unresolved | step_error |
+| shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | maaslin3 | fixed_effects | ["obesity"] | ["obesity"] | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | batch_correction | biological_covariates | ["obesity"] | ["obesity"] | unresolved | step_error |
+| shibl2025_oral_obesity@huang2021_261 | step14_metabolome_pca | metabolome_pca | group_column | "obesity" | "obesity" | unresolved | not reached |
+| shibl2025_oral_obesity@huang2021_261 | step15_procrustes | procrustes | group_column | "obesity" | "obesity" | unresolved | not reached |
+| zhou2019_prediabetes@huang2021_261 | step4_mb_pcoa | microbiome_pcoa | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_complete |
+| zhou2019_prediabetes@huang2021_261 | step5_mb_alpha | microbiome_alpha | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_complete |
+| zhou2019_prediabetes@huang2021_261 | step6_mb_permanova | permanova | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step6_mb_permanova | permanova | subject_column | "participant" | "participant" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step7_met_pca | metabolome_pca | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_complete |
+| zhou2019_prediabetes@huang2021_261 | step8_mb_marker | microbiome_marker | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step8_mb_marker | microbiome_marker | reference_group | "insulin_sensitive" | "insulin_sensitive" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step9_met_marker | metabolome_marker | group_column | "insulin_resistance" | "insulin_resistance" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step9_met_marker | metabolome_marker | reference_group | "insulin_sensitive" | "insulin_sensitive" | unresolved | step_error |
+| zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | subject_column | "participant" | "Host_ID" | synonym | step_complete |
+| zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | time_column | "timepoint" | "Timepoint" | normalized | step_complete |
+
+## Table S23. Coverage audit: every analysis in the four Methods sections against its frozen plan
+
+| Paper | n | Verdict | Plan step | Analysis | Note |
+|-------|------|------|------|------------------------|-------------------------------------|
+| huang2021_mbio | 1 | not planned |  | 16S raw-read preprocessing (QIIME 1.9.1 pipeline) | Plan starts from processed tables; no read-level processing step or module. |
+| huang2021_mbio | 2 | not planned |  | OTU clustering at 97% similarity against OralCore database | No clustering or reference-database assignment step in plan. |
+| huang2021_mbio | 3 | not planned |  | Genus-level agglomeration of taxonomically assigned sequences | Steps 6 and 10 request genus level as a parameter, but no step performs the agglomeration. |
+| huang2021_mbio | 4 | not planned |  | Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM) | Vendor peak processing and annotation; no spectra-processing step in plan. |
+| huang2021_mbio | 5 | not planned |  | Pooled QC samples for system stability (targeted and untargeted batches) | Stated twice, for targeted and untargeted batches; plan has no analytical QC step. |
+| huang2021_mbio | 6 | not planned |  | Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence | In-house MS/MS database, LS score above 30 for confident annotation; not in plan. |
+| huang2021_mbio | 7 | not planned |  | Missing-value imputation (half of minimum value) | Step 1 only detects missing values; imputation module is unused. |
+| huang2021_mbio | 8 | not planned |  | Peak-area normalization relative to mean total area per sample | Steps 3 and 7 apply log/Pareto/log1p only; no total-area normalization step. |
+| huang2021_mbio | 9 | not planned |  | Cytokine concentration from five-parameter standard-curve fit (xPONENT) | Assay readout processing (also cubic spline beyond LOD); outside plan scope. |
+| huang2021_mbio | 10 | planned, partial | step2_microbiome_pcoa | PCoA of plaque microbiome | Bray-Curtis only, one metric of the stated range; grouped by timepoint, colored by bleeding. |
+| huang2021_mbio | 11 | planned, different | step3_metabolome_pca | PCoA of plaque metabolome | PCA with log transformation and Pareto scaling instead of distance-based PCoA. |
+| huang2021_mbio | 12 | planned, different | step4_permanova | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) | One joint four-term Bray-Curtis model with subject-stratified permutations, not independent single-variable R2. |
+| huang2021_mbio | 13 | not planned |  | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) | Step 4 is a single Bray-Curtis PERMANOVA wired to the microbiome ordination; no metabolome run. |
+| huang2021_mbio | 14 | not planned |  | PERMANOVA variance explained, salivary cytokines (each variable fitted independently) | No cytokine PERMANOVA; cytokines appear only as random-forest block in step 5. |
+| huang2021_mbio | 15 | planned, same | step6_microbiome_marker | CLR transformation of microbial taxonomic profiles | Step 6 applies CLR before differential abundance testing. |
+| huang2021_mbio | 16 | planned, same | step6_microbiome_marker | Differential abundance of microbial taxa between time points or groups | Genus-level CLR abundances, Mann-Whitney versus Day 0, Bonferroni, as in Results. |
+| huang2021_mbio | 17 | planned, different | step7_metabolome_marker | Differential abundance of plaque metabolites between time points or groups | Welch t-test with FDR and log1p; paper reports Bonferroni-corrected significance for metabolites. |
+| huang2021_mbio | 18 | not planned |  | Differential abundance of salivary cytokines between time points or groups | Cytokines versus Day 0 (Fig. 2d) have no marker step in plan. |
+| huang2021_mbio | 19 | planned, partial | step9_cross_correlation | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Method and thresholds match; only genus-metabolite edges, no metabolite-metabolite or cytokine edges. |
+| lloydprice2019_ibd | 1 | not planned |  | Metagenome read demultiplexing and BAM/FASTQ generation (Picard) | Raw-read processing with Picard; no demultiplexing step in plan. |
+| lloydprice2019_ibd | 2 | not planned |  | Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk) | Raw-read processing of virome data; no virome or read-processing step in plan. |
+| lloydprice2019_ibd | 3 | not planned |  | Putative viral genome assembly (clustering/mapping assembly) | Mapping assembly with nucleotide and translated alignments; no virome analysis in plan. |
+| lloydprice2019_ibd | 4 | not planned |  | Viral taxonomy assignment | Taxonomy assignment with per-base alignment scoring; no virome analysis in plan. |
+| lloydprice2019_ibd | 5 | not planned |  | LC–MS peak processing (Progenesis QI) | Raw-spectra processing: peak detection, de-isotoping, alignment, integration; no such step in plan. |
+| lloydprice2019_ibd | 6 | not planned |  | Metabolite identification by retention time and mass matching | Annotation against reference mixtures and an internal database; no annotation step in plan. |
+| lloydprice2019_ibd | 7 | not planned |  | Metabolite temporal drift normalisation with pooled reference samples | Pooled-reference drift correction; step3 z-scores metabolite features, which is not drift correction. |
+| lloydprice2019_ibd | 8 | not planned |  | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) | Search against HMP reference genomes, protein FDR 1%, one unique peptide; no proteomics in plan. |
+| lloydprice2019_ibd | 9 | not planned |  | 16S read demultiplexing and pair merging (USEARCH) | Raw-read processing with USEARCH; no 16S data in plan. |
+| lloydprice2019_ibd | 10 | not planned |  | 16S OTU clustering at 97% similarity (UPARSE) | OTU clustering; no 16S or OTU step in plan. |
+| lloydprice2019_ibd | 11 | not planned |  | OTU taxonomy assignment (SILVA V4 subset) | Taxonomic assignment to SILVA V4; no 16S annotation step in plan. |
+| lloydprice2019_ibd | 12 | not planned |  | Taxonomic profiles by mapping reads to OTUs | Abundance recovery by read mapping; no 16S profiling step in plan. |
+| lloydprice2019_ibd | 13 | not planned |  | 16S sample QC filter (at least 1,000 mapped reads) | Read-depth filter; plan's validation step is scaffolding (format, dimensions, missing values). |
+| lloydprice2019_ibd | 14 | not planned |  | Host RNA-seq demultiplexing and lane aggregation (Picard pipeline) | Raw-read processing; no host transcriptome in plan. |
+| lloydprice2019_ibd | 15 | not planned |  | Exome read alignment and pre-processing (Picard/GATK pipeline) | Read mapping, alignment and cleanup; no genetic data in plan. |
+| lloydprice2019_ibd | 16 | not planned |  | Per-sample variant calling and joint genotyping (GATK) | Variant discovery; no genetic data in plan. |
+| lloydprice2019_ibd | 17 | not planned |  | Variant filtering to callset (GATK) | Variant filtering; no genetic data in plan. |
+| lloydprice2019_ibd | 18 | not planned |  | RRBS alignment and QC metrics (Picard) | Alignment to hg19 plus CpG coverage and bisulfite conversion QC; no methylation data in plan. |
+| lloydprice2019_ibd | 19 | not planned |  | MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts) | Raw-read processing, up to one barcode mismatch, terminal-G trimming; no demultiplexing step in plan. |
+| lloydprice2019_ibd | 20 | not planned |  | Human-read filtering (KneadData) | Removal of human reads; no such filtering step in plan. |
+| lloydprice2019_ibd | 21 | not planned |  | Taxonomic profiling (MetaPhlAn2) | Taxonomic profiling upstream of the plan; plan has no profiling step. |
+| lloydprice2019_ibd | 22 | not planned |  | Functional profiling (HUMAnN2) | Gene-family profiles stratified by species, summarised to EC/KO; no functional profiling step in plan. |
+| lloydprice2019_ibd | 23 | not planned |  | MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance) | Read-depth and detection filter; plan's validation step is scaffolding (format, dimensions, missing values). |
+| lloydprice2019_ibd | 24 | planned, same | step5_pcoa | Principal coordinates analysis (cmdscale) | Distance and grouping not stated in Methods; plan uses Bray–Curtis PCoA, consistent with the paper's dissimilarity. |
+| lloydprice2019_ibd | 25 | not planned |  | Species-level functional summaries and transcription ratios | Sum-normalised per-species abundances and MTX/MGX expression ratios; not in plan. |
+| lloydprice2019_ibd | 26 | not planned |  | Metaproteomic gene family profiles (peptides to UniRef90 via Diamond) | Peptides mapped to UniRef90 at minimum 90% identity; no proteomics in plan. |
+| lloydprice2019_ibd | 27 | planned, same | step2_norm_microbiome | Normalisation of profiles before dissimilarity calculation | Method not stated in Methods; plan applies TSS to microbiome before dissimilarity-based steps. |
+| lloydprice2019_ibd | 28 | not planned |  | Dietary distance matrix (ordinal intake frequencies, Manhattan distance) | Distance matrix from questionnaire metadata; not in plan. |
+| lloydprice2019_ibd | 29 | not planned |  | Mantel tests of covariation between measurement types (inter-individual and within-subject) | Subject-averaged or within-subject distances with restricted permutations; catalogue has mantel_test but plan omits it. |
+| lloydprice2019_ibd | 30 | planned, partial | step7_permanova_mb | PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis) | Bray–Curtis matches; plan tests diagnosis only, no KO-level profiles, other covariates, Subject/All rows or permutation schemes; step10 uses Euclidean. |
+| lloydprice2019_ibd | 31 | planned, different | step11_maaslin | Differential abundance by per-feature linear mixed-effects model | MaAsLin3 with CLR and diagnosis only; no nested dysbiosis, antibiotic, age or site effects, FDR 0.25; step12 uses Welch t-test for metabolites. |
+| lloydprice2019_ibd | 32 | planned, different | step11_maaslin | Viral presence/absence differential testing (logistic random-effects model) | MaAsLin3 prevalence family is a logistic presence/absence model, but with diagnosis only; no dysbiosis, antibiotic or age terms. |
+| lloydprice2019_ibd | 33 | not planned |  | Differential host gene expression (edgeR glmQLFit) | Negative-binomial quasi-likelihood model per intestinal section, FDR 0.05, 1.5 log-fold; no host transcriptome in plan. |
+| lloydprice2019_ibd | 34 | planned, different | step15_kegg | KEGG enrichment of differentially expressed host genes (hypergeometric test) | Plan enriches microbial features from MaAsLin against KEGG, not differentially expressed host genes; hypergeometric test not specified. |
+| lloydprice2019_ibd | 35 | not planned |  | Partial Spearman association of host gene expression with biopsy taxa | Adjusted for BMI, age, sex, diagnosis per biopsy location; step16 is unadjusted genera–metabolites Spearman without host genes. |
+| lloydprice2019_ibd | 36 | not planned |  | Linkage-disequilibrium pruning of SNPs (PLINK) | indep-pairwise 1500 150 0.1 pruning; no genetic data in plan. |
+| lloydprice2019_ibd | 37 | not planned |  | Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK) | MDS plot of two PCs; 20 PCs used as association covariates; not in plan. |
+| lloydprice2019_ibd | 38 | not planned |  | SNP–taxon association linear mixed-effects model | Additive SNP effect with covariates and subject random effect; step11 models diagnosis, not genotypes. |
+| lloydprice2019_ibd | 39 | not planned |  | LCT SNP association with dairy intake (mixed-effects model) | Same mixed model with coded dairy intake; not in plan. |
+| lloydprice2019_ibd | 40 | not planned |  | Weighted kernel density ridgeline plots of differentially abundant features | Sheather–Jones bandwidth, inverse per-subject sample weighting; step17 volcano plot is a different display, not density estimation. |
+| lloydprice2019_ibd | 41 | planned, different | step4_outlier | Dysbiosis score and classification (median Bray–Curtis to non-IBD reference) | Plan: Aitchison-distance outlier detection by diagnosis; no median Bray–Curtis score, non-IBD week-20 reference or 90th-percentile threshold. |
+| lloydprice2019_ibd | 42 | not planned |  | Metabolomic dysbiosis score and concordance with metagenomic dysbiosis | Fisher's exact test on temporally matched samples; not in plan. |
+| lloydprice2019_ibd | 43 | not planned |  | Sensitivity of dysbiosis classification to reference set (HMP1-II) | Spearman and Fisher's exact concordance with HMP1-II reference; not in plan. |
+| lloydprice2019_ibd | 44 | not planned |  | Censored maximum-likelihood estimates of dysbiosis durations and intervals | Exponential mean estimated with censoring; not in plan. |
+| lloydprice2019_ibd | 45 | not planned |  | Dysbiosis versus disease location in CD (logistic random-effects regression) | Kenward–Roger F-test, glmer, CD only; step11 models features by diagnosis, not dysbiosis by disease location. |
+| lloydprice2019_ibd | 46 | not planned |  | Power-law fits of Bray–Curtis dissimilarity versus time lag | Least-squares fit with nloptr, F-tests against flat line and between disease groups; not in plan. |
+| lloydprice2019_ibd | 47 | not planned |  | Microbiome and metabolome shift detection by kernel density thresholds | Time-dependent (microbiome) and single (metabolome) Bray–Curtis thresholds from non-IBD distributions; not in plan. |
+| lloydprice2019_ibd | 48 | not planned |  | Lenient cross-measurement temporal sample matching | Window-based greedy matching with two- or four-week leniency; not in plan. |
+| lloydprice2019_ibd | 49 | planned, partial | step16_crosscorr | Cross-measurement association testing (covariate residualisation, HAllA Spearman) | Genera–metabolite Spearman only; no covariate residualisation, HAllA, adjusted/unadjusted models or other data types. |
+| zhou2019_prediabetes | 1 | not planned |  | Exome variant calling | Personalis ACE exome; in-house pipeline; variants used to personalise RNA-seq alignment. |
+| zhou2019_prediabetes | 2 | not planned |  | RNA-seq alignment and quantification | TopHat to hg19 and personal exome, HTSeq and DESeq2 for transcript assembly and expression quantification. |
+| zhou2019_prediabetes | 3 | not planned |  | 16S read processing and quality control | One primer mismatch, zero barcode mismatches for read assignment; primers and barcodes removed; UChime chimera removal in QIIME. |
+| zhou2019_prediabetes | 4 | not planned |  | 16S OTU picking and taxonomic assignment | Usearch OTU clustering against GreenGenes (May 2013), RDP-classifier taxonomy, all in QIIME with custom scripts. |
+| zhou2019_prediabetes | 5 | not planned |  | mWGS read processing | BMTagger human-read masking, duplicate removal, quality trimming, PRINSEQ low-complexity screening; reads under 60 bp removed. |
+| zhou2019_prediabetes | 6 | not planned |  | Transcriptome low-count gene filtering | Genes below 0.5 mean reads and samples below 0.5 removed; genes below 1 dropped for variance and correlation analyses. |
+| zhou2019_prediabetes | 7 | not planned |  | xCell PBMC cell-type deconvolution | xCell abundance scores (rnaseq = TRUE, N = 64); no deconvolution step in plan or catalogue. |
+| zhou2019_prediabetes | 8 | not planned |  | LC–MS feature processing and filtering | Progenesis QI; blank and non-linear features discarded; features kept if present in more than 33% of samples. |
+| zhou2019_prediabetes | 9 | not planned |  | KNN imputation of metabolomics missing values | Catalogue has an imputation module; plan has no imputation step. |
+| zhou2019_prediabetes | 10 | not planned |  | LOESS normalisation of MS signal drift | Per-feature LOESS fitted to pooled QC samples injected every 10 samples; no drift-correction step in plan. |
+| zhou2019_prediabetes | 11 | not planned |  | Metabolite annotation | Identification by retention time and fragmentation spectra against authentic standards or public repositories; no annotation step in plan. |
+| zhou2019_prediabetes | 12 | not planned |  | SWATH proteomics processing and quantification | pyProphet scoring, TRIC alignment (1% peptide, 10% protein FDR), top3 peptide-sum protein abundances. |
+| zhou2019_prediabetes | 13 | not planned |  | Proteomics batch correction by PC subtraction | Catalogue has batch_correction; plan has no batch-effect removal step. |
+| zhou2019_prediabetes | 14 | not planned |  | Luminex cross-batch correction | Cytokine batches corrected with shared control and replicate samples; no plan step. |
+| zhou2019_prediabetes | 15 | planned, different | step3_norm_metabolome | Log transformation of metabolite and protein intensities | Step3 z-scores the metabolome instead of log transform; plan has no proteome step. |
+| zhou2019_prediabetes | 16 | not planned |  | log2(n + 1) transformation of transcript counts | Plan has no transcriptome step. |
+| zhou2019_prediabetes | 17 | not planned |  | Microbial taxa and gene prevalence filtering | Features kept only if prevalent in more than half of samples; plan has no prevalence filter. |
+| zhou2019_prediabetes | 18 | planned, different | step2_norm_microbiome | Arcsine transformation of microbial taxa and genes | Step2 applies TSS instead of arcsine transformation. |
+| zhou2019_prediabetes | 19 | not planned |  | Cohort and individual interquartile range | IQR (type = 8) of standardised analytes over all healthy visits (cohort) and per subject; no plan step. |
+| zhou2019_prediabetes | 20 | planned, different | step12_icc_stability | Healthy baseline variance decomposition (LME, ICC) | Step12 computes ICC on CLR microbiome only, without fixed factors Days, A1C, SSPG, FPG; Methods covers every 'ome. |
+| zhou2019_prediabetes | 21 | not planned |  | Variance explained by fixed factors (ANOVA) | Fixed-effect variance from anova() on the LME fit; absent from step12. |
+| zhou2019_prediabetes | 22 | planned, different | step4_mb_pcoa | NMDS of healthy visits | Step4 is Bray-Curtis PCoA coloured by insulin resistance, not Manhattan NMDS by participant; step7 metabolome PCA likewise. |
+| zhou2019_prediabetes | 23 | not planned |  | Individuality score | Average pairwise distance between participants' median healthy baselines across selected molecules; no plan step. |
+| zhou2019_prediabetes | 24 | not planned |  | Association with time (rmcorr) | Repeated-measures correlation of delta expression with delta days per analyte; sensitivity set of 27 subjects; FDR. |
+| zhou2019_prediabetes | 25 | planned, different | step9_met_marker | Association with SSPG (partial Pearson correlation) | Steps 9 and 8 compare SSPG-defined groups by unadjusted group tests; no continuous SSPG, ppcor or BMI, age, sex adjustment. |
+| zhou2019_prediabetes | 26 | planned, different | step8_mb_marker | Insulin-resistant versus insulin-sensitive association in healthy baseline | Steps 8 and 9 use unadjusted CLR Mann-Whitney and log1p Welch tests; Methods uses covariate-adjusted partial correlation on every 'ome. |
+| zhou2019_prediabetes | 27 | planned, different | step8_mb_marker | AUC test for differential 'omics during stress events | Steps 8 and 9 compare insulin-resistant with insulin-sensitive, unpaired; no event stages, personal-baseline correction or AUC statistic. |
+| zhou2019_prediabetes | 28 | not planned |  | Linear regression with time covariate (benchmark for AUC test) | statsmodel OLS per feature with time and individual ID as covariates; benchmark against AUC test only. |
+| zhou2019_prediabetes | 29 | planned, different | step9_met_marker | Paired t-test per event category | Steps 9 and 8 are unpaired two-group tests on another grouping variable; no paired stage-versus-baseline design. |
+| zhou2019_prediabetes | 30 | not planned |  | Transcriptome size-factor normalisation and log(x + 0.5) | DESeq2 median-of-ratios size factors plus log(x + 0.5); plan has no transcriptome step. |
+| zhou2019_prediabetes | 31 | not planned |  | DESeq2 comparison for stage-wise transcript tests | DESeq2 Wald test as benchmark for stage-wise transcript tests; no plan step. |
+| zhou2019_prediabetes | 32 | not planned |  | Ingenuity pathway analysis | Fisher exact enrichment and activation z-scores, integrated canonical pathways across four 'omes; no enrichment step in plan. |
+| zhou2019_prediabetes | 33 | planned, different | step11_wgcna | Fuzzy c-means clustering of temporal patterns | Step11 detects WGCNA-style co-occurrence modules instead of fuzzy c-means time-course clusters with elbow-selected k. |
+| zhou2019_prediabetes | 34 | not planned |  | Classifier data preparation (VST, size factor, z-transformation) | VST, size-factor correction, feature and HS-CRP sample filtering, z-transformation of all features; plan has no classifier. |
+| zhou2019_prediabetes | 35 | not planned |  | L1-regularised logistic regression and SVM classification | ROC/AUC per 'ome, combined and pairwise; 100 repeated subject-separated 70/30 splits; C tuned within training set. |
+| zhou2019_prediabetes | 36 | planned, different | step10_cross_corr | Within-individual correlation network (rmcorr) | Step10 is pooled Spearman for genera versus metabolites; no repeated-measures model, insulin-resistance stratification or intra-'ome pairs. |
+| zhou2019_prediabetes | 37 | planned, different | step10_cross_corr | Between-individual correlation network (partial correlation) | Step10 Spearman lacks sex, age, BMI correction and per-subject medians; only genus-metabolite pairs. |
+| zhou2019_prediabetes | 38 | planned, different | step10_cross_corr | Microbiome–host network (CLR + rmcorr) | Step10 uses Spearman on TSS-normalised microbiome, not per-level CLR plus rmcorr; host side limited to metabolites. |
+| zhou2019_prediabetes | 39 | planned, different | step11_wgcna | SparCC microbial–microbial network | Step11 builds WGCNA-style co-occurrence modules; no SparCC parameters, 100 bootstrap P values, per-rank or group-specific networks. |
+| zhou2019_prediabetes | 40 | not planned |  | Personal outlier analysis | Per-subject log2 Z-scores against healthy-visit median; 95th-percentile outliers; outlier proportion per 'ome; no plan step. |
+| shibl2025_oral_obesity | 1 | not planned |  | Read quality assessment of 16S reads (FastQC) | Plan starts from a feature table; it has no read-level quality-control step. |
+| shibl2025_oral_obesity | 2 | not planned |  | ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal) | No amplicon denoising or ASV inference step in plan; ASV table is assumed as input. |
+| shibl2025_oral_obesity | 3 | not planned |  | Taxonomic assignment of ASVs (RDP classifier, SILVA v138) | No taxonomic assignment step in plan. |
+| shibl2025_oral_obesity | 4 | not planned |  | Sequence alignment (DECIPHER) and phylogenetic tree (phangorn) | No alignment or tree-building step in plan, although UniFrac steps need a phylogeny. |
+| shibl2025_oral_obesity | 5 | not planned |  | Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs | No prevalence filtering or removal of eukaryotic and unresolved ASVs in plan. |
+| shibl2025_oral_obesity | 6 | not planned |  | Linear regression with VIF screening for BMI-associated variables | No covariate-selection regression or VIF screening in plan. |
+| shibl2025_oral_obesity | 7 | not planned |  | Cohort matching (MatchIt) | No cohort matching step in plan; obesity grouping is used as given. |
+| shibl2025_oral_obesity | 8 | not planned |  | PCA of blood and urine biomarkers (prcomp) | Plan PCA (step14) is on metabolite intensities, not blood and urine clinical markers. |
+| shibl2025_oral_obesity | 9 | not planned |  | Removal of sex effect from biomarkers (limma) | No sex-effect removal; plan's ComBat step (step11) targets metabolome batch effects. |
+| shibl2025_oral_obesity | 10 | not planned |  | EnvFit of metadata on biomarker composition | Catalogue has an envfit module but the plan contains no EnvFit step. |
+| shibl2025_oral_obesity | 11 | not planned |  | Random forest classifier on blood and urine biomarkers (AUC) | Plan's only random forest (step4) is the ASV classifier; no clinical-marker classifier planned. |
+| shibl2025_oral_obesity | 12 | not planned |  | Demultiplexing of metagenomic reads (bcl2fastq2) | No raw-read demultiplexing in plan. |
+| shibl2025_oral_obesity | 13 | not planned |  | Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC) | No read trimming or quality reporting (FastQC, MultiQC) in plan. |
+| shibl2025_oral_obesity | 14 | not planned |  | Host read removal (metaWRAP, hg38) | No host-read filtering in plan. |
+| shibl2025_oral_obesity | 15 | not planned |  | Taxonomic profiling (MetaPhlAn v4) | No metagenomic taxonomic profiling step in plan. |
+| shibl2025_oral_obesity | 16 | not planned |  | Functional profiling (HUMAnN 3.5, CPM-normalised gene families) | No functional profiling in plan; catalogue's functional_prediction module is PICRUSt2-based and unused. |
+| shibl2025_oral_obesity | 17 | not planned |  | De novo assembly (MEGAHIT) and assembly quality check (QUAST) | No metagenomic assembly or assembly quality assessment in plan. |
+| shibl2025_oral_obesity | 18 | not planned |  | Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP) | No genome binning or MAG refinement in plan. |
+| shibl2025_oral_obesity | 19 | not planned |  | MAG quality assessment (CheckM, MIMAG criteria) | No MAG quality assessment in plan. |
+| shibl2025_oral_obesity | 20 | not planned |  | MAG taxonomic classification (GTDB-Tk) | No MAG taxonomic classification in plan. |
+| shibl2025_oral_obesity | 21 | not planned |  | Gene prediction and functional annotation of MAGs (Bakta) | No gene prediction or annotation of MAGs in plan. |
+| shibl2025_oral_obesity | 22 | not planned |  | MAG dereplication (FastANI, 95% ANI) and novel-species designation | No MAG dereplication or novelty assessment in plan. |
+| shibl2025_oral_obesity | 23 | not planned |  | Phylogenomic tree of MAGs (GToTree, FastTree) | No phylogenomic tree inference in plan. |
+| shibl2025_oral_obesity | 24 | not planned |  | MAG annotation curation and functional categories (DRAM) | No DRAM annotation curation or metabolic category inference in plan. |
+| shibl2025_oral_obesity | 25 | not planned |  | Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG) | No pangenomics or COG/KEGG enrichment of MAGs in plan; pathway_kegg module unused. |
+| shibl2025_oral_obesity | 26 | not planned |  | LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels) | Plan assumes a processed metabolite table; no peak picking, alignment, deconvolution or annotation. |
+| shibl2025_oral_obesity | 27 | planned, same | step2_rarefaction | Rarefaction curves and rarefied alpha diversity (richness, Shannon) | Observed and Shannon metrics with 100 iterations match; 4,000-read depth threshold and sample exclusion not set. |
+| shibl2025_oral_obesity | 28 | planned, different | step3_microbiome_alpha | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Plan compares richness by obesity group only; Kruskal-Wallis with Dunn post-hoc at 4,000 reads not specified. |
+| shibl2025_oral_obesity | 29 | planned, different | step3_microbiome_alpha | Generalised linear mixed model of Shannon diversity on covariates | Plan compares Shannon between obesity groups; no mixed model with covariates and sample random effect. |
+| shibl2025_oral_obesity | 30 | planned, same | step4_random_forest | Random forest classifier on ASVs, obese vs control (AUC, varImp) | Obesity grouping and 500 trees match; 80/20 split and repeated ten-fold CV not stated in plan. |
+| shibl2025_oral_obesity | 31 | planned, same | step5_microbiome_pcoa_unifrac_uw | Beta diversity PCoA, unweighted UniFrac (ASV level) | Distance and ordination match; ASV-level input and the reference tree are not specified in plan. |
+| shibl2025_oral_obesity | 32 | planned, same | step6_microbiome_pcoa_unifrac_w | Beta diversity PCoA, weighted UniFrac (ASV level) | Weighted UniFrac PCoA matches; the phylogenetic tree it needs is not built by any plan step. |
+| shibl2025_oral_obesity | 33 | planned, same | step7_microbiome_pcoa_bray | Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts) | Distance and ordination match; log+1 transform of non-rarefied counts not specified in plan. |
+| shibl2025_oral_obesity | 34 | not planned |  | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Plan's single Bray-Curtis PCoA (step7) serves the ASV analysis; no species-level metagenomic step. |
+| shibl2025_oral_obesity | 35 | planned, different | step9_permanova | PERMANOVA of oral microbial composition on covariates (10,000 randomizations) | 10,000 permutations match; plan tests obesity only with Bray-Curtis, Methods tests multiple covariates. |
+| shibl2025_oral_obesity | 36 | not planned |  | EnvFit of covariates on ordination axes (10,000 randomizations) | Catalogue has an envfit module but the plan contains no EnvFit step. |
+| shibl2025_oral_obesity | 37 | not planned |  | Generalised linear mixed model of top 3 PCo axes on covariates | No mixed model of ordination axes on covariates in plan. |
+| shibl2025_oral_obesity | 38 | planned, different | step8_unifrac | Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312) | Weighted UniFrac and 10,000 permutations match; plan tests obesity only, not 27 covariates, and omits EnvFit. |
+| shibl2025_oral_obesity | 39 | not planned |  | Reduced-model association analysis repeated in 618 individuals | No reduced-model sensitivity analysis on the larger 618-individual cohort in plan. |
+| shibl2025_oral_obesity | 40 | planned, different | step10_maaslin3 | Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR) | Plan uses MaAsLin3 with TSS normalisation; Methods uses MaAsLin2 on ASVs, species, pathways and enzymes. |
+| shibl2025_oral_obesity | 41 | planned, same | step11_batch_correction | Batch-to-batch correction of LC-MS peaks | Methods names no correction method; plan uses ComBat on the metabolome preserving obesity. |
+| shibl2025_oral_obesity | 42 | planned, same | step12_normalization_tss | Total sum normalisation of metabolites | Sum normalisation of the metabolome matches. |
+| shibl2025_oral_obesity | 43 | planned, same | step13_normalization_log | Log transformation of metabolite abundances | log1p transformation of the metabolome matches the stated log transformation. |
+| shibl2025_oral_obesity | 44 | planned, same | step14_metabolome_pca | PCA of metabolites (mean-centred, unit-variance scaled; Simca P16) | z-Score transformation equals mean-centering with unit-variance scaling; obesity grouping matches. |
+| shibl2025_oral_obesity | 45 | not planned |  | PLS-DA of metabolites (obese vs control) | No PLS-DA in plan; catalogue has no PLS-DA module. |
+| shibl2025_oral_obesity | 46 | not planned |  | OPLS-DA of metabolites (obese vs control) | Catalogue has an opls_da module but the plan does not include it. |
+| shibl2025_oral_obesity | 47 | not planned |  | Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR) | No OPLS-DA VIP, p(corr) or t-test with FDR metabolite selection in plan; metabolome_marker module unused. |
+| shibl2025_oral_obesity | 48 | not planned |  | Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst) | Catalogue has metabolite_class_enrichment module but the plan omits metabolite enrichment. |
+| shibl2025_oral_obesity | 49 | planned, same | step15_procrustes | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations) | Bray-Curtis, PCoA and 1,000 permutations match; the single step serves pathway and enzyme comparisons. |
+| shibl2025_oral_obesity | 50 | planned, partial | step16_cross_correlation | Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR) | Plan covers genus-metabolite Spearman only; species-level taxa, pathways and clinical markers are not covered. |
+| shibl2025_oral_obesity | 51 | not planned |  | Hierarchical clustering of the correlation matrix | No clustering of the correlation matrix in plan. |
+| shibl2025_oral_obesity | 52 | not planned |  | Hypergeometric enrichment of obesity-related features in clusters | No hypergeometric enrichment test in plan. |
+| shibl2025_oral_obesity | 53 | not planned |  | Correlation network metrics (igraph: degree, betweenness, edge density, transitivity) | No correlation network or centrality metrics in plan. |
+
+## Table S24. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
+
+| Statement | In the paper | Platform and independent computation | Reading |
+|------|-----------------------------|------------------------------------------------------------|-------------------------------------------------------|
+| S1 | CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26) | {"independent": {"gini_simpson_mean": {"CD": 0.9117, "UC": 0.9042, "nonIBD": 0.9157}, "shannon_mean": {"CD": 2.8474, "UC": 2.8754, "nonIBD": 2.9582}, "CD_vs_nonIBD_p": 3.317295207585015e-08, "UC_vs_nonIBD_p": 0.06138484345879167}, "platform_plan_as_generated": {"module": "microbiome_alpha", "test": "Kruskal-Wallis test", "shannon_p": 1.1878792501571782e-09, "simpson_p": 2.217111195476875e-07}} | agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent |
+| S2 | inter-individual variation is largest; IBD phenotype captures little variation | {"independent_unstratified": {"pseudo_F": 4.76, "R2": 0.0118, "p": 0.001, "n_samples": 800, "note": "computed on a random subset of 800 samples for speed"}, "platform_plan_as_generated": {"outcome": "step_error", "error": "subject column 'subject' not found in metadata"}, "platform_one_parameter_set_by_hand": {"pseudo_f": 9.575382085760808, "r_squared": 0.011577399464620892, "pvalue": 0.419, "significant": false, "n_samples": 1638, "n_permutations": 999}} | agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42) |
+| S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 0, "nonIBD significant": 0, "n_significant_total": 0}} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
+| S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": {"type": "analysis_result"}}} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
+
+## Table S25. Cross-study entity-resolution probes
+
+455 probes over 8 schemas: 433 without a counterpart (38 false hits, 8.8%) and 22 with one (8 right hits, 14 misses). The table lists every false hit and every miss.
+
+| Verdict | Source schema | Column probed | Class | Target schema | Returned | Tier |
+|------|------|------|------|------|------|------|
+| false hit | gingival_261 | Timepoint |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | gingival_261 | Timepoint |  | thomas2019_crc | Group | synonym |
+| false hit | gingival_261 | Timepoint |  | saliva_multisite | Group | synonym |
+| false hit | gingival_261 | Timepoint |  | urine_multisite | Group | synonym |
+| false hit | gingival_261 | Day |  | moving_pictures | day | normalized |
+| false hit | gingival_261 | Visit |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | gingival_261 | Visit |  | thomas2019_crc | Group | synonym |
+| false hit | gingival_261 | Visit |  | saliva_multisite | Group | synonym |
+| false hit | gingival_261 | Visit |  | urine_multisite | Group | synonym |
+| false hit | gingival_261 | Group_short |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | gingival_261 | Group_short |  | thomas2019_crc | Group | synonym |
+| false hit | gingival_261 | Group_short |  | saliva_multisite | Group | synonym |
+| false hit | gingival_261 | Group_short |  | urine_multisite | Group | synonym |
+| false hit | gingival_261 | Group |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | gingival_261 | Group |  | thomas2019_crc | Group | exact |
+| false hit | gingival_261 | Group |  | saliva_multisite | Group | exact |
+| false hit | gingival_261 | Group |  | urine_multisite | Group | exact |
+| miss | gingival_261 | Gender | sex | hmp2_ibdmdb | None |  |
+| miss | gingival_261 | Gender | sex | agp_2018 | None |  |
+| false hit | hmp2_ibdmdb | diagnosis | diagnosis | gingival_261 | Group | synonym |
+| miss | hmp2_ibdmdb | diagnosis | diagnosis | agp_2018 | None |  |
+| false hit | hmp2_ibdmdb | diagnosis | diagnosis | thomas2019_crc | Group | synonym |
+| false hit | hmp2_ibdmdb | diagnosis | diagnosis | saliva_multisite | Group | synonym |
+| false hit | hmp2_ibdmdb | diagnosis | diagnosis | urine_multisite | Group | synonym |
+| miss | hmp2_ibdmdb | sex | sex | gingival_261 | None |  |
+| miss | hmp2_ibdmdb | sex | sex | saliva_multisite | None |  |
+| miss | hmp2_ibdmdb | sex | sex | urine_multisite | None |  |
+| false hit | hmp2_ibdmdb | race |  | agp_2018 | race | exact |
+| miss | agp_2018 | sex | sex | gingival_261 | None |  |
+| miss | agp_2018 | sex | sex | saliva_multisite | None |  |
+| miss | agp_2018 | sex | sex | urine_multisite | None |  |
+| miss | agp_2018 | ibd | diagnosis | hmp2_ibdmdb | None |  |
+| false hit | agp_2018 | race |  | hmp2_ibdmdb | race | exact |
+| false hit | thomas2019_crc | Group |  | gingival_261 | Group | exact |
+| false hit | thomas2019_crc | Group |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | thomas2019_crc | Group |  | saliva_multisite | Group | exact |
+| false hit | thomas2019_crc | Group |  | urine_multisite | Group | exact |
+| false hit | moving_pictures | day |  | gingival_261 | Day | normalized |
+| false hit | saliva_multisite | Group |  | gingival_261 | Group | exact |
+| false hit | saliva_multisite | Group |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | saliva_multisite | Group |  | thomas2019_crc | Group | exact |
+| false hit | saliva_multisite | Group |  | urine_multisite | Group | exact |
+| miss | saliva_multisite | Gender | sex | hmp2_ibdmdb | None |  |
+| miss | saliva_multisite | Gender | sex | agp_2018 | None |  |
+| false hit | saliva_multisite | Position |  | urine_multisite | Position | exact |
+| false hit | urine_multisite | Group |  | gingival_261 | Group | exact |
+| false hit | urine_multisite | Group |  | hmp2_ibdmdb | diagnosis | synonym |
+| false hit | urine_multisite | Group |  | thomas2019_crc | Group | exact |
+| false hit | urine_multisite | Group |  | saliva_multisite | Group | exact |
+| miss | urine_multisite | Gender | sex | hmp2_ibdmdb | None |  |
+| miss | urine_multisite | Gender | sex | agp_2018 | None |  |
+| false hit | urine_multisite | Position |  | saliva_multisite | Position | exact |
+
+## Table S26. Null-calibration simulations
 
 | Module | Design | Result | Uniformity |
-|---|---|---|---|
+|------------|-----------------------------|---------|------|
 | differential_prevalence | 200 null replicates x 30 features (20+20 samples, equal prevalence) | type-I 0.0492, any-sig 0.095 | KS D=0.1036 p=0.0 |
 | metabolite_class_enrichment | 1000 draws of 12 significant from 60 features, 6 balanced classes (no planted enrichment) | type-I 0.0201, global FDR 0.017 | KS D=0.2765 p=0.0 |
 | envfit | 300 random tables (30 samples x 40 features), 2 random numeric variables, 199 permutations | type-I 0.0433 | KS D=0.0483 p=0.1173 |
 | causal_effect (cross-sectional WLS/HC1) | 400 reps, planted ATE = 1.5, confounded exposure, correct PS | coverage 0.955 | bias 0.1006 |
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
-## Table S13. Adversarial entity-resolution evaluation
+## Table S27. Adversarial entity-resolution evaluation
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
-|---|---|---|---|---|
+|------|------|------|------|------|
 | hmp2_ibdmdb_2019 | 16 | diagnosis | 6/6 | — |
 | agp_2018 | 18 | bmi_cat | 7/7 | — |
 | emp_release1_2017 | 76 | empo_3 | 6/7 | typo_trunc(empo_)->None |
@@ -650,10 +1689,10 @@ Authored 2026-12-14 by an isolated session that was given only the module catalo
 
 Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1.0, outcome-guard 1.0.
 
-## Table S14. Module registry: category × implementation class
+## Table S28. Module registry: category × implementation class
 
 | Category | R bridge | Python | Native | Approximation | total |
-|---|---|---|---|---|---|
+|------|------|------|------|------|------|
 | preprocessing | 2 | 3 | 1 | 0 | 6 |
 | individual_omics | 2 | 18 | 2 | 1 | 23 |
 | marker | 2 | 5 | 3 | 0 | 10 |
@@ -661,10 +1700,10 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | visualization | 0 | 4 | 3 | 0 | 7 |
 | total | 8 | 45 | 11 | 2 | 66 |
 
-## Table S15. Measured LLM usage by scenario (platform log)
+## Table S29. Measured LLM usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
-|---|---|---|---|---|---|
+|------|------|------|------|------|------|
 | interpret_narrative | 3 | 2401 | 800.3 | 0 | glm-4.7 |
 | metering_probe | 1 | 16 | 16.0 | 0 | glm-4.7 |
 | plan_from_paper | 11 | 89854 | 8168.5 | 1 | glm-4.7 |
@@ -672,45 +1711,166 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | probe_b4 | 1 | 3060 | 3060.0 | 0 | glm-4.7 |
 | write_paper_polish | 107 | 49237 | 460.2 | 0 | glm-4.7 |
 
-## Table S16. Planted-chain mediation: ground truth vs recovery
+## Table S30. Planted-chain mediation: ground truth vs recovery
 
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
-|---|---|---|---|
+|------|------|------|------|
 | a | 1.2 | 1.4607 | — |
 | b | 1.2 | 1.1288 | — |
 | indirect a×b | 1.44 | 1.6488 | 0.946–2.401 |
 
-## Table S17. Four-paper and playbook outcomes
+## Table S31. Four-paper and playbook outcomes
 
 | Paper | Executed | Failed | Cascade-skipped | Cause |
-|---|---|---|---|---|
+|------|------|------|------|------------------------|
 | Huang 2021 (mBio) | 11 | 0 | 0 | — |
 | Lloyd-Price 2019 (Nature) | 19 | 0 | 0 | — |
 | Zhou 2019 (Nature) | 9 | 4 | 0 | 4 failed: study-specific grouping columns (e.g., insulin-resistance strata) absent from test metadata |
 | Shibl 2025 (bioRxiv) | 10 | 3 | 4 | 3 failed on missing study-specific columns; 4 cascade-skipped dependents |
 
 | Playbook | Dataset | Steps |
-|---|---|---|
+|--------|------|------|
 | Longitudinal multi-omics | Huang 2021 | 13/13 |
 | Case-control 16S | Huang 2021 | 13/13 |
 | Case-control shotgun | Thomas 2019 CRC | 13/13 |
 | Case-control metabolomics | Huang 2021 | 5/5 |
 | Paired intervention 16S | Huang 2021 | 9/9 |
 
-## Table S18. Platform comparison
+## Table S32. Tests, sample-data acceptance and browser-level runs
+
+Backend test suite at the shipped commit (d9a2199): 993 passed, 0 failed, 1 skipped of 994; 357 in planner test files.
+Sample-data acceptance: 10 of 10 datasets pass. A dataset passes when no step fails or when the plan returns a clarification; a clarification counts as a pass whether or not it is right.
+Browser-level suite: 60 of 61 pass; failing: e2e/paper2agent.spec.ts:74 Paper2Agent full chain: PDF -> plan -> confirm -> streamed execution completes; recorded cause: LLM HTTP 429 (provider balance exhausted); environment, not code.
+
+| Dataset | Passed | Detail |
+|-------|------|-------------------------------|
+| microbiome/mBio-261 | True | steps ok (['step1_validate', 'step2_mb_marker', 'step4_microbiome_alpha', 'step4_report']...) |
+| metabolome/Matched-261 | True | steps ok (['step1_validate', 'step4_metabolome_pca', 'step3_met_marker', 'step4_report']...) |
+| multi-omics/mBio-dual | True | steps ok (['step1_validate', 'step5_cross_correlation', 'step2_mb_marker', 'step3_met_marker']...) |
+| multi-site/saliva | True | steps ok (['step1_validate', 'step2_crosscorr']...) |
+| multi-site/urine | True | steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...) |
+| collections/hmp2-mbx | True | steps ok (['step1_validate', 'step2_metabolome_pca']...) |
+| collections/hmp2-mgx | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
+| collections/thomas-crc | True | steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...) |
+| collections/moving-pictures | True | honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a |
+| collections/agp-2018 | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
+
+## Table S33. Correction of the measurement environment: the record as written before the corrected runs
+
+# Measurement-environment correction (written before the corrected runs)
+
+Written 2026-12-14, before any corrected run was made. Nothing below depends on
+a result that did not yet exist.
+
+## What was wrong
+
+A planner version is `backend/app/agent/planner.py` at its commit **together
+with the module registry that commit ships** (`backend/app/agent/module_registry.py`;
+the planner reads `MODULE_REGISTRY`, `get_module_spec` and `get_module_names`).
+Across the five frozen commits (5d5039b, e94dc99, 313875b, 4cc130d, d9a2199)
+only `planner.py` differs under `backend/app`; the registry is one file, last
+changed on 2026-12-05 22:48 (software commit 33ca322), and it holds 66 modules.
+
+Six held-out cells were run in containers made from the Docker image
+`meta2banalyst-backend:local` (built 2026-11-25) with only `planner.py`
+replaced. That image's registry is older: 56 modules. It lacks
+`bidirectional_mediation`, `causal_effect`, `differential_prevalence`,
+`dysbiosis_index`, `envfit`, `gbdt_interaction`, `metabolic_contribution`,
+`metabolite_class_enrichment`, `opls_da` and `power_analysis`.
+
+| cell (set _ version) | files | container | registry |
+|---|---|---|---|
+| C _ baseline | `heldout_C_base_{rule,production}.json` | `m2b-base` | 56 modules (wrong) |
+| D _ baseline | `heldout_D_base_{rule,production}.json` | `m2b-base` | 56 modules (wrong) |
+| E _ baseline | `heldout_E_base_{rule,production}.json` | `m2b-base` | 56 modules (wrong) |
+| D _ iteration 2 | `heldout_D_it2_{rule,production}.json` | `m2b-it2` | 56 modules (wrong) |
+| E _ iteration 2 | `heldout_E_it2_{rule,production}.json` | `m2b-it2` | 56 modules (wrong) |
+| E _ iteration 3 | `heldout_E_it3_{rule,production}.json` | `m2b-it3` | 56 modules (wrong) |
+
+The other 19 cells were run either in the live backend container or in
+`m2b-fixtest`, both of which hold the application tree copied from the working
+tree after 2026-12-05, whose registry is the commits' registry (66 modules).
+This is checked again below rather than assumed.
+
+One item shows the effect directly: on HE57 the frozen iteration-1 run
+(66-module registry) planned `diablo` and `envfit`; the same `planner.py`
+with the 56-module registry plans `diablo` alone.
+
+## Decision rule, fixed before the corrected runs
+
+1. **Uniform environment.** Every version is re-run in a container made from
+   the same image with the whole `backend/app` tree of its own commit copied
+   in (`git archive`), `planner.py` and `module_registry.py` verified by
+   SHA-256 against the commit. No network.
+2. **Reproduction check on the 19 unaffected cells.** Rule-mode rows must equal
+   the frozen rows item for item (planned set, clarification flag, outcome; the
+   `elapsed` field is ignored). If any cell does not reproduce, it is reported
+   here as a second problem and is handled by rule 3.
+3. **The six wrong cells are re-measured once** (rule mode and production mode
+   with the language-model endpoint disabled, as in every other cell) and the
+   corrected runs **replace** the stale ones in every table, whatever the
+   direction of the change. The stale files are moved unchanged to
+   `results/planner_benchmark/superseded_stale_registry/`. Both sets of
+   numbers are given below and in the Methods.
+4. Aggregate and taxonomy files of the six cells are regenerated from the
+   corrected rows with the unchanged scripts.
+5. No item, reference answer or scoring code is touched by this correction.
+
+## Results of the corrected runs (2026-12-14 13:24–13:27 HKT, `scripts/heldout_remeasure_env.py`)
+
+Containers `m2b-c0` to `m2b-c4`: the same image with the whole `backend/app`
+tree of 5d5039b, e94dc99, 313875b, 4cc130d and d9a2199; `planner.py` and
+`module_registry.py` verified by SHA-256 against each commit.
+
+- The 19 unaffected cells reproduce their frozen rows **item for item**, in
+  rule mode and in production mode (1,450 of 1,450 set x version x item results
+  in each mode; the `elapsed` field is not compared).
+- Four of the six wrong cells did not change: C _ baseline, D _ baseline,
+  E _ baseline, D _ iteration 2 give the same planned set and clarification
+  flag on every item with either registry.
+- Two cells changed on one item each, E _ iteration 2 and E _ iteration 3:
+
+| cell | item | stale run (56 modules) | corrected run (66 modules) |
+|---|---|---|---|
+| E _ iteration 2 | HE57 | planned `diablo` (exact) | planned `diablo`, `envfit` (one module added) |
+| E _ iteration 3 | HE57 | planned `diablo` (exact) | planned `diablo`, `envfit` (one module added) |
+
+| cell | exact, stale -> corrected | refusals correct, stale -> corrected |
+|---|---|---|
+| C _ baseline | 7/12 -> 7/12 | 15/23 -> 15/23 |
+| D _ baseline | 5/18 -> 5/18 | 30/58 -> 30/58 |
+| E _ baseline | 4/15 -> 4/15 | 34/55 -> 34/55 |
+| D _ iteration 2 | 9/18 -> 9/18 | 34/58 -> 34/58 |
+| E _ iteration 2 | 6/15 -> **5/15** | 46/55 -> 46/55 |
+| E _ iteration 3 | 6/15 -> **5/15** | 46/55 -> 46/55 |
+
+The exact-match row of set E therefore reads 4, 2, 5, 5, 5 of 15 for the
+baseline and iterations 1 to 4 (first reported as 4, 2, 6, 6, 5). HE57 is the
+request whose reference is `diablo`: with `envfit` absent from the registry the
+planner could not add it. The stale files are kept unchanged in
+`results/planner_benchmark/superseded_stale_registry/`. Aggregates, taxonomies,
+the comparison report, the tables and the figures were regenerated from the
+corrected rows. The clarification flags (`results/planner_benchmark/flags/`)
+were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
+1,450 results.
+
+Consequence for the record: from here on a frozen version is run only in a
+container that holds its commit's whole application tree.
+
+## Table S34. Platform comparison
 
 | Capability | MicrobiomeAnalyst | QIIME 2 | Galaxy (with nf-core) | MetaboT | Meta2bAnalyst |
-|---|---|---|---|---|---|
+|----------|------|------|------|------------|----------------------|
 | Microbiome and metabolome in one session | Separate modules | Microbiome-centred (plugins) | Any (per pipeline) | Metabolomics knowledge graph | Native |
 | Routes can be recomposed | No (fixed routes) | Plugin composition, command line | Workflow editor | Not applicable | Registry-constrained recomposition |
-| Published paper as input | No | No | No | No | paper2agent (Methods to a confirmed plan) |
+| Published paper as input | No | No | No | No | Paper to plan (Methods to a confirmed plan) |
 | Study-type templates | No | No | Shared workflows and nf-core pipelines (file-level parameters) | No | Playbooks (design roles resolved against user metadata, with disclosure and refusal) |
-| LLM planning | No | No | No | Six agents, 5–8 model calls per question | Rules first, LLM fallback behind guards |
-| Deterministic reliability layer | No | No | No | Agent-side resolvers (LLM calls) | Entity resolution, one-shot repair, refusal finality, on every plan |
-| Planning-accuracy evaluation | None reported | None reported | None reported | 50-question expert benchmark (83.67% vs 8.16% for a single model) | 50-request development benchmark (macro-F1 1.000 vs 0.874) and a pre-registered blind test of five planner versions (shipped planner: refusals 46/55, exact 5/15) |
-| Regression testing of agent plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
-| Measured LLM cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens (about US$0.06) per question | 0 calls for production planning on the development benchmark; 8,575 tokens per paper-to-plan; metered |
+| Language-model planning | No | No | No | Specialised agents (5–8 model calls per question) | Rules first, model fallback behind guards |
+| Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one-shot repair, refusal finality, on every plan |
+| Planning-accuracy evaluation | None reported | None reported | None reported | 49-question expert-authored benchmark | 50-request development benchmark and six blind, pre-registered request sets (Tables S6–S10) |
+| Regression testing of plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
+| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (Table S29) |
 | Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |
 
-The MetaboT figures are knowledge-graph question-answering accuracy on that system's benchmark and are not comparable to module-set F1; the comparison is architectural.
+The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.
 

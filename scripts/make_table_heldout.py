@@ -43,8 +43,8 @@ def main() -> None:
            "but its hash is first recorded together with its run on the set, after the set had been measured on the baseline. Unmarked cells "
            "are blind: the version's hash is recorded no later than the set's commitment and before its run on the set. The language-model "
            "planner is blind on every set. Wilson intervals, macro "
-           "precision and recall and the decomposition of each plan item are in Supplementary Table S5; the same cells under the second "
-           "labels are in Supplementary Table S6."]
+           "precision and recall and the decomposition of each plan item are in Supplementary Table S6; the same cells under the second "
+           "labels are in Supplementary Table S7."]
     (RES / "table1_heldout.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

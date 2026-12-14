@@ -4,8 +4,8 @@ Source data (CSV, one file per figure panel) are written to
 results/source_data/ from the same frozen files the figures are drawn from.
 
 The package is assembled in submission_package/ (not versioned; rebuilt on
-demand) with compressed TIFFs, and a manifest with SHA-256 digests is written
-to results/submission_package_manifest.json.
+demand) with TIFFs, and a manifest with SHA-256 digests is written to
+results/submission_package_manifest.json.
 
 Usage:  python3 scripts/build_submission_package.py
 """
@@ -17,6 +17,8 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image
@@ -24,10 +26,12 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
 PB = R / "planner_benchmark"
+PP = R / "paper_plan_provenance"
+RA = PB / "reference_adjudication"
 FIG = ROOT / "figures"
 PKG = ROOT / "submission_package"
 SD = R / "source_data"
-VERSIONS = [("base", "Baseline"), ("it1", "Iteration 1"), ("it2", "Iteration 2"), ("it3", "Iteration 3"), ("it4", "Iteration 4")]
+PLANNERS = ["base", "it1", "it2", "it3", "it4", "llmv0"]
 
 
 def load(p: Path):
@@ -43,48 +47,78 @@ def write_csv(name: str, header, rows) -> None:
 
 def source_data() -> None:
     SD.mkdir(exist_ok=True)
-    d = load(PB / "heldout_comparison.json")
-    rows = []
-    for r in d["rows"][1:]:
-        s = r["set"][-1]
-        for k, label in VERSIONS:
-            c = r["cells"].get(k)
-            if c:
-                a = load(PB / f"heldout_{s}_{c['run']}_aggregate.json")
-                rows.append([s, label, c["relation"], a["n_module_items"], a["exact_items"], *a["exact_rate_wilson95"],
-                             a["refusals_total"], a["refusals_correct"], *a["refusal_rate_wilson95"], round(a["macro"]["f1"], 4)])
-    write_csv("Fig2ab_heldout_sets.csv",
-              ["set", "planner_version", "relation", "n_to_plan", "exact", "exact_wilson_low", "exact_wilson_high",
-               "n_to_refuse", "refusals_correct", "refusal_wilson_low", "refusal_wilson_high", "macro_f1"], rows)
-    write_csv("Fig2c_gains.csv", ["iteration", "repair_source", "refusals_before", "refusals_after", "gain_points_on_repair_source",
-                                  "next_blind_set", "refusals_before_blind", "refusals_after_blind", "gain_points_on_next_blind"],
-              [[label, g["repair_source"], g["on_repair_source"]["before"], g["on_repair_source"]["after"], g["on_repair_source"]["gain_points"],
-                g.get("next_blind_set"), g.get("on_next_blind_set", {}).get("before"), g.get("on_next_blind_set", {}).get("after"),
-                g.get("on_next_blind_set", {}).get("gain_points")] for k, label in VERSIONS[1:] for g in [d["gains"][k]]])
-    rows = []
-    for k, label in VERSIONS:
-        p = d["planner_registry_parity"][k]
-        rows.append([label, p["all"].split("/")[0], p["canonical_en"].split("/")[0], p["canonical_zh"].split("/")[0],
-                     p["description"].split("/")[0], *p["unrequested_plans_among_failed"].split("/")])
-    write_csv("Fig2d_parity_probes.csv", ["planner_version", "all_probes_passed_of_204", "module_name_english_of_65",
-                                          "module_name_chinese_of_65", "description_terms_of_74",
-                                          "unrequested_plans", "failed_probes"], rows)
-    tax = load(PB / "heldout_E_it4_taxonomy.json")
-    write_csv("Fig2e_residual_failures_setE.csv", ["failure_class", "items"],
-              [[k, v] for k, v in sorted(tax["class_counts"].items(), key=lambda kv: -kv[1])])
-    dev = load(PB / "aggregate.json")
-    write_csv("Fig2f_development_benchmark.csv", ["configuration", "macro_f1", "exact", "n_module_items", "refusals_correct", "n_refusal_items", "llm_calls"],
-              [[name, round(dev[key]["macro"]["f1"], 4), dev[key]["exact_items"], dev[key]["n_module_items"],
-                dev[key]["refusals_correct"], dev[key]["refusals_total"], calls]
-               for name, key, calls in (("Rule planner", "rule_final", 0), ("Context-blind single model", "llm_only_glm47", 50))])
-    f3 = load(R / "fig3_validation_data.json")
-    write_csv("Fig3a_paper_steps.csv", ["paper", "executed", "failed", "cascade_skipped"],
-              [[p["label"], p["executed"], p["failed"], p["skipped"]] for p in f3["papers"]])
-    write_csv("Fig3b_playbooks.csv", ["playbook", "dataset", "steps", "executed"],
-              [[p["name"], p["dataset"], p["steps"], p["executed"]] for p in f3["playbooks"]])
+    for old in SD.glob("*.csv"):
+        old.unlink()
+    t = load(PB / "transfer_analysis.json")
+    tl = load(PB / "blinding_timeline.json")
+    ra = load(RA / "summary.json")
+    sets = sorted({k.split("|")[0] for k in t["cells"]["first"]})
+
+    # Figure 1
     reg = load(R / "module_registry_dump.json")
-    from collections import Counter
-    write_csv("Fig1b_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
+    write_csv("Fig1c_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
+    write_csv("Fig1a_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
+              [["version", v, "frozen at", tl["frozen_at"][v], ""] for v in tl["versions"]] +
+              [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]] for v, e in tl["versions"].items()] +
+              [["version", v, "hash first recorded in the paper repository", e["hash_first_recorded_in_paper"]["time"], e["hash_first_recorded_in_paper"]["commit"]] for v, e in tl["versions"].items()] +
+              [["version", v, "software commit", e["software_commit_time"], e["software_commit"]] for v, e in tl["versions"].items()] +
+              [["set", s, k.replace("_", " "), e["time"], e["commit"]] for s in sets for k, e in tl["sets"][s].items()] +
+              [["set", s, "a run of any version first committed", e["time"], e["commit"]] for s, e in tl["first_run_of_any_version"].items()])
+    write_csv("Fig1b_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
+              [[s, v, t["status"][f"{s}|{v}"], c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]] for s in sets for v in PLANNERS
+               for c in [t["cells"]["first"].get(f"{s}|{v}")] if c])
+
+    # Figure 2
+    tr = t["transfer"]["first"]
+    write_csv("Fig2a_repair_source.csv", ["iteration", "set", "refusals_before", "refusals_after", "n_to_refuse", "exact_before", "exact_after", "n_to_plan", "open_refusal_failures_before", "fixed"],
+              [[k, e["repair_source"], d["refusals_before"], d["refusals_after"], d["n_refusal"], d["exact_before"], d["exact_after"], d["n_plan"],
+                d["open_refusal_failures_before"], len(d["refusal_gained"])] for k, e in tr.items() for d in [e["sets"][e["repair_source"]]]])
+    write_csv("Fig2b_blind_sets.csv", ["iteration", "pool", "sets", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_plan", "open_refusal_failures_before", "fixed"],
+              [[k, name, " ".join(e[name]["sets"]), e[name]["refusal_gained"], e[name]["refusal_lost"],
+                sum(len(e["sets"][s]["exact_gained"]) for s in e[name]["sets"]), sum(len(e["sets"][s]["exact_lost"]) for s in e[name]["sets"]),
+                e[name]["n_plan"], e[name]["open_refusal_failures_before"], e[name]["open_fixed"]]
+               for k, e in tr.items() for name in ("strict_blind_pool", "blind_pool")])
+    write_csv("Fig2c_pools.csv", ["pool", "planner", "sets", "papers", "exact", "n_to_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals_correct", "n_to_refuse",
+                                  "refusal_bootstrap_low", "refusal_bootstrap_high"],
+              [[name, v, " ".join(p["sets"]), r["n_papers"], r["plan"]["k"], r["plan"]["n"], *r["plan"]["cluster_bootstrap95"],
+                r["refusal"]["k"], r["refusal"]["n"], *r["refusal"]["cluster_bootstrap95"]]
+               for name, p in t["pools"].items() if name.startswith("first|") for v, r in p["versions"].items()])
+    blind_all = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in PLANNERS[:5])]
+    write_csv("Fig2d_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
+              [[s, v, *[t["cells"]["first"][f"{s}|{v}"]["decomposition"][k] for k in ("exact", "extra only", "part of reference", "refused", "without reference")]]
+               for s in blind_all for v in ("it4", "llmv0")])
+
+    # Figure 3
+    write_csv("Fig3a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
+              [[s, x["n_items"], x["first_labels"]["plan"], x["first_labels"]["refusal"], x["v2_labels"]["plan"], x["v2_labels"]["refusal"], x["n_unresolved"]] for s, x in ra["sets"].items()])
+    write_csv("Fig3b_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
+              [[" ".join(blind_all), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in blind_all),
+                sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in blind_all)]
+               for v in PLANNERS for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in blind_all)])
+    write_csv("Fig3c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
+                                      "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed"],
+              [[s, x["n_items"], *[x["agreement"][k] for k in ("decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
+                                                               "kappa_decision_r1_r2", "kappa_decision_r1_first")],
+                x["n_changed_from_first"], x["n_unresolved"], x["n_debatable"], x["n_disputed"]] for s, x in ra["sets"].items()])
+
+    # Figure 4
+    ent = load(PP / "entities_table.json")["rows"]
+    write_csv("Fig4a_entities.csv", ["run", "tier", "values"],
+              [[run, tier, n] for (run, tier), n in sorted(Counter((r["run"], r["tier"]) for r in ent).items())])
+    cov = load(PP / "coverage_summary.json")["papers"]
+    write_csv("Fig4b_coverage.csv", ["paper", "analysis_steps_in_plan", "analyses_in_methods", "planned_same", "planned_different_or_partial", "not_planned", "plan_steps_without_analysis"],
+              [[p["paper"], p["plan_steps_analysis"], p["analyses_in_methods"], p["planned_same"], p["planned_different_or_partial"], p["not_planned"], len(p["unmatched_steps"])] for p in cov])
+    own = load(PP / "own_data_comparison.json")
+    write_csv("Fig4c_own_data.csv", ["statement", "in_the_paper", "reading", "platform_and_independent_values"],
+              [[k, v["paper"], v["reading"], json.dumps({q: v[q] for q in v if q not in ("paper", "reading")}, ensure_ascii=False)] for k, v in own.items() if k.startswith("S")])
+    pro = load(R / "entity_cross_study_probes.json")["probes"]
+    write_csv("Fig4d_probes.csv", ["verdict", "source_schema", "column", "class", "target_schema", "returned", "tier"],
+              [[x["verdict"], x["source"], x["column"], x["class"] or "", x["target"], x["hit"] or "", x["method"] or ""] for x in pro])
+    # Supplementary Figure 2 and the earlier main figures' data
+    dev = load(PB / "aggregate.json")
+    write_csv("SuppFig2_development_benchmark.csv", ["configuration", "macro_f1", "exact", "n_module_items", "refusals_correct", "n_refusal_items", "llm_calls"],
+              [[name, round(dev[key]["macro"]["f1"], 4), dev[key]["exact_items"], dev[key]["n_module_items"], dev[key]["refusals_correct"], dev[key]["refusals_total"], calls]
+               for name, key, calls in (("Rule planner", "rule_final", 0), ("Context-blind single model", "llm_only_glm47", 50))])
     print("source data ->", sorted(p.name for p in SD.iterdir()))
 
 
@@ -93,8 +127,12 @@ def sha(p: Path) -> str:
 
 
 def package() -> None:
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_manuscript.py")], check=True)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_supplementary.py")], check=True, capture_output=True)
+    for script in ("heldout_transfer_analysis.py", "heldout_timeline.py", "make_table_heldout.py", "paper_numbers.py", "build_manuscript.py",
+                   "build_supplementary.py", "build_docx.py"):
+        subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
+    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_relabel_v5.py", "make_fig4_plans_entities_v5.py"):
+        subprocess.run([sys.executable, str(FIG / "src" / fig)], check=True, capture_output=True, cwd=str(FIG / "src"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docx.py")], check=True)
     if PKG.exists():
         shutil.rmtree(PKG)
@@ -113,42 +151,34 @@ def package() -> None:
                    check=True, capture_output=True)
     raw.unlink()
     sub = FIG / "submission"
-    names = {"Fig1_architecture.pdf": "Fig1", "Fig2_planner_evaluation.pdf": "Fig2", "Fig3_validation.pdf": "Fig3",
-             "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1",
-             "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2"}
-    import tempfile
+    names = {"Fig1_protocol.pdf": "Fig1", "Fig2_transfer.pdf": "Fig2", "Fig3_relabel.pdf": "Fig3", "Fig4_plans_entities.pdf": "Fig4",
+             "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2"}
     with tempfile.TemporaryDirectory() as tmp:
         for src, name in names.items():
             shutil.copy(sub / src, PKG / "figures" / f"{name}.pdf")
-            # TIFF at 600 dpi from the vector file, LZW-compressed
             subprocess.run(["pdftoppm", "-png", "-r", "600", str(sub / src), f"{tmp}/{name}"], check=True)
-            png = Path(f"{tmp}/{name}-1.png")
-            im = Image.open(png)
+            im = Image.open(Path(f"{tmp}/{name}-1.png"))
             im.save(PKG / "figures" / f"{name}.tiff", compression="tiff_lzw", dpi=(600, 600))
             print(f"   {name}: {im.size[0]}x{im.size[1]} px")
-    shutil.copy(R / "table1_heldout.md", PKG / "tables" / "Table1_heldout.md")
+    shutil.copy(R / "table1_heldout.md", PKG / "tables" / "Table1_planner_versions_against_request_sets.md")
     shutil.copy(R / "supplementary_tables.md", PKG / "tables" / "supplementary_tables.md")
     for f in sorted(SD.glob("*.csv")):
         shutil.copy(f, PKG / "source_data" / f.name)
-    gated = [c for c in load(R / "claim_evidence_matrix.json")["claims"] if c["status"] == "user_gated"]
+    items = load(R / "items_for_authors.json")
     lines = ["# Items that need the authors before submission", "",
              "Everything below requires a resource, a confirmation or an external action that the automated workflow cannot supply. "
              "The manuscript states each one honestly in the meantime.", ""]
-    for c in gated:
-        lines.append(f"- **{c['id']} — {c['claim']}.** Where: {c['location']}. What is needed: {c['evidence']}.")
-    lines += ["", "Also to confirm:", "",
-              "- The list of suggested reviewers in the cover letter (no recent collaboration; e-mail addresses).",
-              "- The competing-interests and author-contribution statements.",
-              "- That no figure or table needs renumbering after the journal's format check."]
+    for c in items:
+        lines.append(f"- **{c['id']} — {c['title']}.** Where: {c['where']}. What is needed: {c['needed']}.")
     (PKG / "ITEMS_FOR_AUTHORS.md").write_text("\n".join(lines) + "\n")
     (PKG / "README.md").write_text(
         "# Submission package: Meta2bAnalyst (Nature Methods, Article)\n\n"
         "Built " + subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip() + " by scripts/build_submission_package.py.\n\n"
         "- text/manuscript.docx — main text with figures after the legends and tables at the end\n"
-        "- text/supplementary_information.docx — Supplementary Methods and Figs. 1–2\n"
-        "- text/supplementary_tables.docx — Tables S1–S18 (landscape)\n"
+        "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–2\n"
+        "- text/supplementary_tables.docx — Tables S1–S34 (landscape)\n"
         "- text/cover_letter.docx\n"
-        "- figures/ — Figs. 1–3 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (≥ 450 dpi)\n"
+        "- figures/ — Figs. 1–4 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (600 dpi)\n"
         "- source_data/ — one CSV per figure panel\n"
         "- ITEMS_FOR_AUTHORS.md — what still needs the authors\n")
     manifest = {str(p.relative_to(PKG)): {"sha256": sha(p), "bytes": p.stat().st_size}

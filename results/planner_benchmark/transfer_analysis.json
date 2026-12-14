@@ -3774,6 +3774,95 @@
     }
    }
   },
+  "first|blind to every version": {
+   "sets": [
+    "E",
+    "F"
+   ],
+   "versions": {
+    "base": {
+     "plan": {
+      "k": 20,
+      "n": 51,
+      "cluster_bootstrap95": [
+       0.279,
+       0.5
+      ],
+      "wilson": [
+       0.27,
+       0.529
+      ]
+     },
+     "refusal": {
+      "k": 64,
+      "n": 110,
+      "cluster_bootstrap95": [
+       0.533,
+       0.626
+      ],
+      "wilson": [
+       0.488,
+       0.67
+      ]
+     },
+     "n_papers": 8
+    },
+    "it4": {
+     "plan": {
+      "k": 28,
+      "n": 51,
+      "cluster_bootstrap95": [
+       0.333,
+       0.682
+      ],
+      "wilson": [
+       0.414,
+       0.677
+      ]
+     },
+     "refusal": {
+      "k": 83,
+      "n": 110,
+      "cluster_bootstrap95": [
+       0.667,
+       0.832
+      ],
+      "wilson": [
+       0.666,
+       0.825
+      ]
+     },
+     "n_papers": 8
+    },
+    "llmv0": {
+     "plan": {
+      "k": 48,
+      "n": 51,
+      "cluster_bootstrap95": [
+       0.895,
+       1.0
+      ],
+      "wilson": [
+       0.841,
+       0.98
+      ]
+     },
+     "refusal": {
+      "k": 98,
+      "n": 110,
+      "cluster_bootstrap95": [
+       0.81,
+       0.947
+      ],
+      "wilson": [
+       0.819,
+       0.936
+      ]
+     },
+     "n_papers": 8
+    }
+   }
+  },
   "first|base vs it1, both blind": {
    "sets": [
     "B",
@@ -4640,6 +4729,95 @@
       ]
      },
      "n_papers": 29
+    }
+   }
+  },
+  "v2|blind to every version": {
+   "sets": [
+    "E",
+    "F"
+   ],
+   "versions": {
+    "base": {
+     "plan": {
+      "k": 18,
+      "n": 47,
+      "cluster_bootstrap95": [
+       0.167,
+       0.551
+      ],
+      "wilson": [
+       0.258,
+       0.526
+      ]
+     },
+     "refusal": {
+      "k": 63,
+      "n": 108,
+      "cluster_bootstrap95": [
+       0.545,
+       0.619
+      ],
+      "wilson": [
+       0.489,
+       0.672
+      ]
+     },
+     "n_papers": 8
+    },
+    "it4": {
+     "plan": {
+      "k": 26,
+      "n": 47,
+      "cluster_bootstrap95": [
+       0.318,
+       0.694
+      ],
+      "wilson": [
+       0.412,
+       0.686
+      ]
+     },
+     "refusal": {
+      "k": 82,
+      "n": 108,
+      "cluster_bootstrap95": [
+       0.688,
+       0.835
+      ],
+      "wilson": [
+       0.671,
+       0.83
+      ]
+     },
+     "n_papers": 8
+    },
+    "llmv0": {
+     "plan": {
+      "k": 46,
+      "n": 47,
+      "cluster_bootstrap95": [
+       0.92,
+       1.0
+      ],
+      "wilson": [
+       0.889,
+       0.996
+      ]
+     },
+     "refusal": {
+      "k": 97,
+      "n": 108,
+      "cluster_bootstrap95": [
+       0.832,
+       0.959
+      ],
+      "wilson": [
+       0.827,
+       0.942
+      ]
+     },
+     "n_papers": 8
     }
    }
   },

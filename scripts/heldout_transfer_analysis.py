@@ -248,6 +248,10 @@ def main() -> None:
             strict = [s for s in SETS if status(s, v) == "blind"]
             if strict != wide:
                 pool([v], strict, f"strictly blind to {v}")
+        # the sets blind to every rule-planner version, with the planners that never saw them
+        every = [s for s in SETS if all(status(s, v) == "blind" for v in RULE)]
+        if every:
+            pool(["base", "it4", "llmv0"], every, "blind to every version")
         for a, b in (("base", "it1"), ("base", "it2"), ("base", "it3"), ("base", "it4"), ("base", "llmv0"), ("it3", "it4"), ("it3", "llmv0")):
             sets = [s for s in SETS if blind_to_both(s, a, b)]
             if sets:

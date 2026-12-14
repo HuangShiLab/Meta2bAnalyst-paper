@@ -9,7 +9,8 @@ The editing master is manuscript/meta2banalyst_manuscript.md. It cites with
   - writes manuscript/meta2banalyst_manuscript_numbered.md,
   - fails if the abstract exceeds 150 words, if the main text (Introduction to
     the end of the Discussion) exceeds the limit, if a citation key is unknown
-    or a reference is never cited, or if any token is left unresolved.
+    or if any token is left unresolved; verified references that the text does
+    not cite are left out of the list.
 
 Reference entries below were verified one by one against the publisher or
 index record (2026-12-05 for the original list, 2026-12-14 for the four added).
@@ -66,6 +67,10 @@ REFERENCES = {
     "anderson2001": "Anderson, M. J. A new method for non-parametric multivariate analysis of variance. Austral Ecol. 26, 32–46 (2001).",
     "love2014": "Love, M. I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 15, 550 (2014).",
     "glm47": "Zhipu AI. GLM-4.7 large language model. https://open.bigmodel.cn (accessed 1 December 2026).",
+    "miao2025": "Miao, J., Davis, J. R., Zhang, Y., Pritchard, J. K. & Zou, J. Paper2Agent: reimagining research papers as interactive and reliable AI agents. Preprint at https://doi.org/10.48550/arXiv.2509.06917 (2025).",
+    "lu2023": "Lu, Y., Zhou, G., Ewald, J., Pang, Z., Shiri, T. & Xia, J. MicrobiomeAnalyst 2.0: comprehensive statistical, functional and integrative analysis of microbiome data. Nucleic Acids Res. 51, W310–W318 (2023).",
+    "kapoor2024": "Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N. & Narayanan, A. AI agents that matter. Preprint at https://doi.org/10.48550/arXiv.2407.01502 (2024).",
+    "zhu2025": "Zhu, Y. et al. Establishing best practices for building rigorous agentic benchmarks. Preprint at https://doi.org/10.48550/arXiv.2507.02825 (2025).",
 }
 
 
@@ -111,7 +116,7 @@ def main() -> int:
                 order.append(key)
     unused = sorted(set(REFERENCES) - set(order))
     if unused:
-        sys.exit(f"references never cited: {unused}")
+        print("verified but not cited in this version (left out):", unused)
     num = {k: i + 1 for i, k in enumerate(order)}
     if len(order) > 50:
         sys.exit(f"{len(order)} references; Nature Methods allows 50")

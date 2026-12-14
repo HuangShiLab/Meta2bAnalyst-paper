@@ -1,0 +1,30 @@
+pool,planner,sets,papers,exact,n_to_plan,exact_bootstrap_low,exact_bootstrap_high,refusals_correct,n_to_refuse,refusal_bootstrap_low,refusal_bootstrap_high
+first|blind to base,base,A B C D E F,29,63,139,0.378,0.534,136,242,0.518,0.606
+first|blind to it1,it1,B C D E F,22,52,121,0.34,0.519,147,237,0.557,0.683
+first|strictly blind to it1,it1,C D E F,16,32,81,0.286,0.484,122,191,0.568,0.709
+first|blind to it2,it2,C D E F,16,41,81,0.395,0.604,132,191,0.607,0.768
+first|strictly blind to it2,it2,D E F,12,34,69,0.364,0.604,116,168,0.597,0.773
+first|blind to it3,it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
+first|blind to it4,it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
+first|blind to llmv0,llmv0,A B C D E F,29,111,139,0.697,0.886,224,242,0.878,0.966
+first|blind to every version,base,E F,8,20,51,0.279,0.5,64,110,0.533,0.626
+first|blind to every version,it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
+first|blind to every version,llmv0,E F,8,48,51,0.895,1.0,98,110,0.81,0.947
+"first|base vs it1, both blind",base,B C D E F,22,52,121,0.345,0.516,133,237,0.514,0.607
+"first|base vs it1, both blind",it1,B C D E F,22,52,121,0.34,0.519,147,237,0.557,0.683
+"first|base vs it1, both strictly blind",base,C D E F,16,32,81,0.301,0.481,109,191,0.525,0.619
+"first|base vs it1, both strictly blind",it1,C D E F,16,32,81,0.286,0.484,122,191,0.568,0.709
+"first|base vs it2, both blind",base,C D E F,16,32,81,0.301,0.481,109,191,0.525,0.619
+"first|base vs it2, both blind",it2,C D E F,16,41,81,0.395,0.604,132,191,0.607,0.768
+"first|base vs it2, both strictly blind",base,D E F,12,25,69,0.257,0.45,94,168,0.517,0.599
+"first|base vs it2, both strictly blind",it2,D E F,12,34,69,0.364,0.604,116,168,0.597,0.773
+"first|base vs it3, both blind",base,D E F,12,25,69,0.257,0.45,94,168,0.517,0.599
+"first|base vs it3, both blind",it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
+"first|base vs it4, both blind",base,E F,8,20,51,0.279,0.5,64,110,0.533,0.626
+"first|base vs it4, both blind",it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
+"first|base vs llmv0, both blind",base,A B C D E F,29,63,139,0.378,0.534,136,242,0.518,0.606
+"first|base vs llmv0, both blind",llmv0,A B C D E F,29,111,139,0.697,0.886,224,242,0.878,0.966
+"first|it3 vs it4, both blind",it3,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
+"first|it3 vs it4, both blind",it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
+"first|it3 vs llmv0, both blind",it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
+"first|it3 vs llmv0, both blind",llmv0,D E F,12,64,69,0.878,0.983,151,168,0.829,0.953
