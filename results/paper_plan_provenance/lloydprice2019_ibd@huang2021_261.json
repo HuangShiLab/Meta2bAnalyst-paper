@@ -1,0 +1,1095 @@
+{
+ "plan": "lloydprice2019_ibd",
+ "dataset": "huang2021_261",
+ "date": "2026-12-14 14:07:15",
+ "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
+ "n_steps": 19,
+ "uploads": [
+  {
+   "file": "multi-omics/Matched_microbes_abd_261.tsv",
+   "type": "microbiome",
+   "bytes": 40061,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metabolites_abd_261.txt",
+   "type": "metabolome",
+   "bytes": 3497418,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metadata_261.tsv",
+   "type": "metadata",
+   "bytes": 23704,
+   "status": 201
+  }
+ ],
+ "metadata": {
+  "n_columns": 20,
+  "columns": [
+   "#SampleID",
+   "Host_ID",
+   "PNO_identity",
+   "Plaque",
+   "Timepoint",
+   "Day",
+   "Visit",
+   "Plaque_weight",
+   "Bleeding",
+   "Mazza",
+   "Halimeter",
+   "Group_short",
+   "Group",
+   "Age",
+   "Gender",
+   "Smoking",
+   "Delta_R30",
+   "Delta_R70",
+   "Delta_R120",
+   "sps"
+  ],
+  "first_row_sample": [
+   "H3003_0",
+   "H3003",
+   "3003",
+   "PlaqueA",
+   "DAY0",
+   "0",
+   "T4",
+   "0.0035",
+   "1",
+   "1.0179",
+   "171",
+   "H"
+  ]
+ },
+ "final": {
+  "total_steps": 19,
+  "completed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "results": {
+   "step17_volcano": "completed",
+   "step10_permanova_mbx": "completed",
+   "step8_mbx_pca": "completed",
+   "step16_crosscorr": "completed",
+   "step7_permanova_mb": "completed",
+   "step6_alpha": "completed",
+   "step14_sparcc": "completed",
+   "step11_maaslin": "completed",
+   "step9_mbx_alpha": "completed",
+   "step3_norm_metabolome": "completed",
+   "step1_validate": "completed",
+   "step4_outlier": "completed",
+   "step18_mofa": "completed",
+   "step13_rf": "completed",
+   "step19_report": "completed",
+   "step2_norm_microbiome": "completed",
+   "step5_pcoa": "completed",
+   "step12_mbx_marker": "completed",
+   "step15_kegg": "completed"
+  },
+  "final_state_keys": [
+   "step1_validate",
+   "step2_norm_microbiome",
+   "step3_norm_metabolome",
+   "step5_pcoa",
+   "step4_outlier",
+   "step8_mbx_pca",
+   "step6_alpha",
+   "step18_mofa",
+   "step16_crosscorr",
+   "step11_maaslin",
+   "step9_mbx_alpha",
+   "step14_sparcc",
+   "step13_rf",
+   "step12_mbx_marker",
+   "step7_permanova_mb",
+   "step10_permanova_mbx",
+   "step15_kegg",
+   "step17_volcano",
+   "step19_report"
+  ]
+ },
+ "elapsed_s": 14.6,
+ "n_event_types": {
+  "complete": 1,
+  "plan_accepted": 1,
+  "step_complete": 19,
+  "step_start": 19
+ },
+ "steps": [
+  {
+   "id": "step1_validate",
+   "module": "data_validator",
+   "params_as_generated": {},
+   "depends_on": [],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "data_validator",
+    "elapsed_time": 0.02526378631591797,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "microbiome_samples": 261,
+      "metabolome_samples": 261,
+      "cross_omics_common_samples": 261,
+      "microbiome_shape": "45 features x 261 samples",
+      "metabolome_shape": "1125 features x 261 samples",
+      "metadata_samples": 261
+     }
+    }
+   }
+  },
+  {
+   "id": "step2_norm_microbiome",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "microbiome",
+    "method": "tss"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "normalization",
+    "elapsed_time": 0.0009839534759521484,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step3_norm_metabolome",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "metabolome",
+    "method": "zscore"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "df",
+     "from": "microbiome",
+     "to": "metabolome",
+     "kind": "data_layer"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "normalization",
+    "elapsed_time": 0.004148244857788086,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "df",
+      "from": "microbiome",
+      "to": "metabolome",
+      "kind": "data_layer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step4_outlier",
+   "module": "outlier_detection",
+   "params_as_generated": {
+    "method": "aitchison",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "outlier_detection",
+    "elapsed_time": 0.30844807624816895,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step5_pcoa",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance_metric": "braycurtis",
+    "ordination_method": "pcoa",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 0.2613680362701416,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step6_alpha",
+   "module": "microbiome_alpha",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_alpha",
+    "elapsed_time": 0.34625887870788574,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step7_permanova_mb",
+   "module": "permanova",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "distance_metric": "braycurtis",
+    "data_type": "microbiome",
+    "subject_column": "subject"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    },
+    {
+     "parameter": "subject_column",
+     "from": "subject",
+     "to": "Host_ID",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "permanova",
+    "elapsed_time": 5.77570652961731,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "pseudo_f": 3.9035864958435607,
+      "r_squared": 0.01484797734360796,
+      "pvalue": 0.146,
+      "significant": false,
+      "n_samples": 261,
+      "n_permutations": 999
+     },
+     "n_samples": 261
+    },
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     },
+     {
+      "parameter": "subject_column",
+      "from": "subject",
+      "to": "Host_ID",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step8_mbx_pca",
+   "module": "metabolome_pca",
+   "params_as_generated": {
+    "transformation": "zscore",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_pca",
+    "elapsed_time": 0.34581732749938965,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_components": 10,
+      "transformation": "zscore"
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step9_mbx_alpha",
+   "module": "metabolome_alpha",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_alpha",
+    "elapsed_time": 2.0528013706207275,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step10_permanova_mbx",
+   "module": "permanova",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "distance_metric": "euclidean",
+    "data_type": "metabolome",
+    "subject_column": "subject"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    },
+    {
+     "parameter": "subject_column",
+     "from": "subject",
+     "to": "Host_ID",
+     "kind": "column_synonym"
+    },
+    {
+     "parameter": "df",
+     "from": "microbiome",
+     "to": "metabolome",
+     "kind": "data_layer"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "permanova",
+    "elapsed_time": 5.915707111358643,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "pseudo_f": 5.318018111855019,
+      "r_squared": 0.020119771439889206,
+      "pvalue": 0.135,
+      "significant": false,
+      "n_samples": 261,
+      "n_permutations": 999
+     },
+     "n_samples": 261
+    },
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     },
+     {
+      "parameter": "subject_column",
+      "from": "subject",
+      "to": "Host_ID",
+      "kind": "column_synonym"
+     },
+     {
+      "parameter": "df",
+      "from": "microbiome",
+      "to": "metabolome",
+      "kind": "data_layer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step11_maaslin",
+   "module": "maaslin3",
+   "params_as_generated": {
+    "fixed_effects": [
+     "diagnosis"
+    ],
+    "normalization": "CLR"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "fixed_effects",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_snap"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "maaslin3",
+    "elapsed_time": 1.9081363677978516,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_significant": 20
+     },
+     "n_significant": 20
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "fixed_effects",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_snap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "transformation": "log1p",
+    "test_method": "welch"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    },
+    {
+     "parameter": "reference_group",
+     "from": "(module default)",
+     "to": "High_bleeder",
+     "kind": "default_reference"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_marker",
+    "elapsed_time": 4.204909801483154,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "Low_bleeder significant": 28,
+      "n_significant_total": 28
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     },
+     {
+      "parameter": "reference_group",
+      "from": "(module default)",
+      "to": "High_bleeder",
+      "kind": "default_reference"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step13_rf",
+   "module": "random_forest",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "random_forest",
+    "elapsed_time": 3.461791515350342,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
+     },
+     "n_features": 45,
+     "n_samples": 261
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step14_sparcc",
+   "module": "network_sparcc",
+   "params_as_generated": {},
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "network_sparcc",
+    "elapsed_time": 2.905062198638916,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "sparcc"
+     },
+     "method": "sparcc"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step15_kegg",
+   "module": "pathway_kegg",
+   "params_as_generated": {
+    "pathway_db": "KEGG"
+   },
+   "depends_on": [
+    "step11_maaslin"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "pathway_kegg",
+    "elapsed_time": 0.002102375030517578,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "hypergeometric"
+     }
+    }
+   }
+  },
+  {
+   "id": "step16_crosscorr",
+   "module": "cross_correlation",
+   "params_as_generated": {
+    "method": "spearman"
+   },
+   "depends_on": [
+    "step2_norm_microbiome",
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "cross_correlation",
+    "elapsed_time": 1.2267780303955078,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "spearman",
+      "n_samples": 261,
+      "n_genera": 45,
+      "n_metabolites": 1125,
+      "n_pairs_tested": 50625,
+      "n_significant_fdr": 20920,
+      "n_significant_p_nominal": 24575,
+      "fdr_threshold": 0.05
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step17_volcano",
+   "module": "volcano",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step11_maaslin"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    },
+    {
+     "parameter": "reference_group",
+     "from": "(module default)",
+     "to": "High_bleeder",
+     "kind": "default_reference"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "volcano",
+    "elapsed_time": 0.019765377044677734,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 0,
+      "n_significant_total": 0
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     },
+     {
+      "parameter": "reference_group",
+      "from": "(module default)",
+      "to": "High_bleeder",
+      "kind": "default_reference"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step18_mofa",
+   "module": "mofa",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome",
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "diagnosis",
+     "to": "Group",
+     "kind": "column_synonym"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "mofa",
+    "elapsed_time": 0.820946455001831,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_factors": 5,
+      "n_samples": 261,
+      "n_microbiome_features": 45,
+      "n_metabolome_features": 1125,
+      "variance_explained_ratio": [
+       0.1906255835768926,
+       0.09082720004368595,
+       0.057070406448376874,
+       0.05354032990125393,
+       0.05074948557862028
+      ],
+      "top_features_per_factor": {
+       "Factor1": {
+        "microbiome": [
+         "Myc_Mycoplasma.",
+         "Act_Actinomyces.",
+         "Vei_Veillonella.",
+         "Det_TG5.",
+         "Fla_Capnocytophaga.",
+         "Nei_Neisseria.",
+         "Pas_Haemophilus.",
+         "Cor_Corynebacterium.",
+         "Bur_Lautropia.",
+         "Fla_Bergeyella."
+        ],
+        "metabolome": [
+         "Glu.Pro_pos",
+         "Pro.Glu_pos",
+         "Ala.Thr_pos",
+         "Pro.Thr_pos",
+         "Thr.Pro_pos",
+         "Gamma.glutamyl.Valine_pos",
+         "Val.Gln_pos",
+         "Thr.Ser_pos",
+         "Ser.Thr_pos",
+         "His.Val_pos"
+        ]
+       },
+       "Factor2": {
+        "microbiome": [
+         "Par_Prevotella.",
+         "Rum_Ruminococcaceae_Group.",
+         "Pro_Propionibacterium.",
+         "Mic_Rothia.",
+         "Det_TG5.",
+         "Unclassified",
+         "Pas_Aggregatibacter.",
+         "Por_Paludibacter.",
+         "TM7_TM7.",
+         "Cor_Corynebacterium."
+        ],
+        "metabolome": [
+         "X....a.Pinene_pos",
+         "Oenanthic.ether_pos",
+         "Aldosterone_pos",
+         "Cortisone_pos",
+         "Pelargonic.acid_pos",
+         "X6.Hydroxyhexanoic.acid.Butoxyacetic.acid_pos",
+         "X2.hydroxyestradiol_pos",
+         "S.Adenosylmethioninamine_pos",
+         "Tyrosol_pos",
+         "Pregnanediol_pos"
+        ]
+       },
+       "Factor3": {
+        "microbiome": [
+         "Fla_Capnocytophaga.",
+         "Car_Granulicatella.",
+         "Nei_Neisseria.",
+         "Pas_Haemophilus.",
+         "Fla_Bergeyella.",
+         "Str_Streptococcus.",
+         "Spi_Treponema.",
+         "Rs__Rs_045_Group.",
+         "Mic_Rothia.",
+         "Det_TG5."
+        ],
+        "metabolome": [
+         "deoxycarnitine_pos",
+         "Acetylcholine_pos",
+         "Spermidine_pos",
+         "Pyroglutamic.acid..5.oxoproline._pos",
+         "Pyrrolidonecarboxylic.acid_pos",
+         "X5.oxo.proline_pos",
+         "L.Glutamic.acid_pos",
+         "Citraconic.acid_pos",
+         "Itaconic.acid_pos",
+         "L.Serine_pos"
+        ]
+       },
+       "Factor4": {
+        "microbiome": [
+         "Pas_Haemophilus.",
+         "Fla_Bergeyella.",
+         "Bur_Lautropia.",
+         "Nei_Neisseria.",
+         "Mic_Rothia.",
+         "Fla_Capnocytophaga.",
+         "Str_Streptococcus.",
+         "Rum_Ruminococcaceae_Group.",
+         "Vei_Selenomonas.",
+         "TM7_TM7."
+        ],
+        "metabolome": [
+         "L.valine_neg",
+         "L.norvaline_neg",
+         "L.Phenylalanine_neg",
+         "Thymine_neg",
+         "L.Isoleucine_neg",
+         "L.Norleucine_neg",
+         "L.Leucine_neg",
+         "L.methionine_neg",
+         "N.Acetyl.L.phenylalanine_neg",
+         "N.acetylleucine_neg"
+        ]
+       },
+       "Factor5": {
+        "microbiome": [
+         "Car_Cardiobacterium.",
+         "Act_Actinomyces.",
+         "Act_Actinomycetaceae_Group.",
+         "Nei_Kingella.",
+         "Cor_Corynebacterium.",
+         "Mic_Rothia.",
+         "Mor_Moraxella.",
+         "Por_Tannerella.",
+         "Vei_Veillonella.",
+         "Rum_Ruminococcaceae_Group."
+        ],
+        "metabolome": [
+         "glycerol.2.phosphate_neg",
+         "Glycerol.3.phosphate_neg",
+         "Gln.Glu_neg",
+         "X5.oxo.D.proline_neg",
+         "Pyrrolidonecarboxylic.acid_neg",
+         "Pyroglutamic.acid_neg",
+         "Glu.Val_neg",
+         "Val.Glu_neg",
+         "N.Acetylglutamine_neg",
+         "Glu.Thr_neg"
+        ]
+       }
+      }
+     }
+    },
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "diagnosis",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step19_report",
+   "module": "report_generator",
+   "params_as_generated": {
+    "format": "pdf",
+    "title": "Multi-omics of the Gut Microbial Ecosystem in IBD"
+   },
+   "depends_on": [
+    "step5_pcoa",
+    "step6_alpha",
+    "step7_permanova_mb",
+    "step8_mbx_pca",
+    "step11_maaslin",
+    "step12_mbx_marker",
+    "step13_rf",
+    "step15_kegg",
+    "step16_crosscorr",
+    "step18_mofa"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "report_generator",
+    "elapsed_time": 8.545634746551514,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "status": "generated"
+     }
+    }
+   }
+  }
+ ]
+}

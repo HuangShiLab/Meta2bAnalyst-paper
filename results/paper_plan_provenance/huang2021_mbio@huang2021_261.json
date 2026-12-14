@@ -1,0 +1,805 @@
+{
+ "plan": "huang2021_mbio",
+ "dataset": "huang2021_261",
+ "date": "2026-12-14 14:07:00",
+ "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
+ "n_steps": 11,
+ "uploads": [
+  {
+   "file": "multi-omics/Matched_microbes_abd_261.tsv",
+   "type": "microbiome",
+   "bytes": 40061,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metabolites_abd_261.txt",
+   "type": "metabolome",
+   "bytes": 3497418,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metadata_261.tsv",
+   "type": "metadata",
+   "bytes": 23704,
+   "status": 201
+  }
+ ],
+ "metadata": {
+  "n_columns": 20,
+  "columns": [
+   "#SampleID",
+   "Host_ID",
+   "PNO_identity",
+   "Plaque",
+   "Timepoint",
+   "Day",
+   "Visit",
+   "Plaque_weight",
+   "Bleeding",
+   "Mazza",
+   "Halimeter",
+   "Group_short",
+   "Group",
+   "Age",
+   "Gender",
+   "Smoking",
+   "Delta_R30",
+   "Delta_R70",
+   "Delta_R120",
+   "sps"
+  ],
+  "first_row_sample": [
+   "H3003_0",
+   "H3003",
+   "3003",
+   "PlaqueA",
+   "DAY0",
+   "0",
+   "T4",
+   "0.0035",
+   "1",
+   "1.0179",
+   "171",
+   "H"
+  ]
+ },
+ "final": {
+  "total_steps": 11,
+  "completed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "results": {
+   "step2_microbiome_pcoa": "completed",
+   "step9_cross_correlation": "completed",
+   "step11_report": "completed",
+   "step6_microbiome_marker": "completed",
+   "step8_procrustes": "completed",
+   "step5_random_forest": "completed",
+   "step7_metabolome_marker": "completed",
+   "step3_metabolome_pca": "completed",
+   "step10_functional_prediction": "completed",
+   "step1_validate": "completed",
+   "step4_permanova": "completed"
+  },
+  "final_state_keys": [
+   "step1_validate",
+   "step10_functional_prediction",
+   "step3_metabolome_pca",
+   "step2_microbiome_pcoa",
+   "step6_microbiome_marker",
+   "step5_random_forest",
+   "step7_metabolome_marker",
+   "step9_cross_correlation",
+   "step8_procrustes",
+   "step4_permanova",
+   "step11_report"
+  ]
+ },
+ "elapsed_s": 13.3,
+ "n_event_types": {
+  "complete": 1,
+  "plan_accepted": 1,
+  "step_complete": 11,
+  "step_start": 11
+ },
+ "steps": [
+  {
+   "id": "step1_validate",
+   "module": "data_validator",
+   "params_as_generated": {
+    "check_missing": true,
+    "check_dimensions": true,
+    "verify_sample_metabolite_alignment": true,
+    "sample_id_column": "sample_id"
+   },
+   "depends_on": [],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "data_validator",
+    "elapsed_time": 0.027529001235961914,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "microbiome_samples": 261,
+      "metabolome_samples": 261,
+      "cross_omics_common_samples": 261,
+      "microbiome_shape": "45 features x 261 samples",
+      "metabolome_shape": "1125 features x 261 samples",
+      "metadata_samples": 261
+     }
+    }
+   }
+  },
+  {
+   "id": "step2_microbiome_pcoa",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance": "bray",
+    "group_column": "timepoint",
+    "color_by": "bleeding",
+    "ordination_axes": 2
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "distance_metric",
+     "from": "distance",
+     "to": "bray",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "timepoint",
+     "to": "bleeding",
+     "kind": "color_by"
+    },
+    {
+     "parameter": "distance_metric",
+     "from": "bray",
+     "to": "braycurtis",
+     "kind": "metric_spelling"
+    },
+    {
+     "parameter": "group_column",
+     "from": "bleeding",
+     "to": "Bleeding",
+     "kind": "column_normalized"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 0.6666445732116699,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "distance_metric",
+      "from": "distance",
+      "to": "bray",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "timepoint",
+      "to": "bleeding",
+      "kind": "color_by"
+     },
+     {
+      "parameter": "distance_metric",
+      "from": "bray",
+      "to": "braycurtis",
+      "kind": "metric_spelling"
+     },
+     {
+      "parameter": "group_column",
+      "from": "bleeding",
+      "to": "Bleeding",
+      "kind": "column_normalized"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step3_metabolome_pca",
+   "module": "metabolome_pca",
+   "params_as_generated": {
+    "transformation": "log",
+    "scale": "pareto",
+    "group_column": "timepoint",
+    "color_by": "bleeding"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "group_column",
+     "from": "timepoint",
+     "to": "bleeding",
+     "kind": "color_by"
+    },
+    {
+     "parameter": "group_column",
+     "from": "bleeding",
+     "to": "Bleeding",
+     "kind": "column_normalized"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_pca",
+    "elapsed_time": 0.24896717071533203,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_components": 10,
+      "transformation": "log"
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "timepoint",
+      "to": "bleeding",
+      "kind": "color_by"
+     },
+     {
+      "parameter": "group_column",
+      "from": "bleeding",
+      "to": "Bleeding",
+      "kind": "column_normalized"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step4_permanova",
+   "module": "permanova",
+   "params_as_generated": {
+    "distance": "bray",
+    "formula": "bleeding + disease_status + timepoint + subject",
+    "permutations": 999,
+    "stratify_by_subject": true
+   },
+   "depends_on": [
+    "step2_microbiome_pcoa"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "distance_metric",
+     "from": "distance",
+     "to": "bray",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "formula:bleeding + disease_status + timepoint + subject",
+     "to": "Bleeding",
+     "kind": "formula_first_term"
+    },
+    {
+     "parameter": "subject_column",
+     "from": "stratify_by_subject",
+     "to": "Host_ID",
+     "kind": "synonym"
+    },
+    {
+     "parameter": "distance_metric",
+     "from": "bray",
+     "to": "braycurtis",
+     "kind": "metric_spelling"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "permanova",
+    "elapsed_time": 0.42924928665161133,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "pseudo_f": 2.4874341513960108,
+      "r_squared": 0.19445564001751867,
+      "pvalue": 0.001,
+      "significant": true,
+      "n_samples": 261,
+      "n_permutations": 999
+     },
+     "n_samples": 261
+    },
+    "param_corrections": [
+     {
+      "parameter": "distance_metric",
+      "from": "distance",
+      "to": "bray",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "formula:bleeding + disease_status + timepoint + subject",
+      "to": "Bleeding",
+      "kind": "formula_first_term"
+     },
+     {
+      "parameter": "subject_column",
+      "from": "stratify_by_subject",
+      "to": "Host_ID",
+      "kind": "synonym"
+     },
+     {
+      "parameter": "distance_metric",
+      "from": "bray",
+      "to": "braycurtis",
+      "kind": "metric_spelling"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step5_random_forest",
+   "module": "random_forest",
+   "params_as_generated": {
+    "target": "timepoint",
+    "reference_class": "Day0",
+    "metric": "auroc",
+    "n_estimators": 500,
+    "longitudinal_pairs": true,
+    "omics": [
+     "microbiome",
+     "metabolome",
+     "cytokine"
+    ]
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "reference_group",
+     "from": "reference_class",
+     "to": "Day0",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "target",
+     "to": "timepoint",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "timepoint",
+     "to": "Timepoint",
+     "kind": "column_normalized"
+    },
+    {
+     "parameter": "reference_group",
+     "from": "Day0",
+     "to": "DAY0",
+     "kind": "level_normalized"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "random_forest",
+    "elapsed_time": 4.356391191482544,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
+     },
+     "n_features": 45,
+     "n_samples": 261
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "reference_class",
+      "to": "Day0",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "target",
+      "to": "timepoint",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "timepoint",
+      "to": "Timepoint",
+      "kind": "column_normalized"
+     },
+     {
+      "parameter": "reference_group",
+      "from": "Day0",
+      "to": "DAY0",
+      "kind": "level_normalized"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step6_microbiome_marker",
+   "module": "microbiome_marker",
+   "params_as_generated": {
+    "transformation": "clr",
+    "test_method": "mannwhitney",
+    "group_column": "timepoint",
+    "reference": "Day0",
+    "taxonomic_level": "genus",
+    "p_adjust": "bonferroni",
+    "responder_classes": [
+     "persistent",
+     "early"
+    ]
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "reference_group",
+     "from": "reference",
+     "to": "Day0",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "timepoint",
+     "to": "Timepoint",
+     "kind": "column_normalized"
+    },
+    {
+     "parameter": "reference_group",
+     "from": "Day0",
+     "to": "DAY0",
+     "kind": "level_normalized"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_marker",
+    "elapsed_time": 1.0306568145751953,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "DAY01 significant": 0,
+      "DAY14 significant": 0,
+      "DAY_21 significant": 0,
+      "DAY28 significant": 0,
+      "DAY03 significant": 0,
+      "DAY07 significant": 0,
+      "n_significant_total": 0
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "reference",
+      "to": "Day0",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "timepoint",
+      "to": "Timepoint",
+      "kind": "column_normalized"
+     },
+     {
+      "parameter": "reference_group",
+      "from": "Day0",
+      "to": "DAY0",
+      "kind": "level_normalized"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step7_metabolome_marker",
+   "module": "metabolome_marker",
+   "params_as_generated": {
+    "transformation": "log1p",
+    "test_method": "welch",
+    "group_column": "timepoint",
+    "reference": "Day0",
+    "p_adjust": "fdr",
+    "responder_classes": [
+     "persistent",
+     "early"
+    ]
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "reference_group",
+     "from": "reference",
+     "to": "Day0",
+     "kind": "alias"
+    },
+    {
+     "parameter": "group_column",
+     "from": "timepoint",
+     "to": "Timepoint",
+     "kind": "column_normalized"
+    },
+    {
+     "parameter": "reference_group",
+     "from": "Day0",
+     "to": "DAY0",
+     "kind": "level_normalized"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_marker",
+    "elapsed_time": 5.901584148406982,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "DAY01 significant": 1,
+      "DAY14 significant": 192,
+      "DAY_21 significant": 201,
+      "DAY28 significant": 186,
+      "DAY03 significant": 51,
+      "DAY07 significant": 98,
+      "n_significant_total": 729
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "reference",
+      "to": "Day0",
+      "kind": "alias"
+     },
+     {
+      "parameter": "group_column",
+      "from": "timepoint",
+      "to": "Timepoint",
+      "kind": "column_normalized"
+     },
+     {
+      "parameter": "reference_group",
+      "from": "Day0",
+      "to": "DAY0",
+      "kind": "level_normalized"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step8_procrustes",
+   "module": "procrustes",
+   "params_as_generated": {
+    "x_ordination": "microbiome_pcoa",
+    "y_ordination": "metabolome_pca",
+    "symmetric": true,
+    "report_r": true,
+    "permutations": 999
+   },
+   "depends_on": [
+    "step2_microbiome_pcoa",
+    "step3_metabolome_pca"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "n_permutations",
+     "from": "permutations",
+     "to": "999",
+     "kind": "alias"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "procrustes",
+    "elapsed_time": 0.36881136894226074,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "m2": 0.909606205359162,
+      "procrustes_r": 0.30065560803157815,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 261
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "n_permutations",
+      "from": "permutations",
+      "to": "999",
+      "kind": "alias"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step9_cross_correlation",
+   "module": "cross_correlation",
+   "params_as_generated": {
+    "method": "spearman",
+    "x_features": "bacterial_genera",
+    "y_features": "metabolites",
+    "rho_threshold": 0.6,
+    "p_adjust": "fdr",
+    "p_threshold": 0.05,
+    "build_network": true,
+    "highlight_links": [
+     "Rothia-betaine"
+    ]
+   },
+   "depends_on": [
+    "step6_microbiome_marker",
+    "step7_metabolome_marker"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "cross_correlation",
+    "elapsed_time": 0.22451376914978027,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "spearman",
+      "n_samples": 261,
+      "n_genera": 45,
+      "n_metabolites": 1125,
+      "n_pairs_tested": 50625,
+      "n_significant_fdr": 20920,
+      "n_significant_p_nominal": 24575,
+      "fdr_threshold": 0.05
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step10_functional_prediction",
+   "module": "functional_prediction",
+   "params_as_generated": {
+    "method": "picrust2",
+    "input": "16S_rRNA",
+    "taxonomic_level": "genus",
+    "reference_db": "oral_core",
+    "compare_groups": [
+     "gingivitis",
+     "periodontitis",
+     "caries",
+     "SoH"
+    ]
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "functional_prediction",
+    "elapsed_time": 0.2061929702758789,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "picrust2"
+     },
+     "method": "picrust2"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step11_report",
+   "module": "report_generator",
+   "params_as_generated": {
+    "format": "html",
+    "include_figures": true,
+    "include_tables": true,
+    "sections": [
+     "ordination",
+     "permanova",
+     "markers",
+     "integration",
+     "functional"
+    ]
+   },
+   "depends_on": [
+    "step2_microbiome_pcoa",
+    "step3_metabolome_pca",
+    "step4_permanova",
+    "step5_random_forest",
+    "step6_microbiome_marker",
+    "step7_metabolome_marker",
+    "step8_procrustes",
+    "step9_cross_correlation",
+    "step10_functional_prediction"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "report_generator",
+    "elapsed_time": 6.837319374084473,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "status": "generated"
+     }
+    }
+   }
+  }
+ ]
+}

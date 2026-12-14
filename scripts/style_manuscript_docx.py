@@ -1,7 +1,10 @@
 """Apply submission styling to the pandoc-generated manuscript DOCX.
 
 Usage:
-  python3 scripts/style_manuscript_docx.py <raw.docx> <styled-output.docx>
+  python3 scripts/style_manuscript_docx.py <raw.docx> <styled-output.docx> [landscape] [table_pt]
+
+"landscape" turns the page (for the wide supplementary tables); table_pt sets
+the table font size (default 9).
 
 Styles: Times New Roman 12pt body with 1.5 spacing; justified prose;
 centered bold title block with the two-line author/affiliation block;
@@ -18,8 +21,13 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 
-def style(src: str, dst: str) -> None:
+def style(src: str, dst: str, landscape: bool = False, table_pt: float = 9) -> None:
     d = Document(src)
+    if landscape:
+        from docx.enum.section import WD_ORIENT
+        for sec in d.sections:
+            sec.orientation = WD_ORIENT.LANDSCAPE
+            sec.page_width, sec.page_height = Inches(11), Inches(8.5)   # letter, landscape
 
     st = d.styles['Normal']
     st.font.name = 'Times New Roman'
@@ -81,7 +89,7 @@ def style(src: str, dst: str) -> None:
                     p.paragraph_format.line_spacing = 1.0
                     p.paragraph_format.space_after = Pt(2)
                     for r in p.runs:
-                        r.font.size = Pt(9)
+                        r.font.size = Pt(table_pt)
                         if i == 0:
                             r.font.bold = True
 
@@ -109,4 +117,6 @@ def style(src: str, dst: str) -> None:
 
 
 if __name__ == '__main__':
-    style(sys.argv[1], sys.argv[2])
+    style(sys.argv[1], sys.argv[2],
+          landscape=(len(sys.argv) > 3 and sys.argv[3] == 'landscape'),
+          table_pt=float(sys.argv[4]) if len(sys.argv) > 4 else 9)

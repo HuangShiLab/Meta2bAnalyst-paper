@@ -1,0 +1,695 @@
+{
+ "plan": "lloydprice2019_ibd",
+ "dataset": "hmp2_ibdmdb",
+ "date": "2026-12-14 14:10:38",
+ "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
+ "n_steps": 19,
+ "uploads": [
+  {
+   "file": "collections/hmp2_ibdmdb_2019/hmp2_mgx_upload.tsv",
+   "type": "microbiome",
+   "bytes": 7006490,
+   "status": 201
+  },
+  {
+   "file": "collections/hmp2_ibdmdb_2019/hmp2_mbx_upload.tsv",
+   "type": "metabolome",
+   "bytes": 8686524,
+   "status": 201
+  },
+  {
+   "file": "collections/hmp2_ibdmdb_2019/data/hmp2_metadata_mgx_mbx.tsv",
+   "type": "metadata",
+   "bytes": 199771,
+   "status": 201
+  }
+ ],
+ "metadata": {
+  "n_columns": 16,
+  "columns": [
+   "External ID",
+   "Participant ID",
+   "data_type",
+   "week_num",
+   "visit_num",
+   "site_name",
+   "diagnosis",
+   "biopsy_location",
+   "consent_age",
+   "sex",
+   "race",
+   "Antibiotics",
+   "In the past 6 months, have you used antibiotics?",
+   "Age at diagnosis",
+   "interval_days",
+   "reads_filtered"
+  ],
+  "first_row_sample": [
+   "CSM5FZ3N",
+   "C3001",
+   "metabolomics",
+   "0.0",
+   "4",
+   "Cedars-Sinai",
+   "CD",
+   "",
+   "43.0",
+   "Female",
+   "White",
+   "No"
+  ]
+ },
+ "final": {
+  "total_steps": 19,
+  "completed": 15,
+  "failed": 4,
+  "skipped": 0,
+  "results": {
+   "step4_outlier": "completed",
+   "step17_volcano": "completed",
+   "step13_rf": "completed",
+   "step6_alpha": "completed",
+   "step19_report": "completed",
+   "step14_sparcc": "completed",
+   "step2_norm_microbiome": "completed",
+   "step11_maaslin": "completed",
+   "step9_mbx_alpha": "completed",
+   "step3_norm_metabolome": "completed",
+   "step5_pcoa": "completed",
+   "step15_kegg": "completed",
+   "step12_mbx_marker": "completed",
+   "step8_mbx_pca": "completed",
+   "step1_validate": "completed"
+  },
+  "final_state_keys": [
+   "step1_validate",
+   "step3_norm_metabolome",
+   "step2_norm_microbiome",
+   "step16_crosscorr",
+   "step8_mbx_pca",
+   "step6_alpha",
+   "step4_outlier",
+   "step5_pcoa",
+   "step9_mbx_alpha",
+   "step13_rf",
+   "step14_sparcc",
+   "step12_mbx_marker",
+   "step11_maaslin",
+   "step15_kegg",
+   "step17_volcano",
+   "step19_report"
+  ]
+ },
+ "elapsed_s": 23.5,
+ "n_event_types": {
+  "complete": 1,
+  "plan_accepted": 1,
+  "step_complete": 15,
+  "step_error": 4,
+  "step_start": 19
+ },
+ "steps": [
+  {
+   "id": "step1_validate",
+   "module": "data_validator",
+   "params_as_generated": {},
+   "depends_on": [],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "data_validator",
+    "elapsed_time": 0.10934710502624512,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "microbiome_samples": 1638,
+      "metabolome_samples": 546,
+      "cross_omics_common_samples": 0,
+      "microbiome_shape": "932 features x 1638 samples",
+      "metabolome_shape": "2000 features x 546 samples",
+      "metadata_samples": 2184
+     }
+    }
+   }
+  },
+  {
+   "id": "step2_norm_microbiome",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "microbiome",
+    "method": "tss"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "normalization",
+    "elapsed_time": 0.008711814880371094,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step3_norm_metabolome",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "metabolome",
+    "method": "zscore"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "df",
+     "from": "microbiome",
+     "to": "metabolome",
+     "kind": "data_layer"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "normalization",
+    "elapsed_time": 0.008584022521972656,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "df",
+      "from": "microbiome",
+      "to": "metabolome",
+      "kind": "data_layer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step4_outlier",
+   "module": "outlier_detection",
+   "params_as_generated": {
+    "method": "aitchison",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "outlier_detection",
+    "elapsed_time": 0.8760979175567627,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step5_pcoa",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance_metric": "braycurtis",
+    "ordination_method": "pcoa",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 2.3418819904327393,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step6_alpha",
+   "module": "microbiome_alpha",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_alpha",
+    "elapsed_time": 0.7466490268707275,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "Kruskal-Wallis test",
+      "shannon_pvalue": 1.1878792501571782e-09,
+      "simpson_pvalue": 2.217111195476875e-07
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step7_permanova_mb",
+   "module": "permanova",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "distance_metric": "braycurtis",
+    "data_type": "microbiome",
+    "subject_column": "subject"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "subject column 'subject' not found in metadata",
+   "payload": {
+    "module": "permanova",
+    "error": "subject column 'subject' not found in metadata",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1877, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 1739, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1462 chars>",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step8_mbx_pca",
+   "module": "metabolome_pca",
+   "params_as_generated": {
+    "transformation": "zscore",
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_pca",
+    "elapsed_time": 0.43735218048095703,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_components": 10,
+      "transformation": "zscore"
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step9_mbx_alpha",
+   "module": "metabolome_alpha",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_alpha",
+    "elapsed_time": 3.075338125228882,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step10_permanova_mbx",
+   "module": "permanova",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "distance_metric": "euclidean",
+    "data_type": "metabolome",
+    "subject_column": "subject"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "subject column 'subject' not found in metadata",
+   "payload": {
+    "module": "permanova",
+    "error": "subject column 'subject' not found in metadata",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1877, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 1739, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1462 chars>",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step11_maaslin",
+   "module": "maaslin3",
+   "params_as_generated": {
+    "fixed_effects": [
+     "diagnosis"
+    ],
+    "normalization": "CLR"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "maaslin3",
+    "elapsed_time": 13.17768383026123,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_significant": 810
+     },
+     "n_significant": 810
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "params_as_generated": {
+    "group_column": "diagnosis",
+    "transformation": "log1p",
+    "test_method": "welch"
+   },
+   "depends_on": [
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "reference_group",
+     "from": "(module default)",
+     "to": "CD",
+     "kind": "default_reference"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "metabolome_marker",
+    "elapsed_time": 10.851563930511475,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "UC significant": 339,
+      "nonIBD significant": 436,
+      "n_significant_total": 775
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "(module default)",
+      "to": "CD",
+      "kind": "default_reference"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step13_rf",
+   "module": "random_forest",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "random_forest",
+    "elapsed_time": 7.713338375091553,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_samples": 1638,
+      "n_features": 932
+     },
+     "n_features": 932,
+     "n_samples": 1638
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step14_sparcc",
+   "module": "network_sparcc",
+   "params_as_generated": {},
+   "depends_on": [
+    "step2_norm_microbiome"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "network_sparcc",
+    "elapsed_time": 10.846681118011475,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "sparcc"
+     },
+     "method": "sparcc"
+    },
+    "plot_omitted": "<dropped>"
+   }
+  },
+  {
+   "id": "step15_kegg",
+   "module": "pathway_kegg",
+   "params_as_generated": {
+    "pathway_db": "KEGG"
+   },
+   "depends_on": [
+    "step11_maaslin"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "pathway_kegg",
+    "elapsed_time": 0.0034456253051757812,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "hypergeometric"
+     }
+    }
+   }
+  },
+  {
+   "id": "step16_crosscorr",
+   "module": "cross_correlation",
+   "params_as_generated": {
+    "method": "spearman"
+   },
+   "depends_on": [
+    "step2_norm_microbiome",
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "cross_correlation returned an error: Only 0 samples are shared between the two omics tables (need >= 5). Check that sample IDs match across both files.",
+   "payload": {
+    "module": "cross_correlation",
+    "error": "cross_correlation returned an error: Only 0 samples are shared between the two omics tables (need >= 5). Check that sample IDs match across both files.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1889, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: cross_correlation returned an error: Only 0 samples are shared between the two omics tables (need >= 5). Check that sample IDs match across both files.\n",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step17_volcano",
+   "module": "volcano",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step11_maaslin"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "reference_group",
+     "from": "(module default)",
+     "to": "CD",
+     "kind": "default_reference"
+    }
+   ],
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "volcano",
+    "elapsed_time": 0.6388204097747803,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "UC significant": 0,
+      "nonIBD significant": 0,
+      "n_significant_total": 0
+     }
+    },
+    "plot": "<dropped>",
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "(module default)",
+      "to": "CD",
+      "kind": "default_reference"
+     }
+    ]
+   }
+  },
+  {
+   "id": "step18_mofa",
+   "module": "mofa",
+   "params_as_generated": {
+    "group_column": "diagnosis"
+   },
+   "depends_on": [
+    "step2_norm_microbiome",
+    "step3_norm_metabolome"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "No common samples between microbiome and metabolome data.",
+   "payload": {
+    "module": "mofa",
+    "error": "No common samples between microbiome and metabolome data.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1877, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 1739, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1206 chars>",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step19_report",
+   "module": "report_generator",
+   "params_as_generated": {
+    "format": "pdf",
+    "title": "Multi-omics of the Gut Microbial Ecosystem in IBD"
+   },
+   "depends_on": [
+    "step5_pcoa",
+    "step6_alpha",
+    "step7_permanova_mb",
+    "step8_mbx_pca",
+    "step11_maaslin",
+    "step12_mbx_marker",
+    "step13_rf",
+    "step15_kegg",
+    "step16_crosscorr",
+    "step18_mofa"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "report_generator",
+    "elapsed_time": 8.698283433914185,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "status": "generated"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -49,6 +49,21 @@ KIND = {
 }
 
 
+def _widths(headers, rows, lo=3, hi=48):
+    out = []
+    for j in range(len(headers)):
+        lens = sorted(len(str(r[j])) for r in rows) or [0]
+        out.append(max(lo, min(hi, max(6, lens[int(0.8 * (len(lens) - 1))] // 3))))
+    return out
+
+
+def _pipe(headers, rows):
+    """A pandoc pipe table whose column widths follow typical cell length."""
+    return ["| " + " | ".join(str(h) for h in headers) + " |",
+            "|" + "|".join("-" * n for n in _widths(headers, rows)) + "|"] + \
+           ["| " + " | ".join(str(x).replace("|", "/") for x in r) + " |" for r in rows]
+
+
 def main() -> int:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "export_supplementary.py")],
                    check=True, capture_output=True, text=True)
@@ -82,18 +97,20 @@ def main() -> int:
     kind_of = {iid: (label, name) for name, (label, ids) in KIND.items() for iid in ids}
     rows = fr["failures"]
     assert sorted(kind_of) == sorted(f["item_id"] for f in rows), "the five kinds must cover every failure once"
-    out += ["## Table S6. Residual failures of the shipped planner on held-out set E (19 of 70)", "",
-            "Planner output as recorded after the last run (`heldout_E_it4_failure_reasons.json`, "
-            "`scripts/heldout_failure_reasons.py`); the kinds are the authors' reading.", "",
-            "| Item | Kind | Expected | What the planner returned | The planner's own account | Request |",
-            "|---|---|---|---|---|---|"]
-    for f in sorted(rows, key=lambda f: (list(KIND).index(next(k for k, (_, ids) in KIND.items() if f["item_id"] in ids)), f["item_id"])):
-        got = ("clarification" if f["clarification_needed"] else "plan: " + (", ".join(f["analysis_steps"]) or "preprocessing only"))
-        account = "; ".join(f["unavailable_methods"][:2] + [n for n in f["notes"] if "CLARIFICATION" in n or "not recognised" in n or "not available" in n][:1])
+    order = sorted(rows, key=lambda f: (list(KIND).index(next(k for k, (_, ids) in KIND.items() if f["item_id"] in ids)),
+                                         f["item_id"]))
+    s6 = []
+    for f in order:
+        got = "clarification" if f["clarification_needed"] else "plan: " + (", ".join(f["analysis_steps"]) or "preprocessing only")
+        account = "; ".join(f["unavailable_methods"][:2] + [n for n in f["notes"]
+                                                           if "CLARIFICATION" in n or "not recognised" in n or "not available" in n][:1])
         account = re.sub(r"\s+", " ", account)[:260]
-        q = f["query"].replace("|", "/")
         exp = ", ".join(f["expected"]) if isinstance(f["expected"], list) else "refusal"
-        out.append(f"| {f['item_id']} | {kind_of[f['item_id']][0]} | {exp} | {got} | {account} | {q} |")
+        s6.append([f["item_id"], kind_of[f["item_id"]][0], exp, got, account, f["query"]])
+    out += (["## Table S6. Residual failures of the shipped planner on held-out set E (19 of 70)", "",
+             "Planner output as recorded after the last run (`heldout_E_it4_failure_reasons.json`, "
+             "`scripts/heldout_failure_reasons.py`); the kinds are the authors' reading.", ""]
+            + _pipe(["Item", "Kind", "Expected", "What the planner returned", "The planner's own account", "Request"], s6))
     counts = {name: len(ids) for name, (_, ids) in KIND.items()}
     short = {"template": "a whole template for a single analysis", "nearest": "the nearest module for an unlisted tool",
              "scaffold": "preprocessing only, without a refusal flag", "guard": "a guard misfired", "clarify": "a plain clarification"}
@@ -113,21 +130,20 @@ def main() -> int:
         out += [blocks[n], ""]
 
     # S18 ────────────────────────────────────────────────────────────────
-    out += ["## Table S18. Platform comparison", "",
-            "| Capability | MicrobiomeAnalyst | QIIME 2 | Galaxy (with nf-core) | MetaboT | Meta2bAnalyst |",
-            "|---|---|---|---|---|---|",
-            "| Microbiome and metabolome in one session | Separate modules | Microbiome-centred (plugins) | Any (per pipeline) | Metabolomics knowledge graph | Native |",
-            "| Routes can be recomposed | No (fixed routes) | Plugin composition, command line | Workflow editor | Not applicable | Registry-constrained recomposition |",
-            "| Published paper as input | No | No | No | No | paper2agent (Methods to a confirmed plan) |",
-            "| Study-type templates | No | No | Shared workflows and nf-core pipelines (file-level parameters) | No | Playbooks (design roles resolved against user metadata, with disclosure and refusal) |",
-            "| LLM planning | No | No | No | Six agents, 5–8 model calls per question | Rules first, LLM fallback behind guards |",
-            "| Deterministic reliability layer | No | No | No | Agent-side resolvers (LLM calls) | Entity resolution, one-shot repair, refusal finality, on every plan |",
-            "| Planning-accuracy evaluation | None reported | None reported | None reported | 50-question expert benchmark (83.67% vs 8.16% for a single model) | 50-request development benchmark (macro-F1 1.000 vs 0.874) and a pre-registered blind test of five planner versions (shipped planner: refusals 46/55, exact 5/15) |",
-            "| Regression testing of agent plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |",
-            "| Measured LLM cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens (about US$0.06) per question | 0 calls for production planning on the development benchmark; 8,575 tokens per paper-to-plan; metered |",
-            "| Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |",
-            "",
-            "The MetaboT figures are knowledge-graph question-answering accuracy on that system's benchmark and are "
+    s18 = [
+        ["Capability", "MicrobiomeAnalyst", "QIIME 2", "Galaxy (with nf-core)", "MetaboT", "Meta2bAnalyst"],
+        ["Microbiome and metabolome in one session", "Separate modules", "Microbiome-centred (plugins)", "Any (per pipeline)", "Metabolomics knowledge graph", "Native"],
+        ["Routes can be recomposed", "No (fixed routes)", "Plugin composition, command line", "Workflow editor", "Not applicable", "Registry-constrained recomposition"],
+        ["Published paper as input", "No", "No", "No", "No", "paper2agent (Methods to a confirmed plan)"],
+        ["Study-type templates", "No", "No", "Shared workflows and nf-core pipelines (file-level parameters)", "No", "Playbooks (design roles resolved against user metadata, with disclosure and refusal)"],
+        ["LLM planning", "No", "No", "No", "Specialised agents (scope validation, entity resolution, query generation, refinement, interpretation); 5–8 model calls per question", "Rules first, LLM fallback behind guards"],
+        ["Deterministic reliability layer", "No", "No", "No", "Agent-side resolvers (LLM calls)", "Entity resolution, one-shot repair, refusal finality, on every plan"],
+        ["Planning-accuracy evaluation", "None reported", "None reported", "None reported", "49-question expert-authored benchmark (83.67% vs 8.16% for a single model)", "50-request development benchmark (macro-F1 1.000 vs 0.874) and a pre-registered blind test of five planner versions (shipped planner: refusals 46/55, exact 5/15)"],
+        ["Regression testing of agent plans", "Not applicable", "Software tests", "Workflow tests", "None reported", "Frozen plan fixtures replayed through the real executor"],
+        ["Measured LLM cost per scenario", "Not applicable", "Not applicable", "Not applicable", "About 22,240 tokens (about US$0.06) per question", "0 calls for production planning on the development benchmark; 8,575 tokens per paper-to-plan; metered"],
+        ["Deployment", "Public web server", "Local", "Local or public server", "Public demonstrator", "Docker Compose"]]
+    out += ["## Table S18. Platform comparison", ""] + _pipe(s18[0], s18[1:]) + [
+            "", "The MetaboT figures are knowledge-graph query accuracy on that system's benchmark and are "
             "not comparable to module-set F1; the comparison is architectural.", ""]
     (R / "supplementary_tables.md").write_text("\n".join(out) + "\n")
 

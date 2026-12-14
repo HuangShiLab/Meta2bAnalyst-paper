@@ -106,6 +106,7 @@ def package() -> None:
     shutil.copy(M / "meta2banalyst_manuscript.docx", PKG / "text" / "manuscript.docx")
     shutil.copy(M / "SUPPLEMENTARY_INFORMATION.md", PKG / "text" / "supplementary_information.md")
     shutil.copy(M / "SUPPLEMENTARY_INFORMATION.docx", PKG / "text" / "supplementary_information.docx")
+    shutil.copy(M / "SUPPLEMENTARY_TABLES.docx", PKG / "text" / "supplementary_tables.docx")
     raw = PKG / "text" / "_cover_raw.docx"
     subprocess.run(["pandoc", str(M / "COVER_LETTER.md"), "-o", str(raw)], check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "style_manuscript_docx.py"), str(raw), str(PKG / "text" / "cover_letter.docx")],
@@ -144,7 +145,8 @@ def package() -> None:
         "# Submission package: Meta2bAnalyst (Nature Methods, Article)\n\n"
         "Built " + subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip() + " by scripts/build_submission_package.py.\n\n"
         "- text/manuscript.docx — main text with figures after the legends and tables at the end\n"
-        "- text/supplementary_information.docx — Supplementary Methods, Tables S1–S18, Figs. 1–2\n"
+        "- text/supplementary_information.docx — Supplementary Methods and Figs. 1–2\n"
+        "- text/supplementary_tables.docx — Tables S1–S18 (landscape)\n"
         "- text/cover_letter.docx\n"
         "- figures/ — Figs. 1–3 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (≥ 450 dpi)\n"
         "- source_data/ — one CSV per figure panel\n"

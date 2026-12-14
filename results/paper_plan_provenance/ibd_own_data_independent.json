@@ -1,0 +1,159 @@
+{
+ "tables": {
+  "mgx": {
+   "features": 932,
+   "samples": 1638
+  },
+  "mbx": {
+   "features": 2000,
+   "samples": 546
+  },
+  "metadata_rows": 2184
+ },
+ "S1_alpha_diversity_microbiome": {
+  "n_samples": 1638,
+  "group_sizes": {
+   "CD": 750,
+   "UC": 459,
+   "nonIBD": 429
+  },
+  "Shannon": {
+   "mean": {
+    "CD": 2.8474,
+    "UC": 2.8754,
+    "nonIBD": 2.9582
+   },
+   "median": {
+    "CD": 2.8659,
+    "UC": 2.9043,
+    "nonIBD": 2.9901
+   },
+   "kruskal_p": 1.1878792501571782e-09,
+   "CD_below_nonIBD": true,
+   "CD_vs_nonIBD_mannwhitney_p": 4.8119972266064597e-11,
+   "UC_below_nonIBD": true,
+   "UC_vs_nonIBD_mannwhitney_p": 0.000564911440787401
+  },
+  "Gini-Simpson": {
+   "mean": {
+    "CD": 0.9117,
+    "UC": 0.9042,
+    "nonIBD": 0.9157
+   },
+   "median": {
+    "CD": 0.9141,
+    "UC": 0.9188,
+    "nonIBD": 0.9229
+   },
+   "kruskal_p": 2.217111195476875e-07,
+   "CD_below_nonIBD": true,
+   "CD_vs_nonIBD_mannwhitney_p": 3.317295207585015e-08,
+   "UC_below_nonIBD": true,
+   "UC_vs_nonIBD_mannwhitney_p": 0.06138484345879167
+  }
+ },
+ "S3_species_by_diagnosis": {
+  "model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates",
+  "n_species": 932,
+  "n_FDR_below_0.05": 904,
+  "n_FDR_below_0.10": 909,
+  "top_species": [
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Firmicutes_unclassified|o__Firmicutes_unclassified|f__Firmicutes_unclassified|g__Firmicutes_unclassified",
+    "q": 6.078536362308374e-32
+   },
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Firmicutes_unclassified|o__Firmicutes_unclassified",
+    "q": 6.078536362308374e-32
+   },
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Firmicutes_unclassified",
+    "q": 6.078536362308374e-32
+   },
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Firmicutes_unclassified|o__Firmicutes_unclassified|f__Firmicutes_unclassified",
+    "q": 6.078536362308374e-32
+   },
+   {
+    "species": "k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_sp_CAG_144",
+    "q": 9.202571761186115e-32
+   },
+   {
+    "species": "k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Prevotellaceae|g__Prevotella|s__Prevotella_sp_885",
+    "q": 4.488278821659588e-30
+   },
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Negativicutes|o__Veillonellales|f__Veillonellaceae|g__Dialister|s__Dialister_pneumosintes",
+    "q": 1.9302737519695402e-28
+   },
+   {
+    "species": "k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae",
+    "q": 8.08084384438009e-28
+   },
+   {
+    "species": "k__Bacteria|p__Bacteroidetes|c__Bacteroidia|o__Bacteroidales|f__Rikenellaceae|g__Alistipes",
+    "q": 8.08084384438009e-28
+   },
+   {
+    "species": "k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_mitis",
+    "q": 5.4656575196595094e-27
+   }
+  ]
+ },
+ "S2_permanova_microbiome": {
+  "note": "computed on a random subset of 800 samples for speed",
+  "pseudo_F": 4.76,
+  "R2": 0.0118,
+  "p": 0.001,
+  "n_permutations": 999,
+  "n_samples": 800,
+  "group_sizes": {
+   "CD": 346,
+   "UC": 226,
+   "nonIBD": 228
+  }
+ },
+ "S4_alpha_diversity_metabolome": {
+  "n_samples": 546,
+  "group_sizes": {
+   "CD": 265,
+   "UC": 146,
+   "nonIBD": 135
+  },
+  "Shannon": {
+   "mean": {
+    "CD": 3.1097,
+    "UC": 3.1071,
+    "nonIBD": 2.5146
+   },
+   "median": {
+    "CD": 3.4255,
+    "UC": 3.4583,
+    "nonIBD": 2.7439
+   },
+   "kruskal_p": 9.226742496306486e-06,
+   "CD_below_nonIBD": false,
+   "CD_vs_nonIBD_mannwhitney_p": 7.970854703227477e-06,
+   "UC_below_nonIBD": false,
+   "UC_vs_nonIBD_mannwhitney_p": 4.7744403421256384e-05
+  },
+  "Gini-Simpson": {
+   "mean": {
+    "CD": 0.7682,
+    "UC": 0.7753,
+    "nonIBD": 0.6771
+   },
+   "median": {
+    "CD": 0.891,
+    "UC": 0.8962,
+    "nonIBD": 0.8057
+   },
+   "kruskal_p": 5.3880847869568024e-05,
+   "CD_below_nonIBD": false,
+   "CD_vs_nonIBD_mannwhitney_p": 6.082618191861116e-05,
+   "UC_below_nonIBD": false,
+   "UC_vs_nonIBD_mannwhitney_p": 0.00010081898361600808
+  }
+ },
+ "shared_sample_ids_mgx_mbx": 0
+}

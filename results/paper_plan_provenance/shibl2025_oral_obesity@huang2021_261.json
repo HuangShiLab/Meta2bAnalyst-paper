@@ -1,0 +1,587 @@
+{
+ "plan": "shibl2025_oral_obesity",
+ "dataset": "huang2021_261",
+ "date": "2026-12-14 14:10:14",
+ "fixture_note": null,
+ "n_steps": 17,
+ "uploads": [
+  {
+   "file": "multi-omics/Matched_microbes_abd_261.tsv",
+   "type": "microbiome",
+   "bytes": 40061,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metabolites_abd_261.txt",
+   "type": "metabolome",
+   "bytes": 3497418,
+   "status": 201
+  },
+  {
+   "file": "multi-omics/Matched_metadata_261.tsv",
+   "type": "metadata",
+   "bytes": 23704,
+   "status": 201
+  }
+ ],
+ "metadata": {
+  "n_columns": 20,
+  "columns": [
+   "#SampleID",
+   "Host_ID",
+   "PNO_identity",
+   "Plaque",
+   "Timepoint",
+   "Day",
+   "Visit",
+   "Plaque_weight",
+   "Bleeding",
+   "Mazza",
+   "Halimeter",
+   "Group_short",
+   "Group",
+   "Age",
+   "Gender",
+   "Smoking",
+   "Delta_R30",
+   "Delta_R70",
+   "Delta_R120",
+   "sps"
+  ],
+  "first_row_sample": [
+   "H3003_0",
+   "H3003",
+   "3003",
+   "PlaqueA",
+   "DAY0",
+   "0",
+   "T4",
+   "0.0035",
+   "1",
+   "1.0179",
+   "171",
+   "H"
+  ]
+ },
+ "final": {
+  "total_steps": 17,
+  "completed": 10,
+  "failed": 3,
+  "skipped": 4,
+  "results": {
+   "step6_microbiome_pcoa_unifrac_w": "completed",
+   "step7_microbiome_pcoa_bray": "completed",
+   "step5_microbiome_pcoa_unifrac_uw": "completed",
+   "step2_rarefaction": "completed",
+   "step17_report": "completed",
+   "step3_microbiome_alpha": "completed",
+   "step10_maaslin3": "completed",
+   "step8_unifrac": "completed",
+   "step16_cross_correlation": "completed",
+   "step1_validate": "completed"
+  },
+  "final_state_keys": [
+   "step1_validate",
+   "step9_permanova",
+   "step4_random_forest",
+   "step10_maaslin3",
+   "step6_microbiome_pcoa_unifrac_w",
+   "step7_microbiome_pcoa_bray",
+   "step5_microbiome_pcoa_unifrac_uw",
+   "step16_cross_correlation",
+   "step2_rarefaction",
+   "step8_unifrac",
+   "step3_microbiome_alpha",
+   "step17_report"
+  ]
+ },
+ "elapsed_s": 173.3,
+ "n_event_types": {
+  "complete": 1,
+  "plan_accepted": 1,
+  "step_complete": 10,
+  "step_error": 3,
+  "step_skipped": 4,
+  "step_start": 13
+ },
+ "steps": [
+  {
+   "id": "step1_validate",
+   "module": "data_validator",
+   "params_as_generated": {},
+   "depends_on": [],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "data_validator",
+    "elapsed_time": 0.0311431884765625,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "microbiome_samples": 261,
+      "metabolome_samples": 261,
+      "cross_omics_common_samples": 261,
+      "microbiome_shape": "45 features x 261 samples",
+      "metabolome_shape": "1125 features x 261 samples",
+      "metadata_samples": 261
+     }
+    }
+   }
+  },
+  {
+   "id": "step2_rarefaction",
+   "module": "rarefaction",
+   "params_as_generated": {
+    "metrics": [
+     "observed",
+     "shannon"
+    ],
+    "iterations": 100
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "rarefaction",
+    "elapsed_time": 152.93433022499084,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "max_depth": 8932,
+      "n_steps": 19,
+      "n_iterations": 100,
+      "n_samples": 261,
+      "metrics": [
+       "observed",
+       "shannon"
+      ],
+      "saturation_ratio": {
+       "observed": 1.9238910262015099,
+       "shannon": 1.0585116497841605
+      },
+      "saturated": {
+       "observed": true,
+       "shannon": true
+      }
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step3_microbiome_alpha",
+   "module": "microbiome_alpha",
+   "params_as_generated": {
+    "metrics": [
+     "richness",
+     "shannon"
+    ],
+    "group_column": "obesity"
+   },
+   "depends_on": [
+    "step2_rarefaction"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_alpha",
+    "elapsed_time": 0.004091024398803711,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result"
+    }
+   }
+  },
+  {
+   "id": "step4_random_forest",
+   "module": "random_forest",
+   "params_as_generated": {
+    "group_column": "obesity",
+    "n_estimators": 500
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+   "payload": {
+    "module": "random_forest",
+    "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1889, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: random_forest returned an error: Metadata with group column required for Random Forest\n",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step5_microbiome_pcoa_unifrac_uw",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance_metric": "unweighted_unifrac",
+    "ordination_method": "pcoa",
+    "group_column": "obesity"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 0.110565185546875,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "unweighted_unifrac"
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step6_microbiome_pcoa_unifrac_w",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance_metric": "weighted_unifrac",
+    "ordination_method": "pcoa",
+    "group_column": "obesity"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 0.08890748023986816,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "weighted_unifrac"
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step7_microbiome_pcoa_bray",
+   "module": "microbiome_pcoa",
+   "params_as_generated": {
+    "distance_metric": "braycurtis",
+    "ordination_method": "pcoa",
+    "group_column": "obesity"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "microbiome_pcoa",
+    "elapsed_time": 0.1096951961517334,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step8_unifrac",
+   "module": "unifrac",
+   "params_as_generated": {
+    "weighted": true,
+    "group_column": "obesity",
+    "n_permutations": 10000
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "unifrac",
+    "elapsed_time": 166.49407744407654,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "weighted_unifrac"
+     },
+     "method": "weighted_unifrac"
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step9_permanova",
+   "module": "permanova",
+   "params_as_generated": {
+    "group_column": "obesity",
+    "distance_metric": "braycurtis",
+    "permutations": 10000,
+    "data_type": "microbiome"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+   "payload": {
+    "module": "permanova",
+    "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1889, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: permanova returned an error: Metadata with group column required for PERMANOVA\n",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step10_maaslin3",
+   "module": "maaslin3",
+   "params_as_generated": {
+    "fixed_effects": [
+     "obesity"
+    ],
+    "normalization": "TSS"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "maaslin3",
+    "elapsed_time": 0.08500289916992188,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_significant": 0
+     },
+     "n_significant": 0
+    }
+   }
+  },
+  {
+   "id": "step11_batch_correction",
+   "module": "batch_correction",
+   "params_as_generated": {
+    "biological_covariates": [
+     "obesity"
+    ],
+    "method": "combat",
+    "data_type": "metabolome"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_error",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": false,
+   "skipped_reason": null,
+   "error": "batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has no batch column",
+   "payload": {
+    "module": "batch_correction",
+    "error": "batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has no batch column",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1877, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 1739, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1283 chars>",
+    "repair_attempted": false
+   }
+  },
+  {
+   "id": "step12_normalization_tss",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "metabolome",
+    "method": "sum"
+   },
+   "depends_on": [
+    "step11_batch_correction"
+   ],
+   "outcome": "not reached",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {}
+  },
+  {
+   "id": "step13_normalization_log",
+   "module": "normalization",
+   "params_as_generated": {
+    "data_type": "metabolome",
+    "method": "log1p"
+   },
+   "depends_on": [
+    "step12_normalization_tss"
+   ],
+   "outcome": "not reached",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {}
+  },
+  {
+   "id": "step14_metabolome_pca",
+   "module": "metabolome_pca",
+   "params_as_generated": {
+    "transformation": "zscore",
+    "group_column": "obesity"
+   },
+   "depends_on": [
+    "step13_normalization_log"
+   ],
+   "outcome": "not reached",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {}
+  },
+  {
+   "id": "step15_procrustes",
+   "module": "procrustes",
+   "params_as_generated": {
+    "group_column": "obesity",
+    "procrustes_method": "pcoa",
+    "procrustes_metric_1": "braycurtis",
+    "procrustes_metric_2": "braycurtis",
+    "n_permutations": 1000
+   },
+   "depends_on": [
+    "step7_microbiome_pcoa_bray",
+    "step14_metabolome_pca"
+   ],
+   "outcome": "not reached",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {}
+  },
+  {
+   "id": "step16_cross_correlation",
+   "module": "cross_correlation",
+   "params_as_generated": {
+    "method": "spearman"
+   },
+   "depends_on": [
+    "step1_validate"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "cross_correlation",
+    "elapsed_time": 1.7881128787994385,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "spearman",
+      "n_samples": 261,
+      "n_genera": 45,
+      "n_metabolites": 1125,
+      "n_pairs_tested": 50625,
+      "n_significant_fdr": 20920,
+      "n_significant_p_nominal": 24575,
+      "fdr_threshold": 0.05
+     }
+    },
+    "plot": "<dropped>"
+   }
+  },
+  {
+   "id": "step17_report",
+   "module": "report_generator",
+   "params_as_generated": {
+    "format": "pdf",
+    "title": "Integrative multi-omic analysis reveals oral microbiome-metabolome signatures of obesity"
+   },
+   "depends_on": [
+    "step3_microbiome_alpha",
+    "step4_random_forest",
+    "step5_microbiome_pcoa_unifrac_uw",
+    "step6_microbiome_pcoa_unifrac_w",
+    "step7_microbiome_pcoa_bray",
+    "step8_unifrac",
+    "step9_permanova",
+    "step10_maaslin3",
+    "step14_metabolome_pca",
+    "step15_procrustes",
+    "step16_cross_correlation"
+   ],
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "param_repairs": null,
+   "repair_attempted": null,
+   "skipped_reason": null,
+   "error": null,
+   "payload": {
+    "module": "report_generator",
+    "elapsed_time": 6.5967676639556885,
+    "has_plot": "<dropped>",
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "status": "generated"
+     }
+    }
+   }
+  }
+ ]
+}

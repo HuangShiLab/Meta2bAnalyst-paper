@@ -1,0 +1,62 @@
+{
+ "note": "the two PERMANOVA steps of the frozen IBD plan with one parameter set by hand (subject_column 'Participant ID' instead of the unresolved 'subject'); everything else as generated",
+ "steps": [
+  {
+   "id": "step7_permanova_mb",
+   "module": "permanova",
+   "params": {
+    "group_column": "diagnosis",
+    "distance_metric": "braycurtis",
+    "data_type": "microbiome",
+    "subject_column": "Participant ID"
+   },
+   "outcome": "step_complete",
+   "param_corrections": null,
+   "summary": {
+    "type": "analysis_result",
+    "statistics": {
+     "pseudo_f": 9.575382085760808,
+     "r_squared": 0.011577399464620892,
+     "pvalue": 0.419,
+     "significant": false,
+     "n_samples": 1638,
+     "n_permutations": 999
+    },
+    "n_samples": 1638
+   },
+   "error": null
+  },
+  {
+   "id": "step10_permanova_mbx",
+   "module": "permanova",
+   "params": {
+    "group_column": "diagnosis",
+    "distance_metric": "euclidean",
+    "data_type": "metabolome",
+    "subject_column": "Participant ID"
+   },
+   "outcome": "step_complete",
+   "param_corrections": [
+    {
+     "parameter": "df",
+     "from": "microbiome",
+     "to": "metabolome",
+     "kind": "data_layer"
+    }
+   ],
+   "summary": {
+    "type": "analysis_result",
+    "statistics": {
+     "pseudo_f": 1.8515045796492613,
+     "r_squared": 0.00677334694936632,
+     "pvalue": 0.039,
+     "significant": true,
+     "n_samples": 546,
+     "n_permutations": 999
+    },
+    "n_samples": 546
+   },
+   "error": null
+  }
+ ]
+}

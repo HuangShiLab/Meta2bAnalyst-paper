@@ -14,13 +14,24 @@ R = ROOT / "results"
 OUT = []
 
 
+def widths(headers, rows, lo=3, hi=48):
+    """Relative column widths for a pandoc pipe table: dash counts follow the
+    typical cell length of each column, so wide text columns stay wide."""
+    out = []
+    for j in range(len(headers)):
+        lens = sorted(len(str(r[j])) for r in rows) or [0]
+        typical = lens[int(0.8 * (len(lens) - 1))]
+        out.append(max(lo, min(hi, max(6, typical // 3))))
+    return out
+
+
 def load(rel):
     return json.loads((R / rel).read_text())
 
 
 def table(headers, rows):
     OUT.append("| " + " | ".join(headers) + " |")
-    OUT.append("|" + "---|" * len(headers))
+    OUT.append("|" + "|".join("-" * n for n in widths(headers, rows)) + "|")
     for r in rows:
         OUT.append("| " + " | ".join(str(x) for x in r) + " |")
     OUT.append("")
