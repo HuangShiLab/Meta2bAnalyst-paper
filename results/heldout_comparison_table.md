@@ -1,9 +1,15 @@
-| Set | Items | Exact before fix (95% CI) | Macro-F1 before | Refusals before | Exact after fix (95% CI) | Macro-F1 after | Refusals after | Single model (macro-F1) |
-|---|---|---|---|---|---|---|---|---|
-| Development benchmark* | 46 module / 4 refusal | not applicable | not applicable | not applicable | 46/46 (0.923–1) | 1.000 | 4/4 | 0.874 |
+| Set | Items | Language | Sources | Baseline: exact (95% CI) | macro-F1 | refusals | Iteration 1: exact (95% CI) | macro-F1 | refusals | Iteration 2: exact (95% CI) | macro-F1 | refusals | Iteration 3: exact (95% CI) | macro-F1 | refusals |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Development benchmark | 46 module / 4 refusal | – | – | – | – | – | – | – | – | – | – | – | – | – | – |
+| Held-out set A | 18 module / 5 refusal | en 16, zh 7 | – | 11/18 (0.386–0.797) | 0.693 | 3/5 | 15/18 (0.608–0.942)† | 0.945 | 5/5 | 14/18 (0.548–0.91) | 0.926 | 5/5 | 14/18 (0.548–0.91) | 0.926 | 5/5 |
+| Held-out set B | 40 module / 46 refusal | en 43, zh 43 | 6 | 20/40 (0.352–0.648) | 0.699 | 24/46 | 20/40 (0.352–0.648) | 0.682 | 25/46 | 31/40 (0.625–0.877)† | 0.875 | 41/46 | 32/40 (0.652–0.895)† | 0.883 | 42/46 |
+| Held-out set C | 12 module / 23 refusal | en 17, zh 18 | 4 | 7/12 (0.32–0.807) | 0.639 | 15/23 | 7/12 (0.32–0.807) | 0.639 | 15/23 | 7/12 (0.32–0.807) | 0.681 | 16/23 | 10/12 (0.552–0.953)† | 0.833 | 23/23 |
+
+† in-distribution: the set had been used to repair the planner before this version was frozen. Unmarked cells are blind: the version was frozen before the set's first run. The development benchmark has no pre-fix column: it is the set the planner was tuned on.
 
 | Planner–registry parity probes | All probes | Module names, English | Module names, Chinese | Registry-description terms | Unrequested plans among failed probes |
 |---|---|---|---|---|---|
-| Before fix | 165/204 | 64/65 | 59/65 | 42/74 | 35/39 |
-
-*The development benchmark has no pre-fix column: it is the set the planner was tuned on.
+| Baseline | 165/204 | 64/65 | 59/65 | 42/74 | 35/39 |
+| Iteration 1 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
+| Iteration 2 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |
+| Iteration 3 | 201/204 | 65/65 | 65/65 | 71/74 | 0/3 |

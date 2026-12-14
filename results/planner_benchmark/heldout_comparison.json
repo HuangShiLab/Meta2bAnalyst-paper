@@ -2,37 +2,215 @@
  "rows": [
   {
    "set": "Development benchmark",
-   "role": "development (planner tuned on it)",
+   "role": "the set the planner was tuned on",
    "items": "46 module / 4 refusal",
-   "pre_fix": null,
-   "after_fix": {
-    "exact": "46/46",
-    "exact_wilson95": "0.923–1",
-    "macro_f1": "1.000",
-    "micro_f1": "1.000",
-    "micro_precision": "1.000",
-    "micro_recall": "1.000",
-    "refusals": "4/4"
+   "cells": {
+    "development": {
+     "exact": "46/46",
+     "exact_wilson95": "0.923–1",
+     "macro_f1": "1.000",
+     "micro_f1": "1.000",
+     "refusals": "4/4",
+     "relation": "in-distribution"
+    }
    },
    "single_model": {
     "exact": "35/46",
     "exact_wilson95": "0.621–0.861",
     "macro_f1": "0.874",
     "micro_f1": "0.748",
-    "micro_precision": "0.598",
-    "micro_recall": "1.000",
-    "refusals": "2/4"
+    "refusals": "2/4",
+    "relation": "in-distribution"
    }
+  },
+  {
+   "set": "Held-out set A",
+   "role": "repair source of iteration 1",
+   "items": "18 module / 5 refusal",
+   "languages": {
+    "en": 16,
+    "zh": 7
+   },
+   "sources": null,
+   "cells": {
+    "base": {
+     "exact": "11/18",
+     "exact_wilson95": "0.386–0.797",
+     "macro_f1": "0.693",
+     "micro_f1": "0.844",
+     "refusals": "3/5",
+     "relation": "blind",
+     "planner_sha256_prefix": "30454f79",
+     "run": "prefix"
+    },
+    "it1": {
+     "exact": "15/18",
+     "exact_wilson95": "0.608–0.942",
+     "macro_f1": "0.945",
+     "micro_f1": "0.941",
+     "refusals": "5/5",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "dabd9295",
+     "run": "postfix"
+    },
+    "it2": {
+     "exact": "14/18",
+     "exact_wilson95": "0.548–0.91",
+     "macro_f1": "0.926",
+     "micro_f1": "0.920",
+     "refusals": "5/5",
+     "relation": "blind",
+     "planner_sha256_prefix": "879badb7",
+     "run": "post2"
+    },
+    "it3": {
+     "exact": "14/18",
+     "exact_wilson95": "0.548–0.91",
+     "macro_f1": "0.926",
+     "micro_f1": "0.920",
+     "refusals": "5/5",
+     "relation": "blind",
+     "planner_sha256_prefix": "dc776d57",
+     "run": "post3"
+    }
+   },
+   "single_model": "not run (provider balance exhausted)"
+  },
+  {
+   "set": "Held-out set B",
+   "role": "authored blind to set A; repair source of iteration 2",
+   "items": "40 module / 46 refusal",
+   "languages": {
+    "en": 43,
+    "zh": 43
+   },
+   "sources": 6,
+   "cells": {
+    "base": {
+     "exact": "20/40",
+     "exact_wilson95": "0.352–0.648",
+     "macro_f1": "0.699",
+     "micro_f1": "0.702",
+     "refusals": "24/46",
+     "relation": "blind",
+     "planner_sha256_prefix": "30454f79",
+     "run": "prefix"
+    },
+    "it1": {
+     "exact": "20/40",
+     "exact_wilson95": "0.352–0.648",
+     "macro_f1": "0.682",
+     "micro_f1": "0.702",
+     "refusals": "25/46",
+     "relation": "blind",
+     "planner_sha256_prefix": "dabd9295",
+     "run": "postfix"
+    },
+    "it2": {
+     "exact": "31/40",
+     "exact_wilson95": "0.625–0.877",
+     "macro_f1": "0.875",
+     "micro_f1": "0.884",
+     "refusals": "41/46",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "879badb7",
+     "run": "post2"
+    },
+    "it3": {
+     "exact": "32/40",
+     "exact_wilson95": "0.652–0.895",
+     "macro_f1": "0.883",
+     "micro_f1": "0.894",
+     "refusals": "42/46",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "dc776d57",
+     "run": "post3"
+    }
+   },
+   "single_model": "not run (provider balance exhausted)"
+  },
+  {
+   "set": "Held-out set C",
+   "role": "authored blind to sets A and B; repair source of iteration 3",
+   "items": "12 module / 23 refusal",
+   "languages": {
+    "en": 17,
+    "zh": 18
+   },
+   "sources": 4,
+   "cells": {
+    "base": {
+     "exact": "7/12",
+     "exact_wilson95": "0.32–0.807",
+     "macro_f1": "0.639",
+     "micro_f1": "0.762",
+     "refusals": "15/23",
+     "relation": "blind",
+     "planner_sha256_prefix": "30454f79",
+     "run": "base"
+    },
+    "it1": {
+     "exact": "7/12",
+     "exact_wilson95": "0.32–0.807",
+     "macro_f1": "0.639",
+     "micro_f1": "0.762",
+     "refusals": "15/23",
+     "relation": "blind",
+     "planner_sha256_prefix": "dabd9295",
+     "run": "prefix"
+    },
+    "it2": {
+     "exact": "7/12",
+     "exact_wilson95": "0.32–0.807",
+     "macro_f1": "0.681",
+     "micro_f1": "0.750",
+     "refusals": "16/23",
+     "relation": "blind",
+     "planner_sha256_prefix": "879badb7",
+     "run": "postfix"
+    },
+    "it3": {
+     "exact": "10/12",
+     "exact_wilson95": "0.552–0.953",
+     "macro_f1": "0.833",
+     "micro_f1": "0.909",
+     "refusals": "23/23",
+     "relation": "in-distribution",
+     "planner_sha256_prefix": "dc776d57",
+     "run": "post3"
+    }
+   },
+   "single_model": "not run (provider balance exhausted)"
   }
  ],
  "planner_registry_parity": {
-  "pre_fix": {
+  "base": {
    "all": "165/204",
    "canonical_en": "64/65",
    "canonical_zh": "59/65",
    "description": "42/74",
    "unrequested_plans_among_failed": "35/39"
   },
-  "after_fix": null
+  "it1": {
+   "all": "201/204",
+   "canonical_en": "65/65",
+   "canonical_zh": "65/65",
+   "description": "71/74",
+   "unrequested_plans_among_failed": "0/3"
+  },
+  "it2": {
+   "all": "201/204",
+   "canonical_en": "65/65",
+   "canonical_zh": "65/65",
+   "description": "71/74",
+   "unrequested_plans_among_failed": "0/3"
+  },
+  "it3": {
+   "all": "201/204",
+   "canonical_en": "65/65",
+   "canonical_zh": "65/65",
+   "description": "71/74",
+   "unrequested_plans_among_failed": "0/3"
+  }
  }
 }

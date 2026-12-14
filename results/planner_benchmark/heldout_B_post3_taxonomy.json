@@ -1,0 +1,222 @@
+{
+ "_meta": "Held-out set B, after iteration 3 (planner.py sha256 prefix dc776d57). Classes are assigned by the fixed rule in scripts/heldout_taxonomy.py from the recorded planner output (planned module set and clarification flag). Reference sets were authored blind to all planner behaviour and were not revised after the run, so some failures may reflect reference-set judgement rather than planner error; they are reported as scored.",
+ "planner_sha256_prefix": "dc776d57",
+ "n_items": 86,
+ "n_failures": 12,
+ "class_counts": {
+  "missed_refusal: unrelated plan returned": 4,
+  "false refusal": 2,
+  "over-planning (extra modules)": 4,
+  "under-planning (modules missing)": 1,
+  "wrong module set (missing and extra)": 1
+ },
+ "items": [
+  {
+   "id": "HB05",
+   "lang": "en",
+   "query": "Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA).",
+   "reference": [
+    "microbiome_pcoa"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "microbiome_pcoa"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_pca"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB09",
+   "lang": "en",
+   "query": "Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome.",
+   "reference": [
+    "metabolome_pca"
+   ],
+   "planned": [
+    "metabolome_pca",
+    "opls_da"
+   ],
+   "missing": [],
+   "extra": [
+    "opls_da"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB12",
+   "lang": "zh",
+   "query": "用 Pearson 方法分析这些差异代谢物之间的相关性。",
+   "reference": [],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB15",
+   "lang": "en",
+   "query": "Compare alpha diversity among the four groups with the Wilcoxon rank-sum test.",
+   "reference": [
+    "microbiome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB31",
+   "lang": "en",
+   "query": "Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importance in projection (VIP) > 1.",
+   "reference": [
+    "metabolome_marker",
+    "opls_da"
+   ],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "missing": [
+    "opls_da"
+   ],
+   "extra": [],
+   "got_refusal": false,
+   "class_by_rule": "under-planning (modules missing)"
+  },
+  {
+   "id": "HB42",
+   "lang": "en",
+   "query": "Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method of delivery and breastfeeding, separately for the 2-week and 18-month data and with both time points in one model.",
+   "reference": [
+    "envfit"
+   ],
+   "planned": [
+    "envfit",
+    "microbiome_pcoa"
+   ],
+   "missing": [],
+   "extra": [
+    "microbiome_pcoa"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "over-planning (extra modules)"
+  },
+  {
+   "id": "HB43",
+   "lang": "zh",
+   "query": "检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。",
+   "reference": [
+    "maaslin3"
+   ],
+   "planned": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "missing": [
+    "maaslin3"
+   ],
+   "extra": [
+    "microbiome_marker",
+    "random_forest",
+    "volcano"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "wrong module set (missing and extra)"
+  },
+  {
+   "id": "HB51",
+   "lang": "en",
+   "query": "Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adjusted nutrients and food groups from the questionnaires administered at two time points.",
+   "reference": [],
+   "planned": [
+    "icc_stability"
+   ],
+   "missing": [],
+   "extra": [
+    "icc_stability"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB59",
+   "lang": "en",
+   "query": "Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test.",
+   "reference": [],
+   "planned": [
+    "unifrac"
+   ],
+   "missing": [],
+   "extra": [
+    "unifrac"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB60",
+   "lang": "zh",
+   "query": "用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。",
+   "reference": [],
+   "planned": [
+    "heatmap",
+    "microbiome_alpha"
+   ],
+   "missing": [],
+   "extra": [
+    "heatmap",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false,
+   "class_by_rule": "missed_refusal: unrelated plan returned"
+  },
+  {
+   "id": "HB67",
+   "lang": "en",
+   "query": "For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction, excluding microbial taxa with a mean relative abundance below 0.001.",
+   "reference": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "planned": [],
+   "missing": [
+    "metabolome_marker",
+    "microbiome_marker"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  },
+  {
+   "id": "HB81",
+   "lang": "en",
+   "query": "Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Euler diagram.",
+   "reference": [
+    "upset"
+   ],
+   "planned": [],
+   "missing": [
+    "upset"
+   ],
+   "extra": [],
+   "got_refusal": true,
+   "class_by_rule": "false refusal"
+  }
+ ]
+}
