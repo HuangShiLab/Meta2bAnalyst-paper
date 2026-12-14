@@ -1,0 +1,19 @@
+Analyses the plan-generating model listed as unmatched (its own list, 2026-11-06):
+- PCoA of the metabolome specifically (only PCA module available for metabolome ordination)
+- Salivary cytokine random-forest classification/AUROC (cytokine block not supported)
+- Differential salivary cytokine testing between Day 0 and Day -21/3/7/28
+- Correlation of gingival bleeding with salivary cytokine profile
+- Clinical t-tests/paired t-tests of gingival bleeding between high/low bleeders and Day 1 vs Day 3
+- Cross-cohort meta-analysis via Parallel-Meta 3.0 / Oral Core microbiota database
+- Microbiome-based Periodontitis Index (custom disease-similarity score)
+- Metabolite-metabolite and metabolite-cytokine network edges (cross_correlation module covers only genus-metabolite links)
+
+Analyses it listed as found:
+- PCoA of plaque microbiome colored by symptomatic severity/timepoint
+- Variance partitioning of symptomatic variance across subject, disease status and time point (PERMANOVA-style R2)
+- Between-timepoint random forest classifiers of gingival status with AUROC temporal-change metric for microbiome, metabolome and cytokines
+- Genus-level differential abundance of plaque microbiota between each time point and Baseline (CLR + Wilcoxon rank-sum, Bonferroni)
+- Differential metabolite analysis between time points and Baseline (persistent/early responder metabolites)
+- Procrustes comparison of microbiome and metabolome ordinations (r=0.53)
+- Spearman correlation co-occurrence network of taxa, metabolites and cytokines (|rho|>0.6, FDR<0.05)
+- Reanalysis of public 16S plaque cohorts and PICRUSt functional prediction for meta-analysis

@@ -1,0 +1,710 @@
+{
+ "rows": [
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step2_microbiome_pcoa",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "timepoint",
+   "value_after": "bleeding",
+   "tier": "color_by",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step3_metabolome_pca",
+   "module": "metabolome_pca",
+   "parameter": "group_column",
+   "value_as_generated": "timepoint",
+   "value_after": "bleeding",
+   "tier": "color_by",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step4_permanova",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": null,
+   "value_after": "Bleeding",
+   "tier": "formula_first_term",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step4_permanova",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": null,
+   "value_after": "Host_ID",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step5_random_forest",
+   "module": "random_forest",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "Day0",
+   "tier": "alias",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step5_random_forest",
+   "module": "random_forest",
+   "parameter": "group_column",
+   "value_as_generated": null,
+   "value_after": "timepoint",
+   "tier": "alias",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step6_microbiome_marker",
+   "module": "microbiome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "timepoint",
+   "value_after": "Timepoint",
+   "tier": "normalized",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step6_microbiome_marker",
+   "module": "microbiome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "Day0",
+   "tier": "alias",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step7_metabolome_marker",
+   "module": "metabolome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "timepoint",
+   "value_after": "Timepoint",
+   "tier": "normalized",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "huang2021_mbio@huang2021_261",
+   "step": "step7_metabolome_marker",
+   "module": "metabolome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "Day0",
+   "tier": "alias",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step4_outlier",
+   "module": "outlier_detection",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step5_pcoa",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step6_alpha",
+   "module": "microbiome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step7_permanova_mb",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step7_permanova_mb",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": "subject",
+   "value_after": "subject",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step8_mbx_pca",
+   "module": "metabolome_pca",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step9_mbx_alpha",
+   "module": "metabolome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step10_permanova_mbx",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step10_permanova_mbx",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": "subject",
+   "value_after": "subject",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step11_maaslin",
+   "module": "maaslin3",
+   "parameter": "fixed_effects",
+   "value_as_generated": [
+    "diagnosis"
+   ],
+   "value_after": [
+    "diagnosis"
+   ],
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "CD",
+   "tier": "default_reference",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step13_rf",
+   "module": "random_forest",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step17_volcano",
+   "module": "volcano",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step17_volcano",
+   "module": "volcano",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "CD",
+   "tier": "default_reference",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@hmp2_ibdmdb",
+   "step": "step18_mofa",
+   "module": "mofa",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "diagnosis",
+   "tier": "exact",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step4_outlier",
+   "module": "outlier_detection",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step5_pcoa",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step6_alpha",
+   "module": "microbiome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step7_permanova_mb",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step7_permanova_mb",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": "subject",
+   "value_after": "Host_ID",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step8_mbx_pca",
+   "module": "metabolome_pca",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step9_mbx_alpha",
+   "module": "metabolome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step10_permanova_mbx",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step10_permanova_mbx",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": "subject",
+   "value_after": "Host_ID",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step11_maaslin",
+   "module": "maaslin3",
+   "parameter": "fixed_effects",
+   "value_as_generated": [
+    "diagnosis"
+   ],
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step12_mbx_marker",
+   "module": "metabolome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "High_bleeder",
+   "tier": "default_reference",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step13_rf",
+   "module": "random_forest",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step17_volcano",
+   "module": "volcano",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step17_volcano",
+   "module": "volcano",
+   "parameter": "reference_group",
+   "value_as_generated": null,
+   "value_after": "High_bleeder",
+   "tier": "default_reference",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "lloydprice2019_ibd@huang2021_261",
+   "step": "step18_mofa",
+   "module": "mofa",
+   "parameter": "group_column",
+   "value_as_generated": "diagnosis",
+   "value_after": "Group",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step3_microbiome_alpha",
+   "module": "microbiome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step4_random_forest",
+   "module": "random_forest",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step5_microbiome_pcoa_unifrac_uw",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step6_microbiome_pcoa_unifrac_w",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step7_microbiome_pcoa_bray",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step8_unifrac",
+   "module": "unifrac",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step9_permanova",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step10_maaslin3",
+   "module": "maaslin3",
+   "parameter": "fixed_effects",
+   "value_as_generated": [
+    "obesity"
+   ],
+   "value_after": [
+    "obesity"
+   ],
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step11_batch_correction",
+   "module": "batch_correction",
+   "parameter": "biological_covariates",
+   "value_as_generated": [
+    "obesity"
+   ],
+   "value_after": [
+    "obesity"
+   ],
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step14_metabolome_pca",
+   "module": "metabolome_pca",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "not reached"
+  },
+  {
+   "run": "shibl2025_oral_obesity@huang2021_261",
+   "step": "step15_procrustes",
+   "module": "procrustes",
+   "parameter": "group_column",
+   "value_as_generated": "obesity",
+   "value_after": "obesity",
+   "tier": "unresolved",
+   "step_outcome": "not reached"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step4_mb_pcoa",
+   "module": "microbiome_pcoa",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step5_mb_alpha",
+   "module": "microbiome_alpha",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step6_mb_permanova",
+   "module": "permanova",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step6_mb_permanova",
+   "module": "permanova",
+   "parameter": "subject_column",
+   "value_as_generated": "participant",
+   "value_after": "participant",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step7_met_pca",
+   "module": "metabolome_pca",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step8_mb_marker",
+   "module": "microbiome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step8_mb_marker",
+   "module": "microbiome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": "insulin_sensitive",
+   "value_after": "insulin_sensitive",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step9_met_marker",
+   "module": "metabolome_marker",
+   "parameter": "group_column",
+   "value_as_generated": "insulin_resistance",
+   "value_after": "insulin_resistance",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step9_met_marker",
+   "module": "metabolome_marker",
+   "parameter": "reference_group",
+   "value_as_generated": "insulin_sensitive",
+   "value_after": "insulin_sensitive",
+   "tier": "unresolved",
+   "step_outcome": "step_error"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step12_icc_stability",
+   "module": "icc_stability",
+   "parameter": "subject_column",
+   "value_as_generated": "participant",
+   "value_after": "Host_ID",
+   "tier": "synonym",
+   "step_outcome": "step_complete"
+  },
+  {
+   "run": "zhou2019_prediabetes@huang2021_261",
+   "step": "step12_icc_stability",
+   "module": "icc_stability",
+   "parameter": "time_column",
+   "value_as_generated": "timepoint",
+   "value_after": "Timepoint",
+   "tier": "normalized",
+   "step_outcome": "step_complete"
+  }
+ ],
+ "totals": {
+  "huang2021_mbio@huang2021_261": {
+   "steps": 9,
+   "entities": 10,
+   "exact": 0,
+   "synonym": 1,
+   "normalized": 2,
+   "other_tier": 7,
+   "unresolved": 0,
+   "default_level": 0
+  },
+  "lloydprice2019_ibd@hmp2_ibdmdb": {
+   "steps": 17,
+   "entities": 16,
+   "exact": 12,
+   "synonym": 0,
+   "normalized": 0,
+   "other_tier": 2,
+   "unresolved": 2,
+   "default_level": 0
+  },
+  "lloydprice2019_ibd@huang2021_261": {
+   "steps": 17,
+   "entities": 16,
+   "exact": 0,
+   "synonym": 14,
+   "normalized": 0,
+   "other_tier": 2,
+   "unresolved": 0,
+   "default_level": 0
+  },
+  "shibl2025_oral_obesity@huang2021_261": {
+   "steps": 15,
+   "entities": 11,
+   "exact": 0,
+   "synonym": 0,
+   "normalized": 0,
+   "other_tier": 0,
+   "unresolved": 11,
+   "default_level": 0
+  },
+  "zhou2019_prediabetes@huang2021_261": {
+   "steps": 11,
+   "entities": 11,
+   "exact": 0,
+   "synonym": 1,
+   "normalized": 1,
+   "other_tier": 0,
+   "unresolved": 9,
+   "default_level": 0
+  }
+ }
+}
