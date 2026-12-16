@@ -2,7 +2,7 @@
  {
   "token": "1",
   "class": "display-item label",
-  "context": "at reconciles a plan with the user's data (Fig. ⟦1⟧). The natural-language planner decides what is"
+  "context": "at reconciles a plan with the user's data (Fig. ⟦1⟧b,c). The natural-language planner decides what"
  },
  {
   "token": "256",
@@ -305,6 +305,20 @@
  },
  {
   "token": "2",
+  "class": "typed",
+  "context": ". With the two qualified cells added—iteration ⟦2⟧ on set C and iteration 3 on set D—those iterati",
+  "accounted": true,
+  "reason": "disclosed approximations"
+ },
+ {
+  "token": "3",
+  "class": "typed",
+  "context": "cells added—iteration 2 on set C and iteration ⟦3⟧ on set D—those iterations' readings become (",
+  "accounted": true,
+  "reason": "English development requests"
+ },
+ {
+  "token": "2",
   "class": "display-item label",
   "context": "y to unseen studies, but not to every one (Fig. ⟦2⟧d,e). Sets E and F are blind to every version; s"
  },
@@ -557,11 +571,21 @@
   "context": "024) and set H ( requests, four papers of 2024–⟦2026⟧) were committed and their readings registered b"
  },
  {
+  "token": "3",
+  "class": "display-item label",
+  "context": "of both planners. **R1, the rule planner (Fig. ⟦3⟧a,b).** Iteration 4 against the baseline transfe"
+ },
+ {
   "token": "4",
   "class": "typed",
-  "context": "planners. **R1, the rule planner.** Iteration ⟦4⟧ against the baseline transferred without loss o",
+  "context": "**R1, the rule planner (Fig. 3a,b).** Iteration ⟦4⟧ against the baseline transferred without loss o",
   "accounted": true,
   "reason": "iteration count; four papers of the plan audits"
+ },
+ {
+  "token": "3",
+  "class": "display-item label",
+  "context": "and of exactly. **R3, planner kinds (Fig. ⟦3⟧c).** The generic prompt against the shipped rul"
  },
  {
   "token": "30",
@@ -705,6 +729,11 @@
   "reason": "per-set refusal denominators in Results"
  },
  {
+  "token": "4",
+  "class": "display-item label",
+  "context": "reed on of decisions (κ to by set; Fig. ⟦4⟧c) and on with their module sets; against the"
+ },
+ {
   "token": "18",
   "class": "typed",
   "context": "alogue module became a refusal. Set A fell from ⟦18⟧ to 9 requests to plan, set B from 40 to 14, set",
@@ -789,7 +818,7 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "abels and without the disputed requests (Fig. ⟦4⟧d and Supplementary Information). On the four se"
+  "context": "red every frozen run under the new labels (Fig. ⟦4⟧d and Supplementary Information). On the four se"
  },
  {
   "token": "4",
@@ -953,20 +982,6 @@
   "context": "OSA2-style metabolic contribution). None of the ⟦45⟧ Python implementations has been compared with i",
   "accounted": true,
   "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "81",
-  "class": "typed",
-  "context": "on scores—perfect on the development benchmark, ⟦81⟧ to 100% refusal accuracy on each repair source—",
-  "accounted": true,
-  "reason": "strictly blind plan denominators (transfer_analysis.json)"
- },
- {
-  "token": "100%",
-  "class": "typed",
-  "context": "res—perfect on the development benchmark, 81 to ⟦100%⟧ refusal accuracy on each repair source—would ha",
-  "accounted": true,
-  "reason": "in-distribution refusal accuracy range on repair sources"
  },
  {
   "token": "45",

@@ -57,7 +57,7 @@ def source_data() -> None:
 
     # Figure 1
     reg = load(R / "module_registry_dump.json")
-    write_csv("Fig1c_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
+    write_csv("Fig1b_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
     write_csv("Fig1a_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
               [["version", v, "frozen at", tl["frozen_at"][v], ""] for v in tl["versions"]] +
               [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]]
@@ -105,6 +105,10 @@ def source_data() -> None:
     # Figure 3
     write_csv("Fig4a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
               [[s, x["n_items"], x["first_labels"]["plan"], x["first_labels"]["refusal"], x["v2_labels"]["plan"], x["v2_labels"]["refusal"], x["n_unresolved"]] for s, x in ra["sets"].items()])
+    db = json.loads((RES / "planner_benchmark" / "transfer_analysis.json").read_text()).get("debatable", {})
+    if db:
+        write_csv("Fig4b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
+                  [[s, d.get("plan_flagged"), d.get("plan_total"), d.get("refusal_flagged"), d.get("refusal_total")] for s, d in sorted(db.items())])
     write_csv("Fig4d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
               [[" ".join(blind_all), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in blind_all),
                 sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in blind_all)]
@@ -141,7 +145,7 @@ def source_data() -> None:
                    for s, d in sorted(tr1["sets"].items())])
     common = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt")
     if common:
-        write_csv("Fig3c_lm_common.csv", ["pool", "planner", "exact", "n_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals", "n_refusal", "refusal_bootstrap_low", "refusal_bootstrap_high"],
+        write_csv("Fig3c_lm_common.csv", ["planner", "exact", "n_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals", "n_refusal", "refusal_bootstrap_low", "refusal_bootstrap_high"],
                   [[v, r["plan"]["k"], r["plan"]["n"], r["plan"]["cluster_bootstrap95"][0], r["plan"]["cluster_bootstrap95"][1],
                     r["refusal"]["k"], r["refusal"]["n"], r["refusal"]["cluster_bootstrap95"][0], r["refusal"]["cluster_bootstrap95"][1]]
                    for v, r in common["versions"].items()])
