@@ -1,0 +1,39 @@
+pool,before,after,endpoint,k_before,n_before,k_after,n_after,difference_points,ci_low,ci_high,share_resamples_le_zero,papers_up,papers_down,papers_unchanged,items_gained,items_lost
+blind to every rule-planner version,base,it1,plan,40,83,38,83,-2.4,-8.2,2.0,0.9055,1,3,11,1,3
+blind to every rule-planner version,base,it1,refusal,117,187,134,187,9.1,3.7,15.7,0.0013,13,3,0,20,3
+blind to every rule-planner version,base,it2,plan,40,83,47,83,8.4,0.0,17.7,0.0372,7,2,6,9,2
+blind to every rule-planner version,base,it2,refusal,117,187,147,187,16.0,10.4,23.1,0.0,13,0,3,30,0
+blind to every rule-planner version,base,it3,plan,40,83,51,83,13.3,3.4,22.1,0.0047,8,2,5,13,2
+blind to every rule-planner version,base,it3,refusal,117,187,148,187,16.6,11.0,23.3,0.0,13,0,3,31,0
+blind to every rule-planner version,base,it4,plan,40,83,52,83,14.5,4.4,23.3,0.0035,8,2,5,14,2
+blind to every rule-planner version,base,it4,refusal,117,187,149,187,17.1,11.3,24.3,0.0,13,0,3,32,0
+blind to every rule-planner version,it3,it4,plan,51,83,52,83,1.2,0.0,3.8,0.3415,1,0,14,1,0
+blind to every rule-planner version,it3,it4,refusal,148,187,149,187,0.5,-1.1,2.5,0.404,2,1,13,2,1
+"blind to every rule-planner version, without the debatable requests",base,it4,plan,19,34,27,34,23.5,5.6,41.2,0.0097,6,1,4,9,1
+"blind to every rule-planner version, without the debatable requests",base,it4,refusal,105,162,135,162,18.5,11.2,26.5,0.0,12,1,3,31,1
+"blind to every rule-planner version, without requests whose reference rests on an approximation module",base,it4,plan,37,76,50,76,17.1,7.8,24.7,0.001,8,1,6,14,1
+"blind to every rule-planner version, without requests whose reference rests on an approximation module",base,it4,refusal,117,187,149,187,17.1,11.3,24.3,0.0,13,0,3,32,0
+blind to every rule-planner version and to every prompt,base,it4,plan,20,32,24,32,12.5,-4.8,25.0,0.1017,3,1,3,5,1
+blind to every rule-planner version and to every prompt,base,it4,refusal,53,77,66,77,16.9,7.0,32.1,0.0,6,0,2,13,0
+blind to every rule-planner version and to every prompt,it4,llmv0,plan,24,32,29,32,15.6,-5.0,36.6,0.1192,3,1,3,6,1
+blind to every rule-planner version and to every prompt,it4,llmv0,refusal,66,77,73,77,9.1,1.6,14.8,0.0225,5,1,2,8,1
+blind to every rule-planner version and to every prompt,base,llmv0,plan,20,32,29,32,28.1,0.0,50.0,0.037,3,1,3,10,1
+blind to every rule-planner version and to every prompt,base,llmv0,refusal,53,77,73,77,26.0,15.1,39.6,0.0,7,0,1,20,0
+blind to every rule-planner version and to every prompt,llmv0,llmv1,plan,29,32,29,32,0.0,0.0,0.0,1.0,0,0,7,0,0
+blind to every rule-planner version and to every prompt,llmv0,llmv1,refusal,73,77,75,77,2.6,-5.0,11.3,0.3013,3,1,4,4,2
+blind to every rule-planner version and to every prompt,it4,llmv1,plan,24,32,29,32,15.6,-5.0,36.6,0.1192,3,1,3,6,1
+blind to every rule-planner version and to every prompt,it4,llmv1,refusal,66,77,75,77,11.7,5.7,17.3,0.0005,5,0,3,9,0
+blind to every rule-planner version and to every prompt,base,llmv1,plan,20,32,29,32,28.1,0.0,50.0,0.037,3,1,3,10,1
+blind to every rule-planner version and to every prompt,base,llmv1,refusal,53,77,75,77,28.6,19.6,42.1,0.0,8,0,0,22,0
+"blind to every rule-planner version and to every prompt, without the debatable requests",base,it4,plan,10,14,13,14,21.4,-9.5,58.3,0.145,3,1,2,4,1
+"blind to every rule-planner version and to every prompt, without the debatable requests",base,it4,refusal,49,70,61,70,17.1,6.0,32.4,0.0,5,0,3,12,0
+"blind to every rule-planner version and to every prompt, without the debatable requests",llmv0,llmv1,plan,14,14,14,14,0.0,0.0,0.0,1.0,0,0,6,0,0
+"blind to every rule-planner version and to every prompt, without the debatable requests",llmv0,llmv1,refusal,69,70,70,70,1.4,0.0,4.4,0.3435,1,0,7,1,0
+E only,base,it4,plan,4,15,5,15,6.7,-10.0,42.9,0.3705,2,1,1,2,1
+E only,base,it4,refusal,34,55,46,55,21.8,12.2,34.9,0.0,4,0,0,12,0
+F only,base,it4,plan,16,36,23,36,19.4,11.1,27.8,0.004,3,0,1,7,0
+F only,base,it4,refusal,30,55,37,55,12.7,4.8,20.0,0.004,3,0,1,7,0
+G only,base,it4,plan,11,15,13,15,13.3,0.0,25.0,0.295,1,0,2,2,0
+G only,base,it4,refusal,16,27,24,27,29.6,16.7,55.6,0.0,4,0,0,8,0
+H only,base,it4,plan,9,17,11,17,11.8,-20.0,33.3,0.2715,2,1,1,3,1
+H only,base,it4,refusal,37,50,42,50,10.0,0.0,23.1,0.0658,2,0,2,5,0

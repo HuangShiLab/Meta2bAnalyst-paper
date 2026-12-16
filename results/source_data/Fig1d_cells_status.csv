@@ -1,0 +1,57 @@
+set,planner,status,partly_exposed,version_frozen,frozen_evidenced_in,items_committed,run_committed
+A,base,blind,False,2026-12-04 10:22:44,software,2026-12-13 23:52:32,2026-12-13 23:52:32
+A,it1,repair source,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-13 23:52:32,2026-12-14 10:02:02
+A,it2,in-distribution,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-13 23:52:32,2026-12-14 10:54:51
+A,it3,in-distribution,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-13 23:52:32,2026-12-14 11:12:06
+A,it4,in-distribution,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-13 23:52:32,2026-12-14 11:39:38
+A,llmv0,in-distribution,False,2026-12-14 13:12:39,paper,2026-12-13 23:52:32,2026-12-14 13:42:05
+A,llmv1,in-distribution,False,2026-12-14 16:59:53,paper,2026-12-13 23:52:32,2026-12-16 11:09:27
+B,base,blind,False,2026-12-04 10:22:44,software,2026-12-14 09:52:02,2026-12-14 09:56:13
+B,it1,in-distribution,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-14 09:52:02,2026-12-14 10:02:02
+B,it2,repair source,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-14 09:52:02,2026-12-14 10:54:51
+B,it3,in-distribution,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-14 09:52:02,2026-12-14 11:12:06
+B,it4,in-distribution,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-14 09:52:02,2026-12-14 11:39:38
+B,llmv0,in-distribution,False,2026-12-14 13:12:39,paper,2026-12-14 09:52:02,2026-12-14 13:52:44
+B,llmv1,in-distribution,False,2026-12-14 16:59:53,paper,2026-12-14 09:52:02,2026-12-16 11:09:27
+C,base,blind,False,2026-12-04 10:22:44,software,2026-12-14 10:46:36,2026-12-14 10:54:51
+C,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-14 10:46:36,2026-12-14 10:54:51
+C,it2,"blind, freeze recorded with the items",True,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-14 10:46:36,2026-12-14 10:54:51
+C,it3,repair source,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-14 10:46:36,2026-12-14 11:12:06
+C,it4,in-distribution,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-14 10:46:36,2026-12-14 11:39:38
+C,llmv0,in-distribution,False,2026-12-14 13:12:39,paper,2026-12-14 10:46:36,2026-12-14 13:42:05
+C,llmv1,in-distribution,False,2026-12-14 16:59:53,paper,2026-12-14 10:46:36,2026-12-16 11:09:27
+D,base,blind,False,2026-12-04 10:22:44,software,2026-12-14 11:12:06,2026-12-14 11:18:56
+D,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-14 11:12:06,2026-12-14 11:18:56
+D,it2,blind,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-14 11:12:06,2026-12-14 11:18:56
+D,it3,"blind, freeze recorded with the items",False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-14 11:12:06,2026-12-14 11:18:56
+D,it4,repair source,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-14 11:12:06,2026-12-14 11:39:38
+D,llmv0,in-distribution,False,2026-12-14 13:12:39,paper,2026-12-14 11:12:06,2026-12-14 13:42:05
+D,llmv1,in-distribution,False,2026-12-14 16:59:53,paper,2026-12-14 11:12:06,2026-12-16 11:09:27
+E,base,blind,False,2026-12-04 10:22:44,software,2026-12-14 11:52:30,2026-12-14 12:04:10
+E,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-14 11:52:30,2026-12-14 12:04:10
+E,it2,blind,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-14 11:52:30,2026-12-14 12:04:10
+E,it3,blind,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-14 11:52:30,2026-12-14 12:04:10
+E,it4,blind,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-14 11:52:30,2026-12-14 12:04:10
+E,llmv0,in-distribution,False,2026-12-14 13:12:39,paper,2026-12-14 11:52:30,2026-12-14 13:42:05
+E,llmv1,in-distribution,False,2026-12-14 16:59:53,paper,2026-12-14 11:52:30,2026-12-16 11:09:27
+F,base,blind,False,2026-12-04 10:22:44,software,2026-12-14 14:59:18,2026-12-14 15:13:07
+F,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-14 14:59:18,2026-12-14 15:13:07
+F,it2,blind,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-14 14:59:18,2026-12-14 15:13:07
+F,it3,blind,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-14 14:59:18,2026-12-14 15:13:07
+F,it4,blind,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-14 14:59:18,2026-12-14 15:13:07
+F,llmv0,blind,False,2026-12-14 13:12:39,paper,2026-12-14 14:59:18,2026-12-14 15:16:58
+F,llmv1,repair source,False,2026-12-14 16:59:53,paper,2026-12-14 14:59:18,2026-12-16 11:09:27
+G,base,blind,False,2026-12-04 10:22:44,software,2026-12-16 11:22:48,2026-12-16 11:24:25
+G,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-16 11:22:48,2026-12-16 11:24:25
+G,it2,blind,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-16 11:22:48,2026-12-16 11:24:25
+G,it3,blind,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-16 11:22:48,2026-12-16 11:24:25
+G,it4,blind,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-16 11:22:48,2026-12-16 11:24:25
+G,llmv0,blind,False,2026-12-14 13:12:39,paper,2026-12-16 11:22:48,2026-12-16 11:31:36
+G,llmv1,blind,False,2026-12-14 16:59:53,paper,2026-12-16 11:22:48,2026-12-16 11:31:36
+H,base,blind,False,2026-12-04 10:22:44,software,2026-12-16 11:32:45,2026-12-16 11:33:58
+H,it1,blind,False,2026-12-14 10:02:02,paper (hash in a commit message),2026-12-16 11:32:45,2026-12-16 11:33:58
+H,it2,blind,False,2026-12-14 10:46:36,paper (hash in a commit message),2026-12-16 11:32:45,2026-12-16 11:33:58
+H,it3,blind,False,2026-12-14 11:12:06,paper (hash in a commit message),2026-12-16 11:32:45,2026-12-16 11:33:58
+H,it4,blind,False,2026-12-14 11:39:38,paper (hash in a commit message),2026-12-16 11:32:45,2026-12-16 11:33:58
+H,llmv0,blind,False,2026-12-14 13:12:39,paper,2026-12-16 11:32:45,2026-12-16 11:45:53
+H,llmv1,blind,False,2026-12-14 16:59:53,paper,2026-12-16 11:32:45,2026-12-16 11:45:53

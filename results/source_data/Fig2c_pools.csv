@@ -1,30 +1,110 @@
 pool,planner,sets,papers,exact,n_to_plan,exact_bootstrap_low,exact_bootstrap_high,refusals_correct,n_to_refuse,refusal_bootstrap_low,refusal_bootstrap_high
-first|blind to base,base,A B C D E F,29,63,139,0.378,0.534,136,242,0.518,0.606
-first|blind to it1,it1,B C D E F,22,52,121,0.34,0.519,147,237,0.557,0.683
-first|strictly blind to it1,it1,C D E F,16,32,81,0.286,0.484,122,191,0.568,0.709
-first|blind to it2,it2,C D E F,16,41,81,0.395,0.604,132,191,0.607,0.768
-first|strictly blind to it2,it2,D E F,12,34,69,0.364,0.604,116,168,0.597,0.773
-first|blind to it3,it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
-first|blind to it4,it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
-first|blind to llmv0,llmv0,A B C D E F,29,111,139,0.697,0.886,224,242,0.878,0.966
-first|blind to every version,base,E F,8,20,51,0.279,0.5,64,110,0.533,0.626
-first|blind to every version,it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
-first|blind to every version,llmv0,E F,8,48,51,0.895,1.0,98,110,0.81,0.947
-"first|base vs it1, both blind",base,B C D E F,22,52,121,0.345,0.516,133,237,0.514,0.607
-"first|base vs it1, both blind",it1,B C D E F,22,52,121,0.34,0.519,147,237,0.557,0.683
-"first|base vs it1, both strictly blind",base,C D E F,16,32,81,0.301,0.481,109,191,0.525,0.619
-"first|base vs it1, both strictly blind",it1,C D E F,16,32,81,0.286,0.484,122,191,0.568,0.709
-"first|base vs it2, both blind",base,C D E F,16,32,81,0.301,0.481,109,191,0.525,0.619
-"first|base vs it2, both blind",it2,C D E F,16,41,81,0.395,0.604,132,191,0.607,0.768
-"first|base vs it2, both strictly blind",base,D E F,12,25,69,0.257,0.45,94,168,0.517,0.599
-"first|base vs it2, both strictly blind",it2,D E F,12,34,69,0.364,0.604,116,168,0.597,0.773
-"first|base vs it3, both blind",base,D E F,12,25,69,0.257,0.45,94,168,0.517,0.599
-"first|base vs it3, both blind",it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
-"first|base vs it4, both blind",base,E F,8,20,51,0.279,0.5,64,110,0.533,0.626
-"first|base vs it4, both blind",it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
-"first|base vs llmv0, both blind",base,A B C D E F,29,63,139,0.378,0.534,136,242,0.518,0.606
-"first|base vs llmv0, both blind",llmv0,A B C D E F,29,111,139,0.697,0.886,224,242,0.878,0.966
-"first|it3 vs it4, both blind",it3,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
-"first|it3 vs it4, both blind",it4,E F,8,28,51,0.333,0.682,83,110,0.667,0.832
-"first|it3 vs llmv0, both blind",it3,D E F,12,37,69,0.375,0.681,118,168,0.607,0.787
-"first|it3 vs llmv0, both blind",llmv0,D E F,12,64,69,0.878,0.983,151,168,0.829,0.953
+first|blind to base,base,A B C D E F G H,37,83,171,0.409,0.566,189,319,0.544,0.642
+first|blind to it1,it1,C D E F G H,24,51,113,0.361,0.541,181,268,0.616,0.736
+first|blind to it2,it2,C D E F G H,24,63,113,0.464,0.652,197,268,0.667,0.796
+first|strictly blind to it2,it2,D E F G H,20,56,101,0.448,0.654,181,245,0.667,0.803
+first|blind to it3,it3,D E F G H,20,60,101,0.467,0.704,183,245,0.675,0.813
+first|strictly blind to it3,it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+first|blind to it4,it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+first|blind to llmv0,llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+first|blind to llmv1,llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+first|blind to every rule-planner version,base,E F G H,16,40,83,0.376,0.61,117,187,0.563,0.689
+first|blind to every rule-planner version,it1,E F G H,16,38,83,0.346,0.576,134,187,0.658,0.773
+first|blind to every rule-planner version,it2,E F G H,16,47,83,0.449,0.689,147,187,0.726,0.842
+first|blind to every rule-planner version,it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+first|blind to every rule-planner version,it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+first|blind to every rule-planner version and to every prompt,base,G H,8,20,32,0.436,0.875,53,77,0.557,0.787
+first|blind to every rule-planner version and to every prompt,it1,G H,8,19,32,0.423,0.812,59,77,0.696,0.843
+first|blind to every rule-planner version and to every prompt,it2,G H,8,22,32,0.548,0.846,65,77,0.813,0.875
+first|blind to every rule-planner version and to every prompt,it3,G H,8,23,32,0.571,0.875,65,77,0.813,0.875
+first|blind to every rule-planner version and to every prompt,it4,G H,8,24,32,0.578,0.9,66,77,0.803,0.926
+first|blind to every rule-planner version and to every prompt,llmv0,G H,8,29,32,0.771,1.0,73,77,0.883,0.99
+first|blind to every rule-planner version and to every prompt,llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|base vs it1, both blind",base,C D E F G H,24,52,113,0.372,0.556,162,268,0.553,0.659
+"first|base vs it1, both blind",it1,C D E F G H,24,51,113,0.361,0.541,181,268,0.616,0.736
+"first|base vs it2, both blind",base,D E F G H,20,45,101,0.345,0.556,147,245,0.548,0.654
+"first|base vs it2, both blind",it2,D E F G H,20,56,101,0.448,0.654,181,245,0.667,0.803
+"first|base vs it2, both blind or qualified",base,C D E F G H,24,52,113,0.372,0.556,162,268,0.553,0.659
+"first|base vs it2, both blind or qualified",it2,C D E F G H,24,63,113,0.464,0.652,197,268,0.667,0.796
+"first|base vs it3, both blind",base,E F G H,16,40,83,0.376,0.61,117,187,0.563,0.689
+"first|base vs it3, both blind",it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+"first|base vs it3, both blind or qualified",base,D E F G H,20,45,101,0.345,0.556,147,245,0.548,0.654
+"first|base vs it3, both blind or qualified",it3,D E F G H,20,60,101,0.467,0.704,183,245,0.675,0.813
+"first|base vs it4, both blind",base,E F G H,16,40,83,0.376,0.61,117,187,0.563,0.689
+"first|base vs it4, both blind",it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+"first|base vs llmv0, both blind",base,F G H,12,36,68,0.417,0.674,83,132,0.546,0.715
+"first|base vs llmv0, both blind",llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+"first|base vs llmv1, both blind",base,G H,8,20,32,0.436,0.875,53,77,0.557,0.787
+"first|base vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|it1 vs it2, both blind",it1,D E F G H,20,44,101,0.333,0.537,166,245,0.615,0.738
+"first|it1 vs it2, both blind",it2,D E F G H,20,56,101,0.448,0.654,181,245,0.667,0.803
+"first|it1 vs it2, both blind or qualified",it1,C D E F G H,24,51,113,0.361,0.541,181,268,0.616,0.736
+"first|it1 vs it2, both blind or qualified",it2,C D E F G H,24,63,113,0.464,0.652,197,268,0.667,0.796
+"first|it1 vs it3, both blind",it1,E F G H,16,38,83,0.346,0.576,134,187,0.658,0.773
+"first|it1 vs it3, both blind",it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+"first|it1 vs it3, both blind or qualified",it1,D E F G H,20,44,101,0.333,0.537,166,245,0.615,0.738
+"first|it1 vs it3, both blind or qualified",it3,D E F G H,20,60,101,0.467,0.704,183,245,0.675,0.813
+"first|it1 vs it4, both blind",it1,E F G H,16,38,83,0.346,0.576,134,187,0.658,0.773
+"first|it1 vs it4, both blind",it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+"first|it1 vs llmv0, both blind",it1,F G H,12,36,68,0.438,0.647,94,132,0.634,0.795
+"first|it1 vs llmv0, both blind",llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+"first|it1 vs llmv1, both blind",it1,G H,8,19,32,0.423,0.812,59,77,0.696,0.843
+"first|it1 vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|it2 vs it3, both blind",it2,E F G H,16,47,83,0.449,0.689,147,187,0.726,0.842
+"first|it2 vs it3, both blind",it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+"first|it2 vs it3, both blind or qualified",it2,D E F G H,20,56,101,0.448,0.654,181,245,0.667,0.803
+"first|it2 vs it3, both blind or qualified",it3,D E F G H,20,60,101,0.467,0.704,183,245,0.675,0.813
+"first|it2 vs it4, both blind",it2,E F G H,16,47,83,0.449,0.689,147,187,0.726,0.842
+"first|it2 vs it4, both blind",it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+"first|it2 vs llmv0, both blind",it2,F G H,12,42,68,0.547,0.72,101,132,0.692,0.834
+"first|it2 vs llmv0, both blind",llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+"first|it2 vs llmv1, both blind",it2,G H,8,22,32,0.548,0.846,65,77,0.813,0.875
+"first|it2 vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|it3 vs it4, both blind",it3,E F G H,16,51,83,0.483,0.733,148,187,0.736,0.843
+"first|it3 vs it4, both blind",it4,E F G H,16,52,83,0.488,0.754,149,187,0.738,0.854
+"first|it3 vs llmv0, both blind",it3,F G H,12,46,68,0.605,0.76,102,132,0.702,0.835
+"first|it3 vs llmv0, both blind",llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+"first|it3 vs llmv1, both blind",it3,G H,8,23,32,0.571,0.875,65,77,0.813,0.875
+"first|it3 vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|it4 vs llmv0, both blind",it4,F G H,12,47,68,0.609,0.788,103,132,0.704,0.855
+"first|it4 vs llmv0, both blind",llmv0,F G H,12,63,68,0.863,0.982,119,132,0.828,0.958
+"first|it4 vs llmv1, both blind",it4,G H,8,24,32,0.578,0.9,66,77,0.803,0.926
+"first|it4 vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|llmv0 vs llmv1, both blind",llmv0,G H,8,29,32,0.771,1.0,73,77,0.883,0.99
+"first|llmv0 vs llmv1, both blind",llmv1,G H,8,29,32,0.771,1.0,75,77,0.924,1.0
+"first|blind to every rule-planner version, without the debatable requests",base,E F G H,16,19,34,0.355,0.762,105,162,0.576,0.722
+"first|blind to every rule-planner version, without the debatable requests",it1,E F G H,16,19,34,0.355,0.75,119,162,0.669,0.794
+"first|blind to every rule-planner version, without the debatable requests",it2,E F G H,16,24,34,0.5,0.9,133,162,0.772,0.866
+"first|blind to every rule-planner version, without the debatable requests",it3,E F G H,16,27,34,0.565,0.962,134,162,0.786,0.866
+"first|blind to every rule-planner version, without the debatable requests",it4,E F G H,16,27,34,0.565,0.962,135,162,0.79,0.878
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",base,G H,8,10,14,0.4,0.952,49,70,0.554,0.814
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",it1,G H,8,9,14,0.4,0.857,54,70,0.702,0.842
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",it2,G H,8,12,14,0.75,1.0,60,70,0.829,0.885
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",it3,G H,8,13,14,0.818,1.0,60,70,0.829,0.885
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",it4,G H,8,13,14,0.818,1.0,61,70,0.829,0.93
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",llmv0,G H,8,14,14,1.0,1.0,69,70,0.956,1.0
+"first|blind to every rule-planner version and to every prompt, without the debatable requests",llmv1,G H,8,14,14,1.0,1.0,70,70,1.0,1.0
+"first|blind to every rule-planner version, without requests whose reference rests on an approximation module",base,E F G H,16,37,76,0.357,0.633,117,187,0.563,0.689
+"first|blind to every rule-planner version, without requests whose reference rests on an approximation module",it1,E F G H,16,36,76,0.354,0.6,134,187,0.658,0.773
+"first|blind to every rule-planner version, without requests whose reference rests on an approximation module",it2,E F G H,16,45,76,0.469,0.726,147,187,0.726,0.842
+"first|blind to every rule-planner version, without requests whose reference rests on an approximation module",it3,E F G H,16,49,76,0.508,0.768,148,187,0.736,0.843
+"first|blind to every rule-planner version, without requests whose reference rests on an approximation module",it4,E F G H,16,50,76,0.514,0.797,149,187,0.738,0.854
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",base,G H,8,20,31,0.438,0.895,53,77,0.557,0.787
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",it1,G H,8,19,31,0.429,0.833,59,77,0.696,0.843
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",it2,G H,8,22,31,0.553,0.879,65,77,0.813,0.875
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",it3,G H,8,23,31,0.577,0.895,65,77,0.813,0.875
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",it4,G H,8,24,31,0.581,0.949,66,77,0.803,0.926
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",llmv0,G H,8,28,31,0.762,1.0,73,77,0.883,0.99
+"first|blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module",llmv1,G H,8,28,31,0.762,1.0,75,77,0.924,1.0
+"first|blind to every rule-planner version, without the debatable requests and without requests on an approximation module",base,E F G H,16,18,32,0.375,0.759,105,162,0.576,0.722
+"first|blind to every rule-planner version, without the debatable requests and without requests on an approximation module",it1,E F G H,16,18,32,0.375,0.739,119,162,0.669,0.794
+"first|blind to every rule-planner version, without the debatable requests and without requests on an approximation module",it2,E F G H,16,23,32,0.52,0.9,133,162,0.772,0.866
+"first|blind to every rule-planner version, without the debatable requests and without requests on an approximation module",it3,E F G H,16,26,32,0.615,0.96,134,162,0.786,0.866
+"first|blind to every rule-planner version, without the debatable requests and without requests on an approximation module",it4,E F G H,16,26,32,0.615,0.96,135,162,0.79,0.878
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",base,G H,8,10,14,0.4,0.952,49,70,0.554,0.814
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",it1,G H,8,9,14,0.4,0.857,54,70,0.702,0.842
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",it2,G H,8,12,14,0.75,1.0,60,70,0.829,0.885
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",it3,G H,8,13,14,0.818,1.0,60,70,0.829,0.885
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",it4,G H,8,13,14,0.818,1.0,61,70,0.829,0.93
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",llmv0,G H,8,14,14,1.0,1.0,69,70,0.956,1.0
+"first|blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module",llmv1,G H,8,14,14,1.0,1.0,70,70,1.0,1.0

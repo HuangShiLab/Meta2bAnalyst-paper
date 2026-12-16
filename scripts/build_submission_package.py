@@ -59,9 +59,12 @@ def source_data() -> None:
     write_csv("Fig1c_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
     write_csv("Fig1a_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
               [["version", v, "frozen at", tl["frozen_at"][v], ""] for v in tl["versions"]] +
-              [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]] for v, e in tl["versions"].items()] +
-              [["version", v, "hash first recorded in the paper repository", e["hash_first_recorded_in_paper"]["time"], e["hash_first_recorded_in_paper"]["commit"]] for v, e in tl["versions"].items()] +
-              [["version", v, "software commit", e["software_commit_time"], e["software_commit"]] for v, e in tl["versions"].items()] +
+              [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]]
+         for v, e in tl["versions"].items() if e.get("content_first_in_software")] +
+              [["version", v, "hash first recorded in the paper repository", e["hash_first_recorded_in_paper"]["time"], e["hash_first_recorded_in_paper"]["commit"]]
+         for v, e in tl["versions"].items() if e.get("hash_first_recorded_in_paper")] +
+              [["version", v, "software commit", e.get("software_commit_time"), e.get("software_commit")]
+         for v, e in tl["versions"].items() if e.get("software_commit")] +
               [["set", s, k.replace("_", " "), e["time"], e["commit"]] for s in sets for k, e in tl["sets"][s].items()] +
               [["set", s, "a run of any version first committed", e["time"], e["commit"]] for s, e in tl["first_run_of_any_version"].items()])
     write_csv("Fig1b_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],

@@ -691,7 +691,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T03:52:33Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T03:58:14Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3295,7 +3295,7 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-16 11:34:43 | 11:46:54 | 12.2 | 344,976 (304,000) / 16,276 | 10 | other | 405 |
 | 12-16 11:34:43 | 11:47:20 | 12.6 | 460,362 (407,872) / 31,310 | 10 | other | 405 |
 | 12-16 11:35:02 | 11:49:12 | 14.2 | 297,704 (227,072) / 31,159 | 6 | reference labelling | 430 |
-| 12-16 11:35:02 | running | 0.0 | 0 (0) / 0 | None | reference labelling | 430 |
+| 12-16 11:35:02 | 11:52:25 | 17.4 | 594,751 (518,336) / 45,651 | 9 | reference labelling | 430 |
 
 ## Table S48. Platform comparison (architectural)
 
