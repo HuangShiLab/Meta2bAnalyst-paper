@@ -108,6 +108,12 @@ def main() -> None:
     ticks = [t_ for t_ in ticks if t_ <= max(on_main) + timedelta(minutes=20)]
     if later:
         ticks += [later[0].replace(minute=0, second=0), max(later).replace(minute=0, second=0)]
+    # 2-hour ticks overlap once the axis spans two days: keep >= 6 hours between ticks
+    ticks = sorted(set(ticks))
+    while len(ticks) > 2 and min((b - a).total_seconds() for a, b in zip(ticks, ticks[1:])) < 6 * 3600:
+        thinner = ticks[::2]
+        keep = thinner if thinner[-1] == ticks[-1] else thinner[:-1] + [ticks[-1]]   # keep the last (later-day) tick
+        ticks = keep
     ax.set_xticks(ticks)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b %H:%M" if later else "%H:%M"))
     ax.set_xlabel("Local time (UTC+8); events before the first day sit at the left edge with their date", labelpad=2)

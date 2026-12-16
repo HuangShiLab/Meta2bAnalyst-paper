@@ -25,18 +25,20 @@ from v5_common import BLUE, GRAY, GREEN, INK, MM, PB, RED, W_DOUBLE, load, panel
 
 FS = 7
 LM = ("llmv0", "llmv1")
-NAME = {"llmv0": "prompt v0", "llmv1": "prompt v1", "base": "Rule planner,\nbaseline", "it4": "Rule planner,\niteration 4",
-        "llmv0s": "Language model,\nprompt v0", "llmv1s": "Language model,\nprompt v1"}
+NAME = {"llmv0": "prompt v0", "llmv1": "prompt v1", "base": "Rule planner\nbaseline", "it4": "Rule planner\niteration 4",
+        "llmv0s": "Language\nmodel, v0", "llmv1s": "Language\nmodel, v1"}
 
 
-def dumbbell(ax, x, before, after, n, colour, marker, off=0.0, label=True, size=4.6):
-    """One version against another on one count: open marker before, filled after."""
+def dumbbell(ax, x, before, after, n, colour, marker, off=0.0, label=True, size=4.6, ldx=0.0):
+    """One version against another on one count: open marker before, filled after. `ldx`
+    nudges the value labels sideways so the two endpoints' labels cannot overprint."""
     ax.plot([x + off, x + off], [100 * before / n, 100 * after / n], color=colour, linewidth=0.9, zorder=2)
     ax.plot([x + off], [100 * before / n], marker=marker, markersize=size, markerfacecolor="white", markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
     ax.plot([x + off], [100 * after / n], marker=marker, markersize=size, markerfacecolor=colour, markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
     if label:
-        ax.text(x + off, 100 * after / n + 3.0, f"{after}/{n}", ha="center", va="bottom", fontsize=FS, color=colour)
-        ax.text(x + off, 100 * before / n - 3.0, f"{before}/{n}", ha="center", va="top", fontsize=FS, color=colour)
+        ha = "center" if not ldx else ("right" if ldx < 0 else "left")
+        ax.text(x + off + ldx, 100 * after / n + 3.0, f"{after}/{n}", ha=ha, va="bottom", fontsize=FS, color=colour)
+        ax.text(x + off + ldx, 100 * before / n - 3.0, f"{before}/{n}", ha=ha, va="top", fontsize=FS, color=colour)
 
 
 def main() -> None:
@@ -62,7 +64,8 @@ def main() -> None:
                 c = cells[f"{src}|{v}"]
                 r = {"exact": c["exact"], "n_plan": c["n_plan"], "refusals": c["refusals"], "n_refusal": c["n_refusal"]}
             for kind, colour, marker in (("refusals", BLUE, "s"), ("exact", GREEN, "o")):
-                dumbbell(ax, x, 0, r[kind], r["n_refusal" if kind == "refusals" else "n_plan"], colour, marker, off, label=(j == 0 and kind == "exact") or (j == 0 and kind == "refusals"))
+                dumbbell(ax, x, 0, r[kind], r["n_refusal" if kind == "refusals" else "n_plan"], colour, marker, off,
+                         label=(j == 0 and kind == "exact") or (j == 0 and kind == "refusals"), ldx=-0.15 if kind == "exact" else 0.15)
     ax.set_xlim(-0.6, 1.6)
     ax.set_xticks([0, 1])
     ax.set_xticklabels([f"Prompt v0\n({len(rep.get(f'{src}|llmv0', {}).get('runs', [])) or 1} runs)", f"Prompt v1\n({len(rep.get(f'{src}|llmv1', {}).get('runs', [])) or 1} runs)"], fontsize=FS)
@@ -74,7 +77,7 @@ def main() -> None:
               loc="lower left", bbox_to_anchor=(0.0, 1.0), handlelength=1.0, handletextpad=0.3, borderaxespad=0.0, ncol=2, columnspacing=0.8)
     if len(rep.get(f"{src}|llmv1", {}).get("runs", [])) >= 2 and len(rep.get(f"{src}|llmv0", {}).get("runs", [])) >= 2:
         same = rep[f"{src}|llmv1"].get("requests_where_runs_differ")
-        ax.text(0.98, 0.04, f"prompt v1: runs differ on {same} of {rep[f'{src}|llmv1']['n_requests']} requests", transform=ax.transAxes, ha="right", va="bottom", fontsize=FS, color=GRAY, style="italic")
+        ax.text(0.02, 0.995, f"prompt v1: runs differ on {same} of {rep[f'{src}|llmv1']['n_requests']} requests", transform=ax.transAxes, ha="left", va="top", fontsize=FS, color=GRAY, style="italic")
 
     # ── b: on the sets blind to both prompts ───────────────────────
     ax = fig.add_subplot(gs[0, 1])
@@ -94,7 +97,7 @@ def main() -> None:
             ax.text(i + off, -lost - 0.7, f"−{lost}" if lost else "0", ha="center", va="top", fontsize=FS, color=colour)
     ax.axhline(0, color=INK, linewidth=0.6)
     ymax = max(12, int(ax.get_ylim()[1]) + 4)
-    ax.set_ylim(-8, ymax)
+    ax.set_ylim(-8, ymax + 9)                     # headroom: the top tick sat under the panel letter
     if groups:
         d = t["preregistered"]["first"].get(f"{'+'.join(both)}|llmv0>llmv1")
         ax.text(0.98, 0.96, ("reading fixed before the run: " + d["reading"]) if d else "", transform=ax.transAxes, ha="right", va="top", fontsize=FS, color=INK if d and d["reading"] == "transferred without loss" else GRAY)
@@ -112,14 +115,17 @@ def main() -> None:
     if common:
         versions = [v for v in ("base", "it4", "llmv0", "llmv1") if v in common["versions"]]
         xs = list(range(len(versions)))
+        pct = {kind: {v: 100 * common["versions"][v][kind]["k"] / common["versions"][v][kind]["n"] for v in versions} for kind in ("plan", "refusal")}
         for kind, colour, marker in (("plan", GREEN, "o"), ("refusal", BLUE, "s")):
             for x, v in zip(xs, versions):
                 r = common["versions"][v][kind]
                 lo, hi = r["cluster_bootstrap95"]
                 ax.plot([x, x], [100 * lo, 100 * hi], color=colour, linewidth=0.9, solid_capstyle="butt", zorder=2)
                 ax.plot([x], [100 * r["k"] / r["n"]], marker=marker, markersize=5, markerfacecolor=colour, markeredgecolor=colour, linestyle="none", zorder=3)
-                ax.annotate(f"{r['k']}/{r['n']}", (x, 100 * r["k"] / r["n"]), xytext=(0, 3.0 if kind == "plan" else -3.0), textcoords="offset points", ha="center",
-                            va="bottom" if kind == "plan" else "top", fontsize=FS, color=colour)
+                up = pct["refusal"][v] >= pct["plan"][v]
+                y_ = 100 * r["k"] / r["n"]
+                ax.text(x, y_ + (2.0 if (kind == "refusal") == up else -2.0), f"{r['k']}/{r['n']}", ha="center",
+                        va="bottom" if (kind == "refusal") == up else "top", fontsize=FS, color=colour)
             ax.plot(xs, [100 * common["versions"][v][kind]["k"] / common["versions"][v][kind]["n"] for v in versions], color=colour, linewidth=0.8, zorder=1)
         p = t["paired"].get(f"first|blind to every rule-planner version and to every prompt|llmv0>llmv1")
         if p:
@@ -130,7 +136,7 @@ def main() -> None:
         ax.set_ylim(0, 140)
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.set_xticks(xs)
-        ax.set_xticklabels([NAME[v] if v in ("base", "it4") else NAME[v + "s"] for v in versions], fontsize=FS)
+        ax.set_xticklabels([NAME[v] if v in ("base", "it4") else NAME[v + "s"] for v in versions], fontsize=FS, linespacing=1.2)
         ax.set_title(f"Sets {', '.join(common['sets'])} ({common['versions'][versions[0]]['n_papers']} papers); bars: cluster bootstrap over papers, 95%", fontsize=FS, color=GRAY, loc="left", pad=4)
         ax.set_ylabel("% correct on sets blind\nto every version")
     else:
@@ -149,17 +155,20 @@ def main() -> None:
     for i, g in enumerate(groups):
         s, v = g.split("|")
         runs = rep[g]["runs"]
+        r0 = runs[0]
+        ref_up = 100 * r0["refusals"] / r0["n_refusal"] >= 100 * r0["exact"] / r0["n_plan"]
         for q, (kind, n_key, colour, marker) in enumerate((("refusals", "n_refusal", BLUE, "s"), ("exact", "n_plan", GREEN, "o"))):
             vals = [100 * r[kind] / r[n_key] for r in runs]
             ax.plot([i + q * w] * len(vals), vals, color=colour, linewidth=1.4, solid_capstyle="round", zorder=2, alpha=0.7)
             for j, val in enumerate(vals):
                 ax.plot([i + q * w], [val], marker=marker, markersize=4.2, markerfacecolor=colour if j == 0 else "white", markeredgecolor=colour, linestyle="none", zorder=3)
-            ax.annotate(f"{runs[0][kind]}/{runs[0][n_key]}", (i + q * w, vals[0]), xytext=(0, 3.0 if q == 1 else -3.0), textcoords="offset points", ha="center",
-                        va="bottom" if q == 1 else "top", fontsize=FS, color=colour)
+            above = (q == 0) == ref_up            # the higher series is labelled above, the lower below
+            ax.annotate(f"{r0[kind]}/{r0[n_key]}", (i + q * w, vals[0]), xytext=(0, 4.5 if above else -4.5), textcoords="offset points", ha="center",
+                        va="bottom" if above else "top", fontsize=FS - 1, color=colour)
     ax.set_xlim(-0.6, len(groups) - 0.4)
     ax.set_ylim(25, 110)
     ax.set_xticks(range(len(groups)))
-    ax.set_xticklabels([f"Set {g.split('|')[0]}\n{NAME[g.split('|')[1]]}" for g in groups], fontsize=FS)
+    ax.set_xticklabels([f"{g.split('|')[0]} \u00b7 {g.split('|')[1][-2:]}" for g in groups], fontsize=FS, rotation=35, ha="right", rotation_mode="anchor")
     ax.set_yticks([25, 50, 75, 100])
     ax.set_ylabel("% correct, by run")
     ax.legend(handles=[Line2D([], [], marker="s", color=BLUE, linestyle="none", markersize=4.2, label="refusals correct"),

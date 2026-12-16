@@ -114,13 +114,6 @@
   "context": "in the same commits as their sets' items (Table ⟦1⟧). The readings below use strictly blind cells u"
  },
  {
-  "token": "30",
-  "class": "typed",
-  "context": "ten; it decided one paper (Methods). Six of the ⟦30⟧ cells had first been run in a container whose r",
-  "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
- },
- {
   "token": "56",
   "class": "typed",
   "context": "ner whose registry predated the frozen commits (⟦56⟧ modules against ); the correction rule was wri",
@@ -315,7 +308,7 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "s did far less, and less with each repair (Fig. ⟦2⟧b). Against the refusal failures that were open"
+  "context": "version the same iterations did far less (Fig. ⟦2⟧b). Against the refusal failures that were open"
  },
  {
   "token": "95%",
@@ -341,7 +334,7 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "y to unseen studies, but not to every one (Fig. ⟦2⟧d,e). Sets E and F are blind to every version, a"
+  "context": "y to unseen studies, but not to every one (Fig. ⟦2⟧d,e). On set E the shipped planner against the b"
  },
  {
   "token": "2",
@@ -419,14 +412,14 @@
  {
   "token": "5",
   "class": "typed",
-  "context": "t planned of supported requests exactly and ⟦5⟧ more with extra modules; it refused five and pl",
+  "context": "t planned of supported requests exactly and ⟦5⟧ more with extra modules; it refused five, plann",
   "accounted": true,
   "reason": "set counts in the failure-class sentences of Results (recorded rows)"
  },
  {
   "token": "55",
   "class": "typed",
-  "context": "nd planned two without the reference module; of ⟦55⟧ requests to refuse it planned another analysis",
+  "context": "he reference module and one with part of it; of ⟦55⟧ requests to refuse it planned another analysis",
   "accounted": true,
   "reason": "per-set refusal denominators in Results"
  },
@@ -574,7 +567,7 @@
  {
   "token": "5",
   "class": "typed",
-  "context": "for v0: the repair raised refusal accuracy by ⟦5⟧ requests on its own set and lost nothing; three",
+  "context": "for v0: the repair raised refusal accuracy by ⟦5⟧ requests on its own set with its exact count un",
   "accounted": true,
   "reason": "set counts in the failure-class sentences of Results (recorded rows)"
  },
@@ -599,16 +592,26 @@
   "context": "024) and set H ( requests, four papers of 2024–⟦2026⟧) were committed and their readings registered b"
  },
  {
+  "token": "1",
+  "class": "display-item label",
+  "context": "f both planners. **R1, the rule planner (Table ⟦1⟧; pooled basis Fig. 3c).** Iteration 4 against t"
+ },
+ {
   "token": "3",
   "class": "display-item label",
-  "context": "of both planners. **R1, the rule planner (Fig. ⟦3⟧a,b).** Iteration 4 against the baseline transfe"
+  "context": "1, the rule planner (Table 1; pooled basis Fig. ⟦3⟧c).** Iteration 4 against the baseline transferr"
  },
  {
   "token": "4",
   "class": "typed",
-  "context": "**R1, the rule planner (Fig. 3a,b).** Iteration ⟦4⟧ against the baseline transferred without loss o",
+  "context": "er (Table 1; pooled basis Fig. 3c).** Iteration ⟦4⟧ against the baseline transferred without loss o",
   "accounted": true,
   "reason": "iteration count; four papers of the plan audits"
+ },
+ {
+  "token": "3",
+  "class": "display-item label",
+  "context": "e ( points, ). **R2, the prompt repair (Fig. ⟦3⟧a,b).** Prompt v1 against v0, same model, transf"
  },
  {
   "token": "3",
@@ -693,7 +696,7 @@
  {
   "token": "5.4",
   "class": "name or identifier",
-  "context": "ce answers. The model version changed once (GLM-⟦5.4⟧ until DATE , GLM-5.3 from DATE , after the ac"
+  "context": "r sessions. The model version changed once (GLM-⟦5.4⟧ until DATE , GLM-5.3 from DATE , after the ac"
  },
  {
   "token": "5.3",
@@ -759,7 +762,7 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "reed on of decisions (κ to by set; Fig. ⟦4⟧c) and on with their module sets; against the"
+  "context": "of decisions (Cohen's κ to by set; Fig. ⟦4⟧c) and on with their module sets. Both changed"
  },
  {
   "token": "18",
@@ -849,6 +852,13 @@
   "context": "red every frozen run under the new labels (Fig. ⟦4⟧d and Supplementary Information). On the four se"
  },
  {
+  "token": "7",
+  "class": "typed",
+  "context": "rst labels; the second-label counts exclude the ⟦7⟧ unresolved requests. Without the supported re",
+  "accounted": true,
+  "reason": "unrelated-module plans of the language-model planner on set F"
+ },
+ {
   "token": "4",
   "class": "display-item label",
   "context": "labelling session flagged debatable, of (Fig. ⟦4⟧b), every exact plan of the rule planner on set"
@@ -923,6 +933,27 @@
   "context": "or distance or in part, and are not planned; ⟦11⟧ plan steps correspond to no analysis. Of the",
   "accounted": true,
   "reason": "native-utility modules; also native-utility class count"
+ },
+ {
+  "token": "80",
+  "class": "typed",
+  "context": "nned with the paper's parameters (the remaining ⟦80⟧: 70 precede any table, 10 sit on tables the mod",
+  "accounted": true,
+  "reason": "analyses not on a table the modules could carry out: 161 audited − 81 on-table carriable (paper_numbers coverage); 70 of them precede any table, 10 sit on other table kinds"
+ },
+ {
+  "token": "70",
+  "class": "typed",
+  "context": "with the paper's parameters (the remaining 80: ⟦70⟧ precede any table, 10 sit on tables the modules",
+  "accounted": true,
+  "reason": "set E items"
+ },
+ {
+  "token": "10",
+  "class": "typed",
+  "context": "meters (the remaining 80: 70 precede any table, ⟦10⟧ sit on tables the modules cannot carry). Three",
+  "accounted": true,
+  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules"
  },
  {
   "token": "5",
@@ -1007,7 +1038,7 @@
  {
   "token": "5.4",
   "class": "name or identifier",
-  "context": "hese, exact plans and refusals from the GLM-⟦5.4⟧ sessions on sets A to F, the rest from GLM-5.3"
+  "context": "d of against — and of them from the GLM-⟦5.4⟧ sessions on sets A to F, the rest from GLM-5.3"
  },
  {
   "token": "5.3",
@@ -1634,27 +1665,6 @@
   "reason": "playbook replay tests (results/test_suites.json)"
  },
  {
-  "token": "60",
-  "class": "typed",
-  "context": "a clarification. The browser-level suite passed ⟦60⟧ of 61 tests; the one failure is the full paper-",
-  "accounted": true,
-  "reason": "browser-level suite passed count"
- },
- {
-  "token": "61",
-  "class": "typed",
-  "context": "ification. The browser-level suite passed 60 of ⟦61⟧ tests; the one failure is the full paper-to-pla",
-  "accounted": true,
-  "reason": "browser-level suite total"
- },
- {
-  "token": "429",
-  "class": "typed",
-  "context": "ll paper-to-plan flow, which stopped on an HTTP ⟦429⟧ response. ## Null calibration Null simulati",
-  "accounted": true,
-  "reason": "HTTP status that stopped the browser-level paper-to-plan test (e2e_summary.json)"
- },
- {
   "token": "200",
   "class": "typed",
   "context": "eal service functions: differential prevalence (⟦200⟧ replicates of 30 features); metabolite class en",
@@ -1745,7 +1755,7 @@
  {
   "token": "13",
   "class": "typed",
-  "context": "and the instrument.** a, Timeline (local time, ⟦13⟧– DATE ) derived from the commit histories of bo",
+  "context": "and the instrument.** a, Timeline (local time, ⟦13⟧– DATE ; earlier events pinned at the left edge",
   "accounted": true,
   "reason": "prediabetes plan steps"
  },
@@ -1809,6 +1819,13 @@
   "token": "5",
   "class": "display-item label",
   "context": "e debatable requests. {width=6.5in} **Figure ⟦5⟧. Executed is not reconstructed.** a, Coverage o"
+ },
+ {
+  "token": "168",
+  "class": "typed",
+  "context": "uced the hit; the Earth Microbiome Project row (⟦168⟧ probes) has none. e, Probes whose column has a",
+  "accounted": true,
+  "reason": "no-counterpart probes whose source schema is the Earth Microbiome Project release (paper_numbers probes.emp_n); the row has no false hit"
  },
  {
   "token": "6.5",

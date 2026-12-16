@@ -100,8 +100,6 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 
 ## Table S2. Development benchmark: the 50 requests with reference sets and session contexts
 
-## Table S2. Planning-accuracy benchmark items (n = 50)
-
 | ID | Lang | Tier | Query | Reference modules / expected | Session |
 |------|------|------|------|------|-----------------------------------|
 | L01 | zh | low | 对菌群做alpha多样性分析 | microbiome_alpha | files=['microbiome_abundance.tsv', 'sample_metadata.tsv']; available_data=microbiome_only |
@@ -157,8 +155,6 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 
 ## Table S3. Development benchmark: per-item outcome of the planner configurations
 
-## Table S3. Per-item outcomes by configuration
-
 | Item | rule | diff | production | diff | llm-only | diff |
 |------|------|------|------|------|------|------|
 | L01 | = |  | = |  | = |  |
@@ -213,7 +209,6 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 | R03 | refusal ✓ |  | refusal ✓ |  | refusal ✓ |  |
 
 ## Table S4. Development benchmark: aggregates of every configuration, with Wilson 95% intervals
-
 
 | Mode | n | exact | exact 95% CI | macro P | macro R | macro F1 | micro P | micro R | micro F1 | refusals |
 |------|------|------|------|------|------|------|------|------|------|------|
@@ -691,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T17:23:46Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T18:05:26Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3019,8 +3014,6 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 
 ## Table S39. Null-calibration simulations
 
-## Table S39. Null-calibration simulations
-
 | Module | Design | Result | Uniformity |
 |------------|-----------------------------|---------|------|
 | differential_prevalence | 200 null replicates x 30 features (20+20 samples, equal prevalence) | type-I 0.0492, any-sig 0.095 | KS D=0.1036 p=0.0 |
@@ -3030,8 +3023,6 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
 ## Table S40. Adversarial entity-resolution evaluation within a study
-
-## Table S40. Adversarial entity-resolution evaluation
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
 |------|------|------|------|------|
@@ -3045,8 +3036,6 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 
 ## Table S41. Module registry: category by implementation class
 
-## Table S41. Module registry: category × implementation class
-
 | Category | R bridge | Python | Native | Approximation | total |
 |------|------|------|------|------|------|
 | preprocessing | 2 | 3 | 1 | 0 | 6 |
@@ -3057,8 +3046,6 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | total | 8 | 45 | 11 | 2 | 66 |
 
 ## Table S42. Measured language-model usage by scenario (platform log)
-
-## Table S42. Measured LLM usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
 |------|------|------|------|------|------|
@@ -3071,8 +3058,6 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 
 ## Table S43. Planted-chain mediation: ground truth versus recovery
 
-## Table S43. Planted-chain mediation: ground truth vs recovery
-
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
 |------|------|------|------|
 | a | 1.2 | 1.4607 | — |
@@ -3082,8 +3067,6 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 ## Table S44. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
 
 The first report of the four replays, made before the recorded replay of the same plans (33); where the two differ the recorded replay is the evidence the text uses.
-
-## Table S44. Four-paper and playbook outcomes
 
 | Paper | Executed | Failed | Cascade-skipped | Cause |
 |------|------|------|------|------------------------|
@@ -3308,6 +3291,9 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 00:41:03 | 00:50:36 | 9.5 | 977,641 (828,416) / 39,954 | 16 | review | 193 |
 | 12-17 00:41:04 | 01:02:23 | 21.3 | 6,958,569 (6,750,016) / 77,826 | 53 | review | 185 |
 | 12-17 00:41:04 | 00:50:31 | 9.4 | 3,739,564 (3,560,832) / 56,516 | 52 | review | 184 |
+| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 298 |
+| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 347 |
+| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 340 |
 
 ## Table S48. Platform comparison (architectural)
 

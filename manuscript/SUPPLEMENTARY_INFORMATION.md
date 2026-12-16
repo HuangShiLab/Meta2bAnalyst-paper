@@ -30,13 +30,13 @@ Yufeng Zhang, Shi Huang
 
 **SM12. Planner–registry parity probes.** `backend/tests/fixtures/planner_parity_probes.json` (software commit 5d5039b), run by `scripts/planner_parity.py`; results `results/planner_registry_parity_{prefix,postfix,post2,post3,post4}.json`.
 
-**SM13. Null-calibration simulations.** Designs and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S39.
+**SM13. Null-calibration simulations.** Designs and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S39; the mediation module's planted-chain recovery, Supplementary Figure 1.
 
 **SM14. Adversarial entity-resolution evaluation within a study.** `scripts/entity_resolution_eval.py`: for each collection's design column, perturbations of seven kinds are resolved in group mode; near-duplicate decoy columns are planted (Table S40).
 
 **SM15. Session ledger.** `scripts/session_ledger.py` reads the agent runtime's session records and lists every session of this study with its first message, times, duration and token counts (Table S47). `scripts/heldout_session_briefs.py` renders the briefs of the authoring, planning and labelling sessions of a set.
 
-**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py` to `make_fig4_plans_entities_v5.py` generate the main figures; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py`, `make_fig2_transfer_v5.py`, `make_fig3_lm_prompt_v5.py`, `make_fig4_relabel_v5.py` and `make_fig5_plans_entities_v5.py` generate the five main figures; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
 
 ## Supplementary Tables
 

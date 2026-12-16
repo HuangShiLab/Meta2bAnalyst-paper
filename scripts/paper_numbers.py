@@ -182,10 +182,10 @@ def main() -> None:
         N["ef_reg"] = {"fixed_in": efreg["fixed_in"], "n_papers": efreg["n_papers"],
                        "reading": efreg["reading"],
                        "exact": est["plan"]["k"], "n_plan": est["plan"]["n"],
-                       "exact_wilson": [round(100 * x) for x in est["plan"]["wilson"]],
+                       "exact_wilson": wilson_ci(est["plan"]["k"], est["plan"]["n"]),
                        "exact_ci": [round(100 * x) for x in est["plan"]["percentile_bootstrap95_over_papers"]],
                        "refusals": est["refusal"]["k"], "n_refusal": est["refusal"]["n"],
-                       "refusal_wilson": [round(100 * x) for x in est["refusal"]["wilson"]],
+                       "refusal_wilson": wilson_ci(est["refusal"]["k"], est["refusal"]["n"]),
                        "refusal_ci": [round(100 * x) for x in est["refusal"]["percentile_bootstrap95_over_papers"]]}
         efv2 = t.get("preregistered", {}).get("v2", {}).get("E+F|base>it4")
         if efv2:
@@ -367,7 +367,7 @@ def main() -> None:
     N["timeline"] = {"frozen": {v: hm(x) for v, x in tl["frozen_at"].items()},
                      "frozen_date": {v: x[:10] for v, x in tl["frozen_at"].items()},
                      "software_commit": {v: hm(tl["versions"][v].get("software_commit_time")) for v in RULE if v in tl["versions"]},
-                     "software_lag_min": {v: tl["versions"][v].get("minutes_from_freeze_to_software_commit") for v in RULE if v in tl["versions"]},
+                     "software_lag_hours": {v: tl["versions"][v].get("hours_from_freeze_to_software_commit") for v in RULE if v in tl["versions"]},
                      "evidenced_in": {v: tl["versions"][v]["frozen_evidence"]["repository"] for v in tl["versions"]},
                      "sets": {s: {k: hm(x["time"]) for k, x in r.items()} for s, r in tl["sets"].items()},
                      "first_run": {s: hm(x["time"]) for s, x in tl["first_run_of_any_version"].items()},

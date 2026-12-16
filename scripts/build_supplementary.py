@@ -76,7 +76,9 @@ def main() -> int:
     legacy_md = (R / "supplementary_tables.md").read_text()          # the exporter's output (it is overwritten below)
     blocks = {}
     for m in re.finditer(r"^## Table S(\d+)\..*?(?=^## Table S|\Z)", legacy_md, flags=re.M | re.S):
-        blocks[int(m.group(1))] = re.sub(r"Table S(\d+)", lambda q: f"Table S§L{LEGACY[int(q.group(1))]}§", m.group(0).strip())
+        block = re.sub(r"Table S(\d+)", lambda q: f"Table S§L{LEGACY[int(q.group(1))]}§", m.group(0).strip())
+        block = re.sub(r"^## Table S§L[a-z_]+§[^\n]*\n+", "", block)   # Book.add supplies its own heading
+        blocks[int(m.group(1))] = block
     assert len(blocks) >= 9, sorted(blocks)
     t = load(PB / "transfer_analysis.json")
     tl = load(PB / "blinding_timeline.json")
@@ -106,7 +108,7 @@ def main() -> int:
     B.add("dev_items", "Development benchmark: the 50 requests with reference sets and session contexts", [blocks[1], ""], "Development benchmark: the 50 requests with reference sets and session contexts.")
     B.add("dev_outcomes", "Development benchmark: per-item outcome of the planner configurations", [blocks[2], ""], "Development benchmark: per-item outcome of the planner configurations.")
     B.add("dev_aggregates", "Development benchmark: aggregates of every configuration, with Wilson 95% intervals",
-          [*blocks[3].splitlines()[1:], "",
+          [*blocks[3].splitlines(), "",
            "The language-model planner with the session context is added below the table as first measured (prompt v0, one run).", "",
            "| Configuration | Requests planned exactly (of 46) | Requests correctly refused (of 4) |", "|---|---|---|",
            f"| Rule planner, tuned on these requests | {rule_c[0]} | {rule_c[1]} |",
@@ -223,7 +225,7 @@ def main() -> int:
         if e["kind"] == "rule planner":
             a, b = e["content_first_in_software"], e["hash_first_recorded_in_paper"]
             body.append(f"| {NAME[v]} | rule planner | {e['planner_sha256_prefix']} | {e['frozen_at'][v] if False else tl['frozen_at'][v]} | {e['frozen_evidence']['repository']} ({e['frozen_evidence']['commit']}) | "
-                        f"{b['time']} ({b['commit']}) | {a['time']} ({a['commit']}) | {e['software_commit']} {e['software_commit_time']} | {e['minutes_from_freeze_to_software_commit']} | {'yes' if e['registry_same_as_shipped'] else 'no'} |")
+                        f"{b['time']} ({b['commit']}) | {a['time']} ({a['commit']}) | {e['software_commit']} {e['software_commit_time']} | {e['hours_from_freeze_to_software_commit']} | {'yes' if e['registry_same_as_shipped'] else 'no'} |")
         else:
             body.append(f"| {NAME[v]} | language-model prompt | {e['planner_sha256_prefix']} | {tl['frozen_at'][v]} | paper repository ({e['frozen_evidence']['commit']}) | – | – | – | – | – |")
     body += ["", "| Set | Authoring brief committed | Items committed | Pre-registration committed | A run of any version first committed |", "|---|---|---|---|---|"]
@@ -591,13 +593,13 @@ Yufeng Zhang, Shi Huang
 
 **SM12. Planner–registry parity probes.** `backend/tests/fixtures/planner_parity_probes.json` (software commit 5d5039b), run by `scripts/planner_parity.py`; results `results/planner_registry_parity_{{prefix,postfix,post2,post3,post4}}.json`.
 
-**SM13. Null-calibration simulations.** Designs and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S{S['null_calibration']}.
+**SM13. Null-calibration simulations.** Designs and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S{S['null_calibration']}; the mediation module's planted-chain recovery, Supplementary Figure 1.
 
 **SM14. Adversarial entity-resolution evaluation within a study.** `scripts/entity_resolution_eval.py`: for each collection's design column, perturbations of seven kinds are resolved in group mode; near-duplicate decoy columns are planted (Table S{S['adversarial_entity']}).
 
 **SM15. Session ledger.** `scripts/session_ledger.py` reads the agent runtime's session records and lists every session of this study with its first message, times, duration and token counts (Table S{S['ledger']}). `scripts/heldout_session_briefs.py` renders the briefs of the authoring, planning and labelling sessions of a set.
 
-**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py` to `make_fig4_plans_entities_v5.py` generate the main figures; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py`, `make_fig2_transfer_v5.py`, `make_fig3_lm_prompt_v5.py`, `make_fig4_relabel_v5.py` and `make_fig5_plans_entities_v5.py` generate the five main figures; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
 
 ## Supplementary Tables
 

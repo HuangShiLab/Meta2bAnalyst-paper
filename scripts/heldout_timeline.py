@@ -139,7 +139,7 @@ def version_evidence() -> dict:
                  "content_first_in_software": earliest, "hash_first_recorded_in_paper": hash_in_paper,
                  "frozen_evidence": ({"repository": "software", **earliest} if earliest["time"] <= (hash_in_paper or {"time": "9999"})["time"]
                                      else {"repository": "paper (hash in a commit message)", **hash_in_paper}),
-                 "minutes_from_freeze_to_software_commit": round((_minutes(software_time) - _minutes(min(earliest["time"], hash_in_paper["time"]))) / 60, 1),
+                 "hours_from_freeze_to_software_commit": round((_minutes(software_time) - _minutes(min(earliest["time"], hash_in_paper["time"]))) / 60, 1),
                  "registry_same_as_shipped": reg == shipped_blob}
     for v, (sha, path) in LM_PROMPTS.items():
         rec = [c for c in log(ROOT, "--diff-filter=A", "--", f"results/planner_benchmark/{path}")]
@@ -177,12 +177,22 @@ def push_record(commits: dict[str, str]) -> dict:
     """Earliest GitHub push (independent of the committer's clock) that contains each commit."""
     out = {"fetched": subprocess.run(["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True, text=True).stdout.strip(), "events": []}
     try:
-        raw = subprocess.run(["gh", "api", f"repos/HuangShiLab/{ROOT.name}/events?per_page=100"], capture_output=True, text=True, check=True).stdout
+        raw = subprocess.run(["gh", "api", f"repos/HuangShiLab/{ROOT.name}/events?per_page=100", "--paginate"],
+                             capture_output=True, text=True, check=True).stdout
     except subprocess.CalledProcessError:
         out["note"] = "GitHub events could not be fetched"
         return out
-    events = [(e["created_at"], e["payload"]["head"]) for e in json.loads(raw) if e.get("type") == "PushEvent"]
+    docs, dec, rest = [], json.JSONDecoder(), raw.strip()      # --paginate concatenates the JSON pages
+    while rest:
+        obj, used = dec.raw_decode(rest)
+        docs.append(obj)
+        rest = rest[used:].lstrip()
+    events = [(e["created_at"], e["payload"]["head"]) for d in docs for e in d if e.get("type") == "PushEvent"]
     out["events"] = [{"created_at": a, "head": b[:7]} for a, b in events]
+    last = max((a for a, _ in events), default=None)
+    if last:
+        out["note"] = (f"push events are retained by GitHub only up to {last}; a commit pushed after that date is "
+                       "corroborated by presence on the remote branch at fetch time, not by a retained event")
     for name, c in commits.items():
         first = None
         for created, head in sorted(events):
@@ -197,7 +207,7 @@ def push_record(commits: dict[str, str]) -> dict:
                 cmp = subprocess.run(["gh", "api", f"repos/HuangShiLab/{ROOT.name}/compare/{c}...main"],
                                      capture_output=True, text=True, check=True).stdout
                 if json.loads(cmp).get("status") in ("ahead", "identical"):
-                    first = "on the remote branch when fetched (no earlier push event retained)"
+                    first = "on the remote branch when fetched (no push event retained for it)"
             except subprocess.CalledProcessError:
                 pass
         out[name] = {"commit": c[:7], "earliest_push_containing_it": first}
@@ -250,7 +260,7 @@ def main() -> int:
           "A rule-planner version is *frozen* at the earliest time its exact `planner.py` content is evidenced: the first software commit holding that file content, "
           "or the first paper-repository commit whose message records its hash, whichever is earlier. A language-model prompt version is frozen at the first commit that holds the prompt file.", "",
           "## Planner versions", "",
-          "| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | minutes from freeze to software commit | registry = shipped |",
+          "| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = shipped |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for v in versions:
         e = ev[v]
@@ -258,7 +268,7 @@ def main() -> int:
             a, b = e["content_first_in_software"], e["hash_first_recorded_in_paper"]
             md.append(f"| {v} | rule planner | {e['planner_sha256_prefix']} | **{frozen[v]}** | {e['frozen_evidence']['repository']} ({e['frozen_evidence']['commit']}) | "
                       f"{b['time']} ({b['commit']}) | {a['time']} ({a['commit']}) | {e['software_commit']} {e['software_commit_time']} | "
-                      f"{e['minutes_from_freeze_to_software_commit']} | {'yes' if e['registry_same_as_shipped'] else 'no'} |")
+                      f"{e['hours_from_freeze_to_software_commit']} | {'yes' if e['registry_same_as_shipped'] else 'no'} |")
         else:
             md.append(f"| {v} | language-model prompt | {e['planner_sha256_prefix']} | **{frozen[v]}** | paper repository ({e['frozen_evidence']['commit']}) | – | – | – | – | – |")
     md += ["", "## Request sets", "",

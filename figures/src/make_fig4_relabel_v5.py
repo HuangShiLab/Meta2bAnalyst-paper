@@ -1,4 +1,4 @@
-"""Figure 3. Reference answers labelled again under one written rule.
+"""Figure 4. Reference answers labelled again under one written rule.
 
 a  Requests to plan and to refuse per set under the first labels and under the
    labels agreed by two independent sessions (version 2).
@@ -7,7 +7,7 @@ c  Agreement between the two sessions and against the first labels, by set.
 d  Every planner on the sets blind to it, under both label sets and without the
    debatable requests.
 
-Run from the figures/src directory:  python3 make_fig3_relabel_v5.py
+Run from the figures/src directory:  python3 make_fig4_relabel_v5.py
 """
 from __future__ import annotations
 
@@ -47,7 +47,10 @@ def main() -> None:
             if unf:
                 ax.bar(i + off, unf, bottom=d["plan"] + d["refusal"], width=w, color="white", edgecolor=RED, hatch="////", linewidth=0.5)
             if d["plan"] >= 10:
-                ax.text(i + off, d["plan"] / 2, str(d["plan"]), ha="center", va="center", fontsize=FS, color="white", fontweight="bold")
+                inside = off < 0
+                ax.text(i + off + (0 if inside else 0.02), d["plan"] / 2, str(d["plan"]),
+                        ha="center" if inside else "left", va="center", fontsize=FS - 1.6,
+                        color="white" if inside else GREEN, fontweight="bold", rotation=90 if not inside else 0)
     ax.set_xticks(range(len(sets)))
     ax.set_xticklabels([f"{x}\n({s['sets'][x]['n_items']})" for x in sets], fontsize=FS)
     ax.set_xlabel("Request set (requests)", labelpad=2)
@@ -55,7 +58,7 @@ def main() -> None:
     ax.set_ylabel("Requests")
     ax.set_ylim(0, max(s["sets"][x]["n_items"] for x in sets) * 1.12)
     ax.legend(handles=[Patch(facecolor=GREEN, label="to plan"), Patch(facecolor=GRAY, label="to refuse")], loc="lower left", bbox_to_anchor=(0.0, 1.0),
-              borderaxespad=0.0, ncol=2, columnspacing=0.8, handletextpad=0.3, title="solid: first labels; pale: labels agreed by both sessions; hatched: unresolved", title_fontsize=FS)
+              borderaxespad=0.0, ncol=2, columnspacing=0.8, handletextpad=0.3, title="solid: first labels; pale: agreed labels; hatched: unresolved", title_fontsize=FS - 0.5)
 
     # ── b: debatable flags by label type ────────────────────────────
     ax = fig.add_subplot(gs[0, 1])
@@ -66,7 +69,7 @@ def main() -> None:
         for off, k, n, colour in ((-w / 2 - 0.02, "plan_flagged", "plan_total", GREEN), (w / 2 + 0.02, "refusal_flagged", "refusal_total", GRAY)):
             share = 100 * d.get(k, 0) / max(1, d.get(n, 1))
             ax.bar(i + off, share, width=w, color=colour, alpha=0.9, linewidth=0)
-            ax.text(i + off, share + 2, f"{d.get(k, '–')}/{d.get(n, '–')}", ha="center", va="bottom", fontsize=FS - 0.6, color=INK)
+            ax.text(i + off, share + 2, f"{d.get(k, '–')}/{d.get(n, '–')}", ha="center", va="bottom", fontsize=FS - 1.8, color=INK)
     ax.set_xticks(range(len(sets)))
     ax.set_xticklabels([x for x in sets], fontsize=FS)
     ax.set_xlabel("Request set", labelpad=2)
@@ -74,7 +77,7 @@ def main() -> None:
     ax.set_ylim(0, 118)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("% flagged debatable")
-    ax.legend(handles=[Patch(facecolor=GREEN, label="to plan"), Patch(facecolor=GRAY, label="to refuse")], loc="lower left", bbox_to_anchor=(0.0, 1.0),
+    ax.legend(handles=[Patch(facecolor=GREEN, label="to plan"), Patch(facecolor=GRAY, label="to refuse")], loc="lower right", bbox_to_anchor=(1.0, 1.0),
               borderaxespad=0.0, ncol=2, columnspacing=0.8, handletextpad=0.3)
 
     # ── c: agreement by set ────────────────────────────────────────
@@ -91,8 +94,12 @@ def main() -> None:
             ax.bar(i + off, 100 * dec / n, width=w, color=colour, alpha=1.0 if key == "r1_r2" else 0.45, linewidth=0)
             ax.bar(i + off, 100 * full / n, width=w * 0.5, color="white", edgecolor=colour, linewidth=0.6, hatch="....")
     ax.set_xticks(range(len(sets)))
-    ax.set_xticklabels([f"{x}\n{s['sets'][x]['agreement']['kappa_decision_r1_r2']:.2f}\n{s['sets'][x]['agreement']['kappa_decision_r1_first']:.2f}" for x in sets], fontsize=FS)
-    ax.set_xlabel("Request set; κ: the two sessions (upper),\na session and the first labels (lower)", labelpad=2)
+    ax.set_xticklabels(list(sets), fontsize=FS)
+    for i, x in enumerate(sets):
+        a = s["sets"][x]["agreement"]
+        ax.text(i, -0.13, f"κ {a['kappa_decision_r1_r2']:.2f}\n{a['kappa_decision_r1_first']:.2f}", transform=ax.get_xaxis_transform(),
+                ha="center", va="top", fontsize=FS - 1.4, color=GRAY, linespacing=1.25)
+    ax.set_xlabel("Request set; κ: the two sessions (upper),\na session and the first labels (lower)", labelpad=16)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_ylim(30, 108)
     ax.set_yticks([40, 60, 80, 100])
@@ -134,8 +141,11 @@ def main() -> None:
     ax.set_ylim(-1.0, len(ROWS))
     ax.set_yticks([len(ROWS) - 1 - r + 0.5 for r in range(len(ROWS))])
     ax.set_xticks([x for x, _ in ticks])
-    ax.set_xticklabels([l for _, l in ticks], fontsize=FS)
+    short = {"Baseline": "Baseline", "Iteration 1": "Iteration\n1", "Iteration 2": "Iteration\n2", "Iteration 3": "Iteration\n3",
+             "Iteration 4": "Iteration\n4", "Language model, v0": "Language\nmodel, v0", "Language model, v1": "Language\nmodel, v1"}
+    ax.set_xticklabels([short.get(l, l) for _, l in ticks], fontsize=FS, linespacing=1.15)
     ax.xaxis.tick_top()
+    ax.tick_params(axis="x", pad=4)
     ax.set_yticks([len(ROWS) - 1 - r + 0.5 for r in range(len(ROWS))])
     ax.set_yticklabels([v[2] for v in ROWS], fontsize=FS)
     ax.tick_params(length=0)

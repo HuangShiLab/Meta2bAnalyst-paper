@@ -58,8 +58,8 @@ def main() -> None:
            "‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use "
            "cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. "
            "Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in "
-           "Supplementary Table {{T:cells}}; the same cells under the second labels are in Supplementary Table {{T:cells_labels}}; the status of every cell "
-           "with its times is derived in Supplementary Table {{T:timeline}}."]
+           "Table S{{T:cells}}; the same cells under the second labels are in Table S{{T:cells_labels}}; the status of every cell "
+           "with its times is derived in Table S{{T:timeline}}."]
     (RES / "table1_heldout.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

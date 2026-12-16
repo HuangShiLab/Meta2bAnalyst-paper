@@ -4,7 +4,7 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 
 ## Planner versions
 
-| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | minutes from freeze to software commit | registry = shipped |
+| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = shipped |
 |---|---|---|---|---|---|---|---|---|---|
 | base | rule planner | 30454f79 | **2026-12-04 10:22:44** | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
 | it1 | rule planner | dabd9295 | **2026-12-14 10:02:02** | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
@@ -92,7 +92,7 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 
 ## GitHub push record (independent of the committer's clock)
 
-Fetched 2026-12-16T17:23:46Z; 12 push events. For each commit below, the earliest push whose head contains it.
+Fetched 2026-12-16T18:05:26Z; 12 push events. For each commit below, the earliest push whose head contains it.
 
 | what | commit | earliest GitHub push containing it (UTC) |
 |---|---|---|
@@ -102,18 +102,18 @@ Fetched 2026-12-16T17:23:46Z; 12 push events. For each commit below, the earlies
 | set D items | ff15395 | 2026-12-14T04:15:53Z |
 | set E items | ad5e5b3 | 2026-12-14T04:15:53Z |
 | set F items | c8d5f0d | 2026-12-14T07:36:07Z |
-| set G items | 7996634 | on the remote branch when fetched (no earlier push event retained) |
-| set H items | 60d20be | on the remote branch when fetched (no earlier push event retained) |
+| set G items | 7996634 | on the remote branch when fetched (no push event retained for it) |
+| set H items | 60d20be | on the remote branch when fetched (no push event retained for it) |
 | set C pre-registration | 20771a9 | 2026-12-14T04:15:53Z |
 | set D pre-registration | 98a7dbf | 2026-12-14T04:15:53Z |
 | set E pre-registration | ad5e5b3 | 2026-12-14T04:15:53Z |
 | set F pre-registration | c8d5f0d | 2026-12-14T07:36:07Z |
-| set G pre-registration | d080ba8 | on the remote branch when fetched (no earlier push event retained) |
-| set H pre-registration | d080ba8 | on the remote branch when fetched (no earlier push event retained) |
+| set G pre-registration | d080ba8 | on the remote branch when fetched (no push event retained for it) |
+| set H pre-registration | d080ba8 | on the remote branch when fetched (no push event retained for it) |
 | base frozen | 73d5fd4 | None |
 | it1 frozen | 7903c73 | 2026-12-14T04:15:53Z |
 | it2 frozen | 20771a9 | 2026-12-14T04:15:53Z |
 | it3 frozen | ff15395 | 2026-12-14T04:15:53Z |
 | it4 frozen | a1e7dac | 2026-12-14T04:15:53Z |
 | llmv0 frozen | 14d8b8e | 2026-12-14T07:36:07Z |
-| llmv1 frozen | 3b6994f | on the remote branch when fetched (no earlier push event retained) |
+| llmv1 frozen | 3b6994f | on the remote branch when fetched (no push event retained for it) |

@@ -5,7 +5,7 @@
 > `results/`; nothing in the manuscript packet is typed by hand except the
 > text itself, and `scripts/check_claims.py` verifies the text's numbers.
 
-## Active manuscript — v6 (2026-12-14)
+## Active manuscript — v8 (2026-12-17)
 
 Title: *Benchmark repair of an analysis planner transfers unevenly to unseen
 studies: blind, run-once tests in a microbiome–metabolome platform.*
@@ -17,7 +17,7 @@ studies: blind, run-once tests in a microbiome–metabolome platform.*
 | 3 Table 1 | `scripts/make_table_heldout.py` | `results/table1_heldout.md` |
 | 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` |
 | 5 manuscript | `scripts/build_manuscript.py` | `manuscript/meta2banalyst_manuscript_numbered.md` (numbered references, Table 1, end-to-end sentence, word limits) |
-| 6 claims | `scripts/check_claims.py` | `results/claim_checks.json` (36 claim groups; exit 1 on a mismatch) |
+| 6 claims | `scripts/check_claims.py` | `results/claim_checks.json` (19 checks; exit 1 on a mismatch) |
 | 5 figures | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` (shared `v5_common.py`) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}` |
 | 8 Supplementary Information | `scripts/build_supplementary.py` (calls `scripts/export_supplementary.py` for the development-benchmark and legacy tables) | `results/supplementary_tables.md`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
@@ -33,15 +33,15 @@ review rounds that led to each (`archive/review_*.md`).
 
 | File | Written by | Note |
 |---|---|---|
-| `heldout_{a..f}_items.json` | set A in the working session; sets B to F by isolated authoring sessions | request sets with verbatim provenance; validated by `scripts/validate_heldout_items.py` |
+| `heldout_{a..h}_items.json` | set A in the working session; sets B to H by isolated authoring sessions | request sets with verbatim provenance; validated by `scripts/validate_heldout_items.py` |
 | `heldout_f_authoring_brief.md` | authors | the four prescribed searches of set F, committed before its authoring session started |
 | `heldout_{c,d,e,f}_preregistration.md` | authors | each committed before the first run of its set (commits 20771a9, 98a7dbf, ad5e5b3, c8d5f0d) |
-| `heldout_{A..F}_{tag}_{rule,production}.json` | `scripts/heldout_benchmark.py` inside containers holding each version's whole application tree (`m2b-c0` … `m2b-c4`); `scripts/heldout_run_set.py` drove set F | one run per set, version and mode |
-| `heldout_{A..F}_{tag}_{aggregate,taxonomy}.json` | `scripts/planner_aggregate.py`, `scripts/heldout_taxonomy.py` | intervals; fixed failure classes |
-| `flags/heldout_{A..F}_{tag}_flags.json` | `scripts/heldout_planner_flags.py` (in the container) | clarification kind per request |
-| `heldout_{A..F}_{tag}_prodsim.json`, `llm_planner/production_simulation_summary.json` | `scripts/llm_planner_production_sim.py` | simulated production-like configuration |
+| `heldout_{A..H}_{tag}_{rule,production}.json` | `scripts/heldout_benchmark.py` inside containers holding each version's whole application tree (`m2b-c0` … `m2b-c4`); `scripts/heldout_run_set.py` drove set F | one run per set, version and mode; the G/H pre-registrations (`heldout_gh_preregistration.md`), the LM prompt inputs and the repeat runs of both prompts on G and H sit beside them |
+| `heldout_{A..H}_{tag}_{aggregate,taxonomy}.json` | `scripts/planner_aggregate.py`, `scripts/heldout_taxonomy.py` | intervals; fixed failure classes |
+| `flags/heldout_{A..H}_{tag}_flags.json` | `scripts/heldout_planner_flags.py` (in the container) | clarification kind per request |
+| `heldout_{A..H}_{tag}_prodsim.json`, `llm_planner/production_simulation_summary.json` | `scripts/llm_planner_production_sim.py` | simulated production-like configuration |
 | `llm_planner/prompt_v0.md`, `llm_planner/v0/set_{A..F,DEV}.input.json`, `set_*.plans.jsonl`, `INPUT_MANIFEST.json` | `scripts/llm_planner_pack.py`; one isolated planning session per set | the language-model planner arm |
-| `heldout_{A..F}_llmv0_{rule,run,aggregate,taxonomy}.json` | `scripts/llm_planner_score.py` | scored with the runner's scoring function, unchanged |
+| `heldout_{A..H}_llmv0_{rule,run,aggregate,taxonomy}.json` | `scripts/llm_planner_score.py` | scored with the runner's scoring function, unchanged |
 | `reference_adjudication/RULE.md`, `set_{A..F}.input.json`, `r1/`, `r2/`, `rows_v2/`, `item_attributes.json`, `summary.json` | `scripts/reference_adjudication_pack.py`, `reference_adjudication_score.py`; two isolated labelling sessions per set | second labels and re-scoring; report `results/reference_adjudication_report.md` |
 | `MEASUREMENT_ENVIRONMENT_CORRECTION.md`, `superseded_stale_registry/` | authors, before the corrected runs | the six cells first run with a stale registry |
 | `BLINDING_TIMELINE.md`, `blinding_timeline.json` | `scripts/heldout_timeline.py` | derived from the commit histories of both repositories |
@@ -73,7 +73,7 @@ identical in all five.
 - `entity_resolution_eval.json` — perturbation probes within a study (`scripts/entity_resolution_eval.py`).
 - `llm_usage_summary.json`, `llm_usage_plan_from_paper_records.json` — the platform's metering log.
 - `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit (2026-12-14).
-- `zhang2026_mediation/` — Supplementary Figure 1; `fig3_validation_data.json` — earlier playbook and four-paper outcomes (Supplementary Table S31).
+- `zhang2026_mediation/` — Supplementary Figure 1; `fig3_validation_data.json` — earlier playbook and four-paper outcomes (Table S44).
 - `items_for_authors.json` — what still needs the authors (`submission_package/ITEMS_FOR_AUTHORS.md`).
 
 ## Figures

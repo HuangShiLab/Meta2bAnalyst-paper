@@ -20,6 +20,8 @@ Run from the figures/src directory:  python3 make_fig5_plans_entities_v5.py
 """
 from __future__ import annotations
 
+import json
+
 import textwrap
 from collections import Counter
 
@@ -33,11 +35,17 @@ NAME_TIER = {"alias", "normalized", "color_by", "formula_first_term"}
 TIER = {"exact": ("value is a column", GREEN), "synonym": ("attached by role synonym", BLUE),
         "name": ("attached by name", "#9DB8D8"), "default_reference": ("reference level defaulted", AMBER),
         "unresolved": ("resolved to nothing", RED)}
-RUNS = [("huang2021_mbio@huang2021_261", "Huang 2021 plan\n(own cohort), 9 steps"),
-        ("lloydprice2019_ibd@hmp2_ibdmdb", "IBD plan\n(own cohort), 17 steps"),
-        ("lloydprice2019_ibd@huang2021_261", "IBD plan\n(gingival cohort), 17 steps"),
-        ("zhou2019_prediabetes@huang2021_261", "Prediabetes plan\n(gingival cohort), 11 steps"),
-        ("shibl2025_oral_obesity@huang2021_261", "Obesity plan\n(gingival cohort), 15 steps")]
+# plan step counts read from the frozen plan fixtures (the coverage audit's
+# plan_steps_analysis counts analysis-mapped steps, a different number)
+_STEPS = {r: len(json.loads((PP / f"{r}.json").read_text())["steps"])
+          for r in ("huang2021_mbio@huang2021_261", "lloydprice2019_ibd@hmp2_ibdmdb", "lloydprice2019_ibd@huang2021_261",
+                    "zhou2019_prediabetes@huang2021_261", "shibl2025_oral_obesity@huang2021_261")}
+RUNS = [(r, label.replace("N steps", f"{_STEPS[r]} steps")) for r, label in (
+        ("huang2021_mbio@huang2021_261", "Huang 2021 plan\n(own cohort), N steps"),
+        ("lloydprice2019_ibd@hmp2_ibdmdb", "IBD plan\n(own cohort), N steps"),
+        ("lloydprice2019_ibd@huang2021_261", "IBD plan\n(gingival cohort), N steps"),
+        ("zhou2019_prediabetes@huang2021_261", "Prediabetes plan\n(gingival cohort), N steps"),
+        ("shibl2025_oral_obesity@huang2021_261", "Obesity plan\n(gingival cohort), N steps"))]
 PAPERS = [("huang2021_mbio", "Huang 2021"), ("lloydprice2019_ibd", "Lloyd-Price 2019"),
           ("zhou2019_prediabetes", "Zhou 2019"), ("shibl2025_oral_obesity", "Shibl 2025")]
 CATS = [("planned, same", "planned with the paper's parameters", GREEN), ("planned, different", "planned differently", AMBER),
@@ -69,7 +77,7 @@ def main() -> None:
     panel_label(ax, "a", dx=-0.1, dy=0.03)
     verdict = {(p["paper"], it["n"]): it["verdict"] for p in cov["papers"] for it in p["items"]}
     cnt = Counter((r["paper"], r["level"], verdict[(r["paper"], r["n"])]) for r in lvl)
-    steps = {p["paper"]: p["plan_steps_analysis"] for p in cov["papers"]}
+    steps = {r.split("@")[0]: n for r, n in _STEPS.items()}          # the plan's own steps, from the fixtures
     n_an = {p["paper"]: p["analyses_in_methods"] for p in cov["papers"]}
     for i, (paper, name) in enumerate(PAPERS):
         for q, level in enumerate(("before a table", "on a table")):
@@ -155,7 +163,7 @@ def main() -> None:
     # columns are placed after measuring the wrapped texts, so that no column overlaps the next
     COLS = (("statement", "Statement in the paper"), ("platform", "Platform, plan as generated"), ("independent", "Independent computation"), ("reading", "Reading"))
     W = {"statement": 40, "platform": 34, "independent": 27, "reading": 19}
-    GAP = 2.2
+    GAP = 3.4
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     for _ in range(6):
@@ -167,32 +175,53 @@ def main() -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     k = 100 / (ax.get_window_extent().width * 72 / fig.dpi)       # data units per point
+    ky = 160 / (ax.get_window_extent().height * 72 / fig.dpi)     # provisional data units per point on y (relaid below)
     X, x = {"id": 0.0}, 3.2
     for col, head in COLS:
         X[col] = x
         w_pt = 0
         for c in cells:
-            t_ = ax.text(0, -50, "\n".join(c[col]), fontsize=FS)
+            t_ = ax.text(0, -50, "\n".join(c[col]), fontsize=FS, style="italic" if col == "reading" else "normal")
             w_pt = max(w_pt, t_.get_window_extent(renderer=r).width * 72 / fig.dpi)
             t_.remove()
         x += w_pt * k + GAP
     assert x <= 100.5, x
-    half0 = max(len(v) for v in cells[0].values()) * FS * 1.3 / 2
-    for col, head in COLS:
-        ax.text(X[col], 100 + half0 + 4, head, fontsize=FS, color=GRAY, va="bottom")
-    y = 100
-    top = 100 + half0 + 4 + 11
+    h_px = []
+    for c in cells:                                               # measured, not estimated: real rendered heights
+        hs = []
+        for col, lines in c.items():
+            t_ = ax.text(0, -2000, "\n".join(lines), fontsize=FS, linespacing=1.3, style="italic" if col == "reading" else "normal")
+            hs.append(t_.get_window_extent(renderer=r).height)
+            t_.remove()
+        h_px.append(max(hs))
+
+    def layout(u):
+        halves_ = [h / 2 * u for h in h_px]
+        y_ = 100.0
+        top_ = 100 + (h_px[0] / 2 + 14) * u
+        placed_ = []
+        for i in range(len(rows)):
+            placed_.append(y_)
+            y_ -= (h_px[i] / 2 + 10 + (h_px[i + 1] if i + 1 < len(h_px) else 0)) * u
+        return halves_, top_, placed_, y_
+
+    ax_h = ax.get_window_extent().height
+    halves, top, placed, y_end = layout(160 / ax_h)
+    for _ in range(4):                                            # the final y range fixes the true data units per pixel
+        u = (top - (y_end - 3)) / ax_h
+        halves, top, placed, y_end = layout(u)
+    for col, head in COLS:                                        # headers sit just above the first row, now that its height is known
+        ax.text(X[col], 100 + (h_px[0] / 2 + 4) * (top - (y_end + 3)) / ax_h, head, fontsize=FS, color=GRAY, va="bottom")
     for i, ((key, statement, plat, ind, reading, colour), c) in enumerate(zip(rows, cells)):
-        n = max(len(v) for v in c.values())
-        half = n * FS * 1.3 / 2
+        y = placed[i]
         ax.text(X["id"], y, key, fontsize=FS, color=INK, fontweight="bold", va="center")
         for col, lines in c.items():
             ax.text(X[col], y, "\n".join(lines), fontsize=FS, color=colour if col == "reading" else INK, va="center", linespacing=1.3,
                     style="italic" if col == "reading" else "normal")
-        y -= half + 7
         if i < len(rows) - 1:
-            ax.plot([0, 100], [y, y], color="#E8E8E8", linewidth=0.6)
-    ax.set_ylim(y + 3, top)
+            sep = (placed[i] - placed[i + 1]) / 2
+            ax.plot([0, 100], [placed[i] - sep + (halves[i] - halves[i + 1]) / 2, placed[i] - sep + (halves[i] - halves[i + 1]) / 2], color="#E8E8E8", linewidth=0.6)
+    ax.set_ylim(y_end + 3, top)
     # ── d: probes without a counterpart ───────────────────────────
     ax = fig.add_subplot(gs[2, 0])
     panel_label(ax, "d", dx=-0.42, dy=0.03)
@@ -214,6 +243,7 @@ def main() -> None:
     ax.set_yticks(range(len(schemas)))
     ax.set_yticklabels(schemas, fontsize=FS)
     ax.invert_yaxis()
+    ax.set_ylim(len(schemas) - 0.5, -1.1)          # headroom so the first row clears the legend above
     ax.set_xlim(0, 80)
     ax.set_xticks([0, 25, 50])
     ax.set_xticklabels(["0", "25", "50"])

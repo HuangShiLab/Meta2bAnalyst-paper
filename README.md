@@ -13,8 +13,8 @@ software source is in
 - `results/`: frozen evidence — paper2agent reports, the complete
   planner-benchmark package, null-calibration and entity-resolution
   evaluations, registry dumps, generated Table 1 and Supplementary
-  Tables S1–S9, LLM usage extracts, mediation ground truth.
-- `figures/`: publication figures (four numbered figures in svg/pdf/tiff,
+  Tables S1–S48, LLM usage extracts, mediation ground truth.
+- `figures/`: publication figures (five numbered figures in svg/pdf/tiff,
   full SHA-256 manifest in `figures/numbered/MANIFEST.tsv`; regenerated
   from the frozen JSONs by `figures/src/*.py`).
 - `scripts/`: regeneration and evaluation scripts (Table 1, supplementary
@@ -32,16 +32,16 @@ software source is in
   user confirmation → real execution on uploaded data → figures, tables, PDF
   report. Unmatched analyses feed a feature-request intake loop.
 - Planning-accuracy benchmark: 50 requests × expert reference module sets,
-  three configurations — rule 46/46 F1 = 1.000; production 46/46 F1 = 1.000
+  four configurations — rule 46/46 F1 = 1.000; production 46/46 F1 = 1.000
   at zero LLM calls; single-model glm-4.7 35/46 F1 = 0.874 (refusals 2/4).
   Frozen evidence: `results/planner_benchmark/`; script:
   `scripts/planner_benchmark.py` in the software repo.
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,
   Lloyd-Price 2019, Zhou 2019, Shibl 2025 — the manuscript's four-paper
   exercise — plus Zhang 2026, whose fixture feeds the bidirectional-
-  mediation module and Figure 2) with real execution.
-- Test baseline: 685 passed / 1 known environment failure (Redis LRU
-  eviction, unrelated) / 1 skipped (as of rounds 6–13, 2026-12-05).
+  mediation module and Supplementary Figure 1) with real execution.
+- Test baseline: 993 passed / 1 skipped on the shipped commit
+  (planner test files: 357 tests; results/test_suite_summary.json).
 
 ## Related work in the software repo
 

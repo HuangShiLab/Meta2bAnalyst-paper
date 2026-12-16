@@ -90,7 +90,7 @@ def source_data() -> None:
     blind_all = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in PLANNERS[:5])]
     write_csv("Fig2e_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
               [[s, v, *[t["cells"]["first"][f"{s}|{v}"]["decomposition"][k] for k in ("exact", "extra only", "part of reference", "refused", "without reference")]]
-               for s in blind_all for v in ("it4", "llmv0")])
+               for s in blind_all for v in ("base", "it4")])      # the eight rows panel e draws
 
     write_csv("Fig2d_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
               [[key.split("|")[1], r["before_version"], r["after_version"], kind, x["before"][0], x["before"][1], x["after"][0], x["after"][1], x["difference_points"], *x["paired_cluster_bootstrap95_points"],
@@ -109,10 +109,27 @@ def source_data() -> None:
     if db:
         write_csv("Fig4b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
                   [[s, d.get("plan_flagged"), d.get("plan_total"), d.get("refusal_flagged"), d.get("refusal_total")] for s, d in sorted(db.items())])
+    def _variant_rows(labels, variant, label):
+        out = []
+        for v in PLANNERS:
+            cells_v = [t["variants"].get(labels, {}).get(f"{s}|{v}", {}).get(variant) for s in blind_all]
+            if not all(cells_v):
+                continue
+            out.append([" ".join(blind_all), v, label,
+                        sum(c["plan"][0] for c in cells_v), sum(c["plan"][1] for c in cells_v),
+                        sum(c["refusal"][0] for c in cells_v), sum(c["refusal"][1] for c in cells_v)])
+        return out
     write_csv("Fig4d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
               [[" ".join(blind_all), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in blind_all),
                 sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in blind_all)]
-               for v in PLANNERS for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in blind_all)])
+               for v in PLANNERS for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in blind_all)]
+              + _variant_rows("first", "not_debatable", "first_minus_debatable") + _variant_rows("v2", "not_debatable", "v2_minus_debatable"))
+
+    # panel/CSV consistency (round-8 R3-M4): the rows a panel draws must be the rows its source data holds
+    fig2e_rows = [r for r in (SD / "Fig2e_decomposition.csv").read_text().splitlines()[1:] if r]
+    assert len(fig2e_rows) == 2 * len(blind_all) and {r.split(",")[1] for r in fig2e_rows} == {"base", "it4"}, fig2e_rows
+    fig4d_variants = {r.split(",")[2] for r in (SD / "Fig4d_rescoring.csv").read_text().splitlines()[1:] if r}
+    assert {"first_minus_debatable", "v2_minus_debatable"} <= fig4d_variants, fig4d_variants
     write_csv("Fig4c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                       "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed"],
               [[s, x["n_items"], *[x["agreement"][k] for k in ("decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
@@ -212,7 +229,7 @@ def package() -> None:
         "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–2\n"
         f"- text/supplementary_tables.docx — Tables S1–S{len(load(R / 'si_table_numbers.json'))} (landscape)\n"
         "- text/cover_letter.docx\n"
-        "- figures/ — Figs. 1–4 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (600 dpi)\n"
+        "- figures/ — Figs. 1–5 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (600 dpi)\n"
         "- source_data/ — one CSV per figure panel\n"
         "- ITEMS_FOR_AUTHORS.md — what still needs the authors\n")
     manifest = {str(p.relative_to(PKG)): {"sha256": sha(p), "bytes": p.stat().st_size}

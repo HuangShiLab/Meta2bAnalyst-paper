@@ -105,8 +105,52 @@ def arrow(ax, x1, y1, x2, y2, color=INK, dashed=False, lw=0.8, rad=0.0, style="-
                                  connectionstyle=f"arc3,rad={rad}", shrinkA=1.0, shrinkB=1.0))
 
 
+def _text_boxes(fig):
+    """Window-extent bboxes of every drawn text: in-axes texts, annotations, tick labels and legend texts."""
+    fig.canvas.draw()
+    out = []
+
+    def add(artist, label):
+        try:
+            bb = artist.get_window_extent(fig.canvas.get_renderer())
+        except Exception:
+            return
+        if bb.width > 0 and bb.height > 0:
+            out.append((label, bb))
+
+    for n, ax in enumerate(fig.axes):
+        for t in ax.texts:
+            add(t, f"axes{n} text {t.get_text()[:26]!r}")
+        for t in ax.get_xticklabels() + ax.get_yticklabels():
+            if t.get_text():
+                add(t, f"axes{n} tick {t.get_text()[:26]!r}")
+        lg = ax.get_legend()
+        if lg:
+            for t in lg.get_texts():
+                add(t, f"legend {t.get_text()[:26]!r}")
+    for t in fig.texts:
+        add(t, f"fig.text {t.get_text()[:26]!r}")
+    return out
+
+
+def audit_collisions(fig, name: str) -> list[str]:
+    """Fail on any two drawn texts whose bounding boxes overlap (round-8 review: a regression
+    like Fig 3d's unreadable x labels must stop the build, not ship)."""
+    boxes = _text_boxes(fig)
+    bad = []
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            (la, a), (lb, b) = boxes[i], boxes[j]
+            if a.overlaps(b):
+                bad.append(f"{name}: {la} overlaps {lb}")
+    return bad
+
+
 def save(fig, name: str, dpi: int = 600):
     """Vector PDF/SVG, a 600-dpi TIFF and a 300-dpi PNG (the raster a reader is shown)."""
+    clashes = audit_collisions(fig, name)
+    if clashes:
+        raise SystemExit("text collisions:\n  " + "\n  ".join(clashes))
     paths = []
     for ext, kw in (("pdf", {}), ("svg", {}), ("png", {"dpi": 300}), ("tiff", {"dpi": dpi})):
         p = OUT / f"{name}.{ext}"

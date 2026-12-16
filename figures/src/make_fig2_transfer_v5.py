@@ -89,13 +89,16 @@ def main() -> None:
     panel_label(ax, "c", dx=-0.1, dy=0.03)
     pool = t["pools"][f"first|{POOL}"]["versions"]
     xs = list(range(len(VERSIONS)))
+    pct = {kind: {v: 100 * pool[v][kind]["k"] / pool[v][kind]["n"] for v in VERSIONS} for kind in ("plan", "refusal")}
     for kind, colour, marker in (("plan", GREEN, "o"), ("refusal", BLUE, "s")):
         for x, v in zip(xs, VERSIONS):
             r = pool[v][kind]
             lo, hi = r["cluster_bootstrap95"]
             ax.plot([x, x], [100 * lo, 100 * hi], color=colour, linewidth=0.9, solid_capstyle="butt", zorder=2)
             ax.plot([x], [100 * r["k"] / r["n"]], marker=marker, markersize=5, markerfacecolor=colour, markeredgecolor=colour, linestyle="none", zorder=3)
-            ax.annotate(f"{r['k']}/{r['n']}", (x, 100 * r["k"] / r["n"]), xytext=(0, 3.0 if kind == "plan" else -3.0), textcoords="offset points", ha="center", va="bottom" if kind == "plan" else "top", fontsize=FS, color=colour)
+            up = pct["refusal"][v] >= pct["plan"][v] if kind == "plan" else pct["refusal"][v] >= pct["plan"][v]
+            ax.text(x, pct[kind][v] + (2.0 if (kind == "refusal") == up else -2.0), f"{r['k']}/{r['n']}", ha="center",
+                    va="bottom" if (kind == "refusal") == up else "top", fontsize=FS, color=colour)
         ax.plot(xs, [100 * pool[v][kind]["k"] / pool[v][kind]["n"] for v in VERSIONS], color=colour, linewidth=0.8, zorder=1)
     p = t["paired"][f"first|{POOL}|base>it4"]
     ax.text(0.98, 1.0, f"last against first, paired over papers:\nexact {p['plan']['difference_points']:+.1f} points ({p['plan']['paired_cluster_bootstrap95_points'][0]:+.1f} to {p['plan']['paired_cluster_bootstrap95_points'][1]:+.1f}); "
@@ -129,15 +132,16 @@ def main() -> None:
             ax.plot([x1], [100 * a[0] / a[1]], marker="o", markersize=3.6, markerfacecolor=colour, markeredgecolor=colour, linestyle="none")
         ax.text(q * 3.4 + 0.5, 107, "refusals correct" if kind == "refusal" else "planned exactly", ha="center", va="bottom", fontsize=FS, color=colour)
     ys = sorted((100 * p["refusal"]["per_paper"][k]["before"][0] / p["refusal"]["per_paper"][k]["before"][1], k) for k in keys)
-    gap, ly = 7.2, []
+    gap, ly = 6.4, []
     for y, k in ys:
         ly.append(max(y, ly[-1] + gap) if ly else y)
     over = ly[-1] - 104
     if over > 0:
         ly = [v - over * i / (len(ly) - 1) for i, v in enumerate(ly)]
-    for (y, k), l in zip(ys, ly):
-        ax.plot([-0.5, -0.12], [y, l], color="#BBBBBB", linewidth=0.5, zorder=1, clip_on=False)
-        ax.text(-0.2, l, k.replace(":", " "), ha="right", va="center", fontsize=FS - 0.6, color=GRAY)
+    for i, ((y, k), l) in enumerate(zip(ys, ly)):
+        xt = -0.2 if i % 2 == 0 else -1.32          # two staggered columns of labels
+        ax.plot([-0.5, xt + 0.08], [y, l], color="#BBBBBB", linewidth=0.5, zorder=1, clip_on=False)
+        ax.text(xt, l, k.replace(":", " "), ha="right", va="center", fontsize=FS - 1.2, color=GRAY)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.set_yticks([])
