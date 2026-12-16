@@ -61,6 +61,7 @@ POOLED_PREREGISTERED = [(("F",), "base", "it4", "heldout_f_preregistration.md, r
 SEED = 20261214
 N_BOOT = 4000
 REPEATS = ("", "rep2", "rep3")
+RUN_MODELS_PATH = PB / "llm_planner" / "RUN_MODELS.json"
 
 
 def wilson(k: int, n: int, z: float = 1.959964) -> list:
