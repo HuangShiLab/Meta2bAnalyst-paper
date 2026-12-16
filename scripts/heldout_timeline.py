@@ -190,6 +190,16 @@ def push_record(commits: dict[str, str]) -> dict:
             if ok.returncode == 0:
                 first = created
                 break
+        if first is None:
+            # the events feed keeps only recent pushes; the compare endpoint answers server-side
+            # whether the commit is on the remote branch now, which bounds its push from above
+            try:
+                cmp = subprocess.run(["gh", "api", f"repos/HuangShiLab/{ROOT.name}/compare/{c}...main"],
+                                     capture_output=True, text=True, check=True).stdout
+                if json.loads(cmp).get("status") in ("ahead", "identical"):
+                    first = "on the remote branch when fetched (no earlier push event retained)"
+            except subprocess.CalledProcessError:
+                pass
         out[name] = {"commit": c[:7], "earliest_push_containing_it": first}
     return out
 

@@ -92,7 +92,7 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 
 ## GitHub push record (independent of the committer's clock)
 
-Fetched 2026-12-16T16:26:56Z; 12 push events. For each commit below, the earliest push whose head contains it.
+Fetched 2026-12-16T16:28:51Z; 12 push events. For each commit below, the earliest push whose head contains it.
 
 | what | commit | earliest GitHub push containing it (UTC) |
 |---|---|---|
@@ -102,18 +102,18 @@ Fetched 2026-12-16T16:26:56Z; 12 push events. For each commit below, the earlies
 | set D items | ff15395 | 2026-12-14T04:15:53Z |
 | set E items | ad5e5b3 | 2026-12-14T04:15:53Z |
 | set F items | c8d5f0d | 2026-12-14T07:36:07Z |
-| set G items | 7996634 | None |
-| set H items | 60d20be | None |
+| set G items | 7996634 | on the remote branch when fetched (no earlier push event retained) |
+| set H items | 60d20be | on the remote branch when fetched (no earlier push event retained) |
 | set C pre-registration | 20771a9 | 2026-12-14T04:15:53Z |
 | set D pre-registration | 98a7dbf | 2026-12-14T04:15:53Z |
 | set E pre-registration | ad5e5b3 | 2026-12-14T04:15:53Z |
 | set F pre-registration | c8d5f0d | 2026-12-14T07:36:07Z |
-| set G pre-registration | d080ba8 | None |
-| set H pre-registration | d080ba8 | None |
+| set G pre-registration | d080ba8 | on the remote branch when fetched (no earlier push event retained) |
+| set H pre-registration | d080ba8 | on the remote branch when fetched (no earlier push event retained) |
 | base frozen | 73d5fd4 | None |
 | it1 frozen | 7903c73 | 2026-12-14T04:15:53Z |
 | it2 frozen | 20771a9 | 2026-12-14T04:15:53Z |
 | it3 frozen | ff15395 | 2026-12-14T04:15:53Z |
 | it4 frozen | a1e7dac | 2026-12-14T04:15:53Z |
 | llmv0 frozen | 14d8b8e | 2026-12-14T07:36:07Z |
-| llmv1 frozen | 3b6994f | None |
+| llmv1 frozen | 3b6994f | on the remote branch when fetched (no earlier push event retained) |

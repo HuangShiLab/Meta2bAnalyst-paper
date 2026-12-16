@@ -948,15 +948,34 @@
  {
   "token": "1",
   "class": "typed",
-  "context": "oftware repository (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration",
-  "accounted": true,
+  "context": "oftware repository (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ); each comm",
+  "accounted": false,
   "reason": "version number of the repaired prompt; iteration indices"
  },
  {
   "token": "4",
   "class": "typed",
-  "context": "re repository (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ). Iteration 1 wa",
-  "accounted": true,
+  "context": "re repository (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ); each commit's",
+  "accounted": false,
+  "reason": "iteration count; four papers of the plan audits"
+ },
+ {
+  "token": "256",
+  "class": "name or identifier",
+  "context": "ODE ); each commit's planner source has the SHA-⟦256⟧ recorded beside it (baseline CODE , iterations"
+ },
+ {
+  "token": "1",
+  "class": "typed",
+  "context": "recorded beside it (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration",
+  "accounted": false,
+  "reason": "version number of the repaired prompt; iteration indices"
+ },
+ {
+  "token": "4",
+  "class": "typed",
+  "context": "ded beside it (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ). Iteration 1 wa",
+  "accounted": false,
   "reason": "iteration count; four papers of the plan audits"
  },
  {
@@ -1295,6 +1314,11 @@
   "token": "5.3",
   "class": "name or identifier",
   "context": "M-5.4 for the sessions of DATE to DATE , GLM-⟦5.3⟧ for the sessions of DATE on, the account's us"
+ },
+ {
+  "token": "1",
+  "class": "display-item label",
+  "context": "v1 cells of sets B, D and E, marked so in Table ⟦1⟧. Plans were scored by the scoring function of t"
  },
  {
   "token": "103,000",
