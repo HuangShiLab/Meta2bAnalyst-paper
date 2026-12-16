@@ -620,30 +620,23 @@
  {
   "token": "29",
   "class": "typed",
-  "context": "the base plans for every paraphrase and switch (⟦29⟧ of 30 as expected, against 12 of 30). The rule",
+  "context": "the base plans for every paraphrase and switch (⟦29⟧ of 30 as expected against 12). The rule planner",
   "accounted": true,
   "reason": "probes handled as expected by the language model (user_error_probes_scores.json)"
  },
  {
   "token": "30",
   "class": "typed",
-  "context": "se plans for every paraphrase and switch (29 of ⟦30⟧ as expected, against 12 of 30). The rule planne",
+  "context": "se plans for every paraphrase and switch (29 of ⟦30⟧ as expected against 12). The rule planner's saf",
   "accounted": true,
   "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
  },
  {
   "token": "12",
   "class": "typed",
-  "context": "hrase and switch (29 of 30 as expected, against ⟦12⟧ of 30). The rule planner's safety on well-forme",
+  "context": "phrase and switch (29 of 30 as expected against ⟦12⟧). The rule planner's safety on well-formed requ",
   "accounted": true,
   "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
- },
- {
-  "token": "30",
-  "class": "typed",
-  "context": "and switch (29 of 30 as expected, against 12 of ⟦30⟧). The rule planner's safety on well-formed requ",
-  "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
  },
  {
   "token": "5.4",
