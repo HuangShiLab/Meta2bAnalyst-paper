@@ -116,10 +116,12 @@ def main() -> None:
     # ── d: per paper, last against first ───────────────────────────
     ax = fig.add_subplot(gs[1, 1])
     panel_label(ax, "d", dx=-0.1, dy=0.03)
-    keys = sorted(p["refusal"]["per_paper"])
+    keys = sorted(k for k in p["refusal"]["per_paper"])
     for q, (kind, colour) in enumerate((("refusal", BLUE), ("plan", GREEN))):
         pp = p[kind]["per_paper"]
         for j, k in enumerate(keys):
+            if k not in pp:
+                continue
             x0, x1 = q * 3.4, q * 3.4 + 1
             b, a = pp[k]["before"], pp[k]["after"]
             ax.plot([x0, x1], [100 * b[0] / b[1], 100 * a[0] / a[1]], color=colour, linewidth=0.8, alpha=0.85)

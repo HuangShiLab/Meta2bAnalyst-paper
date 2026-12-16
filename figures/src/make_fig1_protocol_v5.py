@@ -44,11 +44,12 @@ def main() -> None:
     # ── a: timeline ──────────────────────────────────────────────────
     ax = fig.add_subplot(gs[0, :])
     panel_label(ax, "a", dx=-0.068, dy=0.035)
-    day = max(T(e["time"]) for e in tl["first_run_of_any_version"].values()).date()
     on = [T(e["time"]) for s in sets for k, e in tl["sets"][s].items()] + [T(e["time"]) for e in tl["first_run_of_any_version"].values()] + [T(x) for x in tl["frozen_at"].values()]
-    on = [x for x in on if x.date() == day]
-    x0 = (min(on).replace(minute=0, second=0) - timedelta(minutes=8))
-    x1 = max(on) + timedelta(minutes=25)
+    main_day = max(T(e["time"]) for e in tl["first_run_of_any_version"].values() if T(e["time"]).day == 14).date()
+    on_main = [x for x in on if x.date() == main_day]
+    later = [x for x in on if x.date() > main_day]
+    x0 = (min(on_main).replace(minute=0, second=0) - timedelta(minutes=8))
+    x1 = (max(later).replace(minute=0, second=0) + timedelta(minutes=40)) if later else max(on_main) + timedelta(minutes=25)
     nver, nset = len(versions), len(sets)
     y_ver = {v: nver - 1 - j for j, v in enumerate(versions)}
     y_set = {s: nver + nset - 1 - i for i, s in enumerate(sets)}
@@ -103,9 +104,13 @@ def main() -> None:
     ax.set_ylim(-0.8, top - 0.2)
     ax.axhline(nset - 0.5, color="#DDDDDD", linewidth=0.6, zorder=0)
     ax.set_xlim(x0, x1)
-    ax.xaxis.set_major_locator(mdates.HourLocator())
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
-    ax.set_xlabel(f"Local time (UTC+8) on {x0.strftime('%d %B %Y')}; events before that day sit at the left edge with their date", labelpad=2)
+    ticks = [x0 + timedelta(hours=h) for h in range(0, int((max(on_main) - x0).total_seconds() // 3600) + 2, 2)]
+    ticks = [t_ for t_ in ticks if t_ <= max(on_main) + timedelta(minutes=20)]
+    if later:
+        ticks += [later[0].replace(minute=0, second=0), max(later).replace(minute=0, second=0)]
+    ax.set_xticks(ticks)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b %H:%M" if later else "%H:%M"))
+    ax.set_xlabel("Local time (UTC+8); events before the first day sit at the left edge with their date", labelpad=2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5, zorder=0)
     for name, ys in (("planner versions", [y_ver[v] for v in versions]), ("request sets", [y_set[s] for s in sets])):
         ax.annotate(name, (x1, sum(ys) / len(ys)), ha="right", va="center", fontsize=FS, color=GRAY, style="italic", xytext=(-4, 0), textcoords="offset points")

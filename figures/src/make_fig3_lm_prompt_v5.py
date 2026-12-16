@@ -79,13 +79,15 @@ def main() -> None:
     # ── b: on the sets blind to both prompts ───────────────────────
     ax = fig.add_subplot(gs[0, 1])
     panel_label(ax, "b", dx=-0.1, dy=0.03)
-    groups = both + (["+".join(both)] if len(both) > 1 else [])
+    groups = list(both) + (["+".join(both)] if len(both) > 1 else [])
     w = 0.36
     for i, g in enumerate(groups):
-        ss = both if g.startswith("+") else [g]
+        ss = list(both) if g in ("G+H", "G+H pooled") else [g]
         for off, kind, colour in ((-w / 2 - 0.01, "refusal", BLUE), (w / 2 + 0.01, "plan", GREEN)):
-            gained = sum(len(tr["sets"][s][kind + ("_gained" if kind == "refusal" else "_gained")]) for s in ss)
-            lost = sum(len(tr["sets"][s][kind + ("_lost" if kind == "refusal" else "_lost")]) for s in ss)
+            gkey = "refusal_gained" if kind == "refusal" else "exact_gained"
+            lkey = "refusal_lost" if kind == "refusal" else "exact_lost"
+            gained = sum(len(tr["sets"][s][gkey]) for s in ss)
+            lost = sum(len(tr["sets"][s][lkey]) for s in ss)
             ax.bar(i + off, gained, width=w, color=colour, linewidth=0)
             ax.bar(i + off, -lost, width=w, color="white", edgecolor=colour, hatch="//////", linewidth=0.6)
             ax.text(i + off, gained + 0.7, f"+{gained}", ha="center", va="bottom", fontsize=FS, color=colour)
