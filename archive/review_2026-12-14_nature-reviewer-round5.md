@@ -216,3 +216,14 @@ Factual errors, confirmed unless marked:
 
 Unchanged: U1, U2, U4, U5, U6, U7 (now: both repositories are public; the
 Zenodo archive and the image snapshot are not made), U8, U9, U10, U11, U12.
+
+## Implementation record (appended after the work, 2026-12-16)
+
+Every item of the synthesis was implemented and measured; nothing was deferred silently.
+
+- **N1 (three independent runs of the language-model planner per set).** Prompt v0 three times on sets E, F, G and H; prompt v1 three times on F, G and H. E: 14, 14, 13 of 15 exact, 52, 53, 54 of 55 refusals. F: 34, 34, 34 and 46, 45, 50. G: 13, 13, 13 and 25, 25, 25. H: 16, 17, 15 and 48, 46, 46. The model behind every run is recorded (`results/planner_benchmark/llm_planner/RUN_MODELS.json`, derived from the session ledger): GLM-5.4 for the runs of 2026-12-14, GLM-5.3 for those of 2026-12-16, the account's use cap having stopped the earlier version; no within-set comparison spans the change except where the table says so.
+- **N2 (a prompt repaired under the same protocol).** An isolated session wrote prompt v1 from set F only; frozen and committed 2026-12-14 16:59 (2b29fe22) before sets G and H existed. On F it refuses 51 of 55 against v0's 46, exact unchanged at 34 of 36.
+- **N3 (blind sets authored blind to every result).** `heldout_gh_queries.json`, committed 2026-12-14 before either authoring session started, fixed the searches, layer requirements and non-overlapping date windows. Set G (42 requests, 4 papers, 2022-01-01 to 2024-06-30) and set H (67 requests, 4 papers, 2024-07-01 to 2026-11-30) were each authored by an isolated session blind to every result and validated by the project validator. Readings R1–R6 were registered and committed before any run on either set.
+- **Results of the registered readings.** R1 (iteration 4 against the baseline): transferred without loss on G (16→24 of 27 refusals, 11→13 of 15 exact), on H (37→42 of 50, 9→11 of 17) and pooled (53→66 of 77, 20→24 of 32); the same repair had failed this reading on set E. R2 (prompt v1 against v0, same model): transferred without loss on G (25→27 of 27, exact unchanged) and pooled (73→75 of 77); on H alone it changed nothing (48→48 of 50), which by the registered rule is a failure to transfer. R3: the generic prompt reproduced the shipped rule planner's level on both sets. R4: the spread above. R6: no further iteration of either planner followed.
+- **Coverage by level, completion audit, session ledger, typed-numeral audit, number placeholders** — all implemented as described in the disposition tables above; the claim checker passes 18 of 18 checks and the typed-numeral allow-list accounts for all 230 data-like numerals with a reason.
+- **The manuscript** was rebuilt around the eight sets (main text 4,996 words, five figures, one table) with every number substituted from the frozen JSON by placeholder.
