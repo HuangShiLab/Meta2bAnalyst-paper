@@ -1,7 +1,5 @@
 {
- "failures": [
-  "N1 typed numerals accounted: 260 typed numerals in the manuscript source: 207 data-like (each allow-listed with a reason), 53 years, labels, identifiers or digests.\nNOT ACCOUNTED: 1 | and the reference rule—and wrote prompt version ⟦1⟧ ( words, sha256 , changes), frozen before a"
- ],
+ "failures": [],
  "n_checks": 18,
  "checks": [
   {
@@ -91,8 +89,8 @@
   },
   {
    "id": "N1 typed numerals accounted",
-   "ok": false,
-   "detail": "260 typed numerals in the manuscript source: 207 data-like (each allow-listed with a reason), 53 years, labels, identifiers or digests.\nNOT ACCOUNTED: 1 | and the reference rule—and wrote prompt version ⟦1⟧ ( words, sha256 , changes), frozen before a"
+   "ok": true,
+   "detail": "260 typed numerals in the manuscript source: 207 data-like (each allow-listed with a reason), 53 years, labels, identifiers or digests."
   }
  ]
 }

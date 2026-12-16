@@ -21,7 +21,7 @@
   "class": "typed",
   "context": "ent benchmark, on which it is exact. Iterations ⟦1⟧ to 4 are successive repairs: iteration 1 item b",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "4",
@@ -35,7 +35,7 @@
   "class": "typed",
   "context": "ations 1 to 4 are successive repairs: iteration ⟦1⟧ item by item from request set A, iterations 2 t",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "2",
@@ -92,7 +92,7 @@
   "class": "typed",
   "context": "tem identifiers with one-line topics. Iteration ⟦1⟧'s hash is first recorded with its first run on",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "1",
@@ -521,8 +521,8 @@
   "token": "1",
   "class": "typed",
   "context": "and the reference rule—and wrote prompt version ⟦1⟧ ( words, sha256 , changes), frozen before a",
-  "accounted": false,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "accounted": true,
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "1",
@@ -1025,7 +1025,7 @@
   "class": "typed",
   "context": "oftware repository (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ); each comm",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "4",
@@ -1044,7 +1044,7 @@
   "class": "typed",
   "context": "recorded beside it (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "4",
@@ -1058,7 +1058,7 @@
   "class": "typed",
   "context": "to 4 CODE , CODE , CODE , CODE ). Iteration ⟦1⟧ was written item by item from set A: keyword co",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "2",
@@ -1133,7 +1133,7 @@
   "class": "typed",
   "context": "ription; the baseline routed 165 and iterations ⟦1⟧ to 4 route 201; the three accepted non-routings",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "4",
@@ -1259,7 +1259,7 @@
   "class": "typed",
   "context": "at DATE and a run on it at DATE ; iteration ⟦1⟧'s hash at DATE ; set C and iteration 2's chang",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "2",
@@ -1378,7 +1378,7 @@
   "class": "typed",
   "context": "n otherwise, one JSON line per request. Version ⟦1⟧ ( words, sha256 ) was written by an isolated",
   "accounted": true,
-  "reason": "version number of the repaired prompt; iteration indices"
+  "reason": "prompt version number and iteration indices"
  },
  {
   "token": "5.4",
