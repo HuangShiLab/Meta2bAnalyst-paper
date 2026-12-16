@@ -41,7 +41,7 @@ SETS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3"
 SETS["D"] = {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"}
 for _s in "EFGH":                      # sets measured after all five versions were frozen
     SETS[_s] = dict(_IDENT)
-VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0"]
+VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0", "llmv1"]
 SCAFFOLD = {"data_validator", "normalization", "imputation", "report_generator"}
 REASONS_UPSTREAM = {"before an abundance table"}
 
@@ -80,10 +80,15 @@ def read_labels(s: str, rnd: str) -> tuple:
 
 def plan_object(s: str, v: str, item_id: str):
     """What the planner output for one item, in the form the scorer reads."""
-    if v == "llmv0":
-        written = PLAN_CACHE.setdefault(s, {})
+    if v in ("llmv0", "llmv1"):
+        written = PLAN_CACHE.setdefault((s, v), {})
         if not written:
-            for line in (PB / "llm_planner" / "v0" / f"set_{s}.plans.jsonl").read_text().splitlines():
+            lines = []
+            p1 = PB / "llm_planner" / f"v{v[-1]}" / f"set_{s}.plans.part1.jsonl"
+            single = PB / "llm_planner" / f"v{v[-1]}" / f"set_{s}.plans.jsonl"
+            for f in ([single] if single.exists() else [p1, PB / "llm_planner" / f"v{v[-1]}" / f"set_{s}.plans.part2.jsonl"]):
+                lines += f.read_text().splitlines()
+            for line in lines:
                 if line.strip():
                     o = json.loads(line)
                     written[o["id"]] = o

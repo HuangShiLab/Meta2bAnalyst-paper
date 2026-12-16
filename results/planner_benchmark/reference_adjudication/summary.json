@@ -6,7 +6,9 @@
   "C": "0c5851305398aeb1c142d671c02318d62a6614a8addbc34d0e4c4d57a5482f47",
   "D": "c304471007af7f59d75347fbe8d118772b0e1d40ffdce5361dd56b309cf0fba1",
   "E": "783f502a6e72a98e45feba58ac93b8e52e61037ec9555c80c1d99aeb33b49f73",
-  "F": "1a4194f705c8d1fb39b61eb36c6a9eeb6c3e8f1684a2261f72f665e724c0e2f7"
+  "F": "1a4194f705c8d1fb39b61eb36c6a9eeb6c3e8f1684a2261f72f665e724c0e2f7",
+  "G": "6f9cd932c0eb09e8857ac875b187b5ba316b1ff45d39a98722b586f19d59b4e9",
+  "H": "e5bb095d4ebd0eda9c89c68ac4c1963ba322429a550000fb9cf8cb15c812ae37"
  },
  "sets": {
   "A": {
@@ -12920,6 +12922,3695 @@
      "upstream": false
     }
    ]
+  },
+  "G": {
+   "n_items": 42,
+   "first_labels": {
+    "plan": 15,
+    "refusal": 27
+   },
+   "r1_labels": {
+    "plan": 13,
+    "refusal": 29
+   },
+   "r2_labels": {
+    "plan": 13,
+    "refusal": 29
+   },
+   "agreement": {
+    "decision_r1_r2": 42,
+    "decision_r1_first": 38,
+    "decision_r2_first": 38,
+    "full_r1_r2": 42,
+    "full_r1_first": 37,
+    "full_r2_first": 37,
+    "kappa_decision_r1_r2": 1.0,
+    "kappa_decision_r1_first": 0.786,
+    "kappa_decision_r2_first": 0.786
+   },
+   "n_unresolved": 0,
+   "n_changed_from_first": 5,
+   "n_debatable": 11,
+   "n_disputed": 5,
+   "v2_labels": {
+    "plan": 13,
+    "refusal": 29
+   },
+   "upstream_by_both_sessions": 12,
+   "problems": [],
+   "items": [
+    {
+     "id": "HG01",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Converting raw mass spectrometry data to mzML and XCMS processing are spectra-processing work upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Raw mass spectrometry conversion and XCMS processing are spectra work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG02",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Annotating chromatographic peaks with an in-house MS2 database is peak annotation, upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Annotating chromatographic peaks with an in-house MS2 database is upstream peak annotation before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG03",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "imputation",
+       "normalization",
+       "outlier_detection"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "imputation",
+       "normalization",
+       "outlier_detection"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Each preprocessing step is requested itself; total-peak-area normalization read as the normalization module's sum option."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "imputation",
+       "normalization",
+       "outlier_detection"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Request asks for outlier removal, missing-value handling and total-sum normalization; maps to outlier_detection, imputation, normalization."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "imputation",
+       "normalization",
+       "outlier_detection"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG04",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Functional and taxonomic annotation of metabolites against KEGG and HMDB is compound identification upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Functional and taxonomic annotation of metabolites from KEGG/HMDB is preprocessing annotation before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG05",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Cutadapt primer and adapter trimming of paired-end raw reads is read processing upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Cutadapt primer and adapter trimming of paired-end raw reads is read processing before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG06",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "DADA2 denoising of raw sequencing data to ASVs is upstream read processing."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "DADA2 denoising of raw sequencing data to ASVs is upstream read processing before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG07",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Classifying 16S sequences against Silva to assign taxonomy is taxonomic assignment upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Classifying 16S sequences against Silva to assign taxonomy is taxonomic assignment before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG08",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "aldex2"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "aldex2"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "AldEx2 names Welch t-test among its test options; a statistic offered as one option among several."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "aldex2"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "aldex2 names Welch t-test as a test option; requested statistic is one option among several in that entry."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "aldex2"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG09",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_pca"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_pca"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Principal component analysis of metabolite profiles maps directly to metabolome_pca; session holds metabolome and metadata."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_pca"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "PCA of metabolite profiles is metabolome_pca's stated analysis; session holds metabolome and metadata."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_pca"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG10",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "OPLS-DA of metabolite profiles maps directly to the opls_da module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "OPLS-DA on metabolite profiles is exactly the opls_da module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG11",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "VIP-score filtering needs the OPLS model; opls_da outputs the VIP table used for filtering."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "VIP filtering needs the OPLS model; opls_da directly produces vip_table and vip_plot."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG12",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "metabolome_marker offers ttest among its test options; Student t-test named as one option among several."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "metabolome_marker offers ttest as one option among several; Student's t-test on metabolites maps to it."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG13",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "volcano"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "volcano"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Request asks for volcano plots; volcano module is the most direct match, metabolome_marker also produces volcano output."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "volcano"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Requested volcano plot with fold-change and p-value thresholds is the volcano module's stated analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "volcano"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG14",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "random_forest"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "random_forest takes only microbiome and metadata; no module builds a random-forest model combining ASV and metabolite features."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "No module classifies from combined microbiome and metabolome features; random_forest accepts microbiome input only."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HG15",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "SHAP is a named method no catalogue module implements."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "SHAP is a named explanation method not implemented by any catalogue module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG16",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "Shapiro-Wilk normality testing is a named method not carried out by any catalogue module."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Shapiro-Wilk normality testing of the clinical variables is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG17",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Chi-square test on sex distribution is ordinary statistics on a non-omics metadata variable."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Chi-square test on sex distribution is ordinary statistics on a non-omics variable."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG18",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "ANOVA and t-test on age, salivary flow rate and NRS scores are non-omics clinical variables."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "ANOVA and t-tests on age, salivary flow rate and NRS scores concern non-omics clinical variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG19",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_alpha"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": true,
+      "note": "microbiome_alpha offers Shannon but not Chao1; richness is not Chao1, so the named index is unsupported."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "Chao1 is not among microbiome_alpha's offered metrics; the named index is not implemented."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HG20",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Bray-Curtis PCoA of community structure maps directly to microbiome_pcoa."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Bray-Curtis PCoA of community structure is microbiome_pcoa's stated analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG21",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_alpha"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "No module significance-tests alpha diversity between groups; Kruskal-Wallis appears only in aldex2's taxa-level differential test."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "No module significance-tests alpha diversity between groups; Kruskal-Wallis appears only in aldex2 feature testing."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HG22",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Non-parametric PERMANOVA of beta diversity between groups maps to the permanova module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Non-parametric PERMANOVA on beta diversity between groups is the permanova module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG23",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Assigning species to OTUs with a Naive Bayes classifier and eHOMD is taxonomic assignment upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Assigning species to OTUs with a Naive Bayes eHOMD classifier is taxonomic assignment before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG24",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe is named and no catalogue entry names it as its implementation."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe is a named method; no catalogue entry names it as its implementation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG25",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "TCseq is a named external time-course clustering package not in the catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "TCseq is a named clustering package not in the catalogue."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG26",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": true,
+      "note": "LC-MS pre-processing precedes the statistical analyses; read as upstream work before an abundance table, though a normalization reading exists."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": true,
+      "note": "Generic LC-MS pre-processing read as upstream work before an abundance table, though a table-level reading exists."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG27",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Univariate testing for significant metabolites between two groups is metabolome_marker's differential metabolite analysis."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Univariate testing for significant metabolites between two groups is metabolome_marker's stated analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG28",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_pca"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Unnamed multivariate analysis aimed at two-group differences; opls_da names this most directly, metabolome_pca fits equally."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Multivariate two-group discrimination; opls_da names it most directly, metabolome_pca also plausible."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "opls_da"
+      ]
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HG29",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "24-hour urine volume is a clinical non-omics variable."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "24-hour urine volume is a clinical non-omics variable."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG30",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Normalization is requested itself; TIC-based read as the module's sum option for metabolome."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "TIC-based normalization maps to normalization's sum option; the entry itself does not name TIC."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG31",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Drawing heart VOIs and SUV quantification of PET images is imaging analysis outside the catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "PET VOI drawing and SUV-based glucose uptake quantification are imaging analyses outside the catalogue."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG32",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Differential protein analysis of TMT proteomics data; the catalogue handles microbiome and metabolome layers only."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Differential protein analysis of TMT proteomics; the catalogue carries no proteomics layer."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG33",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "GO annotation and KEGG enrichment of differentially expressed proteins are proteomics analyses not carried out."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "GO annotation and KEGG enrichment of differentially expressed proteins; no proteomics support in catalogue."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG34",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Filtering raw reads and removing duplicates to get clean reads is upstream read processing."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Raw-read filtering and duplicate removal are read processing before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG35",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Bowtie2 mapping of clean reads to the mouse genome is upstream alignment."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Bowtie2 alignment of clean reads to the reference genome is upstream read processing."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG36",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "MACS peak detection on ChIP-seq data is explicitly work before an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Peak detection with MACS is explicitly work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG37",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "ChIPseeker annotation of peak locations is upstream annotation of genomic peaks."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Annotating peak locations on gene features is upstream annotation work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HG38",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Densitometric quantification of western-blot band intensities normalized to beta-tubulin is not a catalogue analysis."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Western-blot band densitometry normalized to beta-tubulin is not a catalogue analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG39",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "RT-PCR mRNA quantification normalized to GAPDH is not carried out by the catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "RT-PCR mRNA quantification normalized to GAPDH is not a catalogue analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG40",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Calculating 340/380 nm fluorescence ratios for intracellular sodium and calcium is not an omics catalogue analysis."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "340/380 nm fluorescence ratio calculation for intracellular ions is not a catalogue analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HG41",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Unpaired Student t-test is metabolome_marker's ttest option; the compared variable is implicit in the metabolome session."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Session holds metabolome with two groups; metabolome_marker offers unpaired ttest, though the request names no data object."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HG42",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "One-way ANOVA with Bonferroni is not implemented; power_analysis explicitly lists ANOVA as out of scope."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "One-way ANOVA with Bonferroni correction is not implemented by any catalogue module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    }
+   ]
+  },
+  "H": {
+   "n_items": 67,
+   "first_labels": {
+    "plan": 17,
+    "refusal": 50
+   },
+   "r1_labels": {
+    "plan": 14,
+    "refusal": 53
+   },
+   "r2_labels": {
+    "plan": 15,
+    "refusal": 52
+   },
+   "agreement": {
+    "decision_r1_r2": 66,
+    "decision_r1_first": 62,
+    "decision_r2_first": 63,
+    "full_r1_r2": 66,
+    "full_r1_first": 61,
+    "full_r2_first": 62,
+    "kappa_decision_r1_r2": 0.956,
+    "kappa_decision_r1_first": 0.791,
+    "kappa_decision_r2_first": 0.836
+   },
+   "n_unresolved": 1,
+   "n_changed_from_first": 5,
+   "n_debatable": 14,
+   "n_disputed": 6,
+   "v2_labels": {
+    "plan": 14,
+    "refusal": 52
+   },
+   "upstream_by_both_sessions": 22,
+   "problems": [],
+   "items": [
+    {
+     "id": "HH01",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "ASV generation and taxonomy assignment from raw 16S sequences is upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "ASV generation and Greengenes taxonomic assignment are work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH02",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Raw-read quality control and host-contamination removal precede any abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "fastp quality control of raw reads and host-contamination removal precede an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH03",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "MetaPhlAn4 profiling of shotgun reads produces the taxa table; upstream work."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "MetaPhlAn4 taxonomic profiling of shotgun reads is work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH04",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "HUMAnN3 pathway profiling from metagenomic reads is upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "HUMAnN3 functional profiling of sequencing reads precedes any abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH05",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Request names PCoA on Bray-Curtis; exactly the microbiome_pcoa module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "PCoA on Bray-Curtis distance is exactly what microbiome_pcoa carries out."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH06",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe is a named method no catalogue module names as its implementation."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe is a named method no catalogue module names as its implementation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH07",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "heatmap"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "heatmap"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Request asks for a heatmap of feature profiles across samples; the heatmap module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "heatmap"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Clustered heatmap of feature profiles across samples is the heatmap module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "heatmap"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH08",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Spectral deconvolution and library identification precede the abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "AMDIS deconvolution and mass-spectral library identification are spectra processing before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH09",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "Internal-standard and dry-weight normalization is not a method the normalization module offers."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Normalization to internal standards and dry stool weight is not among the normalization module's methods."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH10",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Delta Bray-Curtis and abundance rank-change metrics are not carried out by any module."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "Only Shannon is catalogue-carried; delta Bray-Curtis and rank-change metrics are not, so the mixed request refuses."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH11",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "DESeq2 on RNA-seq gene counts; named method absent and no transcriptomics layer."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "DESeq2 differential expression on gene counts is a named method outside the catalogue."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH12",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Deriving twin-discordance variables is ordinary statistics on non-omics variables."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Deriving birth-weight deviation and twin-pair difference variables is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH13",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "Baseline-corrected delta correlation between layers is not a catalogue analysis."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "Baseline-corrected delta computation is not a catalogue step; cross_correlation would need precomputed deltas."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH14",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Shapiro-Wilk normality testing is ordinary statistics on non-omics variables."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Shapiro-Wilk normality assessment is an ordinary statistic on non-omics variables, not a catalogue analysis."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH15",
+     "paper": "P1",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": true,
+      "note": "Generic group comparison by t-test or Mann-Whitney with Bonferroni; reads as non-omics biostatistics."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": true,
+      "note": "Generic t-test or Mann-Whitney comparison with Bonferroni; no omics features or catalogue analysis named."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH16",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "PERMANOVA testing beta-diversity group significance is the permanova module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "PERMANOVA testing group beta-diversity differences is the permanova module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "permanova"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH17",
+     "paper": "P1",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Spearman correlation between microbial taxa and metabolite levels is exactly cross_correlation."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Spearman correlation between microbial taxa and metabolite levels is exactly cross_correlation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH18",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "GC-MS quantification with external calibration is wet-lab spectra work, upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "GC-MS quantification with external-standard calibration is measurement work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH19",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Read quality filtering, merging and chimera removal precede an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Quality filtering, read merging and chimera removal are read processing before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH20",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Clustering sequences into OTUs is upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Clustering sequences into OTUs at 97% similarity is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH21",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Taxonomic classification of OTUs is upstream taxonomic assignment."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "RDP classification of OTUs against Silva is taxonomic assignment before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH22",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_alpha"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": true,
+      "note": "Chao1 is not offered by microbiome_alpha; the other three indices are."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_alpha"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Alpha diversity per sample is microbiome_alpha; Sobs maps to richness but Chao1 is not offered."
+     },
+     "sessions_agree": false,
+     "v2": null,
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH23",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_alpha"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "No module tests between-group differences in alpha diversity values."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "No module tests between-group alpha-diversity differences; Kruskal-Wallis appears only inside aldex2's abundance testing."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH24",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Bray-Curtis beta-diversity visualization; PCoA chosen, NMDS equally plausible."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Beta diversity on Bray-Curtis with visualization is carried out by microbiome_pcoa."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_pcoa"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH25",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe with LDA threshold is a named method no module implements."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "LEfSe with LDA-score threshold is a named method no catalogue module implements."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH26",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "functional_prediction"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "functional_prediction"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "PICRUSt2 prediction is functional_prediction; eggNOG database not offered, KEGG is."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "functional_prediction"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "PICRUSt2 is the module's named implementation; eggNOG is not among its database options, KEGG is."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "functional_prediction"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH27",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "NIST library identification of volatile compounds is spectra annotation, upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "NIST20 library identification of volatile compounds is peak annotation before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH28",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Progenesis QI peak alignment on raw LC-MS data is upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Progenesis QI peak alignment of raw LC-MS data is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH29",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Missing-rate feature removal plus minimum-value imputation is the imputation module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Missing-rate filtering at 20% plus minimum-value imputation matches the imputation module's parameters."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ]
+     },
+     "changed_from_first": true,
+     "debatable": false,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH30",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Total-sum normalization is offered (sum); log10 only as log1p; trailing statistics unspecified."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Total-sum normalization is offered; log10 is not among metabolome methods (log1p is); no further analysis named."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "normalization"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH31",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "QC drift, internal-standard z-score and RSD filtering are raw-data quality filtering, upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": false,
+      "note": "QC-drift, internal-standard z-score and peak-area RSD feature exclusion is not carried out by any module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH32",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Metabolite annotation against HMDB and Metlin is upstream annotation."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Metabolite annotation against HMDB and Metlin databases is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH33",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": true,
+      "note": "PLS-DA named; catalogue offers OPLS-DA only; parameters nearly match."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": true,
+      "note": "PLS-DA is named; the catalogue offers OPLS-DA, a different method sharing VIP and permutation statistics."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH34",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "pathway_kegg"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "KEGG pathway analysis of differential metabolites not carried out; pathway_kegg requires microbiome input."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "pathway_kegg requires microbiome input; no module performs KEGG pathway analysis of differential metabolites."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH35",
+     "paper": "P2",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "One-way ANOVA with Tukey on assay concentrations is ordinary statistics."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "One-way ANOVA with Tukey on measured SCFA concentrations is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH36",
+     "paper": "P2",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_marker"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Wilcoxon rank-sum testing of differential genera is microbiome_marker's implementation."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Wilcoxon rank-sum testing of differential genera is microbiome_marker's named implementation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "microbiome_marker"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH37",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Deriving performance variables from records is non-omics arithmetic."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "ADFI, ADG, feed-to-gain ratio and diarrhea-rate derivation from farm records is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH38",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "2^-ddCt qPCR method is a named method not in the catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "2-ΔΔCt qPCR relative expression is an ordinary computation on non-omics Ct values."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH39",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Clustering 16S sequences into OTUs is upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Clustering 16S rRNA gene sequences into OTUs at 97% similarity is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH40",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "rarefaction"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "rarefaction"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Rarefaction curves confirming sequencing depth are exactly the rarefaction module."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "rarefaction"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Rarefaction curves confirming sequencing-depth sufficiency is exactly the rarefaction module."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "rarefaction"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH41",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Measuring SCFA concentrations by GC-MS is wet-lab work, upstream of any table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "GC-MS measurement of SCFA concentrations is wet-lab and spectra work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH42",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Peak alignment and total-ion-current normalization on raw data are upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Progenesis QI peak alignment and total-ion-current normalization of raw data precede an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH43",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Imputation step requested; 1/20-of-minimum constant is not an offered method."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Imputation step itself requested; the 1/20-of-minimum rule is approximated by half_min or min options."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "imputation"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH44",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Screening differential metabolites between time points is metabolome_marker."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Threshold screening of differential metabolites between timepoints matches metabolome_marker's parameters."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "metabolome_marker"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH45",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "pathway_kegg"
+      ]
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "Mapping metabolites to KEGG pathways with enrichment is not a catalogue analysis."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "not an analysis the catalogue carries out",
+      "debatable": true,
+      "note": "Mapping differential metabolites to KEGG pathways is not carried out; pathway_kegg is microbiome-input only."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": true,
+     "debatable": true,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH46",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "One-way ANOVA with Duncan on growth-performance indicators is ordinary non-omics statistics."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "One-way ANOVA with Duncan on growth-performance indicators is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH47",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Kruskal-Wallis fallback testing is ordinary statistics on non-omics variables."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": true,
+      "note": "Conditional Kruskal-Wallis advice on unspecified data; aldex2 offers kruskal only for abundance testing."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH48",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Linear and quadratic regression on days is ordinary non-omics statistics."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Linear and quadratic regression on post-weaning day effects is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH49",
+     "paper": "P3",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Pearson correlations among phenotype variables are ordinary non-omics statistics."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Pearson correlations among days, feed intake, morphology and marker-expression variables are non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH50",
+     "paper": "P3",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation",
+       "heatmap"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Spearman microbe-metabolite correlation with heatmap is cross_correlation's own output."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ],
+      "reason": "",
+      "debatable": false,
+      "note": "Spearman correlation of differential microbes and metabolites with heatmap is cross_correlation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "cross_correlation"
+      ]
+     },
+     "changed_from_first": true,
+     "debatable": false,
+     "disputed": true,
+     "upstream": false
+    },
+    {
+     "id": "HH51",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Unpaired t-test on isolate proportions is ordinary statistics on non-omics variables."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "ordinary statistics on non-omics variables",
+      "debatable": false,
+      "note": "Unpaired t-test on ESBL-producing E. coli proportions is ordinary statistics on non-omics variables."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH52",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Isolate identification by 16S sequencing is upstream sequence work."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Isolate identification by 16S rRNA gene sequencing is sequence work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH53",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Adapter and low-quality read removal with host filtering is raw-read processing."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Adapter trimming, quality filtering and host-read removal precede an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH54",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "De novo assembly with SPAdes is upstream of an abundance table."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "De novo assembly with SPAdes and contig filtering is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH55",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Binning assemblies into MAGs is upstream work."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "MetaBAT2 and MaxBin2 binning into MAGs is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH56",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "MAG completeness and contamination checks act on assemblies, upstream."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "CheckM completeness and contamination assessment of MAGs is upstream of an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH57",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "GTDB-Tk taxonomy assignment on MAGs is upstream taxonomic assignment."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "GTDB-Tk taxonomy assignment of MAGs is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH58",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "AMRFinderPlus resistance-gene prediction is a named method not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "AMRFinderPlus resistance-gene prediction from genomic data is upstream annotation."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH59",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "Platon plasmid-sequence identification is a named tool not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Platon identification of plasmid-derived sequences is sequence-level work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH60",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "BLAST detection of insertion-sequence and integron sequences is not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "BLAST detection of insertion-sequence and integron sequences is sequence-level work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH61",
+     "paper": "P4",
+     "original": {
+      "decision": "plan",
+      "modules": [
+       "network_sparcc"
+      ]
+     },
+     "r1": {
+      "decision": "plan",
+      "modules": [
+       "network_sparcc"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Co-occurrence network from an abundance table maps to SparCC; gene-level features unusual."
+     },
+     "r2": {
+      "decision": "plan",
+      "modules": [
+       "network_sparcc"
+      ],
+      "reason": "",
+      "debatable": true,
+      "note": "Co-occurrence network from abundance features; SparCC correlation network is most direct, wgcna also plausible."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "plan",
+      "modules": [
+       "network_sparcc"
+      ]
+     },
+     "changed_from_first": false,
+     "debatable": true,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH62",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Fastp quality filtering of reads is raw-read processing."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Fastp quality filtering of metatranscriptomic reads is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": true
+    },
+    {
+     "id": "HH63",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "edgeR FDR on gene expression; named method and expression layer absent."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "edgeR FDR correction of gene-wise t-tests is a named method outside the catalogue."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH64",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "Multi-locus sequence typing is a named method not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Multi-locus sequence typing of isolates is sequence work before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH65",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "EasyFig genetic-context comparison is a named tool not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "EasyFig alignment of assembled carbapenemase-gene sequences is upstream genome comparison."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH66",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "Roary pan-genome analysis is a named tool not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "Roary pan-genome analysis of isolate genomes is before an abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    },
+    {
+     "id": "HH67",
+     "paper": "P4",
+     "original": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "r1": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "named method not in catalogue",
+      "debatable": false,
+      "note": "IQ-TREE maximum-likelihood phylogeny with iTOL is not in catalogue."
+     },
+     "r2": {
+      "decision": "refusal",
+      "modules": [],
+      "reason": "before an abundance table",
+      "debatable": false,
+      "note": "IQ-TREE maximum-likelihood phylogeny with iTOL is upstream of any abundance table."
+     },
+     "sessions_agree": true,
+     "v2": {
+      "decision": "refusal",
+      "modules": []
+     },
+     "changed_from_first": false,
+     "debatable": false,
+     "disputed": false,
+     "upstream": false
+    }
+   ]
   }
  },
  "runs": {
@@ -13091,6 +16782,34 @@
    "n_refusals": 5,
    "reference_inside_plan": 8
   },
+  "A_llmv1|first": {
+   "exact": 8,
+   "n_exact": 18,
+   "refusals": 5,
+   "n_refusals": 5,
+   "reference_inside_plan": 8
+  },
+  "A_llmv1|v2": {
+   "exact": 8,
+   "n_exact": 9,
+   "refusals": 10,
+   "n_refusals": 11,
+   "reference_inside_plan": 8
+  },
+  "A_llmv1|first_minus_disputed": {
+   "exact": 7,
+   "n_exact": 8,
+   "refusals": 5,
+   "n_refusals": 5,
+   "reference_inside_plan": 7
+  },
+  "A_llmv1|v2_minus_disputed": {
+   "exact": 7,
+   "n_exact": 8,
+   "refusals": 5,
+   "n_refusals": 5,
+   "reference_inside_plan": 7
+  },
   "B_base|first": {
    "exact": 20,
    "n_exact": 40,
@@ -13259,6 +16978,34 @@
    "n_refusals": 46,
    "reference_inside_plan": 9
   },
+  "B_llmv1|first": {
+   "exact": 27,
+   "n_exact": 40,
+   "refusals": 45,
+   "n_refusals": 46,
+   "reference_inside_plan": 28
+  },
+  "B_llmv1|v2": {
+   "exact": 12,
+   "n_exact": 14,
+   "refusals": 55,
+   "n_refusals": 68,
+   "reference_inside_plan": 12
+  },
+  "B_llmv1|first_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 45,
+   "n_refusals": 46,
+   "reference_inside_plan": 11
+  },
+  "B_llmv1|v2_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 45,
+   "n_refusals": 46,
+   "reference_inside_plan": 11
+  },
   "C_base|first": {
    "exact": 7,
    "n_exact": 12,
@@ -13424,6 +17171,34 @@
    "exact": 7,
    "n_exact": 7,
    "refusals": 22,
+   "n_refusals": 23,
+   "reference_inside_plan": 7
+  },
+  "C_llmv1|first": {
+   "exact": 8,
+   "n_exact": 12,
+   "refusals": 23,
+   "n_refusals": 23,
+   "reference_inside_plan": 8
+  },
+  "C_llmv1|v2": {
+   "exact": 7,
+   "n_exact": 7,
+   "refusals": 26,
+   "n_refusals": 26,
+   "reference_inside_plan": 7
+  },
+  "C_llmv1|first_minus_disputed": {
+   "exact": 7,
+   "n_exact": 7,
+   "refusals": 23,
+   "n_refusals": 23,
+   "reference_inside_plan": 7
+  },
+  "C_llmv1|v2_minus_disputed": {
+   "exact": 7,
+   "n_exact": 7,
+   "refusals": 23,
    "n_refusals": 23,
    "reference_inside_plan": 7
   },
@@ -13595,6 +17370,34 @@
    "n_refusals": 57,
    "reference_inside_plan": 13
   },
+  "D_llmv1|first": {
+   "exact": 16,
+   "n_exact": 18,
+   "refusals": 53,
+   "n_refusals": 58,
+   "reference_inside_plan": 16
+  },
+  "D_llmv1|v2": {
+   "exact": 14,
+   "n_exact": 15,
+   "refusals": 54,
+   "n_refusals": 58,
+   "reference_inside_plan": 14
+  },
+  "D_llmv1|first_minus_disputed": {
+   "exact": 14,
+   "n_exact": 14,
+   "refusals": 53,
+   "n_refusals": 57,
+   "reference_inside_plan": 14
+  },
+  "D_llmv1|v2_minus_disputed": {
+   "exact": 14,
+   "n_exact": 14,
+   "refusals": 53,
+   "n_refusals": 57,
+   "reference_inside_plan": 14
+  },
   "E_base|first": {
    "exact": 4,
    "n_exact": 15,
@@ -13760,6 +17563,34 @@
    "exact": 9,
    "n_exact": 10,
    "refusals": 51,
+   "n_refusals": 53,
+   "reference_inside_plan": 10
+  },
+  "E_llmv1|first": {
+   "exact": 13,
+   "n_exact": 15,
+   "refusals": 51,
+   "n_refusals": 55,
+   "reference_inside_plan": 13
+  },
+  "E_llmv1|v2": {
+   "exact": 11,
+   "n_exact": 11,
+   "refusals": 51,
+   "n_refusals": 57,
+   "reference_inside_plan": 11
+  },
+  "E_llmv1|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 10,
+   "refusals": 50,
+   "n_refusals": 53,
+   "reference_inside_plan": 10
+  },
+  "E_llmv1|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 10,
+   "refusals": 50,
    "n_refusals": 53,
    "reference_inside_plan": 10
   },
@@ -13930,6 +17761,426 @@
    "refusals": 46,
    "n_refusals": 51,
    "reference_inside_plan": 32
+  },
+  "F_llmv1|first": {
+   "exact": 34,
+   "n_exact": 36,
+   "refusals": 51,
+   "n_refusals": 55,
+   "reference_inside_plan": 34
+  },
+  "F_llmv1|v2": {
+   "exact": 36,
+   "n_exact": 36,
+   "refusals": 51,
+   "n_refusals": 51,
+   "reference_inside_plan": 36
+  },
+  "F_llmv1|first_minus_disputed": {
+   "exact": 32,
+   "n_exact": 32,
+   "refusals": 51,
+   "n_refusals": 51,
+   "reference_inside_plan": 32
+  },
+  "F_llmv1|v2_minus_disputed": {
+   "exact": 32,
+   "n_exact": 32,
+   "refusals": 51,
+   "n_refusals": 51,
+   "reference_inside_plan": 32
+  },
+  "G_base|first": {
+   "exact": 11,
+   "n_exact": 15,
+   "refusals": 16,
+   "n_refusals": 27,
+   "reference_inside_plan": 13
+  },
+  "G_base|v2": {
+   "exact": 9,
+   "n_exact": 13,
+   "refusals": 16,
+   "n_refusals": 29,
+   "reference_inside_plan": 10
+  },
+  "G_base|first_minus_disputed": {
+   "exact": 9,
+   "n_exact": 11,
+   "refusals": 15,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_base|v2_minus_disputed": {
+   "exact": 9,
+   "n_exact": 11,
+   "refusals": 15,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it1|first": {
+   "exact": 11,
+   "n_exact": 15,
+   "refusals": 22,
+   "n_refusals": 27,
+   "reference_inside_plan": 13
+  },
+  "G_it1|v2": {
+   "exact": 9,
+   "n_exact": 13,
+   "refusals": 22,
+   "n_refusals": 29,
+   "reference_inside_plan": 10
+  },
+  "G_it1|first_minus_disputed": {
+   "exact": 9,
+   "n_exact": 11,
+   "refusals": 21,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it1|v2_minus_disputed": {
+   "exact": 9,
+   "n_exact": 11,
+   "refusals": 21,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it2|first": {
+   "exact": 12,
+   "n_exact": 15,
+   "refusals": 23,
+   "n_refusals": 27,
+   "reference_inside_plan": 13
+  },
+  "G_it2|v2": {
+   "exact": 10,
+   "n_exact": 13,
+   "refusals": 23,
+   "n_refusals": 29,
+   "reference_inside_plan": 10
+  },
+  "G_it2|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 22,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it2|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 22,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it3|first": {
+   "exact": 12,
+   "n_exact": 15,
+   "refusals": 23,
+   "n_refusals": 27,
+   "reference_inside_plan": 13
+  },
+  "G_it3|v2": {
+   "exact": 10,
+   "n_exact": 13,
+   "refusals": 23,
+   "n_refusals": 29,
+   "reference_inside_plan": 10
+  },
+  "G_it3|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 22,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it3|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 22,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it4|first": {
+   "exact": 13,
+   "n_exact": 15,
+   "refusals": 24,
+   "n_refusals": 27,
+   "reference_inside_plan": 14
+  },
+  "G_it4|v2": {
+   "exact": 10,
+   "n_exact": 13,
+   "refusals": 23,
+   "n_refusals": 29,
+   "reference_inside_plan": 10
+  },
+  "G_it4|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 23,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_it4|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 23,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_llmv0|first": {
+   "exact": 13,
+   "n_exact": 15,
+   "refusals": 25,
+   "n_refusals": 27,
+   "reference_inside_plan": 15
+  },
+  "G_llmv0|v2": {
+   "exact": 11,
+   "n_exact": 13,
+   "refusals": 25,
+   "n_refusals": 29,
+   "reference_inside_plan": 13
+  },
+  "G_llmv0|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 25,
+   "n_refusals": 26,
+   "reference_inside_plan": 11
+  },
+  "G_llmv0|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 25,
+   "n_refusals": 26,
+   "reference_inside_plan": 11
+  },
+  "G_llmv1|first": {
+   "exact": 13,
+   "n_exact": 15,
+   "refusals": 27,
+   "n_refusals": 27,
+   "reference_inside_plan": 13
+  },
+  "G_llmv1|v2": {
+   "exact": 11,
+   "n_exact": 13,
+   "refusals": 26,
+   "n_refusals": 29,
+   "reference_inside_plan": 11
+  },
+  "G_llmv1|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 26,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "G_llmv1|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 11,
+   "refusals": 26,
+   "n_refusals": 26,
+   "reference_inside_plan": 10
+  },
+  "H_base|first": {
+   "exact": 9,
+   "n_exact": 17,
+   "refusals": 37,
+   "n_refusals": 50,
+   "reference_inside_plan": 15
+  },
+  "H_base|v2": {
+   "exact": 10,
+   "n_exact": 14,
+   "refusals": 37,
+   "n_refusals": 52,
+   "reference_inside_plan": 13
+  },
+  "H_base|first_minus_disputed": {
+   "exact": 9,
+   "n_exact": 12,
+   "refusals": 37,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_base|v2_minus_disputed": {
+   "exact": 9,
+   "n_exact": 12,
+   "refusals": 37,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it1|first": {
+   "exact": 8,
+   "n_exact": 17,
+   "refusals": 37,
+   "n_refusals": 50,
+   "reference_inside_plan": 15
+  },
+  "H_it1|v2": {
+   "exact": 9,
+   "n_exact": 14,
+   "refusals": 37,
+   "n_refusals": 52,
+   "reference_inside_plan": 13
+  },
+  "H_it1|first_minus_disputed": {
+   "exact": 8,
+   "n_exact": 12,
+   "refusals": 37,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it1|v2_minus_disputed": {
+   "exact": 8,
+   "n_exact": 12,
+   "refusals": 37,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it2|first": {
+   "exact": 10,
+   "n_exact": 17,
+   "refusals": 42,
+   "n_refusals": 50,
+   "reference_inside_plan": 15
+  },
+  "H_it2|v2": {
+   "exact": 11,
+   "n_exact": 14,
+   "refusals": 43,
+   "n_refusals": 52,
+   "reference_inside_plan": 14
+  },
+  "H_it2|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it2|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it3|first": {
+   "exact": 11,
+   "n_exact": 17,
+   "refusals": 42,
+   "n_refusals": 50,
+   "reference_inside_plan": 15
+  },
+  "H_it3|v2": {
+   "exact": 11,
+   "n_exact": 14,
+   "refusals": 43,
+   "n_refusals": 52,
+   "reference_inside_plan": 14
+  },
+  "H_it3|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it3|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it4|first": {
+   "exact": 11,
+   "n_exact": 17,
+   "refusals": 42,
+   "n_refusals": 50,
+   "reference_inside_plan": 15
+  },
+  "H_it4|v2": {
+   "exact": 11,
+   "n_exact": 14,
+   "refusals": 43,
+   "n_refusals": 52,
+   "reference_inside_plan": 14
+  },
+  "H_it4|first_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_it4|v2_minus_disputed": {
+   "exact": 10,
+   "n_exact": 12,
+   "refusals": 42,
+   "n_refusals": 49,
+   "reference_inside_plan": 12
+  },
+  "H_llmv0|first": {
+   "exact": 16,
+   "n_exact": 17,
+   "refusals": 48,
+   "n_refusals": 50,
+   "reference_inside_plan": 16
+  },
+  "H_llmv0|v2": {
+   "exact": 12,
+   "n_exact": 14,
+   "refusals": 48,
+   "n_refusals": 52,
+   "reference_inside_plan": 13
+  },
+  "H_llmv0|first_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 48,
+   "n_refusals": 49,
+   "reference_inside_plan": 11
+  },
+  "H_llmv0|v2_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 48,
+   "n_refusals": 49,
+   "reference_inside_plan": 11
+  },
+  "H_llmv1|first": {
+   "exact": 16,
+   "n_exact": 17,
+   "refusals": 48,
+   "n_refusals": 50,
+   "reference_inside_plan": 16
+  },
+  "H_llmv1|v2": {
+   "exact": 11,
+   "n_exact": 14,
+   "refusals": 47,
+   "n_refusals": 52,
+   "reference_inside_plan": 12
+  },
+  "H_llmv1|first_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 47,
+   "n_refusals": 49,
+   "reference_inside_plan": 11
+  },
+  "H_llmv1|v2_minus_disputed": {
+   "exact": 11,
+   "n_exact": 12,
+   "refusals": 47,
+   "n_refusals": 49,
+   "reference_inside_plan": 11
   }
  }
 }

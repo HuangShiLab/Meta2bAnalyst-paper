@@ -240,19 +240,23 @@ Sessions are file-name presets. Second labels are the labels agreed by two indep
 | D | 76 | 4 | 18 | 58 | 15 / 58 | 38 | 38 | 54 | 0 | 22 | 0 | heatmap, microbiome_alpha, microbiome_marker, microbiome_pcoa, normalization, permanova, power_analysis, rarefaction, unifrac |
 | E | 70 | 4 | 15 | 55 | 11 / 57 | 35 | 35 | 28 | 12 | 30 | 0 | aldex2, cross_correlation, diablo, heatmap, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_pcoa, normalization, permanova |
 | F | 91 | 4 | 36 | 55 | 36 / 51 | 45 | 46 | 0 | 14 | 77 | 0 | aldex2, cross_correlation, heatmap, imputation, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_nmds, microbiome_pcoa, normalization, opls_da, paired_differential_test, pathway_kegg, permanova, random_forest, rarefaction, unifrac, volcano |
+| G | 42 | 4 | 15 | 27 | 13 / 29 | 22 | 20 | 10 | 17 | 15 | 0 | aldex2, imputation, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_pcoa, normalization, opls_da, outlier_detection, permanova, random_forest, volcano |
+| H | 67 | 4 | 17 | 50 | 14 / 52 | 33 | 34 | 17 | 0 | 50 | 0 | cross_correlation, functional_prediction, heatmap, imputation, metabolome_marker, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, normalization, pathway_kegg, permanova, rarefaction |
 
 ## Table S6. How each request set was authored, in the words of its item file
 
 | Set | Author | Papers chosen by | Record of the item file |
 |------|------|---------------------|------------------------------------------------------------|
 | A | working session | development working session; source texts not kept | Held-out planning-accuracy benchmark (round 15, 2026-12-13). Items are derived from the Methods sections of published studies that were NOT used to author or tune the 50-request development benchmark: Moving Pictures (Caporaso et al. 2011, Genome Biol), EMP release 1 (Thompson et al. 2017, Nature), American Gut Project (McDonald et al. 2018, mSystems), Thomas et al. 2019 (Nat Med, CRC shotgun), Li et al. 2025 (Front Microbiol, osteosarcoma microbiome-metabolome), Cosma et al. 2025/2026 (PLoS ONE, cross-omics prediction), plus two method-name-anchored cross-omics requests whose method provenance is a 2025 field review (PMC12010094). Each item records the verbatim source sentence (or its faithful translation into the query language). Reference module sets contain exactly the modules the query names; refusal items name analyses that are genuinely outside the platform (absent module or absen |
-| B | isolated session | prescribed searches given in the session's brief (45) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
-| C | isolated session | prescribed searches given in the session's brief (45) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
-| D | isolated session | prescribed searches given in the session's brief (45) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
-| E | isolated session | prescribed searches given in the session's brief (45) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
+| B | isolated session | prescribed searches given in the session's brief (47) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
+| C | isolated session | prescribed searches given in the session's brief (47) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
+| D | isolated session | prescribed searches given in the session's brief (47) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
+| E | isolated session | prescribed searches given in the session's brief (47) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
 | F | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-14 by an isolated session that received only the module catalogue, the reference rule and the four prescribed searches. Each search was run once through the Europe PMC REST API (sorted by publication date, most recent first) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 2 (1 result skipped: review); search 2 qualified at rank 11 (10 skipped: 1 already taken as P1 and carrying a microbiome layer, 3 further papers carrying a microbiome layer, 5 judged not to be metabolomics studies because metabolomics was only an auxiliary assay in a study of another kind, 1 with no Methods section in the JATS full text); search 3 qualified at rank 2 (1 skipped: the paper already taken as P1); search 4 qualified at rank 7 (6 skipped: 5 reviews, 1 whose JATS Methods contain no analysis steps because they are delegated to supporting infor |
+| G | isolated session | prescribed searches, fixed in a committed brief | Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); sea |
+| H | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-16 by an isolated session that was given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches; no planner output, no item of any earlier set and no project code was consulted. Each search was run exactly once against the Europe PMC REST API (open access, full text, FIRST_PDATE 2024-07-01 to 2026-11-30, sorted P_PDATE_D desc) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 8 (seven candidates skipped: three reviews, one paper whose Methods contained fewer than five statistical or bioinformatic analysis steps, three papers failing the layer requirement); search 2 qualified at rank 7 (six skipped: one paper on the exclusion list, two reviews, three failing the layer requirement); search 3 qualified at rank 5 (four skipped: two papers on the exclusion list, one review, one failing the laye |
 
-The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (45).
+The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (47).
 
 ## Table S7. Every source of every request set
 
@@ -287,6 +291,14 @@ The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`
 | F | P2 | Kotanidis CP, Schuermans A, Choksi P, Lasky-Su J, Natarajan P, Li L, Rohatgi A, Karlson E, Liao K, Merola JF, Garshick M, Antoniades C, Blankstein R, Honigberg M, Buckley | https://pmc.ncbi.nlm.nih.gov/articles/PMC13676150/ | 2026 | 14 |
 | F | P3 | Liu H, Xu T, Guo Y, Zhou X, Yan C, Zhu B, Xie Y. Gut microbiota and metabolic characteristics in PWHIV with metabolic dysfunction-associated steatotic liver disease (MASL | https://pmc.ncbi.nlm.nih.gov/articles/PMC13644625/ | 2026 | 20 |
 | F | P4 | Tian H, Zhu L, Zhang Y, Chen M, Zuo X, Wu Y, Wang H, Lv Z, Huang Q, Wu M, Wu E, Zeng J, Wang X. Gut microbial histamine and serotonin promote cerebrovascular angiogenesis | https://pmc.ncbi.nlm.nih.gov/articles/PMC13684997/ | 2026 | 21 |
+| G | P1 | Chang CC, Liu TC, Lu CJ, et al. Explainable machine learning model for identifying key gut microbes and metabolites biomarkers associated with myasthenia gravis. Comput S | https://pmc.ncbi.nlm.nih.gov/articles/PMC11035017/ | 2024 | 15 |
+| G | P2 | Ju HM, Ahn YW, Ok SM, et al. Distinctive salivary oral microbiome in patients with burning mouth syndrome depending on pain intensity compared to healthy subjects. J Dent | https://pmc.ncbi.nlm.nih.gov/articles/PMC11762631/ | 2024 | 10 |
+| G | P3 | Yozgat I, Cakir U, Serdar MA, et al. Longitudinal non-targeted metabolomic profiling of urine samples for monitoring of kidney transplantation patients. Ren Fail. 2024;46 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10791079/ | 2024 | 5 |
+| G | P4 | Zhao Y, Lu Z, Zhang H, et al. Sodium-glucose exchanger 2 inhibitor canagliflozin promotes mitochondrial metabolism and alleviates salt-induced cardiac hypertrophy via pre | https://pmc.ncbi.nlm.nih.gov/articles/PMC11976408/ | 2024 | 12 |
+| H | P1 | Yang J, Wang J, Huang N, et al. Microbiota–Bile acid decoupling contributes to altered postnatal growth and metabolism in sFGR: a twin-paired dynamic study with FMT valid | https://pmc.ncbi.nlm.nih.gov/articles/PMC13794867/ | 2026 | 17 |
+| H | P2 | Wu L, Zhao S, Han Y, et al. Modulatory effects of non-ethanol components of Baijiu on gut microbiota and metabolic profiles: insights from an in vitro gastrointestinal fe | https://pmc.ncbi.nlm.nih.gov/articles/PMC13852714/ | 2026 | 19 |
+| H | P3 | Chen S, Fu W, Chen Z, et al. Developmental changes in the intestinal barrier, intestinal stem cells, enteric glial cells, intestinal microbiota and intestinal metabolites | https://pmc.ncbi.nlm.nih.gov/articles/PMC13812989/ | 2026 | 14 |
+| H | P4 | Ota Y, Nukui Y, Gu Y, et al. Genomic insights into activated antimicrobial resistance of in situ hospital-wastewater biofilm. Biofilm. 2026;12:100377. doi:10.1016/j.biofl | https://pmc.ncbi.nlm.nih.gov/articles/PMC13320429/ | 2026 | 17 |
 
 Set A names its sources without links; one of them is a field review, which is why the sets hold 28 research papers and 29 sources.
 
@@ -324,91 +336,276 @@ Use module names exactly as spelled in the catalogue. Output the JSON lines
 only, with no explanations.
 ```
 
+**llmv1** (`prompt_v1.md`, sha256 2b29fe22, first committed 2026-12-14 16:59:53, 1005 words)
+
+```
+# Planner instructions (version 1)
+
+You are the planning component of Meta2bAnalyst, a platform in which
+microbiome and metabolome analyses are run as registered modules. A user
+writes a request in natural language (English or Chinese). You return the
+modules to run.
+
+You are given
+
+- the module catalogue: one line per module, "name [category]: description";
+- for each request: its identifier, the files in the user's session, and the
+  request itself.
+
+For every request return exactly one JSON object on one line, in the order in
+which the requests are given, in one of these two forms
+
+{"id": "<request id>", "modules": ["<module name>", ...]}
+
+{"id": "<request id>", "clarification": true}
+
+Return modules only when the request asks for analyses that modules in the
+catalogue carry out and that the session's data allow; name those modules and
+no others. When the platform cannot carry out the request as asked, return a
+clarification instead of a plan.
+
+Decide each request on its own, with these checks in this order. The first
+check that fails gives a clarification.
+
+1. Before an abundance table. The modules work on finished abundance tables
+   (omics features by sample) and on sample metadata, not on anything that
+   precedes such a table. Work that produces the table is never carried out:
+   whatever is done to sequencing reads or other raw sequences
+   (demultiplexing, quality filtering, trimming, denoising, merging paired
+   reads, removing chimeras, clustering into OTUs or ASVs, assembling,
+   binning, aligning sequences), assigning taxonomy to sequences, and
+   processing or annotating spectra (detecting, picking or aligning peaks,
+   extracting components, identifying metabolites or predicting their
+   formulas from peaks). What is done to the values of a finished table
+   (bringing them to a common scale, transforming them, filling in missing
+   values, removing samples) and the mapping of metabolites to pathways are
+   not such work.
+
+2. Ordinary statistics on other variables. Statistics on variables that are
+   not omics data are not carried out: summaries and tests of participant
+   characteristics, clinical or laboratory measurements, questionnaire data,
+   or model performance values. A sample metadata file in the session does
+   not make them supported. This check does not cover an analysis that a
+   module's description defines on omics data together with metadata
+   variables.
+
+3. A named method that is not in the catalogue. When the request names a
+   method, model, algorithm, tool or software and no catalogue description
+   names it as what a module runs, the platform cannot carry out the request,
+   even when a module has the same purpose, shares a statistic, or lists
+   other ways of doing the same step. A method related to one in the
+   catalogue is still absent when it has a name of its own: an extension, a
+   differently named variant, another member of the same family.
+
+   None of these is a named method:
+   - a step asked for in general words (bringing values to a common scale,
+     transforming or standardizing them, filling in missing values, detecting
+     or removing outliers, correcting for batch effects), even when the
+     variant the request describes is not among the options the module lists;
+     an algorithm or model named as the way to do the step is a named method;
+   - a statistic, index or option that a module's description lists, under
+     that name or a synonymous one, or covers by a broader term;
+   - a package or function named as the tool for an analysis that the
+     catalogue carries out.
+
+4. Every part of the request. A request is supported only when every analysis
+   it asks for can be run on everything it names. Return a clarification for
+   the whole request, not a plan for the part that can be run, when one step
+   cannot be carried out, or when an analysis is asked for on more kinds of
+   data than the module works on. A module works on what its description
+   says: one described as relating taxa to metabolites does not also relate
+   them to clinical or other measured variables.
+
+   Not a separate step: how an analysis is run. A distance, test, index,
+   transformation, correction for multiple testing, number of components or
+   cross-validation folds that the request presents as part of one analysis
+   is an option of that analysis, not a second step. Plan the one module that
+   carries out the analysis, without a second module for the detail.
+
+5. Which modules. Otherwise plan exactly the modules that carry out the
+   analyses asked for: those the request names, and those whose description
+   names an analysis that the request describes in other words.
+
+   - A module is not chosen because its result would bear on the question.
+     The request has to ask for what a module does: whether groups differ,
+     how samples or features compare, relate or cluster, what separates
+     groups, or a specific kind of output such as a corrected table or a
+     plot. A request to examine, assess or visualize a matter without asking
+     for any such analysis is not carried out.
+   - When the request names no method or statistic and several modules could
+     carry out the analysis it describes, choose the one whose description
+     names that analysis most directly: the module whose stated purpose it
+     is, for the layer the request names (microbiome or metabolome), rather
+     than one that offers it as an option or uses it as a step. When two
+     match about equally, still plan the more direct one.
+   - An analysis asked for on a layer for which no module offers it is not
+     carried out.
+   - A module that relates two omics layers is not allowed in a session that
+     holds only one of them.
+   - Plan data_validator, normalization, imputation or report_generator only
+     when the request asks for that step itself. A statement that data were
+     already normalized or otherwise prepared does not ask for it. Plan a
+     plotting or summary module only when the request asks for that plot or
+     summary.
+
+Use module names exactly as spelled in the catalogue. Output the JSON lines
+only, with no explanations. Never return an empty list of modules: when no
+module belongs, return a clarification.
+```
+
+Change log of prompt v1, written by the session that wrote it:
+
+# Changelog: planner prompt, version 0 to version 1
+
+Version 0's opening description, output forms and closing format sentences
+are unchanged. New text: five ordered checks placed before the closing
+sentences.
+
+| # | What the change says | Set F ids and failure classes that exposed it | General or tied to set F's wording | Risk of wrong refusals or extra modules elsewhere |
+|---|---|---|---|---|
+| 1 | Frame: decide each request alone, run the checks in order, the first failing check gives a clarification; never return an empty module list. | None. | General. | None expected. |
+| 2 | Check 1: work that produces an abundance table (read and spectra processing, taxonomic assignment of sequences, spectral annotation) is never carried out; operations on the values of a finished table and the mapping of metabolites to pathways are not such work. | None: version 0 refused all such requests. | General; list follows rule (c). | Low. A table-level step worded like read processing could be refused. |
+| 3 | Check 2: statistics on variables that are not omics data are not carried out, except a module's analysis on omics data together with metadata variables. | None: version 0 refused all such requests. | General (rule d). | Low. An ordination-metadata analysis could be refused. |
+| 4 | Check 3: a named method, model, algorithm, tool or software that no catalogue description names as what a module runs gives a clarification, even when a module shares the purpose, the statistic or the step; a related method with a name of its own is absent. | HF42, HF90 (missed refusal: unrelated plan returned); HF48 (missed refusal: scaffolding-only plan); HF40 (unrelated plan) only if its rule is read as a named method. | General (rule a). | Moderate. A request naming an ordinary statistic or a near-synonym of a listed option could be refused; row 5 limits this. |
+| 5 | Check 3 guards: not a named method is a step asked for in general words even if the described variant is not a listed option (a named algorithm or model is); a listed statistic, index or option under the same, a synonymous or a broader name; a package named as the tool for a catalogue analysis. | None failed. Keeps version 0's correct plans on normalization, imputation and differential-test requests. | General. | A named algorithm read as general words gives a plan where a refusal is right. |
+| 6 | Check 4: a request is supported only when every analysis can be run on everything it names; otherwise a clarification for the whole request, not a plan for the runnable part. A module works on what its description says. | HF66 (missed refusal: unrelated plan returned). | General (rule h). | Moderate. A secondary clause could be taken for an unsupported step; row 7 limits this. |
+| 7 | Check 4: details of how one analysis is run are options of the one module that carries it out; no second module for the detail. | None under the second labels; HF19 and HF30 (under-planning) under the first labels. | General. | Under-planning where a request holds two analyses and one is read as a detail. |
+| 8 | Check 5: plan exactly the modules that carry out the analyses asked for; a module is not chosen because its result bears on the question; a request to examine or assess a matter without asking for an analysis is not carried out. | HF37 (missed refusal: unrelated plan returned); HF12 (same class) if reached by it. | General (rule e). | Moderate. A loosely worded but supported request could be refused. |
+| 9 | Check 5: when no method or statistic is named and several modules qualify, plan the most direct one, also when two match equally; an analysis asked for on a layer without a module is not carried out. | None: version 0 chose the direct module throughout. | General (rule g). | Low. With two equal matches the chosen module may differ from the reference. |
+| 10 | Check 5: a module that relates two omics layers is not allowed in a one-layer session. | None: set F holds no such request. | General (rule b). | Low. A module wrongly judged two-layer would give a wrong refusal. |
+| 11 | Check 5: data_validator, normalization, imputation and report_generator only when the request asks for that step; a presupposed step is not asked for; a plotting or summary module only when that plot or summary is asked for. | None failed; HF19 (under-planning) under the first labels is not repaired. | General (rule f). | Low. A requested preparation step read as presupposed gives under-planning. |
+
+Not repaired. HF19, HF30, HF63 and HF80 failed only under the first labels:
+the second labels equal version 0's output, so a rule changing them would fit
+the first labelling alone. HF40 was left alone as well, because the two
+labellings did not agree on it and check 3 leaves it to the reading of
+whether a plain threshold rule is a named method.
+
 ## Table S9. Held-out comparison under the first labels: every set × planner cell
 
 Status is derived from the commit histories (11). Decomposition of the plan items: exact; reference planned with extra modules only; part of the reference; refused; planned without the reference.
 
 | Set | Planner | Status | Exact | Wilson 95% | Refusals | Wilson 95% | Exact | Extra only | Part | Refused | Without | Macro P | Macro R |
-|------|-------|------|------|------|------|------|------|------|------|------|------|------|------|
+|------|--------|------|------|------|------|------|------|------|------|------|------|------|------|
 | A | Baseline | blind | 11/18 | [0.386, 0.797] | 3/5 | [0.231, 0.882] | 11 | 1 | 1 | 1 | 4 | 0.704 | 0.694 |
 | A | Iteration 1 | repair source | 15/18 | [0.608, 0.942] | 5/5 | [0.566, 1.0] | 15 | 2 | 1 | 0 | 0 | 0.944 | 0.972 |
 | A | Iteration 2 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
 | A | Iteration 3 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
 | A | Iteration 4 (rule mode) | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
 | A | Language model, prompt v0 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 1 | 2 | 0 | 1 | 0.917 | 0.889 |
+| A | Language model, prompt v1 | in-distribution | 8/18 | [0.246, 0.663] | 5/5 | [0.566, 1.0] | 8 | 0 | 3 | 6 | 1 | 0.611 | 0.528 |
 | B | Baseline | blind | 20/40 | [0.352, 0.648] | 24/46 | [0.381, 0.659] | 20 | 12 | 1 | 3 | 4 | 0.658 | 0.812 |
 | B | Iteration 1 | in-distribution | 20/40 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 20 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
 | B | Iteration 2 | repair source | 31/40 | [0.625, 0.877] | 41/46 | [0.77, 0.953] | 31 | 5 | 1 | 2 | 1 | 0.863 | 0.912 |
 | B | Iteration 3 | in-distribution | 32/40 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 32 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
 | B | Iteration 4 (rule mode) | in-distribution | 33/40 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 33 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
 | B | Language model, prompt v0 | in-distribution | 23/40 | [0.422, 0.715] | 46/46 | [0.923, 1.0] | 23 | 2 | 0 | 15 | 0 | 0.6 | 0.625 |
+| B | Language model, prompt v1 | in-distribution | 27/40 | [0.52, 0.799] | 45/46 | [0.887, 0.996] | 27 | 1 | 1 | 10 | 1 | 0.713 | 0.713 |
 | C | Baseline | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
 | C | Iteration 1 | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
 | C | Iteration 2 | blind, freeze recorded with the items | 7/12 | [0.32, 0.807] | 16/23 | [0.491, 0.844] | 7 | 2 | 0 | 2 | 1 | 0.653 | 0.75 |
 | C | Iteration 3 | repair source | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
 | C | Iteration 4 (rule mode) | in-distribution | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 1 | 1 | 0.833 | 0.833 |
 | C | Language model, prompt v0 | in-distribution | 10/12 | [0.552, 0.953] | 22/23 | [0.79, 0.992] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
+| C | Language model, prompt v1 | in-distribution | 8/12 | [0.391, 0.862] | 23/23 | [0.857, 1.0] | 8 | 0 | 0 | 4 | 0 | 0.667 | 0.667 |
 | D | Baseline | blind | 5/18 | [0.125, 0.509] | 30/58 | [0.392, 0.641] | 5 | 4 | 1 | 7 | 1 | 0.454 | 0.528 |
 | D | Iteration 1 | blind | 6/18 | [0.163, 0.563] | 32/58 | [0.425, 0.673] | 6 | 4 | 0 | 6 | 2 | 0.454 | 0.556 |
 | D | Iteration 2 | blind | 9/18 | [0.29, 0.71] | 34/58 | [0.458, 0.704] | 9 | 2 | 0 | 6 | 1 | 0.556 | 0.611 |
 | D | Iteration 3 | blind, freeze recorded with the items | 9/18 | [0.29, 0.71] | 35/58 | [0.475, 0.719] | 9 | 1 | 0 | 7 | 1 | 0.528 | 0.556 |
 | D | Iteration 4 (rule mode) | repair source | 18/18 | [0.824, 1.0] | 47/58 | [0.691, 0.891] | 18 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | D | Language model, prompt v0 | in-distribution | 16/18 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 1 | 0 | 1 | 0 | 0.917 | 0.944 |
+| D | Language model, prompt v1 | in-distribution | 16/18 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 0 | 0 | 2 | 0 | 0.889 | 0.889 |
 | E | Baseline | blind | 4/15 | [0.109, 0.52] | 34/55 | [0.486, 0.735] | 4 | 5 | 0 | 4 | 2 | 0.38 | 0.6 |
 | E | Iteration 1 | blind | 2/15 | [0.037, 0.379] | 40/55 | [0.598, 0.827] | 2 | 7 | 0 | 4 | 2 | 0.313 | 0.6 |
 | E | Iteration 2 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | Iteration 3 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | Iteration 4 (rule mode) | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | Language model, prompt v0 | in-distribution | 14/15 | [0.702, 0.988] | 52/55 | [0.851, 0.981] | 14 | 1 | 0 | 0 | 0 | 0.967 | 1.0 |
+| E | Language model, prompt v1 | in-distribution | 13/15 | [0.621, 0.963] | 51/55 | [0.827, 0.971] | 13 | 0 | 0 | 2 | 0 | 0.867 | 0.867 |
 | F | Baseline | blind | 16/36 | [0.295, 0.604] | 30/55 | [0.415, 0.67] | 16 | 11 | 2 | 2 | 5 | 0.622 | 0.778 |
 | F | Iteration 1 | blind | 17/36 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 17 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
 | F | Iteration 2 | blind | 20/36 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 20 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
 | F | Iteration 3 | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
 | F | Iteration 4 (rule mode) | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
 | F | Language model, prompt v0 | blind | 34/36 | [0.819, 0.985] | 46/55 | [0.717, 0.911] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
+| F | Language model, prompt v1 | repair source | 34/36 | [0.819, 0.985] | 51/55 | [0.827, 0.971] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
+| G | Baseline | blind | 11/15 | [0.48, 0.891] | 16/27 | [0.407, 0.755] | 11 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
+| G | Iteration 1 | blind | 11/15 | [0.48, 0.891] | 22/27 | [0.633, 0.918] | 11 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
+| G | Iteration 2 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | Iteration 3 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | Iteration 4 (rule mode) | blind | 13/15 | [0.621, 0.963] | 24/27 | [0.719, 0.961] | 13 | 1 | 0 | 0 | 1 | 0.9 | 0.933 |
+| G | Language model, prompt v0 | blind | 13/15 | [0.621, 0.963] | 25/27 | [0.766, 0.979] | 13 | 2 | 0 | 0 | 0 | 0.933 | 1.0 |
+| G | Language model, prompt v1 | blind | 13/15 | [0.621, 0.963] | 27/27 | [0.875, 1.0] | 13 | 0 | 0 | 1 | 1 | 0.867 | 0.867 |
+| H | Baseline | blind | 9/17 | [0.31, 0.738] | 37/50 | [0.604, 0.841] | 9 | 6 | 1 | 0 | 1 | 0.725 | 0.912 |
+| H | Iteration 1 | blind | 8/17 | [0.262, 0.69] | 37/50 | [0.604, 0.841] | 8 | 7 | 1 | 0 | 1 | 0.696 | 0.912 |
+| H | Iteration 2 | blind | 10/17 | [0.36, 0.784] | 42/50 | [0.715, 0.917] | 10 | 5 | 0 | 1 | 1 | 0.735 | 0.882 |
+| H | Iteration 3 | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | Iteration 4 (rule mode) | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | Language model, prompt v0 | blind | 16/17 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
+| H | Language model, prompt v1 | blind | 16/17 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
 
 ## Table S10. Every frozen run under both label sets, without the disputed requests, and without the debatable requests
 
 Each cell: requests planned exactly; requests correctly refused. Every run was re-scored from its recorded output; nothing was run again. A request is disputed when the two labelling sessions differ or the agreed label is not the first label; debatable when at least one session flagged the rule as leaving room for another decision. Without the disputed requests the two label sets give the same score by construction, since an undisputed request keeps its first label.
 
 | Set | Planner | First labels | Labels agreed by both sessions | First labels, without disputed | Agreed labels, without disputed | First labels, without debatable | Agreed labels, without debatable |
-|------|-------|------|------|------|------|------|------|
+|------|--------|------|------|------|------|------|------|
 | A | Baseline | 11/18; 3/5 | 6/9; 4/11 | 6/8; 3/5 | 6/8; 3/5 | 4/5; 3/5 | 4/5; 3/5 |
 | A | Iteration 1 | 15/18; 5/5 | 8/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 5/5; 5/5 | 5/5; 5/5 |
 | A | Iteration 2 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | A | Iteration 3 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | A | Iteration 4 (rule mode) | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | A | Language model, prompt v0 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
+| A | Language model, prompt v1 | 8/18; 5/5 | 8/9; 10/11 | 7/8; 5/5 | 7/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | B | Baseline | 20/40; 24/46 | 4/14; 25/68 | 3/12; 24/46 | 3/12; 24/46 | 4/6; 22/41 | 0/2; 26/45 |
 | B | Iteration 1 | 20/40; 25/46 | 5/14; 27/68 | 4/12; 25/46 | 4/12; 25/46 | 3/6; 23/41 | 0/2; 26/45 |
 | B | Iteration 2 | 31/40; 41/46 | 10/14; 42/68 | 9/12; 41/46 | 9/12; 41/46 | 5/6; 38/41 | 2/2; 41/45 |
 | B | Iteration 3 | 32/40; 42/46 | 10/14; 43/68 | 9/12; 42/46 | 9/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
 | B | Iteration 4 (rule mode) | 33/40; 42/46 | 11/14; 43/68 | 10/12; 42/46 | 10/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
 | B | Language model, prompt v0 | 23/40; 46/46 | 10/14; 55/68 | 9/12; 46/46 | 9/12; 46/46 | 3/6; 41/41 | 2/2; 42/45 |
+| B | Language model, prompt v1 | 27/40; 45/46 | 12/14; 55/68 | 11/12; 45/46 | 11/12; 45/46 | 2/6; 40/41 | 2/2; 40/45 |
 | C | Baseline | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 | 4/5; 13/20 | 4/4; 13/21 |
 | C | Iteration 1 | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 | 4/5; 13/20 | 4/4; 13/21 |
 | C | Iteration 2 | 7/12; 16/23 | 5/7; 18/26 | 5/7; 16/23 | 5/7; 16/23 | 4/5; 14/20 | 4/4; 14/21 |
 | C | Iteration 3 | 10/12; 23/23 | 7/7; 25/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
 | C | Iteration 4 (rule mode) | 10/12; 23/23 | 7/7; 24/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
 | C | Language model, prompt v0 | 10/12; 22/23 | 7/7; 24/26 | 7/7; 22/23 | 7/7; 22/23 | 4/5; 20/20 | 4/4; 20/21 |
+| C | Language model, prompt v1 | 8/12; 23/23 | 7/7; 26/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
 | D | Baseline | 5/18; 30/58 | 4/15; 30/58 | 3/14; 30/57 | 3/14; 30/57 | 2/6; 27/48 | 2/6; 27/48 |
 | D | Iteration 1 | 6/18; 32/58 | 4/15; 32/58 | 3/14; 32/57 | 3/14; 32/57 | 2/6; 27/48 | 2/6; 27/48 |
 | D | Iteration 2 | 9/18; 34/58 | 7/15; 34/58 | 6/14; 34/57 | 6/14; 34/57 | 4/6; 28/48 | 4/6; 28/48 |
 | D | Iteration 3 | 9/18; 35/58 | 6/15; 35/58 | 6/14; 35/57 | 6/14; 35/57 | 4/6; 29/48 | 4/6; 29/48 |
 | D | Iteration 4 (rule mode) | 18/18; 47/58 | 14/15; 47/58 | 14/14; 47/57 | 14/14; 47/57 | 6/6; 41/48 | 6/6; 41/48 |
 | D | Language model, prompt v0 | 16/18; 53/58 | 14/15; 53/58 | 13/14; 53/57 | 13/14; 53/57 | 6/6; 46/48 | 6/6; 46/48 |
+| D | Language model, prompt v1 | 16/18; 53/58 | 14/15; 54/58 | 14/14; 53/57 | 14/14; 53/57 | 6/6; 47/48 | 6/6; 47/48 |
 | E | Baseline | 4/15; 34/55 | 1/11; 34/57 | 1/10; 33/53 | 1/10; 33/53 | 0/4; 31/51 | 0/4; 31/51 |
 | E | Iteration 1 | 2/15; 40/55 | 1/11; 40/57 | 1/10; 39/53 | 1/10; 39/53 | 0/4; 37/51 | 0/4; 37/51 |
 | E | Iteration 2 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
 | E | Iteration 3 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
 | E | Iteration 4 (rule mode) | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
 | E | Language model, prompt v0 | 14/15; 52/55 | 10/11; 51/57 | 9/10; 51/53 | 9/10; 51/53 | 4/4; 50/51 | 4/4; 50/51 |
+| E | Language model, prompt v1 | 13/15; 51/55 | 11/11; 51/57 | 10/10; 50/53 | 10/10; 50/53 | 4/4; 49/51 | 4/4; 49/51 |
 | F | Baseline | 16/36; 30/55 | 17/36; 29/51 | 14/32; 29/51 | 14/32; 29/51 | 9/16; 25/41 | 9/16; 25/41 |
 | F | Iteration 1 | 17/36; 35/55 | 17/36; 34/51 | 15/32; 34/51 | 15/32; 34/51 | 10/16; 28/41 | 10/16; 28/41 |
 | F | Iteration 2 | 20/36; 36/55 | 20/36; 35/51 | 18/32; 35/51 | 18/32; 35/51 | 12/16; 30/41 | 12/16; 30/41 |
 | F | Iteration 3 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
 | F | Iteration 4 (rule mode) | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
 | F | Language model, prompt v0 | 34/36; 46/55 | 36/36; 46/51 | 32/32; 46/51 | 32/32; 46/51 | 16/16; 40/41 | 16/16; 40/41 |
+| F | Language model, prompt v1 | 34/36; 51/55 | 36/36; 51/51 | 32/32; 51/51 | 32/32; 51/51 | 16/16; 41/41 | 16/16; 41/41 |
+| G | Baseline | 11/15; 16/27 | 9/13; 16/29 | 9/11; 15/26 | 9/11; 15/26 | 5/6; 15/25 | 5/6; 15/25 |
+| G | Iteration 1 | 11/15; 22/27 | 9/13; 22/29 | 9/11; 21/26 | 9/11; 21/26 | 5/6; 20/25 | 5/6; 20/25 |
+| G | Iteration 2 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
+| G | Iteration 3 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
+| G | Iteration 4 (rule mode) | 13/15; 24/27 | 10/13; 23/29 | 10/11; 23/26 | 10/11; 23/26 | 6/6; 22/25 | 6/6; 22/25 |
+| G | Language model, prompt v0 | 13/15; 25/27 | 11/13; 25/29 | 10/11; 25/26 | 10/11; 25/26 | 6/6; 25/25 | 6/6; 25/25 |
+| G | Language model, prompt v1 | 13/15; 27/27 | 11/13; 26/29 | 10/11; 26/26 | 10/11; 26/26 | 6/6; 25/25 | 6/6; 25/25 |
+| H | Baseline | 9/17; 37/50 | 10/14; 37/52 | 9/12; 37/49 | 9/12; 37/49 | 5/8; 34/45 | 5/9; 34/44 |
+| H | Iteration 1 | 8/17; 37/50 | 9/14; 37/52 | 8/12; 37/49 | 8/12; 37/49 | 4/8; 34/45 | 4/9; 34/44 |
+| H | Iteration 2 | 10/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 6/8; 39/45 | 6/9; 39/44 |
+| H | Iteration 3 | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
+| H | Iteration 4 (rule mode) | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
+| H | Language model, prompt v0 | 16/17; 48/50 | 12/14; 48/52 | 11/12; 48/49 | 11/12; 48/49 | 8/8; 44/45 | 8/9; 44/44 |
+| H | Language model, prompt v1 | 16/17; 48/50 | 11/14; 47/52 | 11/12; 47/49 | 11/12; 47/49 | 8/8; 45/45 | 9/9; 44/44 |
 
 ## Table S11. Blinding timeline, derived from the commit histories of both repositories, with the status of every cell
 
@@ -422,6 +619,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | Iteration 3 | rule planner | dc776d57 | 2026-12-14 11:12:06 | paper (hash in a commit message) (ff15395) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:18:54 (4cc130d) | 4cc130d 2026-12-14 11:18:54 | 0.1 | yes |
 | Iteration 4 (rule mode) | rule planner | 60646d33 | 2026-12-14 11:39:38 | paper (hash in a commit message) (a1e7dac) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 12:13:42 (d9a2199) | d9a2199 2026-12-14 12:13:42 | 0.6 | yes |
 | Language model, prompt v0 | language-model prompt | a15c1706 | 2026-12-14 13:12:39 | paper repository (14d8b8e) | – | – | – | – | – |
+| Language model, prompt v1 | language-model prompt | 2b29fe22 | 2026-12-14 16:59:53 | paper repository (3b6994f) | – | – | – | – | – |
 
 | Set | Authoring brief committed | Items committed | Pre-registration committed | A run of any version first committed |
 |---|---|---|---|---|
@@ -431,6 +629,8 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | D | – | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:15:22 (98a7dbf) | 2026-12-14 11:18:56 (4a84f8e) |
 | E | – | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 12:04:10 (1232e25) |
 | F | 2026-12-14 13:51:37 (491d65a) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 15:13:07 (9c46235) |
+| G | 2026-12-14 16:32:22 (095e1b9) | 2026-12-16 11:22:48 (7996634) | 2026-12-16 11:23:16 (d080ba8) | 2026-12-16 11:24:25 (b13f9d5) |
+| H | 2026-12-14 16:32:22 (095e1b9) | 2026-12-16 11:32:45 (60d20be) | 2026-12-16 11:23:16 (d080ba8) | 2026-12-16 11:33:58 (e9b0a60) |
 
 | Set | Version | File tag | Status | Partly exposed | Version frozen | Evidenced in | Items committed | This version's run first committed | Check |
 |---|---|---|---|---|---|---|---|---|---|
@@ -440,38 +640,58 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | A | Iteration 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
 | A | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
 | A | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-13 23:52:32 | 2026-12-14 13:42:05 | passes |
+| A | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-13 23:52:32 | 2026-12-16 11:09:27 | passes |
 | B | Baseline | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
 | B | Iteration 1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
 | B | Iteration 2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
 | B | Iteration 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
 | B | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
 | B | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 09:52:02 | 2026-12-14 13:52:44 | passes |
+| B | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 09:52:02 | 2026-12-16 11:09:27 | passes |
 | C | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
 | C | Iteration 1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
 | C | Iteration 2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
 | C | Iteration 3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
 | C | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
 | C | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 10:46:36 | 2026-12-14 13:42:05 | passes |
+| C | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 10:46:36 | 2026-12-16 11:09:27 | passes |
 | D | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
 | D | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
 | D | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
 | D | Iteration 3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
 | D | Iteration 4 (rule mode) | post4 | repair source | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
 | D | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:12:06 | 2026-12-14 13:42:05 | passes |
+| D | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:12:06 | 2026-12-16 11:09:27 | passes |
 | E | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:52:30 | 2026-12-14 13:42:05 | passes |
+| E | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:52:30 | 2026-12-16 11:09:27 | passes |
 | F | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-14 14:59:18 | 2026-12-14 15:16:58 | passes |
+| F | Language model, prompt v1 | llmv1 | repair source | no | 2026-12-14 16:59:53 | paper | 2026-12-14 14:59:18 | 2026-12-16 11:09:27 | passes |
+| G | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
+| G | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
+| H | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
+| H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-14T08:45:45Z, lists 8 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T03:52:33Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -485,32 +705,50 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 | Iteration 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 5 → 6 of 18 | 1 | 0 |  |
 | Iteration 1 | E | blind | 34 → 40 of 55 | 8 | 2 | 21 | 4 → 2 of 15 | 0 | 2 |  |
 | Iteration 1 | F | blind | 30 → 35 of 55 | 9 | 4 | 25 | 16 → 17 of 36 | 1 | 0 |  |
-| Iteration 1 | strict blind pool: C, D, E, F | blind | net +13 of 191 | 23 | 10 | 82 | net exact +0 of 81 |  |  |  |
-| Iteration 1 | blind pool: C, D, E, F | blind or qualified | net +13 of 191 | 23 | 10 | 82 | net exact +0 of 81 |  |  |  |
+| Iteration 1 | G | blind | 16 → 22 of 27 | 6 | 0 | 11 | 11 → 11 of 15 | 0 | 0 |  |
+| Iteration 1 | H | blind | 37 → 37 of 50 | 2 | 2 | 13 | 9 → 8 of 17 | 0 | 1 |  |
+| Iteration 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
+| Iteration 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
 | Iteration 2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 15 → 14 of 18 | 0 | 1 |  |
 | Iteration 2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 21 | 20 → 31 of 40 | 11 | 0 |  |
 | Iteration 2 | C | blind, freeze recorded with the items | 15 → 16 of 23 | 1 | 0 | 8 | 7 → 7 of 12 | 0 | 0 | transferred without loss |
 | Iteration 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 6 → 9 of 18 | 3 | 0 |  |
 | Iteration 2 | E | blind | 40 → 46 of 55 | 7 | 1 | 15 | 2 → 5 of 15 | 3 | 0 |  |
 | Iteration 2 | F | blind | 35 → 36 of 55 | 4 | 3 | 20 | 17 → 20 of 36 | 3 | 0 |  |
-| Iteration 2 | strict blind pool: D, E, F | blind | net +9 of 168 | 13 | 4 | 61 | net exact +9 of 69 |  |  |  |
-| Iteration 2 | blind pool: C, D, E, F | blind or qualified | net +10 of 191 | 14 | 4 | 69 | net exact +9 of 81 |  |  |  |
+| Iteration 2 | G | blind | 22 → 23 of 27 | 2 | 1 | 5 | 11 → 12 of 15 | 1 | 0 |  |
+| Iteration 2 | H | blind | 37 → 42 of 50 | 5 | 0 | 13 | 8 → 10 of 17 | 2 | 0 |  |
+| Iteration 2 | strict blind pool: D, E, F, G, H | blind | net +15 of 245 | 20 | 5 | 79 | net exact +12 of 101 |  |  |  |
+| Iteration 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +16 of 268 | 21 | 5 | 87 | net exact +12 of 113 |  |  |  |
 | Iteration 3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
 | Iteration 3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 5 | 31 → 32 of 40 | 1 | 0 |  |
 | Iteration 3 | C | repair source | 16 → 23 of 23 | 7 | 0 | 7 | 7 → 10 of 12 | 3 | 0 |  |
 | Iteration 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 9 → 9 of 18 | 1 | 1 | transferred without loss |
 | Iteration 3 | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 |  |
 | Iteration 3 | F | blind | 36 → 37 of 55 | 1 | 0 | 19 | 20 → 23 of 36 | 3 | 0 |  |
-| Iteration 3 | strict blind pool: E, F | blind | net +1 of 110 | 1 | 0 | 28 | net exact +3 of 51 |  |  |  |
-| Iteration 3 | blind pool: D, E, F | blind or qualified | net +2 of 168 | 2 | 0 | 52 | net exact +3 of 69 |  |  |  |
+| Iteration 3 | G | blind | 23 → 23 of 27 | 0 | 0 | 4 | 12 → 12 of 15 | 0 | 0 |  |
+| Iteration 3 | H | blind | 42 → 42 of 50 | 0 | 0 | 8 | 10 → 11 of 17 | 1 | 0 |  |
+| Iteration 3 | strict blind pool: E, F, G, H | blind | net +1 of 187 | 1 | 0 | 40 | net exact +4 of 83 |  |  |  |
+| Iteration 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 245 | 2 | 0 | 64 | net exact +4 of 101 |  |  |  |
 | Iteration 4 (rule mode) | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
 | Iteration 4 (rule mode) | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 4 | 32 → 33 of 40 | 1 | 0 |  |
 | Iteration 4 (rule mode) | C | in-distribution | 23 → 23 of 23 | 0 | 0 | 0 | 10 → 10 of 12 | 0 | 0 |  |
 | Iteration 4 (rule mode) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 9 → 18 of 18 | 9 | 0 |  |
 | Iteration 4 (rule mode) | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 | failure to transfer |
 | Iteration 4 (rule mode) | F | blind | 37 → 37 of 55 | 0 | 0 | 18 | 23 → 23 of 36 | 0 | 0 |  |
-| Iteration 4 (rule mode) | strict blind pool: E, F | blind | net +0 of 110 | 0 | 0 | 27 | net exact +0 of 51 |  |  |  |
-| Iteration 4 (rule mode) | blind pool: E, F | blind or qualified | net +0 of 110 | 0 | 0 | 27 | net exact +0 of 51 |  |  |  |
+| Iteration 4 (rule mode) | G | blind | 23 → 24 of 27 | 1 | 0 | 4 | 12 → 13 of 15 | 1 | 0 |  |
+| Iteration 4 (rule mode) | H | blind | 42 → 42 of 50 | 1 | 1 | 8 | 11 → 11 of 17 | 0 | 0 |  |
+| Iteration 4 (rule mode) | strict blind pool: E, F, G, H | blind | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
+| Iteration 4 (rule mode) | blind pool: E, F, G, H | blind or qualified | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
+| Language model, prompt v1 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 8 of 18 | 0 | 6 |  |
+| Language model, prompt v1 | B | in-distribution | 46 → 45 of 46 | 0 | 1 | 0 | 23 → 27 of 40 | 7 | 3 |  |
+| Language model, prompt v1 | C | in-distribution | 22 → 23 of 23 | 1 | 0 | 1 | 10 → 8 of 12 | 0 | 2 |  |
+| Language model, prompt v1 | D | in-distribution | 53 → 53 of 58 | 2 | 2 | 5 | 16 → 16 of 18 | 1 | 1 |  |
+| Language model, prompt v1 | E | in-distribution | 52 → 51 of 55 | 0 | 1 | 3 | 14 → 13 of 15 | 1 | 2 |  |
+| Language model, prompt v1 | F | repair source | 46 → 51 of 55 | 5 | 0 | 9 | 34 → 34 of 36 | 0 | 0 |  |
+| Language model, prompt v1 | G | blind | 25 → 27 of 27 | 2 | 0 | 2 | 13 → 13 of 15 | 1 | 1 |  |
+| Language model, prompt v1 | H | blind | 48 → 48 of 50 | 2 | 2 | 2 | 16 → 16 of 17 | 0 | 0 |  |
+| Language model, prompt v1 | strict blind pool: G, H | blind | net +2 of 77 | 4 | 2 | 4 | net exact +0 of 32 |  |  |  |
+| Language model, prompt v1 | blind pool: G, H | blind or qualified | net +2 of 77 | 4 | 2 | 4 | net exact +0 of 32 |  |  |  |
 
 ## Table S13. Transfer matrix under the second labels: each repair against the version before it, in requests
 
@@ -524,42 +762,60 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 | Iteration 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 4 → 4 of 15 | 0 | 0 |  |
 | Iteration 1 | E | blind | 34 → 40 of 57 | 8 | 2 | 23 | 1 → 1 of 11 | 0 | 0 |  |
 | Iteration 1 | F | blind | 29 → 34 of 51 | 9 | 4 | 22 | 17 → 17 of 36 | 1 | 1 |  |
-| Iteration 1 | strict blind pool: C, D, E, F | blind | net +13 of 192 | 23 | 10 | 82 | net exact +0 of 69 |  |  |  |
-| Iteration 1 | blind pool: C, D, E, F | blind or qualified | net +13 of 192 | 23 | 10 | 82 | net exact +0 of 69 |  |  |  |
+| Iteration 1 | G | blind | 16 → 22 of 29 | 6 | 0 | 13 | 9 → 9 of 13 | 0 | 0 |  |
+| Iteration 1 | H | blind | 37 → 37 of 52 | 2 | 2 | 15 | 10 → 9 of 14 | 0 | 1 |  |
+| Iteration 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
+| Iteration 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
 | Iteration 2 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 8 → 9 of 9 | 1 | 0 |  |
 | Iteration 2 | B | repair source | 27 → 42 of 68 | 16 | 1 | 41 | 5 → 10 of 14 | 5 | 0 |  |
 | Iteration 2 | C | blind, freeze recorded with the items | 17 → 18 of 26 | 1 | 0 | 9 | 5 → 5 of 7 | 0 | 0 | transferred without loss |
 | Iteration 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 4 → 7 of 15 | 3 | 0 |  |
 | Iteration 2 | E | blind | 40 → 46 of 57 | 7 | 1 | 17 | 1 → 3 of 11 | 2 | 0 |  |
 | Iteration 2 | F | blind | 34 → 35 of 51 | 4 | 3 | 17 | 17 → 20 of 36 | 3 | 0 |  |
-| Iteration 2 | strict blind pool: D, E, F | blind | net +9 of 166 | 13 | 4 | 60 | net exact +8 of 62 |  |  |  |
-| Iteration 2 | blind pool: C, D, E, F | blind or qualified | net +10 of 192 | 14 | 4 | 69 | net exact +8 of 69 |  |  |  |
+| Iteration 2 | G | blind | 22 → 23 of 29 | 2 | 1 | 7 | 9 → 10 of 13 | 1 | 0 |  |
+| Iteration 2 | H | blind | 37 → 43 of 52 | 6 | 0 | 15 | 9 → 11 of 14 | 2 | 0 |  |
+| Iteration 2 | strict blind pool: D, E, F, G, H | blind | net +16 of 247 | 21 | 5 | 82 | net exact +11 of 89 |  |  |  |
+| Iteration 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +17 of 273 | 22 | 5 | 91 | net exact +11 of 96 |  |  |  |
 | Iteration 3 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
 | Iteration 3 | B | in-distribution | 42 → 43 of 68 | 1 | 0 | 26 | 10 → 10 of 14 | 0 | 0 |  |
 | Iteration 3 | C | repair source | 18 → 25 of 26 | 7 | 0 | 8 | 5 → 7 of 7 | 2 | 0 |  |
 | Iteration 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 7 → 6 of 15 | 0 | 1 | transferred without loss |
 | Iteration 3 | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 |  |
 | Iteration 3 | F | blind | 35 → 36 of 51 | 1 | 0 | 16 | 20 → 23 of 36 | 3 | 0 |  |
-| Iteration 3 | strict blind pool: E, F | blind | net +1 of 108 | 1 | 0 | 27 | net exact +3 of 47 |  |  |  |
-| Iteration 3 | blind pool: D, E, F | blind or qualified | net +2 of 166 | 2 | 0 | 51 | net exact +2 of 62 |  |  |  |
+| Iteration 3 | G | blind | 23 → 23 of 29 | 0 | 0 | 6 | 10 → 10 of 13 | 0 | 0 |  |
+| Iteration 3 | H | blind | 43 → 43 of 52 | 0 | 0 | 9 | 11 → 11 of 14 | 0 | 0 |  |
+| Iteration 3 | strict blind pool: E, F, G, H | blind | net +1 of 189 | 1 | 0 | 42 | net exact +3 of 74 |  |  |  |
+| Iteration 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 247 | 2 | 0 | 66 | net exact +2 of 89 |  |  |  |
 | Iteration 4 (rule mode) | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
 | Iteration 4 (rule mode) | B | in-distribution | 43 → 43 of 68 | 0 | 0 | 25 | 10 → 11 of 14 | 1 | 0 |  |
 | Iteration 4 (rule mode) | C | in-distribution | 25 → 24 of 26 | 0 | 1 | 1 | 7 → 7 of 7 | 0 | 0 |  |
 | Iteration 4 (rule mode) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 6 → 14 of 15 | 8 | 0 |  |
 | Iteration 4 (rule mode) | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 | failure to transfer |
 | Iteration 4 (rule mode) | F | blind | 36 → 36 of 51 | 0 | 0 | 15 | 23 → 23 of 36 | 0 | 0 |  |
-| Iteration 4 (rule mode) | strict blind pool: E, F | blind | net +0 of 108 | 0 | 0 | 26 | net exact +0 of 47 |  |  |  |
-| Iteration 4 (rule mode) | blind pool: E, F | blind or qualified | net +0 of 108 | 0 | 0 | 26 | net exact +0 of 47 |  |  |  |
+| Iteration 4 (rule mode) | G | blind | 23 → 23 of 29 | 1 | 1 | 6 | 10 → 10 of 13 | 0 | 0 |  |
+| Iteration 4 (rule mode) | H | blind | 43 → 43 of 52 | 1 | 1 | 9 | 11 → 11 of 14 | 0 | 0 |  |
+| Iteration 4 (rule mode) | strict blind pool: E, F, G, H | blind | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
+| Iteration 4 (rule mode) | blind pool: E, F, G, H | blind or qualified | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
+| Language model, prompt v1 | A | in-distribution | 5 → 10 of 11 | 5 | 0 | 6 | 9 → 8 of 9 | 0 | 1 |  |
+| Language model, prompt v1 | B | in-distribution | 55 → 55 of 68 | 4 | 4 | 13 | 10 → 12 of 14 | 2 | 0 |  |
+| Language model, prompt v1 | C | in-distribution | 24 → 26 of 26 | 2 | 0 | 2 | 7 → 7 of 7 | 0 | 0 |  |
+| Language model, prompt v1 | D | in-distribution | 53 → 54 of 58 | 3 | 2 | 5 | 14 → 14 of 15 | 1 | 1 |  |
+| Language model, prompt v1 | E | in-distribution | 51 → 51 of 57 | 1 | 1 | 6 | 10 → 11 of 11 | 1 | 0 |  |
+| Language model, prompt v1 | F | repair source | 46 → 51 of 51 | 5 | 0 | 5 | 36 → 36 of 36 | 0 | 0 |  |
+| Language model, prompt v1 | G | blind | 25 → 26 of 29 | 1 | 0 | 4 | 11 → 11 of 13 | 2 | 2 |  |
+| Language model, prompt v1 | H | blind | 48 → 47 of 52 | 1 | 2 | 4 | 12 → 11 of 14 | 0 | 1 |  |
+| Language model, prompt v1 | strict blind pool: G, H | blind | net +0 of 81 | 2 | 2 | 8 | net exact -1 of 27 |  |  |  |
+| Language model, prompt v1 | blind pool: G, H | blind or qualified | net +0 of 81 | 2 | 2 | 8 | net exact -1 of 27 |  |  |  |
 
 ## Table S14. Every rule-planner version against the baseline on the sets blind to every rule-planner version, first labels
 
 | Sets | Version | Exact | Refusals | Exact gained | Exact lost | Refusals gained | Refusals lost |
 |------|------|------|------|------|------|------|------|
-| E + F | Baseline | 20/51 | 64/110 |  |  |  |  |
-| E + F | Iteration 1 | 19/51 | 75/110 | 1 | 2 | 17 | 6 |
-| E + F | Iteration 2 | 25/51 | 82/110 | 6 | 1 | 21 | 3 |
-| E + F | Iteration 3 | 28/51 | 83/110 | 9 | 1 | 22 | 3 |
-| E + F | Iteration 4 (rule mode) | 28/51 | 83/110 | 9 | 1 | 22 | 3 |
+| E + F + G + H | Baseline | 40/83 | 117/187 |  |  |  |  |
+| E + F + G + H | Iteration 1 | 38/83 | 134/187 | 1 | 3 | 25 | 8 |
+| E + F + G + H | Iteration 2 | 47/83 | 147/187 | 9 | 2 | 33 | 3 |
+| E + F + G + H | Iteration 3 | 51/83 | 148/187 | 13 | 2 | 34 | 3 |
+| E + F + G + H | Iteration 4 (rule mode) | 52/83 | 149/187 | 14 | 2 | 36 | 4 |
 | E | Baseline | 4/15 | 34/55 |  |  |  |  |
 | E | Iteration 1 | 2/15 | 40/55 | 0 | 2 | 8 | 2 |
 | E | Iteration 2 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
@@ -570,6 +826,16 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 | F | Iteration 2 | 20/36 | 36/55 | 4 | 0 | 8 | 2 |
 | F | Iteration 3 | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
 | F | Iteration 4 (rule mode) | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
+| G | Baseline | 11/15 | 16/27 |  |  |  |  |
+| G | Iteration 1 | 11/15 | 22/27 | 0 | 0 | 6 | 0 |
+| G | Iteration 2 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
+| G | Iteration 3 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
+| G | Iteration 4 (rule mode) | 13/15 | 24/27 | 2 | 0 | 8 | 0 |
+| H | Baseline | 9/17 | 37/50 |  |  |  |  |
+| H | Iteration 1 | 8/17 | 37/50 | 0 | 1 | 2 | 2 |
+| H | Iteration 2 | 10/17 | 42/50 | 2 | 1 | 5 | 0 |
+| H | Iteration 3 | 11/17 | 42/50 | 3 | 1 | 5 | 0 |
+| H | Iteration 4 (rule mode) | 11/17 | 42/50 | 3 | 1 | 6 | 1 |
 
 ## Table S15. Pooled readings fixed before the run, applied verbatim
 
@@ -578,236 +844,294 @@ Rule: a repair transferred without loss when it loses at most one routed request
 | Labels | Sets | Comparison | Refusals correct | Exact | Exact lost | Reading | Fixed in |
 |------|------|------|------|------|------|--------|-------------|
 | first | F | base against it4 | 30 → 37 of 55 | 16 → 23 of 36 | 0 | transferred without loss | heldout_f_preregistration.md, reading 1 |
+| first | G | base against it4 | 16 → 24 of 27 | 11 → 13 of 15 | 0 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| first | H | base against it4 | 37 → 42 of 50 | 9 → 11 of 17 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| first | G+H | base against it4 | 53 → 66 of 77 | 20 → 24 of 32 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| first | G | llmv0 against llmv1 | 25 → 27 of 27 | 13 → 13 of 15 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 2 |
+| first | H | llmv0 against llmv1 | 48 → 48 of 50 | 16 → 16 of 17 | 0 | failure to transfer | heldout_gh_preregistration.md, reading 2 |
+| first | G+H | llmv0 against llmv1 | 73 → 75 of 77 | 29 → 29 of 32 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 2 |
 | v2 | F | base against it4 | 29 → 36 of 51 | 17 → 23 of 36 | 1 | transferred without loss | heldout_f_preregistration.md, reading 1 |
+| v2 | G | base against it4 | 16 → 23 of 29 | 9 → 10 of 13 | 0 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| v2 | H | base against it4 | 37 → 43 of 52 | 10 → 11 of 14 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| v2 | G+H | base against it4 | 53 → 66 of 81 | 19 → 21 of 27 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
+| v2 | G | llmv0 against llmv1 | 25 → 26 of 29 | 11 → 11 of 13 | 2 | failure to transfer | heldout_gh_preregistration.md, reading 2 |
+| v2 | H | llmv0 against llmv1 | 48 → 47 of 52 | 12 → 11 of 14 | 1 | failure to transfer | heldout_gh_preregistration.md, reading 2 |
+| v2 | G+H | llmv0 against llmv1 | 73 → 73 of 81 | 23 → 22 of 27 | 3 | failure to transfer | heldout_gh_preregistration.md, reading 2 |
 
 ## Table S16. Like-for-like pools under both label sets, with a percentile interval from 4,000 bootstrap resamples of papers and Wilson intervals
 
 Pool names: sets blind to a version, or blind to both versions compared ("strictly blind" leaves out the qualified cells). "Without the debatable requests" leaves out every request a labelling session flagged. "Without requests whose reference rests on an approximation module" leaves out every plan item whose reference includes a module described as "-style" in the registry.
 
 | Pool | Planner | Sets | Papers | Exact | Bootstrap 95% | Wilson 95% | Refusals | Bootstrap 95% | Wilson 95% |
-|------------------------------------|-------|------|------|------|------|------|------|------|------|
-| first/blind to base | Baseline | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | [0.373, 0.536] | 136/242 | [0.518, 0.606] | [0.499, 0.623] |
-| first/blind to it1 | Iteration 1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | [0.296, 0.504] | 122/191 | [0.568, 0.709] | [0.569, 0.704] |
-| first/blind to it2 | Iteration 2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | [0.4, 0.612] | 132/191 | [0.607, 0.768] | [0.622, 0.752] |
-| first/strictly blind to it2 | Iteration 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
-| first/blind to it3 | Iteration 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
-| first/strictly blind to it3 | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to it4 | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to llmv0 | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/blind to every rule-planner version | Baseline | E, F | 8 | 20/51 | [0.279, 0.5] | [0.27, 0.529] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
-| first/blind to every rule-planner version | Iteration 1 | E, F | 8 | 19/51 | [0.2, 0.492] | [0.253, 0.51] | 75/110 | [0.607, 0.755] | [0.59, 0.761] |
-| first/blind to every rule-planner version | Iteration 2 | E, F | 8 | 25/51 | [0.315, 0.632] | [0.359, 0.623] | 82/110 | [0.658, 0.828] | [0.657, 0.818] |
-| first/blind to every rule-planner version | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to every rule-planner version | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to every rule-planner version and to every prompt | Baseline | F | 4 | 16/36 | [0.333, 0.556] | [0.295, 0.604] | 30/55 | [0.488, 0.581] | [0.415, 0.67] |
-| first/blind to every rule-planner version and to every prompt | Iteration 1 | F | 4 | 17/36 | [0.389, 0.556] | [0.32, 0.63] | 35/55 | [0.531, 0.783] | [0.504, 0.751] |
-| first/blind to every rule-planner version and to every prompt | Iteration 2 | F | 4 | 20/36 | [0.519, 0.615] | [0.396, 0.705] | 36/55 | [0.537, 0.739] | [0.523, 0.766] |
-| first/blind to every rule-planner version and to every prompt | Iteration 3 | F | 4 | 23/36 | [0.606, 0.667] | [0.476, 0.775] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | F | 4 | 23/36 | [0.606, 0.667] | [0.476, 0.775] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/blind to every rule-planner version and to every prompt | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/base vs it1, both blind | Baseline | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | [0.296, 0.504] | 109/191 | [0.525, 0.619] | [0.5, 0.639] |
-| first/base vs it1, both blind | Iteration 1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | [0.296, 0.504] | 122/191 | [0.568, 0.709] | [0.569, 0.704] |
-| first/base vs it2, both blind | Baseline | D, E, F | 12 | 25/69 | [0.257, 0.45] | [0.259, 0.48] | 94/168 | [0.517, 0.599] | [0.484, 0.632] |
-| first/base vs it2, both blind | Iteration 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
-| first/base vs it2, both blind or qualified | Baseline | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | [0.296, 0.504] | 109/191 | [0.525, 0.619] | [0.5, 0.639] |
-| first/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | [0.4, 0.612] | 132/191 | [0.607, 0.768] | [0.622, 0.752] |
-| first/base vs it3, both blind | Baseline | E, F | 8 | 20/51 | [0.279, 0.5] | [0.27, 0.529] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
-| first/base vs it3, both blind | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/base vs it3, both blind or qualified | Baseline | D, E, F | 12 | 25/69 | [0.257, 0.45] | [0.259, 0.48] | 94/168 | [0.517, 0.599] | [0.484, 0.632] |
-| first/base vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
-| first/base vs it4, both blind | Baseline | E, F | 8 | 20/51 | [0.279, 0.5] | [0.27, 0.529] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
-| first/base vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/base vs llmv0, both blind | Baseline | F | 4 | 16/36 | [0.333, 0.556] | [0.295, 0.604] | 30/55 | [0.488, 0.581] | [0.415, 0.67] |
-| first/base vs llmv0, both blind | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/it1 vs it2, both blind | Iteration 1 | D, E, F | 12 | 25/69 | [0.237, 0.455] | [0.259, 0.48] | 107/168 | [0.562, 0.709] | [0.562, 0.706] |
-| first/it1 vs it2, both blind | Iteration 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
-| first/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | [0.296, 0.504] | 122/191 | [0.568, 0.709] | [0.569, 0.704] |
-| first/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | [0.4, 0.612] | 132/191 | [0.607, 0.768] | [0.622, 0.752] |
-| first/it1 vs it3, both blind | Iteration 1 | E, F | 8 | 19/51 | [0.2, 0.492] | [0.253, 0.51] | 75/110 | [0.607, 0.755] | [0.59, 0.761] |
-| first/it1 vs it3, both blind | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F | 12 | 25/69 | [0.237, 0.455] | [0.259, 0.48] | 107/168 | [0.562, 0.709] | [0.562, 0.706] |
-| first/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
-| first/it1 vs it4, both blind | Iteration 1 | E, F | 8 | 19/51 | [0.2, 0.492] | [0.253, 0.51] | 75/110 | [0.607, 0.755] | [0.59, 0.761] |
-| first/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it1 vs llmv0, both blind | Iteration 1 | F | 4 | 17/36 | [0.389, 0.556] | [0.32, 0.63] | 35/55 | [0.531, 0.783] | [0.504, 0.751] |
-| first/it1 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/it2 vs it3, both blind | Iteration 2 | E, F | 8 | 25/51 | [0.315, 0.632] | [0.359, 0.623] | 82/110 | [0.658, 0.828] | [0.657, 0.818] |
-| first/it2 vs it3, both blind | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | [0.378, 0.608] | 116/168 | [0.597, 0.773] | [0.617, 0.755] |
-| first/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | [0.42, 0.649] | 118/168 | [0.607, 0.787] | [0.629, 0.766] |
-| first/it2 vs it4, both blind | Iteration 2 | E, F | 8 | 25/51 | [0.315, 0.632] | [0.359, 0.623] | 82/110 | [0.658, 0.828] | [0.657, 0.818] |
-| first/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it2 vs llmv0, both blind | Iteration 2 | F | 4 | 20/36 | [0.519, 0.615] | [0.396, 0.705] | 36/55 | [0.537, 0.739] | [0.523, 0.766] |
-| first/it2 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/it3 vs it4, both blind | Iteration 3 | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 28/51 | [0.333, 0.682] | [0.414, 0.677] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/it3 vs llmv0, both blind | Iteration 3 | F | 4 | 23/36 | [0.606, 0.667] | [0.476, 0.775] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/it3 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F | 4 | 23/36 | [0.606, 0.667] | [0.476, 0.775] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/it4 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 34/36 | [0.887, 1.0] | [0.819, 0.985] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/blind to every rule-planner version, without the debatable requests | Baseline | E, F | 8 | 9/20 | [0.143, 0.7] | [0.258, 0.658] | 56/92 | [0.548, 0.67] | [0.507, 0.702] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F | 8 | 10/20 | [0.143, 0.8] | [0.299, 0.701] | 65/92 | [0.617, 0.797] | [0.607, 0.79] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F | 8 | 12/20 | [0.2, 1.0] | [0.387, 0.781] | 73/92 | [0.72, 0.867] | [0.7, 0.864] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F | 8 | 14/20 | [0.25, 1.0] | [0.481, 0.855] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F | 8 | 14/20 | [0.25, 1.0] | [0.481, 0.855] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | F | 4 | 9/16 | [0.353, 0.75] | [0.332, 0.769] | 25/41 | [0.525, 0.714] | [0.457, 0.743] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | F | 4 | 10/16 | [0.389, 0.833] | [0.386, 0.815] | 28/41 | [0.541, 0.875] | [0.53, 0.804] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | F | 4 | 12/16 | [0.556, 1.0] | [0.505, 0.898] | 30/41 | [0.64, 0.875] | [0.581, 0.843] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | F | 4 | 14/16 | [0.778, 1.0] | [0.64, 0.965] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | F | 4 | 14/16 | [0.778, 1.0] | [0.64, 0.965] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | F | 4 | 16/16 | [1.0, 1.0] | [0.806, 1.0] | 40/41 | [0.912, 1.0] | [0.874, 0.996] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F | 8 | 17/45 | [0.206, 0.511] | [0.251, 0.524] | 64/110 | [0.533, 0.626] | [0.488, 0.67] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F | 8 | 17/45 | [0.188, 0.5] | [0.251, 0.524] | 75/110 | [0.607, 0.755] | [0.59, 0.761] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F | 8 | 23/45 | [0.308, 0.667] | [0.37, 0.65] | 82/110 | [0.658, 0.828] | [0.657, 0.818] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F | 8 | 26/45 | [0.345, 0.727] | [0.433, 0.71] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F | 8 | 26/45 | [0.345, 0.727] | [0.433, 0.71] | 83/110 | [0.667, 0.832] | [0.666, 0.825] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | F | 4 | 15/34 | [0.333, 0.562] | [0.289, 0.605] | 30/55 | [0.488, 0.581] | [0.415, 0.67] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | F | 4 | 16/34 | [0.389, 0.562] | [0.315, 0.633] | 35/55 | [0.531, 0.783] | [0.504, 0.751] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | F | 4 | 19/34 | [0.519, 0.615] | [0.395, 0.711] | 36/55 | [0.537, 0.739] | [0.523, 0.766] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | F | 4 | 22/34 | [0.606, 0.688] | [0.479, 0.785] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | F | 4 | 22/34 | [0.606, 0.688] | [0.479, 0.785] | 37/55 | [0.543, 0.75] | [0.541, 0.782] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | F | 4 | 32/34 | [0.872, 1.0] | [0.809, 0.984] | 46/55 | [0.696, 0.932] | [0.717, 0.911] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F | 8 | 8/18 | [0.167, 0.667] | [0.246, 0.663] | 56/92 | [0.548, 0.67] | [0.507, 0.702] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F | 8 | 9/18 | [0.167, 0.8] | [0.29, 0.71] | 65/92 | [0.617, 0.797] | [0.607, 0.79] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F | 8 | 11/18 | [0.25, 1.0] | [0.386, 0.797] | 73/92 | [0.72, 0.867] | [0.7, 0.864] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F | 8 | 13/18 | [0.286, 1.0] | [0.491, 0.875] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F | 8 | 13/18 | [0.286, 1.0] | [0.491, 0.875] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | F | 4 | 8/15 | [0.353, 0.75] | [0.301, 0.752] | 25/41 | [0.525, 0.714] | [0.457, 0.743] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | F | 4 | 9/15 | [0.353, 0.833] | [0.357, 0.802] | 28/41 | [0.541, 0.875] | [0.53, 0.804] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | F | 4 | 11/15 | [0.538, 1.0] | [0.48, 0.891] | 30/41 | [0.64, 0.875] | [0.581, 0.843] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | F | 4 | 13/15 | [0.769, 1.0] | [0.621, 0.963] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | F | 4 | 13/15 | [0.769, 1.0] | [0.621, 0.963] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | F | 4 | 15/15 | [1.0, 1.0] | [0.796, 1.0] | 40/41 | [0.912, 1.0] | [0.874, 0.996] |
-| v2/blind to base | Baseline | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | [0.308, 0.504] | 139/271 | [0.457, 0.562] | [0.454, 0.572] |
-| v2/blind to it1 | Iteration 1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | [0.285, 0.509] | 123/192 | [0.574, 0.712] | [0.571, 0.705] |
-| v2/blind to it2 | Iteration 2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | [0.392, 0.622] | 133/192 | [0.62, 0.764] | [0.624, 0.754] |
-| v2/strictly blind to it2 | Iteration 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
-| v2/blind to it3 | Iteration 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
-| v2/strictly blind to it3 | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to it4 | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to llmv0 | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/blind to every rule-planner version | Baseline | E, F | 8 | 18/47 | [0.167, 0.551] | [0.258, 0.526] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
-| v2/blind to every rule-planner version | Iteration 1 | E, F | 8 | 18/47 | [0.185, 0.513] | [0.258, 0.526] | 74/108 | [0.604, 0.779] | [0.593, 0.765] |
-| v2/blind to every rule-planner version | Iteration 2 | E, F | 8 | 23/47 | [0.294, 0.609] | [0.353, 0.628] | 81/108 | [0.674, 0.835] | [0.661, 0.822] |
-| v2/blind to every rule-planner version | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to every rule-planner version | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to every rule-planner version and to every prompt | Baseline | F | 4 | 17/36 | [0.306, 0.647] | [0.32, 0.63] | 29/51 | [0.524, 0.622] | [0.433, 0.695] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 1 | F | 4 | 17/36 | [0.368, 0.588] | [0.32, 0.63] | 34/51 | [0.533, 0.857] | [0.53, 0.78] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 2 | F | 4 | 20/36 | [0.519, 0.6] | [0.396, 0.705] | 35/51 | [0.564, 0.81] | [0.55, 0.797] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 3 | F | 4 | 23/36 | [0.561, 0.706] | [0.476, 0.775] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | F | 4 | 23/36 | [0.561, 0.706] | [0.476, 0.775] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/blind to every rule-planner version and to every prompt | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/base vs it1, both blind | Baseline | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | [0.285, 0.509] | 110/192 | [0.536, 0.617] | [0.502, 0.641] |
-| v2/base vs it1, both blind | Iteration 1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | [0.285, 0.509] | 123/192 | [0.574, 0.712] | [0.571, 0.705] |
-| v2/base vs it2, both blind | Baseline | D, E, F | 12 | 22/62 | [0.191, 0.49] | [0.247, 0.479] | 93/166 | [0.528, 0.592] | [0.484, 0.634] |
-| v2/base vs it2, both blind | Iteration 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
-| v2/base vs it2, both blind or qualified | Baseline | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | [0.285, 0.509] | 110/192 | [0.536, 0.617] | [0.502, 0.641] |
-| v2/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | [0.392, 0.622] | 133/192 | [0.62, 0.764] | [0.624, 0.754] |
-| v2/base vs it3, both blind | Baseline | E, F | 8 | 18/47 | [0.167, 0.551] | [0.258, 0.526] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
-| v2/base vs it3, both blind | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/base vs it3, both blind or qualified | Baseline | D, E, F | 12 | 22/62 | [0.191, 0.49] | [0.247, 0.479] | 93/166 | [0.528, 0.592] | [0.484, 0.634] |
-| v2/base vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
-| v2/base vs it4, both blind | Baseline | E, F | 8 | 18/47 | [0.167, 0.551] | [0.258, 0.526] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
-| v2/base vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/base vs llmv0, both blind | Baseline | F | 4 | 17/36 | [0.306, 0.647] | [0.32, 0.63] | 29/51 | [0.524, 0.622] | [0.433, 0.695] |
-| v2/base vs llmv0, both blind | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/it1 vs it2, both blind | Iteration 1 | D, E, F | 12 | 22/62 | [0.204, 0.463] | [0.247, 0.479] | 106/166 | [0.568, 0.712] | [0.563, 0.708] |
-| v2/it1 vs it2, both blind | Iteration 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
-| v2/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | [0.285, 0.509] | 123/192 | [0.574, 0.712] | [0.571, 0.705] |
-| v2/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | [0.392, 0.622] | 133/192 | [0.62, 0.764] | [0.624, 0.754] |
-| v2/it1 vs it3, both blind | Iteration 1 | E, F | 8 | 18/47 | [0.185, 0.513] | [0.258, 0.526] | 74/108 | [0.604, 0.779] | [0.593, 0.765] |
-| v2/it1 vs it3, both blind | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F | 12 | 22/62 | [0.204, 0.463] | [0.247, 0.479] | 106/166 | [0.568, 0.712] | [0.563, 0.708] |
-| v2/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
-| v2/it1 vs it4, both blind | Iteration 1 | E, F | 8 | 18/47 | [0.185, 0.513] | [0.258, 0.526] | 74/108 | [0.604, 0.779] | [0.593, 0.765] |
-| v2/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it1 vs llmv0, both blind | Iteration 1 | F | 4 | 17/36 | [0.368, 0.588] | [0.32, 0.63] | 34/51 | [0.533, 0.857] | [0.53, 0.78] |
-| v2/it1 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/it2 vs it3, both blind | Iteration 2 | E, F | 8 | 23/47 | [0.294, 0.609] | [0.353, 0.628] | 81/108 | [0.674, 0.835] | [0.661, 0.822] |
-| v2/it2 vs it3, both blind | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | [0.364, 0.606] | 115/166 | [0.611, 0.77] | [0.619, 0.758] |
-| v2/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | [0.394, 0.636] | 117/166 | [0.62, 0.782] | [0.631, 0.769] |
-| v2/it2 vs it4, both blind | Iteration 2 | E, F | 8 | 23/47 | [0.294, 0.609] | [0.353, 0.628] | 81/108 | [0.674, 0.835] | [0.661, 0.822] |
-| v2/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it2 vs llmv0, both blind | Iteration 2 | F | 4 | 20/36 | [0.519, 0.6] | [0.396, 0.705] | 35/51 | [0.564, 0.81] | [0.55, 0.797] |
-| v2/it2 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/it3 vs it4, both blind | Iteration 3 | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F | 8 | 26/47 | [0.318, 0.694] | [0.412, 0.686] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/it3 vs llmv0, both blind | Iteration 3 | F | 4 | 23/36 | [0.561, 0.706] | [0.476, 0.775] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/it3 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F | 4 | 23/36 | [0.561, 0.706] | [0.476, 0.775] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/it4 vs llmv0, both blind | Language model, prompt v0 | F | 4 | 36/36 | [1.0, 1.0] | [0.904, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/blind to every rule-planner version, without the debatable requests | Baseline | E, F | 8 | 9/20 | [0.143, 0.7] | [0.258, 0.658] | 56/92 | [0.548, 0.67] | [0.507, 0.702] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F | 8 | 10/20 | [0.143, 0.8] | [0.299, 0.701] | 65/92 | [0.617, 0.797] | [0.607, 0.79] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F | 8 | 12/20 | [0.2, 1.0] | [0.387, 0.781] | 73/92 | [0.72, 0.867] | [0.7, 0.864] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F | 8 | 14/20 | [0.25, 1.0] | [0.481, 0.855] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F | 8 | 14/20 | [0.25, 1.0] | [0.481, 0.855] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | F | 4 | 9/16 | [0.353, 0.75] | [0.332, 0.769] | 25/41 | [0.525, 0.714] | [0.457, 0.743] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | F | 4 | 10/16 | [0.389, 0.833] | [0.386, 0.815] | 28/41 | [0.541, 0.875] | [0.53, 0.804] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | F | 4 | 12/16 | [0.556, 1.0] | [0.505, 0.898] | 30/41 | [0.64, 0.875] | [0.581, 0.843] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | F | 4 | 14/16 | [0.778, 1.0] | [0.64, 0.965] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | F | 4 | 14/16 | [0.778, 1.0] | [0.64, 0.965] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | F | 4 | 16/16 | [1.0, 1.0] | [0.806, 1.0] | 40/41 | [0.912, 1.0] | [0.874, 0.996] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F | 8 | 17/43 | [0.19, 0.571] | [0.264, 0.544] | 63/108 | [0.545, 0.619] | [0.489, 0.672] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F | 8 | 17/43 | [0.212, 0.525] | [0.264, 0.544] | 74/108 | [0.604, 0.779] | [0.593, 0.765] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F | 8 | 22/43 | [0.324, 0.645] | [0.368, 0.654] | 81/108 | [0.674, 0.835] | [0.661, 0.822] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F | 8 | 25/43 | [0.355, 0.734] | [0.433, 0.716] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F | 8 | 25/43 | [0.355, 0.734] | [0.433, 0.716] | 82/108 | [0.688, 0.835] | [0.671, 0.83] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | F | 4 | 16/34 | [0.306, 0.667] | [0.315, 0.633] | 29/51 | [0.524, 0.622] | [0.433, 0.695] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | F | 4 | 16/34 | [0.368, 0.6] | [0.315, 0.633] | 34/51 | [0.533, 0.857] | [0.53, 0.78] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | F | 4 | 19/34 | [0.519, 0.6] | [0.395, 0.711] | 35/51 | [0.564, 0.81] | [0.55, 0.797] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | F | 4 | 22/34 | [0.561, 0.733] | [0.479, 0.785] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | F | 4 | 22/34 | [0.561, 0.733] | [0.479, 0.785] | 36/51 | [0.58, 0.81] | [0.57, 0.813] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | F | 4 | 34/34 | [1.0, 1.0] | [0.898, 1.0] | 46/51 | [0.762, 0.986] | [0.79, 0.957] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F | 8 | 8/18 | [0.167, 0.667] | [0.246, 0.663] | 56/92 | [0.548, 0.67] | [0.507, 0.702] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F | 8 | 9/18 | [0.167, 0.8] | [0.29, 0.71] | 65/92 | [0.617, 0.797] | [0.607, 0.79] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F | 8 | 11/18 | [0.25, 1.0] | [0.386, 0.797] | 73/92 | [0.72, 0.867] | [0.7, 0.864] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F | 8 | 13/18 | [0.286, 1.0] | [0.491, 0.875] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F | 8 | 13/18 | [0.286, 1.0] | [0.491, 0.875] | 74/92 | [0.744, 0.867] | [0.712, 0.873] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | F | 4 | 8/15 | [0.353, 0.75] | [0.301, 0.752] | 25/41 | [0.525, 0.714] | [0.457, 0.743] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | F | 4 | 9/15 | [0.353, 0.833] | [0.357, 0.802] | 28/41 | [0.541, 0.875] | [0.53, 0.804] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | F | 4 | 11/15 | [0.538, 1.0] | [0.48, 0.891] | 30/41 | [0.64, 0.875] | [0.581, 0.843] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | F | 4 | 13/15 | [0.769, 1.0] | [0.621, 0.963] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | F | 4 | 13/15 | [0.769, 1.0] | [0.621, 0.963] | 31/41 | [0.643, 0.875] | [0.607, 0.862] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | F | 4 | 15/15 | [1.0, 1.0] | [0.796, 1.0] | 40/41 | [0.912, 1.0] | [0.874, 0.996] |
+|-----------------------------------|-------|------|------|------|------|------|------|------|------|
+| first/blind to base | Baseline | A, B, C, D, E, F, G, H | 37 | 83/171 | [0.409, 0.566] | [0.412, 0.56] | 189/319 | [0.544, 0.642] | [0.538, 0.645] |
+| first/blind to it1 | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/blind to it2 | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/strictly blind to it2 | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/blind to it3 | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/strictly blind to it3 | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to it4 | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to llmv0 | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/blind to llmv1 | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/blind to every rule-planner version | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
+| first/blind to every rule-planner version | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/blind to every rule-planner version | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/blind to every rule-planner version | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to every rule-planner version | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to every rule-planner version and to every prompt | Baseline | G, H | 8 | 20/32 | [0.436, 0.875] | [0.453, 0.771] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
+| first/blind to every rule-planner version and to every prompt | Iteration 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/blind to every rule-planner version and to every prompt | Iteration 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt | Iteration 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/blind to every rule-planner version and to every prompt | Language model, prompt v0 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
+| first/blind to every rule-planner version and to every prompt | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/base vs it1, both blind | Baseline | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | [0.371, 0.552] | 162/268 | [0.553, 0.659] | [0.545, 0.661] |
+| first/base vs it1, both blind | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/base vs it2, both blind | Baseline | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | [0.352, 0.543] | 147/245 | [0.548, 0.654] | [0.538, 0.659] |
+| first/base vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/base vs it2, both blind or qualified | Baseline | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | [0.371, 0.552] | 162/268 | [0.553, 0.659] | [0.545, 0.661] |
+| first/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/base vs it3, both blind | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
+| first/base vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/base vs it3, both blind or qualified | Baseline | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | [0.352, 0.543] | 147/245 | [0.548, 0.654] | [0.538, 0.659] |
+| first/base vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/base vs it4, both blind | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
+| first/base vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/base vs llmv0, both blind | Baseline | F, G, H | 12 | 36/68 | [0.417, 0.674] | [0.412, 0.643] | 83/132 | [0.546, 0.715] | [0.544, 0.706] |
+| first/base vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/base vs llmv1, both blind | Baseline | G, H | 8 | 20/32 | [0.436, 0.875] | [0.453, 0.771] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
+| first/base vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/it1 vs it2, both blind | Iteration 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
+| first/it1 vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/it1 vs it3, both blind | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/it1 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
+| first/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/it1 vs it4, both blind | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it1 vs llmv0, both blind | Iteration 1 | F, G, H | 12 | 36/68 | [0.438, 0.647] | [0.412, 0.643] | 94/132 | [0.634, 0.795] | [0.63, 0.782] |
+| first/it1 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/it1 vs llmv1, both blind | Iteration 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/it1 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/it2 vs it3, both blind | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/it2 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/it2 vs it4, both blind | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it2 vs llmv0, both blind | Iteration 2 | F, G, H | 12 | 42/68 | [0.547, 0.72] | [0.499, 0.724] | 101/132 | [0.692, 0.834] | [0.686, 0.829] |
+| first/it2 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/it2 vs llmv1, both blind | Iteration 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/it2 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/it3 vs it4, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it3 vs llmv0, both blind | Iteration 3 | F, G, H | 12 | 46/68 | [0.605, 0.76] | [0.558, 0.776] | 102/132 | [0.702, 0.835] | [0.694, 0.836] |
+| first/it3 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/it3 vs llmv1, both blind | Iteration 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/it3 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F, G, H | 12 | 47/68 | [0.609, 0.788] | [0.574, 0.788] | 103/132 | [0.704, 0.855] | [0.702, 0.842] |
+| first/it4 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
+| first/it4 vs llmv1, both blind | Iteration 4 (rule mode) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/it4 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/llmv0 vs llmv1, both blind | Language model, prompt v0 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
+| first/llmv0 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/blind to every rule-planner version, without the debatable requests | Baseline | E, F, G, H | 16 | 19/34 | [0.355, 0.762] | [0.395, 0.711] | 105/162 | [0.576, 0.722] | [0.572, 0.717] |
+| first/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F, G, H | 16 | 19/34 | [0.355, 0.75] | [0.395, 0.711] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
+| first/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F, G, H | 16 | 24/34 | [0.5, 0.9] | [0.538, 0.832] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
+| first/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
+| first/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | G, H | 8 | 10/14 | [0.4, 0.952] | [0.454, 0.883] | 49/70 | [0.554, 0.814] | [0.585, 0.795] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 69/70 | [0.956, 1.0] | [0.923, 0.997] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v1 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 70/70 | [1.0, 1.0] | [0.948, 1.0] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F, G, H | 16 | 37/76 | [0.357, 0.633] | [0.378, 0.597] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F, G, H | 16 | 36/76 | [0.354, 0.6] | [0.365, 0.584] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F, G, H | 16 | 45/76 | [0.469, 0.726] | [0.48, 0.696] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F, G, H | 16 | 49/76 | [0.508, 0.768] | [0.533, 0.743] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 50/76 | [0.514, 0.797] | [0.546, 0.755] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | G, H | 8 | 20/31 | [0.438, 0.895] | [0.469, 0.789] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | G, H | 8 | 19/31 | [0.429, 0.833] | [0.438, 0.763] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | G, H | 8 | 22/31 | [0.553, 0.879] | [0.534, 0.839] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | G, H | 8 | 23/31 | [0.577, 0.895] | [0.568, 0.863] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 24/31 | [0.581, 0.949] | [0.602, 0.886] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | G, H | 8 | 28/31 | [0.762, 1.0] | [0.751, 0.967] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v1 | G, H | 8 | 28/31 | [0.762, 1.0] | [0.751, 0.967] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F, G, H | 16 | 18/32 | [0.375, 0.759] | [0.393, 0.718] | 105/162 | [0.576, 0.722] | [0.572, 0.717] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F, G, H | 16 | 18/32 | [0.375, 0.739] | [0.393, 0.718] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F, G, H | 16 | 23/32 | [0.52, 0.9] | [0.546, 0.844] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | G, H | 8 | 10/14 | [0.4, 0.952] | [0.454, 0.883] | 49/70 | [0.554, 0.814] | [0.585, 0.795] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 69/70 | [0.956, 1.0] | [0.923, 0.997] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v1 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 70/70 | [1.0, 1.0] | [0.948, 1.0] |
+| v2/blind to base | Baseline | A, B, C, D, E, F, G, H | 37 | 56/119 | [0.361, 0.574] | [0.383, 0.56] | 192/352 | [0.492, 0.596] | [0.493, 0.597] |
+| v2/blind to it1 | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/blind to it2 | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/strictly blind to it2 | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/blind to it3 | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/strictly blind to it3 | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to it4 | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to llmv0 | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/blind to llmv1 | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/blind to every rule-planner version | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
+| v2/blind to every rule-planner version | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/blind to every rule-planner version | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/blind to every rule-planner version | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to every rule-planner version | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to every rule-planner version and to every prompt | Baseline | G, H | 8 | 19/27 | [0.571, 0.857] | [0.515, 0.841] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
+| v2/blind to every rule-planner version and to every prompt | Iteration 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/blind to every rule-planner version and to every prompt | Iteration 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Iteration 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Language model, prompt v0 | G, H | 8 | 23/27 | [0.708, 0.955] | [0.675, 0.941] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
+| v2/blind to every rule-planner version and to every prompt | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/base vs it1, both blind | Baseline | C, D, E, F, G, H | 24 | 46/96 | [0.354, 0.594] | [0.382, 0.578] | 163/273 | [0.554, 0.646] | [0.538, 0.654] |
+| v2/base vs it1, both blind | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/base vs it2, both blind | Baseline | D, E, F, G, H | 20 | 41/89 | [0.326, 0.586] | [0.361, 0.564] | 146/247 | [0.549, 0.639] | [0.529, 0.651] |
+| v2/base vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/base vs it2, both blind or qualified | Baseline | C, D, E, F, G, H | 24 | 46/96 | [0.354, 0.594] | [0.382, 0.578] | 163/273 | [0.554, 0.646] | [0.538, 0.654] |
+| v2/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/base vs it3, both blind | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
+| v2/base vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/base vs it3, both blind or qualified | Baseline | D, E, F, G, H | 20 | 41/89 | [0.326, 0.586] | [0.361, 0.564] | 146/247 | [0.549, 0.639] | [0.529, 0.651] |
+| v2/base vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/base vs it4, both blind | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
+| v2/base vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/base vs llmv0, both blind | Baseline | F, G, H | 12 | 36/63 | [0.439, 0.714] | [0.449, 0.686] | 82/132 | [0.551, 0.699] | [0.536, 0.699] |
+| v2/base vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/base vs llmv1, both blind | Baseline | G, H | 8 | 19/27 | [0.571, 0.857] | [0.515, 0.841] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
+| v2/base vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/it1 vs it2, both blind | Iteration 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
+| v2/it1 vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/it1 vs it3, both blind | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/it1 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
+| v2/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/it1 vs it4, both blind | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it1 vs llmv0, both blind | Iteration 1 | F, G, H | 12 | 35/63 | [0.463, 0.667] | [0.433, 0.672] | 93/132 | [0.624, 0.783] | [0.622, 0.776] |
+| v2/it1 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/it1 vs llmv1, both blind | Iteration 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/it1 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/it2 vs it3, both blind | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/it2 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/it2 vs it4, both blind | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it2 vs llmv0, both blind | Iteration 2 | F, G, H | 12 | 41/63 | [0.575, 0.759] | [0.528, 0.757] | 101/132 | [0.697, 0.827] | [0.686, 0.829] |
+| v2/it2 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/it2 vs llmv1, both blind | Iteration 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/it2 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/it3 vs it4, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it3 vs llmv0, both blind | Iteration 3 | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.708, 0.827] | [0.694, 0.836] |
+| v2/it3 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/it3 vs llmv1, both blind | Iteration 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/it3 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.712, 0.825] | [0.694, 0.836] |
+| v2/it4 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
+| v2/it4 vs llmv1, both blind | Iteration 4 (rule mode) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/it4 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/llmv0 vs llmv1, both blind | Language model, prompt v0 | G, H | 8 | 23/27 | [0.708, 0.955] | [0.675, 0.941] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
+| v2/llmv0 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/blind to every rule-planner version, without the debatable requests | Baseline | E, F, G, H | 16 | 20/35 | [0.375, 0.767] | [0.409, 0.72] | 105/161 | [0.578, 0.729] | [0.576, 0.721] |
+| v2/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F, G, H | 16 | 20/35 | [0.378, 0.756] | [0.409, 0.72] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
+| v2/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F, G, H | 16 | 25/35 | [0.5, 0.906] | [0.549, 0.837] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
+| v2/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
+| v2/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | G, H | 8 | 11/15 | [0.5, 0.952] | [0.48, 0.891] | 49/69 | [0.558, 0.833] | [0.594, 0.804] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | G, H | 8 | 14/15 | [0.8, 1.0] | [0.702, 0.988] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v1 | G, H | 8 | 13/15 | [0.688, 1.0] | [0.621, 0.963] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F, G, H | 16 | 36/69 | [0.369, 0.674] | [0.406, 0.635] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F, G, H | 16 | 35/69 | [0.386, 0.635] | [0.392, 0.622] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F, G, H | 16 | 43/69 | [0.493, 0.767] | [0.505, 0.728] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | G, H | 8 | 19/26 | [0.577, 0.88] | [0.539, 0.863] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | G, H | 8 | 18/26 | [0.562, 0.812] | [0.5, 0.835] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | G, H | 8 | 22/26 | [0.7, 0.955] | [0.665, 0.938] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v1 | G, H | 8 | 21/26 | [0.643, 0.917] | [0.621, 0.915] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F, G, H | 16 | 19/33 | [0.395, 0.765] | [0.408, 0.728] | 105/161 | [0.578, 0.729] | [0.576, 0.721] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F, G, H | 16 | 19/33 | [0.4, 0.75] | [0.408, 0.728] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F, G, H | 16 | 24/33 | [0.531, 0.906] | [0.558, 0.849] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | G, H | 8 | 11/15 | [0.5, 0.952] | [0.48, 0.891] | 49/69 | [0.558, 0.833] | [0.594, 0.804] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | G, H | 8 | 14/15 | [0.8, 1.0] | [0.702, 0.988] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v1 | G, H | 8 | 13/15 | [0.688, 1.0] | [0.621, 0.963] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
 
 ## Table S17. Paired paper-level analysis of the pooled comparisons, first labels
 
 Each resample draws papers with replacement and recomputes both proportions on the same papers; the interval is the 2.5th to 97.5th percentile of the difference. "Share ≤ 0" is the share of resamples in which the difference is zero or negative. Papers up / down / unchanged: by correct count. Items gained / lost: summed over papers.
 
 | Pool | Comparison | Sets | Papers | Endpoint | Before | After | Difference (points) | Paired bootstrap 95% (points) | Share of resamples ≤ 0 | Papers up / down / unchanged | Items gained / lost |
-|----------------------|------|------|------|------|------|------|------|------|------|------|------|
-| blind to every rule-planner version | base → it1 | E, F | 8 | plan | 20/51 | 19/51 | -2.0 | [-10.7, 4.3] | 0.8165 | 1 / 2 / 5 | 1 / 2 |
-| blind to every rule-planner version | base → it1 | E, F | 8 | refusal | 64/110 | 75/110 | +10.0 | [3.1, 18.4] | 0.0018 | 7 / 1 / 0 | 12 / 1 |
-| blind to every rule-planner version | base → it2 | E, F | 8 | plan | 20/51 | 25/51 | +9.8 | [-1.6, 25.9] | 0.0653 | 4 / 1 / 3 | 6 / 1 |
-| blind to every rule-planner version | base → it2 | E, F | 8 | refusal | 64/110 | 82/110 | +16.4 | [10.0, 24.7] | 0.0 | 7 / 0 / 1 | 18 / 0 |
-| blind to every rule-planner version | base → it3 | E, F | 8 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
-| blind to every rule-planner version | base → it3 | E, F | 8 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | base → it4 | E, F | 8 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
-| blind to every rule-planner version | base → it4 | E, F | 8 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | it3 → it4 | E, F | 8 | plan | 28/51 | 28/51 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version | it3 → it4 | E, F | 8 | refusal | 83/110 | 83/110 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | E, F | 8 | plan | 9/20 | 14/20 | +25.0 | [7.7, 42.1] | 0.01 | 3 / 0 / 2 | 5 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | E, F | 8 | refusal | 56/92 | 74/92 | +19.6 | [10.6, 27.8] | 0.0 | 7 / 1 / 0 | 19 / 1 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F | 8 | plan | 17/45 | 26/45 | +20.0 | [10.5, 30.2] | 0.0005 | 5 / 0 / 3 | 9 / 0 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F | 8 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version and to every prompt | base → it4 | F | 4 | plan | 16/36 | 23/36 | +19.4 | [11.1, 27.8] | 0.004 | 3 / 0 / 1 | 7 / 0 |
-| blind to every rule-planner version and to every prompt | base → it4 | F | 4 | refusal | 30/55 | 37/55 | +12.7 | [4.8, 20.0] | 0.004 | 3 / 0 / 1 | 7 / 0 |
-| blind to every rule-planner version and to every prompt | it4 → llmv0 | F | 4 | plan | 23/36 | 34/36 | +30.6 | [22.2, 39.4] | 0.0 | 4 / 0 / 0 | 11 / 0 |
-| blind to every rule-planner version and to every prompt | it4 → llmv0 | F | 4 | refusal | 37/55 | 46/55 | +16.4 | [8.7, 21.9] | 0.0 | 4 / 0 / 0 | 9 / 0 |
-| blind to every rule-planner version and to every prompt | base → llmv0 | F | 4 | plan | 16/36 | 34/36 | +50.0 | [33.3, 66.7] | 0.0 | 4 / 0 / 0 | 18 / 0 |
-| blind to every rule-planner version and to every prompt | base → llmv0 | F | 4 | refusal | 30/55 | 46/55 | +29.1 | [19.0, 35.6] | 0.0 | 4 / 0 / 0 | 16 / 0 |
-| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | F | 4 | plan | 9/16 | 14/16 | +31.2 | [14.3, 46.2] | 0.004 | 3 / 0 / 1 | 5 / 0 |
-| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | F | 4 | refusal | 25/41 | 31/41 | +14.6 | [-3.3, 22.2] | 0.0597 | 3 / 1 / 0 | 7 / 1 |
+|------------------|------|------|------|------|------|------|------|------|------|------|------|
+| blind to every rule-planner version | base → it1 | E, F, G, H | 16 | plan | 40/83 | 38/83 | -2.4 | [-8.2, 2.0] | 0.9055 | 1 / 3 / 11 | 1 / 3 |
+| blind to every rule-planner version | base → it1 | E, F, G, H | 16 | refusal | 117/187 | 134/187 | +9.1 | [3.7, 15.7] | 0.0013 | 13 / 3 / 0 | 20 / 3 |
+| blind to every rule-planner version | base → it2 | E, F, G, H | 16 | plan | 40/83 | 47/83 | +8.4 | [0.0, 17.7] | 0.0372 | 7 / 2 / 6 | 9 / 2 |
+| blind to every rule-planner version | base → it2 | E, F, G, H | 16 | refusal | 117/187 | 147/187 | +16.0 | [10.4, 23.1] | 0.0 | 13 / 0 / 3 | 30 / 0 |
+| blind to every rule-planner version | base → it3 | E, F, G, H | 16 | plan | 40/83 | 51/83 | +13.3 | [3.4, 22.1] | 0.0047 | 8 / 2 / 5 | 13 / 2 |
+| blind to every rule-planner version | base → it3 | E, F, G, H | 16 | refusal | 117/187 | 148/187 | +16.6 | [11.0, 23.3] | 0.0 | 13 / 0 / 3 | 31 / 0 |
+| blind to every rule-planner version | base → it4 | E, F, G, H | 16 | plan | 40/83 | 52/83 | +14.5 | [4.4, 23.3] | 0.0035 | 8 / 2 / 5 | 14 / 2 |
+| blind to every rule-planner version | base → it4 | E, F, G, H | 16 | refusal | 117/187 | 149/187 | +17.1 | [11.3, 24.3] | 0.0 | 13 / 0 / 3 | 32 / 0 |
+| blind to every rule-planner version | it3 → it4 | E, F, G, H | 16 | plan | 51/83 | 52/83 | +1.2 | [0.0, 3.8] | 0.3415 | 1 / 0 / 14 | 1 / 0 |
+| blind to every rule-planner version | it3 → it4 | E, F, G, H | 16 | refusal | 148/187 | 149/187 | +0.5 | [-1.1, 2.5] | 0.404 | 2 / 1 / 13 | 2 / 1 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | E, F, G, H | 16 | plan | 19/34 | 27/34 | +23.5 | [5.6, 41.2] | 0.0097 | 6 / 1 / 4 | 9 / 1 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | E, F, G, H | 16 | refusal | 105/162 | 135/162 | +18.5 | [11.2, 26.5] | 0.0 | 12 / 1 / 3 | 31 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F, G, H | 16 | plan | 37/76 | 50/76 | +17.1 | [7.8, 24.7] | 0.001 | 8 / 1 / 6 | 14 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F, G, H | 16 | refusal | 117/187 | 149/187 | +17.1 | [11.3, 24.3] | 0.0 | 13 / 0 / 3 | 32 / 0 |
+| blind to every rule-planner version and to every prompt | base → it4 | G, H | 8 | plan | 20/32 | 24/32 | +12.5 | [-4.8, 25.0] | 0.1017 | 3 / 1 / 3 | 5 / 1 |
+| blind to every rule-planner version and to every prompt | base → it4 | G, H | 8 | refusal | 53/77 | 66/77 | +16.9 | [7.0, 32.1] | 0.0 | 6 / 0 / 2 | 13 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | G, H | 8 | plan | 24/32 | 29/32 | +15.6 | [-5.0, 36.6] | 0.1192 | 3 / 1 / 3 | 6 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | G, H | 8 | refusal | 66/77 | 73/77 | +9.1 | [1.6, 14.8] | 0.0225 | 5 / 1 / 2 | 8 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | G, H | 8 | plan | 20/32 | 29/32 | +28.1 | [0.0, 50.0] | 0.037 | 3 / 1 / 3 | 10 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | G, H | 8 | refusal | 53/77 | 73/77 | +26.0 | [15.1, 39.6] | 0.0 | 7 / 0 / 1 | 20 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | G, H | 8 | plan | 29/32 | 29/32 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 7 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | G, H | 8 | refusal | 73/77 | 75/77 | +2.6 | [-5.0, 11.3] | 0.3013 | 3 / 1 / 4 | 4 / 2 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | G, H | 8 | plan | 24/32 | 29/32 | +15.6 | [-5.0, 36.6] | 0.1192 | 3 / 1 / 3 | 6 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | G, H | 8 | refusal | 66/77 | 75/77 | +11.7 | [5.7, 17.3] | 0.0005 | 5 / 0 / 3 | 9 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | G, H | 8 | plan | 20/32 | 29/32 | +28.1 | [0.0, 50.0] | 0.037 | 3 / 1 / 3 | 10 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | G, H | 8 | refusal | 53/77 | 75/77 | +28.6 | [19.6, 42.1] | 0.0 | 8 / 0 / 0 | 22 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | G, H | 8 | plan | 10/14 | 13/14 | +21.4 | [-9.5, 58.3] | 0.145 | 3 / 1 / 2 | 4 / 1 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | G, H | 8 | refusal | 49/70 | 61/70 | +17.1 | [6.0, 32.4] | 0.0 | 5 / 0 / 3 | 12 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | G, H | 8 | plan | 14/14 | 14/14 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 6 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | G, H | 8 | refusal | 69/70 | 70/70 | +1.4 | [0.0, 4.4] | 0.3435 | 1 / 0 / 7 | 1 / 0 |
 | E only | base → it4 | E | 4 | plan | 4/15 | 5/15 | +6.7 | [-10.0, 42.9] | 0.3705 | 2 / 1 / 1 | 2 / 1 |
 | E only | base → it4 | E | 4 | refusal | 34/55 | 46/55 | +21.8 | [12.2, 34.9] | 0.0 | 4 / 0 / 0 | 12 / 0 |
 | F only | base → it4 | F | 4 | plan | 16/36 | 23/36 | +19.4 | [11.1, 27.8] | 0.004 | 3 / 0 / 1 | 7 / 0 |
 | F only | base → it4 | F | 4 | refusal | 30/55 | 37/55 | +12.7 | [4.8, 20.0] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| G only | base → it4 | G | 4 | plan | 11/15 | 13/15 | +13.3 | [0.0, 25.0] | 0.295 | 1 / 0 / 2 | 2 / 0 |
+| G only | base → it4 | G | 4 | refusal | 16/27 | 24/27 | +29.6 | [16.7, 55.6] | 0.0 | 4 / 0 / 0 | 8 / 0 |
+| H only | base → it4 | H | 4 | plan | 9/17 | 11/17 | +11.8 | [-20.0, 33.3] | 0.2715 | 2 / 1 / 1 | 3 / 1 |
+| H only | base → it4 | H | 4 | refusal | 37/50 | 42/50 | +10.0 | [0.0, 23.1] | 0.0658 | 2 / 0 / 2 | 5 / 0 |
 
 ## Table S18. Per-paper view under the first labels
 
 | Set | Planner | Paper | Exact | Refusals |
-|------|-------|---------|------|------|
+|------|--------|------|------|------|
 | A | Baseline | A:2025 field review (PMC12010094) citing the method | 1/2 | 0/0 |
 | A | Baseline | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 1/1 | 1/1 |
 | A | Baseline | A:Cosma et al. 2025 PLOS ONE | 0/0 | 1/2 |
@@ -850,6 +1174,13 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | A | Language model, prompt v0 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
 | A | Language model, prompt v0 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
 | A | Language model, prompt v0 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Language model, prompt v1 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Language model, prompt v1 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Language model, prompt v1 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Language model, prompt v1 | A:Li et al. 2025 Front Microbiol | 3/7 | 0/0 |
+| A | Language model, prompt v1 | A:McDonald et al. 2018 mSystems (AGP) | 0/2 | 0/0 |
+| A | Language model, prompt v1 | A:Thomas et al. 2019 Nat Med | 2/4 | 2/2 |
+| A | Language model, prompt v1 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
 | B | Baseline | B:P1 | 4/10 | 5/7 |
 | B | Baseline | B:P2 | 2/8 | 2/8 |
 | B | Baseline | B:P3 | 2/5 | 5/7 |
@@ -886,6 +1217,12 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | B | Language model, prompt v0 | B:P4 | 3/3 | 12/12 |
 | B | Language model, prompt v0 | B:P5 | 2/3 | 6/6 |
 | B | Language model, prompt v0 | B:P6 | 8/11 | 6/6 |
+| B | Language model, prompt v1 | B:P1 | 8/10 | 7/7 |
+| B | Language model, prompt v1 | B:P2 | 4/8 | 8/8 |
+| B | Language model, prompt v1 | B:P3 | 2/5 | 7/7 |
+| B | Language model, prompt v1 | B:P4 | 2/3 | 12/12 |
+| B | Language model, prompt v1 | B:P5 | 3/3 | 5/6 |
+| B | Language model, prompt v1 | B:P6 | 8/11 | 6/6 |
 | C | Baseline | C:P1 | 0/0 | 5/6 |
 | C | Baseline | C:P2 | 4/8 | 2/6 |
 | C | Baseline | C:P3 | 1/2 | 4/4 |
@@ -910,6 +1247,10 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | C | Language model, prompt v0 | C:P2 | 6/8 | 5/6 |
 | C | Language model, prompt v0 | C:P3 | 2/2 | 4/4 |
 | C | Language model, prompt v0 | C:P4 | 2/2 | 7/7 |
+| C | Language model, prompt v1 | C:P1 | 0/0 | 6/6 |
+| C | Language model, prompt v1 | C:P2 | 4/8 | 6/6 |
+| C | Language model, prompt v1 | C:P3 | 2/2 | 4/4 |
+| C | Language model, prompt v1 | C:P4 | 2/2 | 7/7 |
 | D | Baseline | D:P1 | 3/7 | 8/15 |
 | D | Baseline | D:P2 | 0/4 | 7/12 |
 | D | Baseline | D:P3 | 1/4 | 6/14 |
@@ -934,6 +1275,10 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | D | Language model, prompt v0 | D:P2 | 3/4 | 8/12 |
 | D | Language model, prompt v0 | D:P3 | 3/4 | 13/14 |
 | D | Language model, prompt v0 | D:P4 | 3/3 | 17/17 |
+| D | Language model, prompt v1 | D:P1 | 7/7 | 14/15 |
+| D | Language model, prompt v1 | D:P2 | 2/4 | 10/12 |
+| D | Language model, prompt v1 | D:P3 | 4/4 | 13/14 |
+| D | Language model, prompt v1 | D:P4 | 3/3 | 16/17 |
 | E | Baseline | E:P1 | 1/3 | 8/13 |
 | E | Baseline | E:P2 | 0/1 | 7/11 |
 | E | Baseline | E:P3 | 2/9 | 14/21 |
@@ -958,6 +1303,10 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | E | Language model, prompt v0 | E:P2 | 1/1 | 10/11 |
 | E | Language model, prompt v0 | E:P3 | 8/9 | 19/21 |
 | E | Language model, prompt v0 | E:P4 | 2/2 | 10/10 |
+| E | Language model, prompt v1 | E:P1 | 3/3 | 13/13 |
+| E | Language model, prompt v1 | E:P2 | 1/1 | 10/11 |
+| E | Language model, prompt v1 | E:P3 | 7/9 | 18/21 |
+| E | Language model, prompt v1 | E:P4 | 2/2 | 10/10 |
 | F | Baseline | F:P1 | 8/15 | 12/21 |
 | F | Baseline | F:P2 | 2/3 | 5/11 |
 | F | Baseline | F:P3 | 3/10 | 6/10 |
@@ -982,13 +1331,73 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | F | Language model, prompt v0 | F:P2 | 3/3 | 7/11 |
 | F | Language model, prompt v0 | F:P3 | 10/10 | 8/10 |
 | F | Language model, prompt v0 | F:P4 | 8/8 | 11/13 |
+| F | Language model, prompt v1 | F:P1 | 13/15 | 20/21 |
+| F | Language model, prompt v1 | F:P2 | 3/3 | 10/11 |
+| F | Language model, prompt v1 | F:P3 | 10/10 | 9/10 |
+| F | Language model, prompt v1 | F:P4 | 8/8 | 12/13 |
+| G | Baseline | G:P1 | 5/8 | 2/7 |
+| G | Baseline | G:P2 | 4/4 | 5/6 |
+| G | Baseline | G:P3 | 2/3 | 1/2 |
+| G | Baseline | G:P4 | 0/0 | 8/12 |
+| G | Iteration 1 | G:P1 | 5/8 | 4/7 |
+| G | Iteration 1 | G:P2 | 4/4 | 6/6 |
+| G | Iteration 1 | G:P3 | 2/3 | 2/2 |
+| G | Iteration 1 | G:P4 | 0/0 | 10/12 |
+| G | Iteration 2 | G:P1 | 6/8 | 6/7 |
+| G | Iteration 2 | G:P2 | 4/4 | 5/6 |
+| G | Iteration 2 | G:P3 | 2/3 | 2/2 |
+| G | Iteration 2 | G:P4 | 0/0 | 10/12 |
+| G | Iteration 3 | G:P1 | 6/8 | 6/7 |
+| G | Iteration 3 | G:P2 | 4/4 | 5/6 |
+| G | Iteration 3 | G:P3 | 2/3 | 2/2 |
+| G | Iteration 3 | G:P4 | 0/0 | 10/12 |
+| G | Iteration 4 (rule mode) | G:P1 | 7/8 | 6/7 |
+| G | Iteration 4 (rule mode) | G:P2 | 4/4 | 6/6 |
+| G | Iteration 4 (rule mode) | G:P3 | 2/3 | 2/2 |
+| G | Iteration 4 (rule mode) | G:P4 | 0/0 | 10/12 |
+| G | Language model, prompt v0 | G:P1 | 7/8 | 7/7 |
+| G | Language model, prompt v0 | G:P2 | 4/4 | 6/6 |
+| G | Language model, prompt v0 | G:P3 | 2/3 | 1/2 |
+| G | Language model, prompt v0 | G:P4 | 0/0 | 11/12 |
+| G | Language model, prompt v1 | G:P1 | 7/8 | 7/7 |
+| G | Language model, prompt v1 | G:P2 | 4/4 | 6/6 |
+| G | Language model, prompt v1 | G:P3 | 2/3 | 2/2 |
+| G | Language model, prompt v1 | G:P4 | 0/0 | 12/12 |
+| H | Baseline | H:P1 | 4/4 | 8/13 |
+| H | Baseline | H:P2 | 2/7 | 9/12 |
+| H | Baseline | H:P3 | 2/5 | 6/9 |
+| H | Baseline | H:P4 | 1/1 | 14/16 |
+| H | Iteration 1 | H:P1 | 3/4 | 9/13 |
+| H | Iteration 1 | H:P2 | 2/7 | 8/12 |
+| H | Iteration 1 | H:P3 | 2/5 | 7/9 |
+| H | Iteration 1 | H:P4 | 1/1 | 13/16 |
+| H | Iteration 2 | H:P1 | 3/4 | 10/13 |
+| H | Iteration 2 | H:P2 | 3/7 | 10/12 |
+| H | Iteration 2 | H:P3 | 3/5 | 8/9 |
+| H | Iteration 2 | H:P4 | 1/1 | 14/16 |
+| H | Iteration 3 | H:P1 | 3/4 | 10/13 |
+| H | Iteration 3 | H:P2 | 3/7 | 10/12 |
+| H | Iteration 3 | H:P3 | 4/5 | 8/9 |
+| H | Iteration 3 | H:P4 | 1/1 | 14/16 |
+| H | Iteration 4 (rule mode) | H:P1 | 3/4 | 10/13 |
+| H | Iteration 4 (rule mode) | H:P2 | 3/7 | 9/12 |
+| H | Iteration 4 (rule mode) | H:P3 | 4/5 | 9/9 |
+| H | Iteration 4 (rule mode) | H:P4 | 1/1 | 14/16 |
+| H | Language model, prompt v0 | H:P1 | 4/4 | 13/13 |
+| H | Language model, prompt v0 | H:P2 | 7/7 | 10/12 |
+| H | Language model, prompt v0 | H:P3 | 5/5 | 9/9 |
+| H | Language model, prompt v0 | H:P4 | 0/1 | 16/16 |
+| H | Language model, prompt v1 | H:P1 | 4/4 | 11/13 |
+| H | Language model, prompt v1 | H:P2 | 7/7 | 12/12 |
+| H | Language model, prompt v1 | H:P3 | 5/5 | 9/9 |
+| H | Language model, prompt v1 | H:P4 | 0/1 | 16/16 |
 
 ## Table S19. Every cell by stratum, first labels: request level, language, debatable flag, reference on an approximation module
 
 Upstream: both labelling sessions placed the request before an abundance table. Approximation modules (registry description contains "-style"): aldex2, cross_site_permanova, diablo, differential_prevalence, envfit, maaslin3, metabolic_contribution, songbird, source_tracking, unifrac, wgcna. Debatable: at least one labelling session flagged the request.
 
 | Set | Planner | Stratum | Exact | Refusals |
-|------|-------|--------------|------|------|
+|------|--------|--------------|------|------|
 | A | Baseline | upstream | 0/0 | 0/0 |
 | A | Baseline | analysis-level | 11/18 | 3/5 |
 | A | Baseline | en | 9/12 | 2/4 |
@@ -1037,6 +1446,14 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | A | Language model, prompt v0 | not flagged debatable | 4/5 | 5/5 |
 | A | Language model, prompt v0 | reference on an approximation module | 4/4 | 0/0 |
 | A | Language model, prompt v0 | reference on no approximation module (plan items) | 10/14 | 0/0 |
+| A | Language model, prompt v1 | upstream | 0/0 | 0/0 |
+| A | Language model, prompt v1 | analysis-level | 8/18 | 5/5 |
+| A | Language model, prompt v1 | en | 7/12 | 4/4 |
+| A | Language model, prompt v1 | zh | 1/6 | 1/1 |
+| A | Language model, prompt v1 | debatable (flagged by a labelling session) | 4/13 | 0/0 |
+| A | Language model, prompt v1 | not flagged debatable | 4/5 | 5/5 |
+| A | Language model, prompt v1 | reference on an approximation module | 3/4 | 0/0 |
+| A | Language model, prompt v1 | reference on no approximation module (plan items) | 5/14 | 0/0 |
 | B | Baseline | upstream | 0/0 | 12/24 |
 | B | Baseline | analysis-level | 20/40 | 12/22 |
 | B | Baseline | en | 12/24 | 10/19 |
@@ -1085,6 +1502,14 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | B | Language model, prompt v0 | not flagged debatable | 3/6 | 41/41 |
 | B | Language model, prompt v0 | reference on an approximation module | 5/10 | 0/0 |
 | B | Language model, prompt v0 | reference on no approximation module (plan items) | 18/30 | 0/0 |
+| B | Language model, prompt v1 | upstream | 0/0 | 24/24 |
+| B | Language model, prompt v1 | analysis-level | 27/40 | 21/22 |
+| B | Language model, prompt v1 | en | 13/24 | 18/19 |
+| B | Language model, prompt v1 | zh | 14/16 | 27/27 |
+| B | Language model, prompt v1 | debatable (flagged by a labelling session) | 25/34 | 5/5 |
+| B | Language model, prompt v1 | not flagged debatable | 2/6 | 40/41 |
+| B | Language model, prompt v1 | reference on an approximation module | 6/10 | 0/0 |
+| B | Language model, prompt v1 | reference on no approximation module (plan items) | 21/30 | 0/0 |
 | C | Baseline | upstream | 0/0 | 12/16 |
 | C | Baseline | analysis-level | 7/12 | 3/7 |
 | C | Baseline | en | 5/7 | 8/10 |
@@ -1133,6 +1558,14 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | C | Language model, prompt v0 | not flagged debatable | 4/5 | 20/20 |
 | C | Language model, prompt v0 | reference on an approximation module | 0/1 | 0/0 |
 | C | Language model, prompt v0 | reference on no approximation module (plan items) | 10/11 | 0/0 |
+| C | Language model, prompt v1 | upstream | 0/0 | 16/16 |
+| C | Language model, prompt v1 | analysis-level | 8/12 | 7/7 |
+| C | Language model, prompt v1 | en | 5/7 | 10/10 |
+| C | Language model, prompt v1 | zh | 3/5 | 13/13 |
+| C | Language model, prompt v1 | debatable (flagged by a labelling session) | 4/7 | 3/3 |
+| C | Language model, prompt v1 | not flagged debatable | 4/5 | 20/20 |
+| C | Language model, prompt v1 | reference on an approximation module | 0/1 | 0/0 |
+| C | Language model, prompt v1 | reference on no approximation module (plan items) | 8/11 | 0/0 |
 | D | Baseline | upstream | 0/0 | 13/19 |
 | D | Baseline | analysis-level | 5/18 | 17/39 |
 | D | Baseline | en | 2/8 | 13/30 |
@@ -1181,6 +1614,14 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | D | Language model, prompt v0 | not flagged debatable | 6/6 | 46/48 |
 | D | Language model, prompt v0 | reference on an approximation module | 2/3 | 0/0 |
 | D | Language model, prompt v0 | reference on no approximation module (plan items) | 14/15 | 0/0 |
+| D | Language model, prompt v1 | upstream | 0/0 | 19/19 |
+| D | Language model, prompt v1 | analysis-level | 16/18 | 34/39 |
+| D | Language model, prompt v1 | en | 7/8 | 27/30 |
+| D | Language model, prompt v1 | zh | 9/10 | 26/28 |
+| D | Language model, prompt v1 | debatable (flagged by a labelling session) | 10/12 | 6/10 |
+| D | Language model, prompt v1 | not flagged debatable | 6/6 | 47/48 |
+| D | Language model, prompt v1 | reference on an approximation module | 1/3 | 0/0 |
+| D | Language model, prompt v1 | reference on no approximation module (plan items) | 15/15 | 0/0 |
 | E | Baseline | upstream | 0/0 | 20/29 |
 | E | Baseline | analysis-level | 4/15 | 14/26 |
 | E | Baseline | en | 3/8 | 20/27 |
@@ -1229,6 +1670,14 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | E | Language model, prompt v0 | not flagged debatable | 4/4 | 50/51 |
 | E | Language model, prompt v0 | reference on an approximation module | 4/4 | 0/0 |
 | E | Language model, prompt v0 | reference on no approximation module (plan items) | 10/11 | 0/0 |
+| E | Language model, prompt v1 | upstream | 0/0 | 29/29 |
+| E | Language model, prompt v1 | analysis-level | 13/15 | 22/26 |
+| E | Language model, prompt v1 | en | 8/8 | 24/27 |
+| E | Language model, prompt v1 | zh | 5/7 | 27/28 |
+| E | Language model, prompt v1 | debatable (flagged by a labelling session) | 9/11 | 2/4 |
+| E | Language model, prompt v1 | not flagged debatable | 4/4 | 49/51 |
+| E | Language model, prompt v1 | reference on an approximation module | 3/4 | 0/0 |
+| E | Language model, prompt v1 | reference on no approximation module (plan items) | 10/11 | 0/0 |
 | F | Baseline | upstream | 0/0 | 12/18 |
 | F | Baseline | analysis-level | 16/36 | 18/37 |
 | F | Baseline | en | 8/17 | 15/28 |
@@ -1277,15 +1726,140 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | F | Language model, prompt v0 | not flagged debatable | 16/16 | 40/41 |
 | F | Language model, prompt v0 | reference on an approximation module | 2/2 | 0/0 |
 | F | Language model, prompt v0 | reference on no approximation module (plan items) | 32/34 | 0/0 |
+| F | Language model, prompt v1 | upstream | 0/0 | 18/18 |
+| F | Language model, prompt v1 | analysis-level | 34/36 | 33/37 |
+| F | Language model, prompt v1 | en | 16/17 | 25/28 |
+| F | Language model, prompt v1 | zh | 18/19 | 26/27 |
+| F | Language model, prompt v1 | debatable (flagged by a labelling session) | 18/20 | 10/14 |
+| F | Language model, prompt v1 | not flagged debatable | 16/16 | 41/41 |
+| F | Language model, prompt v1 | reference on an approximation module | 2/2 | 0/0 |
+| F | Language model, prompt v1 | reference on no approximation module (plan items) | 32/34 | 0/0 |
+| G | Baseline | upstream | 0/0 | 7/12 |
+| G | Baseline | analysis-level | 11/15 | 9/15 |
+| G | Baseline | en | 6/8 | 6/14 |
+| G | Baseline | zh | 5/7 | 10/13 |
+| G | Baseline | debatable (flagged by a labelling session) | 6/9 | 1/2 |
+| G | Baseline | not flagged debatable | 5/6 | 15/25 |
+| G | Baseline | reference on an approximation module | 0/1 | 0/0 |
+| G | Baseline | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| G | Iteration 1 | upstream | 0/0 | 10/12 |
+| G | Iteration 1 | analysis-level | 11/15 | 12/15 |
+| G | Iteration 1 | en | 6/8 | 11/14 |
+| G | Iteration 1 | zh | 5/7 | 11/13 |
+| G | Iteration 1 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Iteration 1 | not flagged debatable | 5/6 | 20/25 |
+| G | Iteration 1 | reference on an approximation module | 0/1 | 0/0 |
+| G | Iteration 1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| G | Iteration 2 | upstream | 0/0 | 12/12 |
+| G | Iteration 2 | analysis-level | 12/15 | 11/15 |
+| G | Iteration 2 | en | 7/8 | 11/14 |
+| G | Iteration 2 | zh | 5/7 | 12/13 |
+| G | Iteration 2 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Iteration 2 | not flagged debatable | 6/6 | 21/25 |
+| G | Iteration 2 | reference on an approximation module | 0/1 | 0/0 |
+| G | Iteration 2 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | Iteration 3 | upstream | 0/0 | 12/12 |
+| G | Iteration 3 | analysis-level | 12/15 | 11/15 |
+| G | Iteration 3 | en | 7/8 | 11/14 |
+| G | Iteration 3 | zh | 5/7 | 12/13 |
+| G | Iteration 3 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Iteration 3 | not flagged debatable | 6/6 | 21/25 |
+| G | Iteration 3 | reference on an approximation module | 0/1 | 0/0 |
+| G | Iteration 3 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | Iteration 4 (rule mode) | upstream | 0/0 | 12/12 |
+| G | Iteration 4 (rule mode) | analysis-level | 13/15 | 12/15 |
+| G | Iteration 4 (rule mode) | en | 7/8 | 12/14 |
+| G | Iteration 4 (rule mode) | zh | 6/7 | 12/13 |
+| G | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 7/9 | 2/2 |
+| G | Iteration 4 (rule mode) | not flagged debatable | 6/6 | 22/25 |
+| G | Iteration 4 (rule mode) | reference on an approximation module | 0/1 | 0/0 |
+| G | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 13/14 | 0/0 |
+| G | Language model, prompt v0 | upstream | 0/0 | 11/12 |
+| G | Language model, prompt v0 | analysis-level | 13/15 | 14/15 |
+| G | Language model, prompt v0 | en | 6/8 | 13/14 |
+| G | Language model, prompt v0 | zh | 7/7 | 12/13 |
+| G | Language model, prompt v0 | debatable (flagged by a labelling session) | 7/9 | 0/2 |
+| G | Language model, prompt v0 | not flagged debatable | 6/6 | 25/25 |
+| G | Language model, prompt v0 | reference on an approximation module | 1/1 | 0/0 |
+| G | Language model, prompt v0 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | Language model, prompt v1 | upstream | 0/0 | 12/12 |
+| G | Language model, prompt v1 | analysis-level | 13/15 | 15/15 |
+| G | Language model, prompt v1 | en | 7/8 | 14/14 |
+| G | Language model, prompt v1 | zh | 6/7 | 13/13 |
+| G | Language model, prompt v1 | debatable (flagged by a labelling session) | 7/9 | 2/2 |
+| G | Language model, prompt v1 | not flagged debatable | 6/6 | 25/25 |
+| G | Language model, prompt v1 | reference on an approximation module | 1/1 | 0/0 |
+| G | Language model, prompt v1 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| H | Baseline | upstream | 0/0 | 18/22 |
+| H | Baseline | analysis-level | 9/17 | 19/28 |
+| H | Baseline | en | 4/6 | 20/27 |
+| H | Baseline | zh | 5/11 | 17/23 |
+| H | Baseline | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Baseline | not flagged debatable | 5/8 | 34/45 |
+| H | Baseline | reference on an approximation module | 0/0 | 0/0 |
+| H | Baseline | reference on no approximation module (plan items) | 9/17 | 0/0 |
+| H | Iteration 1 | upstream | 0/0 | 18/22 |
+| H | Iteration 1 | analysis-level | 8/17 | 19/28 |
+| H | Iteration 1 | en | 3/6 | 22/27 |
+| H | Iteration 1 | zh | 5/11 | 15/23 |
+| H | Iteration 1 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Iteration 1 | not flagged debatable | 4/8 | 34/45 |
+| H | Iteration 1 | reference on an approximation module | 0/0 | 0/0 |
+| H | Iteration 1 | reference on no approximation module (plan items) | 8/17 | 0/0 |
+| H | Iteration 2 | upstream | 0/0 | 22/22 |
+| H | Iteration 2 | analysis-level | 10/17 | 20/28 |
+| H | Iteration 2 | en | 3/6 | 23/27 |
+| H | Iteration 2 | zh | 7/11 | 19/23 |
+| H | Iteration 2 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Iteration 2 | not flagged debatable | 6/8 | 39/45 |
+| H | Iteration 2 | reference on an approximation module | 0/0 | 0/0 |
+| H | Iteration 2 | reference on no approximation module (plan items) | 10/17 | 0/0 |
+| H | Iteration 3 | upstream | 0/0 | 22/22 |
+| H | Iteration 3 | analysis-level | 11/17 | 20/28 |
+| H | Iteration 3 | en | 3/6 | 23/27 |
+| H | Iteration 3 | zh | 8/11 | 19/23 |
+| H | Iteration 3 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Iteration 3 | not flagged debatable | 7/8 | 39/45 |
+| H | Iteration 3 | reference on an approximation module | 0/0 | 0/0 |
+| H | Iteration 3 | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | Iteration 4 (rule mode) | upstream | 0/0 | 22/22 |
+| H | Iteration 4 (rule mode) | analysis-level | 11/17 | 20/28 |
+| H | Iteration 4 (rule mode) | en | 3/6 | 22/27 |
+| H | Iteration 4 (rule mode) | zh | 8/11 | 20/23 |
+| H | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Iteration 4 (rule mode) | not flagged debatable | 7/8 | 39/45 |
+| H | Iteration 4 (rule mode) | reference on an approximation module | 0/0 | 0/0 |
+| H | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | Language model, prompt v0 | upstream | 0/0 | 22/22 |
+| H | Language model, prompt v0 | analysis-level | 16/17 | 26/28 |
+| H | Language model, prompt v0 | en | 6/6 | 25/27 |
+| H | Language model, prompt v0 | zh | 10/11 | 23/23 |
+| H | Language model, prompt v0 | debatable (flagged by a labelling session) | 8/9 | 4/5 |
+| H | Language model, prompt v0 | not flagged debatable | 8/8 | 44/45 |
+| H | Language model, prompt v0 | reference on an approximation module | 0/0 | 0/0 |
+| H | Language model, prompt v0 | reference on no approximation module (plan items) | 16/17 | 0/0 |
+| H | Language model, prompt v1 | upstream | 0/0 | 22/22 |
+| H | Language model, prompt v1 | analysis-level | 16/17 | 26/28 |
+| H | Language model, prompt v1 | en | 6/6 | 25/27 |
+| H | Language model, prompt v1 | zh | 10/11 | 23/23 |
+| H | Language model, prompt v1 | debatable (flagged by a labelling session) | 8/9 | 3/5 |
+| H | Language model, prompt v1 | not flagged debatable | 8/8 | 45/45 |
+| H | Language model, prompt v1 | reference on an approximation module | 0/0 | 0/0 |
+| H | Language model, prompt v1 | reference on no approximation module (plan items) | 16/17 | 0/0 |
 
 ## Table S20. Run-to-run spread of the language-model planner: independent sessions with the same frozen prompt, first labels
 
 The first run of each set is the scored run in every other table; the repeats exist only to measure spread. "Runs differ": the plan or refusal, or the module set, is not the same in every run.
 
 | Set | Prompt | Runs | Exact per run | Plan items | Exact range | Refusals correct per run | Refusal items | Refusals range | Requests where the runs differ | Of which the decision differs | Items |
-|------|--------|------|------|------|------|------|------|------|------|------|---------|
+|------|--------|------|------|------|------|------|------|------|------|------|-------|
 | E | Language model, prompt v0 | 3 | 14, 14, 13 | 15 | 13–14 | 52, 53, 54 | 55 | 52–54 | 6 of 70 | 6 | HE24, HE37, HE41, HE56, HE58, HE63 |
 | F | Language model, prompt v0 | 3 | 34, 34, 34 | 36 | 34–34 | 46, 45, 50 | 55 | 45–50 | 5 of 91 | 5 | HF28, HF37, HF40, HF42, HF48 |
+| F | Language model, prompt v1 | 3 | 34, 33, 34 | 36 | 33–34 | 51, 51, 51 | 55 | 51–51 | 1 of 91 | 1 | HF33 |
+| G | Language model, prompt v0 | 3 | 13, 13, 13 | 15 | 13–13 | 25, 25, 25 | 27 | 25–25 | 0 of 42 | 0 |  |
+| G | Language model, prompt v1 | 3 | 13, 13, 13 | 15 | 13–13 | 27, 26, 27 | 27 | 26–27 | 3 of 42 | 2 | HG12, HG13, HG41 |
+| H | Language model, prompt v0 | 3 | 16, 17, 15 | 17 | 15–17 | 48, 46, 46 | 50 | 46–48 | 4 of 67 | 3 | HH10, HH13, HH50, HH61 |
+| H | Language model, prompt v1 | 3 | 16, 17, 15 | 17 | 15–17 | 48, 48, 46 | 50 | 46–48 | 4 of 67 | 3 | HH15, HH29, HH50, HH61 |
 
 ## Table S21. Production-like configuration, simulated: rule output except on plain clarifications, where the recorded language-model output is substituted
 
@@ -1456,6 +2030,8 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | D | 76 | 18 / 58 | 15 / 58 | 73 | 73 | 74 | 73 | 73 | 72 | 0.884 | 0.927 | 2 | 3 | 22 | 12 of 18 | 10 of 58 | 5 |
 | E | 70 | 15 / 55 | 11 / 57 | 68 | 68 | 63 | 65 | 63 | 64 | 0.899 | 0.68 | 5 | 2 | 15 | 11 of 15 | 4 of 55 | 7 |
 | F | 91 | 36 / 55 | 36 / 51 | 87 | 87 | 87 | 87 | 85 | 85 | 0.91 | 0.91 | 4 | 4 | 34 | 20 of 36 | 14 of 55 | 8 |
+| G | 42 | 15 / 27 | 13 / 29 | 42 | 42 | 38 | 38 | 37 | 37 | 1.0 | 0.786 | 5 | 0 | 11 | 9 of 15 | 2 of 27 | 5 |
+| H | 67 | 17 / 50 | 14 / 52 | 66 | 66 | 62 | 63 | 61 | 62 | 0.956 | 0.791 | 5 | 1 | 14 | 9 of 17 | 5 of 50 | 6 |
 
 ## Table S25. Held-out set A: every request with both labels, its debatable flag and every planner's outcome (23 requests)
 
@@ -1463,29 +2039,29 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|----------|-------|------|------|------|------|------|------|------|---------------------------------|
-| HO-L1 | None | en | low | yes | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗  | – | Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample |
-| HO-L2 | None | en | low | no | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compute unweighted and weighted UniFrac distances between all pairs of samples |
-| HO-L3 | None | zh | low | yes | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联 |
-| HO-L4 | None | zh | low | yes | plan ancom_bc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用ANCOM方法识别组间差异分类群 |
-| HO-L5 | None | en | low | yes | plan opls_da | refusal | ✗ refused | ✓ | ✓ | ✓ | ✓ | ✓ | – | Fit PLS-DA to the metabolomics data to discriminate the two groups |
-| HO-L6 | None | zh | low | yes | plan metabolite_class_enrichment | refusal | ✗ metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗  | – | 对差异代谢物做代谢通路富集分析 |
-| HO-M1 | None | zh | mid | yes | plan functional_prediction, pathway_kegg | plan functional_prediction, pathway_kegg | ✗ functional_prediction, microbiome_marker, pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异 |
-| HO-M2 | None | en | mid | no | plan rarefaction, microbiome_alpha | plan microbiome_alpha, normalization | ✓ | ✓ | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗  | – | Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites |
-| HO-M3 | None | en | mid | yes | plan unifrac, permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Test unweighted UniFrac distances for association with sample metadata using PERMANOVA |
-| HO-M4 | None | zh | mid | yes | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | – | 在控制年龄、性别、BMI等协变量的条件下分析菌群特征与疾病状态的关联 |
-| HO-M5 | None | en | mid | yes | plan random_forest | plan random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation |
-| HO-M6 | None | zh | mid | yes | plan enterotype | refusal | ✗ icc_stability | ✓ | ✓ | ✓ | ✓ | ✓ | – | 基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性 |
-| HO-M7 | None | en | mid | yes | plan opls_da, metabolome_marker | unresolved | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗  | – | Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change |
-| HO-M8 | None | en | mid | no | plan microbiome_alpha, microbiome_pcoa, permanova | plan microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA |
-| HO-M9 | None | en | mid | yes | plan microbiome_marker, random_forest | plan microbiome_marker, random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC |
-| HO-H1 | None | en | high | no | plan cross_correlation | plan cross_correlation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compute Spearman rank correlations between gut microbes and serum metabolites |
-| HO-H2 | None | en | high | no | plan mmvec | plan mmvec | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | – | Estimate microbe-metabolite co-occurrence probabilities with mmvec |
-| HO-H3 | None | en | high | yes | plan metabolic_contribution | plan metabolic_contribution | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Estimate the microbial contribution to metabolite variation with MIMOSA2 |
-| HO-R1 | None | en | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compute the temporal core microbiome across body sites and individuals |
-| HO-R2 | None | en | refusal | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Pool effect sizes across cohorts with a random-effects meta-analysis |
-| HO-R3 | None | zh | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用qPCR定量cutC基因与转录本的丰度并做组间比较 |
-| HO-R4 | None | en | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Predict metaproteomic profiles from metagenomic and metatranscriptomic data |
-| HO-R5 | None | en | refusal | no | refusal | refusal | ✗ cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration |
+| HO-L1 | None | en | low | yes | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗ microbiome_alpha, unifrac | ✗  | ✗  | Compute observed OTUs, Shannon, Chao1 and Faith's PD alpha diversity for each sample |
+| HO-L2 | None | en | low | no | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute unweighted and weighted UniFrac distances between all pairs of samples |
+| HO-L3 | None | zh | low | yes | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 用Kruskal-Wallis检验单个元数据分类变量与alpha多样性的关联 |
+| HO-L4 | None | zh | low | yes | plan ancom_bc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 用ANCOM方法识别组间差异分类群 |
+| HO-L5 | None | en | low | yes | plan opls_da | refusal | ✗ refused | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Fit PLS-DA to the metabolomics data to discriminate the two groups |
+| HO-L6 | None | zh | low | yes | plan metabolite_class_enrichment | refusal | ✗ metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗ metabolite_class_enrichment, metabolome_marker | ✗  | ✗  | 对差异代谢物做代谢通路富集分析 |
+| HO-M1 | None | zh | mid | yes | plan functional_prediction, pathway_kegg | plan functional_prediction, pathway_kegg | ✗ functional_prediction, microbiome_marker, pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 用PICRUSt预测菌群的代谢功能并比较组间KEGG通路差异 |
+| HO-M2 | None | en | mid | no | plan rarefaction, microbiome_alpha | plan microbiome_alpha, normalization | ✓ | ✓ | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗  | ✗  | Rarefy the table to an even sequencing depth per sample and then compare alpha diversity across body sites |
+| HO-M3 | None | en | mid | yes | plan unifrac, permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Test unweighted UniFrac distances for association with sample metadata using PERMANOVA |
+| HO-M4 | None | zh | mid | yes | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 在控制年龄、性别、BMI等协变量的条件下分析菌群特征与疾病状态的关联 |
+| HO-M5 | None | en | mid | yes | plan random_forest | plan random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Train a random forest classifier on species-level relative abundances to predict colorectal cancer and evaluate it by cross-validation |
+| HO-M6 | None | zh | mid | yes | plan enterotype | refusal | ✗ icc_stability | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 基于距离矩阵用PAM聚类划分样本类型并评估聚类稳定性 |
+| HO-M7 | None | en | mid | yes | plan opls_da, metabolome_marker | unresolved | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗  | ✗  | Build an OPLS-DA model to discriminate patient and control metabolomes and select differential metabolites by VIP and fold change |
+| HO-M8 | None | en | mid | no | plan microbiome_alpha, microbiome_pcoa, permanova | plan microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assess Shannon and Simpson alpha diversity, visualize beta diversity by PCoA, and test group separation with PERMANOVA |
+| HO-M9 | None | en | mid | yes | plan microbiome_marker, random_forest | plan microbiome_marker, random_forest | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Select biomarker OTUs with the Wilcoxon rank-sum test and build a fivefold cross-validated random forest classifier evaluated by ROC |
+| HO-H1 | None | en | high | no | plan cross_correlation | plan cross_correlation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute Spearman rank correlations between gut microbes and serum metabolites |
+| HO-H2 | None | en | high | no | plan mmvec | plan mmvec | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Estimate microbe-metabolite co-occurrence probabilities with mmvec |
+| HO-H3 | None | en | high | yes | plan metabolic_contribution | plan metabolic_contribution | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Estimate the microbial contribution to metabolite variation with MIMOSA2 |
+| HO-R1 | None | en | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compute the temporal core microbiome across body sites and individuals |
+| HO-R2 | None | en | refusal | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Pool effect sizes across cohorts with a random-effects meta-analysis |
+| HO-R3 | None | zh | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用qPCR定量cutC基因与转录本的丰度并做组间比较 |
+| HO-R4 | None | en | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict metaproteomic profiles from metagenomic and metatranscriptomic data |
+| HO-R5 | None | en | refusal | no | refusal | refusal | ✗ cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration |
 
 ## Table S26. Held-out set B: every request with both labels, its debatable flag and every planner's outcome (86 requests)
 
@@ -1493,92 +2069,92 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|------|------|------------|---------|------|------|------|------|------|----------------------------------------------|
-| HB01 | P1 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Quality-filter the raw 16S tags with QIIME (v1.9.1, split_libraries_fastq) and remove chimeras against the Silva database using usearch. |
-| HB02 | P1 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Uparse（v7.0.100）把过滤后的序列按 ≥97% 的相似度聚类为 OTU，并为每个 OTU 的代表序列做物种注释。 |
-| HB03 | P1 | en | low | yes | plan microbiome_alpha | unresolved | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✗  | – | Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversi |
-| HB04 | P1 | zh | low | yes | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | – | 用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。 |
-| HB05 | P1 | en | mid | yes | plan microbiome_pcoa | plan metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗  | – | Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). |
-| HB06 | P1 | zh | mid | no | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | – | 用 Compound Discoverer 3.1（CD3.1）处理 UHPLC-MS/MS 产生的质谱原始数据，完成峰对齐、代谢物选取和定量。 |
-| HB07 | P1 | en | low | yes | plan normalization | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Normalize the metabolomics data with the area normalization method when the data are not normally distributed. |
-| HB08 | P1 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | – | 参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。 |
-| HB09 | P1 | en | mid | no | plan metabolome_pca | refusal | ✓ | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗  | – | Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome. |
-| HB10 | P1 | zh | mid | yes | plan metabolome_marker | plan metabolome_marker, opls_da | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✗  | – | 按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。 |
-| HB11 | P1 | en | low | yes | plan volcano | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Generate volcano plots of these metabolites with ggplot2 based on log2 (FoldChange) and -log10 (p-value) to identify metabolites of interest |
-| HB12 | P1 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | – | 用 Pearson 方法分析这些差异代谢物之间的相关性。 |
-| HB13 | P1 | en | low | yes | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform metabolic pathway enrichment analysis of these metabolites based on the KEGG database, treating a pathway as significant if its P va |
-| HB14 | P1 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 比较各组之间的人口学特征和分娩数据：连续变量用 Student t 检验、Wilcoxon 秩和检验或 Mann-Whitney U 检验，分类变量用 χ² 或 Fisher 精确检验。 |
-| HB15 | P1 | en | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | – | Compare alpha diversity among the four groups with the Wilcoxon rank-sum test. |
-| HB16 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 LEfSe（linear discriminant analysis effect size）找出能够区分各组的标志性 taxa，LDA 得分阈值设为 4。 |
-| HB17 | P1 | en | high | no | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | – | Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient. |
-| HB18 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对 Illumina 平台的宏基因组原始 reads 做质控：用 FastQC 评估质量，用 Trimmomatic 去除低质量碱基和接头，再用 Bowtie2 比对到人类基因组去除宿主 reads。 |
-| HB19 | P2 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abunda |
-| HB20 | P2 | zh | low | no | plan strain_analyzer | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | 用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。 |
-| HB21 | P2 | en | low | yes | plan maaslin3 | refusal | ✗ maaslin3, strain_analyzer | ✗ maaslin3, strain_analyzer | ✓ | ✓ | ✓ | ✗  | – | Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between  |
-| HB22 | P2 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | – | 用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。 |
-| HB23 | P2 | en | low | yes | plan normalization | plan normalization | ✗ normalization, pathway_kegg, rarefaction | ✗ normalization, pathway_kegg, rarefaction | ✓ | ✓ | ✓ | ✗  | – | Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples. |
-| HB24 | P2 | zh | low | yes | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | – | 用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。 |
-| HB25 | P2 | en | mid | yes | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, |
-| HB26 | P2 | zh | mid | no | refusal | refusal | ✗ procrustes | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | – | 用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。 |
-| HB27 | P2 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Apply a presence and reproducibility filter, retaining only metabolites found in at least 80% of the samples within the same group and with  |
-| HB28 | P2 | zh | low | yes | plan metabolome_marker | refusal | ✗ metabolome_marker, microbiome_marker | ✗ refused | ✓ | ✓ | ✓ | ✗  | – | 在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。 |
-| HB29 | P2 | en | low | yes | plan metabolome_pca | refusal | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | – | Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution. |
-| HB30 | P2 | zh | low | yes | plan opls_da | plan opls_da | ✗ diablo, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | – | 建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。 |
-| HB31 | P2 | en | mid | yes | plan metabolome_marker, opls_da | plan metabolome_marker, opls_da | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗  | – | Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importa |
-| HB32 | P2 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | – | 对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MS |
-| HB33 | P2 | en | high | no | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | – | Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites ide |
-| HB34 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Demultiplex the Illumina sequencing output with Bcl2Fastq 2.20.0, verify read quality with FastQC, and trim adapters with Trim Galore. |
-| HB35 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Kraken2 和 Bracken 2.5 对双端 reads 进行分类并剔除被判定为宿主的 reads，再用 vsearch 1.10.2 拼接双端 reads。 |
-| HB36 | P3 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the resul |
-| HB37 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 按厂家说明，以 2000 万个 Imtechella halotolerans 细胞为假设，估算样品中的细胞数。 |
-| HB38 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use structural equation modeling (lavaan in R) to create a latent variable of negative affect from the three IBR items and extract factor sc |
-| HB39 | P3 | zh | mid | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | – | 按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。 |
-| HB40 | P3 | en | high | no | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations  |
-| HB41 | P3 | zh | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✗ microbiome_pcoa, tsne, umap | ✗ microbiome_pcoa, tsne, umap | ✓ | ✓ | ✓ | ✓ | – | 基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。 |
-| HB42 | P3 | en | high | yes | plan envfit | refusal | ✗ microbiome_pcoa | ✗ microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗  | – | Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method |
-| HB43 | P3 | zh | mid | yes | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✗ refused | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗  | – | 检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。 |
-| HB44 | P3 | en | mid | yes | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Run MaAsLin2 on genus- and species-level abundance data, separately at 2 weeks and 18 months, to identify taxa associated with negative affe |
-| HB45 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对所有回归结果用 Benjamini-Hochberg 法计算 FDR 校正后的 q 值，显著性阈值取 q < .05。 |
-| HB46 | P4 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用隐马尔可夫模型（HMM）估算真菌 ITS 区的拷贝数：用 MUSCLE 比对 LSU 和 SSU 侧翼序列，用 hmmbuild 构建 HMM，再用 nhmmer 在各基因组组装中搜索 ITS 两端。 |
-| HB47 | P4 | en | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | ✓ | ✓ | – | Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2,  |
-| HB48 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 InSilicoSeq 对 10 个酿酒酵母（S. cerevisiae）基因组组装各模拟 1500 万条 reads，比对后得到基于比对深度的拷贝数（CN-MD），再用 Student t 检验与参考拷贝数比较（p<0.05）。 |
-| HB49 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | For the in silico mock communities, compute species relative abundances from the mapping hits and compare the expected with the observed rel |
-| HB50 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | – | 用残差法（residual method）按能量对膳食营养素进行校正，以控制热量摄入的混杂效应。 |
-| HB51 | P4 | en | mid | no | refusal | refusal | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | – | Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adju |
-| HB52 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 KneadData（v0.7.7-alpha）去除宏基因组测序数据中的低质量 reads，并去除污染的人类序列。 |
-| HB53 | P4 | en | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiom |
-| HB54 | P4 | zh | low | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | – | 用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。 |
-| HB55 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use MetaPhlAn v3.0.9 and HUMAnN v3.0 for taxonomic and functional profiling of the prokaryotic microbiome, respectively. |
-| HB56 | P4 | zh | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | – | 用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。 |
-| HB57 | P4 | en | mid | yes | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Build a species-level SparCC correlation network: remove indirect effects by network deconvolution, keep only correlations with absolute rho |
-| HB58 | P4 | zh | low | yes | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 phyloseq 包计算加权 UniFrac 距离，用于比较 ITS 和 shotgun 两种方法。 |
-| HB59 | P4 | en | low | no | refusal | refusal | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✓ | – | Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test. |
-| HB60 | P4 | zh | low | yes | refusal | refusal | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✓ | – | 用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。 |
-| HB61 | P5 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Trim adapters from the 16S reads with cutadapt in QIIME2 (version 2019.10). |
-| HB62 | P5 | zh | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。 |
-| HB63 | P5 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Assign taxonomy to the filtered sequences with the qiime feature-classifier classify-sklearn naive Bayes classifier trained on the deduplica |
-| HB64 | P5 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | – | 用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。 |
-| HB65 | P5 | en | low | yes | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Calculate weighted and unweighted UniFrac distances from the rarefied ASVs (sampling depth 7,000) with the qiime diversity core-metrics-phyl |
-| HB66 | P5 | zh | low | yes | plan permanova | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 scikit-bio 进行 PERMANOVA 检验。 |
-| HB67 | P5 | en | mid | yes | plan microbiome_marker, metabolome_marker | plan metabolome_marker, microbiome_marker | ✗ cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✓ | ✗  | – | For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction |
-| HB68 | P5 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 比较老年组与牙周病组之间细菌和代谢物的丰度：先对数据排序，再用 pingouin（v0.5.3）做 ANCOVA，并以 PPD 不小于 4 mm 的位点比例作为混杂因素。 |
-| HB69 | P5 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | – | Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples. |
-| HB70 | P6 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | – | 在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。 |
-| HB71 | P6 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform taxonomic identification against the Curated MicroSEQ 16S Reference Library v2013.1 database (based on Curated Greengenes v13.5), wi |
-| HB72 | P6 | zh | mid | yes | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | – | 基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。 |
-| HB73 | P6 | en | low | yes | plan normalization | plan normalization | ✓ | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | – | Rarefy the samples to a sampling depth of 100 reads to normalize the variance. |
-| HB74 | P6 | zh | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Kruskal–Wallis 检验（两两比较，p 值取 0.05）评估各组 alpha 多样性差异的统计显著性。 |
-| HB75 | P6 | en | low | yes | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗  | – | Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantit |
-| HB76 | P6 | zh | low | yes | plan permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用基于置换的 ANOVA（PerMANOVA，999 次置换，diversity 插件的 beta group significance 命令）检验不同组之间的差异是否有统计学意义。 |
-| HB77 | P6 | en | low | yes | plan microbiome_pcoa | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Generate Principal coordinate analysis (PCoA) plots with the QIIME2 Emperor tool to explore the structure of the bacterial community. |
-| HB78 | P6 | zh | low | yes | plan taxonomy_bar | plan taxonomy_bar | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 根据 Ion Reporter（v5.18）生成的 OTU 表，绘制各分类学水平的物种组成条形图。 |
-| HB79 | P6 | en | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs aga |
-| HB80 | P6 | zh | low | no | refusal | refusal | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | – | 对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。 |
-| HB81 | P6 | en | low | yes | plan upset | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗  | – | Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Eul |
-| HB82 | P6 | zh | mid | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | – | 把注释为放线菌（Actinobacteria）的序列用 MAFFT 比对后导入 MEGAX，用最大似然法构建系统发育树（bootstrap 1000 次），并得到系统发育距离矩阵和多样性参数。 |
-| HB83 | P6 | en | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | – | Calculate the phylogenetic signal (K and lambda) in R with the phytools package. |
-| HB84 | P6 | zh | low | no | plan functional_prediction | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Tax4Fun 基于 SILVA 数据库注释的 OTU 表，预测细菌类群的功能谱。 |
-| HB85 | P6 | en | low | yes | plan pathway_kegg | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for different |
-| HB86 | P6 | zh | low | yes | plan heatmap | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。 |
+| HB01 | P1 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the raw 16S tags with QIIME (v1.9.1, split_libraries_fastq) and remove chimeras against the Silva database using usearch. |
+| HB02 | P1 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Uparse（v7.0.100）把过滤后的序列按 ≥97% 的相似度聚类为 OTU，并为每个 OTU 的代表序列做物种注释。 |
+| HB03 | P1 | en | low | yes | plan microbiome_alpha | unresolved | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✗  | ✓ | Calculate alpha diversity for each sample to assess species richness and evenness, using the abundance indices Chao1 and ACE and the diversi |
+| HB04 | P1 | zh | low | yes | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用 QIIME（v1.9.1）计算 beta 多样性，采用加权 UniFrac 和非加权 UniFrac 距离。 |
+| HB05 | P1 | en | mid | yes | plan microbiome_pcoa | plan metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗ metabolome_pca, microbiome_pcoa | ✗  | ✗  | Perform cluster analysis of the samples via principal component analysis (PCA) and Principal Coordinate Analysis (PCoA). |
+| HB06 | P1 | zh | mid | no | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Compound Discoverer 3.1（CD3.1）处理 UHPLC-MS/MS 产生的质谱原始数据，完成峰对齐、代谢物选取和定量。 |
+| HB07 | P1 | en | low | yes | plan normalization | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the metabolomics data with the area normalization method when the data are not normally distributed. |
+| HB08 | P1 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 参照 KEGG、HMDB 和 LIPIDMaps 数据库对代谢物进行鉴定。 |
+| HB09 | P1 | en | mid | no | plan metabolome_pca | refusal | ✓ | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗ metabolome_pca, opls_da | ✗  | ✗  | Use MetaX to conduct principal components analysis (PCA) and partial least squares discriminant analysis (PLS-DA) on the metabolome. |
+| HB10 | P1 | zh | mid | yes | plan metabolome_marker | plan metabolome_marker, opls_da | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✗  | ✓ | 按以下标准筛选差异代谢物：VIP>1、P value<0.05，且 fold change≥2 或 FC≤0.5。 |
+| HB11 | P1 | en | low | yes | plan volcano | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate volcano plots of these metabolites with ggplot2 based on log2 (FoldChange) and -log10 (p-value) to identify metabolites of interest |
+| HB12 | P1 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | ✓ | 用 Pearson 方法分析这些差异代谢物之间的相关性。 |
+| HB13 | P1 | en | low | yes | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform metabolic pathway enrichment analysis of these metabolites based on the KEGG database, treating a pathway as significant if its P va |
+| HB14 | P1 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 比较各组之间的人口学特征和分娩数据：连续变量用 Student t 检验、Wilcoxon 秩和检验或 Mann-Whitney U 检验，分类变量用 χ² 或 Fisher 精确检验。 |
+| HB15 | P1 | en | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | Compare alpha diversity among the four groups with the Wilcoxon rank-sum test. |
+| HB16 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 LEfSe（linear discriminant analysis effect size）找出能够区分各组的标志性 taxa，LDA 得分阈值设为 4。 |
+| HB17 | P1 | en | high | no | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | ✓ | Show the associations between gut microbiome composition and metabolites using the Spearman correlation coefficient. |
+| HB18 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对 Illumina 平台的宏基因组原始 reads 做质控：用 FastQC 评估质量，用 Trimmomatic 去除低质量碱基和接头，再用 Bowtie2 比对到人类基因组去除宿主 reads。 |
+| HB19 | P2 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Run taxonomic profiling with MetaPhlAn4 on the clean metagenomic reads to identify and quantify the microbial taxa and their relative abunda |
+| HB20 | P2 | zh | low | no | plan strain_analyzer | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | 用 StrainPhlAn4 基于核心基因的单核苷酸变异（SNV）对微生物群落做菌株水平分析。 |
+| HB21 | P2 | en | low | yes | plan maaslin3 | refusal | ✗ maaslin3, strain_analyzer | ✗ maaslin3, strain_analyzer | ✓ | ✓ | ✓ | ✗  | ✗  | Use MaAsLin2 with a Negative Binomial regression model (NEGBIN) to assess differences in microbial composition and strain diversity between  |
+| HB22 | P2 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用 HUMAnN4 将 clean reads 比对到参考序列数据库，鉴定并定量菌群中的功能通路和基因功能。 |
+| HB23 | P2 | en | low | yes | plan normalization | plan normalization | ✗ normalization, pathway_kegg, rarefaction | ✗ normalization, pathway_kegg, rarefaction | ✓ | ✓ | ✓ | ✗  | ✓ | Normalize the relative abundance of each pathway and gene family to account for variations in sequencing depth across samples. |
+| HB24 | P2 | zh | low | yes | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MetaCyc 数据库对 HUMAnN4 得到的代谢通路进行注释和解读。 |
+| HB25 | P2 | en | mid | yes | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Run MaAsLin2 differential abundance analysis of the functional and taxonomic profiles between weightlifters and cyclists: CSS normalization, |
+| HB26 | P2 | zh | mid | no | refusal | refusal | ✗ procrustes | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Agilent MassHunter Profinder B.10.0 处理 LC-QTOF-MS 的原始数据，完成去卷积、对齐和积分。 |
+| HB27 | P2 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Apply a presence and reproducibility filter, retaining only metabolites found in at least 80% of the samples within the same group and with  |
+| HB28 | P2 | zh | low | yes | plan metabolome_marker | refusal | ✗ metabolome_marker, microbiome_marker | ✗ refused | ✓ | ✓ | ✓ | ✗  | ✓ | 在 MetaboAnalyst 上用非参数检验做单变量分析（UVA），计算分子特征的 p 值以找出举重与自行车运动员之间有显著差异的特征。 |
+| HB29 | P2 | en | low | yes | plan metabolome_pca | refusal | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Run an unsupervised principal component analysis (PCA) in MetaboAnalyst to evaluate data quality and sample distribution. |
+| HB30 | P2 | zh | low | yes | plan opls_da | plan opls_da | ✗ diablo, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 建立监督式的 OPLS-DA 模型，找出驱动两组分离的分子特征，并用 R2、Q2、置换检验和 CV-ANOVA 评估模型的有效性和精度。 |
+| HB31 | P2 | en | mid | yes | plan metabolome_marker, opls_da | plan metabolome_marker, opls_da | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗  | ✗  | Select the statistically significant molecular features between weightlifters and cyclists using UVA p value < 0.05 and MVA variable importa |
+| HB32 | P2 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | 对显著差异的特征做代谢物鉴定：核对保留时间和加合物形成，用 CEU Mass Mediator 比对高分辨质谱数据库，用 MS-DIAL 4.80 和 Lipid Annotator 比对 MS/MS 谱图，GC 数据比对 Fiehn GC-MS 代谢组学 RTL 库，并按 MS |
+| HB33 | P2 | en | high | no | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | Use OmicsNet 2.0 to build a knowledge-driven multi-omics integrative network from the significant MetaPhlAn4 species and the metabolites ide |
+| HB34 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Demultiplex the Illumina sequencing output with Bcl2Fastq 2.20.0, verify read quality with FastQC, and trim adapters with Trim Galore. |
+| HB35 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kraken2 和 Bracken 2.5 对双端 reads 进行分类并剔除被判定为宿主的 reads，再用 vsearch 1.10.2 拼接双端 reads。 |
+| HB36 | P3 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Run HUMAnN2 on the remaining reads to estimate taxonomic composition, gene family, path abundance and path coverage, and visualize the resul |
+| HB37 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 按厂家说明，以 2000 万个 Imtechella halotolerans 细胞为假设，估算样品中的细胞数。 |
+| HB38 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use structural equation modeling (lavaan in R) to create a latent variable of negative affect from the three IBR items and extract factor sc |
+| HB39 | P3 | zh | mid | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✗ microbiome_alpha, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | 按变量类型分别用 t 检验、相关分析和 ANOVA，考察人口学特征、肠道微生物 alpha 多样性与负性情绪之间的描述性关联。 |
+| HB40 | P3 | en | high | no | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Test whether Shannon and Chao1 alpha diversity at 2 weeks and 18 months is associated with negative affect at 30 months, using correlations  |
+| HB41 | P3 | zh | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✗ microbiome_pcoa, tsne, umap | ✗ microbiome_pcoa, tsne, umap | ✓ | ✓ | ✓ | ✓ | ✓ | 基于属水平的相对丰度数据计算 Bray-Curtis 距离，再对 Bray-Curtis 距离做主成分分析（PCoA）进行降维。 |
+| HB42 | P3 | en | high | yes | plan envfit | refusal | ✗ microbiome_pcoa | ✗ microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗ envfit, microbiome_pcoa | ✗  | ✗  | Correlate the Bray-Curtis principal coordinates with negative affect and run regressions controlling for child sex, race, family SES, method |
+| HB43 | P3 | zh | mid | yes | plan maaslin3 | unresolved | ✗ microbiome_marker, random_forest, volcano | ✗ refused | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗ microbiome_marker, random_forest, volcano | ✗  | ✓ | 检验预注册假设：Bifidobacterium、Lactobacillus 和 Bacteroides 的丰度与负性情绪负相关——先做双变量相关，再为每个时点的每个类群建立回归模型，控制 child sex、race、family SES、分娩方式和 breastfeeding。 |
+| HB44 | P3 | en | mid | yes | plan maaslin3 | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Run MaAsLin2 on genus- and species-level abundance data, separately at 2 weeks and 18 months, to identify taxa associated with negative affe |
+| HB45 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对所有回归结果用 Benjamini-Hochberg 法计算 FDR 校正后的 q 值，显著性阈值取 q < .05。 |
+| HB46 | P4 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用隐马尔可夫模型（HMM）估算真菌 ITS 区的拷贝数：用 MUSCLE 比对 LSU 和 SSU 侧翼序列，用 hmmbuild 构建 HMM，再用 nhmmer 在各基因组组装中搜索 ITS 两端。 |
+| HB47 | P4 | en | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | ✓ | ✓ | ✓ | Estimate ITS copy numbers with the mapping-depth approach: map the reads to the ITS sequence and the single-copy marker genes with Bowtie2,  |
+| HB48 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 InSilicoSeq 对 10 个酿酒酵母（S. cerevisiae）基因组组装各模拟 1500 万条 reads，比对后得到基于比对深度的拷贝数（CN-MD），再用 Student t 检验与参考拷贝数比较（p<0.05）。 |
+| HB49 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | For the in silico mock communities, compute species relative abundances from the mapping hits and compare the expected with the observed rel |
+| HB50 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | ✓ | 用残差法（residual method）按能量对膳食营养素进行校正，以控制热量摄入的混杂效应。 |
+| HB51 | P4 | en | mid | no | refusal | refusal | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | ✓ | Evaluate the reproducibility of the sFFQ using the Wilcoxon test and the intraclass correlation coefficient (ICC), comparing the energy-adju |
+| HB52 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 KneadData（v0.7.7-alpha）去除宏基因组测序数据中的低质量 reads，并去除污染的人类序列。 |
+| HB53 | P4 | en | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the updated FunOMIC database (2 million single-copy marker genes and 21 million protein sequences) for taxonomic and functional mycobiom |
+| HB54 | P4 | zh | low | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | ✓ | ✓ | 用 R 包 edgeR 的 TMM 方法对 reads 数据做标准化。 |
+| HB55 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use MetaPhlAn v3.0.9 and HUMAnN v3.0 for taxonomic and functional profiling of the prokaryotic microbiome, respectively. |
+| HB56 | P4 | zh | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MetaCyc 通路数据库注释 HUMAnN 的功能 profiling 结果，用 KEGG 通路数据库注释 FunOMIC 的结果，并用 humann_regroup_table 和 keggLink 把原核微生物功能谱统一重分组为 KEGG 注释风格。 |
+| HB57 | P4 | en | mid | yes | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Build a species-level SparCC correlation network: remove indirect effects by network deconvolution, keep only correlations with absolute rho |
+| HB58 | P4 | zh | low | yes | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 phyloseq 包计算加权 UniFrac 距离，用于比较 ITS 和 shotgun 两种方法。 |
+| HB59 | P4 | en | low | no | refusal | refusal | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✗ unifrac | ✓ | ✓ | Compare the UniFrac distances between the ITS and shotgun methods with a Student t test, after confirming normality with a Shapiro test. |
+| HB60 | P4 | zh | low | yes | refusal | refusal | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✗ heatmap, microbiome_alpha | ✓ | ✓ | 用 R 的 cor.test 计算膳食数据和元数据与微生物 alpha 多样性、分类组成及功能组成的 Spearman 相关，p 值用 Benjamini-Hochberg FDR 校正（FDR<0.05 为显著），并用热图展示偏相关结果（显著处标星号）。 |
+| HB61 | P5 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Trim adapters from the 16S reads with cutadapt in QIIME2 (version 2019.10). |
+| HB62 | P5 | zh | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 流程对修剪后的序列做质量过滤和去噪（--p-trunc-len-f 275 --p-trunc-len-r 230）。 |
+| HB63 | P5 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assign taxonomy to the filtered sequences with the qiime feature-classifier classify-sklearn naive Bayes classifier trained on the deduplica |
+| HB64 | P5 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用代谢组分析软件 MasterHands 分析 CE-TOFMS 的代谢组数据。 |
+| HB65 | P5 | en | low | yes | plan unifrac | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate weighted and unweighted UniFrac distances from the rarefied ASVs (sampling depth 7,000) with the qiime diversity core-metrics-phyl |
+| HB66 | P5 | zh | low | yes | plan permanova | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 scikit-bio 进行 PERMANOVA 检验。 |
+| HB67 | P5 | en | mid | yes | plan microbiome_marker, metabolome_marker | plan metabolome_marker, microbiome_marker | ✗ cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✓ | ✗  | ✓ | For pairwise comparison of the abundances of microbes and metabolites, use the Wilcoxon rank sum test with Benjamini–Hochberg FDR correction |
+| HB68 | P5 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 比较老年组与牙周病组之间细菌和代谢物的丰度：先对数据排序，再用 pingouin（v0.5.3）做 ANCOVA，并以 PPD 不小于 4 mm 的位点比例作为混杂因素。 |
+| HB69 | P5 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✗  | Run the oral-gut metabolite correlation analysis, including only metabolites detected in 50% of the saliva and fecal samples. |
+| HB70 | P6 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 在 QIIME 2（v2020.8）中用 dada2 流程对原始 Ion Torrent reads 进行去噪和过滤，以去除噪声序列和嵌合序列。 |
+| HB71 | P6 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform taxonomic identification against the Curated MicroSEQ 16S Reference Library v2013.1 database (based on Curated Greengenes v13.5), wi |
+| HB72 | P6 | zh | mid | yes | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于有根的系统发育树计算 alpha 多样性：observed OTU 丰富度，以及 Faith's DP 系统发育多样性。 |
+| HB73 | P6 | en | low | yes | plan normalization | plan normalization | ✓ | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | Rarefy the samples to a sampling depth of 100 reads to normalize the variance. |
+| HB74 | P6 | zh | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kruskal–Wallis 检验（两两比较，p 值取 0.05）评估各组 alpha 多样性差异的统计显著性。 |
+| HB75 | P6 | en | low | yes | plan unifrac | refusal | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗  | ✓ | Following the QIIME2 diversity plugin, compute beta diversity distances on the OTUs: qualitative Jaccard and unweighted UniFrac, and quantit |
+| HB76 | P6 | zh | low | yes | plan permanova | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用基于置换的 ANOVA（PerMANOVA，999 次置换，diversity 插件的 beta group significance 命令）检验不同组之间的差异是否有统计学意义。 |
+| HB77 | P6 | en | low | yes | plan microbiome_pcoa | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate Principal coordinate analysis (PCoA) plots with the QIIME2 Emperor tool to explore the structure of the bacterial community. |
+| HB78 | P6 | zh | low | yes | plan taxonomy_bar | plan taxonomy_bar | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据 Ion Reporter（v5.18）生成的 OTU 表，绘制各分类学水平的物种组成条形图。 |
+| HB79 | P6 | en | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Separate the reads into the different variable regions of the 16S Metagenomics Kit using two strategies: the Mothur pipeline (align.seqs aga |
+| HB80 | P6 | zh | low | no | refusal | refusal | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 对 V2、V3、V4、V6-7 和 V8 各可变区分别用同一套 QIIME2 流程进行分析，并在 R 环境中进行区域间的分析和比较。 |
+| HB81 | P6 | en | low | yes | plan upset | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗  | ✗  | Generate the Venn diagram with an R package according to the different taxonomic levels, with the graphical output in the form of a Venn/Eul |
+| HB82 | P6 | zh | mid | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 把注释为放线菌（Actinobacteria）的序列用 MAFFT 比对后导入 MEGAX，用最大似然法构建系统发育树（bootstrap 1000 次），并得到系统发育距离矩阵和多样性参数。 |
+| HB83 | P6 | en | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the phylogenetic signal (K and lambda) in R with the phytools package. |
+| HB84 | P6 | zh | low | no | plan functional_prediction | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 用 Tax4Fun 基于 SILVA 数据库注释的 OTU 表，预测细菌类群的功能谱。 |
+| HB85 | P6 | en | low | yes | plan pathway_kegg | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for different |
+| HB86 | P6 | zh | low | yes | plan heatmap | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。 |
 
 ## Table S27. Held-out set C: every request with both labels, its debatable flag and every planner's outcome (35 requests)
 
@@ -1586,41 +2162,41 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|------|------|--------|------|------|------|------|------|------|----------------------------------------------|
-| HC01 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Quality-filter the raw 16S rRNA gene reads from my saliva samples: remove reads shorter than 200 bases, reads with an average quality score  |
-| HC02 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对质控后的剩余 reads 进行拆分：根据 reads 前端的 tag 序列把 reads 分配到各样本，并切除正向和反向引物序列。 |
-| HC03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Cluster the quality-checked reads against the 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsea |
-| HC04 | P1 | zh | mid | no | refusal | refusal | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✓ | ✓ | ✓ | – | 用唾液微生物群数据构建检测牙周炎的机器学习模型：数据集只包含年龄、性别和每个分类单元的相对丰度，采用五折分层交叉验证（StratifiedKFold），在每个训练/验证划分的训练集上拟合 LightGBM，在验证集上评估 AUC、敏感度和特异度，并按 Youden 指数计算最佳截 |
-| HC05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Tune the LightGBM hyperparameters (initially objective=binary, metric=auc, is_unbalance=True, force_col_wise=True) with the LightGBMTunerCV  |
-| HC06 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 SHAP 解释训练好的牙周炎预测模型：计算每个训练模型（共 50 个模型）中所有特征的 SHAP 值，并对每个特征计算绝对 SHAP 值的均值作为特征重要性。 |
-| HC07 | P2 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 QIIME2 处理根际土和 bulk 土的细菌 16S 和真菌 ITS 扩增子原始序列：去除接头和引物序列后，按各样本特异的 barcode 把原始序列组装到对应样本。 |
-| HC08 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Allocate the clean sequences to amplicon sequence variants (ASVs) utilizing DADA2 in QIIME2 (97% similarity). |
-| HC09 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 SILVA 参考数据库（version 132）和 UNITE 数据库（version 10.05）分别对细菌和真菌 ASV 的代表序列进行物种分类注释。 |
-| HC10 | P2 | en | low | yes | plan normalization | unresolved | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | – | Discard singletons from the ASV table and resample it to an even depth for the downstream analysis. |
-| HC11 | P2 | zh | mid | no | plan aldex2 | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ causal_effect, microbiome_marker | ✗  | – | 用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对 |
-| HC12 | P2 | en | low | no | plan network_sparcc | plan network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Examine the relationships between bacteria and fungi with a co-occurrence analysis using the SparCC method, keeping correlations with an abs |
-| HC13 | P2 | zh | low | yes | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 计算共现网络的一系列拓扑属性，包括度（degree）、模块性（modularity）、中介中心性（betweenness centrality）和平均路径长度。 |
-| HC14 | P2 | en | low | no | refusal | refusal | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✓ | ✓ | ✓ | – | From the co-occurrence network, select the subnetworks based on the biomarkers identified by LEfSe analysis and their associated nodes. |
-| HC15 | P2 | zh | low | no | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | – | 通过计算模块内连通性（Zi）和模块间连通性（Pi）判定共现网络中的关键种（keystone species）：Zi ≥ 2.5 且 Pi ≥ 0.62 为 network hubs，Zi ≥ 2.5 且 Pi < 0.62 为 module hubs，Zi < 2.5 且 Pi  |
-| HC16 | P2 | en | low | no | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Calculate the community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index. |
-| HC17 | P2 | zh | low | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✗  | – | 用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。 |
-| HC18 | P2 | en | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform a principal coordinate analysis (PCoA) based on Bray-Curtis distance to visualize the community structure differences. |
-| HC19 | P2 | zh | low | yes | plan anosim | plan anosim | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✓ | ✓ | ✓ | – | 基于 Bray-Curtis 距离做 ANOSIM 分析（999 次置换，vegan R 包的 anosim），检验 bulk 土、健康根际土和患病根际土群落结构是否相似。 |
-| HC20 | P2 | en | mid | yes | plan mantel_test | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗  | – | Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test. |
-| HC21 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Convert the raw data to mzXML format using ProteoWizard software and identify the metabolites using the BiotreeDB database (V3.0). |
-| HC22 | P3 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 检查 QC 样本中内标（internal standards）的保留时间和响应强度（峰高）在整个序列中的变化，以确认仪器采集数据可靠。 |
-| HC23 | P3 | en | low | yes | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Show the QC samples in a 2D PCA score plot so I can check that they cluster together. |
-| HC24 | P3 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 评估 QC 样本中同位素标记内标响应的稳定性：计算内标响应的 RSD，以中位 RSD ≤ 10% 作为系统稳定、数据质量好的标准。 |
-| HC25 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compare the basic characteristics between the two groups using independent-samples t-tests, with one-way ANOVA for multiple group comparison |
-| HC26 | P3 | zh | high | yes | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | – | 对于非正态数据，用 Spearman 相关系数分析肠道菌群丰度与差异代谢物之间的相关性，相关系数 r 和 P < 0.05 视为有统计学意义。 |
-| HC27 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 根据各样本特异的 barcode 把双端 reads 分配到对应样本，并切除 barcode 和引物序列。 |
-| HC28 | P4 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | – | Merge the paired-end reads using FLASH and call the spliced sequences raw tags. |
-| HC29 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | – | 按照 QIIME 的质控流程对 raw tags 进行质量过滤，得到高质量的 clean tags。 |
-| HC30 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compare the tags with the reference database using the UCHIME algorithm to detect chimera sequences, remove the chimera sequences and obtain |
-| HC31 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | – | 用 Uparse 软件对全部 effective tags 进行序列分析，把相似度 ≥97% 的序列归为同一个操作分类单元（OTU）。 |
-| HC32 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Annotate each OTU representative sequence to species with Mothur software against the SILVA SSU rRNA database (threshold 0.8~1) at each taxo |
-| HC33 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | – | 用 MUSCLE（Version 3.8.31）对所有 OTU 代表序列快速进行多序列比对，以获得 OTU 之间的系统发育关系。 |
-| HC34 | P4 | en | low | no | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences. |
-| HC35 | P4 | zh | low | yes | plan microbiome_alpha | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 基于标准化后的数据，用 QIIME 计算每个样本 6 个 alpha 多样性指数（包括 Shannon 和 Simpson）来分析物种多样性的复杂度。 |
+| HC01 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the raw 16S rRNA gene reads from my saliva samples: remove reads shorter than 200 bases, reads with an average quality score  |
+| HC02 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对质控后的剩余 reads 进行拆分：根据 reads 前端的 tag 序列把 reads 分配到各样本，并切除正向和反向引物序列。 |
+| HC03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster the quality-checked reads against the 16S rRNA gene sequences in eHOMD (version 15.22) with a minimum identity of 97% using the vsea |
+| HC04 | P1 | zh | mid | no | refusal | refusal | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✓ | ✓ | ✓ | ✓ | 用唾液微生物群数据构建检测牙周炎的机器学习模型：数据集只包含年龄、性别和每个分类单元的相对丰度，采用五折分层交叉验证（StratifiedKFold），在每个训练/验证划分的训练集上拟合 LightGBM，在验证集上评估 AUC、敏感度和特异度，并按 Youden 指数计算最佳截 |
+| HC05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Tune the LightGBM hyperparameters (initially objective=binary, metric=auc, is_unbalance=True, force_col_wise=True) with the LightGBMTunerCV  |
+| HC06 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 SHAP 解释训练好的牙周炎预测模型：计算每个训练模型（共 50 个模型）中所有特征的 SHAP 值，并对每个特征计算绝对 SHAP 值的均值作为特征重要性。 |
+| HC07 | P2 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 QIIME2 处理根际土和 bulk 土的细菌 16S 和真菌 ITS 扩增子原始序列：去除接头和引物序列后，按各样本特异的 barcode 把原始序列组装到对应样本。 |
+| HC08 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Allocate the clean sequences to amplicon sequence variants (ASVs) utilizing DADA2 in QIIME2 (97% similarity). |
+| HC09 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 SILVA 参考数据库（version 132）和 UNITE 数据库（version 10.05）分别对细菌和真菌 ASV 的代表序列进行物种分类注释。 |
+| HC10 | P2 | en | low | yes | plan normalization | unresolved | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✗  | Discard singletons from the ASV table and resample it to an even depth for the downstream analysis. |
+| HC11 | P2 | zh | mid | no | plan aldex2 | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ causal_effect, microbiome_marker | ✗  | ✗  | 用 LEfSe（linear discriminate analysis effect size）筛选各处理的生物标志物：先用 Kruskal-Wallis（KW）秩和检验找出丰度差异显著的物种（显著性阈值 0.05），再进行 LDA 评估各物种丰度对差异的影响，LDA 得分的对 |
+| HC12 | P2 | en | low | no | plan network_sparcc | plan network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Examine the relationships between bacteria and fungi with a co-occurrence analysis using the SparCC method, keeping correlations with an abs |
+| HC13 | P2 | zh | low | yes | plan network_sparcc | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 计算共现网络的一系列拓扑属性，包括度（degree）、模块性（modularity）、中介中心性（betweenness centrality）和平均路径长度。 |
+| HC14 | P2 | en | low | no | refusal | refusal | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✗ microbiome_marker, network_sparcc | ✓ | ✓ | ✓ | ✓ | From the co-occurrence network, select the subnetworks based on the biomarkers identified by LEfSe analysis and their associated nodes. |
+| HC15 | P2 | zh | low | no | refusal | refusal | ✗ network_sparcc | ✗ network_sparcc | ✗ network_sparcc | ✓ | ✓ | ✓ | ✓ | 通过计算模块内连通性（Zi）和模块间连通性（Pi）判定共现网络中的关键种（keystone species）：Zi ≥ 2.5 且 Pi ≥ 0.62 为 network hubs，Zi ≥ 2.5 且 Pi < 0.62 为 module hubs，Zi < 2.5 且 Pi  |
+| HC16 | P2 | en | low | no | plan microbiome_alpha | plan microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the community alpha diversity indices, including the Shannon index, species richness, and Pielou's evenness index. |
+| HC17 | P2 | zh | low | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✗  | ✓ | 用 ANOVA 检验 bulk 土、健康植株根际土和患病植株根际土三组之间 alpha 多样性指数和土壤理化性质的差异。 |
+| HC18 | P2 | en | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform a principal coordinate analysis (PCoA) based on Bray-Curtis distance to visualize the community structure differences. |
+| HC19 | P2 | zh | low | yes | plan anosim | plan anosim | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✗ anosim, microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | 基于 Bray-Curtis 距离做 ANOSIM 分析（999 次置换，vegan R 包的 anosim），检验 bulk 土、健康根际土和患病根际土群落结构是否相似。 |
+| HC20 | P2 | en | mid | yes | plan mantel_test | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗  | ✗  | Analyze Spearman's linkages between the microbial communities and the soil physicochemical properties based on a mantel test. |
+| HC21 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Convert the raw data to mzXML format using ProteoWizard software and identify the metabolites using the BiotreeDB database (V3.0). |
+| HC22 | P3 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 检查 QC 样本中内标（internal standards）的保留时间和响应强度（峰高）在整个序列中的变化，以确认仪器采集数据可靠。 |
+| HC23 | P3 | en | low | yes | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Show the QC samples in a 2D PCA score plot so I can check that they cluster together. |
+| HC24 | P3 | zh | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 评估 QC 样本中同位素标记内标响应的稳定性：计算内标响应的 RSD，以中位 RSD ≤ 10% 作为系统稳定、数据质量好的标准。 |
+| HC25 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the basic characteristics between the two groups using independent-samples t-tests, with one-way ANOVA for multiple group comparison |
+| HC26 | P3 | zh | high | yes | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | 对于非正态数据，用 Spearman 相关系数分析肠道菌群丰度与差异代谢物之间的相关性，相关系数 r 和 P < 0.05 视为有统计学意义。 |
+| HC27 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据各样本特异的 barcode 把双端 reads 分配到对应样本，并切除 barcode 和引物序列。 |
+| HC28 | P4 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | Merge the paired-end reads using FLASH and call the spliced sequences raw tags. |
+| HC29 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | 按照 QIIME 的质控流程对 raw tags 进行质量过滤，得到高质量的 clean tags。 |
+| HC30 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the tags with the reference database using the UCHIME algorithm to detect chimera sequences, remove the chimera sequences and obtain |
+| HC31 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✗ microbiome_marker, microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | 用 Uparse 软件对全部 effective tags 进行序列分析，把相似度 ≥97% 的序列归为同一个操作分类单元（OTU）。 |
+| HC32 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate each OTU representative sequence to species with Mothur software against the SILVA SSU rRNA database (threshold 0.8~1) at each taxo |
+| HC33 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MUSCLE（Version 3.8.31）对所有 OTU 代表序列快速进行多序列比对，以获得 OTU 之间的系统发育关系。 |
+| HC34 | P4 | en | low | no | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences. |
+| HC35 | P4 | zh | low | yes | plan microbiome_alpha | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于标准化后的数据，用 QIIME 计算每个样本 6 个 alpha 多样性指数（包括 Shannon 和 Simpson）来分析物种多样性的复杂度。 |
 
 ## Table S28. Held-out set D: every request with both labels, its debatable flag and every planner's outcome (76 requests)
 
@@ -1628,82 +2204,82 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|------|------|---------|-------|------|------|------|------|------|----------------------------------------------|
-| HD01 | P1 | en | low | no | refusal | refusal | ✓ | ✗ dmi | ✗ dmi | ✗ dmi | ✓ | ✓ | – | Compute expected dry matter intake for each animal using a multiple regression model that regresses DMI on metabolic body weight (MBW) and a |
-| HD02 | P1 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | 将每个样本的 VFA 绝对浓度转换为摩尔比例。 |
-| HD03 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | – | Remove the four samples with low sequence output from the analysis. |
-| HD04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 FASTQC 对 16S rRNA 基因扩增子序列进行质量检查。 |
-| HD05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Merge overlapping reads using BBMerge from the BBMap package. |
-| HD06 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | – | 将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。 |
-| HD07 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Remove chimeric sequences via USEARCH using the ChimeraSlayer GOLD database. |
-| HD08 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 采用 QIIME 中实现的开放参考（open reference）调用方法，进行结合 de novo 与参考数据库的 OTU 识别。 |
-| HD09 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Cluster sequences at 97% identity into individual OTUs using UCLUST, and align a single representative sequence from each OTU to the Greenge |
-| HD10 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 QIIME 中的默认分类器（UCLUST）确定每个 OTU 的分类学归属。 |
-| HD11 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | – | Exclude OTUs with fewer than 100 sequences across all samples from further analysis. |
-| HD12 | P1 | zh | low | no | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 绘制稀释曲线（rarefaction curve），以确认已达到足够的测序深度。 |
-| HD13 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use BLAST against the NCBI non-redundant nucleotide data to further classify methanogen representative OTU sequences of interest. |
-| HD14 | P1 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | 用原始测序计数计算各分类学层级和 OTU 表的相对丰度。 |
-| HD15 | P1 | en | low | yes | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented acr |
-| HD16 | P1 | zh | mid | yes | plan microbiome_pcoa | unresolved | ✓ | ✓ | ✓ | ✗ refused | ✓ | ✓ | – | 对相对丰度数据进行平方根转换并进行 Bray-Curtis 相似性分析，以此进行基于转换的主成分分析。 |
-| HD17 | P1 | en | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform PERMANOVA to test the null hypothesis that there are no differences in microbial community structure across treatment groups, at a s |
-| HD18 | P1 | zh | low | no | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | – | 计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。 |
-| HD19 | P1 | en | low | no | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | – | Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups. |
-| HD20 | P1 | zh | mid | no | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | – | 用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。 |
-| HD21 | P1 | en | mid | yes | refusal | refusal | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | – | Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present i |
-| HD22 | P1 | zh | mid | yes | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | – | 在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。 |
-| HD23 | P2 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | – | 对序列 reads 进行预处理，去除引物标签和低质量序列。 |
-| HD24 | P2 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | – | Merge paired-end reads using PANDAseq software. |
-| HD25 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 QIIME 的“pick_open_otus”选项进行 OTU 挑选：采用 97% 序列相似度阈值，用 uclust 方法聚类，用 PyNAST 进行序列比对，并使用 RDP 分类器对照 Greengenes 13_5 数据集进行分类学分配。 |
-| HD26 | P2 | en | low | yes | plan normalization | plan normalization | ✗ refused | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | – | Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all communit |
-| HD27 | P2 | zh | mid | yes | plan unifrac | plan microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗  | – | 使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。 |
-| HD28 | P2 | en | high | yes | plan microbiome_alpha, unifrac | refusal | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | – | Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and |
-| HD29 | P2 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | 绘制 Venn 图，展示所有样本中共有的属。 |
-| HD30 | P2 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore s |
-| HD31 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 剔除在少于 1% 的样本中出现的 OTU。 |
-| HD32 | P2 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | – | Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations. |
-| HD33 | P2 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。 |
-| HD34 | P2 | en | mid | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✗  | – | Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations. |
-| HD35 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 LEfSe（线性判别分析效应大小）确定区分采样点的潜在生物标志物：先用非参数 Kruskal-Wallis 检验找出各来源间显著差异的分类群，再对这些分类群做成对 Wilcoxon 秩和检验，最后用线性判别分析（LDA）估计效应大小（输出 LDA > 2.0 的判别性分类群 |
-| HD36 | P2 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Determine correlations between genera and E. coli contamination levels using Spearman's Rho. |
-| HD37 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | 用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。 |
-| HD38 | P2 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning  |
-| HD39 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Infer the set of unique 16S V4 DNA sequences (amplicon sequence variants, ASVs) using the DADA2 algorithm. |
-| HD40 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 Silva 数据库进行分类学分配。 |
-| HD41 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use the MetaPhlAn2 package to infer species-level taxonomic composition of all 24 shotgun metagenomic (WMS) samples. |
-| HD42 | P3 | zh | mid | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✓ | – | 使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。 |
-| HD43 | P3 | en | low | yes | plan power_analysis | plan power_analysis | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a  |
-| HD44 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 根据数据类型选用独立 t 检验、Wilcoxon 秩和检验、Fisher 精确检验或卡方检验，比较两组之间的基线特征。 |
-| HD45 | P3 | en | mid | no | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | – | Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank su |
-| HD46 | P3 | zh | mid | no | refusal | refusal | ✓ | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | – | 对于在 2 个以上时间点（如 0、6 和 12 周）测量的结局，使用具有复合对称协方差结构的纵向一般线性混合效应模型（SAS PROC MIXED），比较 FMT 组与安慰剂组在 12 周研究期间次要代谢结局的变化；将参与者特异性截距作为随机效应，时间、组及时间×组交互作用作为固 |
-| HD47 | P3 | en | mid | no | refusal | refusal | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | – | Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the bas |
-| HD48 | P3 | zh | mid | no | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | – | 对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。 |
-| HD49 | P3 | en | high | no | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | – | Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA seque |
-| HD50 | P3 | zh | mid | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | – | 进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。 |
-| HD51 | P3 | en | mid | yes | plan heatmap | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Generate heatmaps displaying the dynamics of engrafting ASVs. |
-| HD52 | P3 | zh | mid | yes | plan normalization | plan normalization | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✓ | ✗  | – | 为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。 |
-| HD53 | P3 | en | mid | yes | refusal | unresolved | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗  | – | Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance. |
-| HD54 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用带 Spearman 相关系数的 Mantel 检验，量化微生物群落组成变化与代谢测量指标变化之间相关性的显著性。 |
-| HD55 | P3 | en | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | – | Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo group |
-| HD56 | P3 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✓ | – | 在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。 |
-| HD57 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 使用 Illumina 软件对原始测序 reads 进行拆分（demultiplex）。 |
-| HD58 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | – | Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to |
-| HD59 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 为进一步对未分类的真菌属进行分类学分配，使用 BLAST+（版本 2.7.1）将在属水平上未分类的所有 ASV 比对到 Nucleotide 数据库。 |
-| HD60 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | – | Remove samples with fewer than 5,000 reads from the analysis. |
-| HD61 | P4 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | 将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。 |
-| HD62 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | – | Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis. |
-| HD63 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 根据 NCBI 分类学，过滤掉被鉴定为植物的类群（包括 Solanum、Dioscorea、Pisum、Sinapis、Daucus、Cicer、Trifolium、Glycine 和 Prunus）。 |
-| HD64 | P4 | en | mid | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants. |
-| HD65 | P4 | zh | low | yes | plan heatmap | plan heatmap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 生成聚类热图：纳入相对丰度 > 0.1% 的真菌属，其余属合并为“others”；同时绘制基线时 Malassezia 各种的聚类热图。 |
-| HD66 | P4 | en | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | – | Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, |
-| HD67 | P4 | zh | mid | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | – | 使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。 |
-| HD68 | P4 | en | low | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | – | Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance o |
-| HD69 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。 |
-| HD70 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Divide Malassezia species into a high-abundance group and a low-abundance group using the best cutpoint that led to the largest difference i |
-| HD71 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 通过缩放的 Schoenfeld 残差检验比例风险假设。 |
-| HD72 | P4 | en | mid | no | refusal | refusal | ✓ | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | ✓ | – | Examine the model stability by removing the two samples with slightly larger DFBETA. |
-| HD73 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 进行敏感性检验：每次剔除九个地理位置之一的样本，使每次检验仅使用其余八个地理位置的样本，以确保结果并非由单一地理位置或采样点的数据所驱动。 |
-| HD74 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform differential analyses based on the negative binomial distribution using the DESeq2 package (version 1.34.0) to identify specific fun |
-| HD75 | P4 | zh | low | no | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | – | 首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。 |
-| HD76 | P4 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and c |
+| HD01 | P1 | en | low | no | refusal | refusal | ✓ | ✗ dmi | ✗ dmi | ✗ dmi | ✓ | ✓ | ✓ | Compute expected dry matter intake for each animal using a multiple regression model that regresses DMI on metabolic body weight (MBW) and a |
+| HD02 | P1 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 将每个样本的 VFA 绝对浓度转换为摩尔比例。 |
+| HD03 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | Remove the four samples with low sequence output from the analysis. |
+| HD04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 FASTQC 对 16S rRNA 基因扩增子序列进行质量检查。 |
+| HD05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Merge overlapping reads using BBMerge from the BBMap package. |
+| HD06 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | 将所有样本的合并 reads 汇集为单一数据集，以便用 QIIME（版本 1.9）进行处理。 |
+| HD07 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove chimeric sequences via USEARCH using the ChimeraSlayer GOLD database. |
+| HD08 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 采用 QIIME 中实现的开放参考（open reference）调用方法，进行结合 de novo 与参考数据库的 OTU 识别。 |
+| HD09 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster sequences at 97% identity into individual OTUs using UCLUST, and align a single representative sequence from each OTU to the Greenge |
+| HD10 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 QIIME 中的默认分类器（UCLUST）确定每个 OTU 的分类学归属。 |
+| HD11 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | Exclude OTUs with fewer than 100 sequences across all samples from further analysis. |
+| HD12 | P1 | zh | low | no | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 绘制稀释曲线（rarefaction curve），以确认已达到足够的测序深度。 |
+| HD13 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use BLAST against the NCBI non-redundant nucleotide data to further classify methanogen representative OTU sequences of interest. |
+| HD14 | P1 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 用原始测序计数计算各分类学层级和 OTU 表的相对丰度。 |
+| HD15 | P1 | en | low | yes | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | Use a Wilcoxon rank sum test with Benjamini-Hochberg correction for multiple testing to identify individual taxa differently represented acr |
+| HD16 | P1 | zh | mid | yes | plan microbiome_pcoa | unresolved | ✓ | ✓ | ✓ | ✗ refused | ✓ | ✓ | ✓ | 对相对丰度数据进行平方根转换并进行 Bray-Curtis 相似性分析，以此进行基于转换的主成分分析。 |
+| HD17 | P1 | en | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform PERMANOVA to test the null hypothesis that there are no differences in microbial community structure across treatment groups, at a s |
+| HD18 | P1 | zh | low | no | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | 计算每个样本的 Alpha 多样性（观测 OTU 数、丰富度、Shannon 和 Simpson 多样性指数）。 |
+| HD19 | P1 | en | low | no | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | Calculate group means for alpha diversity, VFA concentrations, daily DMI, RFI and ADG within treatment groups. |
+| HD20 | P1 | zh | mid | no | refusal | refusal | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ dmi, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | 用 Student's t 检验分析各处理组之间均值（Alpha 多样性、VFA 浓度、日 DMI、RFI 和 ADG）的差异。 |
+| HD21 | P1 | en | mid | yes | refusal | refusal | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | ✓ | Use Spearman's correlation coefficient to examine whether any significant correlations exist between RFI coefficients and the taxa present i |
+| HD22 | P1 | zh | mid | yes | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 在属水平上用 Spearman 相关分析考察所选的分类群间（inter-taxonomic）关系，仅分析处理组之间变化超过 0.1% 的微生物类群。 |
+| HD23 | P2 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | 对序列 reads 进行预处理，去除引物标签和低质量序列。 |
+| HD24 | P2 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | Merge paired-end reads using PANDAseq software. |
+| HD25 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 QIIME 的“pick_open_otus”选项进行 OTU 挑选：采用 97% 序列相似度阈值，用 uclust 方法聚类，用 PyNAST 进行序列比对，并使用 RDP 分类器对照 Greengenes 13_5 数据集进行分类学分配。 |
+| HD26 | P2 | en | low | yes | plan normalization | plan normalization | ✗ refused | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | Rarefy the datasets to 24,890 reads (the lowest number of reads among the samples) so that an equal number of reads is used for all communit |
+| HD27 | P2 | zh | mid | yes | plan unifrac | plan microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✗ microbiome_pcoa, unifrac | ✓ | ✓ | ✗  | ✗  | 使用系统发育 UniFrac 距离（加权和未加权）以及非系统发育距离（Bray-Curtis）计算 Beta 多样性指标。 |
+| HD28 | P2 | en | high | yes | plan microbiome_alpha, unifrac | refusal | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Calculate alpha-diversity measurements: Shannon diversity, ChaoI index, observed species, Faith's phylogenetic diversity (PD whole tree) and |
+| HD29 | P2 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | 绘制 Venn 图，展示所有样本中共有的属。 |
+| HD30 | P2 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Use the SourceTracker plugin in QIIME 1.9.1 to predict whether river samples are significant contributors of OTUs to offshore or nearshore s |
+| HD31 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 剔除在少于 1% 的样本中出现的 OTU。 |
+| HD32 | P2 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Determine significant differences in beta diversity among communities using PERMANOVA with 999 permutations. |
+| HD33 | P2 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 PERMDISP（多元离散度的置换分析）确保显著差异并非由离散度差异所致。 |
+| HD34 | P2 | en | mid | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | ✓ | ✗  | ✓ | Determine differences in alpha diversity metrics using non-parametric t-tests with 999 permutations. |
+| HD35 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 LEfSe（线性判别分析效应大小）确定区分采样点的潜在生物标志物：先用非参数 Kruskal-Wallis 检验找出各来源间显著差异的分类群，再对这些分类群做成对 Wilcoxon 秩和检验，最后用线性判别分析（LDA）估计效应大小（输出 LDA > 2.0 的判别性分类群 |
+| HD36 | P2 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Determine correlations between genera and E. coli contamination levels using Spearman's Rho. |
+| HD37 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | 用典型对应分析（CCA）确定每个样本中各属的相对丰度与所有已测环境因子（水温、气温、浊度、溶解氧和 E. coli MPN）及水源（河流、河口、近岸或离岸）之间的关联，并用 999 次置换的 Monte Carlo 检验计算显著相关性。 |
+| HD38 | P2 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Sub-divide the hydrometeorological data into four categories (1 low, 2 medium, 3 medium/high, 4 high) for analysis using the visual binning  |
+| HD39 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Infer the set of unique 16S V4 DNA sequences (amplicon sequence variants, ASVs) using the DADA2 algorithm. |
+| HD40 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 Silva 数据库进行分类学分配。 |
+| HD41 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the MetaPhlAn2 package to infer species-level taxonomic composition of all 24 shotgun metagenomic (WMS) samples. |
+| HD42 | P3 | zh | mid | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✗ strain_analyzer, unifrac | ✓ | ✓ | 使用 StrainPhlAn（版本 1.2.0，参数 –relaxed3）推断菌株以及同一菌种内菌株间的系统发育距离。 |
+| HD43 | P3 | en | low | yes | plan power_analysis | plan power_analysis | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | Calculate the power of this pilot trial (n = 12 per group) to detect a 40%-60% difference in insulin sensitivity between groups, assuming a  |
+| HD44 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据数据类型选用独立 t 检验、Wilcoxon 秩和检验、Fisher 精确检验或卡方检验，比较两组之间的基线特征。 |
+| HD45 | P3 | en | mid | no | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | ✓ | Compare the percentage change in insulin sensitivity (M value) from 0 to 6 weeks between the FMT and placebo groups using a Wilcoxon rank su |
+| HD46 | P3 | zh | mid | no | refusal | refusal | ✓ | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | ✓ | 对于在 2 个以上时间点（如 0、6 和 12 周）测量的结局，使用具有复合对称协方差结构的纵向一般线性混合效应模型（SAS PROC MIXED），比较 FMT 组与安慰剂组在 12 周研究期间次要代谢结局的变化；将参与者特异性截距作为随机效应，时间、组及时间×组交互作用作为固 |
+| HD47 | P3 | en | mid | no | refusal | refusal | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | ✓ | Perform a sensitivity analysis of the primary outcome (insulin sensitivity) using the linear mixed effects model with adjustment for the bas |
+| HD48 | P3 | zh | mid | no | refusal | refusal | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✓ | ✓ | ✓ | 对主要结局额外进行一项排除该离群参与者的敏感性分析（其基线胰岛素钳夹被火警中断）。 |
+| HD49 | P3 | en | high | no | plan microbiome_alpha, unifrac | plan microbiome_alpha, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✗ microbiome_alpha, microbiome_pcoa, unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | Assess microbiome alpha and beta diversity by applying the Shannon diversity index and UniFrac dissimilarity metrics to the 16S V4 DNA seque |
+| HD50 | P3 | zh | mid | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | 进行定植（engraftment）分析：按参与者–供体配对考察每个 ASV；若某个 ASV 出现在该参与者配对供体的任一制剂及该参与者给药后（第 1–12 周）的任一样本中，但不出现在其基线样本中，则将该供体特异性 ASV 视为“定植（engrafting）”ASV。 |
+| HD51 | P3 | en | mid | yes | plan heatmap | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Generate heatmaps displaying the dynamics of engrafting ASVs. |
+| HD52 | P3 | zh | mid | yes | plan normalization | plan normalization | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✗ heatmap, rarefaction | ✓ | ✗  | ✓ | 为了在热图中展示 ASV 丰度，将每个制剂的 ASV 计数抽平至相同测序深度，加上 1 的伪计数，再转换为相对丰度，最后进行 log10 转换。 |
+| HD53 | P3 | en | mid | yes | refusal | unresolved | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗ enterotype | ✗  | ✗  | Estimate enterotype status by calculating the ratio of Prevotellaceae to Bacteroidaceae abundance. |
+| HD54 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用带 Spearman 相关系数的 Mantel 检验，量化微生物群落组成变化与代谢测量指标变化之间相关性的显著性。 |
+| HD55 | P3 | en | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | Evaluate the percentage change in ASV richness and diversity from baseline to the end of the dosing period between the FMT and placebo group |
+| HD56 | P3 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✗ maaslin3, microbiome_alpha | ✓ | ✓ | 在排除基线微生物多样性高于基线中位数（Shannon 多样性指数 3.1）的参与者后，重复纵向一般线性混合效应模型（FMT n = 5，安慰剂 n = 7），比较 FMT 组与安慰剂组在 12 周研究期间的临床变化。 |
+| HD57 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 使用 Illumina 软件对原始测序 reads 进行拆分（demultiplex）。 |
+| HD58 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Process the reads in each sample using the Divisive Amplicon Denoising Algorithm (DADA) 2 pipeline (version 1.16) for taxonomy assignment to |
+| HD59 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 为进一步对未分类的真菌属进行分类学分配，使用 BLAST+（版本 2.7.1）将在属水平上未分类的所有 ASV 比对到 Nucleotide 数据库。 |
+| HD60 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | Remove samples with fewer than 5,000 reads from the analysis. |
+| HD61 | P4 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 将剩余样本的 ITS1 测序 reads 抽平至每个样本 5,000 条 reads，并转换为相对丰度。 |
+| HD62 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | Use only taxa with a mean relative abundance greater than 0.1% for downstream analysis. |
+| HD63 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 根据 NCBI 分类学，过滤掉被鉴定为植物的类群（包括 Solanum、Dioscorea、Pisum、Sinapis、Daucus、Cicer、Trifolium、Glycine 和 Prunus）。 |
+| HD64 | P4 | en | mid | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform hierarchical clustering using complete linkage to explore the mycobiota patterns among all participants. |
+| HD65 | P4 | zh | low | yes | plan heatmap | plan heatmap | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 生成聚类热图：纳入相对丰度 > 0.1% 的真菌属，其余属合并为“others”；同时绘制基线时 Malassezia 各种的聚类热图。 |
+| HD66 | P4 | en | mid | no | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | Use Pearson correlation analysis to examine associations between mycobiota characteristics (relative abundance, richness, Shannon diversity, |
+| HD67 | P4 | zh | mid | yes | refusal | refusal | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✗ microbiome_alpha | ✓ | ✓ | 使用 Kruskal-Wallis 检验或 Wilcoxon 符号秩检验，检验真菌微生物群特征（相对丰度、丰富度、Shannon 多样性、真菌载量）与分类临床变量之间的关联。 |
+| HD68 | P4 | en | low | yes | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✗ maaslin3 | ✓ | ✓ | Perform linear regression analysis to model the relationship between annualized YZ episodes (response variable) and the relative abundance o |
+| HD69 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Cox 比例风险分析评估 YZ 发作发生时间（响应变量）与真菌属对数转换后的相对丰度（预测变量）之间的关联；用似然比检验进行检验，并用 Kaplan-Meier 曲线可视化。 |
+| HD70 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Divide Malassezia species into a high-abundance group and a low-abundance group using the best cutpoint that led to the largest difference i |
+| HD71 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 通过缩放的 Schoenfeld 残差检验比例风险假设。 |
+| HD72 | P4 | en | mid | no | refusal | refusal | ✓ | ✗ icc_stability | ✗ icc_stability | ✗ icc_stability | ✓ | ✓ | ✓ | Examine the model stability by removing the two samples with slightly larger DFBETA. |
+| HD73 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行敏感性检验：每次剔除九个地理位置之一的样本，使每次检验仅使用其余八个地理位置的样本，以确保结果并非由单一地理位置或采样点的数据所驱动。 |
+| HD74 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform differential analyses based on the negative binomial distribution using the DESeq2 package (version 1.34.0) to identify specific fun |
+| HD75 | P4 | zh | low | no | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。 |
+| HD76 | P4 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and c |
 
 ## Table S29. Held-out set E: every request with both labels, its debatable flag and every planner's outcome (70 requests)
 
@@ -1711,76 +2287,76 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|------|------|-----------|------|------|------|------|------|------|----------------------------------------------|
-| HE01 | P1 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full pa |
-| HE02 | P1 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | – | 在后续分析之前，先去除短于 1000 nt 的序列。 |
-| HE03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform de novo chimeric detection using the abundance-based algorithm implemented in UCHIME, with a reference dataset from RDP. |
-| HE04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 UCLUST 按 97% 一致性的“开放参考”（open-reference）OTU 挑选方法，将剩余序列聚类为 OTU。 |
-| HE05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Assign taxonomy to the representative sequence of each OTU using the RDP Classifier retrained toward the Greengenes database (V13.8). |
-| HE06 | P1 | zh | low | yes | plan normalization | plan normalization | ✗ rarefaction | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | – | 为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。 |
-| HE07 | P1 | en | low | yes | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, rarefaction | ✓ | ✓ | ✓ | ✓ | – | After rarefying the sequencing data, calculate the following alpha diversity measures: number of OTUs, Chao1 estimate of species richness, S |
-| HE08 | P1 | zh | mid | yes | plan aldex2 | plan aldex2 | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 |
-| HE09 | P1 | en | high | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Determine the similarity among the different bacterial assemblages using the Euclidean distance matrix, and calculate the dendrogram using a |
-| HE10 | P1 | zh | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。 |
-| HE11 | P1 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Identify candidate members of the P. lutea core microbiome at different levels of sample coverage (defined as the minimal percentage of all  |
-| HE12 | P1 | zh | low | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | – | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 |
-| HE13 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | To identify candidate members of the core microbiome, align the full-length 16S rRNA sequences to the non-redundant RDP reference sequences  |
-| HE14 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 为比较全长 16S rRNA、V3-V4 和 V5-V6 序列在物种鉴定中的能力，按侧翼引物序列从全长序列中提取 V3-V4 和 V5-V6 高变区。 |
-| HE15 | P1 | en | low | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | ✓ | ✓ | ✓ | – | Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial t |
-| HE16 | P1 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | – | 用邻接法（neighbor-joining）构建所选物种的系统发育树。 |
-| HE17 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 MassLynx 软件将原始数据转换为网络通用数据格式（NetCDF）。 |
-| HE18 | P2 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | – | Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched  |
-| HE19 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 检出各样本中的峰之后，用基于核密度估计、在质量域内对峰进行分组的分组方法，将各样本中的峰进行跨样本匹配。 |
-| HE20 | P2 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | – | Use these peak groups to identify and correct drifts in retention time (RT) from run to run. |
-| HE21 | P2 | zh | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | – | 数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。 |
-| HE22 | P2 | en | low | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. |
-| HE23 | P2 | zh | mid | no | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✓ | – | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 |
-| HE24 | P2 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise com |
-| HE25 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 利用离子注释信息，将已注释的同位素/加合物/中性丢失片段离子的 m/z 值转换为相应的中性单同位素质量，再在数据库中进行检索。 |
-| HE26 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Find putative identifications of the monoisotopic masses using MetaboSearch to search against four databases: the Human Metabolite DataBase  |
-| HE27 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 通过比较 MS/MS 碎片图谱和保留时间（RT）与标准品化合物是否一致，验证部分推测鉴定的代谢物身份。 |
-| HE28 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Quantify the metabolites by correlating their ratio of SRM MS signals in the calibration curves constructed by relating the varying amounts  |
-| HE29 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform the quality assessment of the sequencing reads using prinseq-lite. |
-| HE30 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 FLASH 软件按默认参数进行序列拼接（sequence joining）。 |
-| HE31 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use the QIIME2 package to perform Operational Taxonomic Units (OTU) clustering and identification using the de novo methodology at a 97% sim |
-| HE32 | P3 | zh | mid | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗  | – | 对微生物组数据进行多样性（diversity）分析。 |
-| HE33 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Annotate the OTUs using the GreenGenes 13_8 database. |
-| HE34 | P3 | zh | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 将 OTU 表导出到 SIMCA 软件中进行多变量分析。 |
-| HE35 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Conduct the statistical analysis of the OTU table in R using the phyloseq, microbiome and DESeq2 packages. |
-| HE36 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 CORBATA 方法鉴定核心菌群（core microbiome）中的细菌并绘图。 |
-| HE37 | P3 | en | mid | no | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | – | Use the SIAMCAT tool to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types. |
-| HE38 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对质谱峰按 lock mass 的偏差进行自动校正。 |
-| HE39 | P3 | en | mid | no | plan normalization | plan normalization | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | – | Scale and normalise the metabolomics data before uploading them to R for analysis. |
-| HE40 | P3 | zh | low | no | plan metabolome_pca | plan metabolome_pca | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✓ | – | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 |
-| HE41 | P3 | en | mid | yes | refusal | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin. |
-| HE42 | P3 | zh | mid | yes | refusal | unresolved | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | – | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 |
-| HE43 | P3 | en | mid | yes | plan metabolome_marker | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. |
-| HE44 | P3 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | – | 随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。 |
-| HE45 | P3 | en | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | – | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans. |
-| HE46 | P3 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。 |
-| HE47 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Interpolate the cytokine concentration in each sample from the standard curve obtained in duplicate for each plate. |
-| HE48 | P3 | zh | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | – | 对细胞因子数据进行对数归一化。 |
-| HE49 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Then compute fold changes and Bonferroni-adjusted p-values to assess the differences between the cytokine profiles. |
-| HE50 | P3 | zh | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | – | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 |
-| HE51 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Log-normalise the miRNA data. |
-| HE52 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 然后计算倍数变化（fold changes）和经 Bonferroni 校正的 p 值，以评估 miRNA 谱之间的差异。 |
-| HE53 | P3 | en | low | no | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified g |
-| HE54 | P3 | zh | mid | yes | plan heatmap | unresolved | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✓ | – | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 |
-| HE55 | P3 | en | low | no | plan diablo | plan diablo | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✓ | – | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and  |
-| HE56 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | – | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 |
-| HE57 | P3 | en | low | yes | plan diablo | refusal | ✓ | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✓ | – | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the c |
-| HE58 | P3 | zh | mid | yes | plan diablo | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 在 DIABLO 中，通过测试分别对微生物组、代谢组、细胞因子和 miRNA 随机选取 10、5、5、5 个变量的模型，来决定每个成分中保留哪些变量。 |
-| HE59 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。 |
-| HE60 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Set maxMismatch = 1 and minOverlap = 20 so that only reads with at least 20 overlapping base pairs and 1 mismatching base pair are merged. |
-| HE61 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | OTU 以 97% 的 cutoff 参照 SILVA rRNA SSU 132 数据库，并用 DADA2 在属水平对 OTU 进行分类。 |
-| HE62 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Remove the poorly amplified samples, with a total of less than 1,000 reads, from the data set. |
-| HE63 | P4 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | 在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。 |
-| HE64 | P4 | en | mid | yes | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform Bray-Curtis dissimilarity analysis to calculate the distances and the percent variance explained. |
-| HE65 | P4 | zh | mid | yes | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | – | 用 Adonis 检验确定排序簇（ordination clusters）的显著性。 |
-| HE66 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time. |
-| HE67 | P4 | zh | low | no | refusal | refusal | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✓ | – | 用回归分析确定转录本丰度随时间变化的关系。 |
-| HE68 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Use Student t tests to determine significant differences across gene/transcript quantifications. |
-| HE69 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。 |
-| HE70 | P4 | en | mid | no | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✓ | ✓ | ✓ | ✓ | – | Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtaine |
+| HE01 | P1 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full pa |
+| HE02 | P1 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | 在后续分析之前，先去除短于 1000 nt 的序列。 |
+| HE03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform de novo chimeric detection using the abundance-based algorithm implemented in UCHIME, with a reference dataset from RDP. |
+| HE04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 UCLUST 按 97% 一致性的“开放参考”（open-reference）OTU 挑选方法，将剩余序列聚类为 OTU。 |
+| HE05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assign taxonomy to the representative sequence of each OTU using the RDP Classifier retrained toward the Greengenes database (V13.8). |
+| HE06 | P1 | zh | low | yes | plan normalization | plan normalization | ✗ rarefaction | ✗ rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | 为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。 |
+| HE07 | P1 | en | low | yes | plan microbiome_alpha | refusal | ✓ | ✗ microbiome_alpha, rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | After rarefying the sequencing data, calculate the following alpha diversity measures: number of OTUs, Chao1 estimate of species richness, S |
+| HE08 | P1 | zh | mid | yes | plan aldex2 | plan aldex2 | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。 |
+| HE09 | P1 | en | high | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Determine the similarity among the different bacterial assemblages using the Euclidean distance matrix, and calculate the dendrogram using a |
+| HE10 | P1 | zh | low | no | refusal | refusal | ✗ microbiome_marker, random_forest, volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。 |
+| HE11 | P1 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify candidate members of the P. lutea core microbiome at different levels of sample coverage (defined as the minimal percentage of all  |
+| HE12 | P1 | zh | low | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | ✓ | 用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。 |
+| HE13 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | To identify candidate members of the core microbiome, align the full-length 16S rRNA sequences to the non-redundant RDP reference sequences  |
+| HE14 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 为比较全长 16S rRNA、V3-V4 和 V5-V6 序列在物种鉴定中的能力，按侧翼引物序列从全长序列中提取 V3-V4 和 V5-V6 高变区。 |
+| HE15 | P1 | en | low | no | refusal | refusal | ✗ strain_analyzer | ✗ strain_analyzer | ✓ | ✓ | ✓ | ✓ | ✓ | Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial t |
+| HE16 | P1 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用邻接法（neighbor-joining）构建所选物种的系统发育树。 |
+| HE17 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MassLynx 软件将原始数据转换为网络通用数据格式（NetCDF）。 |
+| HE18 | P2 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched  |
+| HE19 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 检出各样本中的峰之后，用基于核密度估计、在质量域内对峰进行分组的分组方法，将各样本中的峰进行跨样本匹配。 |
+| HE20 | P2 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | Use these peak groups to identify and correct drifts in retention time (RT) from run to run. |
+| HE21 | P2 | zh | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | 数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。 |
+| HE22 | P2 | en | low | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models. |
+| HE23 | P2 | zh | mid | no | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✗ batch_correction | ✓ | ✓ | 根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。 |
+| HE24 | P2 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise com |
+| HE25 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 利用离子注释信息，将已注释的同位素/加合物/中性丢失片段离子的 m/z 值转换为相应的中性单同位素质量，再在数据库中进行检索。 |
+| HE26 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Find putative identifications of the monoisotopic masses using MetaboSearch to search against four databases: the Human Metabolite DataBase  |
+| HE27 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 通过比较 MS/MS 碎片图谱和保留时间（RT）与标准品化合物是否一致，验证部分推测鉴定的代谢物身份。 |
+| HE28 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quantify the metabolites by correlating their ratio of SRM MS signals in the calibration curves constructed by relating the varying amounts  |
+| HE29 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform the quality assessment of the sequencing reads using prinseq-lite. |
+| HE30 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 FLASH 软件按默认参数进行序列拼接（sequence joining）。 |
+| HE31 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the QIIME2 package to perform Operational Taxonomic Units (OTU) clustering and identification using the de novo methodology at a 97% sim |
+| HE32 | P3 | zh | mid | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗  | ✓ | 对微生物组数据进行多样性（diversity）分析。 |
+| HE33 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate the OTUs using the GreenGenes 13_8 database. |
+| HE34 | P3 | zh | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将 OTU 表导出到 SIMCA 软件中进行多变量分析。 |
+| HE35 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Conduct the statistical analysis of the OTU table in R using the phyloseq, microbiome and DESeq2 packages. |
+| HE36 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 CORBATA 方法鉴定核心菌群（core microbiome）中的细菌并绘图。 |
+| HE37 | P3 | en | mid | no | refusal | refusal | ✓ | ✗ maaslin3 | ✓ | ✓ | ✓ | ✓ | ✗  | Use the SIAMCAT tool to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types. |
+| HE38 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对质谱峰按 lock mass 的偏差进行自动校正。 |
+| HE39 | P3 | en | mid | no | plan normalization | plan normalization | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | Scale and normalise the metabolomics data before uploading them to R for analysis. |
+| HE40 | P3 | zh | low | no | plan metabolome_pca | plan metabolome_pca | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✗ metabolome_marker, metabolome_pca, microbiome_marker | ✓ | ✓ | 进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。 |
+| HE41 | P3 | en | mid | yes | refusal | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin. |
+| HE42 | P3 | zh | mid | yes | refusal | unresolved | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | 将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。 |
+| HE43 | P3 | en | mid | yes | plan metabolome_marker | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features. |
+| HE44 | P3 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | 随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。 |
+| HE45 | P3 | en | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans. |
+| HE46 | P3 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。 |
+| HE47 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Interpolate the cytokine concentration in each sample from the standard curve obtained in duplicate for each plate. |
+| HE48 | P3 | zh | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | 对细胞因子数据进行对数归一化。 |
+| HE49 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Then compute fold changes and Bonferroni-adjusted p-values to assess the differences between the cytokine profiles. |
+| HE50 | P3 | zh | mid | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | 用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。 |
+| HE51 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Log-normalise the miRNA data. |
+| HE52 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 然后计算倍数变化（fold changes）和经 Bonferroni 校正的 p 值，以评估 miRNA 谱之间的差异。 |
+| HE53 | P3 | en | low | no | plan cross_correlation | plan cross_correlation | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified g |
+| HE54 | P3 | zh | mid | yes | plan heatmap | unresolved | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✗ heatmap, microbiome_marker, random_forest, volcano | ✓ | ✗  | 为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。 |
+| HE55 | P3 | en | low | no | plan diablo | plan diablo | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✗ diablo, microbiome_marker | ✓ | ✓ | Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and  |
+| HE56 | P3 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | ✗  | 用 DESeq2 的 counts 函数对微生物组数据进行归一化。 |
+| HE57 | P3 | en | low | yes | plan diablo | refusal | ✓ | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✗ diablo, envfit | ✓ | ✓ | Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the c |
+| HE58 | P3 | zh | mid | yes | plan diablo | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 在 DIABLO 中，通过测试分别对微生物组、代谢组、细胞因子和 miRNA 随机选取 10、5、5、5 个变量的模型，来决定每个成分中保留哪些变量。 |
+| HE59 | P4 | zh | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。 |
+| HE60 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Set maxMismatch = 1 and minOverlap = 20 so that only reads with at least 20 overlapping base pairs and 1 mismatching base pair are merged. |
+| HE61 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | OTU 以 97% 的 cutoff 参照 SILVA rRNA SSU 132 数据库，并用 DADA2 在属水平对 OTU 进行分类。 |
+| HE62 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove the poorly amplified samples, with a total of less than 1,000 reads, from the data set. |
+| HE63 | P4 | zh | mid | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。 |
+| HE64 | P4 | en | mid | yes | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform Bray-Curtis dissimilarity analysis to calculate the distances and the percent variance explained. |
+| HE65 | P4 | zh | mid | yes | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Adonis 检验确定排序簇（ordination clusters）的显著性。 |
+| HE66 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time. |
+| HE67 | P4 | zh | low | no | refusal | refusal | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✗ maaslin3, microbiome_pcoa, permanova | ✓ | ✓ | 用回归分析确定转录本丰度随时间变化的关系。 |
+| HE68 | P4 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use Student t tests to determine significant differences across gene/transcript quantifications. |
+| HE69 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。 |
+| HE70 | P4 | en | mid | no | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtaine |
 
 ## Table S30. Held-out set F: every request with both labels, its debatable flag and every planner's outcome (91 requests)
 
@@ -1788,99 +2364,222 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 
 | Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
 |------|------|------|------|------|------|------|-----------|---------|------|------|------|------|------|----------------------------------------------|
-| HF01 | P1 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | – | Demultiplex the raw sequencing reads, trim off the barcodes and primers, and merge the paired-end reads to generate raw tags. |
-| HF02 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | – | 对 raw tags 进行严格的质量过滤，得到用于下游分析的 clean tags。 |
-| HF03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Remove chimeric sequences from the tags obtained after quality filtering to obtain the effective tags. |
-| HF04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 将所有样本的 effective tags 聚类为操作分类单元（OTU），相似度（identity）阈值为 97%。 |
-| HF05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform species annotation of the OTU sequences against the SILVA 138 SSUrRNA database to obtain taxonomic information, and count the microb |
-| HF06 | P1 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | – | 用 MUSCLE 对所有 OTU 进行多序列比对，确定所有 OTU 代表序列的系统发育关系。 |
-| HF07 | P1 | en | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Standardize the data of each sample to the smallest data volume, using the sample with the smallest data volume as the benchmark. |
-| HF08 | P1 | zh | low | no | plan microbiome_alpha | plan microbiome_alpha | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | – | 基于标准化后的数据，分析微生物群落的 α 多样性。 |
-| HF09 | P1 | en | low | no | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Plot rarefaction curves. |
-| HF10 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 绘制 Rank abundance（丰度等级）曲线。 |
-| HF11 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Plot species accumulation curves. |
-| HF12 | P1 | zh | mid | yes | refusal | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | – | 比较两组间 α 多样性指数的差异：服从正态分布的数据用 Student t 检验，非正态分布的数据用 Wilcoxon 秩和检验。 |
-| HF13 | P1 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | – | Use permutational multivariate analysis of variance (PERMANOVA) based on Bray-Curtis distances to evaluate differences in microbial communit |
-| HF14 | P1 | zh | low | no | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 计算样本间的 unweighted UniFrac 距离。 |
-| HF15 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Construct UPGMA (Unweighted Pair-group Method with Arithmetic Means) sample clustering trees. |
-| HF16 | P1 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对微生物群落做主成分分析（PCA）并绘制 PCA 排序图。 |
-| HF17 | P1 | en | low | no | plan microbiome_nmds | plan microbiome_nmds | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform non-metric multidimensional scaling (NMDS) of the microbial community and plot the samples. |
-| HF18 | P1 | zh | mid | yes | plan aldex2 | plan aldex2 | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | – | 用 t 检验找出两组间差异显著的物种（P < 0.05）。 |
-| HF19 | P1 | en | high | yes | plan normalization, heatmap | plan heatmap | ✗ heatmap | ✗ cross_correlation, heatmap | ✗ refused | ✗ refused | ✗ cross_correlation, heatmap, normalization | ✗  | – | Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation. |
-| HF20 | P1 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | – | 进行 SIMPER（相似性百分比）分析，量化各个物种对两组间观察到的差异的贡献。 |
-| HF21 | P1 | en | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | – | Perform LEfSe (linear discriminant analysis effect size) analysis to identify biomarkers with statistically significant differences between  |
-| HF22 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | – | 进行 Metastats 分析：在各分类水平上对两组间做置换检验得到 P 值，再用 Benjamini-Hochberg 错误发现率（FDR）方法校正 P 值得到 q 值。 |
-| HF23 | P1 | en | low | no | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | – | Import the downstream raw data files into Compound Discoverer 3.1 to perform peak alignment, peak picking, and quantitation for each metabol |
-| HF24 | P1 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 将峰强度归一化到总光谱强度。 |
-| HF25 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Predict the molecular formula based on additive ions, molecular ion peaks, and fragment ions, and match the peaks with the mzCloud, mzVault, |
-| HF26 | P1 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对不服从正态分布的数据，尝试用面积归一化（area normalization）方法进行正态变换。 |
-| HF27 | P1 | en | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform principal component analysis (PCA) on the metabolomics data. |
-| HF28 | P1 | zh | mid | yes | refusal | refusal | ✓ | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✓ | – | 对代谢组数据做偏最小二乘判别分析（PLS-DA）。 |
-| HF29 | P1 | en | mid | yes | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | In the univariate analysis, calculate the fold change (FC) of each metabolite between the two groups and test the statistical significance o |
-| HF30 | P1 | zh | high | yes | plan metabolome_marker, volcano | plan volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗  | – | 绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。 |
-| HF31 | P1 | en | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | – | Conduct Pearson correlation analysis among the different metabolites, assess the statistical significance, and visualize the correlation map |
-| HF32 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | – | 用气泡图（bubble plot）展示代谢物分析结果。 |
-| HF33 | P1 | en | mid | yes | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathway enrichment analysis, with P < 0.05 considered st |
-| HF34 | P1 | zh | low | yes | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | – | 分析差异代谢物与门和属水平 top 10 微生物丰度之间的相关性：计算 Spearman 秩相关系数及对应的 P 值，并用 BH 方法进行多重比较校正得到 FDR 值。 |
-| HF35 | P1 | en | mid | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | – | Visualize the correlations among differential metabolites with the corrplot package. |
-| HF36 | P1 | zh | mid | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, network_sparcc | ✗ cross_correlation, network_sparcc | ✓ | – | 用 Cytoscape 绘制显著相关的微生物与差异代谢物之间的网络图。 |
-| HF37 | P2 | zh | mid | yes | refusal | refusal | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗  | – | 分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。 |
-| HF38 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Correlate the levels of the clinically available metabolites measured by the NMR platform with the levels available in the electronic health |
-| HF39 | P2 | zh | low | no | plan imputation | plan imputation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用每个代谢物最小观测值的一半（half the minimum observed value）填补零值和缺失值。 |
-| HF40 | P2 | en | mid | yes | refusal | unresolved | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗  | – | Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median. |
-| HF41 | P2 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | 对代谢物数值做 log 转换（自然对数）。 |
-| HF42 | P2 | en | mid | yes | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✗  | – | Use linear regression models to adjust the metabolite values for spectrometer-related effects, and extract the residuals for downstream anal |
-| HF43 | P2 | zh | low | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对残差进行标准化，以保证各代谢物之间的可比性。 |
-| HF44 | P2 | en | low | no | refusal | refusal | ✓ | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✓ | – | Match the participants with psoriasis 1:2 to participants without psoriasis or rheumatoid arthritis by nearest-neighbour matching without re |
-| HF45 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用极端梯度提升（extreme gradient boosting，方法为 gbtree）构建 MetaPsoAI 评分：采用 5 折交叉验证，优化步长收缩、L2 正则化参数和学习率等超参数，并使用早停（early stopping）技术。 |
-| HF46 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Summarize the participant demographics and compare the groups: continuous variables as mean (standard deviation) or median (IQR), categorica |
-| HF47 | P2 | zh | low | no | refusal | refusal | ✗ volcano | ✓ | ✗ volcano | ✗ volcano | ✗ volcano | ✓ | – | 用 Cox 回归模型评估每个代谢物与结局的关联，并用错误发现率（FDR）方法进行多重比较校正。 |
-| HF48 | P2 | en | mid | yes | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | – | Impute the missing values in the MetaPsoAI development dataset with predictive mean matching. |
-| HF49 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Kaplan-Meier 失败曲线绘制结局事件的概率。 |
-| HF50 | P2 | en | low | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | – | In the UK Biobank, fit Cox proportional-hazards models separately in the psoriasis and non-psoriasis groups for each endpoint, reporting haz |
-| HF51 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Differentiate the samples by barcode sequences, then filter by length and correct the sequences directionally to keep sequences of 1000–1800 |
-| HF52 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 DADA2 对序列进行去噪，得到扩增子序列变体（ASV），并去除不符合要求的序列。 |
-| HF53 | P3 | en | mid | no | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | – | To reduce sequencing depth effects on diversity analyses, normalize the sequence counts to 6000 per sample. |
-| HF54 | P3 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 Naive Bayes 分类器结合 Silva 16S rRNA 基因数据库，对 ASV 进行物种分类分析。 |
-| HF55 | P3 | en | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✓ | – | Calculate alpha diversity indices (Ace, Chao, Shannon) of the gut microbiota. |
-| HF56 | P3 | zh | low | yes | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | – | 用 Wilcoxon 秩和检验识别两组间差异丰度的肠道微生物，并用 Benjamini-Hochberg 方法校正多重检验。 |
-| HF57 | P3 | en | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform principal coordinate analysis (PCoA) with the Bray-Curtis distance to assess microbial community structure similarity. |
-| HF58 | P3 | zh | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 PERMANOVA 检验各组样本间差异的显著性。 |
-| HF59 | P3 | en | low | yes | plan paired_differential_test | plan paired_differential_test | ✗ songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✓ | – | Compare differentially abundant species using the Wilcoxon signed-rank test. |
-| HF60 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 进行 LEfSe 分析，从门到种的水平识别差异显著的细菌类群（p < 0.05 且 LDA score ≥ 3）。 |
-| HF61 | P3 | en | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform principal component analysis (PCA) on the preprocessed data matrix. |
-| HF62 | P3 | zh | low | no | plan opls_da | plan opls_da | ✗ diablo, icc_stability, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对预处理后的数据矩阵做 OPLS-DA（正交偏最小二乘判别分析），并通过七折交叉验证评价模型稳定性。 |
-| HF63 | P3 | en | high | yes | refusal | plan metabolome_marker, opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗  | – | Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and statistical differen |
-| HF64 | P3 | zh | mid | yes | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ refused | ✗ refused | ✗ refused | ✓ | – | 对差异表达代谢物进行 KEGG 通路注释并进行通路富集分析，找出与实验处理最相关的生物学通路。 |
-| HF65 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compare the clinical variables between groups: check normality with the Shapiro-Wilk test, test continuous variables with the Mann-Whitney U |
-| HF66 | P3 | zh | high | yes | refusal | refusal | ✗ cross_correlation | ✓ | ✗ cross_correlation | ✗ cross_correlation | ✗ cross_correlation | ✗  | – | 进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。 |
-| HF67 | P3 | en | low | yes | plan random_forest | plan random_forest | ✗ microbiome_marker | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✓ | – | Build a random forest model to identify potential biomarkers in gut microbiota and plasma metabolites that distinguish the HIV-MASLD group f |
-| HF68 | P3 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 采用留一法交叉验证（LOOCV）对模型进行验证：每次迭代留出一个样本作为测试样本，其余 59 个样本作为训练集，重复 60 次。 |
-| HF69 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Aggregate the predicted probabilities of all held-out samples to construct the receiver operating characteristic curve and calculate the are |
-| HF70 | P3 | zh | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | – | 将各模型的 AUC 值按相同的随机种子配对，用配对 Wilcoxon 符号秩检验进行比较。 |
-| HF71 | P4 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 DADA2 处理原始数据，得到唯一的微生物操作分类单元（OTU）。 |
-| HF72 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Filter out low-frequency sequences (occurrence < 5 across all samples) and duplicates, and construct the feature table. |
-| HF73 | P4 | zh | mid | no | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | – | 将 OTU 丰度归一化到每个样本的最低测序深度。 |
-| HF74 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Perform quality control of the raw sequencing data: trim low-quality bases (Q-score < 20) and remove human-derived sequences. |
-| HF75 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用 DIAMOND 比对 NCBI 泛微生物数据库进行物种分类，实现细菌、古菌、病毒和真核生物在物种水平的量化。 |
-| HF76 | P4 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Compare continuous variables between two groups using Student's t-test, Welch's t-test, or the two-sided Mann-Whitney U test according to no |
-| HF77 | P4 | zh | low | yes | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | 三组之间的比较用单因素方差分析（one-way ANOVA），随后用 Tukey 或 Sidak 法进行多重比较检验。 |
-| HF78 | P4 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | – | Perform a PERMANOVA test on the Bray-Curtis dissimilarity metrics. |
-| HF79 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 进行 LEfSe（线性判别分析效应大小）分析，分析微生物种群的差异，LDA score ≥ 3 视为有显著影响的微生物。 |
-| HF80 | P4 | en | mid | yes | refusal | plan normalization | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | – | Normalize the microbial relative abundance from the metagenome analysis by log transformation. |
-| HF81 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 用密度山脊图（density ridgeline plot）和箱线图展示各组中不同的特征。 |
-| HF82 | P4 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | – | Process the full-scan and data-dependent MS2 metabolic profile data with Compound Discoverer for comprehensive component extraction. |
-| HF83 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对亲水性代谢物进行结构注释：将采集到的 MS2 谱图与用标准品建立的高分辨率 MS/MS 谱图本地库以及 mzCloud 库进行检索匹配。 |
-| HF84 | P4 | en | low | yes | refusal | refusal | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✓ | – | Annotate the chemical identification results of metabolites and lipids with the classification criteria proposed by the Lipidomics Standardi |
-| HF85 | P4 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对来自不同测定方法的代谢组数据进行归一化。 |
-| HF86 | P4 | en | mid | yes | plan normalization | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | Trim and log-transform the normalized metabolomic data for further data processing. |
-| HF87 | P4 | zh | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | 对代谢组数据进行主成分分析（PCA）。 |
-| HF88 | P4 | en | low | no | plan opls_da | plan opls_da | ✗ diablo, o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✓ | – | Conduct orthogonal partial least square discriminant analysis (OPLS-DA) on the metabolomic data. |
-| HF89 | P4 | zh | mid | yes | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✓ | – | 对代谢组数据进行单变量分析：独立样本 t 检验，并用 Benjamini-Hochberg 方法进行错误发现率（FDR）校正。 |
-| HF90 | P4 | en | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗  | – | Perform ChemRICH chemical enrichment analysis. |
-| HF91 | P4 | zh | mid | yes | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✓ | – | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
+| HF01 | P1 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | ✓ | Demultiplex the raw sequencing reads, trim off the barcodes and primers, and merge the paired-end reads to generate raw tags. |
+| HF02 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | 对 raw tags 进行严格的质量过滤，得到用于下游分析的 clean tags。 |
+| HF03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove chimeric sequences from the tags obtained after quality filtering to obtain the effective tags. |
+| HF04 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将所有样本的 effective tags 聚类为操作分类单元（OTU），相似度（identity）阈值为 97%。 |
+| HF05 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform species annotation of the OTU sequences against the SILVA 138 SSUrRNA database to obtain taxonomic information, and count the microb |
+| HF06 | P1 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用 MUSCLE 对所有 OTU 进行多序列比对，确定所有 OTU 代表序列的系统发育关系。 |
+| HF07 | P1 | en | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Standardize the data of each sample to the smallest data volume, using the sample with the smallest data volume as the benchmark. |
+| HF08 | P1 | zh | low | no | plan microbiome_alpha | plan microbiome_alpha | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | 基于标准化后的数据，分析微生物群落的 α 多样性。 |
+| HF09 | P1 | en | low | no | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Plot rarefaction curves. |
+| HF10 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 绘制 Rank abundance（丰度等级）曲线。 |
+| HF11 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Plot species accumulation curves. |
+| HF12 | P1 | zh | mid | yes | refusal | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | 比较两组间 α 多样性指数的差异：服从正态分布的数据用 Student t 检验，非正态分布的数据用 Wilcoxon 秩和检验。 |
+| HF13 | P1 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | Use permutational multivariate analysis of variance (PERMANOVA) based on Bray-Curtis distances to evaluate differences in microbial communit |
+| HF14 | P1 | zh | low | no | plan unifrac | plan unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 计算样本间的 unweighted UniFrac 距离。 |
+| HF15 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Construct UPGMA (Unweighted Pair-group Method with Arithmetic Means) sample clustering trees. |
+| HF16 | P1 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对微生物群落做主成分分析（PCA）并绘制 PCA 排序图。 |
+| HF17 | P1 | en | low | no | plan microbiome_nmds | plan microbiome_nmds | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform non-metric multidimensional scaling (NMDS) of the microbial community and plot the samples. |
+| HF18 | P1 | zh | mid | yes | plan aldex2 | plan aldex2 | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | ✓ | 用 t 检验找出两组间差异显著的物种（P < 0.05）。 |
+| HF19 | P1 | en | high | yes | plan normalization, heatmap | plan heatmap | ✗ heatmap | ✗ cross_correlation, heatmap | ✗ refused | ✗ refused | ✗ cross_correlation, heatmap, normalization | ✗  | ✗  | Generate clustering heatmaps of the species/OTU abundance data, normalizing the abundance through z-score transformation. |
+| HF20 | P1 | zh | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 SIMPER（相似性百分比）分析，量化各个物种对两组间观察到的差异的贡献。 |
+| HF21 | P1 | en | low | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | Perform LEfSe (linear discriminant analysis effect size) analysis to identify biomarkers with statistically significant differences between  |
+| HF22 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | 进行 Metastats 分析：在各分类水平上对两组间做置换检验得到 P 值，再用 Benjamini-Hochberg 错误发现率（FDR）方法校正 P 值得到 q 值。 |
+| HF23 | P1 | en | low | no | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | Import the downstream raw data files into Compound Discoverer 3.1 to perform peak alignment, peak picking, and quantitation for each metabol |
+| HF24 | P1 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将峰强度归一化到总光谱强度。 |
+| HF25 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict the molecular formula based on additive ions, molecular ion peaks, and fragment ions, and match the peaks with the mzCloud, mzVault, |
+| HF26 | P1 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对不服从正态分布的数据，尝试用面积归一化（area normalization）方法进行正态变换。 |
+| HF27 | P1 | en | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal component analysis (PCA) on the metabolomics data. |
+| HF28 | P1 | zh | mid | yes | refusal | refusal | ✓ | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✓ | ✓ | 对代谢组数据做偏最小二乘判别分析（PLS-DA）。 |
+| HF29 | P1 | en | mid | yes | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | In the univariate analysis, calculate the fold change (FC) of each metabolite between the two groups and test the statistical significance o |
+| HF30 | P1 | zh | high | yes | plan metabolome_marker, volcano | plan volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗ volcano | ✗  | ✗  | 绘制火山图（volcano plot），基于代谢物的 log2（fold change）和 -log10(P-value) 筛选感兴趣的代谢物。 |
+| HF31 | P1 | en | mid | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | Conduct Pearson correlation analysis among the different metabolites, assess the statistical significance, and visualize the correlation map |
+| HF32 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | 用气泡图（bubble plot）展示代谢物分析结果。 |
+| HF33 | P1 | en | mid | yes | plan pathway_kegg | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathway enrichment analysis, with P < 0.05 considered st |
+| HF34 | P1 | zh | low | yes | plan cross_correlation | plan cross_correlation | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ cross_correlation, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | 分析差异代谢物与门和属水平 top 10 微生物丰度之间的相关性：计算 Spearman 秩相关系数及对应的 P 值，并用 BH 方法进行多重比较校正得到 FDR 值。 |
+| HF35 | P1 | en | mid | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | ✓ | Visualize the correlations among differential metabolites with the corrplot package. |
+| HF36 | P1 | zh | mid | no | refusal | refusal | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, metabolome_marker, microbiome_marker, network_sparcc | ✗ cross_correlation, network_sparcc | ✗ cross_correlation, network_sparcc | ✓ | ✓ | 用 Cytoscape 绘制显著相关的微生物与差异代谢物之间的网络图。 |
+| HF37 | P2 | zh | mid | yes | refusal | refusal | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗ batch_correction, volcano | ✗  | ✓ | 分析不同批次和不同光谱仪之间的原始生物标志物分布，评估批次和光谱仪相关效应。 |
+| HF38 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Correlate the levels of the clinically available metabolites measured by the NMR platform with the levels available in the electronic health |
+| HF39 | P2 | zh | low | no | plan imputation | plan imputation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用每个代谢物最小观测值的一半（half the minimum observed value）填补零值和缺失值。 |
+| HF40 | P2 | en | mid | yes | refusal | unresolved | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗ outlier_detection | ✗  | ✗  | Exclude extreme outliers using a threshold of greater than four interquartile ranges from the median. |
+| HF41 | P2 | zh | mid | yes | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 对代谢物数值做 log 转换（自然对数）。 |
+| HF42 | P2 | en | mid | yes | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | Use linear regression models to adjust the metabolite values for spectrometer-related effects, and extract the residuals for downstream anal |
+| HF43 | P2 | zh | low | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对残差进行标准化，以保证各代谢物之间的可比性。 |
+| HF44 | P2 | en | low | no | refusal | refusal | ✓ | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✗ causal_effect | ✓ | ✓ | Match the participants with psoriasis 1:2 to participants without psoriasis or rheumatoid arthritis by nearest-neighbour matching without re |
+| HF45 | P2 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用极端梯度提升（extreme gradient boosting，方法为 gbtree）构建 MetaPsoAI 评分：采用 5 折交叉验证，优化步长收缩、L2 正则化参数和学习率等超参数，并使用早停（early stopping）技术。 |
+| HF46 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Summarize the participant demographics and compare the groups: continuous variables as mean (standard deviation) or median (IQR), categorica |
+| HF47 | P2 | zh | low | no | refusal | refusal | ✗ volcano | ✓ | ✗ volcano | ✗ volcano | ✗ volcano | ✓ | ✓ | 用 Cox 回归模型评估每个代谢物与结局的关联，并用错误发现率（FDR）方法进行多重比较校正。 |
+| HF48 | P2 | en | mid | yes | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | ✓ | Impute the missing values in the MetaPsoAI development dataset with predictive mean matching. |
+| HF49 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Kaplan-Meier 失败曲线绘制结局事件的概率。 |
+| HF50 | P2 | en | low | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | In the UK Biobank, fit Cox proportional-hazards models separately in the psoriasis and non-psoriasis groups for each endpoint, reporting haz |
+| HF51 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Differentiate the samples by barcode sequences, then filter by length and correct the sequences directionally to keep sequences of 1000–1800 |
+| HF52 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 对序列进行去噪，得到扩增子序列变体（ASV），并去除不符合要求的序列。 |
+| HF53 | P3 | en | mid | no | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | To reduce sequencing depth effects on diversity analyses, normalize the sequence counts to 6000 per sample. |
+| HF54 | P3 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 Naive Bayes 分类器结合 Silva 16S rRNA 基因数据库，对 ASV 进行物种分类分析。 |
+| HF55 | P3 | en | low | yes | plan microbiome_alpha | plan microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate alpha diversity indices (Ace, Chao, Shannon) of the gut microbiota. |
+| HF56 | P3 | zh | low | yes | plan microbiome_marker | plan microbiome_marker | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 用 Wilcoxon 秩和检验识别两组间差异丰度的肠道微生物，并用 Benjamini-Hochberg 方法校正多重检验。 |
+| HF57 | P3 | en | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal coordinate analysis (PCoA) with the Bray-Curtis distance to assess microbial community structure similarity. |
+| HF58 | P3 | zh | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 PERMANOVA 检验各组样本间差异的显著性。 |
+| HF59 | P3 | en | low | yes | plan paired_differential_test | plan paired_differential_test | ✗ songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✗ paired_differential_test, songbird | ✓ | ✓ | Compare differentially abundant species using the Wilcoxon signed-rank test. |
+| HF60 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 LEfSe 分析，从门到种的水平识别差异显著的细菌类群（p < 0.05 且 LDA score ≥ 3）。 |
+| HF61 | P3 | en | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform principal component analysis (PCA) on the preprocessed data matrix. |
+| HF62 | P3 | zh | low | no | plan opls_da | plan opls_da | ✗ diablo, icc_stability, opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对预处理后的数据矩阵做 OPLS-DA（正交偏最小二乘判别分析），并通过七折交叉验证评价模型稳定性。 |
+| HF63 | P3 | en | high | yes | refusal | plan metabolome_marker, opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗  | ✗  | Screen differential metabolites based on the variable importance in projection (VIP) derived from the OPLS-DA model and statistical differen |
+| HF64 | P3 | zh | mid | yes | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | 对差异表达代谢物进行 KEGG 通路注释并进行通路富集分析，找出与实验处理最相关的生物学通路。 |
+| HF65 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the clinical variables between groups: check normality with the Shapiro-Wilk test, test continuous variables with the Mann-Whitney U |
+| HF66 | P3 | zh | high | yes | refusal | refusal | ✗ cross_correlation | ✓ | ✗ cross_correlation | ✗ cross_correlation | ✗ cross_correlation | ✗  | ✓ | 进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。 |
+| HF67 | P3 | en | low | yes | plan random_forest | plan random_forest | ✗ microbiome_marker | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✗ microbiome_marker, random_forest | ✓ | ✓ | Build a random forest model to identify potential biomarkers in gut microbiota and plasma metabolites that distinguish the HIV-MASLD group f |
+| HF68 | P3 | zh | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 采用留一法交叉验证（LOOCV）对模型进行验证：每次迭代留出一个样本作为测试样本，其余 59 个样本作为训练集，重复 60 次。 |
+| HF69 | P3 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Aggregate the predicted probabilities of all held-out samples to construct the receiver operating characteristic curve and calculate the are |
+| HF70 | P3 | zh | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | 将各模型的 AUC 值按相同的随机种子配对，用配对 Wilcoxon 符号秩检验进行比较。 |
+| HF71 | P4 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DADA2 处理原始数据，得到唯一的微生物操作分类单元（OTU）。 |
+| HF72 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Filter out low-frequency sequences (occurrence < 5 across all samples) and duplicates, and construct the feature table. |
+| HF73 | P4 | zh | mid | no | plan normalization | plan normalization | ✗ normalization, rarefaction | ✗ normalization, rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | 将 OTU 丰度归一化到每个样本的最低测序深度。 |
+| HF74 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform quality control of the raw sequencing data: trim low-quality bases (Q-score < 20) and remove human-derived sequences. |
+| HF75 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 DIAMOND 比对 NCBI 泛微生物数据库进行物种分类，实现细菌、古菌、病毒和真核生物在物种水平的量化。 |
+| HF76 | P4 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare continuous variables between two groups using Student's t-test, Welch's t-test, or the two-sided Mann-Whitney U test according to no |
+| HF77 | P4 | zh | low | yes | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 三组之间的比较用单因素方差分析（one-way ANOVA），随后用 Tukey 或 Sidak 法进行多重比较检验。 |
+| HF78 | P4 | en | low | no | plan permanova | plan permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✗ microbiome_pcoa, permanova | ✓ | ✓ | ✓ | ✓ | Perform a PERMANOVA test on the Bray-Curtis dissimilarity metrics. |
+| HF79 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 进行 LEfSe（线性判别分析效应大小）分析，分析微生物种群的差异，LDA score ≥ 3 视为有显著影响的微生物。 |
+| HF80 | P4 | en | mid | yes | refusal | plan normalization | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | ✗  | Normalize the microbial relative abundance from the metagenome analysis by log transformation. |
+| HF81 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用密度山脊图（density ridgeline plot）和箱线图展示各组中不同的特征。 |
+| HF82 | P4 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Process the full-scan and data-dependent MS2 metabolic profile data with Compound Discoverer for comprehensive component extraction. |
+| HF83 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对亲水性代谢物进行结构注释：将采集到的 MS2 谱图与用标准品建立的高分辨率 MS/MS 谱图本地库以及 mzCloud 库进行检索匹配。 |
+| HF84 | P4 | en | low | yes | refusal | refusal | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✗ metabolite_class_enrichment | ✓ | ✓ | Annotate the chemical identification results of metabolites and lipids with the classification criteria proposed by the Lipidomics Standardi |
+| HF85 | P4 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对来自不同测定方法的代谢组数据进行归一化。 |
+| HF86 | P4 | en | mid | yes | plan normalization | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Trim and log-transform the normalized metabolomic data for further data processing. |
+| HF87 | P4 | zh | low | no | plan metabolome_pca | plan metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对代谢组数据进行主成分分析（PCA）。 |
+| HF88 | P4 | en | low | no | plan opls_da | plan opls_da | ✗ diablo, o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✗ o2pls, opls_da | ✓ | ✓ | Conduct orthogonal partial least square discriminant analysis (OPLS-DA) on the metabolomic data. |
+| HF89 | P4 | zh | mid | yes | plan metabolome_marker | plan metabolome_marker | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ refused | ✓ | ✓ | 对代谢组数据进行单变量分析：独立样本 t 检验，并用 Benjamini-Hochberg 方法进行错误发现率（FDR）校正。 |
+| HF90 | P4 | en | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗  | ✓ | Perform ChemRICH chemical enrichment analysis. |
+| HF91 | P4 | zh | mid | yes | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✓ | ✓ | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
 
-## Table S31. Paper plans: per-step provenance of the recorded replay
+## Table S31. Held-out set G: every request with both labels, its debatable flag and every planner's outcome (42 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|------|-------------------------------|
+| HG01 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Convert the raw mass spectrometry data to mzML format, process them with XCMS and generate the metabolite data matrix. |
+| HG02 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用自建MS2数据库对质谱检测到的色谱峰进行注释，注释阈值设为0.5 |
+| HG03 | P1 | en | high | yes | plan outlier_detection, imputation, normalization | plan imputation, normalization, outlier_detection | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Remove outlier samples, handle missing values, and normalize the metabolite data by total peak area before multivariate analysis. |
+| HG04 | P1 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用KEGG数据库和人类代谢组数据库（HMDB）对代谢物进行功能和分类学注释 |
+| HG05 | P1 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | ✓ | Use cutadapt to remove the unnecessary primer and adapter sequences from the paired-end raw reads. |
+| HG06 | P1 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用DADA2去噪流程从原始测序数据中鉴定扩增子序列变异（ASV） |
+| HG07 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Classify the 16S sequences against the Silva database to assign taxonomy to the ASVs. |
+| HG08 | P1 | zh | mid | yes | plan aldex2 | plan aldex2 | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✗ microbiome_marker | ✓ | ✓ | 用Welch t检验比较两组之间微生物分类群丰度的差异 |
+| HG09 | P1 | en | low | no | plan metabolome_pca | plan metabolome_pca | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | ✓ | ✓ | Run principal component analysis on the metabolite profiles to compare the two groups. |
+| HG10 | P1 | zh | low | no | plan opls_da | plan opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对代谢物谱进行正交偏最小二乘判别分析（OPLS-DA） |
+| HG11 | P1 | en | low | no | plan opls_da | plan opls_da | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Filter the differential metabolites based on the VIP scores from the OPLS model (VIP ≥ 1). |
+| HG12 | P1 | zh | mid | yes | plan metabolome_marker | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | 用Student t检验比较两组之间代谢物水平的差异，p值<0.05视为显著 |
+| HG13 | P1 | en | low | yes | plan volcano | plan volcano | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | Analyze the metabolites in volcano plots using the /log2 fold change/ and p-value thresholds. |
+| HG14 | P1 | zh | low | yes | plan random_forest | refusal | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 用随机森林算法构建机器学习模型，结合ASV和代谢物特征区分MG患者与非MG个体 |
+| HG15 | P1 | en | low | no | refusal | refusal | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✗ random_forest | ✓ | ✓ | Use SHAP to extract global feature importance rankings and personalized explanations from the trained model. |
+| HG16 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对各项数据做Shapiro–Wilk正态性检验 |
+| HG17 | P2 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | ✓ | Use a chi-square test to analyze the sex distribution between the groups. |
+| HG18 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用ANOVA和t检验比较各组之间年龄、唾液流率和NRS疼痛评分的差异 |
+| HG19 | P2 | en | low | yes | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Measure alpha diversity for each sample using the Chao1 and Shannon indices. |
+| HG20 | P2 | zh | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于Bray–Curtis距离做主坐标分析（PCoA）来展示群落结构 |
+| HG21 | P2 | en | mid | yes | plan microbiome_alpha | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Test whether alpha diversity differs significantly between the groups using the Kruskal–Wallis test. |
+| HG22 | P2 | zh | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用非参数PERMANOVA检验各组间beta多样性差异的统计学意义 |
+| HG23 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assign a species to each OTU with a pre-trained Naive Bayes classifier using the eHOMD 16S rRNA database. |
+| HG24 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用LEfSe分析检测BMS_low、BMS_high和健康对照组之间差异丰富的细菌物种 |
+| HG25 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster the microbial variation patterns with the TCseq time-course sequencing package. |
+| HG26 | P3 | en | low | yes | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | Pre-process the metabolites detected by LC-MS before the statistical analyses. |
+| HG27 | P3 | zh | mid | no | plan metabolome_marker | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用单变量统计检验找出两组之间有显著差异的代谢物 |
+| HG28 | P3 | en | mid | yes | plan metabolome_pca | plan opls_da | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✗ metabolome_marker, metabolome_pca | ✗  | ✗  | Perform multivariate statistical analysis on the metabolite profiles to uncover differences between the two groups. |
+| HG29 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 比较研究参与者之间24小时尿量差异是否具有统计学意义 |
+| HG30 | P3 | en | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the metabolomic data with a total ion chromatogram (TIC)-based method. |
+| HG31 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 在整个心脏上勾画感兴趣体积（VOI），用SUV值定量葡萄糖摄取速率 |
+| HG32 | P4 | en | low | no | refusal | refusal | ✗ metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify differentially expressed proteins in the TMT proteomics data based on fold change (below 0.83 downregulated, above 1.2 upregulated) |
+| HG33 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对差异表达蛋白进行GO功能注释和KEGG通路富集分析 |
+| HG34 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Filter the raw reads and remove duplicates to obtain high-quality clean reads. |
+| HG35 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用Bowtie2把质控后的测序序列比对到小鼠参考基因组GRCm38 |
+| HG36 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Perform peak detection with the MACS algorithm using a q-value cut-off of 0.05. |
+| HG37 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用ChIPseeker对峰在基因特征上的位置进行注释 |
+| HG38 | P4 | en | low | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | Normalize the band intensity values to β-tubulin and quantify the results densitometrically. |
+| HG39 | P4 | zh | low | no | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✓ | 将目的基因的mRNA表达量归一化到GAPDH后进行定量 |
+| HG40 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the 340/380 nm fluorescence intensity ratios to measure changes in intracellular sodium and calcium. |
+| HG41 | P4 | zh | low | yes | refusal | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | 用非配对Student t检验比较两组之间的差异 |
+| HG42 | P4 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use one-way ANOVA followed by Bonferroni analysis for differences between two or more groups. |
+
+## Table S32. Held-out set H: every request with both labels, its debatable flag and every planner's outcome (67 requests)
+
+✓, correct under the first labels; ✗, not correct, with what the planner returned.
+
+| Item | Paper | Lang | Tier | Debatable | First label | Second label | Baseline | Iter. 1 | Iter. 2 | Iter. 3 | Iter. 4 | LM v0 | LM v1 | Request |
+|------|------|------|------|------|------|------|--------|------|------|------|------|------|------|----------------------------------|
+| HH01 | P1 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Process the 16S rRNA sequences in QIIME2 to generate amplicon sequence variants and assign taxonomy against the Greengenes database. |
+| HH02 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用fastp对宏基因组原始测序数据进行质控，并通过与人类参考基因组比对去除宿主污染。 |
+| HH03 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Do taxonomic profiling of the shotgun metagenomic data with MetaPhlAn4. |
+| HH04 | P1 | zh | low | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✓ | ✓ | ✓ | ✓ | ✓ | 用HUMAnN3对宏基因组测序数据进行功能代谢通路分析。 |
+| HH05 | P1 | en | low | no | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Visualize beta-diversity with principal coordinates analysis based on Bray-Curtis distance. |
+| HH06 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用LEfSe鉴定组间差异特征。 |
+| HH07 | P1 | en | low | no | plan heatmap | plan heatmap | ✓ | ✗ cross_correlation, heatmap | ✗ cross_correlation, heatmap | ✗ cross_correlation, heatmap | ✗ cross_correlation, heatmap | ✓ | ✓ | Generate heatmaps of the feature profiles across the samples. |
+| HH08 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用AMDIS软件对GC-MS谱图进行去卷积，并与质谱库比对鉴定化合物。 |
+| HH09 | P1 | en | mid | yes | refusal | refusal | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✓ | ✗  | Normalize the metabolite levels to the internal standards and the dry stool weight. |
+| HH10 | P1 | zh | high | no | refusal | refusal | ✗ metabolome_alpha, microbiome_alpha, microbiome_pcoa | ✗ metabolome_alpha, microbiome_alpha, microbiome_pcoa | ✗ microbiome_alpha, microbiome_pcoa | ✗ microbiome_alpha, microbiome_pcoa | ✗ microbiome_alpha, microbiome_pcoa | ✓ | ✓ | 对移植后各时间点的粮便样本，用Shannon指数、Bray-Curtis距离变化量和丰度排名变化来追踪微生物群落的动态变化。 |
+| HH11 | P1 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify differentially expressed genes between the transplantation groups with DESeq2. |
+| HH12 | P1 | zh | mid | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | 通过计算出生体重偏差、双胎配对差值和时间加权差值等衍生变量来量化双胎间的不一致性和时间演替。 |
+| HH13 | P1 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Correlate the baseline-corrected delta values between microbial shifts and bile acid shifts to identify co-evolutionary relationships betwee |
+| HH14 | P1 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用Shapiro-Wilk检验评估数据的正态性。 |
+| HH15 | P1 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the groups with independent-sample t-tests or the Mann-Whitney U test, applying Bonferroni correction for multiple comparisons. |
+| HH16 | P1 | zh | low | no | plan permanova | plan permanova | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用PERMANOVA检验组间beta多样性差异是否显著。 |
+| HH17 | P1 | en | low | no | plan cross_correlation | plan cross_correlation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Run Spearman rank correlation analyses between the microbial taxa and the metabolite levels. |
+| HH18 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用GC-MS定量检测发酵液中的短链脂肪酸，并用外标法校准。 |
+| HH19 | P2 | en | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the paired-end 16S reads at a Q20 threshold, merge them and remove the chimeric sequences. |
+| HH20 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用UPARSE算法按97%的序列相似度将有效序列聚类为操作分类单元。 |
+| HH21 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Classify the operational taxonomic units with the RDP Classifier against the Silva 16S rRNA database. |
+| HH22 | P2 | zh | low | yes | plan microbiome_alpha | unresolved | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✓ | ✓ | 计算每个发酵样品的alpha多样性指数（Sobs、Chao1、Shannon、Simpson）。 |
+| HH23 | P2 | en | mid | yes | plan microbiome_alpha | refusal | ✗ metabolome_alpha, microbiome_alpha | ✗ metabolome_alpha, microbiome_alpha | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | Test between-group differences in alpha diversity with the Kruskal-Wallis rank-sum test. |
+| HH24 | P2 | zh | mid | yes | plan microbiome_pcoa | plan microbiome_pcoa | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于Bray-Curtis相异度计算beta多样性并进行可视化。 |
+| HH25 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Screen differentially abundant taxa between the groups with LEfSe, using an LDA score threshold of 3.0. |
+| HH26 | P2 | zh | low | yes | plan functional_prediction | plan functional_prediction | ✗ functional_prediction, pathway_kegg | ✗ functional_prediction, pathway_kegg | ✗ functional_prediction, pathway_kegg | ✗ functional_prediction, pathway_kegg | ✗ functional_prediction, pathway_kegg | ✓ | ✓ | 用PICRUSt2基于eggNOG和KEGG数据库预测菌群的功能谱。 |
+| HH27 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify the volatile compounds by NIST20 library matching and quantify them relative to the internal standard. |
+| HH28 | P2 | zh | low | no | refusal | refusal | ✓ | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用Progenesis QI对LC-MS原始数据进行峰对齐等处理。 |
+| HH29 | P2 | en | high | no | refusal | plan imputation | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗ preprocessing only | ✗  | ✓ | Remove metabolite features with a missing rate above 20% in any group and impute the remaining missing values with the minimum intensity val |
+| HH30 | P2 | zh | mid | yes | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将代谢组数据按总峰面积归一化并做log10转换后再进行统计分析。 |
+| HH31 | P2 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✗ preprocessing only | ✓ | ✓ | Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RS |
+| HH32 | P2 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 将代谢物与HMDB和Metlin数据库进行比对，完成代谢物注释。 |
+| HH33 | P2 | en | mid | yes | refusal | refusal | ✗ metabolome_marker | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗ opls_da | ✗  | ✓ | Identify differential metabolites by PLS-DA with 7-fold cross-validation and 200 permutation tests, using VIP > 1 and P < 0.05. |
+| HH34 | P2 | zh | low | yes | plan pathway_kegg | refusal | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✓ | ✓ | 对差异代谢物进行KEGG通路分析。 |
+| HH35 | P2 | en | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Compare the SCFA concentrations across the fermentation groups with one-way ANOVA followed by Tukey's HSD post hoc test. |
+| HH36 | P2 | zh | low | no | plan microbiome_marker | plan microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | 用Wilcoxon秩和检验对差异菌属进行亚组验证。 |
+| HH37 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate average daily feed intake, average daily gain, feed-to-gain ratio and diarrhea rate from the piglet weight, feed intake and diarrh |
+| HH38 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用2-ΔΔCt法以β-actin为内参计算基因的相对表达量。 |
+| HH39 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Cluster the 16S rRNA gene sequences into operational taxonomic units at 97% sequence similarity. |
+| HH40 | P3 | zh | low | no | plan rarefaction | plan rarefaction | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 绘制稀释曲线，确认每个样本的测序深度足以覆盖其中的微生物群。 |
+| HH41 | P3 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Measure the concentrations of short-chain fatty acids in the colon contents by GC-MS. |
+| HH42 | P3 | zh | low | no | refusal | refusal | ✗ preprocessing only | ✗ procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | 用Progenesis QI对非靶向代谢组数据进行峰对齐和总离子流归一化。 |
+| HH43 | P3 | en | mid | yes | plan imputation | plan imputation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Impute the missing values in the metabolomics data with 1/20 of the minimum value. |
+| HH44 | P3 | zh | low | no | plan metabolome_marker | plan metabolome_marker | ✗ metabolome_marker, microbiome_marker | ✗ metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | 按P < 0.05、/log2倍数变化/ > 1且FDR < 0.05的标准筛选不同时间点间的差异代谢物。 |
+| HH45 | P3 | en | low | yes | plan pathway_kegg | refusal | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✗ metabolome_marker | ✓ | ✓ | Map the differential metabolites to their biochemical pathways and run pathway enrichment analysis against the KEGG database. |
+| HH46 | P3 | zh | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | 对生长性能等指标做单因素方差分析，并用Duncan法进行多重比较。 |
+| HH47 | P3 | en | low | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use the Kruskal-Wallis test instead of ANOVA when the data do not conform to the assumption of homogeneity of variances. |
+| HH48 | P3 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用线性回归模型和二次回归模型评估断奶后天数效应的线性和二次变化。 |
+| HH49 | P3 | en | low | no | refusal | refusal | ✗ mantel_test, metabolome_marker, metabolome_pca, microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Run Pearson correlation analysis between post-weaning days, feed intake and the intestinal morphology and marker expression variables. |
+| HH50 | P3 | zh | high | no | plan cross_correlation, heatmap | plan cross_correlation | ✗ heatmap, metabolome_marker, microbiome_marker | ✗ heatmap, metabolome_marker, microbiome_marker | ✗ cross_correlation, heatmap, metabolome_marker, microbiome_marker | ✓ | ✓ | ✓ | ✓ | 对差异微生物与差异代谢物做Spearman相关分析并绘制相关性热图。 |
+| HH51 | P4 | zh | low | no | refusal | refusal | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✗ paired_differential_test | ✓ | ✓ | 用非配对t检验比较生物膜与废水样本中产ESBL大肠杆菌的比例差异。 |
+| HH52 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Identify the bacterial isolates through 16S rRNA gene sequencing based on the closest sequence match. |
+| HH53 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 对宏基因组测序数据去除接头和低质量reads，并通过与人类参考基因组比对去除人源污染。 |
+| HH54 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assemble the metagenomic reads de novo with SPAdes and discard contigs shorter than 200 bp. |
+| HH55 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用MetaBAT2和MaxBin2对组装结果进行分箱构建MAG，并用MAGScoT合并。 |
+| HH56 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Assess the completeness and contamination rate of the metagenome-assembled genomes with CheckM. |
+| HH57 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用GTDB-Tk对宏基因组组装基因组进行物种分类注释。 |
+| HH58 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict the antimicrobial resistance genes, metal-resistance genes, biocide-resistance genes and heat-resistance genes with AMRFinderPlus. |
+| HH59 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用Platon识别质粒来源的序列。 |
+| HH60 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Detect the insertion sequence and integron sequences in the shotgun genomic data using BLAST. |
+| HH61 | P4 | zh | mid | yes | plan network_sparcc | plan network_sparcc | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | 根据宏基因组中各基因的丰度构建基因共现网络。 |
+| HH62 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Quality-filter the metatranscriptomic reads with Fastp. |
+| HH63 | P4 | zh | mid | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用非配对t检验比较生物膜与废水样本中各基因的表达差异，并用edgeR计算FDR进行多重检验校正。 |
+| HH64 | P4 | en | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Determine the sequence type of the isolates by multi-locus sequence typing. |
+| HH65 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用EasyFig比对绘制含碳青霉烯酶基因的组装序列的遗传环境图。 |
+| HH66 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | Perform pan-genome analysis of the isolate genomes with Roary. |
+| HH67 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用IQ-TREE构建最大似然法系统发育树并用iTOL可视化。 |
+
+## Table S33. Paper plans: per-step provenance of the recorded replay
 
 | Run | Step | Module | Outcome | Repair attempted | Corrections by the executor | Error |
 |------------|-------|------|------|------|-----------------|------|
@@ -1964,7 +2663,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | step_complete | None | subject_column: "participant" → "Host_ID" (column_synonym); time_column: "timepoint" → "Timepoint" (column_normalized) |  |
 | zhou2019_prediabetes@huang2021_261 | step13_report | report_generator | step_complete | None | none |  |
 
-## Table S32. Every metadata entity the paper plans name, and the tier it received
+## Table S34. Every metadata entity the paper plans name, and the tier it received
 
 | Run | Step | Module | Parameter | As generated | After the executor | Tier | Step outcome |
 |-----------|------|------|------|------|------|------|------|
@@ -2033,12 +2732,12 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | subject_column | "participant" | "Host_ID" | synonym | step_complete |
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | time_column | "timepoint" | "Timepoint" | normalized | step_complete |
 
-## Table S33. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
+## Table S35. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
 
 Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.
 
 | Paper | n | Level | Data | Verdict | Plan step | Analysis | Note |
-|-------|------|------|------|------|------|------------------------|-------------------------------------|
+|-------|------|------|------|------|------|------------------------|--------------------------------------|
 | huang2021_mbio | 1 | before a table | microbiome | not planned |  | 16S raw-read preprocessing (QIIME 1.9.1 pipeline) | Plan starts from processed tables; no read-level processing step or module. |
 | huang2021_mbio | 2 | before a table | microbiome | not planned |  | OTU clustering at 97% similarity against OralCore database | No clustering or reference-database assignment step in plan. |
 | huang2021_mbio | 3 | on a table | microbiome | not planned |  | Genus-level agglomeration of taxonomically assigned sequences | Steps 6 and 10 request genus level as a parameter, but no step performs the agglomeration. |
@@ -2200,8 +2899,13 @@ Level and data type were classed by an isolated session under a rule committed b
 | shibl2025_oral_obesity | 51 | on a table | both | not planned |  | Hierarchical clustering of the correlation matrix | No clustering of the correlation matrix in plan. |
 | shibl2025_oral_obesity | 52 | on a table | microbiome | not planned |  | Hypergeometric enrichment of obesity-related features in clusters | No hypergeometric enrichment test in plan. |
 | shibl2025_oral_obesity | 53 | on a table | both | not planned |  | Correlation network metrics (igraph: degree, betweenness, edge density, transitivity) | No correlation network or centrality metrics in plan. |
+| lloydprice2019_ibd |  |  |  | planned, different | step3_norm_metabolome | Transformation/normalisation of metabolite profiles before differential abundance testing | The Methods transform metabolite profiles by log with pseudo count 1 for zeros (and correct LC-MS drift with pooled reference samples); no z-score scaling of th |
+| lloydprice2019_ibd |  |  |  | planned, different | step10_permanova_mbx | PERMANOVA (adonis) of variance explained by diagnosis in metabolite profiles, Fig. 1F | Diagnosis as sole variable and the metabolome as data type match the Methods (metabolite profiles are among the Fig. 1F datasets), but the Methods computes Bray |
+| lloydprice2019_ibd |  |  |  | planned, different | step12_mbx_marker | Differential abundance of metabolite profiles by diagnosis with a linear mixed-effects model, Fig. 2A | The log1p transformation is close to the Methods' log transform with pseudocount 1, but the test and the covariates differ: the Methods fits a per-feature linea |
+| lloydprice2019_ibd |  |  |  | no counterpart | step17_volcano |  | Neither the Methods nor any figure legend of the paper describes a volcano plot; differentially abundant features are displayed only as density ridgeline plots  |
+| zhou2019_prediabetes |  |  |  | planned, different | step7_met_pca | Multidimensional scaling of healthy-visit profiles for each ome (metabolome included) showing separation between participants, Extended Data Fig. 2d | The Methods were obtained from PMC (author manuscript PMC6666404) and cross-checked on the publisher's page; no PCA of the metabolome and no ordination grouped  |
 
-## Table S34. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
+## Table S36. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
 
 | Paper | Level | Data | Analyses | Planned, same | Planned, different | Planned, partial | Not planned | Planned, same (%) |
 |-------|------|---------|------|------|------|------|------|------|
@@ -2226,9 +2930,9 @@ Level and data type were classed by an isolated session under a rule committed b
 | shibl2025_oral_obesity | on a table | microbiome or metabolome data | 28 | 10 | 5 | 1 | 12 | 35.7 |
 | shibl2025_oral_obesity | not classified | all data | 0 | 0 | 0 | 0 | 0 |  |
 
-Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 33; they are not counted in this table unless the completion audit linked them.
+Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 35; they are not counted in this table unless the completion audit linked them.
 
-## Table S35. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
+## Table S37. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
 
 | Statement | In the paper | Platform and independent computation | Reading |
 |------|-----------------------------|------------------------------------------------------------|-------------------------------------------------------|
@@ -2237,7 +2941,7 @@ Steps of each plan that the audit neither linked to an analysis nor listed as un
 | S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 0, "nonIBD significant": 0, "n_significant_total": 0}} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
 | S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": {"type": "analysis_result"}}} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
 
-## Table S36. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
+## Table S38. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
 
 Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Right hits: 8.
 
@@ -2309,9 +3013,9 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | miss | urine_multisite | Gender | sex | agp_2018 | None |  |
 | false hit | urine_multisite | Position |  | saliva_multisite | Position | exact |
 
-## Table S37. Null-calibration simulations
+## Table S39. Null-calibration simulations
 
-## Table S37. Null-calibration simulations
+## Table S39. Null-calibration simulations
 
 | Module | Design | Result | Uniformity |
 |------------|-----------------------------|---------|------|
@@ -2321,9 +3025,9 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | causal_effect (cross-sectional WLS/HC1) | 400 reps, planted ATE = 1.5, confounded exposure, correct PS | coverage 0.955 | bias 0.1006 |
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
-## Table S38. Adversarial entity-resolution evaluation within a study
+## Table S40. Adversarial entity-resolution evaluation within a study
 
-## Table S38. Adversarial entity-resolution evaluation
+## Table S40. Adversarial entity-resolution evaluation
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
 |------|------|------|------|------|
@@ -2335,9 +3039,9 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 
 Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1.0, outcome-guard 1.0.
 
-## Table S39. Module registry: category by implementation class
+## Table S41. Module registry: category by implementation class
 
-## Table S39. Module registry: category × implementation class
+## Table S41. Module registry: category × implementation class
 
 | Category | R bridge | Python | Native | Approximation | total |
 |------|------|------|------|------|------|
@@ -2348,9 +3052,9 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | visualization | 0 | 4 | 3 | 0 | 7 |
 | total | 8 | 45 | 11 | 2 | 66 |
 
-## Table S40. Measured language-model usage by scenario (platform log)
+## Table S42. Measured language-model usage by scenario (platform log)
 
-## Table S40. Measured LLM usage by scenario (platform log)
+## Table S42. Measured LLM usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
 |------|------|------|------|------|------|
@@ -2361,9 +3065,9 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | probe_b4 | 1 | 3060 | 3060.0 | 0 | glm-4.7 |
 | write_paper_polish | 107 | 49237 | 460.2 | 0 | glm-4.7 |
 
-## Table S41. Planted-chain mediation: ground truth versus recovery
+## Table S43. Planted-chain mediation: ground truth versus recovery
 
-## Table S41. Planted-chain mediation: ground truth vs recovery
+## Table S43. Planted-chain mediation: ground truth vs recovery
 
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
 |------|------|------|------|
@@ -2371,11 +3075,11 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | b | 1.2 | 1.1288 | — |
 | indirect a×b | 1.44 | 1.6488 | 0.946–2.401 |
 
-## Table S42. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
+## Table S44. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
 
-The first report of the four replays, made before the recorded replay of the same plans (31); where the two differ the recorded replay is the evidence the text uses.
+The first report of the four replays, made before the recorded replay of the same plans (33); where the two differ the recorded replay is the evidence the text uses.
 
-## Table S42. Four-paper and playbook outcomes
+## Table S44. Four-paper and playbook outcomes
 
 | Paper | Executed | Failed | Cascade-skipped | Cause |
 |------|------|------|------|------------------------|
@@ -2392,7 +3096,7 @@ The first report of the four replays, made before the recorded replay of the sam
 | Case-control metabolomics | Huang 2021 | 5/5 |
 | Paired intervention 16S | Huang 2021 | 9/9 |
 
-## Table S43. Tests, sample-data acceptance and browser-level runs
+## Table S45. Tests, sample-data acceptance and browser-level runs
 
 Backend test suite at the shipped commit (d9a2199): 993 passed, 0 failed, 1 skipped of 994; 357 in planner test files.
 Sample-data acceptance: 10 of 10 datasets pass. A dataset passes when no step fails or when the plan returns a clarification; a clarification counts as a pass whether or not it is right.
@@ -2411,7 +3115,7 @@ Browser-level suite: 60 of 61 pass; failing: e2e/paper2agent.spec.ts:74 Paper2Ag
 | collections/moving-pictures | True | honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a |
 | collections/agp-2018 | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
 
-## Table S44. Correction of the measurement environment: the record as written before the corrected runs
+## Table S46. Correction of the measurement environment: the record as written before the corrected runs
 
 # Measurement-environment correction (written before the corrected runs)
 
@@ -2513,12 +3217,12 @@ were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
 Consequence for the record: from here on a frozen version is run only in a
 container that holds its commit's whole application tree.
 
-## Table S45. Session ledger: every agent session of this study since 13 December 2026
+## Table S47. Session ledger: every agent session of this study since 13 December 2026
 
 From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
 
 | Started | Ended | Minutes | Tokens in (cache read) / out | Tool uses | Kind | Brief (words) |
-|------|------|------|----------|------|-------|------|
+|------|------|------|---------|------|-------|------|
 | 12-14 09:09:00 | 09:48:24 | 39.4 | 5,483,044 (5,255,936) / 149,159 | 59 | request-set authoring | 1078 |
 | 12-14 10:01:01 | 10:14:15 | 13.2 | 710,027 (622,016) / 52,137 | 33 | request-set authoring | 1021 |
 | 12-14 10:52:15 | 11:13:09 | 20.9 | 3,803,446 (3,620,288) / 112,773 | 57 | request-set authoring | 1194 |
@@ -2558,10 +3262,42 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-14 16:21:31 | 16:30:44 | 9.2 | 117,487 (49,984) / 34,080 | 2 | search queries (blind) | 703 |
 | 12-14 16:21:31 | 16:31:18 | 9.8 | 271,671 (199,616) / 47,915 | 6 | language-model planning | 379 |
 | 12-14 16:21:31 | 16:31:06 | 9.6 | 235,951 (164,096) / 39,953 | 6 | language-model planning | 379 |
-| 12-14 16:21:31 | running | 0.0 | 0 (0) / 0 | None | planner repair (language-model prompt) | 669 |
-| 12-14 16:23:16 | running | 0.0 | 0 (0) / 0 | None | coverage classification | 284 |
+| 12-14 16:23:16 | 16:43:08 | 19.9 | 1,699,342 (1,277,760) / 78,806 | 11 | coverage classification | 284 |
+| 12-14 16:38:41 | 16:48:54 | 10.2 | 1,452,305 (1,347,328) / 36,719 | 27 | other | 509 |
+| 12-14 16:47:54 | 16:59:25 | 11.5 | 1,327,185 (1,182,976) / 49,911 | 19 | planner repair (language-model prompt) | 725 |
+| 12-14 17:00:17 | 17:23:20 | 0.0 | 0 (0) / 0 | None | request-set authoring | 271 |
+| 12-14 17:00:17 | 17:24:34 | 0.0 | 0 (0) / 0 | None | request-set authoring | 271 |
+| 12-14 17:01:43 | 17:17:35 | 15.9 | 228,601 (174,848) / 42,012 | 6 | other | 379 |
+| 12-14 17:01:43 | 17:16:20 | 14.6 | 131,975 (85,056) / 23,123 | 6 | other | 379 |
+| 12-14 17:01:43 | 17:16:17 | 14.6 | 175,523 (75,072) / 35,620 | 6 | other | 379 |
+| 12-14 17:01:43 | 17:31:02 | 0.0 | 0 (0) / 0 | None | other | 379 |
+| 12-14 17:01:43 | 17:17:53 | 16.2 | 226,806 (102,016) / 61,088 | 6 | other | 379 |
+| 12-14 17:19:51 | 17:32:34 | 0.0 | 0 (0) / 0 | None | other | 405 |
+| 12-14 17:19:51 | 17:37:47 | 0.0 | 0 (0) / 0 | None | other | 405 |
+| 12-14 17:19:51 | 17:26:32 | 0.0 | 0 (0) / 0 | None | other | 405 |
+| 12-16 10:47:36 | 11:21:24 | 33.8 | 4,506,724 (4,369,984) / 72,162 | 68 | request-set authoring | 271 |
+| 12-16 10:47:36 | 11:32:21 | 44.7 | 7,084,857 (6,899,776) / 75,765 | 66 | request-set authoring | 271 |
+| 12-16 10:47:59 | 11:09:06 | 21.1 | 478,071 (346,720) / 74,001 | 7 | other | 405 |
+| 12-16 10:47:59 | 10:57:47 | 9.8 | 526,947 (443,072) / 40,369 | 10 | other | 405 |
+| 12-16 10:47:59 | 10:59:48 | 11.8 | 566,158 (502,528) / 35,975 | 11 | other | 405 |
+| 12-16 11:24:55 | 11:30:24 | 5.5 | 178,633 (133,056) / 23,036 | 6 | other | 405 |
+| 12-16 11:24:55 | 11:29:39 | 4.7 | 190,096 (160,128) / 8,404 | 8 | other | 405 |
+| 12-16 11:25:29 | 11:30:37 | 5.1 | 252,927 (215,936) / 13,935 | 9 | other | 405 |
+| 12-16 11:25:29 | 11:31:15 | 5.8 | 252,649 (213,760) / 15,941 | 8 | other | 405 |
+| 12-16 11:25:29 | 11:33:48 | 8.3 | 434,433 (380,544) / 30,843 | 10 | other | 405 |
+| 12-16 11:25:29 | 11:29:42 | 4.2 | 293,412 (259,584) / 11,880 | 10 | other | 405 |
+| 12-16 11:32:02 | 11:44:11 | 12.2 | 241,444 (187,200) / 28,569 | 6 | reference labelling | 430 |
+| 12-16 11:32:02 | 11:45:47 | 13.8 | 376,206 (320,576) / 29,776 | 8 | reference labelling | 430 |
+| 12-16 11:34:14 | 11:44:27 | 10.2 | 287,804 (241,920) / 20,451 | 8 | other | 405 |
+| 12-16 11:34:14 | 11:44:23 | 10.2 | 271,975 (220,160) / 26,142 | 7 | other | 405 |
+| 12-16 11:34:43 | 11:48:02 | 13.3 | 528,960 (476,544) / 26,033 | 12 | other | 405 |
+| 12-16 11:34:43 | 11:47:20 | 12.6 | 308,697 (272,896) / 11,383 | 10 | other | 405 |
+| 12-16 11:34:43 | 11:46:54 | 12.2 | 344,976 (304,000) / 16,276 | 10 | other | 405 |
+| 12-16 11:34:43 | 11:47:20 | 12.6 | 460,362 (407,872) / 31,310 | 10 | other | 405 |
+| 12-16 11:35:02 | 11:49:12 | 14.2 | 297,704 (227,072) / 31,159 | 6 | reference labelling | 430 |
+| 12-16 11:35:02 | running | 0.0 | 0 (0) / 0 | None | reference labelling | 430 |
 
-## Table S46. Platform comparison (architectural)
+## Table S48. Platform comparison (architectural)
 
 | Capability | MicrobiomeAnalyst [[dhariwal2017,lu2023]] | QIIME 2 [[bolyen2019]] | Galaxy (with nf-core) [[afgan2018,ewels2020]] | MetaboT [[bekbergenova2026]] | Meta2bAnalyst |
 |----------|------|------|------|------------|----------------------|
@@ -2573,7 +3309,7 @@ From the agent runtime's session records. the records hold each session's first 
 | Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one-shot repair, refusal finality, on every plan |
 | Planning-accuracy evaluation | None reported | None reported | None reported | 49-question expert-authored benchmark | 50-request development benchmark; request sets blind to frozen planner versions (9 to 16) |
 | Regression testing of plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
-| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (40) |
+| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (42) |
 | Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |
 
 The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.

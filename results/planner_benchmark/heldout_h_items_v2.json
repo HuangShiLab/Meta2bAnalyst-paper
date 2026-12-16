@@ -1,0 +1,1785 @@
+{
+ "_meta": "Set H: items whose label two independent sessions agreed on under RULE.md (unresolved items removed); fields as in the first item file",
+ "n_items": 66,
+ "items": [
+  {
+   "id": "HH01",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Process the 16S rRNA sequences in QIIME2 to generate amplicon sequence variants and assign taxonomy against the Greengenes database.",
+   "provenance": {
+    "quote": "Amplicon sequence variants (ASVs) were generated and assigned taxonomy using the Greengenes database (gg-13-8-99-nb-classifier)",
+    "section": "Bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "ASV generation and taxonomy assignment from raw 16S sequences is upstream of an abundance table.",
+    "r2_note": "ASV generation and Greengenes taxonomic assignment are work before an abundance table."
+   }
+  },
+  {
+   "id": "HH02",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用fastp对宏基因组原始测序数据进行质控，并通过与人类参考基因组比对去除宿主污染。",
+   "provenance": {
+    "quote": "Raw reads were preprocessed with fastp, and host contamination was removed by aligning reads to the human reference genome (hg38) via Bowtie2",
+    "section": "Bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Raw-read quality control and host-contamination removal precede any abundance table.",
+    "r2_note": "fastp quality control of raw reads and host-contamination removal precede an abundance table."
+   }
+  },
+  {
+   "id": "HH03",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Do taxonomic profiling of the shotgun metagenomic data with MetaPhlAn4.",
+   "provenance": {
+    "quote": "Taxonomic profiling and functional metabolic pathway analysis were conducted using MetaPhlAn4 (v4.0.6)",
+    "section": "Bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "MetaPhlAn4 profiling of shotgun reads produces the taxa table; upstream work.",
+    "r2_note": "MetaPhlAn4 taxonomic profiling of shotgun reads is work before an abundance table."
+   }
+  },
+  {
+   "id": "HH04",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用HUMAnN3对宏基因组测序数据进行功能代谢通路分析。",
+   "provenance": {
+    "quote": "functional metabolic pathway analysis were conducted using MetaPhlAn4 (v4.0.6)\n23\n and HUMAnN3 (v3.9),\n24\n respectively.",
+    "section": "Bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "HUMAnN3 pathway profiling from metagenomic reads is upstream of an abundance table.",
+    "r2_note": "HUMAnN3 functional profiling of sequencing reads precedes any abundance table."
+   }
+  },
+  {
+   "id": "HH05",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Visualize beta-diversity with principal coordinates analysis based on Bray-Curtis distance.",
+   "provenance": {
+    "quote": "Beta-diversity was visualized using Principal Coordinates Analysis (PCoA) based on Bray-Curtis distance",
+    "section": "Bioinformatics analysis"
+   },
+   "ref": [
+    "microbiome_pcoa"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Request names PCoA on Bray-Curtis; exactly the microbiome_pcoa module.",
+    "r2_note": "PCoA on Bray-Curtis distance is exactly what microbiome_pcoa carries out."
+   }
+  },
+  {
+   "id": "HH06",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用LEfSe鉴定组间差异特征。",
+   "provenance": {
+    "quote": "Differential features were identified via LEfSe or Student’s t-test",
+    "section": "Bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "LEfSe is a named method no catalogue module names as its implementation.",
+    "r2_note": "LEfSe is a named method no catalogue module names as its implementation."
+   }
+  },
+  {
+   "id": "HH07",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Generate heatmaps of the feature profiles across the samples.",
+   "provenance": {
+    "quote": "and heatmaps were generated using the Pheatmap package in R.",
+    "section": "Bioinformatics analysis"
+   },
+   "ref": [
+    "heatmap"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Request asks for a heatmap of feature profiles across samples; the heatmap module.",
+    "r2_note": "Clustered heatmap of feature profiles across samples is the heatmap module."
+   }
+  },
+  {
+   "id": "HH08",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用AMDIS软件对GC-MS谱图进行去卷积，并与质谱库比对鉴定化合物。",
+   "provenance": {
+    "quote": "Compounds were deconvoluted and identified using AMDIS software against an in-house MCF mass spectral library",
+    "section": "Untargeted metabolomics of fecal samples"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Spectral deconvolution and library identification precede the abundance table.",
+    "r2_note": "AMDIS deconvolution and mass-spectral library identification are spectra processing before an abundance table."
+   }
+  },
+  {
+   "id": "HH09",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Normalize the metabolite levels to the internal standards and the dry stool weight.",
+   "provenance": {
+    "quote": "Metabolite levels were normalized to internal standards and dry stool weight using the MassOmics R package",
+    "section": "Untargeted metabolomics of fecal samples"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Internal-standard and dry-weight normalization is not a method the normalization module offers.",
+    "r2_note": "Normalization to internal standards and dry stool weight is not among the normalization module's methods."
+   }
+  },
+  {
+   "id": "HH10",
+   "paper": "P1",
+   "tier": "high",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对移植后各时间点的粮便样本，用Shannon指数、Bray-Curtis距离变化量和丰度排名变化来追踪微生物群落的动态变化。",
+   "provenance": {
+    "quote": "microbial dynamics (Shannon index, Delta Bray-Curtis distance, and Delta Abundance Rank Change [RC])",
+    "section": "Monitoring of growth and physiological phenotypes"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Delta Bray-Curtis and abundance rank-change metrics are not carried out by any module.",
+    "r2_note": "Only Shannon is catalogue-carried; delta Bray-Curtis and rank-change metrics are not, so the mixed request refuses."
+   }
+  },
+  {
+   "id": "HH11",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Identify differentially expressed genes between the transplantation groups with DESeq2.",
+   "provenance": {
+    "quote": "Gene counts (featureCounts v2.0.3) were analyzed with DESeq2 (v1.38.3; significance: |log2FC| ≥ 1, FDR < 0.05).",
+    "section": "RNA sequencing of mouse tissues and transcriptomic data processing"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "DESeq2 on RNA-seq gene counts; named method absent and no transcriptomics layer.",
+    "r2_note": "DESeq2 differential expression on gene counts is a named method outside the catalogue."
+   }
+  },
+  {
+   "id": "HH12",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "通过计算出生体重偏差、双胎配对差值和时间加权差值等衍生变量来量化双胎间的不一致性和时间演替。",
+   "provenance": {
+    "quote": "To quantify intra-pair discordance and temporal succession, four derivative variables were defined",
+    "section": "Statistical variable derivation and spatiotemporal modeling"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Deriving twin-discordance variables is ordinary statistics on non-omics variables.",
+    "r2_note": "Deriving birth-weight deviation and twin-pair difference variables is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH13",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Correlate the baseline-corrected delta values between microbial shifts and bile acid shifts to identify co-evolutionary relationships between the two dimensions.",
+   "provenance": {
+    "quote": "Correlation analysis performed on baseline-corrected delta values to identify co-evolutionary relationships between different biological dimensions (e.g., microbial shift vs. BA shift) while minimizing inter-individual noise",
+    "section": "Statistical variable derivation and spatiotemporal modeling"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Baseline-corrected delta correlation between layers is not a catalogue analysis.",
+    "r2_note": "Baseline-corrected delta computation is not a catalogue step; cross_correlation would need precomputed deltas."
+   }
+  },
+  {
+   "id": "HH14",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用Shapiro-Wilk检验评估数据的正态性。",
+   "provenance": {
+    "quote": "Normal distribution was assessed using the Shapiro-Wilk test",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Shapiro-Wilk normality testing is ordinary statistics on non-omics variables.",
+    "r2_note": "Shapiro-Wilk normality assessment is an ordinary statistic on non-omics variables, not a catalogue analysis."
+   }
+  },
+  {
+   "id": "HH15",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Compare the groups with independent-sample t-tests or the Mann-Whitney U test, applying Bonferroni correction for multiple comparisons.",
+   "provenance": {
+    "quote": "Normally distributed data were analyzed using independent-sample t-tests or paired-sample t-tests as appropriate. Non-normally distributed data were analyzed using the Mann-Whitney U test or Fisher's exact test (SPSS v26.0). Statistical significance was set at a two-sided P value < 0.05.",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Generic group comparison by t-test or Mann-Whitney with Bonferroni; reads as non-omics biostatistics.",
+    "r2_note": "Generic t-test or Mann-Whitney comparison with Bonferroni; no omics features or catalogue analysis named."
+   }
+  },
+  {
+   "id": "HH16",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用PERMANOVA检验组间beta多样性差异是否显著。",
+   "provenance": {
+    "quote": "For multiple comparisons, Bonferroni correction was applied where applicable, with a corrected threshold of P < 0.05/k (where k is the number of comparisons per analysis). PERMANOVA was used for beta-diversity significance",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "permanova"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "PERMANOVA testing beta-diversity group significance is the permanova module.",
+    "r2_note": "PERMANOVA testing group beta-diversity differences is the permanova module."
+   }
+  },
+  {
+   "id": "HH17",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Run Spearman rank correlation analyses between the microbial taxa and the metabolite levels.",
+   "provenance": {
+    "quote": "Correlation analyses were performed using Spearman’s rank correlation (SciPy/Pandas",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "cross_correlation"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Spearman correlation between microbial taxa and metabolite levels is exactly cross_correlation.",
+    "r2_note": "Spearman correlation between microbial taxa and metabolite levels is exactly cross_correlation."
+   }
+  },
+  {
+   "id": "HH18",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用GC-MS定量检测发酵液中的短链脂肪酸，并用外标法校准。",
+   "provenance": {
+    "quote": "SCFAs were quantified by GC-MS (TQ8040-NX, Shimadzu, Japan).",
+    "section": "Determination of pH and short-chain fatty acids (SCFAs)"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "GC-MS quantification with external calibration is wet-lab spectra work, upstream.",
+    "r2_note": "GC-MS quantification with external-standard calibration is measurement work before an abundance table."
+   }
+  },
+  {
+   "id": "HH19",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Quality-filter the paired-end 16S reads at a Q20 threshold, merge them and remove the chimeric sequences.",
+   "provenance": {
+    "quote": "Raw paired-end reads were quality-filtered with a Q20 threshold using fastp (v0.23.4), merged using FLASH (v1.2.11), and chimeric sequences were removed via UCHIME",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Read quality filtering, merging and chimera removal precede an abundance table.",
+    "r2_note": "Quality filtering, read merging and chimera removal are read processing before an abundance table."
+   }
+  },
+  {
+   "id": "HH20",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用UPARSE算法按97%的序列相似度将有效序列聚类为操作分类单元。",
+   "provenance": {
+    "quote": "Valid sequences were clustered into operational taxonomic units (OTUs) at 97% sequence similarity using the UPARSE algorithm (v7.1)",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Clustering sequences into OTUs is upstream of an abundance table.",
+    "r2_note": "Clustering sequences into OTUs at 97% similarity is before an abundance table."
+   }
+  },
+  {
+   "id": "HH21",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Classify the operational taxonomic units with the RDP Classifier against the Silva 16S rRNA database.",
+   "provenance": {
+    "quote": "Taxonomic classification was conducted using the RDP Classifier against the Silva 16S rRNA database (v138) with a confidence cutoff of 70%",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Taxonomic classification of OTUs is upstream taxonomic assignment.",
+    "r2_note": "RDP classification of OTUs against Silva is taxonomic assignment before an abundance table."
+   }
+  },
+  {
+   "id": "HH23",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Test between-group differences in alpha diversity with the Kruskal-Wallis rank-sum test.",
+   "provenance": {
+    "quote": "Between-group differences in alpha diversity were tested by Kruskal-Wallis rank-sum test",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "No module tests between-group differences in alpha diversity values.",
+    "r2_note": "No module tests between-group alpha-diversity differences; Kruskal-Wallis appears only inside aldex2's abundance testing."
+   }
+  },
+  {
+   "id": "HH24",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "基于Bray-Curtis相异度计算beta多样性并进行可视化。",
+   "provenance": {
+    "quote": "and beta diversity based on Bray–Curtis dissimilarity were calculated using Mothur (v1.30.2) and visualized in R (v3.3.1)",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "ref": [
+    "microbiome_pcoa"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Bray-Curtis beta-diversity visualization; PCoA chosen, NMDS equally plausible.",
+    "r2_note": "Beta diversity on Bray-Curtis with visualization is carried out by microbiome_pcoa."
+   }
+  },
+  {
+   "id": "HH25",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Screen differentially abundant taxa between the groups with LEfSe, using an LDA score threshold of 3.0.",
+   "provenance": {
+    "quote": "Differentially abundant taxa were screened via linear discriminant analysis effect size (LEfSe), with an LDA score threshold set at 3.0",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "LEfSe with LDA threshold is a named method no module implements.",
+    "r2_note": "LEfSe with LDA-score threshold is a named method no catalogue module implements."
+   }
+  },
+  {
+   "id": "HH26",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用PICRUSt2基于eggNOG和KEGG数据库预测菌群的功能谱。",
+   "provenance": {
+    "quote": "Functional profiles were predicted using PICRUSt2 (v2.2.0) based on the eggNOG and KEGG databases",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   },
+   "ref": [
+    "functional_prediction"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "PICRUSt2 prediction is functional_prediction; eggNOG database not offered, KEGG is.",
+    "r2_note": "PICRUSt2 is the module's named implementation; eggNOG is not among its database options, KEGG is."
+   }
+  },
+  {
+   "id": "HH27",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Identify the volatile compounds by NIST20 library matching and quantify them relative to the internal standard.",
+   "provenance": {
+    "quote": "Compounds were identified by NIST20 library matching and relatively quantified by internal standard method",
+    "section": "Analysis of volatile compounds in Baijiu"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "NIST library identification of volatile compounds is spectra annotation, upstream.",
+    "r2_note": "NIST20 library identification of volatile compounds is peak annotation before an abundance table."
+   }
+  },
+  {
+   "id": "HH28",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用Progenesis QI对LC-MS原始数据进行峰对齐等处理。",
+   "provenance": {
+    "quote": "Raw data were processed using Progenesis QI (Waters Corporation, Milford, USA)",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Progenesis QI peak alignment on raw LC-MS data is upstream.",
+    "r2_note": "Progenesis QI peak alignment of raw LC-MS data is before an abundance table."
+   }
+  },
+  {
+   "id": "HH29",
+   "paper": "P2",
+   "tier": "high",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Remove metabolite features with a missing rate above 20% in any group and impute the remaining missing values with the minimum intensity value across all samples.",
+   "provenance": {
+    "quote": "Features with a missing rate > 20% in any single group were removed. Remaining missing values were imputed with the minimum intensity value across all samples",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "ref": [
+    "imputation"
+   ],
+   "v2": {
+    "changed_from_first": true,
+    "debatable": false,
+    "r1_note": "Missing-rate feature removal plus minimum-value imputation is the imputation module.",
+    "r2_note": "Missing-rate filtering at 20% plus minimum-value imputation matches the imputation module's parameters."
+   }
+  },
+  {
+   "id": "HH30",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "将代谢组数据按总峰面积归一化并做log10转换后再进行统计分析。",
+   "provenance": {
+    "quote": "Data were normalized by total peak area sum and subjected to log10 transformation prior to statistical analysis",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "ref": [
+    "normalization"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Total-sum normalization is offered (sum); log10 only as log1p; trailing statistics unspecified.",
+    "r2_note": "Total-sum normalization is offered; log10 is not among metabolome methods (log1p is); no further analysis named."
+   }
+  },
+  {
+   "id": "HH31",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RSD thresholds.",
+   "provenance": {
+    "quote": "Data quality control was enforced based on three criteria: (1) no obvious drift in peak shape or retention time in QC total ion chromatograms; (2) z-scores of all internal standards within ±2 standard deviations (95% confidence interval); (3) relative standard deviations (RSDs) of peak area for all QC metabolic features ≤30%",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "QC drift, internal-standard z-score and RSD filtering are raw-data quality filtering, upstream.",
+    "r2_note": "QC-drift, internal-standard z-score and peak-area RSD feature exclusion is not carried out by any module."
+   }
+  },
+  {
+   "id": "HH32",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "将代谢物与HMDB和Metlin数据库进行比对，完成代谢物注释。",
+   "provenance": {
+    "quote": "Metabolite annotation was performed against the HMDB (http://www.hmdb.ca/), Metlin (https://metlin.scripps.edu/), and Majorbio in-house databases, with a mass error threshold of <10 ppm and MS/MS spectral matching",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Metabolite annotation against HMDB and Metlin is upstream annotation.",
+    "r2_note": "Metabolite annotation against HMDB and Metlin databases is before an abundance table."
+   }
+  },
+  {
+   "id": "HH33",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Identify differential metabolites by PLS-DA with 7-fold cross-validation and 200 permutation tests, using VIP > 1 and P < 0.05.",
+   "provenance": {
+    "quote": "Differential metabolites were identified by partial least squares discriminant analysis (PLS-DA), validated by 7-fold cross-validation and 200 permutation tests, with thresholds of VIP > 1 and raw P < 0.05 (Student's t-test); Benjamini-Hochberg FDR was used as reference",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "PLS-DA named; catalogue offers OPLS-DA only; parameters nearly match.",
+    "r2_note": "PLS-DA is named; the catalogue offers OPLS-DA, a different method sharing VIP and permutation statistics."
+   }
+  },
+  {
+   "id": "HH34",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对差异代谢物进行KEGG通路分析。",
+   "provenance": {
+    "quote": "Pathway analysis was performed using HMDB and KEGG databases via Python scipy.stats",
+    "section": "Non-targeted metabolomics analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "KEGG pathway analysis of differential metabolites not carried out; pathway_kegg requires microbiome input.",
+    "r2_note": "pathway_kegg requires microbiome input; no module performs KEGG pathway analysis of differential metabolites."
+   }
+  },
+  {
+   "id": "HH35",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Compare the SCFA concentrations across the fermentation groups with one-way ANOVA followed by Tukey's HSD post hoc test.",
+   "provenance": {
+    "quote": "For SCFA concentrations, intergroup comparisons were conducted using one-way ANOVA with Tukey's HSD post hoc test for multiple comparisons correction",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "One-way ANOVA with Tukey on assay concentrations is ordinary statistics.",
+    "r2_note": "One-way ANOVA with Tukey on measured SCFA concentrations is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH36",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用Wilcoxon秩和检验对差异菌属进行亚组验证。",
+   "provenance": {
+    "quote": "followed by Wilcoxon rank-sum test for subgroup validation, and linear discriminant analysis (LDA) for contribution estimation",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "microbiome_marker"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Wilcoxon rank-sum testing of differential genera is microbiome_marker's implementation.",
+    "r2_note": "Wilcoxon rank-sum testing of differential genera is microbiome_marker's named implementation."
+   }
+  },
+  {
+   "id": "HH37",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Calculate average daily feed intake, average daily gain, feed-to-gain ratio and diarrhea rate from the piglet weight, feed intake and diarrhea score records.",
+   "provenance": {
+    "quote": "Piglet weight, feed intake, and diarrhea score were recorded to calculate the average daily feed intake (ADFI), average daily gain (ADG), feed to gain ratio (F/G), and diarrhea rate in the experiment",
+    "section": "Animals and experimental design"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Deriving performance variables from records is non-omics arithmetic.",
+    "r2_note": "ADFI, ADG, feed-to-gain ratio and diarrhea-rate derivation from farm records is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH38",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用2-ΔΔCt法以β-actin为内参计算基因的相对表达量。",
+   "provenance": {
+    "quote": "Relative gene expression was quantified using the 2−ΔΔCt method and calculated using β-actin as the normalization control (Livak and Schmittgen, 2001)",
+    "section": "Quantitative real-time PCR (qRT-PCR) analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "2^-ddCt qPCR method is a named method not in the catalogue.",
+    "r2_note": "2-ΔΔCt qPCR relative expression is an ordinary computation on non-omics Ct values."
+   }
+  },
+  {
+   "id": "HH39",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Cluster the 16S rRNA gene sequences into operational taxonomic units at 97% sequence similarity.",
+   "provenance": {
+    "quote": "16S rRNA gene sequencing was performed with 97% similarity for operational taxonomic unit (OTU) clustering",
+    "section": "Microbial composition analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Clustering 16S sequences into OTUs is upstream of an abundance table.",
+    "r2_note": "Clustering 16S rRNA gene sequences into OTUs at 97% similarity is before an abundance table."
+   }
+  },
+  {
+   "id": "HH40",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "绘制稀释曲线，确认每个样本的测序深度足以覆盖其中的微生物群。",
+   "provenance": {
+    "quote": "The average sequencing depth was 45,000 reads per sample, and all rarefaction curves tended to be flat, indicating that the sequencing depth was sufficient to cover most microbiota in the samples",
+    "section": "Microbial composition analysis"
+   },
+   "ref": [
+    "rarefaction"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Rarefaction curves confirming sequencing depth are exactly the rarefaction module.",
+    "r2_note": "Rarefaction curves confirming sequencing-depth sufficiency is exactly the rarefaction module."
+   }
+  },
+  {
+   "id": "HH41",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Measure the concentrations of short-chain fatty acids in the colon contents by GC-MS.",
+   "provenance": {
+    "quote": "the concentration of SCFA was measured using gas chromatography-mass spectrometry (GC–MS) (TRACE 1310-ISQ, Thermo Fisher Scientific Inc., Waltham, MA, USA) analysis",
+    "section": "Determination of SCFA concentrations"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Measuring SCFA concentrations by GC-MS is wet-lab work, upstream of any table.",
+    "r2_note": "GC-MS measurement of SCFA concentrations is wet-lab and spectra work before an abundance table."
+   }
+  },
+  {
+   "id": "HH42",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用Progenesis QI对非靶向代谢组数据进行峰对齐和总离子流归一化。",
+   "provenance": {
+    "quote": "Untargeted metabolomics data were processed using Progenesis QI software (vensinon3.0, Nonlinear Dynamics Ltd., Newcastle upon Tyne, UK) for peak alignment and normalization (total ion current normalization",
+    "section": "Untargeted metabolomics"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Peak alignment and total-ion-current normalization on raw data are upstream.",
+    "r2_note": "Progenesis QI peak alignment and total-ion-current normalization of raw data precede an abundance table."
+   }
+  },
+  {
+   "id": "HH43",
+   "paper": "P3",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Impute the missing values in the metabolomics data with 1/20 of the minimum value.",
+   "provenance": {
+    "quote": "missing values were imputed with 1/20 of the minimum value for the screening of differential metabolites, on the basis of P < 0.05 and a |log2(fold change [FC])| > 1, false discovery rate (FDR) < 0.05 was added to reduce false positives",
+    "section": "Untargeted metabolomics"
+   },
+   "ref": [
+    "imputation"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Imputation step requested; 1/20-of-minimum constant is not an offered method.",
+    "r2_note": "Imputation step itself requested; the 1/20-of-minimum rule is approximated by half_min or min options."
+   }
+  },
+  {
+   "id": "HH44",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "按P < 0.05、|log2倍数变化| > 1且FDR < 0.05的标准筛选不同时间点间的差异代谢物。",
+   "provenance": {
+    "quote": "for the screening of differential metabolites, on the basis of P < 0.05 and a |log2(fold change [FC])| > 1, false discovery rate (FDR) < 0.05 was added to reduce false positives",
+    "section": "Untargeted metabolomics"
+   },
+   "ref": [
+    "metabolome_marker"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Screening differential metabolites between time points is metabolome_marker.",
+    "r2_note": "Threshold screening of differential metabolites between timepoints matches metabolome_marker's parameters."
+   }
+  },
+  {
+   "id": "HH45",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Map the differential metabolites to their biochemical pathways and run pathway enrichment analysis against the KEGG database.",
+   "provenance": {
+    "quote": "Metabolic pathways and networks were identified through database searches (Kyoto Encyclopedia of Genes and Genomes [KEGG]; http://www.genome.jp/kegg/) and pathway analysis",
+    "section": "Untargeted metabolomics"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "not an analysis the catalogue carries out; not an analysis the catalogue carries out",
+   "v2": {
+    "changed_from_first": true,
+    "debatable": true,
+    "r1_note": "Mapping metabolites to KEGG pathways with enrichment is not a catalogue analysis.",
+    "r2_note": "Mapping differential metabolites to KEGG pathways is not carried out; pathway_kegg is microbiome-input only."
+   }
+  },
+  {
+   "id": "HH46",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对生长性能等指标做单因素方差分析，并用Duncan法进行多重比较。",
+   "provenance": {
+    "quote": "The data were analyzed using one-way analysis of variance (ANOVA) in IBM SPSS Statistics version 27.0 (IBM Corp., Armonk, NY, USA)",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "One-way ANOVA with Duncan on growth-performance indicators is ordinary non-omics statistics.",
+    "r2_note": "One-way ANOVA with Duncan on growth-performance indicators is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH47",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Use the Kruskal-Wallis test instead of ANOVA when the data do not conform to the assumption of homogeneity of variances.",
+   "provenance": {
+    "quote": "When the data did not conform the assumption of homogeneity of variances, the nonparametric tests of Kruskal-Wallis test was used with SPSS software",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Kruskal-Wallis fallback testing is ordinary statistics on non-omics variables.",
+    "r2_note": "Conditional Kruskal-Wallis advice on unspecified data; aldex2 offers kruskal only for abundance testing."
+   }
+  },
+  {
+   "id": "HH48",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "用线性回归模型和二次回归模型评估断奶后天数效应的线性和二次变化。",
+   "provenance": {
+    "quote": "Regression analysis was performed in SPSS using the linear regression model (y = ax + b) and quadratic regression model (y = ax2 + bx + c) to evaluate the linear and quadratic effects",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Linear and quadratic regression on days is ordinary non-omics statistics.",
+    "r2_note": "Linear and quadratic regression on post-weaning day effects is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH49",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Run Pearson correlation analysis between post-weaning days, feed intake and the intestinal morphology and marker expression variables.",
+   "provenance": {
+    "quote": "analysis was performed in GraphPad Prism (version 10.1.2, GraphPad Software, LLC, Boston, MA, USA) to investigate the associations between the day of post-weaning, ADFI and intestinal morphology, intestinal stem cells, and enteric glial cells",
+    "section": "Statistical analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Pearson correlations among phenotype variables are ordinary non-omics statistics.",
+    "r2_note": "Pearson correlations among days, feed intake, morphology and marker-expression variables are non-omics variables."
+   }
+  },
+  {
+   "id": "HH50",
+   "paper": "P3",
+   "tier": "high",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对差异微生物与差异代谢物做Spearman相关分析并绘制相关性热图。",
+   "provenance": {
+    "quote": "Heatmap models for correlation analyses were constructed using Spearman correlation in Metware Cloud (https://cloud.metware.cn)",
+    "section": "Statistical analysis"
+   },
+   "ref": [
+    "cross_correlation"
+   ],
+   "v2": {
+    "changed_from_first": true,
+    "debatable": false,
+    "r1_note": "Spearman microbe-metabolite correlation with heatmap is cross_correlation's own output.",
+    "r2_note": "Spearman correlation of differential microbes and metabolites with heatmap is cross_correlation."
+   }
+  },
+  {
+   "id": "HH51",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用非配对t检验比较生物膜与废水样本中产ESBL大肠杆菌的比例差异。",
+   "provenance": {
+    "quote": "The proportion of ESBL-producing E. coli among all E. coli isolates was compared across samples, and statistical significance was evaluated using an unpaired t-test based on biological triplicates",
+    "section": "Bacterial isolation"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "ordinary statistics on non-omics variables; ordinary statistics on non-omics variables",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Unpaired t-test on isolate proportions is ordinary statistics on non-omics variables.",
+    "r2_note": "Unpaired t-test on ESBL-producing E. coli proportions is ordinary statistics on non-omics variables."
+   }
+  },
+  {
+   "id": "HH52",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Identify the bacterial isolates through 16S rRNA gene sequencing based on the closest sequence match.",
+   "provenance": {
+    "quote": "Colonies with distinct morphologies were identified through 16S rRNA gene sequencing based on the closest sequence match",
+    "section": "Bacterial isolation"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Isolate identification by 16S sequencing is upstream sequence work.",
+    "r2_note": "Isolate identification by 16S rRNA gene sequencing is sequence work before an abundance table."
+   }
+  },
+  {
+   "id": "HH53",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "对宏基因组测序数据去除接头和低质量reads，并通过与人类参考基因组比对去除人源污染。",
+   "provenance": {
+    "quote": "Adapter trimming and low-quality read removal were performed using bbduk.sh (version 39.01; https://sourceforge.net/projects/bbmap/). Reads were mapped to a masked human reference genome using bbmap.sh (version 39.01; https://sourceforge.net/projects/bbmap/), and those aligning to the human genome were removed to eliminate human genome contamination",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Adapter and low-quality read removal with host filtering is raw-read processing.",
+    "r2_note": "Adapter trimming, quality filtering and host-read removal precede an abundance table."
+   }
+  },
+  {
+   "id": "HH54",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Assemble the metagenomic reads de novo with SPAdes and discard contigs shorter than 200 bp.",
+   "provenance": {
+    "quote": "De novo assembly was performed using SPAdes (version 3.15.5) [20]. Contigs shorter than 200 bp were removed using seqkit (version 2.6.1) [21]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "De novo assembly with SPAdes is upstream of an abundance table.",
+    "r2_note": "De novo assembly with SPAdes and contig filtering is before an abundance table."
+   }
+  },
+  {
+   "id": "HH55",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用MetaBAT2和MaxBin2对组装结果进行分箱构建MAG，并用MAGScoT合并。",
+   "provenance": {
+    "quote": "Binning was performed using MetaBAT2 (version 2.15) [22] and MaxBin2 (version 2.2.7) [23] to construct MAGs. The MAGs obtained through binning process were merged using MAGScoT (version 1.0.0) [24]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Binning assemblies into MAGs is upstream work.",
+    "r2_note": "MetaBAT2 and MaxBin2 binning into MAGs is before an abundance table."
+   }
+  },
+  {
+   "id": "HH56",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Assess the completeness and contamination rate of the metagenome-assembled genomes with CheckM.",
+   "provenance": {
+    "quote": "The completeness and contamination rate of MAGs were assessed using CheckM (version 1.1.3) [25]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "MAG completeness and contamination checks act on assemblies, upstream.",
+    "r2_note": "CheckM completeness and contamination assessment of MAGs is upstream of an abundance table."
+   }
+  },
+  {
+   "id": "HH57",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用GTDB-Tk对宏基因组组装基因组进行物种分类注释。",
+   "provenance": {
+    "quote": "Taxonomy of MAGs was assigned using GTDB-Tk (version 2.3.2) [26]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "GTDB-Tk taxonomy assignment on MAGs is upstream taxonomic assignment.",
+    "r2_note": "GTDB-Tk taxonomy assignment of MAGs is before an abundance table."
+   }
+  },
+  {
+   "id": "HH58",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Predict the antimicrobial resistance genes, metal-resistance genes, biocide-resistance genes and heat-resistance genes with AMRFinderPlus.",
+   "provenance": {
+    "quote": "AMRFinderPlus (version 4.0.15) [27] was used to predict AMR genes, metal-resistance genes (MRGs), biocide-resistance genes (BRGs), and heat-resistance genes (HRGs)",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "AMRFinderPlus resistance-gene prediction is a named method not in catalogue.",
+    "r2_note": "AMRFinderPlus resistance-gene prediction from genomic data is upstream annotation."
+   }
+  },
+  {
+   "id": "HH59",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用Platon识别质粒来源的序列。",
+   "provenance": {
+    "quote": "Plasmid-derived sequences were identified using Platon (version 1.6) [28]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Platon plasmid-sequence identification is a named tool not in catalogue.",
+    "r2_note": "Platon identification of plasmid-derived sequences is sequence-level work before an abundance table."
+   }
+  },
+  {
+   "id": "HH60",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Detect the insertion sequence and integron sequences in the shotgun genomic data using BLAST.",
+   "provenance": {
+    "quote": "The insertion sequences (ISs) from ISfinder [29] and the major integron sequences intI1 (AB709942), intI2 (JX469830), and intI3 (EF467661) [30] were retrieved from TnCentral [31] and the NCBI database [32], respectively (accessed on January 22, 2025), and these sequences were detected in shotgun genomic data using BLAST (version 2.15.0) [33]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "BLAST detection of insertion-sequence and integron sequences is not in catalogue.",
+    "r2_note": "BLAST detection of insertion-sequence and integron sequences is sequence-level work before an abundance table."
+   }
+  },
+  {
+   "id": "HH61",
+   "paper": "P4",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "根据宏基因组中各基因的丰度构建基因共现网络。",
+   "provenance": {
+    "quote": "A gene co-occurrence network was generated using Cytoscape (version 3.10.3) [34]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   },
+   "ref": [
+    "network_sparcc"
+   ],
+   "v2": {
+    "changed_from_first": false,
+    "debatable": true,
+    "r1_note": "Co-occurrence network from an abundance table maps to SparCC; gene-level features unusual.",
+    "r2_note": "Co-occurrence network from abundance features; SparCC correlation network is most direct, wgcna also plausible."
+   }
+  },
+  {
+   "id": "HH62",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Quality-filter the metatranscriptomic reads with Fastp.",
+   "provenance": {
+    "quote": "Quality filtering was performed using Fastp (version 0.19.5) [35]",
+    "section": "Shotgun metatranscriptomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "before an abundance table; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Fastp quality filtering of reads is raw-read processing.",
+    "r2_note": "Fastp quality filtering of metatranscriptomic reads is before an abundance table."
+   }
+  },
+  {
+   "id": "HH63",
+   "paper": "P4",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用非配对t检验比较生物膜与废水样本中各基因的表达差异，并用edgeR计算FDR进行多重检验校正。",
+   "provenance": {
+    "quote": "Differential expression analysis between wastewater and biofilm samples was performed using an unpaired t-test for each gene to compare group means. To correct for multiple testing, false discovery rates (FDRs) were subsequently calculated using the “edgeR” package in R [41]",
+    "section": "Shotgun metatranscriptomic sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; named method not in catalogue",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "edgeR FDR on gene expression; named method and expression layer absent.",
+    "r2_note": "edgeR FDR correction of gene-wise t-tests is a named method outside the catalogue."
+   }
+  },
+  {
+   "id": "HH64",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Determine the sequence type of the isolates by multi-locus sequence typing.",
+   "provenance": {
+    "quote": "Sequence type was determined by multi-locus sequence typing [46]",
+    "section": "Whole-genome sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Multi-locus sequence typing is a named method not in catalogue.",
+    "r2_note": "Multi-locus sequence typing of isolates is sequence work before an abundance table."
+   }
+  },
+  {
+   "id": "HH65",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用EasyFig比对绘制含碳青霉烯酶基因的组装序列的遗传环境图。",
+   "provenance": {
+    "quote": "EasyFig (version 2.2.2) [48] was used to align assembled reads containing carbapenemase genes",
+    "section": "Whole-genome sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "EasyFig genetic-context comparison is a named tool not in catalogue.",
+    "r2_note": "EasyFig alignment of assembled carbapenemase-gene sequences is upstream genome comparison."
+   }
+  },
+  {
+   "id": "HH66",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "Perform pan-genome analysis of the isolate genomes with Roary.",
+   "provenance": {
+    "quote": "Following annotation with Prokka (version 1.13) [49], pan-genome analysis was performed using Roary (version 3.13.0) [50], incorporating complete genome sequences of 20 Citrobacter species strains from previous studies [51,52]",
+    "section": "Whole-genome sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "Roary pan-genome analysis is a named tool not in catalogue.",
+    "r2_note": "Roary pan-genome analysis of isolate genomes is before an abundance table."
+   }
+  },
+  {
+   "id": "HH67",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "query": "用IQ-TREE构建最大似然法系统发育树并用iTOL可视化。",
+   "provenance": {
+    "quote": "A maximum-likelihood tree was built using IQ-TREE (version 2.3.0) [53] and visualized with iTOL (version 7) [54]",
+    "section": "Whole-genome sequencing analysis"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "named method not in catalogue; before an abundance table",
+   "v2": {
+    "changed_from_first": false,
+    "debatable": false,
+    "r1_note": "IQ-TREE maximum-likelihood phylogeny with iTOL is not in catalogue.",
+    "r2_note": "IQ-TREE maximum-likelihood phylogeny with iTOL is upstream of any abundance table."
+   }
+  }
+ ]
+}

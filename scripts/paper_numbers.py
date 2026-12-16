@@ -114,6 +114,12 @@ def main() -> None:
 
     N["every"] = pooled(every, RULE)
     N["every_lm"] = pooled(every_lm, RULE + lm_present)
+    p_all = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt", {}).get("versions", {})
+    if "llmv0" in p_all:
+        N["lm_blind_all"] = {"llmv0_exact": p_all["llmv0"]["plan"]["k"], "llmv0_refusals": p_all["llmv0"]["refusal"]["k"],
+                             "n_plan": p_all["llmv0"]["plan"]["n"], "n_refusal": p_all["llmv0"]["refusal"]["n"],
+                             "sets": sorted(every_lm)}
+    N["every"]["n_sets"] = len(every)
     N["sets_blind_rule"] = every
     N["sets_blind_all"] = every_lm
     N["ef"] = pooled([s for s in ("E", "F") if s in every], RULE + lm_present)       # for reference: the two sets of the first six that are blind to every rule-planner version
