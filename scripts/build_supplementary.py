@@ -524,7 +524,7 @@ def main() -> int:
     B.add("ledger", "Session ledger: every agent session of this study since 13 December 2026",
           ["From the agent runtime's session records. " + led["limit"] + ". Each session's first message is kept verbatim under `results/session_ledger/briefs/`.", ""] +
           pipe(["Started", "Ended", "Minutes", "Tokens in (cache read) / out", "Tool uses", "Kind", "Brief (words)"],
-               [[r["started"][5:], (r["ended"] or "running")[11:] if r["ended"] else "running", r["duration_min"], f"{(r['tokens_input'] or 0):,} ({(r['tokens_cache_read'] or 0):,}) / {(r['tokens_output'] or 0):,}", r["tool_uses"], r["kind"], r["brief_words"]] for r in led["sessions"]]),
+               [[r["started"][5:], (r["ended"] or "running")[11:] if r["ended"] else "running", r["duration_min"], f"{(r['tokens_input'] or 0):,} ({(r['tokens_cache_read'] or 0):,}) / {(r['tokens_output'] or 0):,}", (r["tool_uses"] if r["tool_uses"] is not None else "–"), r["kind"], r["brief_words"]] for r in led["sessions"]]),
           "Session ledger: every agent session of this study.")
     s34 = [
         ["Capability", "MicrobiomeAnalyst [[dhariwal2017,lu2023]]", "QIIME 2 [[bolyen2019]]", "Galaxy (with nf-core) [[afgan2018,ewels2020]]", "MetaboT [[bekbergenova2026]]", "Meta2bAnalyst"],
@@ -600,7 +600,7 @@ Yufeng Zhang, Shi Huang
 
 **SM15. Session ledger.** `scripts/session_ledger.py` reads the agent runtime's session records and lists every session of this study with its first message, times, duration and token counts (Table S{S['ledger']}). `scripts/heldout_session_briefs.py` renders the briefs of the authoring, planning and labelling sessions of a set.
 
-**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py`, `make_fig2_transfer_v5.py`, `make_fig3_lm_prompt_v5.py`, `make_fig4_relabel_v5.py` and `make_fig5_plans_entities_v5.py` generate the five main figures; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py`, `make_fig2_transfer_v5.py`, `make_fig3_lm_prompt_v5.py`, `make_fig4_relabel_v5.py` and `make_fig5_plans_entities_v5.py` generate the five main figures and `make_suppfig2_development_v1.py` the second supplementary figure (the first is a static asset); `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
 
 ## Supplementary Tables
 
@@ -614,7 +614,7 @@ Full tables: `results/supplementary_tables.md`.
 
 ![Supplementary Figure 1](../figures/submission/SupplementaryFig1_mediation.png){{width=6.5in}}
 
-**Supplementary Figure 2. Development planning benchmark.** a, Per-tier precision, recall and F1 of the planner configurations. b, Refusal correctness. c, Over-planning by the context-blind single model on one cross-omics request. d, Measured model cost of the single model (50 calls, 123,107 tokens; none for the rule planner). The benchmark is the set the rule planner was tuned on.
+**Supplementary Figure 2. Development planning benchmark.** a, Per-tier precision, recall and F1 of the planner configurations. b, Refusal correctness. c, Over-planning by the context-blind single model on one cross-omics request. d, Measured model cost of the single model (50 calls, 123,107 tokens; none for the rule planner). e, Summary: exact plans and F1 per configuration, the single model's precision, and its refusal misses. The benchmark is the set the rule planner was tuned on.
 
 ![Supplementary Figure 2](../figures/submission/SupplementaryFig2_development_benchmark.png){{width=6.5in}}
 """

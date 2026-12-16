@@ -69,13 +69,13 @@ def main() -> None:
     ax.set_ylim(0, 1.06)
     ax.set_yticks([0, 0.5, 1.0])
     ax.set_ylabel("Module-set score")
-    ax.set_title("Planning accuracy by request tier", fontsize=FS, color=GRAY, loc="left", pad=4)
+    ax.set_title("Planning accuracy by request tier", fontsize=FS, color=GRAY, loc="left", pad=30)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in CONFIGS] +
                        [Patch(facecolor="white", edgecolor=INK, linewidth=0.7, label="Precision (open edge)"),
                         Patch(facecolor=INK, hatch="////", label="Recall (hatched)"),
                         Patch(facecolor=INK, label="F1 (solid)")],
-              loc="lower left", bbox_to_anchor=(-0.02, 1.0), borderaxespad=0.0, ncol=1, handlelength=1.0, handletextpad=0.3, fontsize=FS - 0.5)
+              loc="lower left", bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=0.8, fontsize=FS - 0.7)
 
     # ── b: refusal correctness ─────────────────────────────────────
     ax = fig.add_subplot(gs[0, 1])

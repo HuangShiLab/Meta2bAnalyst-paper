@@ -124,8 +124,9 @@ def _text_boxes(fig):
         for t in ax.get_xticklabels() + ax.get_yticklabels():
             if t.get_text():
                 add(t, f"axes{n} tick {t.get_text()[:26]!r}")
-        for t in (ax.xaxis.label, ax.yaxis.label, ax.title):
-            if t.get_text():
+        for t in (ax.xaxis.label, ax.yaxis.label, ax.title,
+                  getattr(ax, "_left_title", None), getattr(ax, "_right_title", None)):
+            if t is not None and t.get_text():
                 add(t, f"axes{n} label {t.get_text()[:26]!r}")
         lg = ax.get_legend()
         if lg:

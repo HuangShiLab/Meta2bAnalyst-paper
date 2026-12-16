@@ -178,7 +178,7 @@ def source_data() -> None:
                    for v, r in common["versions"].items()])
     write_csv("SuppFig2_development_benchmark.csv", ["configuration", "macro_f1", "exact", "n_module_items", "refusals_correct", "n_refusal_items", "llm_calls"],
               [[name, round(dev[key]["macro"]["f1"], 4), dev[key]["exact_items"], dev[key]["n_module_items"], dev[key]["refusals_correct"], dev[key]["refusals_total"], calls]
-               for name, key, calls in (("Rule planner", "rule_final", 0), ("Context-blind single model", "llm_only_glm47", 50))])
+               for name, key, calls in (("Rule planner", "rule_final", 0), ("Production (0 model calls; equals the rule rows by construction)", "rule_final", 0), ("Context-blind single model", "llm_only_glm47", 50))])
     print("source data ->", sorted(p.name for p in SD.iterdir()))
 
 
@@ -191,7 +191,8 @@ def package() -> None:
                    "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
-    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_lm_prompt_v5.py", "make_fig4_relabel_v5.py", "make_fig5_plans_entities_v5.py"):
+    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_lm_prompt_v5.py", "make_fig4_relabel_v5.py", "make_fig5_plans_entities_v5.py",
+                "make_suppfig2_development_v1.py"):
         subprocess.run([sys.executable, str(FIG / "src" / fig)], check=True, capture_output=True, cwd=str(FIG / "src"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docx.py")], check=True)
     if PKG.exists():

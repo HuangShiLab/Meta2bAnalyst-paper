@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T19:28:07Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-16T19:52:31Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3252,16 +3252,16 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-14 16:23:16 | 16:43:08 | 19.9 | 1,699,342 (1,277,760) / 78,806 | 11 | coverage classification | 284 |
 | 12-14 16:38:41 | 16:48:54 | 10.2 | 1,452,305 (1,347,328) / 36,719 | 27 | other | 509 |
 | 12-14 16:47:54 | 16:59:25 | 11.5 | 1,327,185 (1,182,976) / 49,911 | 19 | planner repair (language-model prompt) | 725 |
-| 12-14 17:00:17 | 17:23:20 | 0.0 | 0 (0) / 0 | None | request-set authoring | 271 |
-| 12-14 17:00:17 | 17:24:34 | 0.0 | 0 (0) / 0 | None | request-set authoring | 271 |
+| 12-14 17:00:17 | 17:23:20 | 0.0 | 0 (0) / 0 | – | request-set authoring | 271 |
+| 12-14 17:00:17 | 17:24:34 | 0.0 | 0 (0) / 0 | – | request-set authoring | 271 |
 | 12-14 17:01:43 | 17:17:35 | 15.9 | 228,601 (174,848) / 42,012 | 6 | other | 379 |
 | 12-14 17:01:43 | 17:16:20 | 14.6 | 131,975 (85,056) / 23,123 | 6 | other | 379 |
 | 12-14 17:01:43 | 17:16:17 | 14.6 | 175,523 (75,072) / 35,620 | 6 | other | 379 |
-| 12-14 17:01:43 | 17:31:02 | 0.0 | 0 (0) / 0 | None | other | 379 |
+| 12-14 17:01:43 | 17:31:02 | 0.0 | 0 (0) / 0 | – | other | 379 |
 | 12-14 17:01:43 | 17:17:53 | 16.2 | 226,806 (102,016) / 61,088 | 6 | other | 379 |
-| 12-14 17:19:51 | 17:32:34 | 0.0 | 0 (0) / 0 | None | other | 405 |
-| 12-14 17:19:51 | 17:37:47 | 0.0 | 0 (0) / 0 | None | other | 405 |
-| 12-14 17:19:51 | 17:26:32 | 0.0 | 0 (0) / 0 | None | other | 405 |
+| 12-14 17:19:51 | 17:32:34 | 0.0 | 0 (0) / 0 | – | other | 405 |
+| 12-14 17:19:51 | 17:37:47 | 0.0 | 0 (0) / 0 | – | other | 405 |
+| 12-14 17:19:51 | 17:26:32 | 0.0 | 0 (0) / 0 | – | other | 405 |
 | 12-16 10:47:36 | 11:21:24 | 33.8 | 4,506,724 (4,369,984) / 72,162 | 68 | request-set authoring | 271 |
 | 12-16 10:47:36 | 11:32:21 | 44.7 | 7,084,857 (6,899,776) / 75,765 | 66 | request-set authoring | 271 |
 | 12-16 10:47:59 | 11:09:06 | 21.1 | 478,071 (346,720) / 74,001 | 7 | other | 405 |
