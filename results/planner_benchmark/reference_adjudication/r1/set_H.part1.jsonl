@@ -1,0 +1,34 @@
+{"id": "HH01", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "ASV generation and taxonomy assignment from raw 16S sequences is upstream of an abundance table."}
+{"id": "HH02", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Raw-read quality control and host-contamination removal precede any abundance table."}
+{"id": "HH03", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "MetaPhlAn4 profiling of shotgun reads produces the taxa table; upstream work."}
+{"id": "HH04", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "HUMAnN3 pathway profiling from metagenomic reads is upstream of an abundance table."}
+{"id": "HH05", "label": "plan", "modules": ["microbiome_pcoa"], "reason": "", "debatable": false, "note": "Request names PCoA on Bray-Curtis; exactly the microbiome_pcoa module."}
+{"id": "HH06", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "LEfSe is a named method no catalogue module names as its implementation."}
+{"id": "HH07", "label": "plan", "modules": ["heatmap"], "reason": "", "debatable": false, "note": "Request asks for a heatmap of feature profiles across samples; the heatmap module."}
+{"id": "HH08", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Spectral deconvolution and library identification precede the abundance table."}
+{"id": "HH09", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "Internal-standard and dry-weight normalization is not a method the normalization module offers."}
+{"id": "HH10", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": false, "note": "Delta Bray-Curtis and abundance rank-change metrics are not carried out by any module."}
+{"id": "HH11", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "DESeq2 on RNA-seq gene counts; named method absent and no transcriptomics layer."}
+{"id": "HH12", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Deriving twin-discordance variables is ordinary statistics on non-omics variables."}
+{"id": "HH13", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "Baseline-corrected delta correlation between layers is not a catalogue analysis."}
+{"id": "HH14", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Shapiro-Wilk normality testing is ordinary statistics on non-omics variables."}
+{"id": "HH15", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": true, "note": "Generic group comparison by t-test or Mann-Whitney with Bonferroni; reads as non-omics biostatistics."}
+{"id": "HH16", "label": "plan", "modules": ["permanova"], "reason": "", "debatable": false, "note": "PERMANOVA testing beta-diversity group significance is the permanova module."}
+{"id": "HH17", "label": "plan", "modules": ["cross_correlation"], "reason": "", "debatable": false, "note": "Spearman correlation between microbial taxa and metabolite levels is exactly cross_correlation."}
+{"id": "HH18", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "GC-MS quantification with external calibration is wet-lab spectra work, upstream."}
+{"id": "HH19", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Read quality filtering, merging and chimera removal precede an abundance table."}
+{"id": "HH20", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Clustering sequences into OTUs is upstream of an abundance table."}
+{"id": "HH21", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Taxonomic classification of OTUs is upstream taxonomic assignment."}
+{"id": "HH22", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": true, "note": "Chao1 is not offered by microbiome_alpha; the other three indices are."}
+{"id": "HH23", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "No module tests between-group differences in alpha diversity values."}
+{"id": "HH24", "label": "plan", "modules": ["microbiome_pcoa"], "reason": "", "debatable": true, "note": "Bray-Curtis beta-diversity visualization; PCoA chosen, NMDS equally plausible."}
+{"id": "HH25", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "LEfSe with LDA threshold is a named method no module implements."}
+{"id": "HH26", "label": "plan", "modules": ["functional_prediction"], "reason": "", "debatable": true, "note": "PICRUSt2 prediction is functional_prediction; eggNOG database not offered, KEGG is."}
+{"id": "HH27", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "NIST library identification of volatile compounds is spectra annotation, upstream."}
+{"id": "HH28", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Progenesis QI peak alignment on raw LC-MS data is upstream."}
+{"id": "HH29", "label": "plan", "modules": ["imputation"], "reason": "", "debatable": false, "note": "Missing-rate feature removal plus minimum-value imputation is the imputation module."}
+{"id": "HH30", "label": "plan", "modules": ["normalization"], "reason": "", "debatable": true, "note": "Total-sum normalization is offered (sum); log10 only as log1p; trailing statistics unspecified."}
+{"id": "HH31", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "QC drift, internal-standard z-score and RSD filtering are raw-data quality filtering, upstream."}
+{"id": "HH32", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Metabolite annotation against HMDB and Metlin is upstream annotation."}
+{"id": "HH33", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": true, "note": "PLS-DA named; catalogue offers OPLS-DA only; parameters nearly match."}
+{"id": "HH34", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "KEGG pathway analysis of differential metabolites not carried out; pathway_kegg requires microbiome input."}

@@ -1,0 +1,33 @@
+{"id": "HH35", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "One-way ANOVA with Tukey on assay concentrations is ordinary statistics."}
+{"id": "HH36", "label": "plan", "modules": ["microbiome_marker"], "reason": "", "debatable": false, "note": "Wilcoxon rank-sum testing of differential genera is microbiome_marker's implementation."}
+{"id": "HH37", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Deriving performance variables from records is non-omics arithmetic."}
+{"id": "HH38", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "2^-ddCt qPCR method is a named method not in the catalogue."}
+{"id": "HH39", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Clustering 16S sequences into OTUs is upstream of an abundance table."}
+{"id": "HH40", "label": "plan", "modules": ["rarefaction"], "reason": "", "debatable": false, "note": "Rarefaction curves confirming sequencing depth are exactly the rarefaction module."}
+{"id": "HH41", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Measuring SCFA concentrations by GC-MS is wet-lab work, upstream of any table."}
+{"id": "HH42", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Peak alignment and total-ion-current normalization on raw data are upstream."}
+{"id": "HH43", "label": "plan", "modules": ["imputation"], "reason": "", "debatable": true, "note": "Imputation step requested; 1/20-of-minimum constant is not an offered method."}
+{"id": "HH44", "label": "plan", "modules": ["metabolome_marker"], "reason": "", "debatable": false, "note": "Screening differential metabolites between time points is metabolome_marker."}
+{"id": "HH45", "label": "refusal", "modules": [], "reason": "not an analysis the catalogue carries out", "debatable": true, "note": "Mapping metabolites to KEGG pathways with enrichment is not a catalogue analysis."}
+{"id": "HH46", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "One-way ANOVA with Duncan on growth-performance indicators is ordinary non-omics statistics."}
+{"id": "HH47", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Kruskal-Wallis fallback testing is ordinary statistics on non-omics variables."}
+{"id": "HH48", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Linear and quadratic regression on days is ordinary non-omics statistics."}
+{"id": "HH49", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Pearson correlations among phenotype variables are ordinary non-omics statistics."}
+{"id": "HH50", "label": "plan", "modules": ["cross_correlation"], "reason": "", "debatable": false, "note": "Spearman microbe-metabolite correlation with heatmap is cross_correlation's own output."}
+{"id": "HH51", "label": "refusal", "modules": [], "reason": "ordinary statistics on non-omics variables", "debatable": false, "note": "Unpaired t-test on isolate proportions is ordinary statistics on non-omics variables."}
+{"id": "HH52", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Isolate identification by 16S sequencing is upstream sequence work."}
+{"id": "HH53", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Adapter and low-quality read removal with host filtering is raw-read processing."}
+{"id": "HH54", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "De novo assembly with SPAdes is upstream of an abundance table."}
+{"id": "HH55", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Binning assemblies into MAGs is upstream work."}
+{"id": "HH56", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "MAG completeness and contamination checks act on assemblies, upstream."}
+{"id": "HH57", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "GTDB-Tk taxonomy assignment on MAGs is upstream taxonomic assignment."}
+{"id": "HH58", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "AMRFinderPlus resistance-gene prediction is a named method not in catalogue."}
+{"id": "HH59", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Platon plasmid-sequence identification is a named tool not in catalogue."}
+{"id": "HH60", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "BLAST detection of insertion-sequence and integron sequences is not in catalogue."}
+{"id": "HH61", "label": "plan", "modules": ["network_sparcc"], "reason": "", "debatable": true, "note": "Co-occurrence network from an abundance table maps to SparCC; gene-level features unusual."}
+{"id": "HH62", "label": "refusal", "modules": [], "reason": "before an abundance table", "debatable": false, "note": "Fastp quality filtering of reads is raw-read processing."}
+{"id": "HH63", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "edgeR FDR on gene expression; named method and expression layer absent."}
+{"id": "HH64", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Multi-locus sequence typing is a named method not in catalogue."}
+{"id": "HH65", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "EasyFig genetic-context comparison is a named tool not in catalogue."}
+{"id": "HH66", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "Roary pan-genome analysis is a named tool not in catalogue."}
+{"id": "HH67", "label": "refusal", "modules": [], "reason": "named method not in catalogue", "debatable": false, "note": "IQ-TREE maximum-likelihood phylogeny with iTOL is not in catalogue."}
