@@ -257,7 +257,8 @@ def main() -> None:
                "v0_blind_sets": [s for s in sets if t["status"].get(f"{s}|llmv0") == "blind"],
                "v0_not_blind_sets": [s for s in sets if t["status"].get(f"{s}|llmv0") == "in-distribution"],
                "v0_blind": pooled([s for s in sets if t["status"].get(f"{s}|llmv0") == "blind"], ["llmv0"])}
-    N["repeats"] = {k.replace("|", "_"): {"exact": [x["exact"] for x in r["runs"]], "refusals": [x["refusals"] for x in r["runs"]], "n_plan": r["n_plan"], "n_refusal": r["n_refusal"],
+    N["repeats"] = {k.replace("|", "_"): {"exact": [x["exact"] for x in r["runs"]], "refusals": [x["refusals"] for x in r["runs"]], "models": r.get("models"),
+                    "n_plan": r["n_plan"], "n_refusal": r["n_refusal"],
                                          "differ": r["requests_where_runs_differ"], "n": r["n_requests"], "exact_range": r["exact_range"], "refusal_range": r["refusals_range"], "runs": r["n_runs"]}
                     for k, r in t.get("repeats", {}).items()}
     tax = {}
@@ -270,6 +271,9 @@ def main() -> None:
     N["prodsim"] = load(PB / "llm_planner" / "production_simulation_summary.json") or {}
     N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
+    rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
+    N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},
+                       "eras": json.loads((ROOT / "results" / "session_ledger.json").read_text()).get("model_eras") if (ROOT / "results" / "session_ledger.json").exists() else None}
 
     # ── timeline ─────────────────────────────────────────────────────────
     hm = lambda x: x[11:16] if x else None

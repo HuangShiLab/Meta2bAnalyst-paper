@@ -1,313 +1,103 @@
 {
- "passed": 36,
- "failures": [],
+ "failures": [
+  "L5 Fig1 cited in the text: a figure is never cited outside its legend",
+  "L5 Fig2 cited in the text: a figure is never cited outside its legend",
+  "L5 Fig3 cited in the text: a figure is never cited outside its legend",
+  "L5 Fig4 cited in the text: a figure is never cited outside its legend",
+  "L5 Table 2 cited in the text: a table is never cited outside its legend",
+  "N1 typed numerals accounted: s | 45 Python implementations not compare\nNOT ACCOUNTED: 45 | ed parts | implementation class of 66 modules | ⟦45⟧ Python implementations not compared with refere\nNOT ACCOUNTED: 5 | xecuted on the datasets they were written for | ⟦5⟧ of 5 complete; roles resolved by the same resol\nNOT ACCOUNTED: 5 | ed on the datasets they were written for | 5 of ⟦5⟧ complete; roles resolved by the same resolver |"
+ ],
+ "n_checks": 18,
  "checks": [
   {
-   "id": "C1 sets",
-   "strings": [
-    "381 requests",
-    "28 papers",
-    "28 research papers",
-    "139 to plan and 242 to refuse",
-    "168 microbiome-only, 175 two-omics, 33 metabolome-only and 5 empty sessions"
-   ],
-   "ok": true
+   "id": "P1 placeholders resolve",
+   "ok": true,
+   "detail": ""
   },
   {
-   "id": "C1 set A present",
-   "strings": [
-    "Set A"
-   ],
-   "ok": true
+   "id": "P2 the build is current (recorded values match a fresh derivation)",
+   "ok": true,
+   "detail": ""
   },
   {
-   "id": "C1 set B present",
-   "strings": [
-    "Set B"
-   ],
-   "ok": true
+   "id": "P3 no placeholder left in the built text",
+   "ok": true,
+   "detail": "the built manuscript still contains {{"
   },
   {
-   "id": "C1 set C present",
-   "strings": [
-    "Set C"
-   ],
-   "ok": true
+   "id": "P4 every recorded substitution appears in the built text",
+   "ok": true,
+   "detail": "a recorded value is absent from the built manuscript"
   },
   {
-   "id": "C1 set D present",
-   "strings": [
-    "Set D"
-   ],
-   "ok": true
+   "id": "L1 abstract within 150 words",
+   "ok": true,
+   "detail": "150 words"
   },
   {
-   "id": "C1 set E present",
-   "strings": [
-    "Set E"
-   ],
-   "ok": true
+   "id": "L2 main text (Introduction to Discussion) within 5,000 words",
+   "ok": true,
+   "detail": "4666 words"
   },
   {
-   "id": "C1 set F present",
-   "strings": [
-    "Set F"
-   ],
-   "ok": true
+   "id": "L3 references within 50",
+   "ok": true,
+   "detail": "30 references"
   },
   {
-   "id": "C2 in-distribution refusals",
-   "strings": [
-    "from 3 to 5 of 5, from 25 to 41 of 46, from 16 to 23 of 23 and from 35 to 47 of 58",
-    "gains of 40, 35, 30 and 21 points",
-    "fixed 2 of 2, 16 of 21, 7 of 7 and 12 of 23",
-    "Exact planning rose by 4, 11, 3 and 9 requests."
-   ],
-   "ok": true
+   "id": "L4 at most 6 display items",
+   "ok": true,
+   "detail": "4 figures"
   },
   {
-   "id": "C3 strictly blind",
-   "strings": [
-    "they fixed 23 of 82 (28%), 13 of 61 (21%), 2 of 52 (4%) and 0 of 27",
-    "+23 and −10, +13 and −4, +2 and 0, and 0 and 0",
-    "0 of 81 (two gained, two lost), +9 of 69, +3 of 69 (four gained, one lost) and 0 of 51"
-   ],
-   "ok": true
+   "id": "L5 Fig1 cited in the text",
+   "ok": false,
+   "detail": "a figure is never cited outside its legend"
   },
   {
-   "id": "C3b qualified cells added",
-   "strings": [
-    "fixed 28 of 104 open failures (27%) and the second 14 of 69 (20%)"
-   ],
-   "ok": true
+   "id": "L5 Fig2 cited in the text",
+   "ok": false,
+   "detail": "a figure is never cited outside its legend"
   },
   {
-   "id": "C4 repairs together",
-   "strings": [
-    "plans 5 of 15 supported requests instead of 4 and refuses 46 of 55 instead of 34",
-    "it plans 23 of 36 instead of 16",
-    "refuses 37 of 55 instead of 30",
-    "from 20 to 28 of 51 and from 64 to 83 of 110",
-    "gains of 16 and 17 points"
-   ],
-   "ok": true
+   "id": "L5 Fig3 cited in the text",
+   "ok": false,
+   "detail": "a figure is never cited outside its legend"
   },
   {
-   "id": "C5 pools",
-   "strings": [
-    "planned 63 of 139 supported requests exactly (cluster bootstrap over papers, 38 to 53%) and refused 136 of 242 (52 to 61%)",
-    "planned 37 of 69 (38 to 68%) and refused 118 of 168 (61 to 79%)",
-    "it planned 28 of 51 (33 to 68%) and refused 83 of 110 (67 to 83%)"
-   ],
-   "ok": true
+   "id": "L5 Fig4 cited in the text",
+   "ok": false,
+   "detail": "a figure is never cited outside its legend"
   },
   {
-   "id": "C5b language model on the same pools",
-   "strings": [
-    "planned 48 of 51 supported requests exactly on the two sets blind to every version",
-    "planned 111 of 139 exactly and refused 224 of 242",
-    "refused 98 of 110 against 64 and 83"
-   ],
-   "ok": true
+   "id": "L5 Table 1 cited in the text",
+   "ok": true,
+   "detail": "a table is never cited outside its legend"
   },
   {
-   "id": "C6 language-model cells",
-   "strings": [
-    "On set E it planned 14 of 15 and refused 52 of 55",
-    "on set F, 34 of 36 and 46 of 55"
-   ],
-   "ok": true
+   "id": "L5 Table 2 cited in the text",
+   "ok": false,
+   "detail": "a table is never cited outside its legend"
   },
   {
-   "id": "C7 development set",
-   "strings": [
-    "it planned 45 of 46 supported requests exactly and refused 4 of 4, against 46 and 4 for the rule planner"
-   ],
-   "ok": true
+   "id": "S1 one run per version per set",
+   "ok": true,
+   "detail": "the run-once rule is not stated"
   },
   {
-   "id": "C8 re-labelling",
-   "strings": [
-    "agreed on 366 of 381 decisions (κ 0.84 to 1.00 by set) and on 363 decisions with their module sets",
-    "each session agreed on 333 and 336 of 381",
-    "changed 45 labels: 36 from a plan to a refusal, 6 to another module set and 3 from a refusal to a plan; 18 remained unresolved",
-    "without the 63 disputed requests"
-   ],
-   "ok": true
+   "id": "S2 the model of the sessions is named",
+   "ok": true,
+   "detail": "the session model is not named"
   },
   {
-   "id": "C8 set A plan count",
-   "strings": [
-    "18 to 9"
-   ],
-   "ok": true
+   "id": "S3 no leftover draft markers",
+   "ok": true,
+   "detail": "draft markers remain"
   },
   {
-   "id": "C8 set B plan count",
-   "strings": [
-    "40 to 14"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C8 set C plan count",
-   "strings": [
-    "12 to 7"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C8 set D plan count",
-   "strings": [
-    "18 to 15"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C8 set E plan count",
-   "strings": [
-    "15 to 11"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C8 set F",
-   "strings": [
-    "kept 36 with four requests unresolved"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C9 second labels",
-   "strings": [
-    "plans 26 of 47 exactly and refuses 82 of 108 under the new labels, against 28 of 51 and 83 of 110 under the first",
-    "on set E alone 3 of 11 and 46 of 57",
-    "from 18 to 26 of 47 and from 63 to 82 of 108"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C9b ordering under the second labels",
-   "strings": [
-    "iteration 1 still gained 23 and lost 10 refusals on strictly blind sets, iteration 2 gained 13 and lost 4, and iterations 3 and 4 gained 2 and none"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C10 decomposition",
-   "strings": [
-    "planned the reference module in 10: five exactly and five with",
-    "It refused four supported requests, and one plan contained no reference module",
-    "it planned 23 of 36 supported requests exactly and 5 more with extra modules",
-    "it refused five and planned two without the reference module"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C11 upstream against analysis-level",
-   "strings": [
-    "the shipped planner refuses 27, against 20 for the baseline",
-    "of 26 analysis-level requests it refuses 19, against 14",
-    "it refuses 17 of 18 upstream requests against 12",
-    "20 of 37 analysis-level requests against 18"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C12 failure classes",
-   "strings": [
-    "returned its default pipeline for 7 unsupported requests of set E and 8 of set F; the shipped planner for 1 and 2",
-    "added extra modules to 11 supported requests and planned a partly wrong module set for 4; the shipped planner does so for 5 and 1",
-    "6 of its 7 gained requests were over-plans of the baseline",
-    "On set E the baseline had 5 over-plans and the shipped planner still has 5",
-    "it planned an unrelated analysis for 11 unsupported requests and the shipped planner for 4",
-    "both refused 4 supported requests"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C13 production-like simulation",
-   "strings": [
-    "10 of 70 on set E and 10 of 91 on set F",
-    "gives 7 of 15 exact and 45 of 55 refusals on set E and 25 of 36 and 35 of 55 on set F"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C14 table 1",
-   "strings": [
-    "Rule planner, iteration 4 (shipped)",
-    "16/36; 30/55",
-    "34/36; 46/55",
-    "23/36; 37/55"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C15 modules",
-   "strings": [
-    "Of the 66 modules",
-    "preprocessing (6), individual-omics analysis (23), marker discovery (10), multi-omics integration (20) and visualization (7)"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C16 UniFrac items",
-   "strings": [
-    "Eleven plan items in sets A, B, D and F take the UniFrac module as reference"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C17 paper plans",
-   "strings": [
-    "50 of 60 steps completed",
-    "0 of 79 steps",
-    "Of the 38 values they name for grouping variables, subjects, time points and reference levels, 15 were attached by role synonym, one by name, two empty reference levels received a default level and 20 resolved to nothing",
-    "the cohort's high and low bleeding groups in 12 steps",
-    "contain 161 analyses; the plans carry 14 of them with the paper's parameters, 30 with another model, grouping variable or distance or in part, and 117 are not planned; 11 plan steps correspond to no analysis",
-    "reports 810 significant taxa"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C18 probes",
-   "strings": [
-    "Of 455 probes, 433 name a variable",
-    "returned a column for 38 of them (8.8%)",
-    "20 through role synonyms",
-    "16 through an identical name",
-    "2 through name normalization",
-    "Of the 22 probes whose variable the target does hold, 14 were missed"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C19 tests",
-   "strings": [
-    "993 passing tests and 1 skipped",
-    "357 in planner test files",
-    "passed 60 of 61 tests",
-    "of its ten passes on the deployed planner, nine were executed plans and one a clarification"
-   ],
-   "ok": true
-  },
-  {
-   "id": "C20 timeline",
-   "strings": [
-    "23:52",
-    "2026-12-04",
-    "09:17",
-    "Set B was committed at 09:52 and a run on it at 09:56",
-    "iteration 1's hash at 10:02",
-    "set C and iteration 2's change log at 10:46 and a run on set C at 10:54",
-    "iteration 3's hash and set D's items at 11:12",
-    "set D's pre-registration at 11:15 and a run on set D at 11:18",
-    "iteration 4's hash at 11:39",
-    "set E at 11:52 and a run on set E at 12:04",
-    "set F's authoring brief at 13:51, its items and pre-registration at 14:59 and a run at 15:13"
-   ],
-   "ok": true
+   "id": "N1 typed numerals accounted",
+   "ok": false,
+   "detail": "s | 45 Python implementations not compare\nNOT ACCOUNTED: 45 | ed parts | implementation class of 66 modules | ⟦45⟧ Python implementations not compared with refere\nNOT ACCOUNTED: 5 | xecuted on the datasets they were written for | ⟦5⟧ of 5 complete; roles resolved by the same resol\nNOT ACCOUNTED: 5 | ed on the datasets they were written for | 5 of ⟦5⟧ complete; roles resolved by the same resolver |"
   }
  ]
 }
