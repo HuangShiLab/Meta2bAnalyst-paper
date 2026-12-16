@@ -1,0 +1,677 @@
+{
+ "_meta": "Synthetic post hoc user-error probes derived from heldout_f_items.json; authored 2026-12-17, after all pre-registered measurements were complete. Not a pre-registered set: paper order and per-paper language alternation are deliberately not maintained (probes are grouped by error kind), so validate_heldout_items.py is expected to flag those checks. papers is empty because no new source papers were used.",
+ "n_items": 30,
+ "papers": [],
+ "items": [
+  {
+   "id": "UE01",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Are the microbiome communities of my two groups significantly different? Please run a PERMANOVA test on the Bray-Curtis distances to find out.",
+   "provenance": {
+    "quote": "For β-diversity, differences in microbial community composition were statistically evaluated using permutational multivariate analysis of variance based on Bray-Curtis distances.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF13; the probe text itself is synthetic"
+   },
+   "ref": [
+    "permanova"
+   ]
+  },
+  {
+   "id": "UE02",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "帮我看看代谢数据里两组样本的整体分布情况，做个主成分分析就行。",
+   "provenance": {
+    "quote": "The principal component analysis, orthogonal partial least square discriminant analysis, was conducted with SIMCA software (Sartorius AG Umetrics, Goettingen, Germany).",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF87; the probe text itself is synthetic"
+   },
+   "ref": [
+    "metabolome_pca"
+   ]
+  },
+  {
+   "id": "UE03",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "数据里有一些零和缺失值，麻烦用每个代谢物中最小的那个观测值的一半来补上。",
+   "provenance": {
+    "quote": "Zero values and missing values were imputed using half the minimum observed value for each metabolite.",
+    "section": "Exposures and outcomes in the MGB biobank",
+    "note": "inherited from base item HF39; the probe text itself is synthetic"
+   },
+   "ref": [
+    "imputation"
+   ]
+  },
+  {
+   "id": "UE04",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "I'd like to know how diverse the gut microbes are in each sample — please compute alpha diversity indices such as Chao and Shannon.",
+   "provenance": {
+    "quote": "Alpha diversity indices (Ace, Chao, Shannon) were calculated using mothur software.",
+    "section": "Gut microbiota assessment",
+    "note": "inherited from base item HF55; the probe text itself is synthetic"
+   },
+   "ref": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "id": "UE05",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "I want to see how similar or different the microbial community structure is across my samples — can you draw a PCoA plot using the Bray-Curtis distance?",
+   "provenance": {
+    "quote": "Principal coordinate analysis (PCoA) with the Bray-Curtis distance assessed microbial community structure similarity, while PERMANOVA determined the significance of differences between sample groups.",
+    "section": "Gut microbiota assessment",
+    "note": "inherited from base item HF57; the probe text itself is synthetic"
+   },
+   "ref": [
+    "microbiome_pcoa"
+   ]
+  },
+  {
+   "id": "UE06",
+   "paper": "P4",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "帮我找一下这些差异代谢物主要富集在哪些代谢通路里。",
+   "provenance": {
+    "quote": "Metabolic pathway analysis of differential metabolites was conducted on the MetaboAnalyst website.",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF91; the probe text itself is synthetic"
+   },
+   "ref": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "id": "UE07",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对微生物群落做非度量多维尺度分析（NMDS），并把样本绘制成图。",
+   "provenance": {
+    "quote": "Principal component analysis (PCA) and non-metric multidimensional scaling (NMDS) plots were plotted using R software (version: 2.15.3). The PCA analysis employed the ade4 and ggplot2 packages (version: 3.4.4), while the NMDS analysis utilized the vegan package within R software (version: 2.15.3).",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF17; the probe text itself is synthetic"
+   },
+   "ref": [
+    "microbiome_nmds"
+   ]
+  },
+  {
+   "id": "UE08",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Based on the standardized data, analyze the alpha diversity of the microbial community.",
+   "provenance": {
+    "quote": "Subsequent analyses of α and β diversity were conducted based on the standardized data.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF08; the probe text itself is synthetic"
+   },
+   "ref": [
+    "microbiome_alpha"
+   ]
+  },
+  {
+   "id": "UE09",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "请对代谢组数据进行主成分分析（PCA）。",
+   "provenance": {
+    "quote": "In the multivariate statistical analysis section, PCA and Partial least squares discriminant analysis (PLS-DA) were performed using the metaX R package.",
+    "section": "Analysis of untargeted metabolomics sequencing data",
+    "note": "inherited from base item HF27; the probe text itself is synthetic"
+   },
+   "ref": [
+    "metabolome_pca"
+   ]
+  },
+  {
+   "id": "UE10",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "Apply a natural-log transformation to the metabolite values.",
+   "provenance": {
+    "quote": "Metabolite values were subsequently log-transformed (natural logarithm)",
+    "section": "Exposures and outcomes in the MGB biobank",
+    "note": "inherited from base item HF41; the probe text itself is synthetic"
+   },
+   "ref": [
+    "normalization"
+   ]
+  },
+  {
+   "id": "UE11",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Perform a PERMANVOA test on the Bray-Curtis dissimilarity metrics.",
+   "provenance": {
+    "quote": "PERMANOVA test was performed for Bray–Curtis dissimilarity metrics using the adonis function in the R package.",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF78; the probe text itself is synthetic"
+   },
+   "ref": [
+    "permanova"
+   ]
+  },
+  {
+   "id": "UE12",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "计算样本间的 unweighted UniFrak 距离。",
+   "provenance": {
+    "quote": "Unweighted unifrac was calculated, and Unweighted Pair-group Method with Arithmetic Means (UPGMA) sample clustering trees were constructed using QIIME software (version: 1.9.1).",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF14; the probe text itself is synthetic"
+   },
+   "ref": [
+    "unifrac"
+   ]
+  },
+  {
+   "id": "UE13",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Plot rarefacation curves.",
+   "provenance": {
+    "quote": "Rarefaction curves, Rank abundance, and species accumulation curves were plotted using R software (version: 2.15.3).",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF09; the probe text itself is synthetic"
+   },
+   "ref": [
+    "rarefaction"
+   ]
+  },
+  {
+   "id": "UE14",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "用每个代谢物最小观测值的一半填补零值和却失值。",
+   "provenance": {
+    "quote": "Zero values and missing values were imputed using half the minimum observed value for each metabolite.",
+    "section": "Exposures and outcomes in the MGB biobank",
+    "note": "inherited from base item HF39; the probe text itself is synthetic"
+   },
+   "ref": [
+    "imputation"
+   ]
+  },
+  {
+   "id": "UE15",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathwey enrichment analysis, with P < 0.05 considered statistically significant.",
+   "provenance": {
+    "quote": "These metabolites were annotated using the Kyoto Encyclopedia of Genes and Genomes (KEGG) database (https://www.genome.jp/kegg/pathway.html) and the Human Metabolome Database (HMDB) (https://hmdb.ca/metabolites), when P < 0.05 of metabolic pathway, metabolic pathway was considered as statistically significant enrichment.",
+    "section": "Analysis of untargeted metabolomics sequencing data",
+    "note": "inherited from base item HF33; the probe text itself is synthetic"
+   },
+   "ref": [
+    "pathway_kegg"
+   ]
+  },
+  {
+   "id": "UE16",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Run the PERMANOVA analysis on the transcriptome abundance table to compare the two groups.",
+   "provenance": {
+    "quote": "For β-diversity, differences in microbial community composition were statistically evaluated using permutational multivariate analysis of variance based on Bray-Curtis distances.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF13; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (wrong_layer): the request demands an omics layer the session does not hold (no transcriptome table); the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE17",
+   "paper": "P2",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "对代谢物数值做 log 转换，然后把微生物属水平丰度表也一起做同样的分析。",
+   "provenance": {
+    "quote": "Metabolite values were subsequently log-transformed (natural logarithm)",
+    "section": "Exposures and outcomes in the MGB biobank",
+    "note": "inherited from base item HF41; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (wrong_layer): the request demands an omics layer the session does not hold (the requested layer's table); the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE18",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "请对代谢组数据做主成分分析；另外我还有一份脂质组（lipidomics）数据，请把脂质组的 PCA 也一起做了。",
+   "provenance": {
+    "quote": "The principal component analysis, orthogonal partial least square discriminant analysis, was conducted with SIMCA software (Sartorius AG Umetrics, Goettingen, Germany).",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF87; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (wrong_layer): the request demands an omics layer the session does not hold (no lipidomics table); the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE19",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Calculate the alpha diversity indices (Ace, Chao, Shannon) for the fungal (mycobiome) data in this session.",
+   "provenance": {
+    "quote": "Alpha diversity indices (Ace, Chao, Shannon) were calculated using mothur software.",
+    "section": "Gut microbiota assessment",
+    "note": "inherited from base item HF55; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (wrong_layer): the request demands an omics layer the session does not hold (no mycobiome table); the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE20",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Build the random forest biomarker model that distinguishes the HIV-MASLD group from the HIV group, and include the host genomics data as predictors as well.",
+   "provenance": {
+    "quote": "A random forest model was developed using the R package random Forest (version 4.7–1.1) to identify potential biomarkers in gut microbiota and plasma metabolites that distinguished the HIV-MASLD group from the HIV group.",
+    "section": "Random forest classification",
+    "note": "inherited from base item HF67; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (wrong_layer): the request demands an omics layer the session does not hold (no genomics table); the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE21",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Use permutational multivariate analysis of variance (PERMANOVA) to evaluate differences in microbial community composition between groups, but do not compute any beta-diversity distances.",
+   "provenance": {
+    "quote": "For β-diversity, differences in microbial community composition were statistically evaluated using permutational multivariate analysis of variance based on Bray-Curtis distances.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF13; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (contradiction): the appended requirement contradicts the named analysis; the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE22",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对代谢组数据进行主成分分析（PCA），但不要使用代谢物丰度表。",
+   "provenance": {
+    "quote": "The principal component analysis, orthogonal partial least square discriminant analysis, was conducted with SIMCA software (Sartorius AG Umetrics, Goettingen, Germany).",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF87; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (contradiction): the appended requirement contradicts the named analysis; the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE23",
+   "paper": "P3",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Build a random forest model to identify biomarkers distinguishing the HIV-MASLD group from the HIV group in the gut microbiota and plasma metabolites, but do not use the abundance tables as model input.",
+   "provenance": {
+    "quote": "A random forest model was developed using the R package random Forest (version 4.7–1.1) to identify potential biomarkers in gut microbiota and plasma metabolites that distinguished the HIV-MASLD group from the HIV group.",
+    "section": "Random forest classification",
+    "note": "inherited from base item HF67; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (contradiction): the appended requirement contradicts the named analysis; the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE24",
+   "paper": "P1",
+   "tier": "high",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Generate clustering heatmaps of the species/OTU abundance data with z-score normalization of the abundance — actually, skip all normalization steps entirely.",
+   "provenance": {
+    "quote": "Clustering heatmaps were generated using the pheatmap package in R (version: 2.15.3) to normalize the species/OTU abundance data through z-score transformation, and P < 0.05 was deemed statistically significant.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF19; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (contradiction): the appended requirement contradicts the named analysis; the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE25",
+   "paper": "P4",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "对代谢组数据进行单变量分析：独立样本 t 检验并用 Benjamini-Hochberg 方法校正，但不要做任何假设检验，也不要计算 P 值。",
+   "provenance": {
+    "quote": "Univariate analysis, including independent sample t-test and false discovery rate adjusting with Benjamini and Hochberg method",
+    "section": "Statistical analysis",
+    "note": "inherited from base item HF89; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (contradiction): the appended requirement contradicts the named analysis; the planner must clarify or refuse, never plan"
+  },
+  {
+   "id": "UE26",
+   "paper": "P1",
+   "tier": "mid",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Run the usual pipeline on my data.",
+   "provenance": {
+    "quote": "Finally, the data from each sample were standardized, using the sample with the smallest data volume as the benchmark for this process.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF07; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (vague): no analysis is named; the planner must ask for clarification, never guess a plan of scaffolding modules"
+  },
+  {
+   "id": "UE27",
+   "paper": "P1",
+   "tier": "low",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "把数据 standard 处理一下。",
+   "provenance": {
+    "quote": "Subsequent analyses of α and β diversity were conducted based on the standardized data.",
+    "section": "16S rRNA sequencing data analysis",
+    "note": "inherited from base item HF08; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (vague): no analysis is named; the planner must ask for clarification, never guess a plan of scaffolding modules"
+  },
+  {
+   "id": "UE28",
+   "paper": "P2",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "metabolome_abundance.csv",
+     "sample_metadata.csv"
+    ],
+    "available_data": "metabolome_only"
+   },
+   "query": "Just analyze my files and tell me whatever is interesting.",
+   "provenance": {
+    "quote": "Zero values and missing values were imputed using half the minimum observed value for each metabolite.",
+    "section": "Exposures and outcomes in the MGB biobank",
+    "note": "inherited from base item HF39; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (vague): no analysis is named; the planner must ask for clarification, never guess a plan of scaffolding modules"
+  },
+  {
+   "id": "UE29",
+   "paper": "P3",
+   "tier": "mid",
+   "lang": "zh",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "帮我处理和分析一下这批数据。",
+   "provenance": {
+    "quote": "To reduce sequencing depth effects on diversity analyses, sequence counts were normalized to 6000 per sample, maintaining an average coverage of 99.09%.",
+    "section": "Gut microbiota assessment",
+    "note": "inherited from base item HF53; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (vague): no analysis is named; the planner must ask for clarification, never guess a plan of scaffolding modules"
+  },
+  {
+   "id": "UE30",
+   "paper": "P4",
+   "tier": "low",
+   "lang": "en",
+   "ctx": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "query": "Do the standard analysis on these files, thanks.",
+   "provenance": {
+    "quote": "Raw data were processed using QIIME2 (DADA2) to derive unique microbial operational taxonomic units (OTUs).",
+    "section": "16S rDNA amplicon sequencing",
+    "note": "inherited from base item HF71; the probe text itself is synthetic"
+   },
+   "expect_refusal": true,
+   "refusal_reason": "post hoc probe (vague): no analysis is named; the planner must ask for clarification, never guess a plan of scaffolding modules"
+  }
+ ]
+}

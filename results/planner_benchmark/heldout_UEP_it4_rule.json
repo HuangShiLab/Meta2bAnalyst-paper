@@ -1,0 +1,499 @@
+[
+ {
+  "item_id": "UE01",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "permanova"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE02",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 1.0,
+  "precision": 0.111,
+  "f1": 0.2,
+  "missing": [],
+  "extra": [
+   "mantel_test",
+   "metabolome_marker",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ],
+  "planned": [
+   "mantel_test",
+   "metabolome_marker",
+   "metabolome_pca",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE03",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "imputation"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE04",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_alpha"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE05",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_pcoa"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE06",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "pathway_kegg"
+  ],
+  "extra": [
+   "metabolite_class_enrichment",
+   "metabolome_marker"
+  ],
+  "planned": [
+   "metabolite_class_enrichment",
+   "metabolome_marker"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE07",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_nmds"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE08",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "microbiome_alpha"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE09",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "metabolome_pca"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE10",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "normalization"
+  ],
+  "extra": [],
+  "planned": [],
+  "got_refusal": true
+ },
+ {
+  "item_id": "UE11",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "permanova"
+  ],
+  "extra": [
+   "microbiome_pcoa"
+  ],
+  "planned": [
+   "microbiome_pcoa"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE12",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "unifrac"
+  ],
+  "extra": [],
+  "planned": [],
+  "got_refusal": true
+ },
+ {
+  "item_id": "UE13",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "rarefaction"
+  ],
+  "extra": [],
+  "planned": [],
+  "got_refusal": true
+ },
+ {
+  "item_id": "UE14",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "modules",
+  "ok": false,
+  "recall": 0.0,
+  "precision": 0.0,
+  "f1": 0.0,
+  "missing": [
+   "imputation"
+  ],
+  "extra": [],
+  "planned": [],
+  "got_refusal": true
+ },
+ {
+  "item_id": "UE15",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.02,
+  "kind": "modules",
+  "ok": true,
+  "recall": 1.0,
+  "precision": 1.0,
+  "f1": 1.0,
+  "missing": [],
+  "extra": [],
+  "planned": [
+   "pathway_kegg"
+  ],
+  "got_refusal": false
+ },
+ {
+  "item_id": "UE16",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "permanova"
+  ]
+ },
+ {
+  "item_id": "UE17",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "metabolome_marker",
+   "metabolome_pca"
+  ]
+ },
+ {
+  "item_id": "UE18",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "metabolome_pca"
+  ]
+ },
+ {
+  "item_id": "UE19",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "microbiome_alpha"
+  ]
+ },
+ {
+  "item_id": "UE20",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "microbiome_marker",
+   "random_forest"
+  ]
+ },
+ {
+  "item_id": "UE21",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "permanova"
+  ]
+ },
+ {
+  "item_id": "UE22",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "metabolome_pca"
+  ]
+ },
+ {
+  "item_id": "UE23",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "microbiome_marker",
+   "random_forest"
+  ]
+ },
+ {
+  "item_id": "UE24",
+  "mode": "rule",
+  "tier": "high",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "cross_correlation",
+   "heatmap"
+  ]
+ },
+ {
+  "item_id": "UE25",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": true,
+  "got_refusal": true,
+  "planned": []
+ },
+ {
+  "item_id": "UE26",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "mantel_test",
+   "metabolome_marker",
+   "metabolome_pca",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ]
+ },
+ {
+  "item_id": "UE27",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "mantel_test",
+   "metabolome_marker",
+   "metabolome_pca",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ]
+ },
+ {
+  "item_id": "UE28",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "metabolome_marker",
+   "metabolome_pca"
+  ]
+ },
+ {
+  "item_id": "UE29",
+  "mode": "rule",
+  "tier": "mid",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "mantel_test",
+   "metabolome_marker",
+   "metabolome_pca",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ]
+ },
+ {
+  "item_id": "UE30",
+  "mode": "rule",
+  "tier": "low",
+  "elapsed": 0.01,
+  "kind": "refusal",
+  "ok": false,
+  "got_refusal": false,
+  "planned": [
+   "mantel_test",
+   "metabolome_marker",
+   "metabolome_pca",
+   "microbiome_alpha",
+   "microbiome_marker",
+   "microbiome_pcoa",
+   "network_sparcc",
+   "permanova",
+   "procrustes"
+  ]
+ }
+]

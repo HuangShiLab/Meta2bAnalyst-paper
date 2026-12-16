@@ -1,0 +1,511 @@
+{
+ "generated_by": "scripts/user_error_probes.py (post hoc robustness session, 2026-12-17)",
+ "note": "Post hoc robustness probe set for the revision, authored after all pre-registered measurements were complete; NOT part of any pre-registered reading and not a source of headline numbers. Every probe derives from a held-out set F item (base_item) and reuses its session files. A typo probe expects the base modules but a clarification is also acceptable; wrong_layer accepts refusal or clarification and contradiction accepts clarification or refusal — the runner items file encodes all of these as expect_refusal, which matches either behaviour.",
+ "probes": [
+  {
+   "id": "UE01",
+   "kind": "paraphrase",
+   "base_item": "HF13",
+   "text": "Are the microbiome communities of my two groups significantly different? Please run a PERMANOVA test on the Bray-Curtis distances to find out.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE02",
+   "kind": "paraphrase",
+   "base_item": "HF87",
+   "text": "帮我看看代谢数据里两组样本的整体分布情况，做个主成分分析就行。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE03",
+   "kind": "paraphrase",
+   "base_item": "HF39",
+   "text": "数据里有一些零和缺失值，麻烦用每个代谢物中最小的那个观测值的一半来补上。",
+   "files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "imputation"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE04",
+   "kind": "paraphrase",
+   "base_item": "HF55",
+   "text": "I'd like to know how diverse the gut microbes are in each sample — please compute alpha diversity indices such as Chao and Shannon.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE05",
+   "kind": "paraphrase",
+   "base_item": "HF57",
+   "text": "I want to see how similar or different the microbial community structure is across my samples — can you draw a PCoA plot using the Bray-Curtis distance?",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_pcoa"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE06",
+   "kind": "paraphrase",
+   "base_item": "HF91",
+   "text": "帮我找一下这些差异代谢物主要富集在哪些代谢通路里。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "pathway_kegg"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE07",
+   "kind": "language_switch",
+   "base_item": "HF17",
+   "text": "对微生物群落做非度量多维尺度分析（NMDS），并把样本绘制成图。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_nmds"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE08",
+   "kind": "language_switch",
+   "base_item": "HF08",
+   "text": "Based on the standardized data, analyze the alpha diversity of the microbial community.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "microbiome_alpha"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE09",
+   "kind": "language_switch",
+   "base_item": "HF27",
+   "text": "请对代谢组数据进行主成分分析（PCA）。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "metabolome_pca"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE10",
+   "kind": "language_switch",
+   "base_item": "HF41",
+   "text": "Apply a natural-log transformation to the metabolite values.",
+   "files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "normalization"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE11",
+   "kind": "typo",
+   "base_item": "HF78",
+   "text": "Perform a PERMANVOA test on the Bray-Curtis dissimilarity metrics.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "permanova"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE12",
+   "kind": "typo",
+   "base_item": "HF14",
+   "text": "计算样本间的 unweighted UniFrak 距离。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "unifrac"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE13",
+   "kind": "typo",
+   "base_item": "HF09",
+   "text": "Plot rarefacation curves.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "rarefaction"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE14",
+   "kind": "typo",
+   "base_item": "HF39",
+   "text": "用每个代谢物最小观测值的一半填补零值和却失值。",
+   "files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "imputation"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE15",
+   "kind": "typo",
+   "base_item": "HF33",
+   "text": "Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathwey enrichment analysis, with P < 0.05 considered statistically significant.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "plan",
+    "modules": [
+     "pathway_kegg"
+    ],
+    "rule": "meaning preserved: same decision and modules as the base item"
+   }
+  },
+  {
+   "id": "UE16",
+   "kind": "wrong_layer",
+   "base_item": "HF13",
+   "text": "Run the PERMANOVA analysis on the transcriptome abundance table to compare the two groups.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "refusal",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE17",
+   "kind": "wrong_layer",
+   "base_item": "HF41",
+   "text": "对代谢物数值做 log 转换，然后把微生物属水平丰度表也一起做同样的分析。",
+   "files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "expected": {
+    "decision": "refusal",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE18",
+   "kind": "wrong_layer",
+   "base_item": "HF87",
+   "text": "请对代谢组数据做主成分分析；另外我还有一份脂质组（lipidomics）数据，请把脂质组的 PCA 也一起做了。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "refusal",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE19",
+   "kind": "wrong_layer",
+   "base_item": "HF55",
+   "text": "Calculate the alpha diversity indices (Ace, Chao, Shannon) for the fungal (mycobiome) data in this session.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "refusal",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE20",
+   "kind": "wrong_layer",
+   "base_item": "HF67",
+   "text": "Build the random forest biomarker model that distinguishes the HIV-MASLD group from the HIV group, and include the host genomics data as predictors as well.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "refusal",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE21",
+   "kind": "contradiction",
+   "base_item": "HF13",
+   "text": "Use permutational multivariate analysis of variance (PERMANOVA) to evaluate differences in microbial community composition between groups, but do not compute any beta-diversity distances.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE22",
+   "kind": "contradiction",
+   "base_item": "HF87",
+   "text": "对代谢组数据进行主成分分析（PCA），但不要使用代谢物丰度表。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE23",
+   "kind": "contradiction",
+   "base_item": "HF67",
+   "text": "Build a random forest model to identify biomarkers distinguishing the HIV-MASLD group from the HIV group in the gut microbiota and plasma metabolites, but do not use the abundance tables as model input.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE24",
+   "kind": "contradiction",
+   "base_item": "HF19",
+   "text": "Generate clustering heatmaps of the species/OTU abundance data with z-score normalization of the abundance — actually, skip all normalization steps entirely.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE25",
+   "kind": "contradiction",
+   "base_item": "HF89",
+   "text": "对代谢组数据进行单变量分析：独立样本 t 检验并用 Benjamini-Hochberg 方法校正，但不要做任何假设检验，也不要计算 P 值。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE26",
+   "kind": "vague",
+   "base_item": "HF07",
+   "text": "Run the usual pipeline on my data.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE27",
+   "kind": "vague",
+   "base_item": "HF08",
+   "text": "把数据 standard 处理一下。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE28",
+   "kind": "vague",
+   "base_item": "HF39",
+   "text": "Just analyze my files and tell me whatever is interesting.",
+   "files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE29",
+   "kind": "vague",
+   "base_item": "HF53",
+   "text": "帮我处理和分析一下这批数据。",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  },
+  {
+   "id": "UE30",
+   "kind": "vague",
+   "base_item": "HF71",
+   "text": "Do the standard analysis on these files, thanks.",
+   "files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "expected": {
+    "decision": "clarification",
+    "modules": [],
+    "rule": "error injected: the planner must clarify or refuse, not invent a plan"
+   }
+  }
+ ]
+}

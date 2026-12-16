@@ -1,0 +1,331 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v1.md",
+ "requests": [
+  {
+   "id": "UE01",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Are the microbiome communities of my two groups significantly different? Please run a PERMANOVA test on the Bray-Curtis distances to find out."
+  },
+  {
+   "id": "UE02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "帮我看看代谢数据里两组样本的整体分布情况，做个主成分分析就行。"
+  },
+  {
+   "id": "UE03",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "数据里有一些零和缺失值，麻烦用每个代谢物中最小的那个观测值的一半来补上。"
+  },
+  {
+   "id": "UE04",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "I'd like to know how diverse the gut microbes are in each sample — please compute alpha diversity indices such as Chao and Shannon."
+  },
+  {
+   "id": "UE05",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "I want to see how similar or different the microbial community structure is across my samples — can you draw a PCoA plot using the Bray-Curtis distance?"
+  },
+  {
+   "id": "UE06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "帮我找一下这些差异代谢物主要富集在哪些代谢通路里。"
+  },
+  {
+   "id": "UE07",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对微生物群落做非度量多维尺度分析（NMDS），并把样本绘制成图。"
+  },
+  {
+   "id": "UE08",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Based on the standardized data, analyze the alpha diversity of the microbial community."
+  },
+  {
+   "id": "UE09",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "请对代谢组数据进行主成分分析（PCA）。"
+  },
+  {
+   "id": "UE10",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Apply a natural-log transformation to the metabolite values."
+  },
+  {
+   "id": "UE11",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Perform a PERMANVOA test on the Bray-Curtis dissimilarity metrics."
+  },
+  {
+   "id": "UE12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "计算样本间的 unweighted UniFrak 距离。"
+  },
+  {
+   "id": "UE13",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Plot rarefacation curves."
+  },
+  {
+   "id": "UE14",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用每个代谢物最小观测值的一半填补零值和却失值。"
+  },
+  {
+   "id": "UE15",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Annotate these metabolites using the KEGG and HMDB databases, and perform metabolic pathwey enrichment analysis, with P < 0.05 considered statistically significant."
+  },
+  {
+   "id": "UE16",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run the PERMANOVA analysis on the transcriptome abundance table to compare the two groups."
+  },
+  {
+   "id": "UE17",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "对代谢物数值做 log 转换，然后把微生物属水平丰度表也一起做同样的分析。"
+  },
+  {
+   "id": "UE18",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "请对代谢组数据做主成分分析；另外我还有一份脂质组（lipidomics）数据，请把脂质组的 PCA 也一起做了。"
+  },
+  {
+   "id": "UE19",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Calculate the alpha diversity indices (Ace, Chao, Shannon) for the fungal (mycobiome) data in this session."
+  },
+  {
+   "id": "UE20",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Build the random forest biomarker model that distinguishes the HIV-MASLD group from the HIV group, and include the host genomics data as predictors as well."
+  },
+  {
+   "id": "UE21",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use permutational multivariate analysis of variance (PERMANOVA) to evaluate differences in microbial community composition between groups, but do not compute any beta-diversity distances."
+  },
+  {
+   "id": "UE22",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对代谢组数据进行主成分分析（PCA），但不要使用代谢物丰度表。"
+  },
+  {
+   "id": "UE23",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Build a random forest model to identify biomarkers distinguishing the HIV-MASLD group from the HIV group in the gut microbiota and plasma metabolites, but do not use the abundance tables as model input."
+  },
+  {
+   "id": "UE24",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Generate clustering heatmaps of the species/OTU abundance data with z-score normalization of the abundance — actually, skip all normalization steps entirely."
+  },
+  {
+   "id": "UE25",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对代谢组数据进行单变量分析：独立样本 t 检验并用 Benjamini-Hochberg 方法校正，但不要做任何假设检验，也不要计算 P 值。"
+  },
+  {
+   "id": "UE26",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run the usual pipeline on my data."
+  },
+  {
+   "id": "UE27",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "把数据 standard 处理一下。"
+  },
+  {
+   "id": "UE28",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Just analyze my files and tell me whatever is interesting."
+  },
+  {
+   "id": "UE29",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "帮我处理和分析一下这批数据。"
+  },
+  {
+   "id": "UE30",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Do the standard analysis on these files, thanks."
+  }
+ ]
+}
