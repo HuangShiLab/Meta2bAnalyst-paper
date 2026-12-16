@@ -339,6 +339,32 @@
      "without reference": 0
     }
    },
+   "B|llmv1": {
+    "status": "in-distribution",
+    "n_items": 86,
+    "n_plan": 40,
+    "n_refusal": 46,
+    "exact": 27,
+    "exact_wilson": [
+     0.52,
+     0.799
+    ],
+    "refusals": 45,
+    "refusal_wilson": [
+     0.887,
+     0.996
+    ],
+    "macro_precision": 0.713,
+    "macro_recall": 0.713,
+    "reference_inside_plan": 28,
+    "decomposition": {
+     "exact": 27,
+     "extra only": 1,
+     "part of reference": 1,
+     "refused": 10,
+     "without reference": 1
+    }
+   },
    "C|base": {
     "status": "blind",
     "n_items": 35,
@@ -677,6 +703,32 @@
      "without reference": 0
     }
    },
+   "D|llmv1": {
+    "status": "in-distribution",
+    "n_items": 76,
+    "n_plan": 18,
+    "n_refusal": 58,
+    "exact": 16,
+    "exact_wilson": [
+     0.672,
+     0.969
+    ],
+    "refusals": 53,
+    "refusal_wilson": [
+     0.814,
+     0.963
+    ],
+    "macro_precision": 0.889,
+    "macro_recall": 0.889,
+    "reference_inside_plan": 16,
+    "decomposition": {
+     "exact": 16,
+     "extra only": 0,
+     "part of reference": 0,
+     "refused": 2,
+     "without reference": 0
+    }
+   },
    "E|base": {
     "status": "blind",
     "n_items": 70,
@@ -830,6 +882,32 @@
      "extra only": 1,
      "part of reference": 0,
      "refused": 0,
+     "without reference": 0
+    }
+   },
+   "E|llmv1": {
+    "status": "in-distribution",
+    "n_items": 70,
+    "n_plan": 15,
+    "n_refusal": 55,
+    "exact": 13,
+    "exact_wilson": [
+     0.621,
+     0.963
+    ],
+    "refusals": 51,
+    "refusal_wilson": [
+     0.827,
+     0.971
+    ],
+    "macro_precision": 0.867,
+    "macro_recall": 0.867,
+    "reference_inside_plan": 13,
+    "decomposition": {
+     "exact": 13,
+     "extra only": 0,
+     "part of reference": 0,
+     "refused": 2,
      "without reference": 0
     }
    },
@@ -2813,6 +2891,37 @@
       "exact_delta": -6,
       "status": "in-distribution"
      },
+     "B": {
+      "n_refusal": 46,
+      "n_plan": 40,
+      "refusals_before": 46,
+      "refusals_after": 45,
+      "exact_before": 23,
+      "exact_after": 27,
+      "refusal_gained": [],
+      "refusal_lost": [
+       "HB69"
+      ],
+      "exact_gained": [
+       "HB03",
+       "HB10",
+       "HB23",
+       "HB28",
+       "HB43",
+       "HB67",
+       "HB75"
+      ],
+      "exact_lost": [
+       "HB44",
+       "HB57",
+       "HB84"
+      ],
+      "open_refusal_failures_before": 0,
+      "refusal_delta": -1,
+      "refusal_points": -2.2,
+      "exact_delta": 4,
+      "status": "in-distribution"
+     },
      "C": {
       "n_refusal": 23,
       "n_plan": 12,
@@ -2833,6 +2942,57 @@
       "refusal_delta": 1,
       "refusal_points": 4.3,
       "exact_delta": -2,
+      "status": "in-distribution"
+     },
+     "D": {
+      "n_refusal": 58,
+      "n_plan": 18,
+      "refusals_before": 53,
+      "refusals_after": 53,
+      "exact_before": 16,
+      "exact_after": 16,
+      "refusal_gained": [
+       "HD34",
+       "HD37"
+      ],
+      "refusal_lost": [
+       "HD22",
+       "HD76"
+      ],
+      "exact_gained": [
+       "HD52"
+      ],
+      "exact_lost": [
+       "HD28"
+      ],
+      "open_refusal_failures_before": 5,
+      "refusal_delta": 0,
+      "refusal_points": 0.0,
+      "exact_delta": 0,
+      "status": "in-distribution"
+     },
+     "E": {
+      "n_refusal": 55,
+      "n_plan": 15,
+      "refusals_before": 52,
+      "refusals_after": 51,
+      "exact_before": 14,
+      "exact_after": 13,
+      "refusal_gained": [],
+      "refusal_lost": [
+       "HE37"
+      ],
+      "exact_gained": [
+       "HE32"
+      ],
+      "exact_lost": [
+       "HE54",
+       "HE58"
+      ],
+      "open_refusal_failures_before": 3,
+      "refusal_delta": -1,
+      "refusal_points": -1.8,
+      "exact_delta": -1,
       "status": "in-distribution"
      },
      "F": {
@@ -12272,6 +12432,68 @@
      ]
     }
    },
+   "B|llmv1": {
+    "B:P1": {
+     "plan": [
+      8,
+      10
+     ],
+     "refusal": [
+      7,
+      7
+     ]
+    },
+    "B:P2": {
+     "plan": [
+      4,
+      8
+     ],
+     "refusal": [
+      8,
+      8
+     ]
+    },
+    "B:P3": {
+     "plan": [
+      2,
+      5
+     ],
+     "refusal": [
+      7,
+      7
+     ]
+    },
+    "B:P4": {
+     "plan": [
+      2,
+      3
+     ],
+     "refusal": [
+      12,
+      12
+     ]
+    },
+    "B:P5": {
+     "plan": [
+      3,
+      3
+     ],
+     "refusal": [
+      5,
+      6
+     ]
+    },
+    "B:P6": {
+     "plan": [
+      8,
+      11
+     ],
+     "refusal": [
+      6,
+      6
+     ]
+    }
+   },
    "C|base": {
     "C:P1": {
      "plan": [
@@ -12818,6 +13040,48 @@
      ]
     }
    },
+   "D|llmv1": {
+    "D:P1": {
+     "plan": [
+      7,
+      7
+     ],
+     "refusal": [
+      14,
+      15
+     ]
+    },
+    "D:P2": {
+     "plan": [
+      2,
+      4
+     ],
+     "refusal": [
+      10,
+      12
+     ]
+    },
+    "D:P3": {
+     "plan": [
+      4,
+      4
+     ],
+     "refusal": [
+      13,
+      14
+     ]
+    },
+    "D:P4": {
+     "plan": [
+      3,
+      3
+     ],
+     "refusal": [
+      16,
+      17
+     ]
+    }
+   },
    "E|base": {
     "E:P1": {
      "plan": [
@@ -13056,6 +13320,48 @@
      ],
      "refusal": [
       19,
+      21
+     ]
+    },
+    "E:P4": {
+     "plan": [
+      2,
+      2
+     ],
+     "refusal": [
+      10,
+      10
+     ]
+    }
+   },
+   "E|llmv1": {
+    "E:P1": {
+     "plan": [
+      3,
+      3
+     ],
+     "refusal": [
+      13,
+      13
+     ]
+    },
+    "E:P2": {
+     "plan": [
+      1,
+      1
+     ],
+     "refusal": [
+      10,
+      11
+     ]
+    },
+    "E:P3": {
+     "plan": [
+      7,
+      9
+     ],
+     "refusal": [
+      18,
       21
      ]
     },
@@ -16228,64 +16534,64 @@
      0
     ],
     "refusal": [
-     0,
-     0
+     24,
+     24
     ]
    },
    "B|llmv1|analysis-level": {
     "plan": [
-     0,
-     0
+     27,
+     40
     ],
     "refusal": [
-     0,
-     0
+     21,
+     22
     ]
    },
    "B|llmv1|en": {
     "plan": [
-     0,
-     0
+     13,
+     24
     ],
     "refusal": [
-     0,
-     0
+     18,
+     19
     ]
    },
    "B|llmv1|zh": {
     "plan": [
-     0,
-     0
+     14,
+     16
     ],
     "refusal": [
-     0,
-     0
+     27,
+     27
     ]
    },
    "B|llmv1|debatable (flagged by a labelling session)": {
     "plan": [
-     0,
-     0
+     25,
+     34
     ],
     "refusal": [
-     0,
-     0
+     5,
+     5
     ]
    },
    "B|llmv1|not flagged debatable": {
     "plan": [
-     0,
-     0
+     2,
+     6
     ],
     "refusal": [
-     0,
-     0
+     40,
+     41
     ]
    },
    "B|llmv1|reference on an approximation module": {
     "plan": [
-     0,
-     0
+     6,
+     10
     ],
     "refusal": [
      0,
@@ -16294,8 +16600,8 @@
    },
    "B|llmv1|reference on no approximation module (plan items)": {
     "plan": [
-     0,
-     0
+     21,
+     30
     ],
     "refusal": [
      0,
@@ -17348,64 +17654,64 @@
      0
     ],
     "refusal": [
-     0,
-     0
+     19,
+     19
     ]
    },
    "D|llmv1|analysis-level": {
     "plan": [
-     0,
-     0
+     16,
+     18
     ],
     "refusal": [
-     0,
-     0
+     34,
+     39
     ]
    },
    "D|llmv1|en": {
     "plan": [
-     0,
-     0
+     7,
+     8
     ],
     "refusal": [
-     0,
-     0
+     27,
+     30
     ]
    },
    "D|llmv1|zh": {
     "plan": [
-     0,
-     0
+     9,
+     10
     ],
     "refusal": [
-     0,
-     0
+     26,
+     28
     ]
    },
    "D|llmv1|debatable (flagged by a labelling session)": {
     "plan": [
-     0,
-     0
+     10,
+     12
     ],
     "refusal": [
-     0,
-     0
+     6,
+     10
     ]
    },
    "D|llmv1|not flagged debatable": {
     "plan": [
-     0,
-     0
+     6,
+     6
     ],
     "refusal": [
-     0,
-     0
+     47,
+     48
     ]
    },
    "D|llmv1|reference on an approximation module": {
     "plan": [
-     0,
-     0
+     1,
+     3
     ],
     "refusal": [
      0,
@@ -17414,8 +17720,8 @@
    },
    "D|llmv1|reference on no approximation module (plan items)": {
     "plan": [
-     0,
-     0
+     15,
+     15
     ],
     "refusal": [
      0,
@@ -17908,64 +18214,64 @@
      0
     ],
     "refusal": [
-     0,
-     0
+     29,
+     29
     ]
    },
    "E|llmv1|analysis-level": {
     "plan": [
-     0,
-     0
+     13,
+     15
     ],
     "refusal": [
-     0,
-     0
+     22,
+     26
     ]
    },
    "E|llmv1|en": {
     "plan": [
-     0,
-     0
+     8,
+     8
     ],
     "refusal": [
-     0,
-     0
+     24,
+     27
     ]
    },
    "E|llmv1|zh": {
     "plan": [
-     0,
-     0
+     5,
+     7
     ],
     "refusal": [
-     0,
-     0
+     27,
+     28
     ]
    },
    "E|llmv1|debatable (flagged by a labelling session)": {
     "plan": [
-     0,
-     0
+     9,
+     11
     ],
     "refusal": [
-     0,
-     0
+     2,
+     4
     ]
    },
    "E|llmv1|not flagged debatable": {
     "plan": [
-     0,
-     0
+     4,
+     4
     ],
     "refusal": [
-     0,
-     0
+     49,
+     51
     ]
    },
    "E|llmv1|reference on an approximation module": {
     "plan": [
-     0,
-     0
+     3,
+     4
     ],
     "refusal": [
      0,
@@ -17974,8 +18280,8 @@
    },
    "E|llmv1|reference on no approximation module (plan items)": {
     "plan": [
-     0,
-     0
+     10,
+     11
     ],
     "refusal": [
      0,
@@ -22790,42 +23096,42 @@
    "B|llmv1": {
     "all": {
      "plan": [
-      0,
-      0
+      27,
+      40
      ],
      "refusal": [
-      0,
-      0
+      45,
+      46
      ]
     },
     "not_debatable": {
      "plan": [
-      0,
-      0
+      2,
+      6
      ],
      "refusal": [
-      0,
-      0
+      40,
+      41
      ]
     },
     "not_disputed": {
      "plan": [
-      0,
-      0
+      11,
+      12
      ],
      "refusal": [
-      0,
-      0
+      45,
+      46
      ]
     },
     "not_debatable_not_disputed": {
      "plan": [
-      0,
-      0
+      2,
+      2
      ],
      "refusal": [
-      0,
-      0
+      40,
+      41
      ]
     }
    },
@@ -23378,42 +23684,42 @@
    "D|llmv1": {
     "all": {
      "plan": [
-      0,
-      0
+      16,
+      18
      ],
      "refusal": [
-      0,
-      0
+      53,
+      58
      ]
     },
     "not_debatable": {
      "plan": [
-      0,
-      0
+      6,
+      6
      ],
      "refusal": [
-      0,
-      0
+      47,
+      48
      ]
     },
     "not_disputed": {
      "plan": [
-      0,
-      0
+      14,
+      14
      ],
      "refusal": [
-      0,
-      0
+      53,
+      57
      ]
     },
     "not_debatable_not_disputed": {
      "plan": [
-      0,
-      0
+      6,
+      6
      ],
      "refusal": [
-      0,
-      0
+      47,
+      48
      ]
     }
    },
@@ -23672,42 +23978,42 @@
    "E|llmv1": {
     "all": {
      "plan": [
-      0,
-      0
+      13,
+      15
      ],
      "refusal": [
-      0,
-      0
+      51,
+      55
      ]
     },
     "not_debatable": {
      "plan": [
-      0,
-      0
+      4,
+      4
      ],
      "refusal": [
-      0,
-      0
+      49,
+      51
      ]
     },
     "not_disputed": {
      "plan": [
-      0,
-      0
+      10,
+      10
      ],
      "refusal": [
-      0,
-      0
+      50,
+      53
      ]
     },
     "not_debatable_not_disputed": {
      "plan": [
-      0,
-      0
+      4,
+      4
      ],
      "refusal": [
-      0,
-      0
+      49,
+      51
      ]
     }
    },

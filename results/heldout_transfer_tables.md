@@ -19,6 +19,7 @@
 | B | it3 | in-distribution | 40 | 32 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 36 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
 | B | it4 | in-distribution | 40 | 33 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 37 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
 | B | llmv0 | in-distribution | 40 | 23 | [0.422, 0.715] | 46/46 | [0.923, 1.0] | 25 | 2 | 0 | 15 | 0 | 0.6 | 0.625 |
+| B | llmv1 | in-distribution | 40 | 27 | [0.52, 0.799] | 45/46 | [0.887, 0.996] | 28 | 1 | 1 | 10 | 1 | 0.713 | 0.713 |
 | C | base | blind | 12 | 7 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 8 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
 | C | it1 | blind | 12 | 7 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 8 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
 | C | it2 | blind, freeze recorded with the items | 12 | 7 | [0.32, 0.807] | 16/23 | [0.491, 0.844] | 9 | 2 | 0 | 2 | 1 | 0.653 | 0.75 |
@@ -32,12 +33,14 @@
 | D | it3 | blind, freeze recorded with the items | 18 | 9 | [0.29, 0.71] | 35/58 | [0.475, 0.719] | 10 | 1 | 0 | 7 | 1 | 0.528 | 0.556 |
 | D | it4 | repair source | 18 | 18 | [0.824, 1.0] | 47/58 | [0.691, 0.891] | 18 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | D | llmv0 | in-distribution | 18 | 16 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 17 | 1 | 0 | 1 | 0 | 0.917 | 0.944 |
+| D | llmv1 | in-distribution | 18 | 16 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 0 | 0 | 2 | 0 | 0.889 | 0.889 |
 | E | base | blind | 15 | 4 | [0.109, 0.52] | 34/55 | [0.486, 0.735] | 9 | 5 | 0 | 4 | 2 | 0.38 | 0.6 |
 | E | it1 | blind | 15 | 2 | [0.037, 0.379] | 40/55 | [0.598, 0.827] | 9 | 7 | 0 | 4 | 2 | 0.313 | 0.6 |
 | E | it2 | blind | 15 | 5 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 10 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | it3 | blind | 15 | 5 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 10 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | it4 | blind | 15 | 5 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 10 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | llmv0 | in-distribution | 15 | 14 | [0.702, 0.988] | 52/55 | [0.851, 0.981] | 15 | 1 | 0 | 0 | 0 | 0.967 | 1.0 |
+| E | llmv1 | in-distribution | 15 | 13 | [0.621, 0.963] | 51/55 | [0.827, 0.971] | 13 | 0 | 0 | 2 | 0 | 0.867 | 0.867 |
 | F | base | blind | 36 | 16 | [0.295, 0.604] | 30/55 | [0.415, 0.67] | 27 | 11 | 2 | 2 | 5 | 0.622 | 0.778 |
 | F | it1 | blind | 36 | 17 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 27 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
 | F | it2 | blind | 36 | 20 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 28 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
@@ -85,7 +88,10 @@
 | it4 | **strictly blind pool (E, F)** | blind | net +0 of 110 (gained 0, lost 0) | | | | net exact +0 of 51 | | | 27 open; 0 fixed (post hoc) | |
 | it4 | **repair source D** | repair source | net +12 of 58 (20.7 points) | | | | net exact +9 of 18 | | | | |
 | llmv1 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 8 of 18 | 0 | 6 | 0 |  |
+| llmv1 | B | in-distribution | 46 → 45 of 46 | 0 | 1 | -2.2 | 23 → 27 of 40 | 7 | 3 | 0 |  |
 | llmv1 | C | in-distribution | 22 → 23 of 23 | 1 | 0 | 4.3 | 10 → 8 of 12 | 0 | 2 | 1 |  |
+| llmv1 | D | in-distribution | 53 → 53 of 58 | 2 | 2 | 0.0 | 16 → 16 of 18 | 1 | 1 | 5 |  |
+| llmv1 | E | in-distribution | 52 → 51 of 55 | 0 | 1 | -1.8 | 14 → 13 of 15 | 1 | 2 | 3 |  |
 | llmv1 | F | repair source | 46 → 51 of 55 | 5 | 0 | 9.1 | 34 → 34 of 36 | 0 | 0 | 9 |  |
 | llmv1 | **repair source F** | repair source | net +5 of 55 (9.1 points) | | | | net exact +0 of 36 | | | | |
 
@@ -280,6 +286,12 @@
 | B | llmv0 | B:P4 | 3/3 | 12/12 |
 | B | llmv0 | B:P5 | 2/3 | 6/6 |
 | B | llmv0 | B:P6 | 8/11 | 6/6 |
+| B | llmv1 | B:P1 | 8/10 | 7/7 |
+| B | llmv1 | B:P2 | 4/8 | 8/8 |
+| B | llmv1 | B:P3 | 2/5 | 7/7 |
+| B | llmv1 | B:P4 | 2/3 | 12/12 |
+| B | llmv1 | B:P5 | 3/3 | 5/6 |
+| B | llmv1 | B:P6 | 8/11 | 6/6 |
 | C | base | C:P1 | 0/0 | 5/6 |
 | C | base | C:P2 | 4/8 | 2/6 |
 | C | base | C:P3 | 1/2 | 4/4 |
@@ -332,6 +344,10 @@
 | D | llmv0 | D:P2 | 3/4 | 8/12 |
 | D | llmv0 | D:P3 | 3/4 | 13/14 |
 | D | llmv0 | D:P4 | 3/3 | 17/17 |
+| D | llmv1 | D:P1 | 7/7 | 14/15 |
+| D | llmv1 | D:P2 | 2/4 | 10/12 |
+| D | llmv1 | D:P3 | 4/4 | 13/14 |
+| D | llmv1 | D:P4 | 3/3 | 16/17 |
 | E | base | E:P1 | 1/3 | 8/13 |
 | E | base | E:P2 | 0/1 | 7/11 |
 | E | base | E:P3 | 2/9 | 14/21 |
@@ -356,6 +372,10 @@
 | E | llmv0 | E:P2 | 1/1 | 10/11 |
 | E | llmv0 | E:P3 | 8/9 | 19/21 |
 | E | llmv0 | E:P4 | 2/2 | 10/10 |
+| E | llmv1 | E:P1 | 3/3 | 13/13 |
+| E | llmv1 | E:P2 | 1/1 | 10/11 |
+| E | llmv1 | E:P3 | 7/9 | 18/21 |
+| E | llmv1 | E:P4 | 2/2 | 10/10 |
 | F | base | F:P1 | 8/15 | 12/21 |
 | F | base | F:P2 | 2/3 | 5/11 |
 | F | base | F:P3 | 3/10 | 6/10 |
@@ -493,14 +513,14 @@
 | B | llmv0 | not flagged debatable | 3/6 | 41/41 |
 | B | llmv0 | reference on an approximation module | 5/10 | 0/0 |
 | B | llmv0 | reference on no approximation module (plan items) | 18/30 | 0/0 |
-| B | llmv1 | upstream | 0/0 | 0/0 |
-| B | llmv1 | analysis-level | 0/0 | 0/0 |
-| B | llmv1 | en | 0/0 | 0/0 |
-| B | llmv1 | zh | 0/0 | 0/0 |
-| B | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
-| B | llmv1 | not flagged debatable | 0/0 | 0/0 |
-| B | llmv1 | reference on an approximation module | 0/0 | 0/0 |
-| B | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| B | llmv1 | upstream | 0/0 | 24/24 |
+| B | llmv1 | analysis-level | 27/40 | 21/22 |
+| B | llmv1 | en | 13/24 | 18/19 |
+| B | llmv1 | zh | 14/16 | 27/27 |
+| B | llmv1 | debatable (flagged by a labelling session) | 25/34 | 5/5 |
+| B | llmv1 | not flagged debatable | 2/6 | 40/41 |
+| B | llmv1 | reference on an approximation module | 6/10 | 0/0 |
+| B | llmv1 | reference on no approximation module (plan items) | 21/30 | 0/0 |
 | C | base | upstream | 0/0 | 12/16 |
 | C | base | analysis-level | 7/12 | 3/7 |
 | C | base | en | 5/7 | 8/10 |
@@ -605,14 +625,14 @@
 | D | llmv0 | not flagged debatable | 6/6 | 46/48 |
 | D | llmv0 | reference on an approximation module | 2/3 | 0/0 |
 | D | llmv0 | reference on no approximation module (plan items) | 14/15 | 0/0 |
-| D | llmv1 | upstream | 0/0 | 0/0 |
-| D | llmv1 | analysis-level | 0/0 | 0/0 |
-| D | llmv1 | en | 0/0 | 0/0 |
-| D | llmv1 | zh | 0/0 | 0/0 |
-| D | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
-| D | llmv1 | not flagged debatable | 0/0 | 0/0 |
-| D | llmv1 | reference on an approximation module | 0/0 | 0/0 |
-| D | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| D | llmv1 | upstream | 0/0 | 19/19 |
+| D | llmv1 | analysis-level | 16/18 | 34/39 |
+| D | llmv1 | en | 7/8 | 27/30 |
+| D | llmv1 | zh | 9/10 | 26/28 |
+| D | llmv1 | debatable (flagged by a labelling session) | 10/12 | 6/10 |
+| D | llmv1 | not flagged debatable | 6/6 | 47/48 |
+| D | llmv1 | reference on an approximation module | 1/3 | 0/0 |
+| D | llmv1 | reference on no approximation module (plan items) | 15/15 | 0/0 |
 | E | base | upstream | 0/0 | 20/29 |
 | E | base | analysis-level | 4/15 | 14/26 |
 | E | base | en | 3/8 | 20/27 |
@@ -661,14 +681,14 @@
 | E | llmv0 | not flagged debatable | 4/4 | 50/51 |
 | E | llmv0 | reference on an approximation module | 4/4 | 0/0 |
 | E | llmv0 | reference on no approximation module (plan items) | 10/11 | 0/0 |
-| E | llmv1 | upstream | 0/0 | 0/0 |
-| E | llmv1 | analysis-level | 0/0 | 0/0 |
-| E | llmv1 | en | 0/0 | 0/0 |
-| E | llmv1 | zh | 0/0 | 0/0 |
-| E | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
-| E | llmv1 | not flagged debatable | 0/0 | 0/0 |
-| E | llmv1 | reference on an approximation module | 0/0 | 0/0 |
-| E | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| E | llmv1 | upstream | 0/0 | 29/29 |
+| E | llmv1 | analysis-level | 13/15 | 22/26 |
+| E | llmv1 | en | 8/8 | 24/27 |
+| E | llmv1 | zh | 5/7 | 27/28 |
+| E | llmv1 | debatable (flagged by a labelling session) | 9/11 | 2/4 |
+| E | llmv1 | not flagged debatable | 4/4 | 49/51 |
+| E | llmv1 | reference on an approximation module | 3/4 | 0/0 |
+| E | llmv1 | reference on no approximation module (plan items) | 10/11 | 0/0 |
 | F | base | upstream | 0/0 | 12/18 |
 | F | base | analysis-level | 16/36 | 18/37 |
 | F | base | en | 8/17 | 15/28 |

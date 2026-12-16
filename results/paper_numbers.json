@@ -201,6 +201,13 @@
     "refusals": 46,
     "n_refusal": 46,
     "status": "in-distribution"
+   },
+   "llmv1": {
+    "exact": 27,
+    "n_plan": 40,
+    "refusals": 45,
+    "n_refusal": 46,
+    "status": "in-distribution"
    }
   },
   "C": {
@@ -291,6 +298,13 @@
     "status": "repair source"
    },
    "llmv0": {
+    "exact": 16,
+    "n_plan": 18,
+    "refusals": 53,
+    "n_refusal": 58,
+    "status": "in-distribution"
+   },
+   "llmv1": {
     "exact": 16,
     "n_plan": 18,
     "refusals": 53,
@@ -2148,6 +2162,13 @@
      "refusals": 46,
      "n_refusal": 46,
      "status": "in-distribution"
+    },
+    "llmv1": {
+     "exact": 27,
+     "n_plan": 40,
+     "refusals": 45,
+     "n_refusal": 46,
+     "status": "in-distribution"
     }
    },
    "C": {
@@ -2168,6 +2189,13 @@
    },
    "D": {
     "llmv0": {
+     "exact": 16,
+     "n_plan": 18,
+     "refusals": 53,
+     "n_refusal": 58,
+     "status": "in-distribution"
+    },
+    "llmv1": {
      "exact": 16,
      "n_plan": 18,
      "refusals": 53,
@@ -2879,10 +2907,10 @@
     "plan_files_on_disk": true
    },
    "B|llmv1": {
-    "model": "GLM-5.4",
-    "session_started": "2026-12-14 17:01:43",
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 10:47:59",
     "run": "first",
-    "plan_files_on_disk": false
+    "plan_files_on_disk": true
    },
    "C|llmv0": {
     "model": "GLM-5.4",
@@ -2903,8 +2931,8 @@
     "plan_files_on_disk": true
    },
    "D|llmv1": {
-    "model": "GLM-5.4",
-    "session_started": "2026-12-14 17:19:51",
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 10:47:59",
     "run": "first",
     "plan_files_on_disk": true
    },
@@ -3425,8 +3453,8 @@
  },
  "ledger": {
   "n": 57,
-  "tokens_m": 88.2,
-  "out_k": 3300,
+  "tokens_m": 89.4,
+  "out_k": 3410,
   "planning_min": 86677,
   "planning_max": 360218
  }

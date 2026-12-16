@@ -1,16 +1,18 @@
 # Blinding timeline, derived from the commit histories
 
-Written by `scripts/heldout_timeline.py` from the git logs of the paper repository and the software repository (local time, UTC+8). A version is *frozen* at the earliest time its exact `planner.py` content is evidenced: the first software commit holding that file content, or the first paper-repository commit whose message records its hash, whichever is earlier.
+Written by `scripts/heldout_timeline.py` from the git logs of the paper repository and the software repository (local time, UTC+8). A rule-planner version is *frozen* at the earliest time its exact `planner.py` content is evidenced: the first software commit holding that file content, or the first paper-repository commit whose message records its hash, whichever is earlier. A language-model prompt version is frozen at the first commit that holds the prompt file.
 
 ## Planner versions
 
-| version | planner.py sha256 (prefix) | content first in the software repository | hash first recorded in the paper repository | frozen at | software commit | registry = shipped |
-|---|---|---|---|---|---|---|
-| base | 30454f79 | 2026-12-04 10:22:44 (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | **2026-12-04 10:22:44** | 5d5039b 2026-12-14 09:17:33 | yes |
-| it1 | dabd9295 | 2026-12-14 10:45:14 (e94dc99) | 2026-12-14 10:02:02 (7903c73) | **2026-12-14 10:02:02** | e94dc99 2026-12-14 10:45:14 | yes |
-| it2 | 879badb7 | 2026-12-14 10:56:16 (313875b) | 2026-12-14 10:46:36 (20771a9) | **2026-12-14 10:46:36** | 313875b 2026-12-14 10:56:16 | yes |
-| it3 | dc776d57 | 2026-12-14 11:18:54 (4cc130d) | 2026-12-14 11:12:06 (ff15395) | **2026-12-14 11:12:06** | 4cc130d 2026-12-14 11:18:54 | yes |
-| it4 | 60646d33 | 2026-12-14 12:13:42 (d9a2199) | 2026-12-14 11:39:38 (a1e7dac) | **2026-12-14 11:39:38** | d9a2199 2026-12-14 12:13:42 | yes |
+| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | minutes from freeze to software commit | registry = shipped |
+|---|---|---|---|---|---|---|---|---|---|
+| base | rule planner | 30454f79 | **2026-12-04 10:22:44** | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
+| it1 | rule planner | dabd9295 | **2026-12-14 10:02:02** | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
+| it2 | rule planner | 879badb7 | **2026-12-14 10:46:36** | paper (hash in a commit message) (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:56:16 (313875b) | 313875b 2026-12-14 10:56:16 | 0.2 | yes |
+| it3 | rule planner | dc776d57 | **2026-12-14 11:12:06** | paper (hash in a commit message) (ff15395) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:18:54 (4cc130d) | 4cc130d 2026-12-14 11:18:54 | 0.1 | yes |
+| it4 | rule planner | 60646d33 | **2026-12-14 11:39:38** | paper (hash in a commit message) (a1e7dac) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 12:13:42 (d9a2199) | d9a2199 2026-12-14 12:13:42 | 0.6 | yes |
+| llmv0 | language-model prompt | a15c1706 | **2026-12-14 13:12:39** | paper repository (14d8b8e) | – | – | – | – | – |
+| llmv1 | language-model prompt | 2b29fe22 | **2026-12-14 16:59:53** | paper repository (3b6994f) | – | – | – | – | – |
 
 ## Request sets
 
@@ -23,41 +25,75 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 | E | – | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 12:04:10 (1232e25) |
 | F | 2026-12-14 13:51:37 (491d65a) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 15:13:07 (9c46235) |
 
-## Check of every cell's status against these times
+## Status of every set x version cell, derived by the rule in the script's docstring
 
-A *blind* cell requires the version to be frozen no later than the commit of the set's items and no later than the first commit of a run of that version on the set. The two qualified statuses require the second condition only.
+| set | version | file tag | status | partly exposed | version frozen | evidenced in | items committed | this version's run first committed | check |
+|---|---|---|---|---|---|---|---|---|---|
+| A | base | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-13 23:52:32 | 2026-12-13 23:52:32 | passes |
+| A | it1 | postfix | repair source | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | passes |
+| A | it2 | post2 | in-distribution | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | passes |
+| A | it3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
+| A | it4 | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
+| A | llmv0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-13 23:52:32 | 2026-12-14 13:42:05 | passes |
+| A | llmv1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-13 23:52:32 | None | passes |
+| B | base | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
+| B | it1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
+| B | it2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
+| B | it3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
+| B | it4 | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
+| B | llmv0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 09:52:02 | 2026-12-14 13:52:44 | passes |
+| B | llmv1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 09:52:02 | None | passes |
+| C | base | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | it1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | it2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | it3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
+| C | it4 | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
+| C | llmv0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 10:46:36 | 2026-12-14 13:42:05 | passes |
+| C | llmv1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 10:46:36 | None | passes |
+| D | base | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | it1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | it2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | it3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | it4 | post4 | repair source | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
+| D | llmv0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:12:06 | 2026-12-14 13:42:05 | passes |
+| D | llmv1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:12:06 | None | passes |
+| E | base | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | it1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | it2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | it3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | it4 | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | llmv0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:52:30 | 2026-12-14 13:42:05 | passes |
+| E | llmv1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:52:30 | None | passes |
+| F | base | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | it1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | it2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | it3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | it4 | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | llmv0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-14 14:59:18 | 2026-12-14 15:16:58 | passes |
+| F | llmv1 | llmv1 | repair source | no | 2026-12-14 16:59:53 | paper | 2026-12-14 14:59:18 | None | FAILS |
 
-| set | version | file tag | status | version frozen | items committed | this version's run first committed | check |
-|---|---|---|---|---|---|---|---|
-| A | base | prefix | blind | 2026-12-04 10:22:44 | 2026-12-13 23:52:32 | 2026-12-13 23:52:32 | passes |
-| A | it1 | postfix | repair source | 2026-12-14 10:02:02 | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | not applicable |
-| A | it2 | post2 | in-distribution | 2026-12-14 10:46:36 | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | not applicable |
-| A | it3 | post3 | in-distribution | 2026-12-14 11:12:06 | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | not applicable |
-| A | it4 | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | not applicable |
-| B | base | prefix | blind | 2026-12-04 10:22:44 | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
-| B | it1 | postfix | blind, freeze recorded with the run | 2026-12-14 10:02:02 | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
-| B | it2 | post2 | repair source | 2026-12-14 10:46:36 | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | not applicable |
-| B | it3 | post3 | in-distribution | 2026-12-14 11:12:06 | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | not applicable |
-| B | it4 | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | not applicable |
-| C | base | base | blind | 2026-12-04 10:22:44 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | it1 | prefix | blind | 2026-12-14 10:02:02 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | it2 | postfix | blind, partly exposed | 2026-12-14 10:46:36 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | it3 | post3 | repair source | 2026-12-14 11:12:06 | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | not applicable |
-| C | it4 | post4 | in-distribution | 2026-12-14 11:39:38 | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | not applicable |
-| D | base | base | blind | 2026-12-04 10:22:44 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | it1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | it2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | it3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | it4 | post4 | repair source | 2026-12-14 11:39:38 | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | not applicable |
-| E | base | base | blind | 2026-12-04 10:22:44 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | it1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | it2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | it3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | it4 | it4 | blind | 2026-12-14 11:39:38 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| F | base | base | blind | 2026-12-04 10:22:44 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | it1 | it1 | blind | 2026-12-14 10:02:02 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | it2 | it2 | blind | 2026-12-14 10:46:36 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | it3 | it3 | blind | 2026-12-14 11:12:06 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | it4 | it4 | blind | 2026-12-14 11:39:38 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+41 of 42 cells pass; the module registry is identical in all five rule-planner versions: yes.
 
-20 of 20 cells with a blinding status pass; the module registry is identical in all five versions: yes.
+## GitHub push record (independent of the committer's clock)
+
+Fetched 2026-12-14T09:20:51Z; 8 push events. For each commit below, the earliest push whose head contains it.
+
+| what | commit | earliest GitHub push containing it (UTC) |
+|---|---|---|
+| set A items | 0bb14be | None |
+| set B items | 9b620e7 | None |
+| set C items | 20771a9 | None |
+| set D items | ff15395 | None |
+| set E items | ad5e5b3 | None |
+| set F items | c8d5f0d | None |
+| set C pre-registration | 20771a9 | None |
+| set D pre-registration | 98a7dbf | None |
+| set E pre-registration | ad5e5b3 | None |
+| set F pre-registration | c8d5f0d | None |
+| base frozen | 73d5fd4 | None |
+| it1 frozen | 7903c73 | None |
+| it2 frozen | 20771a9 | None |
+| it3 frozen | ff15395 | None |
+| it4 frozen | a1e7dac | None |
+| llmv0 frozen | 14d8b8e | None |
+| llmv1 frozen | 3b6994f | None |
