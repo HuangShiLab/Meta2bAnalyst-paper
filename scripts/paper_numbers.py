@@ -35,6 +35,17 @@ def frac(k: int, n: int) -> float:
     return round(100 * k / n, 1) if n else 0.0
 
 
+def wilson_ci(k: int, n: int, z: float = 1.959964) -> list:
+    """The same Wilson interval the transfer analysis computes (scripts/heldout_transfer_analysis.py)."""
+    if n == 0:
+        return [None, None]
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / denom
+    return [round(100 * max(0.0, centre - half)), round(100 * min(1.0, centre + half))]
+
+
 def main() -> None:
     t = load(PB / "transfer_analysis.json")
     tl = load(PB / "blinding_timeline.json")
@@ -164,6 +175,24 @@ def main() -> None:
             pre["first"][name].update(reading=e.get("preregistered", ""), exact_lost=len(e["exact_lost"]))
     N["prereg"] = pre
 
+    # ── the pooled E+F estimate registered in reading 1 of the set-F pre-registration ──
+    efreg = t.get("preregistered", {}).get("first", {}).get("E+F|base>it4")
+    if efreg:
+        est = efreg["estimate_after"]
+        N["ef_reg"] = {"fixed_in": efreg["fixed_in"], "n_papers": efreg["n_papers"],
+                       "reading": efreg["reading"],
+                       "exact": est["plan"]["k"], "n_plan": est["plan"]["n"],
+                       "exact_wilson": [round(100 * x) for x in est["plan"]["wilson"]],
+                       "exact_ci": [round(100 * x) for x in est["plan"]["percentile_bootstrap95_over_papers"]],
+                       "refusals": est["refusal"]["k"], "n_refusal": est["refusal"]["n"],
+                       "refusal_wilson": [round(100 * x) for x in est["refusal"]["wilson"]],
+                       "refusal_ci": [round(100 * x) for x in est["refusal"]["percentile_bootstrap95_over_papers"]]}
+        efv2 = t.get("preregistered", {}).get("v2", {}).get("E+F|base>it4")
+        if efv2:
+            e2 = efv2["estimate_after"]
+            N["ef_reg"]["v2"] = {"exact": e2["plan"]["k"], "n_plan": e2["plan"]["n"],
+                                 "refusals": e2["refusal"]["k"], "n_refusal": e2["refusal"]["n"]}
+
     # ── paired paper-level analysis ──────────────────────────────────────
     def paired(name, a, b, labels="first"):
         r = t["paired"].get(f"{labels}|{name}|{a}>{b}")
@@ -185,6 +214,7 @@ def main() -> None:
     P["noapprox_base_it4"] = paired("blind to every rule-planner version, without requests whose reference rests on an approximation module", "base", "it4")
     for s in every:
         P[f"{s}_only_base_it4"] = paired(f"{s} only", "base", "it4")
+    P["EF_only_base_it4"] = paired("E and F only", "base", "it4")
     for a, b in (("base", "it4"), ("it4", "llmv0"), ("base", "llmv0"), ("llmv0", "llmv1"), ("it4", "llmv1"), ("base", "llmv1")):
         P[f"lm_{a}_{b}"] = paired(nm, a, b)
         P[f"lm_{a}_{b}_unflagged"] = paired(nm + ", without the debatable requests", a, b)
@@ -242,6 +272,9 @@ def main() -> None:
                       "every_refusal_flagged": sum(deb[s]["refusal_flagged"] for s in every if s in deb), "every_refusal_total": sum(deb[s]["refusal_total"] for s in every if s in deb),
                       "per_set": {s: [x["flagged"], x["items"]] for s, x in deb.items()}}
     N["debatable"]["pct"] = frac(N["debatable"]["n"], N["debatable"]["items"])
+    nd_e = t.get("variants", {}).get("first", {}).get("E|llmv0", {}).get("not_debatable", {}).get("plan")
+    if nd_e:
+        N["debatable"]["E_llmv0_not_flagged"] = {"exact": nd_e[0], "n": nd_e[1]}
 
     # ── approximation modules ────────────────────────────────────────────
     ap = t.get("approximation", {})
@@ -296,9 +329,21 @@ def main() -> None:
             lm_v0["exact"] += c["exact"]; lm_v0["n_plan"] += c["n_plan"]
             lm_v0["refusals"] += c["refusals"]; lm_v0["n_refusal"] += c["n_refusal"]
     N["lm_v0_all"] = lm_v0
+    # the era composition of the eight-set totals: which sets' first llmv0 runs fall in which model era
+    era = {}
+    for s, row in N["lm"]["per_set"].items():
+        m = (rm["runs"].get(f"{s}|llmv0") or {}).get("model")
+        if m and row.get("llmv0"):
+            era.setdefault(m, []).append(s)
+    for m, ss in era.items():
+        tag54 = m.split("-")[1].replace(".", "")      # GLM-5.4 -> 54 (dots would break placeholder paths)
+        lm_v0[f"exact_{tag54}"] = sum(N["lm"]["per_set"][s]["llmv0"]["exact"] for s in ss)
+        lm_v0[f"refusals_{tag54}"] = sum(N["lm"]["per_set"][s]["llmv0"]["refusals"] for s in ss)
+        lm_v0[f"sets_{tag54}"] = ss
     N["repair_pcts"] = [x["pct_gross"] for x in rep]      # strictly blind pools (the primary reading)
     N["repair_points"] = [round(x["src_ref_points"]) for x in rep]
     N["repair_strict"] = [x["pct_gross"] for x in rep]      # same pools, named for the sentence that calls them strict
+    N["repair_strict_wilson"] = [f"{lo}–{hi}" for lo, hi in (wilson_ci(x["fixed_gross"], x["open"]) for x in rep)]
     N["repair_strict_signed"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
     N["repair_wide"] = [x["wide_pct"] for x in rep]         # with the two qualified cells added
     N["repair_wide_fixed"] = [f"{x['wide_fixed']} of {x['wide_open']}" for x in rep]
@@ -308,6 +353,13 @@ def main() -> None:
     N["si_last"] = len(si)
     N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},
                        "eras": json.loads((ROOT / "results" / "session_ledger.json").read_text()).get("model_eras") if (ROOT / "results" / "session_ledger.json").exists() else None}
+    led_sessions = json.loads((ROOT / "results" / "session_ledger.json").read_text())["sessions"] if (ROOT / "results" / "session_ledger.json").exists() else []
+    set_run = re.compile(r"LM (?:planner|v0|v1) (?:regression )?run (?:dev set |(?:on )?set) [A-H]( \(repeat \d\))?")
+    desc = lambda x: x.get("description") or ""
+    scored = [x["tokens_total"] for x in led_sessions if (m := set_run.search(desc(x))) and not m.group(1) and "regression" not in desc(x) and x.get("tokens_total")]
+    other = [x["tokens_total"] for x in led_sessions if set_run.search(desc(x)) and (m := set_run.search(desc(x))) and (m.group(1) or "regression" in desc(x)) and x.get("tokens_total")]
+    N["sessions"] = {"scored_first_run_tokens": [min(scored), max(scored)] if scored else None,
+                     "repeat_and_regression_tokens_max": max(other) if other else None}
 
     # ── timeline ─────────────────────────────────────────────────────────
     hm = lambda x: x[11:16] if x else None
@@ -320,6 +372,10 @@ def main() -> None:
                      "sets": {s: {k: hm(x["time"]) for k, x in r.items()} for s, r in tl["sets"].items()},
                      "first_run": {s: hm(x["time"]) for s, x in tl["first_run_of_any_version"].items()},
                      "gaps_min": gaps, "gap_min": min(gaps), "gap_max": max(gaps),
+                     "hash_commit_gap_min": {v: round((datetime.datetime.fromisoformat(tl["versions"][v]["software_commit_time"])
+                                                       - datetime.datetime.fromisoformat(tl["versions"][v]["hash_first_recorded_in_paper"]["time"])).total_seconds() / 60, 1)
+                                              for v in RULE[1:] if v in tl["versions"] and tl["versions"][v].get("hash_first_recorded_in_paper") and tl["versions"][v].get("software_commit_time")},
+                     "rerun_scope": {"sets": ["B", "C", "D", "E", "F"], "versions": len(RULE), "cells": 25, "unaffected": 19, "rerun": 6},
                      "cells_pass": sum(1 for c in cells_tl if c["check_passes"]), "cells": len(cells_tl), "author_read": {}}
     for s, f, pat in (("E", "heldout_e_preregistration.md", r"first read by the planner author\s+at (\d\d:\d\d)"), ("F", "heldout_f_preregistration.md", r"read the item texts[^.]*?(\d\d:\d\d)")):
         m = re.search(pat, (PB / f).read_text().replace("\n", " "))
@@ -395,6 +451,10 @@ def main() -> None:
                    "misses": sum(1 for x in wc if x["verdict"] == "miss"),
                    "miss_pairs": dict(Counter(f"{x['source']}:{x['column']} to {x['target']}" for x in wc if x["verdict"] == "miss"))}
     N["null"] = load(RES / "null_calibration.json")
+    for mod, pk, vk in (("differential_prevalence", "per_run_any_significant", "per_run_any_pct"),
+                        ("metabolite_class_enrichment", "typeI_alpha0.05", "typeI_at005_pct")):
+        if N["null"] and mod in N["null"] and pk in N["null"][mod]:
+            N["null"][mod][vk] = round(100 * N["null"][mod][pk], 1)
     ts, ac, e2 = load(RES / "test_suite_summary.json"), load(RES / "sample_data_acceptance.json"), load(RES / "e2e_summary.json")
     N["tests"] = {"passed": ts["passed"], "failed": ts["failed"], "skipped": ts["skipped"], "total": ts["total"], "planner": ts["planner_tests"]["tests_in_files_test_planner_py"]}
     N["acceptance"] = {"passed": ac["n_passed"], "n": ac["n_datasets"]}

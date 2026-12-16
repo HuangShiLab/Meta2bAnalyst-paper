@@ -51,7 +51,8 @@ SOURCE = {"it1": "A", "it2": "B", "it3": "C", "it4": "D", "llmv1": "F"}
 #: one before it (per-set, not pooled)
 PREREGISTERED = {("C", "it2"): (12,), ("D", "it3"): (18,), ("E", "it4"): (15,)}
 #: pooled readings fixed before the run: (sets, earlier, later, source of the rule)
-POOLED_PREREGISTERED = [(("F",), "base", "it4", "heldout_f_preregistration.md, reading 1"),
+POOLED_PREREGISTERED = [(("E", "F"), "base", "it4", "heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict)"),
+                        (("F",), "base", "it4", "heldout_f_preregistration.md, reading 1"),
                         (("G",), "base", "it4", "heldout_gh_preregistration.md, reading 1"),
                         (("H",), "base", "it4", "heldout_gh_preregistration.md, reading 1"),
                         (("G", "H"), "base", "it4", "heldout_gh_preregistration.md, reading 1"),
@@ -233,9 +234,41 @@ def main() -> None:
             per_set = {s: compare([i for i in lab[s] if i in rows[(s, a)] and i in rows[(s, b)]], lab[s], rows[(s, a)], rows[(s, b)]) for s in sel}
             per_set_exact_lost_ok = all(len(x["exact_lost"]) <= 1 for x in per_set.values())
             d["per_set"] = {s: {k: (len(v) if isinstance(v, list) else v) for k, v in x.items()} for s, x in per_set.items()}
-            d["reading"] = reading(d, tol=1 if len(sel) == 1 else 2) if per_set_exact_lost_ok else "failure to transfer"
-            d["rule"] = ("transferred without loss only if the later version loses at most one routed request (two when pooled over two sets, "
-                         "and at most one in each set) and the number of correct refusals rises")
+            if where.endswith("(an estimate with pre-specified intervals, not a verdict)"):
+                # reading 1 of the set-F pre-registration fixed a pooled estimate over E and F with
+                # Wilson intervals and a percentile interval from 4,000 resamples of the eight papers
+                d["reading"] = "registered estimate; no transfer verdict was registered for this pool"
+                d["rule"] = ("requests planned exactly and correctly refused by the shipped planner, pooled over sets E and F by items, "
+                             "with Wilson intervals and a percentile interval from 4,000 bootstrap resamples of the eight papers")
+                papers = {}
+                for s in sel:
+                    for i in lab[s]:
+                        if i in rows[(s, b)]:
+                            q = papers.setdefault(f"{s}:{paper_of[s][i]}", {"plan": [0, 0], "refusal": [0, 0]})
+                            kind = "refusal" if lab[s][i][0] == "refusal" else "plan"
+                            q[kind][1] += 1
+                            q[kind][0] += rows[(s, b)][i]["ok"]
+                d["n_papers"] = len(papers)
+                rngp = random.Random(SEED)
+                keys_p = list(papers)
+                d["estimate_after"] = {}
+                for kind in ("plan", "refusal"):
+                    k_ = sum(papers[q][kind][0] for q in keys_p)
+                    n_ = sum(papers[q][kind][1] for q in keys_p)
+                    boots = []
+                    for _ in range(N_BOOT):
+                        pick = [rngp.choice(keys_p) for _ in keys_p]
+                        kk = sum(papers[q][kind][0] for q in pick)
+                        nn = sum(papers[q][kind][1] for q in pick)
+                        if nn:
+                            boots.append(kk / nn)
+                    boots.sort()
+                    d["estimate_after"][kind] = {"k": k_, "n": n_, "wilson": wilson(k_, n_),
+                                                 "percentile_bootstrap95_over_papers": [round(boots[int(0.025 * len(boots))], 3), round(boots[int(0.975 * len(boots)) - 1], 3)] if boots else None}
+            else:
+                d["reading"] = reading(d, tol=1 if len(sel) == 1 else 2) if per_set_exact_lost_ok else "failure to transfer"
+                d["rule"] = ("transferred without loss only if the later version loses at most one routed request (two when pooled over two sets, "
+                             "and at most one in each set) and the number of correct refusals rises")
             d["fixed_in"] = where
             prereg[f"{'+'.join(sel)}|{a}>{b}"] = d
         out["preregistered"][labels] = prereg
@@ -360,6 +393,8 @@ def main() -> None:
         for s in ("E", "F", "G", "H"):
             if s in SETS and strict(s, "base") and strict(s, "it4"):
                 paired("base", "it4", [s], f"{s} only")
+        if "E" in SETS and "F" in SETS and all(strict(s, v) for s in ("E", "F") for v in ("base", "it4")):
+            paired("base", "it4", ["E", "F"], "E and F only")   # the pool of the F pre-registration's registered reading 1
         # 4b. every cell under label variants (all requests; without the debatable; without the disputed)
         var = {}
         for (s, v), r in rows.items():

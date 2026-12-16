@@ -124,6 +124,7 @@
 
 | sets | comparison | refusals before → after | exact before → after | reading | fixed in |
 |---|---|---|---|---|---|
+| E+F | base against it4 | 64 → 83 of 110 | 20 → 28 of 51 | **registered estimate; no transfer verdict was registered for this pool** | heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict) |
 | F | base against it4 | 30 → 37 of 55 | 16 → 23 of 36 | **transferred without loss** | heldout_f_preregistration.md, reading 1 |
 | G | base against it4 | 16 → 24 of 27 | 11 → 13 of 15 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
 | H | base against it4 | 37 → 42 of 50 | 9 → 11 of 17 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
@@ -288,6 +289,8 @@
 | G only | base → it4 | refusal | 16/27 | 24/27 | +29.6 | [+16.7, +55.6] | 0.0 | 4 / 0 / 0 | 8 / 0 |
 | H only | base → it4 | plan | 9/17 | 11/17 | +11.8 | [-20.0, +33.3] | 0.2715 | 2 / 1 / 1 | 3 / 1 |
 | H only | base → it4 | refusal | 37/50 | 42/50 | +10.0 | [+0.0, +23.1] | 0.0658 | 2 / 0 / 2 | 5 / 0 |
+| E and F only | base → it4 | plan | 20/51 | 28/51 | +15.7 | [+2.9, +28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
+| E and F only | base → it4 | refusal | 64/110 | 83/110 | +17.3 | [+10.9, +25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
 
 ### Per paper
 
@@ -1130,6 +1133,7 @@
 
 | sets | comparison | refusals before → after | exact before → after | reading | fixed in |
 |---|---|---|---|---|---|
+| E+F | base against it4 | 63 → 82 of 108 | 18 → 26 of 47 | **registered estimate; no transfer verdict was registered for this pool** | heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict) |
 | F | base against it4 | 29 → 36 of 51 | 17 → 23 of 36 | **transferred without loss** | heldout_f_preregistration.md, reading 1 |
 | G | base against it4 | 16 → 23 of 29 | 9 → 10 of 13 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
 | H | base against it4 | 37 → 43 of 52 | 10 → 11 of 14 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
@@ -1294,6 +1298,8 @@
 | G only | base → it4 | refusal | 16/29 | 23/29 | +24.1 | [+15.4, +40.0] | 0.0 | 4 / 0 / 0 | 7 / 0 |
 | H only | base → it4 | plan | 10/14 | 11/14 | +7.1 | [-20.0, +23.1] | 0.387 | 2 / 1 / 1 | 2 / 1 |
 | H only | base → it4 | refusal | 37/52 | 43/52 | +11.5 | [+3.3, +23.3] | 0.005 | 3 / 0 / 1 | 6 / 0 |
+| E and F only | base → it4 | plan | 18/47 | 26/47 | +17.0 | [+7.5, +28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
+| E and F only | base → it4 | refusal | 63/108 | 82/108 | +17.6 | [+11.2, +25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
 
 ### Per paper
 

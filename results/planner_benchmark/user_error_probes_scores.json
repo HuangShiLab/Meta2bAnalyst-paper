@@ -178,5 +178,25 @@
   "exp": "clarification",
   "rule": "wrong-plan",
   "lm": "clarified"
+ },
+ "run_models": {
+  "derived": "from results/session_ledger.json (scripts/session_ledger.py assigns the model by era)",
+  "probe_build_session": {
+   "agent": "agent_63d87567-12fd-4ede-8f43-c0969fd9f25f",
+   "model": "GLM-5.3",
+   "started": "2026-12-17 00:30:10",
+   "description": "Build user-error probe set"
+  },
+  "llm_planner_run": {
+   "agent": "agent_cd43b4bb-a47b-425d-8d7e-2795cf63bd67",
+   "model": "GLM-5.3",
+   "started": "2026-12-17 00:36:20",
+   "description": "LM v1 run user-error probes",
+   "prompt": "v1"
+  },
+  "rule_planner_run": {
+   "mode": "deterministic, in container m2b-c4 (software commit d9a2199, iteration 4)",
+   "model": null
+  }
  }
 }

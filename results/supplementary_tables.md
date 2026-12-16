@@ -691,7 +691,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T16:54:03Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T17:20:23Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -843,6 +843,7 @@ Rule: a repair transferred without loss when it loses at most one routed request
 
 | Labels | Sets | Comparison | Refusals correct | Exact | Exact lost | Reading | Fixed in |
 |------|------|------|------|------|------|--------|-------------|
+| first | E+F | base against it4 | 64 → 83 of 110 | 20 → 28 of 51 | 1 | registered estimate; no transfer verdict was registered for this pool | heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict) |
 | first | F | base against it4 | 30 → 37 of 55 | 16 → 23 of 36 | 0 | transferred without loss | heldout_f_preregistration.md, reading 1 |
 | first | G | base against it4 | 16 → 24 of 27 | 11 → 13 of 15 | 0 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
 | first | H | base against it4 | 37 → 42 of 50 | 9 → 11 of 17 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
@@ -850,6 +851,7 @@ Rule: a repair transferred without loss when it loses at most one routed request
 | first | G | llmv0 against llmv1 | 25 → 27 of 27 | 13 → 13 of 15 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 2 |
 | first | H | llmv0 against llmv1 | 48 → 48 of 50 | 16 → 16 of 17 | 0 | failure to transfer | heldout_gh_preregistration.md, reading 2 |
 | first | G+H | llmv0 against llmv1 | 73 → 75 of 77 | 29 → 29 of 32 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 2 |
+| v2 | E+F | base against it4 | 63 → 82 of 108 | 18 → 26 of 47 | 1 | registered estimate; no transfer verdict was registered for this pool | heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict) |
 | v2 | F | base against it4 | 29 → 36 of 51 | 17 → 23 of 36 | 1 | transferred without loss | heldout_f_preregistration.md, reading 1 |
 | v2 | G | base against it4 | 16 → 23 of 29 | 9 → 10 of 13 | 0 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
 | v2 | H | base against it4 | 37 → 43 of 52 | 10 → 11 of 14 | 1 | transferred without loss | heldout_gh_preregistration.md, reading 1 |
@@ -1127,6 +1129,8 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | G only | base → it4 | G | 4 | refusal | 16/27 | 24/27 | +29.6 | [16.7, 55.6] | 0.0 | 4 / 0 / 0 | 8 / 0 |
 | H only | base → it4 | H | 4 | plan | 9/17 | 11/17 | +11.8 | [-20.0, 33.3] | 0.2715 | 2 / 1 / 1 | 3 / 1 |
 | H only | base → it4 | H | 4 | refusal | 37/50 | 42/50 | +10.0 | [0.0, 23.1] | 0.0658 | 2 / 0 / 2 | 5 / 0 |
+| E and F only | base → it4 | E, F | 8 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
+| E and F only | base → it4 | E, F | 8 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
 
 ## Table S18. Per-paper view under the first labels
 
@@ -3299,6 +3303,11 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-16 11:59:52 | 12:19:26 | 19.6 | 4,588,460 (4,419,968) / 80,533 | 49 | review | 237 |
 | 12-16 11:59:52 | 12:13:57 | 14.1 | 2,428,642 (2,262,912) / 55,776 | 23 | review | 229 |
 | 12-16 11:59:52 | 12:17:04 | 17.2 | 8,079,286 (7,896,256) / 68,299 | 92 | review | 210 |
+| 12-17 00:30:10 | 00:36:10 | 6.0 | 1,002,468 (892,160) / 22,014 | 28 | other | 622 |
+| 12-17 00:36:20 | 00:38:06 | 1.8 | 127,725 (107,328) / 7,729 | 6 | other | 379 |
+| 12-17 00:41:03 | 00:50:36 | 9.5 | 977,641 (828,416) / 39,954 | 16 | review | 193 |
+| 12-17 00:41:04 | running | 0.0 | 0 (0) / 0 | None | review | 185 |
+| 12-17 00:41:04 | 00:50:31 | 9.4 | 3,739,564 (3,560,832) / 56,516 | 52 | review | 184 |
 
 ## Table S48. Platform comparison (architectural)
 

@@ -1381,6 +1381,16 @@
  ],
  "prereg": {
   "first": {
+   "EF_base_it4": {
+    "refusals_before": 64,
+    "refusals_after": 83,
+    "n_refusal": 110,
+    "exact_before": 20,
+    "exact_after": 28,
+    "n_plan": 51,
+    "reading": "registered estimate; no transfer verdict was registered for this pool",
+    "exact_lost": 1
+   },
    "F_base_it4": {
     "refusals_before": 30,
     "refusals_after": 37,
@@ -1486,6 +1496,16 @@
    }
   },
   "v2": {
+   "EF_base_it4": {
+    "refusals_before": 63,
+    "refusals_after": 82,
+    "n_refusal": 108,
+    "exact_before": 18,
+    "exact_after": 26,
+    "n_plan": 47,
+    "reading": "registered estimate; no transfer verdict was registered for this pool",
+    "exact_lost": 1
+   },
    "F_base_it4": {
     "refusals_before": 29,
     "refusals_after": 36,
@@ -1556,6 +1576,37 @@
     "reading": "failure to transfer",
     "exact_lost": 3
    }
+  }
+ },
+ "ef_reg": {
+  "fixed_in": "heldout_f_preregistration.md, reading 1, pooled part (an estimate with pre-specified intervals, not a verdict)",
+  "n_papers": 8,
+  "reading": "registered estimate; no transfer verdict was registered for this pool",
+  "exact": 28,
+  "n_plan": 51,
+  "exact_wilson": [
+   41,
+   68
+  ],
+  "exact_ci": [
+   33,
+   68
+  ],
+  "refusals": 83,
+  "n_refusal": 110,
+  "refusal_wilson": [
+   67,
+   82
+  ],
+  "refusal_ci": [
+   67,
+   83
+  ],
+  "v2": {
+   "exact": 26,
+   "n_plan": 47,
+   "refusals": 82,
+   "n_refusal": 108
   }
  },
  "paired": {
@@ -2017,6 +2068,47 @@
     "down": 0,
     "unchanged": 2,
     "gained": 5,
+    "lost": 0
+   }
+  },
+  "EF_only_base_it4": {
+   "sets": [
+    "E",
+    "F"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 20,
+    "n0": 51,
+    "k1": 28,
+    "n1": 51,
+    "diff": 15.7,
+    "ci": [
+     2.9,
+     28.6
+    ],
+    "le0": 0.0112,
+    "up": 5,
+    "down": 1,
+    "unchanged": 2,
+    "gained": 9,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 64,
+    "n0": 110,
+    "k1": 83,
+    "n1": 110,
+    "diff": 17.3,
+    "ci": [
+     10.9,
+     25.0
+    ],
+    "le0": 0.0,
+    "up": 7,
+    "down": 0,
+    "unchanged": 1,
+    "gained": 19,
     "lost": 0
    }
   },
@@ -3140,7 +3232,11 @@
     67
    ]
   },
-  "pct": 32.2
+  "pct": 32.2,
+  "E_llmv0_not_flagged": {
+   "exact": 4,
+   "n": 4
+  }
  },
  "approx": {
   "modules": 11,
@@ -4303,7 +4399,23 @@
   "exact": 140,
   "n_plan": 171,
   "refusals": 297,
-  "n_refusal": 319
+  "n_refusal": 319,
+  "exact_54": 111,
+  "refusals_54": 224,
+  "sets_54": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "exact_53": 29,
+  "refusals_53": 73,
+  "sets_53": [
+   "G",
+   "H"
+  ]
  },
  "repair_pcts": [
   29,
@@ -4322,6 +4434,12 @@
   25,
   2,
   5
+ ],
+ "repair_strict_wilson": [
+  "21–39",
+  "17–36",
+  "0–13",
+  "1–17"
  ],
  "repair_strict_signed": [
   19,
@@ -4562,6 +4680,13 @@
    }
   ]
  },
+ "sessions": {
+  "scored_first_run_tokens": [
+   103482,
+   360218
+  ],
+  "repeat_and_regression_tokens_max": 602133
+ },
  "timeline": {
   "frozen": {
    "base": "10:22",
@@ -4656,6 +4781,25 @@
   ],
   "gap_min": 26,
   "gap_max": 45,
+  "hash_commit_gap_min": {
+   "it1": 43.2,
+   "it2": 9.7,
+   "it3": 6.8,
+   "it4": 34.1
+  },
+  "rerun_scope": {
+   "sets": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "versions": 5,
+   "cells": 25,
+   "unaffected": 19,
+   "rerun": 6
+  },
   "cells_pass": 56,
   "cells": 56,
   "author_read": {
@@ -4928,7 +5072,8 @@
    "ks_uniformity": {
     "D": 0.1036,
     "p": 0.0
-   }
+   },
+   "per_run_any_pct": 9.5
   },
   "metabolite_class_enrichment": {
    "design": "1000 draws of 12 significant from 60 features, 6 balanced classes (no planted enrichment)",
@@ -4938,7 +5083,8 @@
    "ks_uniformity": {
     "D": 0.2765,
     "p": 0.0
-   }
+   },
+   "typeI_at005_pct": 2.0
   },
   "envfit": {
    "design": "300 random tables (30 samples x 40 features), 2 random numeric variables, 199 permutations",
@@ -5025,8 +5171,8 @@
  },
  "ledger": {
   "n": 81,
-  "tokens_m": 128.1,
-  "out_k": 4260,
+  "tokens_m": 135.1,
+  "out_k": 4338,
   "planning_min": 86677,
   "planning_max": 360218
  }

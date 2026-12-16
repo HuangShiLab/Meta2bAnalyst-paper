@@ -181,9 +181,24 @@
   "text": "22"
  },
  {
-  "placeholder": "{{N:timeline.gap_min}}",
-  "value": 26,
-  "text": "26"
+  "placeholder": "{{N:timeline.hash_commit_gap_min.it1}}",
+  "value": 43.2,
+  "text": "43.2"
+ },
+ {
+  "placeholder": "{{N:timeline.hash_commit_gap_min.it2}}",
+  "value": 9.7,
+  "text": "9.7"
+ },
+ {
+  "placeholder": "{{N:timeline.hash_commit_gap_min.it3}}",
+  "value": 6.8,
+  "text": "6.8"
+ },
+ {
+  "placeholder": "{{N:timeline.hash_commit_gap_min.it4}}",
+  "value": 34.1,
+  "text": "34.1"
  },
  {
   "placeholder": "{{N:sets.items}}",
@@ -249,6 +264,16 @@
    5
   ],
   "text": "29%, 25%, 2% and 5%"
+ },
+ {
+  "placeholder": "{{N:repair_strict_wilson|join}}",
+  "value": [
+   "21–39",
+   "17–36",
+   "0–13",
+   "1–17"
+  ],
+  "text": "21–39, 17–36, 0–13 and 1–17"
  },
  {
   "placeholder": "{{N:repair_strict_signed|signed}}",
@@ -412,16 +437,6 @@
   "text": "+11.3 to +24.3"
  },
  {
-  "placeholder": "{{N:paired.base_it4.plan.up}}",
-  "value": 8,
-  "text": "8"
- },
- {
-  "placeholder": "{{N:paired.base_it4.plan.down}}",
-  "value": 2,
-  "text": "2"
- },
- {
   "placeholder": "{{N:paired.base_it4.refusal.up}}",
   "value": 13,
   "text": "13"
@@ -445,6 +460,86 @@
   "placeholder": "{{N:prereg.first.F_base_it4.n_refusal}}",
   "value": 55,
   "text": "55"
+ },
+ {
+  "placeholder": "{{N:ef_reg.exact}}",
+  "value": 28,
+  "text": "28"
+ },
+ {
+  "placeholder": "{{N:ef_reg.n_plan}}",
+  "value": 51,
+  "text": "51"
+ },
+ {
+  "placeholder": "{{N:ef_reg.exact_wilson.0}}",
+  "value": 41,
+  "text": "41"
+ },
+ {
+  "placeholder": "{{N:ef_reg.exact_wilson.1}}",
+  "value": 68,
+  "text": "68"
+ },
+ {
+  "placeholder": "{{N:ef_reg.exact_ci.0}}",
+  "value": 33,
+  "text": "33"
+ },
+ {
+  "placeholder": "{{N:ef_reg.exact_ci.1}}",
+  "value": 68,
+  "text": "68"
+ },
+ {
+  "placeholder": "{{N:ef_reg.refusals}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:ef_reg.n_refusal}}",
+  "value": 110,
+  "text": "110"
+ },
+ {
+  "placeholder": "{{N:ef_reg.refusal_wilson.0}}",
+  "value": 67,
+  "text": "67"
+ },
+ {
+  "placeholder": "{{N:ef_reg.refusal_wilson.1}}",
+  "value": 82,
+  "text": "82"
+ },
+ {
+  "placeholder": "{{N:ef_reg.refusal_ci.0}}",
+  "value": 67,
+  "text": "67"
+ },
+ {
+  "placeholder": "{{N:ef_reg.refusal_ci.1}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:ef_reg.v2.exact}}",
+  "value": 26,
+  "text": "26"
+ },
+ {
+  "placeholder": "{{N:ef_reg.v2.n_plan}}",
+  "value": 47,
+  "text": "47"
+ },
+ {
+  "placeholder": "{{N:ef_reg.v2.refusals}}",
+  "value": 82,
+  "text": "82"
+ },
+ {
+  "placeholder": "{{N:ef_reg.v2.n_refusal}}",
+  "value": 108,
+  "text": "108"
  },
  {
   "placeholder": "{{N:blind_base_all.exact}}",
@@ -585,46 +680,6 @@
   "placeholder": "{{N:lm_v0_all.n_refusal}}",
   "value": 319,
   "text": "319"
- },
- {
-  "placeholder": "{{N:cells.E.llmv0.exact}}",
-  "value": 14,
-  "text": "14"
- },
- {
-  "placeholder": "{{N:cells.E.llmv0.n_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:cells.E.llmv0.refusals}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:cells.E.llmv0.n_refusal}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.exact}}",
-  "value": 34,
-  "text": "34"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.n_plan}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.refusals}}",
-  "value": 46,
-  "text": "46"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.n_refusal}}",
-  "value": 55,
-  "text": "55"
  },
  {
   "placeholder": "{{N:repeats.E_llmv0.differ}}",
@@ -795,6 +850,19 @@
   "placeholder": "{{N:prereg.first.GH_base_it4.n_plan}}",
   "value": 32,
   "text": "32"
+ },
+ {
+  "placeholder": "{{N:paired.H_only_base_it4.refusal.diff|p1}}",
+  "value": 10.0,
+  "text": "10.0"
+ },
+ {
+  "placeholder": "{{N:paired.H_only_base_it4.refusal.ci|ci}}",
+  "value": [
+   0.0,
+   23.1
+  ],
+  "text": "+0.0 to +23.1"
  },
  {
   "placeholder": "{{N:prereg.first.G_llmv0_llmv1.refusals_before}}",
@@ -1072,6 +1140,16 @@
   "text": "83"
  },
  {
+  "placeholder": "{{N:debatable.E_llmv0_not_flagged.exact}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
+  "placeholder": "{{N:debatable.E_llmv0_not_flagged.n}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
   "placeholder": "{{N:repeats.E_llmv0.exact.1}}",
   "value": 14,
   "text": "14"
@@ -1120,11 +1198,6 @@
   "placeholder": "{{N:replay.steps}}",
   "value": 60,
   "text": "60"
- },
- {
-  "placeholder": "{{N:replay.all_steps}}",
-  "value": 79,
-  "text": "79"
  },
  {
   "placeholder": "{{N:coverage.n}}",
@@ -1242,9 +1315,14 @@
   "text": "66"
  },
  {
-  "placeholder": "{{N:null.differential_prevalence.per_run_any_significant|p1}}",
-  "value": 0.095,
-  "text": "0.1"
+  "placeholder": "{{N:null.differential_prevalence.per_run_any_pct|p1}}",
+  "value": 9.5,
+  "text": "9.5"
+ },
+ {
+  "placeholder": "{{N:null.metabolite_class_enrichment.typeI_at005_pct|p1}}",
+  "value": 2.0,
+  "text": "2.0"
  },
  {
   "placeholder": "{{N:repair_pcts|pcts}}",
@@ -1257,14 +1335,14 @@
   "text": "29%, 25%, 2% and 5%"
  },
  {
-  "placeholder": "{{N:paired.base_it4.plan.diff|p1}}",
+  "placeholder": "{{N:paired.base_it4.plan.diff|+d}}",
   "value": 14.5,
-  "text": "14.5"
+  "text": "+14"
  },
  {
-  "placeholder": "{{N:paired.base_it4.refusal.diff|p1}}",
+  "placeholder": "{{N:paired.base_it4.refusal.diff|+d}}",
   "value": 17.1,
-  "text": "17.1"
+  "text": "+17"
  },
  {
   "placeholder": "{{N:paired.base_it4.refusal.le0|pct}}",
@@ -1355,6 +1433,16 @@
   "placeholder": "{{N:blind_base_all.refusals}}",
   "value": 189,
   "text": "189"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.exact_54}}",
+  "value": 111,
+  "text": "111"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.refusals_54}}",
+  "value": 224,
+  "text": "224"
  },
  {
   "placeholder": "{{N:coverage.same}}",
@@ -1537,8 +1625,8 @@
   "text": "11"
  },
  {
-  "placeholder": "{{N:si_last|p1}}",
+  "placeholder": "{{N:si_last}}",
   "value": 48,
-  "text": "48.0"
+  "text": "48"
  }
 ]
