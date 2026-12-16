@@ -101,7 +101,7 @@ WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "si
 
 def lookup(d, path: str):
     for k in path.split("."):
-        d = d[k]
+        d = d[int(k)] if isinstance(d, list) else d[k]
     return d
 
 
@@ -111,7 +111,7 @@ def fmt(val, f: str) -> str:
     if f == "w":
         return WORDS.get(val, str(val))
     if f == "+d":
-        return f"{val:+d}".replace("-", "−")
+        return f"{val:+.0f}" if isinstance(val, float) else f"{val:+d}".replace("-", "−")
     if f == "p1":
         return f"{val:.1f}"
     if f == "pct":
@@ -137,14 +137,13 @@ def fill_numbers(src: str) -> tuple[str, list]:
     record = []
 
     def one(m):
-        kind, body = m.group(1), m.group(2)
-        path, _, f = body.partition("|")
+        kind, path, f = m.group(1), m.group(2), m.group(3) or ""
         val = lookup(N, path) if kind == "N" else T[path]
         text = fmt(val, f) if kind == "N" else str(val)
         record.append({"placeholder": m.group(0), "value": val, "text": text})
         return text
 
-    out = re.sub(r"\{\{([NT]):([^}|]+)(?:\|([a-z0-9]+))?\}\}", one, src)
+    out = re.sub(r"\{\{([NT]):([^}|]+)(?:\|([a-z0-9+]+))?\}\}", one, src)
     (ROOT / "results" / "number_placeholders.json").write_text(json.dumps(record, ensure_ascii=False, indent=1))
     return out, record
 

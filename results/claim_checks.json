@@ -1,11 +1,6 @@
 {
  "failures": [
-  "L5 Fig1 cited in the text: a figure is never cited outside its legend",
-  "L5 Fig2 cited in the text: a figure is never cited outside its legend",
-  "L5 Fig3 cited in the text: a figure is never cited outside its legend",
-  "L5 Fig4 cited in the text: a figure is never cited outside its legend",
-  "L5 Table 2 cited in the text: a table is never cited outside its legend",
-  "N1 typed numerals accounted: s | 45 Python implementations not compare\nNOT ACCOUNTED: 45 | ed parts | implementation class of 66 modules | ⟦45⟧ Python implementations not compared with refere\nNOT ACCOUNTED: 5 | xecuted on the datasets they were written for | ⟦5⟧ of 5 complete; roles resolved by the same resol\nNOT ACCOUNTED: 5 | ed on the datasets they were written for | 5 of ⟦5⟧ complete; roles resolved by the same resolver |"
+  "N1 typed numerals accounted: ack calls on DATE during development run\nNOT ACCOUNTED: 13 | and the instrument.** a, Timeline (local time, ⟦13⟧– DATE ) derived from the commit histories of bo\nNOT ACCOUNTED: 1, | test it; the two qualified cells are iteration ⟦1,⟧ whose hash is first recorded with its run on se\nNOT ACCOUNTED: 2, | t recorded with its run on set B, and iteration ⟦2,⟧ which was being finished when set C's delivery"
  ],
  "n_checks": 18,
  "checks": [
@@ -32,12 +27,12 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "150 words"
+   "detail": "145 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4666 words"
+   "detail": "4812 words"
   },
   {
    "id": "L3 references within 50",
@@ -47,36 +42,36 @@
   {
    "id": "L4 at most 6 display items",
    "ok": true,
-   "detail": "4 figures"
+   "detail": "5 figures"
   },
   {
    "id": "L5 Fig1 cited in the text",
-   "ok": false,
+   "ok": true,
    "detail": "a figure is never cited outside its legend"
   },
   {
    "id": "L5 Fig2 cited in the text",
-   "ok": false,
+   "ok": true,
    "detail": "a figure is never cited outside its legend"
   },
   {
    "id": "L5 Fig3 cited in the text",
-   "ok": false,
+   "ok": true,
    "detail": "a figure is never cited outside its legend"
   },
   {
    "id": "L5 Fig4 cited in the text",
-   "ok": false,
+   "ok": true,
+   "detail": "a figure is never cited outside its legend"
+  },
+  {
+   "id": "L5 Fig5 cited in the text",
+   "ok": true,
    "detail": "a figure is never cited outside its legend"
   },
   {
    "id": "L5 Table 1 cited in the text",
    "ok": true,
-   "detail": "a table is never cited outside its legend"
-  },
-  {
-   "id": "L5 Table 2 cited in the text",
-   "ok": false,
    "detail": "a table is never cited outside its legend"
   },
   {
@@ -97,7 +92,7 @@
   {
    "id": "N1 typed numerals accounted",
    "ok": false,
-   "detail": "s | 45 Python implementations not compare\nNOT ACCOUNTED: 45 | ed parts | implementation class of 66 modules | ⟦45⟧ Python implementations not compared with refere\nNOT ACCOUNTED: 5 | xecuted on the datasets they were written for | ⟦5⟧ of 5 complete; roles resolved by the same resol\nNOT ACCOUNTED: 5 | ed on the datasets they were written for | 5 of ⟦5⟧ complete; roles resolved by the same resolver |"
+   "detail": "ack calls on DATE during development run\nNOT ACCOUNTED: 13 | and the instrument.** a, Timeline (local time, ⟦13⟧– DATE ) derived from the commit histories of bo\nNOT ACCOUNTED: 1, | test it; the two qualified cells are iteration ⟦1,⟧ whose hash is first recorded with its run on se\nNOT ACCOUNTED: 2, | t recorded with its run on set B, and iteration ⟦2,⟧ which was being finished when set C's delivery"
   }
  ]
 }

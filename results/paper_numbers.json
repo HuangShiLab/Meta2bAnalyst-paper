@@ -340,6 +340,13 @@
     "refusals": 52,
     "n_refusal": 55,
     "status": "in-distribution"
+   },
+   "llmv1": {
+    "exact": 13,
+    "n_plan": 15,
+    "refusals": 51,
+    "n_refusal": 55,
+    "status": "in-distribution"
    }
   },
   "F": {
@@ -510,8 +517,8 @@
    "refusals": 98
   },
   "llmv1": {
-   "exact": 34,
-   "refusals": 51
+   "exact": 47,
+   "refusals": 102
   },
   "it4_vs_base": {
    "exact_gained": 9,
@@ -562,28 +569,28 @@
    "refusal_points": 30.9
   },
   "llmv1_vs_llmv0": {
-   "exact_gained": 0,
-   "exact_lost": 14,
+   "exact_gained": 1,
+   "exact_lost": 2,
    "refusal_gained": 5,
-   "refusal_lost": 52,
-   "exact_points": -27.5,
-   "refusal_points": -42.7
+   "refusal_lost": 1,
+   "exact_points": -2.0,
+   "refusal_points": 3.6
   },
   "llmv1_vs_it4": {
-   "exact_gained": 11,
-   "exact_lost": 5,
-   "refusal_gained": 15,
-   "refusal_lost": 47,
-   "exact_points": 11.8,
-   "refusal_points": -29.1
+   "exact_gained": 20,
+   "exact_lost": 1,
+   "refusal_gained": 23,
+   "refusal_lost": 4,
+   "exact_points": 37.3,
+   "refusal_points": 17.3
   },
   "llmv1_vs_base": {
-   "exact_gained": 18,
-   "exact_lost": 4,
-   "refusal_gained": 22,
-   "refusal_lost": 35,
-   "exact_points": 27.5,
-   "refusal_points": -11.8
+   "exact_gained": 28,
+   "exact_lost": 1,
+   "refusal_gained": 43,
+   "refusal_lost": 5,
+   "exact_points": 52.9,
+   "refusal_points": 34.5
   }
  },
  "repairs": [
@@ -792,7 +799,8 @@
    "wide_fixed": 0,
    "wide_pct": 0,
    "wide_ex_delta": 0,
-   "wide_n_plan": 0
+   "wide_n_plan": 0,
+   "changes": 11
   }
  ],
  "repair": [
@@ -1003,7 +1011,8 @@
    "wide_fixed": 0,
    "wide_pct": 0,
    "wide_ex_delta": 0,
-   "wide_n_plan": 0
+   "wide_n_plan": 0,
+   "changes": 11
   }
  ],
  "prereg": {
@@ -1967,8 +1976,8 @@
    "llmv1": {
     "exact": 0,
     "n_plan": 0,
-    "refusals": 18,
-    "n_refusal": 18
+    "refusals": 47,
+    "n_refusal": 47
    }
   },
   "analysis-level": {
@@ -2009,10 +2018,10 @@
     "n_refusal": 63
    },
    "llmv1": {
-    "exact": 34,
-    "n_plan": 36,
-    "refusals": 33,
-    "n_refusal": 37
+    "exact": 47,
+    "n_plan": 51,
+    "refusals": 55,
+    "n_refusal": 63
    }
   },
   "en": {
@@ -2053,10 +2062,10 @@
     "n_refusal": 55
    },
    "llmv1": {
-    "exact": 16,
-    "n_plan": 17,
-    "refusals": 25,
-    "n_refusal": 28
+    "exact": 24,
+    "n_plan": 25,
+    "refusals": 49,
+    "n_refusal": 55
    }
   },
   "zh": {
@@ -2097,10 +2106,10 @@
     "n_refusal": 55
    },
    "llmv1": {
-    "exact": 18,
-    "n_plan": 19,
-    "refusals": 26,
-    "n_refusal": 27
+    "exact": 23,
+    "n_plan": 26,
+    "refusals": 53,
+    "n_refusal": 55
    }
   }
  },
@@ -2171,6 +2180,13 @@
      "exact": 14,
      "n_plan": 15,
      "refusals": 52,
+     "n_refusal": 55,
+     "status": "in-distribution"
+    },
+    "llmv1": {
+     "exact": 13,
+     "n_plan": 15,
+     "refusals": 51,
      "n_refusal": 55,
      "status": "in-distribution"
     }
@@ -2817,6 +2833,31 @@
    "words": 1005
   }
  },
+ "repair_pcts": [
+  28,
+  21,
+  4,
+  0
+ ],
+ "repair_points": [
+  40,
+  35,
+  30,
+  21
+ ],
+ "repair_strict": [
+  28,
+  20,
+  4,
+  0
+ ],
+ "repair_strict_signed": [
+  13,
+  9,
+  1,
+  0
+ ],
+ "si_last": 46,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -2865,7 +2906,7 @@
     "model": "GLM-5.4",
     "session_started": "2026-12-14 17:19:51",
     "run": "first",
-    "plan_files_on_disk": false
+    "plan_files_on_disk": true
    },
    "E|llmv0": {
     "model": "GLM-5.4",
@@ -2886,10 +2927,10 @@
     "plan_files_on_disk": true
    },
    "E|llmv1": {
-    "model": "GLM-5.4",
-    "session_started": "2026-12-14 17:19:51",
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 10:47:59",
     "run": "first",
-    "plan_files_on_disk": false
+    "plan_files_on_disk": true
    },
    "F|llmv0": {
     "model": "GLM-5.4",
@@ -3384,8 +3425,8 @@
  },
  "ledger": {
   "n": 57,
-  "tokens_m": 87.7,
-  "out_k": 3260,
+  "tokens_m": 88.2,
+  "out_k": 3300,
   "planning_min": 86677,
   "planning_max": 360218
  }

@@ -74,7 +74,7 @@ def main() -> int:
 
     # 1. every placeholder in the source resolves, and to the value recorded
     bad, resolved = [], []
-    for m in re.finditer(r"\{\{([NT]):([^}|]+)(?:\|([^}]*))?\}\}", src):
+    for m in re.finditer(r"\{\{([NT]):([^}|]+)(?:\|([a-z0-9+]+))?\}\}", src):
         kind, path, fmt = m.group(1), m.group(2), m.group(3) or ""
         book, key = (N, path) if kind == "N" else (T, path)
         val, found = dig(book, key)
@@ -108,13 +108,13 @@ def main() -> int:
         ok("L2 main text (Introduction to Discussion) within 5,000 words", n_main <= 5000, f"{n_main} words")
     n_refs = len(re.findall(r"^\s*(?:\d+\.|-)\s+\w", built.split("# References")[-1], re.M)) if "# References" in built else 0
     ok("L3 references within 50", n_refs <= 50, f"{n_refs} references")
-    figures = sorted(set(re.findall(r"figures/submission/(Fig\d+[^.)\s]*)\.(?:png|pdf)", built)))
+    figures = sorted(set(re.findall(r"figures/submission/(Fig\d+)[^.)\s]*\.(?:png|pdf)", built)))
     n_figs = len(re.findall(r"!\[Figure", built))
     ok("L4 at most 6 display items", n_figs <= 6, f"{n_figs} figures")
-    for f in figures:
-        n = f[:4]
-        ok(f"L5 {n} cited in the text", len(re.findall(rf"{n}[abcde]?\b", built)) >= 2, "a figure is never cited outside its legend")
-    for tbl in ("Table 1", "Table 2"):
+    for n in figures:
+        cites = len(re.findall(rf"{n[:-1]}\.?\s?{n[-1]}[abcde]?\b|{n}\b", built))
+        ok(f"L5 {n} cited in the text", cites >= 2, "a figure is never cited outside its legend")
+    for tbl in sorted(set(re.findall(r"\*\*(Table \d+)\.", built))):
         ok(f"L5 {tbl} cited in the text", len(re.findall(rf"{tbl}\b", built)) >= 2, "a table is never cited outside its legend")
 
     # 3. statements a placeholder cannot express

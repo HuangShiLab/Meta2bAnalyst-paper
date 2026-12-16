@@ -138,6 +138,10 @@ def main() -> None:
                     "wide_ex_delta": b["exact_delta"], "wide_n_plan": b["n_plan"]})
     N["repairs"] = rep
     N["repair"] = [r for r in rep if not r["name"].startswith("llm")]
+    cl = (PB / "llm_planner" / "CHANGELOG_v1.md").read_text() if (PB / "llm_planner" / "CHANGELOG_v1.md").exists() else ""
+    for r in rep:
+        if r["name"] == "llmv1":
+            r["changes"] = sum(1 for line in cl.splitlines() if line.startswith("| ") and line[2:3].isdigit())
     N["lm_repair"] = [r for r in rep if r["name"].startswith("llm")]
 
     # ── readings fixed before the run ────────────────────────────────────
@@ -272,6 +276,13 @@ def main() -> None:
     N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
     rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
+    rep = N["repair"]
+    N["repair_pcts"] = [x["pct_gross"] for x in rep]
+    N["repair_points"] = [round(x["src_ref_points"]) for x in rep]
+    N["repair_strict"] = [x["wide_pct"] for x in rep]
+    N["repair_strict_signed"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
+    si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
+    N["si_last"] = len(si)
     N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},
                        "eras": json.loads((ROOT / "results" / "session_ledger.json").read_text()).get("model_eras") if (ROOT / "results" / "session_ledger.json").exists() else None}
 
