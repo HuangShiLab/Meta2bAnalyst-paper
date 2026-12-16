@@ -17,8 +17,10 @@ studies: blind, run-once tests in a microbiome–metabolome platform.*
 | 3 Table 1 | `scripts/make_table_heldout.py` | `results/table1_heldout.md` |
 | 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` |
 | 5 manuscript | `scripts/build_manuscript.py` | `manuscript/meta2banalyst_manuscript_numbered.md` (numbered references, Table 1, end-to-end sentence, word limits) |
+| — supplementary figures | static assets (no generator in the repository; written 2026-12-14 by a retired one-off session, verified by `git log -S`) | `figures/submission/SupplementaryFig{1,2}_*` |
+
 | 6 claims | `scripts/check_claims.py` | `results/claim_checks.json` (19 checks; exit 1 on a mismatch) |
-| 5 figures | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` (shared `v5_common.py`) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}` |
+| 5 figures (main) | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` (shared `v5_common.py`) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}` |
 | 8 Supplementary Information | `scripts/build_supplementary.py` (calls `scripts/export_supplementary.py` for the development-benchmark and legacy tables) | `results/supplementary_tables.md`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
 | 10 package | `scripts/build_submission_package.py` (runs steps 1, 2, 3, 4, 5, 6, 7, 8, 9 first) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |

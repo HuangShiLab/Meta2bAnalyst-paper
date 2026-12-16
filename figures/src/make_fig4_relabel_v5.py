@@ -99,9 +99,7 @@ def main() -> None:
         a = s["sets"][x]["agreement"]
         ax.text(i, -0.13, f"κ {a['kappa_decision_r1_r2']:.2f}\n{a['kappa_decision_r1_first']:.2f}", transform=ax.get_xaxis_transform(),
                 ha="center", va="top", fontsize=FS - 1.4, color=GRAY, linespacing=1.25)
-    ax.set_xlabel("Request set", labelpad=20)
-    ax.text(0.5, -0.30, "κ rows: the two sessions (upper); a session and the first labels (lower)", transform=ax.transAxes,
-            ha="center", va="top", fontsize=FS - 1.2, color=GRAY)
+    ax.set_xlabel("Request set; κ rows: the two sessions (upper),\na session and the first labels (lower)", labelpad=34)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_ylim(30, 108)
     ax.set_yticks([40, 60, 80, 100])

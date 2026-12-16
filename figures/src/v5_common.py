@@ -124,10 +124,15 @@ def _text_boxes(fig):
         for t in ax.get_xticklabels() + ax.get_yticklabels():
             if t.get_text():
                 add(t, f"axes{n} tick {t.get_text()[:26]!r}")
+        for t in (ax.xaxis.label, ax.yaxis.label, ax.title):
+            if t.get_text():
+                add(t, f"axes{n} label {t.get_text()[:26]!r}")
         lg = ax.get_legend()
         if lg:
             for t in lg.get_texts():
                 add(t, f"legend {t.get_text()[:26]!r}")
+            if lg.get_title().get_text():
+                add(lg.get_title(), f"legendtitle {lg.get_title().get_text()[:26]!r}")
     for t in fig.texts:
         add(t, f"fig.text {t.get_text()[:26]!r}")
     return out

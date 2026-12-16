@@ -240,7 +240,8 @@ def main() -> int:
                     f"{c['items_committed']} | {c['this_version_first_run_committed']} | {v} |")
     pr = tl.get("github_push_record", {})
     body += ["", f"GitHub's public activity feed, fetched {pr.get('fetched')}, lists {len(pr.get('events', []))} push events; " +
-             ("the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study." if pr.get("events") is not None else ""), ""]
+             (f"{pr.get('note')}. " if pr.get("note") else "") +
+             "The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.", ""]
     B.add("timeline", "Blinding timeline, derived from the commit histories of both repositories, with the status of every cell", body,
           "Blinding timeline derived from the commit histories, with the status of every cell.")
 

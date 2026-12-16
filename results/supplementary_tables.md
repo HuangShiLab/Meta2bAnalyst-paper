@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T18:29:56Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T18:59:38Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3294,6 +3294,12 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 01:23:14 | 01:37:25 | 14.2 | 9,832,841 (9,635,136) / 80,969 | 91 | review | 298 |
 | 12-17 01:23:14 | 01:41:30 | 18.3 | 10,079,229 (9,869,568) / 97,599 | 99 | review | 347 |
 | 12-17 01:23:14 | 01:35:04 | 11.8 | 7,997,168 (7,818,752) / 70,150 | 84 | review | 340 |
+| 12-17 02:07:36 | 02:25:06 | 17.5 | 9,024,374 (8,884,864) / 55,302 | 118 | review | 295 |
+| 12-17 02:07:36 | 02:23:30 | 15.9 | 12,986,594 (12,799,232) / 90,701 | 115 | review | 270 |
+| 12-17 02:07:36 | 02:27:27 | 19.8 | 10,608,383 (10,449,792) / 70,306 | 130 | review | 284 |
+| 12-17 02:31:10 | 02:57:14 | 26.1 | 7,793,289 (7,624,512) / 90,989 | 110 | review | 220 |
+| 12-17 02:31:10 | 02:43:32 | 12.4 | 6,192,423 (6,050,240) / 72,550 | 73 | review | 226 |
+| 12-17 02:31:10 | 02:48:17 | 17.1 | 8,935,215 (8,729,088) / 62,635 | 94 | review | 218 |
 
 ## Table S48. Platform comparison (architectural)
 
