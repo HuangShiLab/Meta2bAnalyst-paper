@@ -1,0 +1,441 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v0.md",
+ "requests": [
+  {
+   "id": "HG01",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Convert the raw mass spectrometry data to mzML format, process them with XCMS and generate the metabolite data matrix."
+  },
+  {
+   "id": "HG02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用自建MS2数据库对质谱检测到的色谱峰进行注释，注释阈值设为0.5"
+  },
+  {
+   "id": "HG03",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Remove outlier samples, handle missing values, and normalize the metabolite data by total peak area before multivariate analysis."
+  },
+  {
+   "id": "HG04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用KEGG数据库和人类代谢组数据库（HMDB）对代谢物进行功能和分类学注释"
+  },
+  {
+   "id": "HG05",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use cutadapt to remove the unnecessary primer and adapter sequences from the paired-end raw reads."
+  },
+  {
+   "id": "HG06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用DADA2去噪流程从原始测序数据中鉴定扩增子序列变异（ASV）"
+  },
+  {
+   "id": "HG07",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Classify the 16S sequences against the Silva database to assign taxonomy to the ASVs."
+  },
+  {
+   "id": "HG08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Welch t检验比较两组之间微生物分类群丰度的差异"
+  },
+  {
+   "id": "HG09",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run principal component analysis on the metabolite profiles to compare the two groups."
+  },
+  {
+   "id": "HG10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对代谢物谱进行正交偏最小二乘判别分析（OPLS-DA）"
+  },
+  {
+   "id": "HG11",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Filter the differential metabolites based on the VIP scores from the OPLS model (VIP ≥ 1)."
+  },
+  {
+   "id": "HG12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Student t检验比较两组之间代谢物水平的差异，p值<0.05视为显著"
+  },
+  {
+   "id": "HG13",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Analyze the metabolites in volcano plots using the |log2 fold change| and p-value thresholds."
+  },
+  {
+   "id": "HG14",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用随机森林算法构建机器学习模型，结合ASV和代谢物特征区分MG患者与非MG个体"
+  },
+  {
+   "id": "HG15",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use SHAP to extract global feature importance rankings and personalized explanations from the trained model."
+  },
+  {
+   "id": "HG16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对各项数据做Shapiro–Wilk正态性检验"
+  },
+  {
+   "id": "HG17",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Use a chi-square test to analyze the sex distribution between the groups."
+  },
+  {
+   "id": "HG18",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用ANOVA和t检验比较各组之间年龄、唾液流率和NRS疼痛评分的差异"
+  },
+  {
+   "id": "HG19",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Measure alpha diversity for each sample using the Chao1 and Shannon indices."
+  },
+  {
+   "id": "HG20",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "基于Bray–Curtis距离做主坐标分析（PCoA）来展示群落结构"
+  },
+  {
+   "id": "HG21",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Test whether alpha diversity differs significantly between the groups using the Kruskal–Wallis test."
+  },
+  {
+   "id": "HG22",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用非参数PERMANOVA检验各组间beta多样性差异的统计学意义"
+  },
+  {
+   "id": "HG23",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assign a species to each OTU with a pre-trained Naive Bayes classifier using the eHOMD 16S rRNA database."
+  },
+  {
+   "id": "HG24",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用LEfSe分析检测BMS_low、BMS_high和健康对照组之间差异丰富的细菌物种"
+  },
+  {
+   "id": "HG25",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Cluster the microbial variation patterns with the TCseq time-course sequencing package."
+  },
+  {
+   "id": "HG26",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Pre-process the metabolites detected by LC-MS before the statistical analyses."
+  },
+  {
+   "id": "HG27",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用单变量统计检验找出两组之间有显著差异的代谢物"
+  },
+  {
+   "id": "HG28",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Perform multivariate statistical analysis on the metabolite profiles to uncover differences between the two groups."
+  },
+  {
+   "id": "HG29",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "比较研究参与者之间24小时尿量差异是否具有统计学意义"
+  },
+  {
+   "id": "HG30",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Normalize the metabolomic data with a total ion chromatogram (TIC)-based method."
+  },
+  {
+   "id": "HG31",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "在整个心脏上勾画感兴趣体积（VOI），用SUV值定量葡萄糖摄取速率"
+  },
+  {
+   "id": "HG32",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Identify differentially expressed proteins in the TMT proteomics data based on fold change (below 0.83 downregulated, above 1.2 upregulated)."
+  },
+  {
+   "id": "HG33",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "对差异表达蛋白进行GO功能注释和KEGG通路富集分析"
+  },
+  {
+   "id": "HG34",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Filter the raw reads and remove duplicates to obtain high-quality clean reads."
+  },
+  {
+   "id": "HG35",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用Bowtie2把质控后的测序序列比对到小鼠参考基因组GRCm38"
+  },
+  {
+   "id": "HG36",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Perform peak detection with the MACS algorithm using a q-value cut-off of 0.05."
+  },
+  {
+   "id": "HG37",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用ChIPseeker对峰在基因特征上的位置进行注释"
+  },
+  {
+   "id": "HG38",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Normalize the band intensity values to β-tubulin and quantify the results densitometrically."
+  },
+  {
+   "id": "HG39",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "将目的基因的mRNA表达量归一化到GAPDH后进行定量"
+  },
+  {
+   "id": "HG40",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Calculate the 340/380 nm fluorescence intensity ratios to measure changes in intracellular sodium and calcium."
+  },
+  {
+   "id": "HG41",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用非配对Student t检验比较两组之间的差异"
+  },
+  {
+   "id": "HG42",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Use one-way ANOVA followed by Bonferroni analysis for differences between two or more groups."
+  }
+ ]
+}

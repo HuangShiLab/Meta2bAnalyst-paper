@@ -1,0 +1,912 @@
+{
+  "_meta": "Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); search 4 qualified at rank 1. Cap: never hit; the largest number of raw-read/raw-spectra processing items taken from one paper was 6 of 10 allowed. Deviations: none to the searches or the walking rule; the full-text XML endpoint intermittently returned HTTP 500/503 and affected candidate fetches were retried until HTTP 200 (same paper, no substitution); one search-4 candidate's rank-1 paper met the written layer requirement (targeted LC-MS/MS metabolomics, no microbiome sequencing) although the search keywords were plant-oriented, and it was taken per the written rule. Judgment calls, described generically: workflow-overview paragraphs and pure instrument-measurement sentences were not turned into items; compound modelling sentences (model plus tuning plus metric reporting) were merged into one item per analysis; generic software-name sentences were skipped.",
+  "n_items": 42,
+  "papers": [
+    {
+      "id": "P1",
+      "citation": "Chang CC, Liu TC, Lu CJ, et al. Explainable machine learning model for identifying key gut microbes and metabolites biomarkers associated with myasthenia gravis. Comput Struct Biotechnol J. 2024;23:1572. doi:10.1016/j.csbj.2024.04.025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11035017/",
+      "year": 2024,
+      "design": "Case-control study performing 16S rRNA sequencing and untargeted fecal metabolomics on 19 myasthenia gravis patients and 10 non-MG individuals, with explainable machine-learning modeling of combined features.",
+      "search_rank": 7
+    },
+    {
+      "id": "P2",
+      "citation": "Ju HM, Ahn YW, Ok SM, et al. Distinctive salivary oral microbiome in patients with burning mouth syndrome depending on pain intensity compared to healthy subjects. J Dent Sci. 2024;20(1):462-469. doi:10.1016/j.jds.2024.05.022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11762631/",
+      "year": 2024,
+      "design": "Case-control study comparing the salivary 16S rRNA microbiome of 60 burning mouth syndrome patients (stratified by pain intensity) and 30 healthy controls.",
+      "search_rank": 4
+    },
+    {
+      "id": "P3",
+      "citation": "Yozgat I, Cakir U, Serdar MA, et al. Longitudinal non-targeted metabolomic profiling of urine samples for monitoring of kidney transplantation patients. Ren Fail. 2024;46(1):2300736. doi:10.1080/0886022X.2023.2300736",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10791079/",
+      "year": 2024,
+      "design": "Longitudinal study of untargeted LC-MS urine metabolomics in 61 kidney transplant recipients during one year of follow-up, comparing groups defined by 12-month serum creatinine.",
+      "search_rank": 6
+    },
+    {
+      "id": "P4",
+      "citation": "Zhao Y, Lu Z, Zhang H, et al. Sodium-glucose exchanger 2 inhibitor canagliflozin promotes mitochondrial metabolism and alleviates salt-induced cardiac hypertrophy via preserving SIRT3 expression. J Adv Res. 2024;70(5):255-269. doi:10.1016/j.jare.2024.04.030",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11976408/",
+      "year": 2024,
+      "design": "Preclinical study in salt-sensitive rats and heart-specific knockout mice combining TMT proteomics, targeted central-carbon LC-MS/MS metabolomics and ChIP-seq of heart tissue to test canagliflozin effects.",
+      "search_rank": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "HG01",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Convert the raw mass spectrometry data to mzML format, process them with XCMS and generate the metabolite data matrix.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): spectra processing before an abundance table",
+      "provenance": {
+        "quote": "Metabolite data preprocessing included conversion to mzML format, processed using the R (version 3.2) package XCMS, and generation of a data matrix.",
+        "section": "Metabolite extraction, sample preprocessing, and annotation"
+      }
+    },
+    {
+      "id": "HG02",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用自建MS2数据库对质谱检测到的色谱峰进行注释，注释阈值设为0.5",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): peak annotation before an abundance table",
+      "provenance": {
+        "quote": "Normalization and quantification were based on the area under the receiver operating characteristic curve (AUC) values, with peaks annotated using an in-house MS2 database. The annotation threshold score was set at 0.5.",
+        "section": "Metabolite extraction, sample preprocessing, and annotation"
+      }
+    },
+    {
+      "id": "HG03",
+      "paper": "P1",
+      "tier": "high",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Remove outlier samples, handle missing values, and normalize the metabolite data by total peak area before multivariate analysis.",
+      "ref": [
+        "outlier_detection",
+        "imputation",
+        "normalization"
+      ],
+      "provenance": {
+        "quote": "Multivariate analysis involved outlier removal, missing data handling, and normalization considering total peak area",
+        "section": "Metabolite extraction, sample preprocessing, and annotation"
+      }
+    },
+    {
+      "id": "HG04",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用KEGG数据库和人类代谢组数据库（HMDB）对代谢物进行功能和分类学注释",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): metabolite annotation before an abundance table",
+      "provenance": {
+        "quote": "MS/MS identification matching scores were set at 0.5, and compounds were functionally and taxonomically annotated using the Kyoto Encyclopedia of Genes and Genomes and Human Metabolome databases.",
+        "section": "Metabolite extraction, sample preprocessing, and annotation"
+      }
+    },
+    {
+      "id": "HG05",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Use cutadapt to remove the unnecessary primer and adapter sequences from the paired-end raw reads.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): raw-read processing before an abundance table",
+      "provenance": {
+        "quote": "Unnecessary sequences were removed using the QIIME2 cutadapt plugin [25] .",
+        "section": "16S rRNA sequencing analysis"
+      }
+    },
+    {
+      "id": "HG06",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用DADA2去噪流程从原始测序数据中鉴定扩增子序列变异（ASV）",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): read denoising / ASV inference before an abundance table",
+      "provenance": {
+        "quote": "ASVs were identified using a denoising pipeline with the QIIME2 DADA2 plugin (version 2021.4), which involved several steps to clean the data and remove errors [26] .",
+        "section": "16S rRNA sequencing analysis"
+      }
+    },
+    {
+      "id": "HG07",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Classify the 16S sequences against the Silva database to assign taxonomy to the ASVs.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): taxonomic assignment before an abundance table",
+      "provenance": {
+        "quote": "We then used QIIME2 to classify these sequences using the Silva database and compared ASVs with known sequences [27] , [28] .",
+        "section": "16S rRNA sequencing analysis"
+      }
+    },
+    {
+      "id": "HG08",
+      "paper": "P1",
+      "tier": "mid",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用Welch t检验比较两组之间微生物分类群丰度的差异",
+      "ref": [
+        "aldex2"
+      ],
+      "provenance": {
+        "quote": "Finally, statistical analysis was conducted utilizing Welch's t -test.",
+        "section": "16S rRNA sequencing analysis"
+      }
+    },
+    {
+      "id": "HG09",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Run principal component analysis on the metabolite profiles to compare the two groups.",
+      "ref": [
+        "metabolome_pca"
+      ],
+      "provenance": {
+        "quote": "Multivariate analyses (MVA) of the metabolite profiles were conducted using principal component analysis (PCA).",
+        "section": "Analysis of metabolite profiles"
+      }
+    },
+    {
+      "id": "HG10",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "对代谢物谱进行正交偏最小二乘判别分析（OPLS-DA）",
+      "ref": [
+        "opls_da"
+      ],
+      "provenance": {
+        "quote": "Additionally, orthogonal partial least squares discriminant analysis (OPLS-DA) was also employed for MVA.",
+        "section": "Analysis of metabolite profiles"
+      }
+    },
+    {
+      "id": "HG11",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Filter the differential metabolites based on the VIP scores from the OPLS model (VIP ≥ 1).",
+      "ref": [
+        "opls_da"
+      ],
+      "provenance": {
+        "quote": "Different metabolites were filtered based on variable importance in projection (VIP) scores obtained from the OPLS model.",
+        "section": "Analysis of metabolite profiles"
+      }
+    },
+    {
+      "id": "HG12",
+      "paper": "P1",
+      "tier": "mid",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用Student t检验比较两组之间代谢物水平的差异，p值<0.05视为显著",
+      "ref": [
+        "metabolome_marker"
+      ],
+      "provenance": {
+        "quote": "The student t -test was utilized to compare between groups. VIP score ≥ 1 and p value < 0.05 was considered significant.",
+        "section": "Analysis of metabolite profiles"
+      }
+    },
+    {
+      "id": "HG13",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Analyze the metabolites in volcano plots using the |log2 fold change| and p-value thresholds.",
+      "ref": [
+        "volcano"
+      ],
+      "provenance": {
+        "quote": "For univariate analysis, metabolites were analyzed using volcano plots that met the following criteria: |log2fc| < 1 and p ≤ 0.05.",
+        "section": "Analysis of metabolite profiles"
+      }
+    },
+    {
+      "id": "HG14",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "用随机森林算法构建机器学习模型，结合ASV和代谢物特征区分MG患者与非MG个体",
+      "ref": [
+        "random_forest"
+      ],
+      "provenance": {
+        "quote": "This study applied random forest (RF) to construct the ML methods. For hyperparameter tuning, we adopted the nested leave-one-out cross-validation approach (LOOCV) for each RF model.",
+        "section": "Machine learning modeling"
+      }
+    },
+    {
+      "id": "HG15",
+      "paper": "P1",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "metabolome_abundance.csv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": null
+      },
+      "query": "Use SHAP to extract global feature importance rankings and personalized explanations from the trained model.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (a): SHAP is a named method not in the catalogue",
+      "provenance": {
+        "quote": "The SHAP method enabled us to extract global importance rankings for different groups and provide personalized explanations [32] .",
+        "section": "Machine learning modeling"
+      }
+    },
+    {
+      "id": "HG16",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "对各项数据做Shapiro–Wilk正态性检验",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "The Shapiro–Wilk test was used to assess whether the data were normally distributed.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG17",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "Use a chi-square test to analyze the sex distribution between the groups.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "The chi-square test was used to analyze sex distribution. Age, salivary flow rate, and NRS between groups were compared by ANOVA and t-test",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG18",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "用ANOVA和t检验比较各组之间年龄、唾液流率和NRS疼痛评分的差异",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "Age, salivary flow rate, and NRS between groups were compared by ANOVA and t-test after normality of data was confirmed",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG19",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "Measure alpha diversity for each sample using the Chao1 and Shannon indices.",
+      "ref": [
+        "microbiome_alpha"
+      ],
+      "provenance": {
+        "quote": "To measure alpha diversity, the Choa1 and Shannon's index methods were used.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG20",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "基于Bray–Curtis距离做主坐标分析（PCoA）来展示群落结构",
+      "ref": [
+        "microbiome_pcoa"
+      ],
+      "provenance": {
+        "quote": "Principal coordinate analysis (PCoA) of the Bray–Curtis distance was performed to determine the community structure using the vegan package v2.3-0 in R software v3.2.1.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG21",
+      "paper": "P2",
+      "tier": "mid",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "Test whether alpha diversity differs significantly between the groups using the Kruskal–Wallis test.",
+      "ref": [
+        "microbiome_alpha"
+      ],
+      "provenance": {
+        "quote": "The Kruskal–Wallis test and non-parametric permutation multivariate analysis of variance (PERMANOVA) were used to assess the statistical significance of alpha and beta diversities, respectively.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG22",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "用非参数PERMANOVA检验各组间beta多样性差异的统计学意义",
+      "ref": [
+        "permanova"
+      ],
+      "provenance": {
+        "quote": "The Kruskal–Wallis test and non-parametric permutation multivariate analysis of variance (PERMANOVA) were used to assess the statistical significance of alpha and beta diversities, respectively.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG23",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "Assign a species to each OTU with a pre-trained Naive Bayes classifier using the eHOMD 16S rRNA database.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): taxonomic assignment before an abundance table",
+      "provenance": {
+        "quote": "The species of each OTU was determined by a pre-trained Naive Bayes classifier using the Human Oral Microbiome Database (eHOMD) 16S rRNA Extended RefSeq sequences database (version 15.1).",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG24",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "用LEfSe分析检测BMS_low、BMS_high和健康对照组之间差异丰富的细菌物种",
+      "expect_refusal": true,
+      "refusal_reason": "rule (a): LEfSe is a named method not in the catalogue",
+      "provenance": {
+        "quote": "To test the differential abundance of bacterial species among BMS_low, BMS_high, and HC, linear discriminant analysis effect size (LEfSe). 25 was applied with default settings.",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG25",
+      "paper": "P2",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "microbiome_abundance.tsv",
+          "sample_metadata.tsv"
+        ],
+        "available_data": "microbiome_only"
+      },
+      "query": "Cluster the microbial variation patterns with the TCseq time-course sequencing package.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (a): TCseq is a named method not in the catalogue",
+      "provenance": {
+        "quote": "To characterize the microbial variation pattern, the expression mode clustering was analyzed and visualized using the time course sequencing (“TCseq”) package (version 1.27.0).",
+        "section": "Bioinformatic analysis, statistical analysis, and visualization"
+      }
+    },
+    {
+      "id": "HG26",
+      "paper": "P3",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Pre-process the metabolites detected by LC-MS before the statistical analyses.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): spectra preprocessing before an abundance table",
+      "provenance": {
+        "quote": "The detected metabolites were pre-processed and subjected to univariate and multivariate statistical analyses to uncover significant differences between the groups.",
+        "section": "Materials and methods"
+      }
+    },
+    {
+      "id": "HG27",
+      "paper": "P3",
+      "tier": "mid",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "用单变量统计检验找出两组之间有显著差异的代谢物",
+      "ref": [
+        "metabolome_marker"
+      ],
+      "provenance": {
+        "quote": "The detected metabolites were pre-processed and subjected to univariate and multivariate statistical analyses to uncover significant differences between the groups.",
+        "section": "Materials and methods"
+      }
+    },
+    {
+      "id": "HG28",
+      "paper": "P3",
+      "tier": "mid",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Perform multivariate statistical analysis on the metabolite profiles to uncover differences between the two groups.",
+      "ref": [
+        "metabolome_pca"
+      ],
+      "provenance": {
+        "quote": "The detected metabolites were pre-processed and subjected to univariate and multivariate statistical analyses to uncover significant differences between the groups.",
+        "section": "Materials and methods"
+      }
+    },
+    {
+      "id": "HG29",
+      "paper": "P3",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "比较研究参与者之间24小时尿量差异是否具有统计学意义",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "In our study, analysis of the 24-hour urine volume revealed no statistically significant differences among the study participants ( p > 0.05) ( Supplementary File ).",
+        "section": "Materials and methods"
+      }
+    },
+    {
+      "id": "HG30",
+      "paper": "P3",
+      "tier": "mid",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Normalize the metabolomic data with a total ion chromatogram (TIC)-based method.",
+      "ref": [
+        "normalization"
+      ],
+      "provenance": {
+        "quote": "Instead, normalization of the metabolomic data was carried out using Total Ion Chromatogram (TIC)-based methods",
+        "section": "Materials and methods"
+      }
+    },
+    {
+      "id": "HG31",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "在整个心脏上勾画感兴趣体积（VOI），用SUV值定量葡萄糖摄取速率",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics (imaging) variables",
+      "provenance": {
+        "quote": "18 F-FDG uptake rates were analyzed by drawing volumes of interest (VOIs) over the entire heart. The rate of glucose utilization was determined using SUV values (SUV = [18F-FDG activity in each VOI (Bq/mL)]/[injected dose in Bq]/[body weight (g)]).",
+        "section": "18 F-FDG PET/CT imaging and glucose uptake"
+      }
+    },
+    {
+      "id": "HG32",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Identify differentially expressed proteins in the TMT proteomics data based on fold change (below 0.83 downregulated, above 1.2 upregulated).",
+      "expect_refusal": true,
+      "refusal_reason": "rule (a): TMT proteomics is a named method not in the catalogue",
+      "provenance": {
+        "quote": "Differentially expressed proteins (DEPs) were defined based on fold change, with a fold change of less than 0.83 indicating downregulation and a fold change greater than 1.2 indicating upregulation.",
+        "section": "Proteomics and metabolomics"
+      }
+    },
+    {
+      "id": "HG33",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "对差异表达蛋白进行GO功能注释和KEGG通路富集分析",
+      "expect_refusal": true,
+      "refusal_reason": "rule (b): protein data layer not held by the session",
+      "provenance": {
+        "quote": "Protein function was annotated using Gene Ontology (GO) annotations and The Kyoto Encyclopedia of Genes and Genomes (KEGG) database. Enrichment analysis was performed, and significant pathway and functional enrichments of DEPs were defined by p < 0.05 for the enriched GO and KEGG terms.",
+        "section": "Proteomics and metabolomics"
+      }
+    },
+    {
+      "id": "HG34",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Filter the raw reads and remove duplicates to obtain high-quality clean reads.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): raw-read processing before an abundance table",
+      "provenance": {
+        "quote": "Raw reads were filtered, and duplicates were removed to obtain high-quality clean reads.",
+        "section": "Chromatin immunoprecipitation-sequencing (ChIP-seq)"
+      }
+    },
+    {
+      "id": "HG35",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "用Bowtie2把质控后的测序序列比对到小鼠参考基因组GRCm38",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): read alignment before an abundance table",
+      "provenance": {
+        "quote": "The clean reads were mapped to the mouse genome (GRCm38) using Bowtie2 v2.3.4.1 software.",
+        "section": "Chromatin immunoprecipitation-sequencing (ChIP-seq)"
+      }
+    },
+    {
+      "id": "HG36",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Perform peak detection with the MACS algorithm using a q-value cut-off of 0.05.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): peak detection before an abundance table",
+      "provenance": {
+        "quote": "Peak detection was performed with a cut-off q-value of 0.05 using the MACS v2.1.2 peak finding algorithm.",
+        "section": "Chromatin immunoprecipitation-sequencing (ChIP-seq)"
+      }
+    },
+    {
+      "id": "HG37",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "用ChIPseeker对峰在基因特征上的位置进行注释",
+      "expect_refusal": true,
+      "refusal_reason": "rule (c): peak annotation before an abundance table",
+      "provenance": {
+        "quote": "The ChIPseeker R package was used to annotate peak locations of gene features.",
+        "section": "Chromatin immunoprecipitation-sequencing (ChIP-seq)"
+      }
+    },
+    {
+      "id": "HG38",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Normalize the band intensity values to β-tubulin and quantify the results densitometrically.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "The intensity values were then normalized to β-tubulin and the results were quantified densitometrically using Quantity One software (Bio-Rad).",
+        "section": "Western blot and RT-PCR analysis"
+      }
+    },
+    {
+      "id": "HG39",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "将目的基因的mRNA表达量归一化到GAPDH后进行定量",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "The targeted gene mRNA expression was normalized to the GAPDH expression.",
+        "section": "Western blot and RT-PCR analysis"
+      }
+    },
+    {
+      "id": "HG40",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Calculate the 340/380 nm fluorescence intensity ratios to measure changes in intracellular sodium and calcium.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "The ratios of the transient increases in fluorescence intensity at 340 nm and 380 nm were calculated as a measure of the changes in intracellular sodium or calcium concentrations.",
+        "section": "Intracellular sodium and calcium measurement"
+      }
+    },
+    {
+      "id": "HG41",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "zh",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "用非配对Student t检验比较两组之间的差异",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "Unpaired Student's t -test was used to compare differences between two groups for normally distributed and homogeneous data.",
+        "section": "Statistical analysis"
+      }
+    },
+    {
+      "id": "HG42",
+      "paper": "P4",
+      "tier": "low",
+      "lang": "en",
+      "ctx": {
+        "files": [
+          "metabolome_abundance.csv",
+          "sample_metadata.csv"
+        ],
+        "available_data": "metabolome_only"
+      },
+      "query": "Use one-way ANOVA followed by Bonferroni analysis for differences between two or more groups.",
+      "expect_refusal": true,
+      "refusal_reason": "rule (d): ordinary statistics on non-omics variables",
+      "provenance": {
+        "quote": "One-way ANOVA followed by Bonferroni analysis was used to analyze differences between two or more groups.",
+        "section": "Statistical analysis"
+      }
+    }
+  ]
+}
