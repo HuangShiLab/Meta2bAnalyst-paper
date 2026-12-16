@@ -1435,5 +1435,5 @@
 | set | prompt | runs (model per run) | exact per run | exact range | refusals correct per run | refusals range | requests where the runs differ | of which the decision (plan or refusal) differs |
 |---|---|---|---|---|---|---|---|---|
 | E | llmv0 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 14, 14, 13 of 15 | 13–14 | 52, 53, 54 of 55 | 52–54 | 6 of 70 (9%) | 6 |
-| F | llmv0 | 3 (?, GLM-5.4, GLM-5.4) | 34, 34, 34 of 36 | 34–34 | 46, 45, 50 of 55 | 45–50 | 5 of 91 (6%) | 5 |
+| F | llmv0 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 34, 34, 34 of 36 | 34–34 | 46, 45, 50 of 55 | 45–50 | 5 of 91 (6%) | 5 |
 | F | llmv1 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 34, 33, 34 of 36 | 33–34 | 51, 51, 51 of 55 | 51–51 | 1 of 91 (1%) | 1 |

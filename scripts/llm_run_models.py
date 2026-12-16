@@ -26,7 +26,7 @@ R = ROOT / "results"
 PB = R / "planner_benchmark"
 V = PB / "llm_planner"
 
-PAT = re.compile(r"LM (?:planner|v1) (?:regression )?run set (?P<set>[A-H])(?: \(repeat (?P<rep>\d)\))?"
+PAT = re.compile(r"LM (?:planner|v1) (?:regression )?run (?:dev set|on )?set (?P<set>[A-H])(?: \(repeat (?P<rep>\d)\))?"
                  r"|LM planner repeat run (?P<rep2>\d) set (?P<set2>[A-H])")
 
 
@@ -36,6 +36,8 @@ def key_of(desc: str):
         return None
     s = m.group("set") or m.group("set2")
     rep = m.group("rep") or m.group("rep2")
+    if not s and "dev" in desc.lower():
+        return "DEV", 0, ""
     ver = 1 if "v1" in desc else 0
     return s, ver, (f"rep{rep}" if rep else "")
 
