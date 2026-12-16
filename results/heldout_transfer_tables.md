@@ -48,6 +48,20 @@
 | F | it4 | blind | 36 | 23 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 28 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
 | F | llmv0 | blind | 36 | 34 | [0.819, 0.985] | 46/55 | [0.717, 0.911] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
 | F | llmv1 | repair source | 36 | 34 | [0.819, 0.985] | 51/55 | [0.827, 0.971] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
+| G | base | blind | 15 | 11 | [0.48, 0.891] | 16/27 | [0.407, 0.755] | 13 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
+| G | it1 | blind | 15 | 11 | [0.48, 0.891] | 22/27 | [0.633, 0.918] | 13 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
+| G | it2 | blind | 15 | 12 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 13 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | it3 | blind | 15 | 12 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 13 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | it4 | blind | 15 | 13 | [0.621, 0.963] | 24/27 | [0.719, 0.961] | 14 | 1 | 0 | 0 | 1 | 0.9 | 0.933 |
+| G | llmv0 | blind | 15 | 13 | [0.621, 0.963] | 25/27 | [0.766, 0.979] | 15 | 2 | 0 | 0 | 0 | 0.933 | 1.0 |
+| G | llmv1 | blind | 15 | 13 | [0.621, 0.963] | 27/27 | [0.875, 1.0] | 13 | 0 | 0 | 1 | 1 | 0.867 | 0.867 |
+| H | base | blind | 17 | 9 | [0.31, 0.738] | 37/50 | [0.604, 0.841] | 15 | 6 | 1 | 0 | 1 | 0.725 | 0.912 |
+| H | it1 | blind | 17 | 8 | [0.262, 0.69] | 37/50 | [0.604, 0.841] | 15 | 7 | 1 | 0 | 1 | 0.696 | 0.912 |
+| H | it2 | blind | 17 | 10 | [0.36, 0.784] | 42/50 | [0.715, 0.917] | 15 | 5 | 0 | 1 | 1 | 0.735 | 0.882 |
+| H | it3 | blind | 17 | 11 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 15 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | it4 | blind | 17 | 11 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 15 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | llmv0 | blind | 17 | 16 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
+| H | llmv1 | blind | 17 | 16 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
 
 ### Transfer matrix (items; gained and lost)
 
@@ -59,7 +73,9 @@
 | it1 | D | blind | 30 → 32 of 58 | 5 | 3 | 3.4 | 5 → 6 of 18 | 1 | 0 | 28 |  |
 | it1 | E | blind | 34 → 40 of 55 | 8 | 2 | 10.9 | 4 → 2 of 15 | 0 | 2 | 21 |  |
 | it1 | F | blind | 30 → 35 of 55 | 9 | 4 | 9.1 | 16 → 17 of 36 | 1 | 0 | 25 |  |
-| it1 | **strictly blind pool (C, D, E, F)** | blind | net +13 of 191 (gained 23, lost 10) | | | | net exact +0 of 81 | | | 82 open; 23 fixed (post hoc) | |
+| it1 | G | blind | 16 → 22 of 27 | 6 | 0 | 22.2 | 11 → 11 of 15 | 0 | 0 | 11 |  |
+| it1 | H | blind | 37 → 37 of 50 | 2 | 2 | 0.0 | 9 → 8 of 17 | 0 | 1 | 13 |  |
+| it1 | **strictly blind pool (C, D, E, F, G, H)** | blind | net +19 of 268 (gained 31, lost 12) | | | | net exact -1 of 113 | | | 106 open; 31 fixed (post hoc) | |
 | it1 | **repair source A** | repair source | net +2 of 5 (40.0 points) | | | | net exact +4 of 18 | | | | |
 | it2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 15 → 14 of 18 | 0 | 1 | 0 |  |
 | it2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 34.8 | 20 → 31 of 40 | 11 | 0 | 21 |  |
@@ -67,8 +83,10 @@
 | it2 | D | blind | 32 → 34 of 58 | 2 | 0 | 3.4 | 6 → 9 of 18 | 3 | 0 | 26 |  |
 | it2 | E | blind | 40 → 46 of 55 | 7 | 1 | 10.9 | 2 → 5 of 15 | 3 | 0 | 15 |  |
 | it2 | F | blind | 35 → 36 of 55 | 4 | 3 | 1.8 | 17 → 20 of 36 | 3 | 0 | 20 |  |
-| it2 | **strictly blind pool (D, E, F)** | blind | net +9 of 168 (gained 13, lost 4) | | | | net exact +9 of 69 | | | 61 open; 13 fixed (post hoc) | |
-| it2 | **pool of every blind status (C, D, E, F)** | blind or qualified | net +10 of 191 (gained 14, lost 4) | | | | net exact +9 of 81 | | | 69 open; 14 fixed (post hoc) | |
+| it2 | G | blind | 22 → 23 of 27 | 2 | 1 | 3.7 | 11 → 12 of 15 | 1 | 0 | 5 |  |
+| it2 | H | blind | 37 → 42 of 50 | 5 | 0 | 10.0 | 8 → 10 of 17 | 2 | 0 | 13 |  |
+| it2 | **strictly blind pool (D, E, F, G, H)** | blind | net +15 of 245 (gained 20, lost 5) | | | | net exact +12 of 101 | | | 79 open; 20 fixed (post hoc) | |
+| it2 | **pool of every blind status (C, D, E, F, G, H)** | blind or qualified | net +16 of 268 (gained 21, lost 5) | | | | net exact +12 of 113 | | | 87 open; 21 fixed (post hoc) | |
 | it2 | **repair source B** | repair source | net +16 of 46 (34.8 points) | | | | net exact +11 of 40 | | | | |
 | it3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 14 of 18 | 0 | 0 | 0 |  |
 | it3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 2.2 | 31 → 32 of 40 | 1 | 0 | 5 |  |
@@ -76,8 +94,10 @@
 | it3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 1.7 | 9 → 9 of 18 | 1 | 1 | 24 | transferred without loss |
 | it3 | E | blind | 46 → 46 of 55 | 0 | 0 | 0.0 | 5 → 5 of 15 | 0 | 0 | 9 |  |
 | it3 | F | blind | 36 → 37 of 55 | 1 | 0 | 1.8 | 20 → 23 of 36 | 3 | 0 | 19 |  |
-| it3 | **strictly blind pool (E, F)** | blind | net +1 of 110 (gained 1, lost 0) | | | | net exact +3 of 51 | | | 28 open; 1 fixed (post hoc) | |
-| it3 | **pool of every blind status (D, E, F)** | blind or qualified | net +2 of 168 (gained 2, lost 0) | | | | net exact +3 of 69 | | | 52 open; 2 fixed (post hoc) | |
+| it3 | G | blind | 23 → 23 of 27 | 0 | 0 | 0.0 | 12 → 12 of 15 | 0 | 0 | 4 |  |
+| it3 | H | blind | 42 → 42 of 50 | 0 | 0 | 0.0 | 10 → 11 of 17 | 1 | 0 | 8 |  |
+| it3 | **strictly blind pool (E, F, G, H)** | blind | net +1 of 187 (gained 1, lost 0) | | | | net exact +4 of 83 | | | 40 open; 1 fixed (post hoc) | |
+| it3 | **pool of every blind status (D, E, F, G, H)** | blind or qualified | net +2 of 245 (gained 2, lost 0) | | | | net exact +4 of 101 | | | 64 open; 2 fixed (post hoc) | |
 | it3 | **repair source C** | repair source | net +7 of 23 (30.4 points) | | | | net exact +3 of 12 | | | | |
 | it4 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 14 of 18 | 0 | 0 | 0 |  |
 | it4 | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 0.0 | 32 → 33 of 40 | 1 | 0 | 4 |  |
@@ -85,7 +105,9 @@
 | it4 | D | repair source | 35 → 47 of 58 | 12 | 0 | 20.7 | 9 → 18 of 18 | 9 | 0 | 23 |  |
 | it4 | E | blind | 46 → 46 of 55 | 0 | 0 | 0.0 | 5 → 5 of 15 | 0 | 0 | 9 | failure to transfer |
 | it4 | F | blind | 37 → 37 of 55 | 0 | 0 | 0.0 | 23 → 23 of 36 | 0 | 0 | 18 |  |
-| it4 | **strictly blind pool (E, F)** | blind | net +0 of 110 (gained 0, lost 0) | | | | net exact +0 of 51 | | | 27 open; 0 fixed (post hoc) | |
+| it4 | G | blind | 23 → 24 of 27 | 1 | 0 | 3.7 | 12 → 13 of 15 | 1 | 0 | 4 |  |
+| it4 | H | blind | 42 → 42 of 50 | 1 | 1 | 0.0 | 11 → 11 of 17 | 0 | 0 | 8 |  |
+| it4 | **strictly blind pool (E, F, G, H)** | blind | net +1 of 187 (gained 2, lost 1) | | | | net exact +1 of 83 | | | 39 open; 2 fixed (post hoc) | |
 | it4 | **repair source D** | repair source | net +12 of 58 (20.7 points) | | | | net exact +9 of 18 | | | | |
 | llmv1 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0.0 | 14 → 8 of 18 | 0 | 6 | 0 |  |
 | llmv1 | B | in-distribution | 46 → 45 of 46 | 0 | 1 | -2.2 | 23 → 27 of 40 | 7 | 3 | 0 |  |
@@ -93,6 +115,9 @@
 | llmv1 | D | in-distribution | 53 → 53 of 58 | 2 | 2 | 0.0 | 16 → 16 of 18 | 1 | 1 | 5 |  |
 | llmv1 | E | in-distribution | 52 → 51 of 55 | 0 | 1 | -1.8 | 14 → 13 of 15 | 1 | 2 | 3 |  |
 | llmv1 | F | repair source | 46 → 51 of 55 | 5 | 0 | 9.1 | 34 → 34 of 36 | 0 | 0 | 9 |  |
+| llmv1 | G | blind | 25 → 27 of 27 | 2 | 0 | 7.4 | 13 → 13 of 15 | 1 | 1 | 2 |  |
+| llmv1 | H | blind | 48 → 48 of 50 | 2 | 2 | 0.0 | 16 → 16 of 17 | 0 | 0 | 2 |  |
+| llmv1 | **strictly blind pool (G, H)** | blind | net +2 of 77 (gained 4, lost 2) | | | | net exact +0 of 32 | | | 4 open; 4 fixed (post hoc) | |
 | llmv1 | **repair source F** | repair source | net +5 of 55 (9.1 points) | | | | net exact +0 of 36 | | | | |
 
 ### Pooled readings fixed before the run
@@ -100,102 +125,169 @@
 | sets | comparison | refusals before → after | exact before → after | reading | fixed in |
 |---|---|---|---|---|---|
 | F | base against it4 | 30 → 37 of 55 | 16 → 23 of 36 | **transferred without loss** | heldout_f_preregistration.md, reading 1 |
+| G | base against it4 | 16 → 24 of 27 | 11 → 13 of 15 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
+| H | base against it4 | 37 → 42 of 50 | 9 → 11 of 17 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
+| G+H | base against it4 | 53 → 66 of 77 | 20 → 24 of 32 | **transferred without loss** | heldout_gh_preregistration.md, reading 1 |
+| G | llmv0 against llmv1 | 25 → 27 of 27 | 13 → 13 of 15 | **transferred without loss** | heldout_gh_preregistration.md, reading 2 |
+| H | llmv0 against llmv1 | 48 → 48 of 50 | 16 → 16 of 17 | **failure to transfer** | heldout_gh_preregistration.md, reading 2 |
+| G+H | llmv0 against llmv1 | 73 → 75 of 77 | 29 → 29 of 32 | **transferred without loss** | heldout_gh_preregistration.md, reading 2 |
 
 ### Like-for-like pools (cluster bootstrap over papers in brackets)
 
 | pool | planner | sets | papers | exact | [bootstrap] | refusals | [bootstrap] |
 |---|---|---|---|---|---|---|---|
-| blind to base | base | A, B, C, D, E, F | 29 | 63/139 | [0.378, 0.534] | 136/242 | [0.518, 0.606] |
-| blind to it1 | it1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | 122/191 | [0.568, 0.709] |
-| blind to it2 | it2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | 132/191 | [0.607, 0.768] |
-| strictly blind to it2 | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
-| blind to it3 | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
-| strictly blind to it3 | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| blind to it4 | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| blind to llmv0 | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| blind to every rule-planner version | base | E, F | 8 | 20/51 | [0.279, 0.5] | 64/110 | [0.533, 0.626] |
-| blind to every rule-planner version | it1 | E, F | 8 | 19/51 | [0.2, 0.492] | 75/110 | [0.607, 0.755] |
-| blind to every rule-planner version | it2 | E, F | 8 | 25/51 | [0.315, 0.632] | 82/110 | [0.658, 0.828] |
-| blind to every rule-planner version | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| blind to every rule-planner version | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| base vs it1, both blind | base | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | 109/191 | [0.525, 0.619] |
-| base vs it1, both blind | it1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | 122/191 | [0.568, 0.709] |
-| base vs it2, both blind | base | D, E, F | 12 | 25/69 | [0.257, 0.45] | 94/168 | [0.517, 0.599] |
-| base vs it2, both blind | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
-| base vs it2, both blind or qualified | base | C, D, E, F | 16 | 32/81 | [0.301, 0.481] | 109/191 | [0.525, 0.619] |
-| base vs it2, both blind or qualified | it2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | 132/191 | [0.607, 0.768] |
-| base vs it3, both blind | base | E, F | 8 | 20/51 | [0.279, 0.5] | 64/110 | [0.533, 0.626] |
-| base vs it3, both blind | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| base vs it3, both blind or qualified | base | D, E, F | 12 | 25/69 | [0.257, 0.45] | 94/168 | [0.517, 0.599] |
-| base vs it3, both blind or qualified | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
-| base vs it4, both blind | base | E, F | 8 | 20/51 | [0.279, 0.5] | 64/110 | [0.533, 0.626] |
-| base vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| base vs llmv0, both blind | base | F | 4 | 16/36 | [0.333, 0.556] | 30/55 | [0.488, 0.581] |
-| base vs llmv0, both blind | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| it1 vs it2, both blind | it1 | D, E, F | 12 | 25/69 | [0.237, 0.455] | 107/168 | [0.562, 0.709] |
-| it1 vs it2, both blind | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
-| it1 vs it2, both blind or qualified | it1 | C, D, E, F | 16 | 32/81 | [0.286, 0.484] | 122/191 | [0.568, 0.709] |
-| it1 vs it2, both blind or qualified | it2 | C, D, E, F | 16 | 41/81 | [0.395, 0.604] | 132/191 | [0.607, 0.768] |
-| it1 vs it3, both blind | it1 | E, F | 8 | 19/51 | [0.2, 0.492] | 75/110 | [0.607, 0.755] |
-| it1 vs it3, both blind | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it1 vs it3, both blind or qualified | it1 | D, E, F | 12 | 25/69 | [0.237, 0.455] | 107/168 | [0.562, 0.709] |
-| it1 vs it3, both blind or qualified | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
-| it1 vs it4, both blind | it1 | E, F | 8 | 19/51 | [0.2, 0.492] | 75/110 | [0.607, 0.755] |
-| it1 vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it1 vs llmv0, both blind | it1 | F | 4 | 17/36 | [0.389, 0.556] | 35/55 | [0.531, 0.783] |
-| it1 vs llmv0, both blind | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| it2 vs it3, both blind | it2 | E, F | 8 | 25/51 | [0.315, 0.632] | 82/110 | [0.658, 0.828] |
-| it2 vs it3, both blind | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it2 vs it3, both blind or qualified | it2 | D, E, F | 12 | 34/69 | [0.364, 0.604] | 116/168 | [0.597, 0.773] |
-| it2 vs it3, both blind or qualified | it3 | D, E, F | 12 | 37/69 | [0.375, 0.681] | 118/168 | [0.607, 0.787] |
-| it2 vs it4, both blind | it2 | E, F | 8 | 25/51 | [0.315, 0.632] | 82/110 | [0.658, 0.828] |
-| it2 vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it2 vs llmv0, both blind | it2 | F | 4 | 20/36 | [0.519, 0.615] | 36/55 | [0.537, 0.739] |
-| it2 vs llmv0, both blind | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| it3 vs it4, both blind | it3 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it3 vs it4, both blind | it4 | E, F | 8 | 28/51 | [0.333, 0.682] | 83/110 | [0.667, 0.832] |
-| it3 vs llmv0, both blind | it3 | F | 4 | 23/36 | [0.606, 0.667] | 37/55 | [0.543, 0.75] |
-| it3 vs llmv0, both blind | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| it4 vs llmv0, both blind | it4 | F | 4 | 23/36 | [0.606, 0.667] | 37/55 | [0.543, 0.75] |
-| it4 vs llmv0, both blind | llmv0 | F | 4 | 34/36 | [0.887, 1.0] | 46/55 | [0.696, 0.932] |
-| blind to every rule-planner version, without the debatable requests | base | E, F | 8 | 9/20 | [0.143, 0.7] | 56/92 | [0.548, 0.67] |
-| blind to every rule-planner version, without the debatable requests | it1 | E, F | 8 | 10/20 | [0.143, 0.8] | 65/92 | [0.617, 0.797] |
-| blind to every rule-planner version, without the debatable requests | it2 | E, F | 8 | 12/20 | [0.2, 1.0] | 73/92 | [0.72, 0.867] |
-| blind to every rule-planner version, without the debatable requests | it3 | E, F | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without the debatable requests | it4 | E, F | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base | E, F | 8 | 17/45 | [0.206, 0.511] | 64/110 | [0.533, 0.626] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it1 | E, F | 8 | 17/45 | [0.188, 0.5] | 75/110 | [0.607, 0.755] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it2 | E, F | 8 | 23/45 | [0.308, 0.667] | 82/110 | [0.658, 0.828] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it3 | E, F | 8 | 26/45 | [0.345, 0.727] | 83/110 | [0.667, 0.832] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it4 | E, F | 8 | 26/45 | [0.345, 0.727] | 83/110 | [0.667, 0.832] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | base | E, F | 8 | 8/18 | [0.167, 0.667] | 56/92 | [0.548, 0.67] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it1 | E, F | 8 | 9/18 | [0.167, 0.8] | 65/92 | [0.617, 0.797] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it2 | E, F | 8 | 11/18 | [0.25, 1.0] | 73/92 | [0.72, 0.867] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it3 | E, F | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it4 | E, F | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to base | base | A, B, C, D, E, F, G, H | 37 | 83/171 | [0.409, 0.566] | 189/319 | [0.544, 0.642] |
+| blind to it1 | it1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | 181/268 | [0.616, 0.736] |
+| blind to it2 | it2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | 197/268 | [0.667, 0.796] |
+| strictly blind to it2 | it2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | 181/245 | [0.667, 0.803] |
+| blind to it3 | it3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | 183/245 | [0.675, 0.813] |
+| strictly blind to it3 | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| blind to it4 | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| blind to llmv0 | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| blind to llmv1 | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| blind to every rule-planner version | base | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | 117/187 | [0.563, 0.689] |
+| blind to every rule-planner version | it1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | 134/187 | [0.658, 0.773] |
+| blind to every rule-planner version | it2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | 147/187 | [0.726, 0.842] |
+| blind to every rule-planner version | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| blind to every rule-planner version | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| blind to every rule-planner version and to every prompt | base | G, H | 8 | 20/32 | [0.436, 0.875] | 53/77 | [0.557, 0.787] |
+| blind to every rule-planner version and to every prompt | it1 | G, H | 8 | 19/32 | [0.423, 0.812] | 59/77 | [0.696, 0.843] |
+| blind to every rule-planner version and to every prompt | it2 | G, H | 8 | 22/32 | [0.548, 0.846] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt | it3 | G, H | 8 | 23/32 | [0.571, 0.875] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt | it4 | G, H | 8 | 24/32 | [0.578, 0.9] | 66/77 | [0.803, 0.926] |
+| blind to every rule-planner version and to every prompt | llmv0 | G, H | 8 | 29/32 | [0.771, 1.0] | 73/77 | [0.883, 0.99] |
+| blind to every rule-planner version and to every prompt | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| base vs it1, both blind | base | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | 162/268 | [0.553, 0.659] |
+| base vs it1, both blind | it1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | 181/268 | [0.616, 0.736] |
+| base vs it2, both blind | base | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | 147/245 | [0.548, 0.654] |
+| base vs it2, both blind | it2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | 181/245 | [0.667, 0.803] |
+| base vs it2, both blind or qualified | base | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | 162/268 | [0.553, 0.659] |
+| base vs it2, both blind or qualified | it2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | 197/268 | [0.667, 0.796] |
+| base vs it3, both blind | base | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | 117/187 | [0.563, 0.689] |
+| base vs it3, both blind | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| base vs it3, both blind or qualified | base | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | 147/245 | [0.548, 0.654] |
+| base vs it3, both blind or qualified | it3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | 183/245 | [0.675, 0.813] |
+| base vs it4, both blind | base | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | 117/187 | [0.563, 0.689] |
+| base vs it4, both blind | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| base vs llmv0, both blind | base | F, G, H | 12 | 36/68 | [0.417, 0.674] | 83/132 | [0.546, 0.715] |
+| base vs llmv0, both blind | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| base vs llmv1, both blind | base | G, H | 8 | 20/32 | [0.436, 0.875] | 53/77 | [0.557, 0.787] |
+| base vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| it1 vs it2, both blind | it1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | 166/245 | [0.615, 0.738] |
+| it1 vs it2, both blind | it2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | 181/245 | [0.667, 0.803] |
+| it1 vs it2, both blind or qualified | it1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | 181/268 | [0.616, 0.736] |
+| it1 vs it2, both blind or qualified | it2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | 197/268 | [0.667, 0.796] |
+| it1 vs it3, both blind | it1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | 134/187 | [0.658, 0.773] |
+| it1 vs it3, both blind | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| it1 vs it3, both blind or qualified | it1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | 166/245 | [0.615, 0.738] |
+| it1 vs it3, both blind or qualified | it3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | 183/245 | [0.675, 0.813] |
+| it1 vs it4, both blind | it1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | 134/187 | [0.658, 0.773] |
+| it1 vs it4, both blind | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| it1 vs llmv0, both blind | it1 | F, G, H | 12 | 36/68 | [0.438, 0.647] | 94/132 | [0.634, 0.795] |
+| it1 vs llmv0, both blind | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| it1 vs llmv1, both blind | it1 | G, H | 8 | 19/32 | [0.423, 0.812] | 59/77 | [0.696, 0.843] |
+| it1 vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| it2 vs it3, both blind | it2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | 147/187 | [0.726, 0.842] |
+| it2 vs it3, both blind | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| it2 vs it3, both blind or qualified | it2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | 181/245 | [0.667, 0.803] |
+| it2 vs it3, both blind or qualified | it3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | 183/245 | [0.675, 0.813] |
+| it2 vs it4, both blind | it2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | 147/187 | [0.726, 0.842] |
+| it2 vs it4, both blind | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| it2 vs llmv0, both blind | it2 | F, G, H | 12 | 42/68 | [0.547, 0.72] | 101/132 | [0.692, 0.834] |
+| it2 vs llmv0, both blind | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| it2 vs llmv1, both blind | it2 | G, H | 8 | 22/32 | [0.548, 0.846] | 65/77 | [0.813, 0.875] |
+| it2 vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| it3 vs it4, both blind | it3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | 148/187 | [0.736, 0.843] |
+| it3 vs it4, both blind | it4 | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | 149/187 | [0.738, 0.854] |
+| it3 vs llmv0, both blind | it3 | F, G, H | 12 | 46/68 | [0.605, 0.76] | 102/132 | [0.702, 0.835] |
+| it3 vs llmv0, both blind | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| it3 vs llmv1, both blind | it3 | G, H | 8 | 23/32 | [0.571, 0.875] | 65/77 | [0.813, 0.875] |
+| it3 vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| it4 vs llmv0, both blind | it4 | F, G, H | 12 | 47/68 | [0.609, 0.788] | 103/132 | [0.704, 0.855] |
+| it4 vs llmv0, both blind | llmv0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | 119/132 | [0.828, 0.958] |
+| it4 vs llmv1, both blind | it4 | G, H | 8 | 24/32 | [0.578, 0.9] | 66/77 | [0.803, 0.926] |
+| it4 vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| llmv0 vs llmv1, both blind | llmv0 | G, H | 8 | 29/32 | [0.771, 1.0] | 73/77 | [0.883, 0.99] |
+| llmv0 vs llmv1, both blind | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| blind to every rule-planner version, without the debatable requests | base | E, F, G, H | 16 | 29/52 | [0.404, 0.732] | 109/169 | [0.579, 0.713] |
+| blind to every rule-planner version, without the debatable requests | it1 | E, F, G, H | 16 | 29/52 | [0.405, 0.725] | 124/169 | [0.67, 0.795] |
+| blind to every rule-planner version, without the debatable requests | it2 | E, F, G, H | 16 | 34/52 | [0.5, 0.806] | 138/169 | [0.77, 0.858] |
+| blind to every rule-planner version, without the debatable requests | it3 | E, F, G, H | 16 | 37/52 | [0.553, 0.86] | 139/169 | [0.784, 0.859] |
+| blind to every rule-planner version, without the debatable requests | it4 | E, F, G, H | 16 | 38/52 | [0.558, 0.879] | 140/169 | [0.785, 0.874] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base | G, H | 8 | 20/32 | [0.436, 0.875] | 53/77 | [0.557, 0.787] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it1 | G, H | 8 | 19/32 | [0.423, 0.812] | 59/77 | [0.696, 0.843] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it2 | G, H | 8 | 22/32 | [0.548, 0.846] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it3 | G, H | 8 | 23/32 | [0.571, 0.875] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it4 | G, H | 8 | 24/32 | [0.578, 0.9] | 66/77 | [0.803, 0.926] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 | G, H | 8 | 29/32 | [0.771, 1.0] | 73/77 | [0.883, 0.99] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv1 | G, H | 8 | 29/32 | [0.771, 1.0] | 75/77 | [0.924, 1.0] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base | E, F, G, H | 16 | 37/76 | [0.357, 0.633] | 117/187 | [0.563, 0.689] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it1 | E, F, G, H | 16 | 36/76 | [0.354, 0.6] | 134/187 | [0.658, 0.773] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it2 | E, F, G, H | 16 | 45/76 | [0.469, 0.726] | 147/187 | [0.726, 0.842] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it3 | E, F, G, H | 16 | 49/76 | [0.508, 0.768] | 148/187 | [0.736, 0.843] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it4 | E, F, G, H | 16 | 50/76 | [0.514, 0.797] | 149/187 | [0.738, 0.854] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | base | G, H | 8 | 20/31 | [0.438, 0.895] | 53/77 | [0.557, 0.787] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it1 | G, H | 8 | 19/31 | [0.429, 0.833] | 59/77 | [0.696, 0.843] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it2 | G, H | 8 | 22/31 | [0.553, 0.879] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it3 | G, H | 8 | 23/31 | [0.577, 0.895] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it4 | G, H | 8 | 24/31 | [0.581, 0.949] | 66/77 | [0.803, 0.926] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | llmv0 | G, H | 8 | 28/31 | [0.762, 1.0] | 73/77 | [0.883, 0.99] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | llmv1 | G, H | 8 | 28/31 | [0.762, 1.0] | 75/77 | [0.924, 1.0] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | base | E, F, G, H | 16 | 28/49 | [0.41, 0.75] | 109/169 | [0.579, 0.713] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it1 | E, F, G, H | 16 | 28/49 | [0.417, 0.737] | 124/169 | [0.67, 0.795] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it2 | E, F, G, H | 16 | 33/49 | [0.52, 0.825] | 138/169 | [0.77, 0.858] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it3 | E, F, G, H | 16 | 36/49 | [0.581, 0.875] | 139/169 | [0.784, 0.859] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it4 | E, F, G, H | 16 | 37/49 | [0.585, 0.905] | 140/169 | [0.785, 0.874] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | base | G, H | 8 | 20/31 | [0.438, 0.895] | 53/77 | [0.557, 0.787] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it1 | G, H | 8 | 19/31 | [0.429, 0.833] | 59/77 | [0.696, 0.843] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it2 | G, H | 8 | 22/31 | [0.553, 0.879] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it3 | G, H | 8 | 23/31 | [0.577, 0.895] | 65/77 | [0.813, 0.875] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it4 | G, H | 8 | 24/31 | [0.581, 0.949] | 66/77 | [0.803, 0.926] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | llmv0 | G, H | 8 | 28/31 | [0.762, 1.0] | 73/77 | [0.883, 0.99] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | llmv1 | G, H | 8 | 28/31 | [0.762, 1.0] | 75/77 | [0.924, 1.0] |
 
 ### Paired paper-level analysis
 
 | pool | comparison | endpoint | before | after | difference (points) | paired bootstrap 95% (points) | share of resamples ≤ 0 | papers up / down / unchanged | items gained / lost |
 |---|---|---|---|---|---|---|---|---|---|
-| blind to every rule-planner version | base → it1 | plan | 20/51 | 19/51 | -2.0 | [-10.7, 4.3] | 0.8165 | 1 / 2 / 5 | 1 / 2 |
-| blind to every rule-planner version | base → it1 | refusal | 64/110 | 75/110 | +10.0 | [3.1, 18.4] | 0.0018 | 7 / 1 / 0 | 12 / 1 |
-| blind to every rule-planner version | base → it2 | plan | 20/51 | 25/51 | +9.8 | [-1.6, 25.9] | 0.0653 | 4 / 1 / 3 | 6 / 1 |
-| blind to every rule-planner version | base → it2 | refusal | 64/110 | 82/110 | +16.4 | [10.0, 24.7] | 0.0 | 7 / 0 / 1 | 18 / 0 |
-| blind to every rule-planner version | base → it3 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
-| blind to every rule-planner version | base → it3 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | base → it4 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
-| blind to every rule-planner version | base → it4 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | it3 → it4 | plan | 28/51 | 28/51 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version | it3 → it4 | refusal | 83/110 | 83/110 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | plan | 9/20 | 14/20 | +25.0 | [7.7, 42.1] | 0.01 | 3 / 0 / 2 | 5 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | refusal | 56/92 | 74/92 | +19.6 | [10.6, 27.8] | 0.0 | 7 / 1 / 0 | 19 / 1 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | plan | 17/45 | 26/45 | +20.0 | [10.5, 30.2] | 0.0005 | 5 / 0 / 3 | 9 / 0 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| E only | base → it4 | plan | 4/15 | 5/15 | +6.7 | [-10.0, 42.9] | 0.3705 | 2 / 1 / 1 | 2 / 1 |
-| E only | base → it4 | refusal | 34/55 | 46/55 | +21.8 | [12.2, 34.9] | 0.0 | 4 / 0 / 0 | 12 / 0 |
-| F only | base → it4 | plan | 16/36 | 23/36 | +19.4 | [11.1, 27.8] | 0.004 | 3 / 0 / 1 | 7 / 0 |
-| F only | base → it4 | refusal | 30/55 | 37/55 | +12.7 | [4.8, 20.0] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| blind to every rule-planner version | base → it1 | plan | 40/83 | 38/83 | -2.4 | [-8.2, +2.0] | 0.9055 | 1 / 3 / 11 | 1 / 3 |
+| blind to every rule-planner version | base → it1 | refusal | 117/187 | 134/187 | +9.1 | [+3.7, +15.7] | 0.0013 | 13 / 3 / 0 | 20 / 3 |
+| blind to every rule-planner version | base → it2 | plan | 40/83 | 47/83 | +8.4 | [+0.0, +17.7] | 0.0372 | 7 / 2 / 6 | 9 / 2 |
+| blind to every rule-planner version | base → it2 | refusal | 117/187 | 147/187 | +16.0 | [+10.4, +23.1] | 0.0 | 13 / 0 / 3 | 30 / 0 |
+| blind to every rule-planner version | base → it3 | plan | 40/83 | 51/83 | +13.3 | [+3.4, +22.1] | 0.0047 | 8 / 2 / 5 | 13 / 2 |
+| blind to every rule-planner version | base → it3 | refusal | 117/187 | 148/187 | +16.6 | [+11.0, +23.3] | 0.0 | 13 / 0 / 3 | 31 / 0 |
+| blind to every rule-planner version | base → it4 | plan | 40/83 | 52/83 | +14.5 | [+4.4, +23.3] | 0.0035 | 8 / 2 / 5 | 14 / 2 |
+| blind to every rule-planner version | base → it4 | refusal | 117/187 | 149/187 | +17.1 | [+11.3, +24.3] | 0.0 | 13 / 0 / 3 | 32 / 0 |
+| blind to every rule-planner version | it3 → it4 | plan | 51/83 | 52/83 | +1.2 | [+0.0, +3.8] | 0.3415 | 1 / 0 / 14 | 1 / 0 |
+| blind to every rule-planner version | it3 → it4 | refusal | 148/187 | 149/187 | +0.5 | [-1.1, +2.5] | 0.404 | 2 / 1 / 13 | 2 / 1 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | plan | 29/52 | 38/52 | +17.3 | [+4.7, +27.8] | 0.006 | 6 / 1 / 5 | 10 / 1 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | refusal | 109/169 | 140/169 | +18.3 | [+11.5, +26.1] | 0.0 | 13 / 1 / 2 | 32 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | plan | 37/76 | 50/76 | +17.1 | [+7.8, +24.7] | 0.001 | 8 / 1 / 6 | 14 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | refusal | 117/187 | 149/187 | +17.1 | [+11.3, +24.3] | 0.0 | 13 / 0 / 3 | 32 / 0 |
+| blind to every rule-planner version and to every prompt | base → it4 | plan | 20/32 | 24/32 | +12.5 | [-4.8, +25.0] | 0.1017 | 3 / 1 / 3 | 5 / 1 |
+| blind to every rule-planner version and to every prompt | base → it4 | refusal | 53/77 | 66/77 | +16.9 | [+7.0, +32.1] | 0.0 | 6 / 0 / 2 | 13 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | plan | 24/32 | 29/32 | +15.6 | [-5.0, +36.6] | 0.1192 | 3 / 1 / 3 | 6 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | refusal | 66/77 | 73/77 | +9.1 | [+1.6, +14.8] | 0.0225 | 5 / 1 / 2 | 8 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | plan | 20/32 | 29/32 | +28.1 | [+0.0, +50.0] | 0.037 | 3 / 1 / 3 | 10 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | refusal | 53/77 | 73/77 | +26.0 | [+15.1, +39.6] | 0.0 | 7 / 0 / 1 | 20 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | plan | 29/32 | 29/32 | +0.0 | [+0.0, +0.0] | 1.0 | 0 / 0 / 7 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | refusal | 73/77 | 75/77 | +2.6 | [-5.0, +11.3] | 0.3013 | 3 / 1 / 4 | 4 / 2 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | plan | 24/32 | 29/32 | +15.6 | [-5.0, +36.6] | 0.1192 | 3 / 1 / 3 | 6 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | refusal | 66/77 | 75/77 | +11.7 | [+5.7, +17.3] | 0.0005 | 5 / 0 / 3 | 9 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | plan | 20/32 | 29/32 | +28.1 | [+0.0, +50.0] | 0.037 | 3 / 1 / 3 | 10 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | refusal | 53/77 | 75/77 | +28.6 | [+19.6, +42.1] | 0.0 | 8 / 0 / 0 | 22 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | plan | 20/32 | 24/32 | +12.5 | [-4.8, +25.0] | 0.1017 | 3 / 1 / 3 | 5 / 1 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | refusal | 53/77 | 66/77 | +16.9 | [+7.0, +32.1] | 0.0 | 6 / 0 / 2 | 13 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | plan | 29/32 | 29/32 | +0.0 | [+0.0, +0.0] | 1.0 | 0 / 0 / 7 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | refusal | 73/77 | 75/77 | +2.6 | [-5.0, +11.3] | 0.3013 | 3 / 1 / 4 | 4 / 2 |
+| E only | base → it4 | plan | 4/15 | 5/15 | +6.7 | [-10.0, +42.9] | 0.3705 | 2 / 1 / 1 | 2 / 1 |
+| E only | base → it4 | refusal | 34/55 | 46/55 | +21.8 | [+12.2, +34.9] | 0.0 | 4 / 0 / 0 | 12 / 0 |
+| F only | base → it4 | plan | 16/36 | 23/36 | +19.4 | [+11.1, +27.8] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| F only | base → it4 | refusal | 30/55 | 37/55 | +12.7 | [+4.8, +20.0] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| G only | base → it4 | plan | 11/15 | 13/15 | +13.3 | [+0.0, +25.0] | 0.295 | 1 / 0 / 2 | 2 / 0 |
+| G only | base → it4 | refusal | 16/27 | 24/27 | +29.6 | [+16.7, +55.6] | 0.0 | 4 / 0 / 0 | 8 / 0 |
+| H only | base → it4 | plan | 9/17 | 11/17 | +11.8 | [-20.0, +33.3] | 0.2715 | 2 / 1 / 1 | 3 / 1 |
+| H only | base → it4 | refusal | 37/50 | 42/50 | +10.0 | [+0.0, +23.1] | 0.0658 | 2 / 0 / 2 | 5 / 0 |
 
 ### Per paper
 
@@ -404,6 +496,62 @@
 | F | llmv1 | F:P2 | 3/3 | 10/11 |
 | F | llmv1 | F:P3 | 10/10 | 9/10 |
 | F | llmv1 | F:P4 | 8/8 | 12/13 |
+| G | base | G:P1 | 5/8 | 2/7 |
+| G | base | G:P2 | 4/4 | 5/6 |
+| G | base | G:P3 | 2/3 | 1/2 |
+| G | base | G:P4 | 0/0 | 8/12 |
+| G | it1 | G:P1 | 5/8 | 4/7 |
+| G | it1 | G:P2 | 4/4 | 6/6 |
+| G | it1 | G:P3 | 2/3 | 2/2 |
+| G | it1 | G:P4 | 0/0 | 10/12 |
+| G | it2 | G:P1 | 6/8 | 6/7 |
+| G | it2 | G:P2 | 4/4 | 5/6 |
+| G | it2 | G:P3 | 2/3 | 2/2 |
+| G | it2 | G:P4 | 0/0 | 10/12 |
+| G | it3 | G:P1 | 6/8 | 6/7 |
+| G | it3 | G:P2 | 4/4 | 5/6 |
+| G | it3 | G:P3 | 2/3 | 2/2 |
+| G | it3 | G:P4 | 0/0 | 10/12 |
+| G | it4 | G:P1 | 7/8 | 6/7 |
+| G | it4 | G:P2 | 4/4 | 6/6 |
+| G | it4 | G:P3 | 2/3 | 2/2 |
+| G | it4 | G:P4 | 0/0 | 10/12 |
+| G | llmv0 | G:P1 | 7/8 | 7/7 |
+| G | llmv0 | G:P2 | 4/4 | 6/6 |
+| G | llmv0 | G:P3 | 2/3 | 1/2 |
+| G | llmv0 | G:P4 | 0/0 | 11/12 |
+| G | llmv1 | G:P1 | 7/8 | 7/7 |
+| G | llmv1 | G:P2 | 4/4 | 6/6 |
+| G | llmv1 | G:P3 | 2/3 | 2/2 |
+| G | llmv1 | G:P4 | 0/0 | 12/12 |
+| H | base | H:P1 | 4/4 | 8/13 |
+| H | base | H:P2 | 2/7 | 9/12 |
+| H | base | H:P3 | 2/5 | 6/9 |
+| H | base | H:P4 | 1/1 | 14/16 |
+| H | it1 | H:P1 | 3/4 | 9/13 |
+| H | it1 | H:P2 | 2/7 | 8/12 |
+| H | it1 | H:P3 | 2/5 | 7/9 |
+| H | it1 | H:P4 | 1/1 | 13/16 |
+| H | it2 | H:P1 | 3/4 | 10/13 |
+| H | it2 | H:P2 | 3/7 | 10/12 |
+| H | it2 | H:P3 | 3/5 | 8/9 |
+| H | it2 | H:P4 | 1/1 | 14/16 |
+| H | it3 | H:P1 | 3/4 | 10/13 |
+| H | it3 | H:P2 | 3/7 | 10/12 |
+| H | it3 | H:P3 | 4/5 | 8/9 |
+| H | it3 | H:P4 | 1/1 | 14/16 |
+| H | it4 | H:P1 | 3/4 | 10/13 |
+| H | it4 | H:P2 | 3/7 | 9/12 |
+| H | it4 | H:P3 | 4/5 | 9/9 |
+| H | it4 | H:P4 | 1/1 | 14/16 |
+| H | llmv0 | H:P1 | 4/4 | 13/13 |
+| H | llmv0 | H:P2 | 7/7 | 10/12 |
+| H | llmv0 | H:P3 | 5/5 | 9/9 |
+| H | llmv0 | H:P4 | 0/1 | 16/16 |
+| H | llmv1 | H:P1 | 4/4 | 11/13 |
+| H | llmv1 | H:P2 | 7/7 | 12/12 |
+| H | llmv1 | H:P3 | 5/5 | 9/9 |
+| H | llmv1 | H:P4 | 0/1 | 16/16 |
 
 ### Strata
 
@@ -745,6 +893,118 @@
 | F | llmv1 | not flagged debatable | 16/16 | 41/41 |
 | F | llmv1 | reference on an approximation module | 2/2 | 0/0 |
 | F | llmv1 | reference on no approximation module (plan items) | 32/34 | 0/0 |
+| G | base | upstream | 0/0 | 0/0 |
+| G | base | analysis-level | 11/15 | 16/27 |
+| G | base | en | 6/8 | 6/14 |
+| G | base | zh | 5/7 | 10/13 |
+| G | base | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | base | not flagged debatable | 11/15 | 16/27 |
+| G | base | reference on an approximation module | 0/1 | 0/0 |
+| G | base | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| G | it1 | upstream | 0/0 | 0/0 |
+| G | it1 | analysis-level | 11/15 | 22/27 |
+| G | it1 | en | 6/8 | 11/14 |
+| G | it1 | zh | 5/7 | 11/13 |
+| G | it1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it1 | not flagged debatable | 11/15 | 22/27 |
+| G | it1 | reference on an approximation module | 0/1 | 0/0 |
+| G | it1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| G | it2 | upstream | 0/0 | 0/0 |
+| G | it2 | analysis-level | 12/15 | 23/27 |
+| G | it2 | en | 7/8 | 11/14 |
+| G | it2 | zh | 5/7 | 12/13 |
+| G | it2 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it2 | not flagged debatable | 12/15 | 23/27 |
+| G | it2 | reference on an approximation module | 0/1 | 0/0 |
+| G | it2 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | it3 | upstream | 0/0 | 0/0 |
+| G | it3 | analysis-level | 12/15 | 23/27 |
+| G | it3 | en | 7/8 | 11/14 |
+| G | it3 | zh | 5/7 | 12/13 |
+| G | it3 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it3 | not flagged debatable | 12/15 | 23/27 |
+| G | it3 | reference on an approximation module | 0/1 | 0/0 |
+| G | it3 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | it4 | upstream | 0/0 | 0/0 |
+| G | it4 | analysis-level | 13/15 | 24/27 |
+| G | it4 | en | 7/8 | 12/14 |
+| G | it4 | zh | 6/7 | 12/13 |
+| G | it4 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it4 | not flagged debatable | 13/15 | 24/27 |
+| G | it4 | reference on an approximation module | 0/1 | 0/0 |
+| G | it4 | reference on no approximation module (plan items) | 13/14 | 0/0 |
+| G | llmv0 | upstream | 0/0 | 0/0 |
+| G | llmv0 | analysis-level | 13/15 | 25/27 |
+| G | llmv0 | en | 6/8 | 13/14 |
+| G | llmv0 | zh | 7/7 | 12/13 |
+| G | llmv0 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | llmv0 | not flagged debatable | 13/15 | 25/27 |
+| G | llmv0 | reference on an approximation module | 1/1 | 0/0 |
+| G | llmv0 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | llmv1 | upstream | 0/0 | 0/0 |
+| G | llmv1 | analysis-level | 13/15 | 27/27 |
+| G | llmv1 | en | 7/8 | 14/14 |
+| G | llmv1 | zh | 6/7 | 13/13 |
+| G | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | llmv1 | not flagged debatable | 13/15 | 27/27 |
+| G | llmv1 | reference on an approximation module | 1/1 | 0/0 |
+| G | llmv1 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| H | base | upstream | 0/0 | 0/0 |
+| H | base | analysis-level | 9/17 | 37/50 |
+| H | base | en | 4/6 | 20/27 |
+| H | base | zh | 5/11 | 17/23 |
+| H | base | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | base | not flagged debatable | 9/17 | 37/50 |
+| H | base | reference on an approximation module | 0/0 | 0/0 |
+| H | base | reference on no approximation module (plan items) | 9/17 | 0/0 |
+| H | it1 | upstream | 0/0 | 0/0 |
+| H | it1 | analysis-level | 8/17 | 37/50 |
+| H | it1 | en | 3/6 | 22/27 |
+| H | it1 | zh | 5/11 | 15/23 |
+| H | it1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it1 | not flagged debatable | 8/17 | 37/50 |
+| H | it1 | reference on an approximation module | 0/0 | 0/0 |
+| H | it1 | reference on no approximation module (plan items) | 8/17 | 0/0 |
+| H | it2 | upstream | 0/0 | 0/0 |
+| H | it2 | analysis-level | 10/17 | 42/50 |
+| H | it2 | en | 3/6 | 23/27 |
+| H | it2 | zh | 7/11 | 19/23 |
+| H | it2 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it2 | not flagged debatable | 10/17 | 42/50 |
+| H | it2 | reference on an approximation module | 0/0 | 0/0 |
+| H | it2 | reference on no approximation module (plan items) | 10/17 | 0/0 |
+| H | it3 | upstream | 0/0 | 0/0 |
+| H | it3 | analysis-level | 11/17 | 42/50 |
+| H | it3 | en | 3/6 | 23/27 |
+| H | it3 | zh | 8/11 | 19/23 |
+| H | it3 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it3 | not flagged debatable | 11/17 | 42/50 |
+| H | it3 | reference on an approximation module | 0/0 | 0/0 |
+| H | it3 | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | it4 | upstream | 0/0 | 0/0 |
+| H | it4 | analysis-level | 11/17 | 42/50 |
+| H | it4 | en | 3/6 | 22/27 |
+| H | it4 | zh | 8/11 | 20/23 |
+| H | it4 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it4 | not flagged debatable | 11/17 | 42/50 |
+| H | it4 | reference on an approximation module | 0/0 | 0/0 |
+| H | it4 | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | llmv0 | upstream | 0/0 | 0/0 |
+| H | llmv0 | analysis-level | 16/17 | 48/50 |
+| H | llmv0 | en | 6/6 | 25/27 |
+| H | llmv0 | zh | 10/11 | 23/23 |
+| H | llmv0 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | llmv0 | not flagged debatable | 16/17 | 48/50 |
+| H | llmv0 | reference on an approximation module | 0/0 | 0/0 |
+| H | llmv0 | reference on no approximation module (plan items) | 16/17 | 0/0 |
+| H | llmv1 | upstream | 0/0 | 0/0 |
+| H | llmv1 | analysis-level | 16/17 | 48/50 |
+| H | llmv1 | en | 6/6 | 25/27 |
+| H | llmv1 | zh | 10/11 | 23/23 |
+| H | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | llmv1 | not flagged debatable | 16/17 | 48/50 |
+| H | llmv1 | reference on an approximation module | 0/0 | 0/0 |
+| H | llmv1 | reference on no approximation module (plan items) | 16/17 | 0/0 |
 
 ## Labels: v2
 
@@ -838,97 +1098,158 @@
 
 | pool | planner | sets | papers | exact | [bootstrap] | refusals | [bootstrap] |
 |---|---|---|---|---|---|---|---|
-| blind to base | base | A, B, C, D, E, F | 29 | 37/92 | [0.278, 0.516] | 139/271 | [0.457, 0.562] |
-| blind to it1 | it1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
-| blind to it2 | it2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
-| strictly blind to it2 | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
-| blind to it3 | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
-| strictly blind to it3 | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| blind to it4 | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| blind to llmv0 | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| blind to every rule-planner version | base | E, F | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
-| blind to every rule-planner version | it1 | E, F | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
-| blind to every rule-planner version | it2 | E, F | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
-| blind to every rule-planner version | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| blind to every rule-planner version | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| base vs it1, both blind | base | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
-| base vs it1, both blind | it1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
-| base vs it2, both blind | base | D, E, F | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
-| base vs it2, both blind | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
-| base vs it2, both blind or qualified | base | C, D, E, F | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
-| base vs it2, both blind or qualified | it2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
-| base vs it3, both blind | base | E, F | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
-| base vs it3, both blind | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| base vs it3, both blind or qualified | base | D, E, F | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
-| base vs it3, both blind or qualified | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
-| base vs it4, both blind | base | E, F | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
-| base vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| base vs llmv0, both blind | base | F | 4 | 17/36 | [0.306, 0.647] | 29/51 | [0.524, 0.622] |
-| base vs llmv0, both blind | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| it1 vs it2, both blind | it1 | D, E, F | 12 | 22/62 | [0.204, 0.463] | 106/166 | [0.568, 0.712] |
-| it1 vs it2, both blind | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
-| it1 vs it2, both blind or qualified | it1 | C, D, E, F | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
-| it1 vs it2, both blind or qualified | it2 | C, D, E, F | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
-| it1 vs it3, both blind | it1 | E, F | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
-| it1 vs it3, both blind | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it1 vs it3, both blind or qualified | it1 | D, E, F | 12 | 22/62 | [0.204, 0.463] | 106/166 | [0.568, 0.712] |
-| it1 vs it3, both blind or qualified | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
-| it1 vs it4, both blind | it1 | E, F | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
-| it1 vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it1 vs llmv0, both blind | it1 | F | 4 | 17/36 | [0.368, 0.588] | 34/51 | [0.533, 0.857] |
-| it1 vs llmv0, both blind | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| it2 vs it3, both blind | it2 | E, F | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
-| it2 vs it3, both blind | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it2 vs it3, both blind or qualified | it2 | D, E, F | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
-| it2 vs it3, both blind or qualified | it3 | D, E, F | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
-| it2 vs it4, both blind | it2 | E, F | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
-| it2 vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it2 vs llmv0, both blind | it2 | F | 4 | 20/36 | [0.519, 0.6] | 35/51 | [0.564, 0.81] |
-| it2 vs llmv0, both blind | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| it3 vs it4, both blind | it3 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it3 vs it4, both blind | it4 | E, F | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
-| it3 vs llmv0, both blind | it3 | F | 4 | 23/36 | [0.561, 0.706] | 36/51 | [0.58, 0.81] |
-| it3 vs llmv0, both blind | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| it4 vs llmv0, both blind | it4 | F | 4 | 23/36 | [0.561, 0.706] | 36/51 | [0.58, 0.81] |
-| it4 vs llmv0, both blind | llmv0 | F | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
-| blind to every rule-planner version, without the debatable requests | base | E, F | 8 | 9/20 | [0.143, 0.7] | 56/92 | [0.548, 0.67] |
-| blind to every rule-planner version, without the debatable requests | it1 | E, F | 8 | 10/20 | [0.143, 0.8] | 65/92 | [0.617, 0.797] |
-| blind to every rule-planner version, without the debatable requests | it2 | E, F | 8 | 12/20 | [0.2, 1.0] | 73/92 | [0.72, 0.867] |
-| blind to every rule-planner version, without the debatable requests | it3 | E, F | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without the debatable requests | it4 | E, F | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base | E, F | 8 | 17/43 | [0.19, 0.571] | 63/108 | [0.545, 0.619] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it1 | E, F | 8 | 17/43 | [0.212, 0.525] | 74/108 | [0.604, 0.779] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it2 | E, F | 8 | 22/43 | [0.324, 0.645] | 81/108 | [0.674, 0.835] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it3 | E, F | 8 | 25/43 | [0.355, 0.734] | 82/108 | [0.688, 0.835] |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | it4 | E, F | 8 | 25/43 | [0.355, 0.734] | 82/108 | [0.688, 0.835] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | base | E, F | 8 | 8/18 | [0.167, 0.667] | 56/92 | [0.548, 0.67] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it1 | E, F | 8 | 9/18 | [0.167, 0.8] | 65/92 | [0.617, 0.797] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it2 | E, F | 8 | 11/18 | [0.25, 1.0] | 73/92 | [0.72, 0.867] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it3 | E, F | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
-| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it4 | E, F | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to base | base | A, B, C, D, E, F, G, H | 29 | 37/92 | [0.278, 0.516] | 139/271 | [0.457, 0.562] |
+| blind to it1 | it1 | C, D, E, F, G, H | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
+| blind to it2 | it2 | C, D, E, F, G, H | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
+| strictly blind to it2 | it2 | D, E, F, G, H | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| blind to it3 | it3 | D, E, F, G, H | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| strictly blind to it3 | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| blind to it4 | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| blind to llmv0 | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| blind to llmv1 | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version | base | E, F, G, H | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
+| blind to every rule-planner version | it1 | E, F, G, H | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
+| blind to every rule-planner version | it2 | E, F, G, H | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
+| blind to every rule-planner version | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| blind to every rule-planner version | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| blind to every rule-planner version and to every prompt | base | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | it1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | it2 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | it3 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | it4 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | llmv0 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| base vs it1, both blind | base | C, D, E, F, G, H | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
+| base vs it1, both blind | it1 | C, D, E, F, G, H | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
+| base vs it2, both blind | base | D, E, F, G, H | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
+| base vs it2, both blind | it2 | D, E, F, G, H | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| base vs it2, both blind or qualified | base | C, D, E, F, G, H | 16 | 27/69 | [0.245, 0.524] | 110/192 | [0.536, 0.617] |
+| base vs it2, both blind or qualified | it2 | C, D, E, F, G, H | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
+| base vs it3, both blind | base | E, F, G, H | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
+| base vs it3, both blind | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| base vs it3, both blind or qualified | base | D, E, F, G, H | 12 | 22/62 | [0.191, 0.49] | 93/166 | [0.528, 0.592] |
+| base vs it3, both blind or qualified | it3 | D, E, F, G, H | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| base vs it4, both blind | base | E, F, G, H | 8 | 18/47 | [0.167, 0.551] | 63/108 | [0.545, 0.619] |
+| base vs it4, both blind | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| base vs llmv0, both blind | base | F, G, H | 4 | 17/36 | [0.306, 0.647] | 29/51 | [0.524, 0.622] |
+| base vs llmv0, both blind | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| base vs llmv1, both blind | base | G, H | 0 | 0/0 | None | 0/0 | None |
+| base vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it1 vs it2, both blind | it1 | D, E, F, G, H | 12 | 22/62 | [0.204, 0.463] | 106/166 | [0.568, 0.712] |
+| it1 vs it2, both blind | it2 | D, E, F, G, H | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| it1 vs it2, both blind or qualified | it1 | C, D, E, F, G, H | 16 | 27/69 | [0.257, 0.5] | 123/192 | [0.574, 0.712] |
+| it1 vs it2, both blind or qualified | it2 | C, D, E, F, G, H | 16 | 35/69 | [0.373, 0.618] | 133/192 | [0.62, 0.764] |
+| it1 vs it3, both blind | it1 | E, F, G, H | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
+| it1 vs it3, both blind | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it1 vs it3, both blind or qualified | it1 | D, E, F, G, H | 12 | 22/62 | [0.204, 0.463] | 106/166 | [0.568, 0.712] |
+| it1 vs it3, both blind or qualified | it3 | D, E, F, G, H | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| it1 vs it4, both blind | it1 | E, F, G, H | 8 | 18/47 | [0.185, 0.513] | 74/108 | [0.604, 0.779] |
+| it1 vs it4, both blind | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it1 vs llmv0, both blind | it1 | F, G, H | 4 | 17/36 | [0.368, 0.588] | 34/51 | [0.533, 0.857] |
+| it1 vs llmv0, both blind | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| it1 vs llmv1, both blind | it1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it1 vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it2 vs it3, both blind | it2 | E, F, G, H | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
+| it2 vs it3, both blind | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it2 vs it3, both blind or qualified | it2 | D, E, F, G, H | 12 | 30/62 | [0.333, 0.609] | 115/166 | [0.611, 0.77] |
+| it2 vs it3, both blind or qualified | it3 | D, E, F, G, H | 12 | 32/62 | [0.34, 0.637] | 117/166 | [0.62, 0.782] |
+| it2 vs it4, both blind | it2 | E, F, G, H | 8 | 23/47 | [0.294, 0.609] | 81/108 | [0.674, 0.835] |
+| it2 vs it4, both blind | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it2 vs llmv0, both blind | it2 | F, G, H | 4 | 20/36 | [0.519, 0.6] | 35/51 | [0.564, 0.81] |
+| it2 vs llmv0, both blind | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| it2 vs llmv1, both blind | it2 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it2 vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it3 vs it4, both blind | it3 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it3 vs it4, both blind | it4 | E, F, G, H | 8 | 26/47 | [0.318, 0.694] | 82/108 | [0.688, 0.835] |
+| it3 vs llmv0, both blind | it3 | F, G, H | 4 | 23/36 | [0.561, 0.706] | 36/51 | [0.58, 0.81] |
+| it3 vs llmv0, both blind | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| it3 vs llmv1, both blind | it3 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it3 vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it4 vs llmv0, both blind | it4 | F, G, H | 4 | 23/36 | [0.561, 0.706] | 36/51 | [0.58, 0.81] |
+| it4 vs llmv0, both blind | llmv0 | F, G, H | 4 | 36/36 | [1.0, 1.0] | 46/51 | [0.762, 0.986] |
+| it4 vs llmv1, both blind | it4 | G, H | 0 | 0/0 | None | 0/0 | None |
+| it4 vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| llmv0 vs llmv1, both blind | llmv0 | G, H | 0 | 0/0 | None | 0/0 | None |
+| llmv0 vs llmv1, both blind | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version, without the debatable requests | base | E, F, G, H | 8 | 9/20 | [0.143, 0.7] | 56/92 | [0.548, 0.67] |
+| blind to every rule-planner version, without the debatable requests | it1 | E, F, G, H | 8 | 10/20 | [0.143, 0.8] | 65/92 | [0.617, 0.797] |
+| blind to every rule-planner version, without the debatable requests | it2 | E, F, G, H | 8 | 12/20 | [0.2, 1.0] | 73/92 | [0.72, 0.867] |
+| blind to every rule-planner version, without the debatable requests | it3 | E, F, G, H | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to every rule-planner version, without the debatable requests | it4 | E, F, G, H | 8 | 14/20 | [0.25, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it2 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it3 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | it4 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base | E, F, G, H | 8 | 17/43 | [0.19, 0.571] | 63/108 | [0.545, 0.619] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it1 | E, F, G, H | 8 | 17/43 | [0.212, 0.525] | 74/108 | [0.604, 0.779] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it2 | E, F, G, H | 8 | 22/43 | [0.324, 0.645] | 81/108 | [0.674, 0.835] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it3 | E, F, G, H | 8 | 25/43 | [0.355, 0.734] | 82/108 | [0.688, 0.835] |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | it4 | E, F, G, H | 8 | 25/43 | [0.355, 0.734] | 82/108 | [0.688, 0.835] |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | base | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it2 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it3 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | it4 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | llmv0 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | base | E, F, G, H | 8 | 8/18 | [0.167, 0.667] | 56/92 | [0.548, 0.67] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it1 | E, F, G, H | 8 | 9/18 | [0.167, 0.8] | 65/92 | [0.617, 0.797] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it2 | E, F, G, H | 8 | 11/18 | [0.25, 1.0] | 73/92 | [0.72, 0.867] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it3 | E, F, G, H | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to every rule-planner version, without the debatable requests and without requests on an approximation module | it4 | E, F, G, H | 8 | 13/18 | [0.286, 1.0] | 74/92 | [0.744, 0.867] |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | base | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it1 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it2 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it3 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | it4 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | llmv0 | G, H | 0 | 0/0 | None | 0/0 | None |
+| blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | llmv1 | G, H | 0 | 0/0 | None | 0/0 | None |
 
 ### Paired paper-level analysis
 
 | pool | comparison | endpoint | before | after | difference (points) | paired bootstrap 95% (points) | share of resamples ≤ 0 | papers up / down / unchanged | items gained / lost |
 |---|---|---|---|---|---|---|---|---|---|
-| blind to every rule-planner version | base → it1 | plan | 18/47 | 18/47 | +0.0 | [-5.0, 5.9] | 0.6388 | 1 / 1 / 6 | 1 / 1 |
-| blind to every rule-planner version | base → it1 | refusal | 63/108 | 74/108 | +10.2 | [3.3, 19.1] | 0.0018 | 7 / 1 / 0 | 12 / 1 |
-| blind to every rule-planner version | base → it2 | plan | 18/47 | 23/47 | +10.6 | [-1.5, 26.3] | 0.065 | 4 / 1 / 3 | 6 / 1 |
-| blind to every rule-planner version | base → it2 | refusal | 63/108 | 81/108 | +16.7 | [10.3, 25.2] | 0.0 | 7 / 0 / 1 | 18 / 0 |
-| blind to every rule-planner version | base → it3 | plan | 18/47 | 26/47 | +17.0 | [7.5, 28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
-| blind to every rule-planner version | base → it3 | refusal | 63/108 | 82/108 | +17.6 | [11.2, 25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | base → it4 | plan | 18/47 | 26/47 | +17.0 | [7.5, 28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
-| blind to every rule-planner version | base → it4 | refusal | 63/108 | 82/108 | +17.6 | [11.2, 25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| blind to every rule-planner version | it3 → it4 | plan | 26/47 | 26/47 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version | it3 → it4 | refusal | 82/108 | 82/108 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | plan | 9/20 | 14/20 | +25.0 | [7.7, 42.1] | 0.01 | 3 / 0 / 2 | 5 / 0 |
-| blind to every rule-planner version, without the debatable requests | base → it4 | refusal | 56/92 | 74/92 | +19.6 | [10.6, 27.8] | 0.0 | 7 / 1 / 0 | 19 / 1 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | plan | 17/43 | 25/43 | +18.6 | [8.6, 31.0] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
-| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | refusal | 63/108 | 82/108 | +17.6 | [11.2, 25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
-| E only | base → it4 | plan | 1/11 | 3/11 | +18.2 | [0.0, 50.0] | 0.0612 | 2 / 0 / 2 | 2 / 0 |
-| E only | base → it4 | refusal | 34/57 | 46/57 | +21.1 | [11.7, 34.1] | 0.0 | 4 / 0 / 0 | 12 / 0 |
-| F only | base → it4 | plan | 17/36 | 23/36 | +16.7 | [5.9, 26.3] | 0.004 | 3 / 0 / 1 | 6 / 0 |
-| F only | base → it4 | refusal | 29/51 | 36/51 | +13.7 | [5.3, 21.4] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| blind to every rule-planner version | base → it1 | plan | 18/47 | 18/47 | +0.0 | [-5.0, +5.9] | 0.6388 | 1 / 1 / 6 | 1 / 1 |
+| blind to every rule-planner version | base → it1 | refusal | 63/108 | 74/108 | +10.2 | [+3.3, +19.1] | 0.0018 | 7 / 1 / 0 | 12 / 1 |
+| blind to every rule-planner version | base → it2 | plan | 18/47 | 23/47 | +10.6 | [-1.5, +26.3] | 0.065 | 4 / 1 / 3 | 6 / 1 |
+| blind to every rule-planner version | base → it2 | refusal | 63/108 | 81/108 | +16.7 | [+10.3, +25.2] | 0.0 | 7 / 0 / 1 | 18 / 0 |
+| blind to every rule-planner version | base → it3 | plan | 18/47 | 26/47 | +17.0 | [+7.5, +28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
+| blind to every rule-planner version | base → it3 | refusal | 63/108 | 82/108 | +17.6 | [+11.2, +25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
+| blind to every rule-planner version | base → it4 | plan | 18/47 | 26/47 | +17.0 | [+7.5, +28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
+| blind to every rule-planner version | base → it4 | refusal | 63/108 | 82/108 | +17.6 | [+11.2, +25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
+| blind to every rule-planner version | it3 → it4 | plan | 26/47 | 26/47 | +0.0 | [+0.0, +0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
+| blind to every rule-planner version | it3 → it4 | refusal | 82/108 | 82/108 | +0.0 | [+0.0, +0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | plan | 9/20 | 14/20 | +25.0 | [+7.7, +42.1] | 0.01 | 3 / 0 / 2 | 5 / 0 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | refusal | 56/92 | 74/92 | +19.6 | [+10.6, +27.8] | 0.0 | 7 / 1 / 0 | 19 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | plan | 17/43 | 25/43 | +18.6 | [+8.6, +31.0] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | refusal | 63/108 | 82/108 | +17.6 | [+11.2, +25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
+| blind to every rule-planner version and to every prompt | base → it4 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | base → it4 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| E only | base → it4 | plan | 1/11 | 3/11 | +18.2 | [+0.0, +50.0] | 0.0612 | 2 / 0 / 2 | 2 / 0 |
+| E only | base → it4 | refusal | 34/57 | 46/57 | +21.1 | [+11.7, +34.1] | 0.0 | 4 / 0 / 0 | 12 / 0 |
+| F only | base → it4 | plan | 17/36 | 23/36 | +16.7 | [+5.9, +26.3] | 0.004 | 3 / 0 / 1 | 6 / 0 |
+| F only | base → it4 | refusal | 29/51 | 36/51 | +13.7 | [+5.3, +21.4] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| G only | base → it4 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| G only | base → it4 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| H only | base → it4 | plan | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
+| H only | base → it4 | refusal | 0/0 | 0/0 | – | – | None | 0 / 0 / 0 | 0 / 0 |
 
 ### Per paper
 
@@ -1449,6 +1770,118 @@
 | F | llmv1 | not flagged debatable | 0/0 | 0/0 |
 | F | llmv1 | reference on an approximation module | 0/0 | 0/0 |
 | F | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | base | upstream | 0/0 | 0/0 |
+| G | base | analysis-level | 0/0 | 0/0 |
+| G | base | en | 0/0 | 0/0 |
+| G | base | zh | 0/0 | 0/0 |
+| G | base | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | base | not flagged debatable | 0/0 | 0/0 |
+| G | base | reference on an approximation module | 0/0 | 0/0 |
+| G | base | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | it1 | upstream | 0/0 | 0/0 |
+| G | it1 | analysis-level | 0/0 | 0/0 |
+| G | it1 | en | 0/0 | 0/0 |
+| G | it1 | zh | 0/0 | 0/0 |
+| G | it1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it1 | not flagged debatable | 0/0 | 0/0 |
+| G | it1 | reference on an approximation module | 0/0 | 0/0 |
+| G | it1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | it2 | upstream | 0/0 | 0/0 |
+| G | it2 | analysis-level | 0/0 | 0/0 |
+| G | it2 | en | 0/0 | 0/0 |
+| G | it2 | zh | 0/0 | 0/0 |
+| G | it2 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it2 | not flagged debatable | 0/0 | 0/0 |
+| G | it2 | reference on an approximation module | 0/0 | 0/0 |
+| G | it2 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | it3 | upstream | 0/0 | 0/0 |
+| G | it3 | analysis-level | 0/0 | 0/0 |
+| G | it3 | en | 0/0 | 0/0 |
+| G | it3 | zh | 0/0 | 0/0 |
+| G | it3 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it3 | not flagged debatable | 0/0 | 0/0 |
+| G | it3 | reference on an approximation module | 0/0 | 0/0 |
+| G | it3 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | it4 | upstream | 0/0 | 0/0 |
+| G | it4 | analysis-level | 0/0 | 0/0 |
+| G | it4 | en | 0/0 | 0/0 |
+| G | it4 | zh | 0/0 | 0/0 |
+| G | it4 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | it4 | not flagged debatable | 0/0 | 0/0 |
+| G | it4 | reference on an approximation module | 0/0 | 0/0 |
+| G | it4 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | llmv0 | upstream | 0/0 | 0/0 |
+| G | llmv0 | analysis-level | 0/0 | 0/0 |
+| G | llmv0 | en | 0/0 | 0/0 |
+| G | llmv0 | zh | 0/0 | 0/0 |
+| G | llmv0 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | llmv0 | not flagged debatable | 0/0 | 0/0 |
+| G | llmv0 | reference on an approximation module | 0/0 | 0/0 |
+| G | llmv0 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| G | llmv1 | upstream | 0/0 | 0/0 |
+| G | llmv1 | analysis-level | 0/0 | 0/0 |
+| G | llmv1 | en | 0/0 | 0/0 |
+| G | llmv1 | zh | 0/0 | 0/0 |
+| G | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| G | llmv1 | not flagged debatable | 0/0 | 0/0 |
+| G | llmv1 | reference on an approximation module | 0/0 | 0/0 |
+| G | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | base | upstream | 0/0 | 0/0 |
+| H | base | analysis-level | 0/0 | 0/0 |
+| H | base | en | 0/0 | 0/0 |
+| H | base | zh | 0/0 | 0/0 |
+| H | base | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | base | not flagged debatable | 0/0 | 0/0 |
+| H | base | reference on an approximation module | 0/0 | 0/0 |
+| H | base | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | it1 | upstream | 0/0 | 0/0 |
+| H | it1 | analysis-level | 0/0 | 0/0 |
+| H | it1 | en | 0/0 | 0/0 |
+| H | it1 | zh | 0/0 | 0/0 |
+| H | it1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it1 | not flagged debatable | 0/0 | 0/0 |
+| H | it1 | reference on an approximation module | 0/0 | 0/0 |
+| H | it1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | it2 | upstream | 0/0 | 0/0 |
+| H | it2 | analysis-level | 0/0 | 0/0 |
+| H | it2 | en | 0/0 | 0/0 |
+| H | it2 | zh | 0/0 | 0/0 |
+| H | it2 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it2 | not flagged debatable | 0/0 | 0/0 |
+| H | it2 | reference on an approximation module | 0/0 | 0/0 |
+| H | it2 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | it3 | upstream | 0/0 | 0/0 |
+| H | it3 | analysis-level | 0/0 | 0/0 |
+| H | it3 | en | 0/0 | 0/0 |
+| H | it3 | zh | 0/0 | 0/0 |
+| H | it3 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it3 | not flagged debatable | 0/0 | 0/0 |
+| H | it3 | reference on an approximation module | 0/0 | 0/0 |
+| H | it3 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | it4 | upstream | 0/0 | 0/0 |
+| H | it4 | analysis-level | 0/0 | 0/0 |
+| H | it4 | en | 0/0 | 0/0 |
+| H | it4 | zh | 0/0 | 0/0 |
+| H | it4 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | it4 | not flagged debatable | 0/0 | 0/0 |
+| H | it4 | reference on an approximation module | 0/0 | 0/0 |
+| H | it4 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | llmv0 | upstream | 0/0 | 0/0 |
+| H | llmv0 | analysis-level | 0/0 | 0/0 |
+| H | llmv0 | en | 0/0 | 0/0 |
+| H | llmv0 | zh | 0/0 | 0/0 |
+| H | llmv0 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | llmv0 | not flagged debatable | 0/0 | 0/0 |
+| H | llmv0 | reference on an approximation module | 0/0 | 0/0 |
+| H | llmv0 | reference on no approximation module (plan items) | 0/0 | 0/0 |
+| H | llmv1 | upstream | 0/0 | 0/0 |
+| H | llmv1 | analysis-level | 0/0 | 0/0 |
+| H | llmv1 | en | 0/0 | 0/0 |
+| H | llmv1 | zh | 0/0 | 0/0 |
+| H | llmv1 | debatable (flagged by a labelling session) | 0/0 | 0/0 |
+| H | llmv1 | not flagged debatable | 0/0 | 0/0 |
+| H | llmv1 | reference on an approximation module | 0/0 | 0/0 |
+| H | llmv1 | reference on no approximation module (plan items) | 0/0 | 0/0 |
 
 ## Run-to-run spread of the language-model planner (first run scored; repeats measure spread)
 
@@ -1457,3 +1890,7 @@
 | E | llmv0 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 14, 14, 13 of 15 | 13–14 | 52, 53, 54 of 55 | 52–54 | 6 of 70 (9%) | 6 |
 | F | llmv0 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 34, 34, 34 of 36 | 34–34 | 46, 45, 50 of 55 | 45–50 | 5 of 91 (6%) | 5 |
 | F | llmv1 | 3 (GLM-5.4, GLM-5.4, GLM-5.4) | 34, 33, 34 of 36 | 33–34 | 51, 51, 51 of 55 | 51–51 | 1 of 91 (1%) | 1 |
+| G | llmv0 | 3 (GLM-5.3, GLM-5.3, GLM-5.3) | 13, 13, 13 of 15 | 13–13 | 25, 25, 25 of 27 | 25–25 | 0 of 42 (0%) | 0 |
+| G | llmv1 | 3 (GLM-5.3, GLM-5.3, GLM-5.3) | 13, 13, 13 of 15 | 13–13 | 27, 26, 27 of 27 | 26–27 | 3 of 42 (7%) | 2 |
+| H | llmv0 | 3 (GLM-5.3, GLM-5.3, GLM-5.3) | 16, 17, 15 of 17 | 15–17 | 48, 46, 46 of 50 | 46–48 | 4 of 67 (6%) | 3 |
+| H | llmv1 | 3 (GLM-5.3, GLM-5.3, GLM-5.3) | 16, 17, 15 of 17 | 15–17 | 48, 48, 46 of 50 | 46–48 | 4 of 67 (6%) | 3 |

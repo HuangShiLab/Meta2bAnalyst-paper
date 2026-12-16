@@ -457,7 +457,9 @@ def main() -> None:
             name = key.split("|")[1]
             for kind in ("plan", "refusal"):
                 x = r[kind]
-                md.append(f"| {name} | {r['before_version']} → {r['after_version']} | {kind} | {x['before'][0]}/{x['before'][1]} | {x['after'][0]}/{x['after'][1]} | {x['difference_points']:+.1f} | {x['paired_cluster_bootstrap95_points']} | {x['share_of_resamples_below_zero']} | {x['papers_up']} / {x['papers_down']} / {x['papers_unchanged']} | {x['items_gained']} / {x['items_lost']} |")
+                fmt_pt = lambda v: "–" if v is None else f"{v:+.1f}"
+                fmt_ci = lambda v: "–" if v is None else f"[{v[0]:+.1f}, {v[1]:+.1f}]"
+                md.append(f"| {name} | {r['before_version']} → {r['after_version']} | {kind} | {x['before'][0]}/{x['before'][1]} | {x['after'][0]}/{x['after'][1]} | {fmt_pt(x['difference_points'])} | {fmt_ci(x['paired_cluster_bootstrap95_points'])} | {x['share_of_resamples_below_zero']} | {x['papers_up']} / {x['papers_down']} / {x['papers_unchanged']} | {x['items_gained']} / {x['items_lost']} |")
         md += ["", "### Per paper", "", "| set | planner | paper | exact | refusals |", "|---|---|---|---|---|"]
         for key, d in pp.items():
             s, v = key.split("|")

@@ -1,23 +1,23 @@
 {
  "sets": {
-  "n": 6,
-  "letters": "A, B, C, D, E, F",
-  "items": 381,
-  "sources": 29,
-  "research_papers": 28,
+  "n": 8,
+  "letters": "A, B, C, D, E, F, G, H",
+  "items": 490,
+  "sources": 37,
+  "research_papers": 36,
   "reviews": 1,
-  "plan": 139,
-  "refusal": 242,
-  "en": 194,
-  "zh": 187,
-  "microbiome_only": 168,
-  "two_omics": 175,
-  "metabolome_only": 33,
+  "plan": 171,
+  "refusal": 319,
+  "en": 249,
+  "zh": 241,
+  "microbiome_only": 195,
+  "two_omics": 240,
+  "metabolome_only": 50,
   "empty": 5,
-  "isolated_n": 5,
-  "isolated_items": 358,
-  "prescribed_n": 1,
-  "prescribed_items": 91,
+  "isolated_n": 7,
+  "isolated_items": 467,
+  "prescribed_n": 3,
+  "prescribed_items": 200,
   "min_sources": 4,
   "max_sources": 7,
   "per_set": {
@@ -103,6 +103,33 @@
      "metabolome_only": 14
     },
     "upstream": 18
+   },
+   "G": {
+    "items": 42,
+    "sources": 4,
+    "plan": 15,
+    "refusal": 27,
+    "en": 22,
+    "zh": 20,
+    "sessions": {
+     "two-omics": 15,
+     "microbiome_only": 10,
+     "metabolome_only": 17
+    },
+    "upstream": 0
+   },
+   "H": {
+    "items": 67,
+    "sources": 4,
+    "plan": 17,
+    "refusal": 50,
+    "en": 33,
+    "zh": 34,
+    "sessions": {
+     "two-omics": 50,
+     "microbiome_only": 17
+    },
+    "upstream": 0
    }
   },
   "upstream": 106
@@ -413,11 +440,113 @@
     "n_refusal": 55,
     "status": "repair source"
    }
+  },
+  "G": {
+   "base": {
+    "exact": 11,
+    "n_plan": 15,
+    "refusals": 16,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "it1": {
+    "exact": 11,
+    "n_plan": 15,
+    "refusals": 22,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "it2": {
+    "exact": 12,
+    "n_plan": 15,
+    "refusals": 23,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "it3": {
+    "exact": 12,
+    "n_plan": 15,
+    "refusals": 23,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "it4": {
+    "exact": 13,
+    "n_plan": 15,
+    "refusals": 24,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "llmv0": {
+    "exact": 13,
+    "n_plan": 15,
+    "refusals": 25,
+    "n_refusal": 27,
+    "status": "blind"
+   },
+   "llmv1": {
+    "exact": 13,
+    "n_plan": 15,
+    "refusals": 27,
+    "n_refusal": 27,
+    "status": "blind"
+   }
+  },
+  "H": {
+   "base": {
+    "exact": 9,
+    "n_plan": 17,
+    "refusals": 37,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "it1": {
+    "exact": 8,
+    "n_plan": 17,
+    "refusals": 37,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "it2": {
+    "exact": 10,
+    "n_plan": 17,
+    "refusals": 42,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "it3": {
+    "exact": 11,
+    "n_plan": 17,
+    "refusals": 42,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "it4": {
+    "exact": 11,
+    "n_plan": 17,
+    "refusals": 42,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "llmv0": {
+    "exact": 16,
+    "n_plan": 17,
+    "refusals": 48,
+    "n_refusal": 50,
+    "status": "blind"
+   },
+   "llmv1": {
+    "exact": 16,
+    "n_plan": 17,
+    "refusals": 48,
+    "n_refusal": 50,
+    "status": "blind"
+   }
   }
  },
  "blinding": {
-  "cells": 42,
-  "blind": 18,
+  "cells": 56,
+  "blind": 32,
   "qualified": 2,
   "not_blind": 17,
   "repair_source": 5,
@@ -426,77 +555,187 @@
  "every": {
   "sets": [
    "E",
-   "F"
+   "F",
+   "G",
+   "H"
   ],
-  "n_papers": 8,
-  "n_items": 161,
-  "n_plan": 51,
-  "n_refusal": 110,
+  "n_papers": 16,
+  "n_items": 270,
+  "n_plan": 83,
+  "n_refusal": 187,
   "base": {
-   "exact": 20,
-   "refusals": 64
+   "exact": 40,
+   "refusals": 117
   },
   "it1": {
-   "exact": 19,
-   "refusals": 75
+   "exact": 38,
+   "refusals": 134
   },
   "it2": {
-   "exact": 25,
-   "refusals": 82
+   "exact": 47,
+   "refusals": 147
   },
   "it3": {
-   "exact": 28,
-   "refusals": 83
+   "exact": 51,
+   "refusals": 148
   },
   "it4": {
-   "exact": 28,
-   "refusals": 83
+   "exact": 52,
+   "refusals": 149
   },
   "it4_vs_base": {
-   "exact_gained": 9,
-   "exact_lost": 1,
-   "refusal_gained": 22,
-   "refusal_lost": 3,
-   "exact_points": 15.7,
-   "refusal_points": 17.3
+   "exact_gained": 14,
+   "exact_lost": 2,
+   "refusal_gained": 36,
+   "refusal_lost": 4,
+   "exact_points": 14.5,
+   "refusal_points": 17.1
   },
   "it1_vs_base": {
    "exact_gained": 1,
-   "exact_lost": 2,
-   "refusal_gained": 17,
-   "refusal_lost": 6,
-   "exact_points": -2.0,
-   "refusal_points": 10.0
+   "exact_lost": 3,
+   "refusal_gained": 25,
+   "refusal_lost": 8,
+   "exact_points": -2.4,
+   "refusal_points": 9.1
   },
   "it2_vs_base": {
-   "exact_gained": 6,
-   "exact_lost": 1,
-   "refusal_gained": 21,
+   "exact_gained": 9,
+   "exact_lost": 2,
+   "refusal_gained": 33,
    "refusal_lost": 3,
-   "exact_points": 9.8,
-   "refusal_points": 16.4
+   "exact_points": 8.4,
+   "refusal_points": 16.0
   },
   "it3_vs_base": {
-   "exact_gained": 9,
-   "exact_lost": 1,
-   "refusal_gained": 22,
+   "exact_gained": 13,
+   "exact_lost": 2,
+   "refusal_gained": 34,
    "refusal_lost": 3,
-   "exact_points": 15.7,
-   "refusal_points": 17.3
+   "exact_points": 13.3,
+   "refusal_points": 16.6
   }
  },
  "every_lm": {
-  "sets": [],
-  "n_papers": 0,
-  "n_items": 0,
-  "n_plan": 0,
-  "n_refusal": 0
+  "sets": [
+   "G",
+   "H"
+  ],
+  "n_papers": 8,
+  "n_items": 109,
+  "n_plan": 32,
+  "n_refusal": 77,
+  "base": {
+   "exact": 20,
+   "refusals": 53
+  },
+  "it1": {
+   "exact": 19,
+   "refusals": 59
+  },
+  "it2": {
+   "exact": 22,
+   "refusals": 65
+  },
+  "it3": {
+   "exact": 23,
+   "refusals": 65
+  },
+  "it4": {
+   "exact": 24,
+   "refusals": 66
+  },
+  "llmv0": {
+   "exact": 29,
+   "refusals": 73
+  },
+  "llmv1": {
+   "exact": 29,
+   "refusals": 75
+  },
+  "it4_vs_base": {
+   "exact_gained": 5,
+   "exact_lost": 1,
+   "refusal_gained": 14,
+   "refusal_lost": 1,
+   "exact_points": 12.5,
+   "refusal_points": 16.9
+  },
+  "it1_vs_base": {
+   "exact_gained": 0,
+   "exact_lost": 1,
+   "refusal_gained": 8,
+   "refusal_lost": 2,
+   "exact_points": -3.1,
+   "refusal_points": 7.8
+  },
+  "it2_vs_base": {
+   "exact_gained": 3,
+   "exact_lost": 1,
+   "refusal_gained": 12,
+   "refusal_lost": 0,
+   "exact_points": 6.2,
+   "refusal_points": 15.6
+  },
+  "it3_vs_base": {
+   "exact_gained": 4,
+   "exact_lost": 1,
+   "refusal_gained": 12,
+   "refusal_lost": 0,
+   "exact_points": 9.4,
+   "refusal_points": 15.6
+  },
+  "llmv0_vs_it4": {
+   "exact_gained": 7,
+   "exact_lost": 2,
+   "refusal_gained": 9,
+   "refusal_lost": 2,
+   "exact_points": 15.6,
+   "refusal_points": 9.1
+  },
+  "llmv0_vs_base": {
+   "exact_gained": 11,
+   "exact_lost": 2,
+   "refusal_gained": 21,
+   "refusal_lost": 1,
+   "exact_points": 28.1,
+   "refusal_points": 26.0
+  },
+  "llmv1_vs_llmv0": {
+   "exact_gained": 1,
+   "exact_lost": 1,
+   "refusal_gained": 4,
+   "refusal_lost": 2,
+   "exact_points": 0.0,
+   "refusal_points": 2.6
+  },
+  "llmv1_vs_it4": {
+   "exact_gained": 7,
+   "exact_lost": 2,
+   "refusal_gained": 10,
+   "refusal_lost": 1,
+   "exact_points": 15.6,
+   "refusal_points": 11.7
+  },
+  "llmv1_vs_base": {
+   "exact_gained": 11,
+   "exact_lost": 2,
+   "refusal_gained": 23,
+   "refusal_lost": 1,
+   "exact_points": 28.1,
+   "refusal_points": 28.6
+  }
  },
  "sets_blind_rule": [
   "E",
-  "F"
+  "F",
+  "G",
+  "H"
  ],
- "sets_blind_all": [],
+ "sets_blind_all": [
+  "G",
+  "H"
+ ],
  "ef": {
   "sets": [
    "E",
@@ -615,9 +854,11 @@
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 16,
+   "n_papers": 24,
    "src_ref_before": 3,
    "src_ref_after": 5,
    "src_n_ref": 5,
@@ -627,31 +868,33 @@
    "src_n_plan": 18,
    "src_ref_open": 2,
    "src_ref_fixed": 2,
-   "ref_gained": 23,
-   "ref_lost": 10,
-   "ref_net": 13,
-   "n_ref": 191,
-   "open": 82,
-   "fixed_gross": 23,
-   "pct_gross": 28,
-   "pct_net": 16,
+   "ref_gained": 31,
+   "ref_lost": 12,
+   "ref_net": 19,
+   "n_ref": 268,
+   "open": 106,
+   "fixed_gross": 31,
+   "pct_gross": 29,
+   "pct_net": 18,
    "ex_gained": 2,
-   "ex_lost": 2,
-   "ex_delta": 0,
-   "n_plan": 81,
+   "ex_lost": 3,
+   "ex_delta": -1,
+   "n_plan": 113,
    "wide_sets": [
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 23,
-   "wide_ref_lost": 10,
-   "wide_open": 82,
-   "wide_fixed": 23,
-   "wide_pct": 28,
-   "wide_ex_delta": 0,
-   "wide_n_plan": 81
+   "wide_ref_gained": 31,
+   "wide_ref_lost": 12,
+   "wide_open": 106,
+   "wide_fixed": 31,
+   "wide_pct": 29,
+   "wide_ex_delta": -1,
+   "wide_n_plan": 113
   },
   {
    "name": "it2",
@@ -659,9 +902,11 @@
    "sets": [
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 12,
+   "n_papers": 20,
    "src_ref_before": 25,
    "src_ref_after": 41,
    "src_n_ref": 46,
@@ -671,40 +916,44 @@
    "src_n_plan": 40,
    "src_ref_open": 21,
    "src_ref_fixed": 16,
-   "ref_gained": 13,
-   "ref_lost": 4,
-   "ref_net": 9,
-   "n_ref": 168,
-   "open": 61,
-   "fixed_gross": 13,
-   "pct_gross": 21,
-   "pct_net": 15,
-   "ex_gained": 9,
+   "ref_gained": 20,
+   "ref_lost": 5,
+   "ref_net": 15,
+   "n_ref": 245,
+   "open": 79,
+   "fixed_gross": 20,
+   "pct_gross": 25,
+   "pct_net": 19,
+   "ex_gained": 12,
    "ex_lost": 0,
-   "ex_delta": 9,
-   "n_plan": 69,
+   "ex_delta": 12,
+   "n_plan": 101,
    "wide_sets": [
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 14,
-   "wide_ref_lost": 4,
-   "wide_open": 69,
-   "wide_fixed": 14,
-   "wide_pct": 20,
-   "wide_ex_delta": 9,
-   "wide_n_plan": 81
+   "wide_ref_gained": 21,
+   "wide_ref_lost": 5,
+   "wide_open": 87,
+   "wide_fixed": 21,
+   "wide_pct": 24,
+   "wide_ex_delta": 12,
+   "wide_n_plan": 113
   },
   {
    "name": "it3",
    "source": "C",
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 8,
+   "n_papers": 16,
    "src_ref_before": 16,
    "src_ref_after": 23,
    "src_n_ref": 23,
@@ -717,36 +966,40 @@
    "ref_gained": 1,
    "ref_lost": 0,
    "ref_net": 1,
-   "n_ref": 110,
-   "open": 28,
+   "n_ref": 187,
+   "open": 40,
    "fixed_gross": 1,
-   "pct_gross": 4,
-   "pct_net": 4,
-   "ex_gained": 3,
+   "pct_gross": 2,
+   "pct_net": 2,
+   "ex_gained": 4,
    "ex_lost": 0,
-   "ex_delta": 3,
-   "n_plan": 51,
+   "ex_delta": 4,
+   "n_plan": 83,
    "wide_sets": [
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
    "wide_ref_gained": 2,
    "wide_ref_lost": 0,
-   "wide_open": 52,
+   "wide_open": 64,
    "wide_fixed": 2,
-   "wide_pct": 4,
-   "wide_ex_delta": 3,
-   "wide_n_plan": 69
+   "wide_pct": 3,
+   "wide_ex_delta": 4,
+   "wide_n_plan": 101
   },
   {
    "name": "it4",
    "source": "D",
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 8,
+   "n_papers": 16,
    "src_ref_before": 35,
    "src_ref_after": 47,
    "src_n_ref": 58,
@@ -756,35 +1009,40 @@
    "src_n_plan": 18,
    "src_ref_open": 23,
    "src_ref_fixed": 12,
-   "ref_gained": 0,
-   "ref_lost": 0,
-   "ref_net": 0,
-   "n_ref": 110,
-   "open": 27,
-   "fixed_gross": 0,
-   "pct_gross": 0,
-   "pct_net": 0,
-   "ex_gained": 0,
+   "ref_gained": 2,
+   "ref_lost": 1,
+   "ref_net": 1,
+   "n_ref": 187,
+   "open": 39,
+   "fixed_gross": 2,
+   "pct_gross": 5,
+   "pct_net": 3,
+   "ex_gained": 1,
    "ex_lost": 0,
-   "ex_delta": 0,
-   "n_plan": 51,
+   "ex_delta": 1,
+   "n_plan": 83,
    "wide_sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 0,
-   "wide_ref_lost": 0,
-   "wide_open": 27,
-   "wide_fixed": 0,
-   "wide_pct": 0,
-   "wide_ex_delta": 0,
-   "wide_n_plan": 51
+   "wide_ref_gained": 2,
+   "wide_ref_lost": 1,
+   "wide_open": 39,
+   "wide_fixed": 2,
+   "wide_pct": 5,
+   "wide_ex_delta": 1,
+   "wide_n_plan": 83
   },
   {
    "name": "llmv1",
    "source": "F",
-   "sets": [],
-   "n_papers": 0,
+   "sets": [
+    "G",
+    "H"
+   ],
+   "n_papers": 8,
    "src_ref_before": 46,
    "src_ref_after": 51,
    "src_n_ref": 55,
@@ -794,26 +1052,29 @@
    "src_n_plan": 36,
    "src_ref_open": 9,
    "src_ref_fixed": 5,
-   "ref_gained": 0,
-   "ref_lost": 0,
-   "ref_net": 0,
-   "n_ref": 0,
-   "open": 0,
-   "fixed_gross": 0,
-   "pct_gross": 0,
-   "pct_net": 0,
-   "ex_gained": 0,
-   "ex_lost": 0,
+   "ref_gained": 4,
+   "ref_lost": 2,
+   "ref_net": 2,
+   "n_ref": 77,
+   "open": 4,
+   "fixed_gross": 4,
+   "pct_gross": 100,
+   "pct_net": 50,
+   "ex_gained": 1,
+   "ex_lost": 1,
    "ex_delta": 0,
-   "n_plan": 0,
-   "wide_sets": [],
-   "wide_ref_gained": 0,
-   "wide_ref_lost": 0,
-   "wide_open": 0,
-   "wide_fixed": 0,
-   "wide_pct": 0,
+   "n_plan": 32,
+   "wide_sets": [
+    "G",
+    "H"
+   ],
+   "wide_ref_gained": 4,
+   "wide_ref_lost": 2,
+   "wide_open": 4,
+   "wide_fixed": 4,
+   "wide_pct": 100,
    "wide_ex_delta": 0,
-   "wide_n_plan": 0,
+   "wide_n_plan": 32,
    "changes": 11
   }
  ],
@@ -825,9 +1086,11 @@
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 16,
+   "n_papers": 24,
    "src_ref_before": 3,
    "src_ref_after": 5,
    "src_n_ref": 5,
@@ -837,31 +1100,33 @@
    "src_n_plan": 18,
    "src_ref_open": 2,
    "src_ref_fixed": 2,
-   "ref_gained": 23,
-   "ref_lost": 10,
-   "ref_net": 13,
-   "n_ref": 191,
-   "open": 82,
-   "fixed_gross": 23,
-   "pct_gross": 28,
-   "pct_net": 16,
+   "ref_gained": 31,
+   "ref_lost": 12,
+   "ref_net": 19,
+   "n_ref": 268,
+   "open": 106,
+   "fixed_gross": 31,
+   "pct_gross": 29,
+   "pct_net": 18,
    "ex_gained": 2,
-   "ex_lost": 2,
-   "ex_delta": 0,
-   "n_plan": 81,
+   "ex_lost": 3,
+   "ex_delta": -1,
+   "n_plan": 113,
    "wide_sets": [
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 23,
-   "wide_ref_lost": 10,
-   "wide_open": 82,
-   "wide_fixed": 23,
-   "wide_pct": 28,
-   "wide_ex_delta": 0,
-   "wide_n_plan": 81
+   "wide_ref_gained": 31,
+   "wide_ref_lost": 12,
+   "wide_open": 106,
+   "wide_fixed": 31,
+   "wide_pct": 29,
+   "wide_ex_delta": -1,
+   "wide_n_plan": 113
   },
   {
    "name": "it2",
@@ -869,9 +1134,11 @@
    "sets": [
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 12,
+   "n_papers": 20,
    "src_ref_before": 25,
    "src_ref_after": 41,
    "src_n_ref": 46,
@@ -881,40 +1148,44 @@
    "src_n_plan": 40,
    "src_ref_open": 21,
    "src_ref_fixed": 16,
-   "ref_gained": 13,
-   "ref_lost": 4,
-   "ref_net": 9,
-   "n_ref": 168,
-   "open": 61,
-   "fixed_gross": 13,
-   "pct_gross": 21,
-   "pct_net": 15,
-   "ex_gained": 9,
+   "ref_gained": 20,
+   "ref_lost": 5,
+   "ref_net": 15,
+   "n_ref": 245,
+   "open": 79,
+   "fixed_gross": 20,
+   "pct_gross": 25,
+   "pct_net": 19,
+   "ex_gained": 12,
    "ex_lost": 0,
-   "ex_delta": 9,
-   "n_plan": 69,
+   "ex_delta": 12,
+   "n_plan": 101,
    "wide_sets": [
     "C",
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 14,
-   "wide_ref_lost": 4,
-   "wide_open": 69,
-   "wide_fixed": 14,
-   "wide_pct": 20,
-   "wide_ex_delta": 9,
-   "wide_n_plan": 81
+   "wide_ref_gained": 21,
+   "wide_ref_lost": 5,
+   "wide_open": 87,
+   "wide_fixed": 21,
+   "wide_pct": 24,
+   "wide_ex_delta": 12,
+   "wide_n_plan": 113
   },
   {
    "name": "it3",
    "source": "C",
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 8,
+   "n_papers": 16,
    "src_ref_before": 16,
    "src_ref_after": 23,
    "src_n_ref": 23,
@@ -927,36 +1198,40 @@
    "ref_gained": 1,
    "ref_lost": 0,
    "ref_net": 1,
-   "n_ref": 110,
-   "open": 28,
+   "n_ref": 187,
+   "open": 40,
    "fixed_gross": 1,
-   "pct_gross": 4,
-   "pct_net": 4,
-   "ex_gained": 3,
+   "pct_gross": 2,
+   "pct_net": 2,
+   "ex_gained": 4,
    "ex_lost": 0,
-   "ex_delta": 3,
-   "n_plan": 51,
+   "ex_delta": 4,
+   "n_plan": 83,
    "wide_sets": [
     "D",
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
    "wide_ref_gained": 2,
    "wide_ref_lost": 0,
-   "wide_open": 52,
+   "wide_open": 64,
    "wide_fixed": 2,
-   "wide_pct": 4,
-   "wide_ex_delta": 3,
-   "wide_n_plan": 69
+   "wide_pct": 3,
+   "wide_ex_delta": 4,
+   "wide_n_plan": 101
   },
   {
    "name": "it4",
    "source": "D",
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 8,
+   "n_papers": 16,
    "src_ref_before": 35,
    "src_ref_after": 47,
    "src_n_ref": 58,
@@ -966,37 +1241,42 @@
    "src_n_plan": 18,
    "src_ref_open": 23,
    "src_ref_fixed": 12,
-   "ref_gained": 0,
-   "ref_lost": 0,
-   "ref_net": 0,
-   "n_ref": 110,
-   "open": 27,
-   "fixed_gross": 0,
-   "pct_gross": 0,
-   "pct_net": 0,
-   "ex_gained": 0,
+   "ref_gained": 2,
+   "ref_lost": 1,
+   "ref_net": 1,
+   "n_ref": 187,
+   "open": 39,
+   "fixed_gross": 2,
+   "pct_gross": 5,
+   "pct_net": 3,
+   "ex_gained": 1,
    "ex_lost": 0,
-   "ex_delta": 0,
-   "n_plan": 51,
+   "ex_delta": 1,
+   "n_plan": 83,
    "wide_sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "wide_ref_gained": 0,
-   "wide_ref_lost": 0,
-   "wide_open": 27,
-   "wide_fixed": 0,
-   "wide_pct": 0,
-   "wide_ex_delta": 0,
-   "wide_n_plan": 51
+   "wide_ref_gained": 2,
+   "wide_ref_lost": 1,
+   "wide_open": 39,
+   "wide_fixed": 2,
+   "wide_pct": 5,
+   "wide_ex_delta": 1,
+   "wide_n_plan": 83
   }
  ],
  "lm_repair": [
   {
    "name": "llmv1",
    "source": "F",
-   "sets": [],
-   "n_papers": 0,
+   "sets": [
+    "G",
+    "H"
+   ],
+   "n_papers": 8,
    "src_ref_before": 46,
    "src_ref_after": 51,
    "src_n_ref": 55,
@@ -1006,26 +1286,29 @@
    "src_n_plan": 36,
    "src_ref_open": 9,
    "src_ref_fixed": 5,
-   "ref_gained": 0,
-   "ref_lost": 0,
-   "ref_net": 0,
-   "n_ref": 0,
-   "open": 0,
-   "fixed_gross": 0,
-   "pct_gross": 0,
-   "pct_net": 0,
-   "ex_gained": 0,
-   "ex_lost": 0,
+   "ref_gained": 4,
+   "ref_lost": 2,
+   "ref_net": 2,
+   "n_ref": 77,
+   "open": 4,
+   "fixed_gross": 4,
+   "pct_gross": 100,
+   "pct_net": 50,
+   "ex_gained": 1,
+   "ex_lost": 1,
    "ex_delta": 0,
-   "n_plan": 0,
-   "wide_sets": [],
-   "wide_ref_gained": 0,
-   "wide_ref_lost": 0,
-   "wide_open": 0,
-   "wide_fixed": 0,
-   "wide_pct": 0,
+   "n_plan": 32,
+   "wide_sets": [
+    "G",
+    "H"
+   ],
+   "wide_ref_gained": 4,
+   "wide_ref_lost": 2,
+   "wide_open": 4,
+   "wide_fixed": 4,
+   "wide_pct": 100,
    "wide_ex_delta": 0,
-   "wide_n_plan": 0,
+   "wide_n_plan": 32,
    "changes": 11
   }
  ],
@@ -1040,6 +1323,66 @@
     "n_plan": 36,
     "reading": "transferred without loss",
     "exact_lost": 0
+   },
+   "G_base_it4": {
+    "refusals_before": 16,
+    "refusals_after": 24,
+    "n_refusal": 27,
+    "exact_before": 11,
+    "exact_after": 13,
+    "n_plan": 15,
+    "reading": "transferred without loss",
+    "exact_lost": 0
+   },
+   "H_base_it4": {
+    "refusals_before": 37,
+    "refusals_after": 42,
+    "n_refusal": 50,
+    "exact_before": 9,
+    "exact_after": 11,
+    "n_plan": 17,
+    "reading": "transferred without loss",
+    "exact_lost": 1
+   },
+   "GH_base_it4": {
+    "refusals_before": 53,
+    "refusals_after": 66,
+    "n_refusal": 77,
+    "exact_before": 20,
+    "exact_after": 24,
+    "n_plan": 32,
+    "reading": "transferred without loss",
+    "exact_lost": 1
+   },
+   "G_llmv0_llmv1": {
+    "refusals_before": 25,
+    "refusals_after": 27,
+    "n_refusal": 27,
+    "exact_before": 13,
+    "exact_after": 13,
+    "n_plan": 15,
+    "reading": "transferred without loss",
+    "exact_lost": 1
+   },
+   "H_llmv0_llmv1": {
+    "refusals_before": 48,
+    "refusals_after": 48,
+    "n_refusal": 50,
+    "exact_before": 16,
+    "exact_after": 16,
+    "n_plan": 17,
+    "reading": "failure to transfer",
+    "exact_lost": 0
+   },
+   "GH_llmv0_llmv1": {
+    "refusals_before": 73,
+    "refusals_after": 75,
+    "n_refusal": 77,
+    "exact_before": 29,
+    "exact_after": 29,
+    "n_plan": 32,
+    "reading": "transferred without loss",
+    "exact_lost": 1
    },
    "C_it1_it2": {
     "refusals_before": 15,
@@ -1092,287 +1435,301 @@
   "base_it1": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 20,
-    "n0": 51,
-    "k1": 19,
-    "n1": 51,
-    "diff": -2.0,
+    "k0": 40,
+    "n0": 83,
+    "k1": 38,
+    "n1": 83,
+    "diff": -2.4,
     "ci": [
-     -10.7,
-     4.3
+     -8.2,
+     2.0
     ],
-    "le0": 0.8165,
+    "le0": 0.9055,
     "up": 1,
-    "down": 2,
-    "unchanged": 5,
+    "down": 3,
+    "unchanged": 11,
     "gained": 1,
-    "lost": 2
+    "lost": 3
    },
    "refusal": {
-    "k0": 64,
-    "n0": 110,
-    "k1": 75,
-    "n1": 110,
-    "diff": 10.0,
+    "k0": 117,
+    "n0": 187,
+    "k1": 134,
+    "n1": 187,
+    "diff": 9.1,
     "ci": [
-     3.1,
-     18.4
+     3.7,
+     15.7
     ],
-    "le0": 0.0018,
-    "up": 7,
-    "down": 1,
+    "le0": 0.0013,
+    "up": 13,
+    "down": 3,
     "unchanged": 0,
-    "gained": 12,
-    "lost": 1
+    "gained": 20,
+    "lost": 3
    }
   },
   "base_it2": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 20,
-    "n0": 51,
-    "k1": 25,
-    "n1": 51,
-    "diff": 9.8,
+    "k0": 40,
+    "n0": 83,
+    "k1": 47,
+    "n1": 83,
+    "diff": 8.4,
     "ci": [
-     -1.6,
-     25.9
+     0.0,
+     17.7
     ],
-    "le0": 0.0653,
-    "up": 4,
-    "down": 1,
-    "unchanged": 3,
-    "gained": 6,
-    "lost": 1
+    "le0": 0.0372,
+    "up": 7,
+    "down": 2,
+    "unchanged": 6,
+    "gained": 9,
+    "lost": 2
    },
    "refusal": {
-    "k0": 64,
-    "n0": 110,
-    "k1": 82,
-    "n1": 110,
-    "diff": 16.4,
+    "k0": 117,
+    "n0": 187,
+    "k1": 147,
+    "n1": 187,
+    "diff": 16.0,
     "ci": [
-     10.0,
-     24.7
+     10.4,
+     23.1
     ],
     "le0": 0.0,
-    "up": 7,
+    "up": 13,
     "down": 0,
-    "unchanged": 1,
-    "gained": 18,
+    "unchanged": 3,
+    "gained": 30,
     "lost": 0
    }
   },
   "base_it3": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 20,
-    "n0": 51,
-    "k1": 28,
-    "n1": 51,
-    "diff": 15.7,
+    "k0": 40,
+    "n0": 83,
+    "k1": 51,
+    "n1": 83,
+    "diff": 13.3,
     "ci": [
-     2.9,
-     28.6
+     3.4,
+     22.1
     ],
-    "le0": 0.0112,
-    "up": 5,
-    "down": 1,
-    "unchanged": 2,
-    "gained": 9,
-    "lost": 1
+    "le0": 0.0047,
+    "up": 8,
+    "down": 2,
+    "unchanged": 5,
+    "gained": 13,
+    "lost": 2
    },
    "refusal": {
-    "k0": 64,
-    "n0": 110,
-    "k1": 83,
-    "n1": 110,
-    "diff": 17.3,
+    "k0": 117,
+    "n0": 187,
+    "k1": 148,
+    "n1": 187,
+    "diff": 16.6,
     "ci": [
-     10.9,
-     25.0
+     11.0,
+     23.3
     ],
     "le0": 0.0,
-    "up": 7,
+    "up": 13,
     "down": 0,
-    "unchanged": 1,
-    "gained": 19,
+    "unchanged": 3,
+    "gained": 31,
     "lost": 0
    }
   },
   "base_it4": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 20,
-    "n0": 51,
-    "k1": 28,
-    "n1": 51,
-    "diff": 15.7,
+    "k0": 40,
+    "n0": 83,
+    "k1": 52,
+    "n1": 83,
+    "diff": 14.5,
     "ci": [
-     2.9,
-     28.6
+     4.4,
+     23.3
     ],
-    "le0": 0.0112,
-    "up": 5,
-    "down": 1,
-    "unchanged": 2,
-    "gained": 9,
-    "lost": 1
+    "le0": 0.0035,
+    "up": 8,
+    "down": 2,
+    "unchanged": 5,
+    "gained": 14,
+    "lost": 2
    },
    "refusal": {
-    "k0": 64,
-    "n0": 110,
-    "k1": 83,
-    "n1": 110,
-    "diff": 17.3,
+    "k0": 117,
+    "n0": 187,
+    "k1": 149,
+    "n1": 187,
+    "diff": 17.1,
     "ci": [
-     10.9,
-     25.0
+     11.3,
+     24.3
     ],
     "le0": 0.0,
-    "up": 7,
+    "up": 13,
     "down": 0,
-    "unchanged": 1,
-    "gained": 19,
+    "unchanged": 3,
+    "gained": 32,
     "lost": 0
    }
   },
   "it3_it4": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 28,
-    "n0": 51,
-    "k1": 28,
-    "n1": 51,
-    "diff": 0.0,
+    "k0": 51,
+    "n0": 83,
+    "k1": 52,
+    "n1": 83,
+    "diff": 1.2,
     "ci": [
      0.0,
-     0.0
+     3.8
     ],
-    "le0": 1.0,
-    "up": 0,
+    "le0": 0.3415,
+    "up": 1,
     "down": 0,
-    "unchanged": 8,
-    "gained": 0,
+    "unchanged": 14,
+    "gained": 1,
     "lost": 0
    },
    "refusal": {
-    "k0": 83,
-    "n0": 110,
-    "k1": 83,
-    "n1": 110,
-    "diff": 0.0,
+    "k0": 148,
+    "n0": 187,
+    "k1": 149,
+    "n1": 187,
+    "diff": 0.5,
     "ci": [
-     0.0,
-     0.0
+     -1.1,
+     2.5
     ],
-    "le0": 1.0,
-    "up": 0,
-    "down": 0,
-    "unchanged": 8,
-    "gained": 0,
-    "lost": 0
+    "le0": 0.404,
+    "up": 2,
+    "down": 1,
+    "unchanged": 13,
+    "gained": 2,
+    "lost": 1
    }
   },
   "unflagged_base_it4": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 9,
-    "n0": 20,
-    "k1": 14,
-    "n1": 20,
-    "diff": 25.0,
+    "k0": 29,
+    "n0": 52,
+    "k1": 38,
+    "n1": 52,
+    "diff": 17.3,
     "ci": [
-     7.7,
-     42.1
-    ],
-    "le0": 0.01,
-    "up": 3,
-    "down": 0,
-    "unchanged": 2,
-    "gained": 5,
-    "lost": 0
-   },
-   "refusal": {
-    "k0": 56,
-    "n0": 92,
-    "k1": 74,
-    "n1": 92,
-    "diff": 19.6,
-    "ci": [
-     10.6,
+     4.7,
      27.8
     ],
-    "le0": 0.0,
-    "up": 7,
+    "le0": 0.006,
+    "up": 6,
     "down": 1,
-    "unchanged": 0,
-    "gained": 19,
+    "unchanged": 5,
+    "gained": 10,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 109,
+    "n0": 169,
+    "k1": 140,
+    "n1": 169,
+    "diff": 18.3,
+    "ci": [
+     11.5,
+     26.1
+    ],
+    "le0": 0.0,
+    "up": 13,
+    "down": 1,
+    "unchanged": 2,
+    "gained": 32,
     "lost": 1
    }
   },
   "noapprox_base_it4": {
    "sets": [
     "E",
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "papers": 8,
+   "papers": 16,
    "plan": {
-    "k0": 17,
-    "n0": 45,
-    "k1": 26,
-    "n1": 45,
-    "diff": 20.0,
+    "k0": 37,
+    "n0": 76,
+    "k1": 50,
+    "n1": 76,
+    "diff": 17.1,
     "ci": [
-     10.5,
-     30.2
+     7.8,
+     24.7
     ],
-    "le0": 0.0005,
-    "up": 5,
-    "down": 0,
-    "unchanged": 3,
-    "gained": 9,
-    "lost": 0
+    "le0": 0.001,
+    "up": 8,
+    "down": 1,
+    "unchanged": 6,
+    "gained": 14,
+    "lost": 1
    },
    "refusal": {
-    "k0": 64,
-    "n0": 110,
-    "k1": 83,
-    "n1": 110,
-    "diff": 17.3,
+    "k0": 117,
+    "n0": 187,
+    "k1": 149,
+    "n1": 187,
+    "diff": 17.1,
     "ci": [
-     10.9,
-     25.0
+     11.3,
+     24.3
     ],
     "le0": 0.0,
-    "up": 7,
+    "up": 13,
     "down": 0,
-    "unchanged": 1,
-    "gained": 19,
+    "unchanged": 3,
+    "gained": 32,
     "lost": 0
    }
   },
@@ -1455,173 +1812,814 @@
     "gained": 7,
     "lost": 0
    }
+  },
+  "G_only_base_it4": {
+   "sets": [
+    "G"
+   ],
+   "papers": 4,
+   "plan": {
+    "k0": 11,
+    "n0": 15,
+    "k1": 13,
+    "n1": 15,
+    "diff": 13.3,
+    "ci": [
+     0.0,
+     25.0
+    ],
+    "le0": 0.295,
+    "up": 1,
+    "down": 0,
+    "unchanged": 2,
+    "gained": 2,
+    "lost": 0
+   },
+   "refusal": {
+    "k0": 16,
+    "n0": 27,
+    "k1": 24,
+    "n1": 27,
+    "diff": 29.6,
+    "ci": [
+     16.7,
+     55.6
+    ],
+    "le0": 0.0,
+    "up": 4,
+    "down": 0,
+    "unchanged": 0,
+    "gained": 8,
+    "lost": 0
+   }
+  },
+  "H_only_base_it4": {
+   "sets": [
+    "H"
+   ],
+   "papers": 4,
+   "plan": {
+    "k0": 9,
+    "n0": 17,
+    "k1": 11,
+    "n1": 17,
+    "diff": 11.8,
+    "ci": [
+     -20.0,
+     33.3
+    ],
+    "le0": 0.2715,
+    "up": 2,
+    "down": 1,
+    "unchanged": 1,
+    "gained": 3,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 37,
+    "n0": 50,
+    "k1": 42,
+    "n1": 50,
+    "diff": 10.0,
+    "ci": [
+     0.0,
+     23.1
+    ],
+    "le0": 0.0658,
+    "up": 2,
+    "down": 0,
+    "unchanged": 2,
+    "gained": 5,
+    "lost": 0
+   }
+  },
+  "lm_base_it4": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 20,
+    "n0": 32,
+    "k1": 24,
+    "n1": 32,
+    "diff": 12.5,
+    "ci": [
+     -4.8,
+     25.0
+    ],
+    "le0": 0.1017,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 5,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 53,
+    "n0": 77,
+    "k1": 66,
+    "n1": 77,
+    "diff": 16.9,
+    "ci": [
+     7.0,
+     32.1
+    ],
+    "le0": 0.0,
+    "up": 6,
+    "down": 0,
+    "unchanged": 2,
+    "gained": 13,
+    "lost": 0
+   }
+  },
+  "lm_base_it4_unflagged": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 20,
+    "n0": 32,
+    "k1": 24,
+    "n1": 32,
+    "diff": 12.5,
+    "ci": [
+     -4.8,
+     25.0
+    ],
+    "le0": 0.1017,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 5,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 53,
+    "n0": 77,
+    "k1": 66,
+    "n1": 77,
+    "diff": 16.9,
+    "ci": [
+     7.0,
+     32.1
+    ],
+    "le0": 0.0,
+    "up": 6,
+    "down": 0,
+    "unchanged": 2,
+    "gained": 13,
+    "lost": 0
+   }
+  },
+  "lm_it4_llmv0": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 24,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 15.6,
+    "ci": [
+     -5.0,
+     36.6
+    ],
+    "le0": 0.1192,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 6,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 66,
+    "n0": 77,
+    "k1": 73,
+    "n1": 77,
+    "diff": 9.1,
+    "ci": [
+     1.6,
+     14.8
+    ],
+    "le0": 0.0225,
+    "up": 5,
+    "down": 1,
+    "unchanged": 2,
+    "gained": 8,
+    "lost": 1
+   }
+  },
+  "lm_base_llmv0": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 20,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 28.1,
+    "ci": [
+     0.0,
+     50.0
+    ],
+    "le0": 0.037,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 10,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 53,
+    "n0": 77,
+    "k1": 73,
+    "n1": 77,
+    "diff": 26.0,
+    "ci": [
+     15.1,
+     39.6
+    ],
+    "le0": 0.0,
+    "up": 7,
+    "down": 0,
+    "unchanged": 1,
+    "gained": 20,
+    "lost": 0
+   }
+  },
+  "lm_llmv0_llmv1": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 29,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "le0": 1.0,
+    "up": 0,
+    "down": 0,
+    "unchanged": 7,
+    "gained": 0,
+    "lost": 0
+   },
+   "refusal": {
+    "k0": 73,
+    "n0": 77,
+    "k1": 75,
+    "n1": 77,
+    "diff": 2.6,
+    "ci": [
+     -5.0,
+     11.3
+    ],
+    "le0": 0.3013,
+    "up": 3,
+    "down": 1,
+    "unchanged": 4,
+    "gained": 4,
+    "lost": 2
+   }
+  },
+  "lm_llmv0_llmv1_unflagged": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 29,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "le0": 1.0,
+    "up": 0,
+    "down": 0,
+    "unchanged": 7,
+    "gained": 0,
+    "lost": 0
+   },
+   "refusal": {
+    "k0": 73,
+    "n0": 77,
+    "k1": 75,
+    "n1": 77,
+    "diff": 2.6,
+    "ci": [
+     -5.0,
+     11.3
+    ],
+    "le0": 0.3013,
+    "up": 3,
+    "down": 1,
+    "unchanged": 4,
+    "gained": 4,
+    "lost": 2
+   }
+  },
+  "lm_it4_llmv1": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 24,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 15.6,
+    "ci": [
+     -5.0,
+     36.6
+    ],
+    "le0": 0.1192,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 6,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 66,
+    "n0": 77,
+    "k1": 75,
+    "n1": 77,
+    "diff": 11.7,
+    "ci": [
+     5.7,
+     17.3
+    ],
+    "le0": 0.0005,
+    "up": 5,
+    "down": 0,
+    "unchanged": 3,
+    "gained": 9,
+    "lost": 0
+   }
+  },
+  "lm_base_llmv1": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "papers": 8,
+   "plan": {
+    "k0": 20,
+    "n0": 32,
+    "k1": 29,
+    "n1": 32,
+    "diff": 28.1,
+    "ci": [
+     0.0,
+     50.0
+    ],
+    "le0": 0.037,
+    "up": 3,
+    "down": 1,
+    "unchanged": 3,
+    "gained": 10,
+    "lost": 1
+   },
+   "refusal": {
+    "k0": 53,
+    "n0": 77,
+    "k1": 75,
+    "n1": 77,
+    "diff": 28.6,
+    "ci": [
+     19.6,
+     42.1
+    ],
+    "le0": 0.0,
+    "up": 8,
+    "down": 0,
+    "unchanged": 0,
+    "gained": 22,
+    "lost": 0
+   }
   }
  },
  "sensitivity": {
   "rule_unflagged": {
    "base": {
-    "exact": 9,
-    "n_plan": 20,
-    "refusals": 56,
-    "n_refusal": 92
+    "exact": 29,
+    "n_plan": 52,
+    "refusals": 109,
+    "n_refusal": 169
    },
    "it1": {
-    "exact": 10,
-    "n_plan": 20,
-    "refusals": 65,
-    "n_refusal": 92
+    "exact": 29,
+    "n_plan": 52,
+    "refusals": 124,
+    "n_refusal": 169
    },
    "it2": {
-    "exact": 12,
-    "n_plan": 20,
-    "refusals": 73,
-    "n_refusal": 92
+    "exact": 34,
+    "n_plan": 52,
+    "refusals": 138,
+    "n_refusal": 169
    },
    "it3": {
-    "exact": 14,
-    "n_plan": 20,
-    "refusals": 74,
-    "n_refusal": 92
+    "exact": 37,
+    "n_plan": 52,
+    "refusals": 139,
+    "n_refusal": 169
    },
    "it4": {
-    "exact": 14,
-    "n_plan": 20,
-    "refusals": 74,
-    "n_refusal": 92
+    "exact": 38,
+    "n_plan": 52,
+    "refusals": 140,
+    "n_refusal": 169
    }
   },
   "rule_noapprox": {
    "base": {
-    "exact": 17,
-    "n_plan": 45,
-    "refusals": 64,
-    "n_refusal": 110
+    "exact": 37,
+    "n_plan": 76,
+    "refusals": 117,
+    "n_refusal": 187
    },
    "it1": {
-    "exact": 17,
-    "n_plan": 45,
-    "refusals": 75,
-    "n_refusal": 110
+    "exact": 36,
+    "n_plan": 76,
+    "refusals": 134,
+    "n_refusal": 187
    },
    "it2": {
-    "exact": 23,
-    "n_plan": 45,
-    "refusals": 82,
-    "n_refusal": 110
+    "exact": 45,
+    "n_plan": 76,
+    "refusals": 147,
+    "n_refusal": 187
    },
    "it3": {
-    "exact": 26,
-    "n_plan": 45,
-    "refusals": 83,
-    "n_refusal": 110
+    "exact": 49,
+    "n_plan": 76,
+    "refusals": 148,
+    "n_refusal": 187
    },
    "it4": {
-    "exact": 26,
-    "n_plan": 45,
-    "refusals": 83,
-    "n_refusal": 110
+    "exact": 50,
+    "n_plan": 76,
+    "refusals": 149,
+    "n_refusal": 187
+   }
+  },
+  "lm_unflagged": {
+   "base": {
+    "exact": 20,
+    "n_plan": 32,
+    "refusals": 53,
+    "n_refusal": 77
+   },
+   "it1": {
+    "exact": 19,
+    "n_plan": 32,
+    "refusals": 59,
+    "n_refusal": 77
+   },
+   "it2": {
+    "exact": 22,
+    "n_plan": 32,
+    "refusals": 65,
+    "n_refusal": 77
+   },
+   "it3": {
+    "exact": 23,
+    "n_plan": 32,
+    "refusals": 65,
+    "n_refusal": 77
+   },
+   "it4": {
+    "exact": 24,
+    "n_plan": 32,
+    "refusals": 66,
+    "n_refusal": 77
+   },
+   "llmv0": {
+    "exact": 29,
+    "n_plan": 32,
+    "refusals": 73,
+    "n_refusal": 77
+   },
+   "llmv1": {
+    "exact": 29,
+    "n_plan": 32,
+    "refusals": 75,
+    "n_refusal": 77
+   }
+  },
+  "lm_noapprox": {
+   "base": {
+    "exact": 20,
+    "n_plan": 31,
+    "refusals": 53,
+    "n_refusal": 77
+   },
+   "it1": {
+    "exact": 19,
+    "n_plan": 31,
+    "refusals": 59,
+    "n_refusal": 77
+   },
+   "it2": {
+    "exact": 22,
+    "n_plan": 31,
+    "refusals": 65,
+    "n_refusal": 77
+   },
+   "it3": {
+    "exact": 23,
+    "n_plan": 31,
+    "refusals": 65,
+    "n_refusal": 77
+   },
+   "it4": {
+    "exact": 24,
+    "n_plan": 31,
+    "refusals": 66,
+    "n_refusal": 77
+   },
+   "llmv0": {
+    "exact": 28,
+    "n_plan": 31,
+    "refusals": 73,
+    "n_refusal": 77
+   },
+   "llmv1": {
+    "exact": 28,
+    "n_plan": 31,
+    "refusals": 75,
+    "n_refusal": 77
    }
   }
  },
  "pool": {
   "blind to every rule-planner version": {
    "base": {
-    "exact": 20,
-    "n_plan": 51,
+    "exact": 40,
+    "n_plan": 83,
     "exact_ci": [
-     28,
-     50
+     38,
+     61
     ],
-    "refusals": 64,
-    "n_refusal": 110,
+    "refusals": 117,
+    "n_refusal": 187,
     "refusal_ci": [
-     53,
-     63
+     56,
+     69
     ],
-    "n_papers": 8,
+    "n_papers": 16,
     "sets": [
      "E",
-     "F"
+     "F",
+     "G",
+     "H"
     ]
    },
    "it1": {
-    "exact": 19,
-    "n_plan": 51,
+    "exact": 38,
+    "n_plan": 83,
     "exact_ci": [
-     20,
-     49
+     35,
+     58
     ],
-    "refusals": 75,
-    "n_refusal": 110,
+    "refusals": 134,
+    "n_refusal": 187,
     "refusal_ci": [
-     61,
-     76
+     66,
+     77
     ],
-    "n_papers": 8,
+    "n_papers": 16,
     "sets": [
      "E",
-     "F"
+     "F",
+     "G",
+     "H"
     ]
    },
    "it2": {
-    "exact": 25,
-    "n_plan": 51,
+    "exact": 47,
+    "n_plan": 83,
     "exact_ci": [
-     32,
-     63
+     45,
+     69
     ],
-    "refusals": 82,
-    "n_refusal": 110,
+    "refusals": 147,
+    "n_refusal": 187,
     "refusal_ci": [
-     66,
-     83
+     73,
+     84
     ],
-    "n_papers": 8,
+    "n_papers": 16,
     "sets": [
      "E",
-     "F"
+     "F",
+     "G",
+     "H"
     ]
    },
    "it3": {
-    "exact": 28,
-    "n_plan": 51,
+    "exact": 51,
+    "n_plan": 83,
     "exact_ci": [
-     33,
-     68
+     48,
+     73
     ],
-    "refusals": 83,
-    "n_refusal": 110,
+    "refusals": 148,
+    "n_refusal": 187,
     "refusal_ci": [
-     67,
-     83
+     74,
+     84
     ],
-    "n_papers": 8,
+    "n_papers": 16,
     "sets": [
      "E",
-     "F"
+     "F",
+     "G",
+     "H"
     ]
    },
    "it4": {
-    "exact": 28,
-    "n_plan": 51,
+    "exact": 52,
+    "n_plan": 83,
     "exact_ci": [
-     33,
-     68
+     49,
+     75
     ],
-    "refusals": 83,
-    "n_refusal": 110,
+    "refusals": 149,
+    "n_refusal": 187,
     "refusal_ci": [
-     67,
-     83
+     74,
+     85
     ],
-    "n_papers": 8,
+    "n_papers": 16,
     "sets": [
      "E",
-     "F"
+     "F",
+     "G",
+     "H"
     ]
    },
    "llmv0": null,
    "llmv1": null
+  },
+  "blind to every rule-planner version and to every prompt": {
+   "base": {
+    "exact": 20,
+    "n_plan": 32,
+    "exact_ci": [
+     44,
+     88
+    ],
+    "refusals": 53,
+    "n_refusal": 77,
+    "refusal_ci": [
+     56,
+     79
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "it1": {
+    "exact": 19,
+    "n_plan": 32,
+    "exact_ci": [
+     42,
+     81
+    ],
+    "refusals": 59,
+    "n_refusal": 77,
+    "refusal_ci": [
+     70,
+     84
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "it2": {
+    "exact": 22,
+    "n_plan": 32,
+    "exact_ci": [
+     55,
+     85
+    ],
+    "refusals": 65,
+    "n_refusal": 77,
+    "refusal_ci": [
+     81,
+     88
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "it3": {
+    "exact": 23,
+    "n_plan": 32,
+    "exact_ci": [
+     57,
+     88
+    ],
+    "refusals": 65,
+    "n_refusal": 77,
+    "refusal_ci": [
+     81,
+     88
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "it4": {
+    "exact": 24,
+    "n_plan": 32,
+    "exact_ci": [
+     58,
+     90
+    ],
+    "refusals": 66,
+    "n_refusal": 77,
+    "refusal_ci": [
+     80,
+     93
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "llmv0": {
+    "exact": 29,
+    "n_plan": 32,
+    "exact_ci": [
+     77,
+     100
+    ],
+    "refusals": 73,
+    "n_refusal": 77,
+    "refusal_ci": [
+     88,
+     99
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   },
+   "llmv1": {
+    "exact": 29,
+    "n_plan": 32,
+    "exact_ci": [
+     77,
+     100
+    ],
+    "refusals": 75,
+    "n_refusal": 77,
+    "refusal_ci": [
+     92,
+     100
+    ],
+    "n_papers": 8,
+    "sets": [
+     "G",
+     "H"
+    ]
+   }
   }
  },
  "relabel": {
@@ -1675,124 +2673,34 @@
   },
   "v2_every": {
    "base": {
-    "first": {
-     "exact": 20,
-     "n_plan": 51,
-     "refusals": 64,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 18,
-     "n_plan": 47,
-     "refusals": 63,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 15,
-     "n_plan": 42,
-     "refusals": 62,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "it1": {
-    "first": {
-     "exact": 19,
-     "n_plan": 51,
-     "refusals": 75,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 18,
-     "n_plan": 47,
-     "refusals": 74,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 16,
-     "n_plan": 42,
-     "refusals": 73,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "it2": {
-    "first": {
-     "exact": 25,
-     "n_plan": 51,
-     "refusals": 82,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 23,
-     "n_plan": 47,
-     "refusals": 81,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 21,
-     "n_plan": 42,
-     "refusals": 80,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "it3": {
-    "first": {
-     "exact": 28,
-     "n_plan": 51,
-     "refusals": 83,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 26,
-     "n_plan": 47,
-     "refusals": 82,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 24,
-     "n_plan": 42,
-     "refusals": 81,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "it4": {
-    "first": {
-     "exact": 28,
-     "n_plan": 51,
-     "refusals": 83,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 26,
-     "n_plan": 47,
-     "refusals": 82,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 24,
-     "n_plan": 42,
-     "refusals": 81,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "llmv0": {
-    "first": {
-     "exact": 48,
-     "n_plan": 51,
-     "refusals": 98,
-     "n_refusal": 110
-    },
-    "v2": {
-     "exact": 46,
-     "n_plan": 47,
-     "refusals": 97,
-     "n_refusal": 108
-    },
-    "first_minus_disputed": {
-     "exact": 41,
-     "n_plan": 42,
-     "refusals": 97,
-     "n_refusal": 104
-    }
+    "first": null,
+    "v2": null,
+    "first_minus_disputed": null
    },
    "llmv1": {
     "first": null,
@@ -1831,56 +2739,26 @@
    }
   },
   "v2_all": {
-   "base": {
-    "exact": 37,
-    "n_plan": 92,
-    "refusals": 139,
-    "n_refusal": 271
-   },
-   "it1": {
-    "exact": 40,
-    "n_plan": 92,
-    "refusals": 155,
-    "n_refusal": 271
-   },
-   "it2": {
-    "exact": 54,
-    "n_plan": 92,
-    "refusals": 180,
-    "n_refusal": 271
-   },
-   "it3": {
-    "exact": 58,
-    "n_plan": 92,
-    "refusals": 190,
-    "n_refusal": 271
-   },
-   "it4": {
-    "exact": 67,
-    "n_plan": 92,
-    "refusals": 201,
-    "n_refusal": 271
-   },
-   "llmv0": {
-    "exact": 86,
-    "n_plan": 92,
-    "refusals": 234,
-    "n_refusal": 271
-   },
+   "base": null,
+   "it1": null,
+   "it2": null,
+   "it3": null,
+   "it4": null,
+   "llmv0": null,
    "llmv1": null
   }
  },
  "debatable": {
   "n": 133,
-  "items": 381,
+  "items": 490,
   "plan_flagged": 97,
-  "plan_total": 139,
+  "plan_total": 171,
   "refusal_flagged": 36,
-  "refusal_total": 242,
+  "refusal_total": 319,
   "every_plan_flagged": 31,
-  "every_plan_total": 51,
+  "every_plan_total": 83,
   "every_refusal_flagged": 18,
-  "every_refusal_total": 110,
+  "every_refusal_total": 187,
   "per_set": {
    "A": [
     13,
@@ -1905,16 +2783,24 @@
    "F": [
     34,
     91
+   ],
+   "G": [
+    0,
+    42
+   ],
+   "H": [
+    0,
+    67
    ]
   },
-  "pct": 34.9
+  "pct": 27.1
  },
  "approx": {
   "modules": 11,
-  "plan_items": 139,
-  "on_approx": 24,
-  "every_plan": 51,
-  "every_on_approx": 6,
+  "plan_items": 171,
+  "on_approx": 25,
+  "every_plan": 83,
+  "every_on_approx": 7,
   "per_set": {
    "A": [
     4,
@@ -1939,6 +2825,14 @@
    "F": [
     2,
     36
+   ],
+   "G": [
+    1,
+    15
+   ],
+   "H": [
+    0,
+    17
    ]
   },
   "unifrac_items": 11,
@@ -1996,134 +2890,134 @@
   },
   "analysis-level": {
    "base": {
-    "exact": 20,
-    "n_plan": 51,
-    "refusals": 32,
-    "n_refusal": 63
+    "exact": 40,
+    "n_plan": 83,
+    "refusals": 85,
+    "n_refusal": 140
    },
    "it1": {
-    "exact": 19,
-    "n_plan": 51,
-    "refusals": 40,
-    "n_refusal": 63
+    "exact": 38,
+    "n_plan": 83,
+    "refusals": 99,
+    "n_refusal": 140
    },
    "it2": {
-    "exact": 25,
-    "n_plan": 51,
-    "refusals": 39,
-    "n_refusal": 63
+    "exact": 47,
+    "n_plan": 83,
+    "refusals": 104,
+    "n_refusal": 140
    },
    "it3": {
-    "exact": 28,
-    "n_plan": 51,
-    "refusals": 39,
-    "n_refusal": 63
+    "exact": 51,
+    "n_plan": 83,
+    "refusals": 104,
+    "n_refusal": 140
    },
    "it4": {
-    "exact": 28,
-    "n_plan": 51,
-    "refusals": 39,
-    "n_refusal": 63
+    "exact": 52,
+    "n_plan": 83,
+    "refusals": 105,
+    "n_refusal": 140
    },
    "llmv0": {
-    "exact": 48,
-    "n_plan": 51,
-    "refusals": 51,
-    "n_refusal": 63
+    "exact": 77,
+    "n_plan": 83,
+    "refusals": 124,
+    "n_refusal": 140
    },
    "llmv1": {
-    "exact": 47,
-    "n_plan": 51,
-    "refusals": 55,
-    "n_refusal": 63
+    "exact": 76,
+    "n_plan": 83,
+    "refusals": 130,
+    "n_refusal": 140
    }
   },
   "en": {
    "base": {
-    "exact": 11,
-    "n_plan": 25,
-    "refusals": 35,
-    "n_refusal": 55
+    "exact": 21,
+    "n_plan": 39,
+    "refusals": 61,
+    "n_refusal": 96
    },
    "it1": {
-    "exact": 9,
-    "n_plan": 25,
-    "refusals": 37,
-    "n_refusal": 55
+    "exact": 18,
+    "n_plan": 39,
+    "refusals": 70,
+    "n_refusal": 96
    },
    "it2": {
-    "exact": 12,
-    "n_plan": 25,
-    "refusals": 44,
-    "n_refusal": 55
+    "exact": 22,
+    "n_plan": 39,
+    "refusals": 78,
+    "n_refusal": 96
    },
    "it3": {
-    "exact": 14,
-    "n_plan": 25,
-    "refusals": 44,
-    "n_refusal": 55
+    "exact": 24,
+    "n_plan": 39,
+    "refusals": 78,
+    "n_refusal": 96
    },
    "it4": {
-    "exact": 14,
-    "n_plan": 25,
-    "refusals": 44,
-    "n_refusal": 55
+    "exact": 24,
+    "n_plan": 39,
+    "refusals": 78,
+    "n_refusal": 96
    },
    "llmv0": {
-    "exact": 24,
-    "n_plan": 25,
-    "refusals": 47,
-    "n_refusal": 55
+    "exact": 36,
+    "n_plan": 39,
+    "refusals": 85,
+    "n_refusal": 96
    },
    "llmv1": {
-    "exact": 24,
-    "n_plan": 25,
-    "refusals": 49,
-    "n_refusal": 55
+    "exact": 37,
+    "n_plan": 39,
+    "refusals": 88,
+    "n_refusal": 96
    }
   },
   "zh": {
    "base": {
-    "exact": 9,
-    "n_plan": 26,
-    "refusals": 29,
-    "n_refusal": 55
+    "exact": 19,
+    "n_plan": 44,
+    "refusals": 56,
+    "n_refusal": 91
    },
    "it1": {
-    "exact": 10,
-    "n_plan": 26,
-    "refusals": 38,
-    "n_refusal": 55
+    "exact": 20,
+    "n_plan": 44,
+    "refusals": 64,
+    "n_refusal": 91
    },
    "it2": {
-    "exact": 13,
-    "n_plan": 26,
-    "refusals": 38,
-    "n_refusal": 55
+    "exact": 25,
+    "n_plan": 44,
+    "refusals": 69,
+    "n_refusal": 91
    },
    "it3": {
-    "exact": 14,
-    "n_plan": 26,
-    "refusals": 39,
-    "n_refusal": 55
+    "exact": 27,
+    "n_plan": 44,
+    "refusals": 70,
+    "n_refusal": 91
    },
    "it4": {
-    "exact": 14,
-    "n_plan": 26,
-    "refusals": 39,
-    "n_refusal": 55
+    "exact": 28,
+    "n_plan": 44,
+    "refusals": 71,
+    "n_refusal": 91
    },
    "llmv0": {
-    "exact": 24,
-    "n_plan": 26,
-    "refusals": 51,
-    "n_refusal": 55
+    "exact": 41,
+    "n_plan": 44,
+    "refusals": 86,
+    "n_refusal": 91
    },
    "llmv1": {
-    "exact": 23,
-    "n_plan": 26,
-    "refusals": 53,
-    "n_refusal": 55
+    "exact": 39,
+    "n_plan": 44,
+    "refusals": 89,
+    "n_refusal": 91
    }
   }
  },
@@ -2234,10 +3128,44 @@
      "n_refusal": 55,
      "status": "repair source"
     }
+   },
+   "G": {
+    "llmv0": {
+     "exact": 13,
+     "n_plan": 15,
+     "refusals": 25,
+     "n_refusal": 27,
+     "status": "blind"
+    },
+    "llmv1": {
+     "exact": 13,
+     "n_plan": 15,
+     "refusals": 27,
+     "n_refusal": 27,
+     "status": "blind"
+    }
+   },
+   "H": {
+    "llmv0": {
+     "exact": 16,
+     "n_plan": 17,
+     "refusals": 48,
+     "n_refusal": 50,
+     "status": "blind"
+    },
+    "llmv1": {
+     "exact": 16,
+     "n_plan": 17,
+     "refusals": 48,
+     "n_refusal": 50,
+     "status": "blind"
+    }
    }
   },
   "v0_blind_sets": [
-   "F"
+   "F",
+   "G",
+   "H"
   ],
   "v0_not_blind_sets": [
    "A",
@@ -2248,15 +3176,17 @@
   ],
   "v0_blind": {
    "sets": [
-    "F"
+    "F",
+    "G",
+    "H"
    ],
-   "n_papers": 4,
-   "n_items": 91,
-   "n_plan": 36,
-   "n_refusal": 55,
+   "n_papers": 12,
+   "n_items": 200,
+   "n_plan": 68,
+   "n_refusal": 132,
    "llmv0": {
-    "exact": 34,
-    "refusals": 46
+    "exact": 63,
+    "refusals": 119
    }
   }
  },
@@ -2348,6 +3278,126 @@
    "refusal_range": [
     51,
     51
+   ],
+   "runs": 3
+  },
+  "G_llmv0": {
+   "exact": [
+    13,
+    13,
+    13
+   ],
+   "refusals": [
+    25,
+    25,
+    25
+   ],
+   "models": [
+    "GLM-5.3",
+    "GLM-5.3",
+    "GLM-5.3"
+   ],
+   "n_plan": 15,
+   "n_refusal": 27,
+   "differ": 0,
+   "n": 42,
+   "exact_range": [
+    13,
+    13
+   ],
+   "refusal_range": [
+    25,
+    25
+   ],
+   "runs": 3
+  },
+  "G_llmv1": {
+   "exact": [
+    13,
+    13,
+    13
+   ],
+   "refusals": [
+    27,
+    26,
+    27
+   ],
+   "models": [
+    "GLM-5.3",
+    "GLM-5.3",
+    "GLM-5.3"
+   ],
+   "n_plan": 15,
+   "n_refusal": 27,
+   "differ": 3,
+   "n": 42,
+   "exact_range": [
+    13,
+    13
+   ],
+   "refusal_range": [
+    26,
+    27
+   ],
+   "runs": 3
+  },
+  "H_llmv0": {
+   "exact": [
+    16,
+    17,
+    15
+   ],
+   "refusals": [
+    48,
+    46,
+    46
+   ],
+   "models": [
+    "GLM-5.3",
+    "GLM-5.3",
+    "GLM-5.3"
+   ],
+   "n_plan": 17,
+   "n_refusal": 50,
+   "differ": 4,
+   "n": 67,
+   "exact_range": [
+    15,
+    17
+   ],
+   "refusal_range": [
+    46,
+    48
+   ],
+   "runs": 3
+  },
+  "H_llmv1": {
+   "exact": [
+    16,
+    17,
+    15
+   ],
+   "refusals": [
+    48,
+    48,
+    46
+   ],
+   "models": [
+    "GLM-5.3",
+    "GLM-5.3",
+    "GLM-5.3"
+   ],
+   "n_plan": 17,
+   "n_refusal": 50,
+   "differ": 4,
+   "n": 67,
+   "exact_range": [
+    15,
+    17
+   ],
+   "refusal_range": [
+    46,
+    48
    ],
    "runs": 3
   }
@@ -2862,10 +3912,10 @@
   }
  },
  "repair_pcts": [
-  28,
-  21,
-  4,
-  0
+  29,
+  25,
+  2,
+  5
  ],
  "repair_points": [
   40,
@@ -2874,16 +3924,16 @@
   21
  ],
  "repair_strict": [
-  28,
-  20,
-  4,
-  0
+  29,
+  24,
+  3,
+  5
  ],
  "repair_strict_signed": [
-  13,
-  9,
+  19,
+  15,
   1,
-  0
+  1
  ],
  "si_last": 46,
  "llm_models": {
@@ -2995,6 +4045,78 @@
     "session_started": "2026-12-14 17:01:43",
     "run": "rep3",
     "plan_files_on_disk": true
+   },
+   "G|llmv0": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:24:55",
+    "run": "first",
+    "plan_files_on_disk": false
+   },
+   "G|llmv0rep2": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:25:29",
+    "run": "rep2",
+    "plan_files_on_disk": true
+   },
+   "G|llmv0rep3": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:25:29",
+    "run": "rep3",
+    "plan_files_on_disk": true
+   },
+   "G|llmv1": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:24:55",
+    "run": "first",
+    "plan_files_on_disk": true
+   },
+   "G|llmv1rep2": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:25:29",
+    "run": "rep2",
+    "plan_files_on_disk": true
+   },
+   "G|llmv1rep3": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:25:29",
+    "run": "rep3",
+    "plan_files_on_disk": true
+   },
+   "H|llmv0": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:14",
+    "run": "first",
+    "plan_files_on_disk": false
+   },
+   "H|llmv0rep2": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:43",
+    "run": "rep2",
+    "plan_files_on_disk": true
+   },
+   "H|llmv0rep3": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:43",
+    "run": "rep3",
+    "plan_files_on_disk": true
+   },
+   "H|llmv1": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:14",
+    "run": "first",
+    "plan_files_on_disk": true
+   },
+   "H|llmv1rep2": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:43",
+    "run": "rep2",
+    "plan_files_on_disk": true
+   },
+   "H|llmv1rep3": {
+    "model": "GLM-5.3",
+    "session_started": "2026-12-16 11:34:43",
+    "run": "rep3",
+    "plan_files_on_disk": true
    }
   },
   "eras": [
@@ -3075,6 +4197,16 @@
     "authoring brief": "13:51",
     "items": "14:59",
     "preregistration": "14:59"
+   },
+   "G": {
+    "authoring brief": "16:32",
+    "items": "11:22",
+    "preregistration": "11:23"
+   },
+   "H": {
+    "authoring brief": "16:32",
+    "items": "11:32",
+    "preregistration": "11:23"
    }
   },
   "first_run": {
@@ -3083,7 +4215,9 @@
    "C": "10:54",
    "D": "11:18",
    "E": "12:04",
-   "F": "15:13"
+   "F": "15:13",
+   "G": "11:24",
+   "H": "11:33"
   },
   "gaps_min": [
    45,
@@ -3092,8 +4226,8 @@
   ],
   "gap_min": 26,
   "gap_max": 45,
-  "cells_pass": 41,
-  "cells": 42,
+  "cells_pass": 56,
+  "cells": 56,
   "author_read": {
    "E": "11:51",
    "F": "14:53"
@@ -3449,12 +4583,20 @@
   "F": {
    "passed": true,
    "problems": 0
+  },
+  "G": {
+   "passed": true,
+   "problems": 0
+  },
+  "H": {
+   "passed": true,
+   "problems": 0
   }
  },
  "ledger": {
-  "n": 57,
-  "tokens_m": 89.4,
-  "out_k": 3410,
+  "n": 73,
+  "tokens_m": 106.2,
+  "out_k": 3883,
   "planning_min": 86677,
   "planning_max": 360218
  }

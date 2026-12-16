@@ -57,6 +57,34 @@
     "commit": "c8d5f0d",
     "time": "2026-12-14 14:59:18"
    }
+  },
+  "G": {
+   "authoring brief": {
+    "commit": "095e1b9",
+    "time": "2026-12-14 16:32:22"
+   },
+   "items": {
+    "commit": "7996634",
+    "time": "2026-12-16 11:22:48"
+   },
+   "preregistration": {
+    "commit": "d080ba8",
+    "time": "2026-12-16 11:23:16"
+   }
+  },
+  "H": {
+   "authoring brief": {
+    "commit": "095e1b9",
+    "time": "2026-12-14 16:32:22"
+   },
+   "items": {
+    "commit": "60d20be",
+    "time": "2026-12-16 11:32:45"
+   },
+   "preregistration": {
+    "commit": "d080ba8",
+    "time": "2026-12-16 11:23:16"
+   }
   }
  },
  "first_run_of_any_version": {
@@ -83,6 +111,14 @@
   "F": {
    "commit": "9c46235",
    "time": "2026-12-14 15:13:07"
+  },
+  "G": {
+   "commit": "b13f9d5",
+   "time": "2026-12-16 11:24:25"
+  },
+  "H": {
+   "commit": "e9b0a60",
+   "time": "2026-12-16 11:33:58"
   }
  },
  "versions": {
@@ -317,7 +353,7 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-13 23:52:32",
    "items_commit": "0bb14be",
-   "this_version_first_run_committed": null,
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
    "check_passes": true
   },
   {
@@ -415,7 +451,7 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-14 09:52:02",
    "items_commit": "9b620e7",
-   "this_version_first_run_committed": null,
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
    "check_passes": true
   },
   {
@@ -513,7 +549,7 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-14 10:46:36",
    "items_commit": "20771a9",
-   "this_version_first_run_committed": null,
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
    "check_passes": true
   },
   {
@@ -611,7 +647,7 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-14 11:12:06",
    "items_commit": "ff15395",
-   "this_version_first_run_committed": null,
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
    "check_passes": true
   },
   {
@@ -709,7 +745,7 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-14 11:52:30",
    "items_commit": "ad5e5b3",
-   "this_version_first_run_committed": null,
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
    "check_passes": true
   },
   {
@@ -807,8 +843,204 @@
    "frozen_evidence_commit": "3b6994f",
    "items_committed": "2026-12-14 14:59:18",
    "items_commit": "c8d5f0d",
-   "this_version_first_run_committed": null,
-   "check_passes": false
+   "this_version_first_run_committed": "2026-12-16 11:09:27",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-04 10:22:44",
+   "frozen_evidenced_in": "software",
+   "frozen_evidence_commit": "73d5fd4",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:24:25",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "it1",
+   "tag": "it1",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 10:02:02",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "7903c73",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:24:25",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "it2",
+   "tag": "it2",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 10:46:36",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "20771a9",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:24:25",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "it3",
+   "tag": "it3",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 11:12:06",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "ff15395",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:24:25",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "it4",
+   "tag": "it4",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 11:39:38",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "a1e7dac",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:24:25",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "llmv0",
+   "tag": "llmv0",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 13:12:39",
+   "frozen_evidenced_in": "paper",
+   "frozen_evidence_commit": "14d8b8e",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:31:36",
+   "check_passes": true
+  },
+  {
+   "set": "G",
+   "version": "llmv1",
+   "tag": "llmv1",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 16:59:53",
+   "frozen_evidenced_in": "paper",
+   "frozen_evidence_commit": "3b6994f",
+   "items_committed": "2026-12-16 11:22:48",
+   "items_commit": "7996634",
+   "this_version_first_run_committed": "2026-12-16 11:31:36",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "base",
+   "tag": "base",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-04 10:22:44",
+   "frozen_evidenced_in": "software",
+   "frozen_evidence_commit": "73d5fd4",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:33:58",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "it1",
+   "tag": "it1",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 10:02:02",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "7903c73",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:33:58",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "it2",
+   "tag": "it2",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 10:46:36",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "20771a9",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:33:58",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "it3",
+   "tag": "it3",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 11:12:06",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "ff15395",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:33:58",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "it4",
+   "tag": "it4",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 11:39:38",
+   "frozen_evidenced_in": "paper (hash in a commit message)",
+   "frozen_evidence_commit": "a1e7dac",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:33:58",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "llmv0",
+   "tag": "llmv0",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 13:12:39",
+   "frozen_evidenced_in": "paper",
+   "frozen_evidence_commit": "14d8b8e",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:45:53",
+   "check_passes": true
+  },
+  {
+   "set": "H",
+   "version": "llmv1",
+   "tag": "llmv1",
+   "status": "blind",
+   "partly_exposed": false,
+   "version_frozen": "2026-12-14 16:59:53",
+   "frozen_evidenced_in": "paper",
+   "frozen_evidence_commit": "3b6994f",
+   "items_committed": "2026-12-16 11:32:45",
+   "items_commit": "60d20be",
+   "this_version_first_run_committed": "2026-12-16 11:45:53",
+   "check_passes": true
   }
  ],
  "status": {
@@ -853,12 +1085,42 @@
   "F|it3": "blind",
   "F|it4": "blind",
   "F|llmv0": "blind",
-  "F|llmv1": "repair source"
+  "F|llmv1": "repair source",
+  "G|base": "blind",
+  "G|it1": "blind",
+  "G|it2": "blind",
+  "G|it3": "blind",
+  "G|it4": "blind",
+  "G|llmv0": "blind",
+  "G|llmv1": "blind",
+  "H|base": "blind",
+  "H|it1": "blind",
+  "H|it2": "blind",
+  "H|it3": "blind",
+  "H|it4": "blind",
+  "H|llmv0": "blind",
+  "H|llmv1": "blind"
  },
  "registry_identical_in_all_versions": true,
  "github_push_record": {
-  "fetched": "2026-12-14T09:20:51Z",
+  "fetched": "2026-12-16T03:50:00Z",
   "events": [
+   {
+    "created_at": "2026-12-14T04:45:13Z",
+    "head": "563ab5a"
+   },
+   {
+    "created_at": "2026-12-14T07:36:07Z",
+    "head": "e84392a"
+   },
+   {
+    "created_at": "2026-12-14T04:15:53Z",
+    "head": "4e993e7"
+   },
+   {
+    "created_at": "2026-12-13T15:52:35Z",
+    "head": "0bb14be"
+   },
    {
     "created_at": "2026-12-05T14:49:11Z",
     "head": "9262a62"
@@ -894,42 +1156,58 @@
   ],
   "set A items": {
    "commit": "0bb14be",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-13T15:52:35Z"
   },
   "set B items": {
    "commit": "9b620e7",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set C items": {
    "commit": "20771a9",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set D items": {
    "commit": "ff15395",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set E items": {
    "commit": "ad5e5b3",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set F items": {
    "commit": "c8d5f0d",
+   "earliest_push_containing_it": "2026-12-14T07:36:07Z"
+  },
+  "set G items": {
+   "commit": "7996634",
+   "earliest_push_containing_it": null
+  },
+  "set H items": {
+   "commit": "60d20be",
    "earliest_push_containing_it": null
   },
   "set C pre-registration": {
    "commit": "20771a9",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set D pre-registration": {
    "commit": "98a7dbf",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set E pre-registration": {
    "commit": "ad5e5b3",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "set F pre-registration": {
    "commit": "c8d5f0d",
+   "earliest_push_containing_it": "2026-12-14T07:36:07Z"
+  },
+  "set G pre-registration": {
+   "commit": "d080ba8",
+   "earliest_push_containing_it": null
+  },
+  "set H pre-registration": {
+   "commit": "d080ba8",
    "earliest_push_containing_it": null
   },
   "base frozen": {
@@ -938,23 +1216,23 @@
   },
   "it1 frozen": {
    "commit": "7903c73",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "it2 frozen": {
    "commit": "20771a9",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "it3 frozen": {
    "commit": "ff15395",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "it4 frozen": {
    "commit": "a1e7dac",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T04:15:53Z"
   },
   "llmv0 frozen": {
    "commit": "14d8b8e",
-   "earliest_push_containing_it": null
+   "earliest_push_containing_it": "2026-12-14T07:36:07Z"
   },
   "llmv1 frozen": {
    "commit": "3b6994f",

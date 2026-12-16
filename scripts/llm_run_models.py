@@ -26,7 +26,7 @@ R = ROOT / "results"
 PB = R / "planner_benchmark"
 V = PB / "llm_planner"
 
-PAT = re.compile(r"LM (?:planner|v1) (?:regression )?run (?:dev set|on )?set (?P<set>[A-H])(?: \(repeat (?P<rep>\d)\))?"
+PAT = re.compile(r"LM (?:planner|v0|v1) (?:regression )?run (?:dev set|on )?set (?P<set>[A-H])(?: \(repeat (?P<rep>\d)\))?"
                  r"|LM planner repeat run (?P<rep2>\d) set (?P<set2>[A-H])")
 
 

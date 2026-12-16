@@ -199,6 +199,39 @@
    "session_description": "LM v1 run set F (repeat 3)",
    "plan_files_on_disk": true
   },
+  "G|llmv0": {
+   "set": "G",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.3",
+   "session": "agent_bf2e7fe1-39cc-4caf-b809-fef8e98e9935",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:24:55",
+   "session_description": "LM v0 run set G (first)",
+   "plan_files_on_disk": false
+  },
+  "G|llmv0rep2": {
+   "set": "G",
+   "version": "llmv0",
+   "run": "rep2",
+   "model": "GLM-5.3",
+   "session": "agent_a22b887e-783e-4580-bd92-f0b7ec733a9b",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:25:29",
+   "session_description": "LM v0 run set G (repeat 2)",
+   "plan_files_on_disk": true
+  },
+  "G|llmv0rep3": {
+   "set": "G",
+   "version": "llmv0",
+   "run": "rep3",
+   "model": "GLM-5.3",
+   "session": "agent_08066be8-4f8f-43d6-9580-6122389fd179",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:25:29",
+   "session_description": "LM v0 run set G (repeat 3)",
+   "plan_files_on_disk": true
+  },
   "G|llmv1": {
    "set": "G",
    "version": "llmv1",
@@ -227,10 +260,76 @@
    "run": "rep3",
    "model": "GLM-5.3",
    "session": "agent_6149c009-9aeb-43d3-85e4-6f3f50c84b6b",
-   "session_status": "running",
+   "session_status": "completed",
    "session_started": "2026-12-16 11:25:29",
    "session_description": "LM v1 run set G (repeat 3)",
+   "plan_files_on_disk": true
+  },
+  "H|llmv0": {
+   "set": "H",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.3",
+   "session": "agent_74267843-4596-43f3-83f0-2071f13c3622",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:14",
+   "session_description": "LM v0 run set H (first)",
    "plan_files_on_disk": false
+  },
+  "H|llmv0rep2": {
+   "set": "H",
+   "version": "llmv0",
+   "run": "rep2",
+   "model": "GLM-5.3",
+   "session": "agent_2a70fea5-1d55-47d7-96ea-f7a2f1df4976",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:43",
+   "session_description": "LM v0 run set H (repeat 2)",
+   "plan_files_on_disk": true
+  },
+  "H|llmv0rep3": {
+   "set": "H",
+   "version": "llmv0",
+   "run": "rep3",
+   "model": "GLM-5.3",
+   "session": "agent_4e88e8c6-a596-456f-a980-d10ec62449dc",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:43",
+   "session_description": "LM v0 run set H (repeat 3)",
+   "plan_files_on_disk": true
+  },
+  "H|llmv1": {
+   "set": "H",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.3",
+   "session": "agent_39659f5c-6289-4720-8ec7-8dc8f3b27b82",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:14",
+   "session_description": "LM v1 run set H (first)",
+   "plan_files_on_disk": true
+  },
+  "H|llmv1rep2": {
+   "set": "H",
+   "version": "llmv1",
+   "run": "rep2",
+   "model": "GLM-5.3",
+   "session": "agent_e17ba077-852b-4f9f-ae7a-65d1b6b53a9c",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:43",
+   "session_description": "LM v1 run set H (repeat 2)",
+   "plan_files_on_disk": true
+  },
+  "H|llmv1rep3": {
+   "set": "H",
+   "version": "llmv1",
+   "run": "rep3",
+   "model": "GLM-5.3",
+   "session": "agent_4d558b20-3c2d-44e6-8ef0-416c99ebab89",
+   "session_status": "completed",
+   "session_started": "2026-12-16 11:34:43",
+   "session_description": "LM v1 run set H (repeat 3)",
+   "plan_files_on_disk": true
   }
  }
 }
