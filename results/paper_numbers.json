@@ -137,6 +137,7 @@
  "cells": {
   "A": {
    "base": {
+    "n_items": 23,
     "exact": 11,
     "n_plan": 18,
     "refusals": 3,
@@ -144,6 +145,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 23,
     "exact": 15,
     "n_plan": 18,
     "refusals": 5,
@@ -151,6 +153,7 @@
     "status": "repair source"
    },
    "it2": {
+    "n_items": 23,
     "exact": 14,
     "n_plan": 18,
     "refusals": 5,
@@ -158,6 +161,7 @@
     "status": "in-distribution"
    },
    "it3": {
+    "n_items": 23,
     "exact": 14,
     "n_plan": 18,
     "refusals": 5,
@@ -165,6 +169,7 @@
     "status": "in-distribution"
    },
    "it4": {
+    "n_items": 23,
     "exact": 14,
     "n_plan": 18,
     "refusals": 5,
@@ -172,6 +177,7 @@
     "status": "in-distribution"
    },
    "llmv0": {
+    "n_items": 23,
     "exact": 14,
     "n_plan": 18,
     "refusals": 5,
@@ -179,6 +185,7 @@
     "status": "in-distribution"
    },
    "llmv1": {
+    "n_items": 23,
     "exact": 8,
     "n_plan": 18,
     "refusals": 5,
@@ -188,6 +195,7 @@
   },
   "B": {
    "base": {
+    "n_items": 86,
     "exact": 20,
     "n_plan": 40,
     "refusals": 24,
@@ -195,6 +203,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 86,
     "exact": 20,
     "n_plan": 40,
     "refusals": 25,
@@ -202,6 +211,7 @@
     "status": "in-distribution"
    },
    "it2": {
+    "n_items": 86,
     "exact": 31,
     "n_plan": 40,
     "refusals": 41,
@@ -209,6 +219,7 @@
     "status": "repair source"
    },
    "it3": {
+    "n_items": 86,
     "exact": 32,
     "n_plan": 40,
     "refusals": 42,
@@ -216,6 +227,7 @@
     "status": "in-distribution"
    },
    "it4": {
+    "n_items": 86,
     "exact": 33,
     "n_plan": 40,
     "refusals": 42,
@@ -223,6 +235,7 @@
     "status": "in-distribution"
    },
    "llmv0": {
+    "n_items": 86,
     "exact": 23,
     "n_plan": 40,
     "refusals": 46,
@@ -230,6 +243,7 @@
     "status": "in-distribution"
    },
    "llmv1": {
+    "n_items": 86,
     "exact": 27,
     "n_plan": 40,
     "refusals": 45,
@@ -239,6 +253,7 @@
   },
   "C": {
    "base": {
+    "n_items": 35,
     "exact": 7,
     "n_plan": 12,
     "refusals": 15,
@@ -246,6 +261,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 35,
     "exact": 7,
     "n_plan": 12,
     "refusals": 15,
@@ -253,6 +269,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 35,
     "exact": 7,
     "n_plan": 12,
     "refusals": 16,
@@ -260,6 +277,7 @@
     "status": "blind, freeze recorded with the items"
    },
    "it3": {
+    "n_items": 35,
     "exact": 10,
     "n_plan": 12,
     "refusals": 23,
@@ -267,6 +285,7 @@
     "status": "repair source"
    },
    "it4": {
+    "n_items": 35,
     "exact": 10,
     "n_plan": 12,
     "refusals": 23,
@@ -274,6 +293,7 @@
     "status": "in-distribution"
    },
    "llmv0": {
+    "n_items": 35,
     "exact": 10,
     "n_plan": 12,
     "refusals": 22,
@@ -281,6 +301,7 @@
     "status": "in-distribution"
    },
    "llmv1": {
+    "n_items": 35,
     "exact": 8,
     "n_plan": 12,
     "refusals": 23,
@@ -290,6 +311,7 @@
   },
   "D": {
    "base": {
+    "n_items": 76,
     "exact": 5,
     "n_plan": 18,
     "refusals": 30,
@@ -297,6 +319,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 76,
     "exact": 6,
     "n_plan": 18,
     "refusals": 32,
@@ -304,6 +327,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 76,
     "exact": 9,
     "n_plan": 18,
     "refusals": 34,
@@ -311,6 +335,7 @@
     "status": "blind"
    },
    "it3": {
+    "n_items": 76,
     "exact": 9,
     "n_plan": 18,
     "refusals": 35,
@@ -318,6 +343,7 @@
     "status": "blind, freeze recorded with the items"
    },
    "it4": {
+    "n_items": 76,
     "exact": 18,
     "n_plan": 18,
     "refusals": 47,
@@ -325,6 +351,7 @@
     "status": "repair source"
    },
    "llmv0": {
+    "n_items": 76,
     "exact": 16,
     "n_plan": 18,
     "refusals": 53,
@@ -332,6 +359,7 @@
     "status": "in-distribution"
    },
    "llmv1": {
+    "n_items": 76,
     "exact": 16,
     "n_plan": 18,
     "refusals": 53,
@@ -341,6 +369,7 @@
   },
   "E": {
    "base": {
+    "n_items": 70,
     "exact": 4,
     "n_plan": 15,
     "refusals": 34,
@@ -348,6 +377,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 70,
     "exact": 2,
     "n_plan": 15,
     "refusals": 40,
@@ -355,6 +385,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 70,
     "exact": 5,
     "n_plan": 15,
     "refusals": 46,
@@ -362,6 +393,7 @@
     "status": "blind"
    },
    "it3": {
+    "n_items": 70,
     "exact": 5,
     "n_plan": 15,
     "refusals": 46,
@@ -369,6 +401,7 @@
     "status": "blind"
    },
    "it4": {
+    "n_items": 70,
     "exact": 5,
     "n_plan": 15,
     "refusals": 46,
@@ -376,6 +409,7 @@
     "status": "blind"
    },
    "llmv0": {
+    "n_items": 70,
     "exact": 14,
     "n_plan": 15,
     "refusals": 52,
@@ -383,6 +417,7 @@
     "status": "in-distribution"
    },
    "llmv1": {
+    "n_items": 70,
     "exact": 13,
     "n_plan": 15,
     "refusals": 51,
@@ -392,6 +427,7 @@
   },
   "F": {
    "base": {
+    "n_items": 91,
     "exact": 16,
     "n_plan": 36,
     "refusals": 30,
@@ -399,6 +435,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 91,
     "exact": 17,
     "n_plan": 36,
     "refusals": 35,
@@ -406,6 +443,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 91,
     "exact": 20,
     "n_plan": 36,
     "refusals": 36,
@@ -413,6 +451,7 @@
     "status": "blind"
    },
    "it3": {
+    "n_items": 91,
     "exact": 23,
     "n_plan": 36,
     "refusals": 37,
@@ -420,6 +459,7 @@
     "status": "blind"
    },
    "it4": {
+    "n_items": 91,
     "exact": 23,
     "n_plan": 36,
     "refusals": 37,
@@ -427,6 +467,7 @@
     "status": "blind"
    },
    "llmv0": {
+    "n_items": 91,
     "exact": 34,
     "n_plan": 36,
     "refusals": 46,
@@ -434,6 +475,7 @@
     "status": "blind"
    },
    "llmv1": {
+    "n_items": 91,
     "exact": 34,
     "n_plan": 36,
     "refusals": 51,
@@ -443,6 +485,7 @@
   },
   "G": {
    "base": {
+    "n_items": 42,
     "exact": 11,
     "n_plan": 15,
     "refusals": 16,
@@ -450,6 +493,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 42,
     "exact": 11,
     "n_plan": 15,
     "refusals": 22,
@@ -457,6 +501,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 42,
     "exact": 12,
     "n_plan": 15,
     "refusals": 23,
@@ -464,6 +509,7 @@
     "status": "blind"
    },
    "it3": {
+    "n_items": 42,
     "exact": 12,
     "n_plan": 15,
     "refusals": 23,
@@ -471,6 +517,7 @@
     "status": "blind"
    },
    "it4": {
+    "n_items": 42,
     "exact": 13,
     "n_plan": 15,
     "refusals": 24,
@@ -478,6 +525,7 @@
     "status": "blind"
    },
    "llmv0": {
+    "n_items": 42,
     "exact": 13,
     "n_plan": 15,
     "refusals": 25,
@@ -485,6 +533,7 @@
     "status": "blind"
    },
    "llmv1": {
+    "n_items": 42,
     "exact": 13,
     "n_plan": 15,
     "refusals": 27,
@@ -494,6 +543,7 @@
   },
   "H": {
    "base": {
+    "n_items": 67,
     "exact": 9,
     "n_plan": 17,
     "refusals": 37,
@@ -501,6 +551,7 @@
     "status": "blind"
    },
    "it1": {
+    "n_items": 67,
     "exact": 8,
     "n_plan": 17,
     "refusals": 37,
@@ -508,6 +559,7 @@
     "status": "blind"
    },
    "it2": {
+    "n_items": 67,
     "exact": 10,
     "n_plan": 17,
     "refusals": 42,
@@ -515,6 +567,7 @@
     "status": "blind"
    },
    "it3": {
+    "n_items": 67,
     "exact": 11,
     "n_plan": 17,
     "refusals": 42,
@@ -522,6 +575,7 @@
     "status": "blind"
    },
    "it4": {
+    "n_items": 67,
     "exact": 11,
     "n_plan": 17,
     "refusals": 42,
@@ -529,6 +583,7 @@
     "status": "blind"
    },
    "llmv0": {
+    "n_items": 67,
     "exact": 16,
     "n_plan": 17,
     "refusals": 48,
@@ -536,6 +591,7 @@
     "status": "blind"
    },
    "llmv1": {
+    "n_items": 67,
     "exact": 16,
     "n_plan": 17,
     "refusals": 48,
@@ -3326,6 +3382,7 @@
   "per_set": {
    "A": {
     "llmv0": {
+     "n_items": 23,
      "exact": 14,
      "n_plan": 18,
      "refusals": 5,
@@ -3333,6 +3390,7 @@
      "status": "in-distribution"
     },
     "llmv1": {
+     "n_items": 23,
      "exact": 8,
      "n_plan": 18,
      "refusals": 5,
@@ -3342,6 +3400,7 @@
    },
    "B": {
     "llmv0": {
+     "n_items": 86,
      "exact": 23,
      "n_plan": 40,
      "refusals": 46,
@@ -3349,6 +3408,7 @@
      "status": "in-distribution"
     },
     "llmv1": {
+     "n_items": 86,
      "exact": 27,
      "n_plan": 40,
      "refusals": 45,
@@ -3358,6 +3418,7 @@
    },
    "C": {
     "llmv0": {
+     "n_items": 35,
      "exact": 10,
      "n_plan": 12,
      "refusals": 22,
@@ -3365,6 +3426,7 @@
      "status": "in-distribution"
     },
     "llmv1": {
+     "n_items": 35,
      "exact": 8,
      "n_plan": 12,
      "refusals": 23,
@@ -3374,6 +3436,7 @@
    },
    "D": {
     "llmv0": {
+     "n_items": 76,
      "exact": 16,
      "n_plan": 18,
      "refusals": 53,
@@ -3381,6 +3444,7 @@
      "status": "in-distribution"
     },
     "llmv1": {
+     "n_items": 76,
      "exact": 16,
      "n_plan": 18,
      "refusals": 53,
@@ -3390,6 +3454,7 @@
    },
    "E": {
     "llmv0": {
+     "n_items": 70,
      "exact": 14,
      "n_plan": 15,
      "refusals": 52,
@@ -3397,6 +3462,7 @@
      "status": "in-distribution"
     },
     "llmv1": {
+     "n_items": 70,
      "exact": 13,
      "n_plan": 15,
      "refusals": 51,
@@ -3406,6 +3472,7 @@
    },
    "F": {
     "llmv0": {
+     "n_items": 91,
      "exact": 34,
      "n_plan": 36,
      "refusals": 46,
@@ -3413,6 +3480,7 @@
      "status": "blind"
     },
     "llmv1": {
+     "n_items": 91,
      "exact": 34,
      "n_plan": 36,
      "refusals": 51,
@@ -3422,6 +3490,7 @@
    },
    "G": {
     "llmv0": {
+     "n_items": 42,
      "exact": 13,
      "n_plan": 15,
      "refusals": 25,
@@ -3429,6 +3498,7 @@
      "status": "blind"
     },
     "llmv1": {
+     "n_items": 42,
      "exact": 13,
      "n_plan": 15,
      "refusals": 27,
@@ -3438,6 +3508,7 @@
    },
    "H": {
     "llmv0": {
+     "n_items": 67,
      "exact": 16,
      "n_plan": 17,
      "refusals": 48,
@@ -3445,6 +3516,7 @@
      "status": "blind"
     },
     "llmv1": {
+     "n_items": 67,
      "exact": 16,
      "n_plan": 17,
      "refusals": 48,

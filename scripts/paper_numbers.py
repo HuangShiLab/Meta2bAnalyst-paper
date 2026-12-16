@@ -79,7 +79,7 @@ def main() -> None:
                  "per_set": comp, "upstream": sum(c["upstream"] for c in comp.values())}
 
     # ── cells, status ─────────────────────────────────────────────────────
-    N["cells"] = {s: {v: {"exact": t["cells"]["first"][f"{s}|{v}"]["exact"], "n_plan": t["cells"]["first"][f"{s}|{v}"]["n_plan"],
+    N["cells"] = {s: {v: {"n_items": t["cells"]["first"][f"{s}|{v}"]["n_items"], "exact": t["cells"]["first"][f"{s}|{v}"]["exact"], "n_plan": t["cells"]["first"][f"{s}|{v}"]["n_plan"],
                           "refusals": t["cells"]["first"][f"{s}|{v}"]["refusals"], "n_refusal": t["cells"]["first"][f"{s}|{v}"]["n_refusal"],
                           "status": t["status"][f"{s}|{v}"]} for v in planners if f"{s}|{v}" in t["cells"]["first"]} for s in sets}
     cells_tl = tl["cells"]
