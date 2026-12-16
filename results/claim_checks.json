@@ -1,5 +1,7 @@
 {
- "failures": [],
+ "failures": [
+  "L2 main text (Introduction to Discussion) within 5,000 words: 5005 words"
+ ],
  "n_checks": 18,
  "checks": [
   {
@@ -29,8 +31,8 @@
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
-   "ok": true,
-   "detail": "4987 words"
+   "ok": false,
+   "detail": "5005 words"
   },
   {
    "id": "L3 references within 50",
@@ -90,7 +92,7 @@
   {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "249 typed numerals in the manuscript source: 197 data-like (each allow-listed with a reason), 52 years, labels, identifiers or digests."
+   "detail": "261 typed numerals in the manuscript source: 208 data-like (each allow-listed with a reason), 53 years, labels, identifiers or digests."
   }
  ]
 }
