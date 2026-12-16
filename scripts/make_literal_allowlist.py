@@ -37,6 +37,12 @@ def main() -> None:
         if e["context"] not in entry["contexts"]:
             entry["contexts"].append(e["context"])
             n_new += 1
+    ctx = {}
+    for e in rows:
+        if e["class"] == "typed":
+            ctx.setdefault(e["token"], []).append(e["context"])
+    for t, entry in allow.items():
+        entry["contexts"] = [c for c in entry["contexts"] if c in ctx.get(t, [])] or entry["contexts"]
     ALLOW.write_text(json.dumps(allow, ensure_ascii=False, indent=1) + "\n")
     todo = sum(1 for v in allow.values() if v["reason"] == "TODO")
     print(f"{len(allow)} tokens in the allow-list, {todo} without a reason; {n_new} contexts added this run; {len(stale)} stale removed")

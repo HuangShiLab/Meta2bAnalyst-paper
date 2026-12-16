@@ -1534,37 +1534,23 @@
   "context": "robe session is recorded with the evidence (GLM-⟦5.3⟧). Paraphrase, switch and typo probes are answer"
  },
  {
-  "token": "13",
-  "class": "typed",
-  "context": "r request; the scored first-run set sessions of ⟦13⟧–14 December used between 103,000 and 360,000 to",
-  "accounted": true,
-  "reason": "prediabetes plan steps"
- },
- {
-  "token": "14",
-  "class": "typed",
-  "context": "equest; the scored first-run set sessions of 13–⟦14⟧ December used between 103,000 and 360,000 token",
-  "accounted": true,
-  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
- },
- {
   "token": "103,000",
   "class": "typed",
-  "context": "run set sessions of 13–14 December used between ⟦103,000⟧ and 360,000 tokens for 23 to 91 requests, and t",
+  "context": "the scored first-run set sessions used between ⟦103,000⟧ and 360,000 tokens for 23 to 91 requests, and t",
   "accounted": true,
   "reason": "lower bound of tokens used by a set session (session ledger)"
  },
  {
   "token": "360,000",
   "class": "typed",
-  "context": "ions of 13–14 December used between 103,000 and ⟦360,000⟧ tokens for 23 to 91 requests, and the spread-me",
+  "context": "first-run set sessions used between 103,000 and ⟦360,000⟧ tokens for 23 to 91 requests, and the spread-me",
   "accounted": true,
   "reason": "upper bound (session ledger)"
  },
  {
   "token": "23",
   "class": "typed",
-  "context": "ber used between 103,000 and 360,000 tokens for ⟦23⟧ to 91 requests, and the spread-measuring repeat",
+  "context": "ons used between 103,000 and 360,000 tokens for ⟦23⟧ to 91 requests, and the spread-measuring repeat",
   "accounted": true,
   "reason": "paper-plan fixture replay tests (results/test_suites.json)"
  },

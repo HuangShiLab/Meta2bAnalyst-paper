@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T18:59:38Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-16T19:28:07Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3300,6 +3300,9 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 02:31:10 | 02:57:14 | 26.1 | 7,793,289 (7,624,512) / 90,989 | 110 | review | 220 |
 | 12-17 02:31:10 | 02:43:32 | 12.4 | 6,192,423 (6,050,240) / 72,550 | 73 | review | 226 |
 | 12-17 02:31:10 | 02:48:17 | 17.1 | 8,935,215 (8,729,088) / 62,635 | 94 | review | 218 |
+| 12-17 03:00:53 | 03:14:15 | 13.4 | 9,312,604 (9,165,504) / 65,254 | 121 | review | 235 |
+| 12-17 03:00:53 | 03:20:06 | 19.2 | 7,413,574 (7,248,896) / 71,764 | 96 | review | 215 |
+| 12-17 03:00:53 | 03:18:22 | 17.5 | 6,437,540 (6,274,816) / 66,119 | 85 | review | 210 |
 
 ## Table S48. Platform comparison (architectural)
 

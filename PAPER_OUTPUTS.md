@@ -17,10 +17,9 @@ studies: blind, run-once tests in a microbiome–metabolome platform.*
 | 3 Table 1 | `scripts/make_table_heldout.py` | `results/table1_heldout.md` |
 | 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` |
 | 5 manuscript | `scripts/build_manuscript.py` | `manuscript/meta2banalyst_manuscript_numbered.md` (numbered references, Table 1, end-to-end sentence, word limits) |
-| — supplementary figures | static assets (no generator in the repository; written 2026-12-14 by a retired one-off session, verified by `git log -S`) | `figures/submission/SupplementaryFig{1,2}_*` |
 
 | 6 claims | `scripts/check_claims.py` | `results/claim_checks.json` (19 checks; exit 1 on a mismatch) |
-| 5 figures (main) | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` (shared `v5_common.py`) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}` |
+| 7 figures | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` and `make_suppfig2_development_v1.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}`, `SupplementaryFig{1,2}_*` |
 | 8 Supplementary Information | `scripts/build_supplementary.py` (calls `scripts/export_supplementary.py` for the development-benchmark and legacy tables) | `results/supplementary_tables.md`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
 | 10 package | `scripts/build_submission_package.py` (runs steps 1, 2, 3, 4, 5, 6, 7, 8, 9 first) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
@@ -81,7 +80,7 @@ identical in all five.
 ## Figures
 
 - Figures 1 to 5: `figures/submission/Fig1_protocol`, `Fig2_transfer`, `Fig3_lm_prompt`, `Fig4_relabel`, `Fig5_plans_entities` (pdf, svg, png and tiff at 600 dpi), each with a source-data CSV per panel under `results/source_data/`.
-- Supplementary Figures 1 and 2: `figures/submission/SupplementaryFig1_mediation`, `SupplementaryFig2_development_benchmark` (from `figures/src/make_figures.py` and `make_fig4_benchmark.py` (pre-v5 scripts; the five main figures come from the `*_v5.py` scripts)).
+- Supplementary Figures 1 and 2: `figures/submission/SupplementaryFig1_mediation`, `SupplementaryFig2_development_benchmark`. Supplementary Figure 2 comes from `figures/src/make_suppfig2_development_v1.py` (written in round 11 from the frozen development-benchmark evidence, through the same `v5_common.py` save path and collision guard); Supplementary Figure 1 is a static asset with no generator in the repository (written 2026-12-14; `git log -S` finds no script that ever wrote it).
 - `figures/numbered/` holds the figures of the earlier manuscript versions and their manifest.
 
 ## Related sources of truth (software repository)

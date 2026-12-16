@@ -227,7 +227,7 @@ def main() -> None:
     panel_label(ax, "d", dx=-0.42, dy=0.03)
     pr = pro["probes"]
     sm = pro["summary"]
-    schemas = sorted({x["source"] for x in pr}, key=lambda s: -sum(1 for x in pr if x["source"] == s and not x["counterpart_in_target"]))
+    schemas = sorted({x["source"] for x in pr}, key=lambda s: (-sum(1 for x in pr if x["source"] == s and not x["counterpart_in_target"]), s))
     for y, s in enumerate(schemas):
         rows_s = [x for x in pr if x["source"] == s and not x["counterpart_in_target"]]
         left = 0
@@ -258,7 +258,7 @@ def main() -> None:
     ax = fig.add_subplot(gs[2, 1])
     panel_label(ax, "e", dx=-0.42, dy=0.03)
     with_c = [x for x in pr if x["counterpart_in_target"]]
-    schemas_c = sorted({x["source"] for x in with_c}, key=lambda s: -sum(1 for x in with_c if x["source"] == s))
+    schemas_c = sorted({x["source"] for x in with_c}, key=lambda s: (-sum(1 for x in with_c if x["source"] == s), s))
     for y, s in enumerate(schemas_c):
         rows_s = [x for x in with_c if x["source"] == s]
         right = sum(1 for x in rows_s if x["verdict"] == "right hit")

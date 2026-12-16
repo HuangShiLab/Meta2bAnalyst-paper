@@ -109,21 +109,31 @@ def source_data() -> None:
     if db:
         write_csv("Fig4b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
                   [[s, d.get("plan_flagged"), d.get("plan_total"), d.get("refusal_flagged"), d.get("refusal_total")] for s, d in sorted(db.items())])
-    def _variant_rows(labels, variant, label):
+    def _variant_rows(labels, variant, label, ss, planners):
         out = []
-        for v in PLANNERS:
-            cells_v = [t["variants"].get(labels, {}).get(f"{s}|{v}", {}).get(variant) for s in blind_all]
+        for v in planners:
+            cells_v = [t["variants"].get(labels, {}).get(f"{s}|{v}", {}).get(variant) for s in ss]
             if not all(cells_v):
                 continue
-            out.append([" ".join(blind_all), v, label,
+            out.append([" ".join(ss), v, label,
                         sum(c["plan"][0] for c in cells_v), sum(c["plan"][1] for c in cells_v),
                         sum(c["refusal"][0] for c in cells_v), sum(c["refusal"][1] for c in cells_v)])
         return out
+    lm_blind_sets = [s for s in blind_all if t["status"].get(f"{s}|llmv0") == "blind" and t["status"].get(f"{s}|llmv1") == "blind"]
+
+    def _runs_rows(ss, planners):
+        return [[" ".join(ss), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in ss), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in ss),
+                 sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in ss), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in ss)]
+                for v in planners for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in ss)]
+
+    # the rule rows cover the panel's E–H block; the language-model rows its G,H block
     write_csv("Fig4d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
-              [[" ".join(blind_all), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in blind_all),
-                sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in blind_all)]
-               for v in PLANNERS for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in blind_all)]
-              + _variant_rows("first", "not_debatable", "first_minus_debatable") + _variant_rows("v2", "not_debatable", "v2_minus_debatable"))
+              _runs_rows(blind_all, [v for v in PLANNERS if not v.startswith("llm")]) +
+              _runs_rows(lm_blind_sets, [v for v in PLANNERS if v.startswith("llm")]) +
+              _variant_rows("first", "not_debatable", "first_minus_debatable", blind_all, [v for v in PLANNERS if not v.startswith("llm")])
+              + _variant_rows("v2", "not_debatable", "v2_minus_debatable", blind_all, [v for v in PLANNERS if not v.startswith("llm")])
+              + _variant_rows("first", "not_debatable", "first_minus_debatable", lm_blind_sets, [v for v in PLANNERS if v.startswith("llm")])
+              + _variant_rows("v2", "not_debatable", "v2_minus_debatable", lm_blind_sets, [v for v in PLANNERS if v.startswith("llm")]))
 
     # panel/CSV consistency (round-8 R3-M4): the rows a panel draws must be the rows its source data holds
     fig2e_rows = [r for r in (SD / "Fig2e_decomposition.csv").read_text().splitlines()[1:] if r]
