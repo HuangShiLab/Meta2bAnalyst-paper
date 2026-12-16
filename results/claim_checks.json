@@ -1,7 +1,5 @@
 {
- "failures": [
-  "N1 typed numerals accounted:  iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ); each comm\nNOT ACCOUNTED: 4 | re repository (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ); each commit's\nNOT ACCOUNTED: 1 | recorded beside it (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration\nNOT ACCOUNTED: 4 | ded beside it (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ). Iteration 1 wa"
- ],
+ "failures": [],
  "n_checks": 18,
  "checks": [
   {
@@ -91,8 +89,8 @@
   },
   {
    "id": "N1 typed numerals accounted",
-   "ok": false,
-   "detail": " iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ); each comm\nNOT ACCOUNTED: 4 | re repository (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ); each commit's\nNOT ACCOUNTED: 1 | recorded beside it (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration\nNOT ACCOUNTED: 4 | ded beside it (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ). Iteration 1 wa"
+   "ok": true,
+   "detail": "249 typed numerals in the manuscript source: 197 data-like (each allow-listed with a reason), 52 years, labels, identifiers or digests."
   }
  ]
 }
