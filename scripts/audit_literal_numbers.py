@@ -40,7 +40,7 @@ def strip_non_prose(src: str) -> str:
     t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)               # images
     t = re.sub(r"^\s*\d+\.\s+", "", t, flags=re.M)            # ordered-list markers
     t = re.sub(r"`[^`]*`", " CODE ", t)                        # inline code (identifiers, hashes, field names)
-    t = re.sub(r"\^\d+(?:,\d+)*\^", " ", t)                   # affiliation markers
+    t = re.sub(r"\^\d+(?:,\d+)*,?\^", " ", t)                 # affiliation markers
     for d in DATES:
         t = re.sub(d, " DATE ", t)
     return t
