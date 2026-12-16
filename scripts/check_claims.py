@@ -117,6 +117,14 @@ def main() -> int:
     for tbl in sorted(set(re.findall(r"\*\*(Table \d+)\.", built))):
         ok(f"L5 {tbl} cited in the text", len(re.findall(rf"{tbl}\b", built)) >= 2, "a table is never cited outside its legend")
 
+    # 2b. pool-label consistency: a wider pool's numbers may not sit inside a narrower pool's sentence
+    mismatches = [f"'{val}' near '{wrong}'" for val, wrong in ((f"{N['every']['it4']['exact']} of {N['every']['n_plan']}", "sets E and F"),
+                                                               (f"{N['every']['it4']['refusals']} of {N['every']['n_refusal']}", "sets E and F"),
+                                                               (f"{N['every']['base']['exact']} to {N['every']['it4']['exact']}", "two sets"),
+                                                               (f"{N['lm_blind_all']['llmv0_exact']} of {N['lm_blind_all']['n_plan']}", "E and F"))
+                  for m in re.finditer(re.escape(val), plain) if re.search(re.escape(wrong), plain[max(0, m.start() - 260):m.end() + 260])]
+    ok("P5 pooled numbers sit in sentences of their own pool", not mismatches, "; ".join(mismatches[:4]))
+
     # 3. statements a placeholder cannot express
     ok("S1 one run per version per set", "one run per version per set" in plain or "run once" in plain or "run-once" in plain, "the run-once rule is not stated")
     ok("S2 the model of the sessions is named", "GLM" in plain, "the session model is not named")

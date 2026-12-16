@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 18,
+ "n_checks": 19,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -71,6 +71,11 @@
    "id": "L5 Table 1 cited in the text",
    "ok": true,
    "detail": "a table is never cited outside its legend"
+  },
+  {
+   "id": "P5 pooled numbers sit in sentences of their own pool",
+   "ok": true,
+   "detail": ""
   },
   {
    "id": "S1 one run per version per set",

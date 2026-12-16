@@ -1,6 +1,6 @@
 # Meta2bAnalyst — manuscript and reproducibility materials
 
-This repository contains the manuscript, figures, analysis summaries, and
+Evidence repository for the manuscript (eight blind request sets, five frozen rule-planner versions, two frozen language-model prompts, the re-labelling, the paper-derived plan audits, the user-error probes, every table and figure generator, and the session ledger). It contains the manuscript, figures, analysis summaries, and
 reproducibility materials for the **Meta2bAnalyst** platform paper. The
 software source is in
 [HuangShiLab/Meta2bAnalyst](https://github.com/HuangShiLab/Meta2bAnalyst).
