@@ -160,7 +160,7 @@ def save(fig, name: str, dpi: int = 600):
     paths = []
     for ext, kw in (("pdf", {}), ("svg", {}), ("png", {"dpi": 300}), ("tiff", {"dpi": dpi})):
         p = OUT / f"{name}.{ext}"
-        fig.savefig(p, bbox_inches="tight", pad_inches=0.02, **({"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tiff" else {}))
+        fig.savefig(p, bbox_inches="tight", pad_inches=0.02, **kw, **({"pil_kwargs": {"compression": "tiff_lzw"}} if ext == "tiff" else {}))
         paths.append(p)
     w = fig.get_size_inches()[0] / MM
     print(f"{name}: width {w:.0f} mm -> " + ", ".join(p.name for p in paths))

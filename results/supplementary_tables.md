@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T19:52:31Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-16T20:09:26Z, lists 12 push events; push events are retained by GitHub only up to 2026-12-14T07:36:07Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -857,7 +857,7 @@ Rule: a repair transferred without loss when it loses at most one routed request
 
 ## Table S16. Like-for-like pools under both label sets, with a percentile interval from 4,000 bootstrap resamples of papers and Wilson intervals
 
-Pool names: sets blind to a version, or blind to both versions compared ("strictly blind" leaves out the qualified cells). "Without the debatable requests" leaves out every request a labelling session flagged. "Without requests whose reference rests on an approximation module" leaves out every plan item whose reference includes a module described as "-style" in the registry.
+Pool names: sets blind to a version, or blind to both versions compared ("strictly blind" leaves out the qualified cells). "Without the debatable requests" leaves out every request a labelling session flagged. "Without requests whose reference rests on an approximation module" leaves out every plan item whose reference includes a module described as "-style" in the registry. The Papers column counts papers with at least one request of the row's kind; a paper with no routed requests (G:P4) therefore appears in the refusal rows' count but not the plan rows'.
 
 | Pool | Planner | Sets | Papers | Exact | Bootstrap 95% | Wilson 95% | Refusals | Bootstrap 95% | Wilson 95% |
 |-----------------------------------|-------|------|------|------|------|------|------|------|------|
@@ -3252,16 +3252,16 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-14 16:23:16 | 16:43:08 | 19.9 | 1,699,342 (1,277,760) / 78,806 | 11 | coverage classification | 284 |
 | 12-14 16:38:41 | 16:48:54 | 10.2 | 1,452,305 (1,347,328) / 36,719 | 27 | other | 509 |
 | 12-14 16:47:54 | 16:59:25 | 11.5 | 1,327,185 (1,182,976) / 49,911 | 19 | planner repair (language-model prompt) | 725 |
-| 12-14 17:00:17 | 17:23:20 | 0.0 | 0 (0) / 0 | – | request-set authoring | 271 |
-| 12-14 17:00:17 | 17:24:34 | 0.0 | 0 (0) / 0 | – | request-set authoring | 271 |
+| 12-14 17:00:17 | 17:23:20 | 0.0 | – (–) / – | – | request-set authoring | 271 |
+| 12-14 17:00:17 | 17:24:34 | 0.0 | – (–) / – | – | request-set authoring | 271 |
 | 12-14 17:01:43 | 17:17:35 | 15.9 | 228,601 (174,848) / 42,012 | 6 | other | 379 |
 | 12-14 17:01:43 | 17:16:20 | 14.6 | 131,975 (85,056) / 23,123 | 6 | other | 379 |
 | 12-14 17:01:43 | 17:16:17 | 14.6 | 175,523 (75,072) / 35,620 | 6 | other | 379 |
-| 12-14 17:01:43 | 17:31:02 | 0.0 | 0 (0) / 0 | – | other | 379 |
+| 12-14 17:01:43 | 17:31:02 | 0.0 | – (–) / – | – | other | 379 |
 | 12-14 17:01:43 | 17:17:53 | 16.2 | 226,806 (102,016) / 61,088 | 6 | other | 379 |
-| 12-14 17:19:51 | 17:32:34 | 0.0 | 0 (0) / 0 | – | other | 405 |
-| 12-14 17:19:51 | 17:37:47 | 0.0 | 0 (0) / 0 | – | other | 405 |
-| 12-14 17:19:51 | 17:26:32 | 0.0 | 0 (0) / 0 | – | other | 405 |
+| 12-14 17:19:51 | 17:32:34 | 0.0 | – (–) / – | – | other | 405 |
+| 12-14 17:19:51 | 17:37:47 | 0.0 | – (–) / – | – | other | 405 |
+| 12-14 17:19:51 | 17:26:32 | 0.0 | – (–) / – | – | other | 405 |
 | 12-16 10:47:36 | 11:21:24 | 33.8 | 4,506,724 (4,369,984) / 72,162 | 68 | request-set authoring | 271 |
 | 12-16 10:47:36 | 11:32:21 | 44.7 | 7,084,857 (6,899,776) / 75,765 | 66 | request-set authoring | 271 |
 | 12-16 10:47:59 | 11:09:06 | 21.1 | 478,071 (346,720) / 74,001 | 7 | other | 405 |
@@ -3303,6 +3303,12 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 03:00:53 | 03:14:15 | 13.4 | 9,312,604 (9,165,504) / 65,254 | 121 | review | 235 |
 | 12-17 03:00:53 | 03:20:06 | 19.2 | 7,413,574 (7,248,896) / 71,764 | 96 | review | 215 |
 | 12-17 03:00:53 | 03:18:22 | 17.5 | 6,437,540 (6,274,816) / 66,119 | 85 | review | 210 |
+| 12-17 03:29:33 | 03:42:32 | 13.0 | 7,598,394 (7,460,416) / 63,335 | 105 | review | 223 |
+| 12-17 03:29:33 | 03:50:06 | 20.5 | 9,006,738 (8,838,784) / 72,141 | 102 | review | 203 |
+| 12-17 03:29:33 | 03:45:06 | 15.5 | 6,740,349 (6,591,296) / 62,363 | 88 | review | 209 |
+| 12-17 03:53:50 | 04:07:01 | 13.2 | 7,327,026 (7,207,360) / 62,753 | 105 | review | 205 |
+| 12-17 03:53:50 | 04:08:12 | 14.3 | 8,288,396 (8,126,848) / 79,490 | 104 | review | 189 |
+| 12-17 03:53:50 | 04:08:13 | 14.4 | 12,818,946 (12,650,048) / 74,938 | 128 | review | 190 |
 
 ## Table S48. Platform comparison (architectural)
 

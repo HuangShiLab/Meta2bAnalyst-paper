@@ -292,7 +292,7 @@ def main() -> int:
              f"{r['refusal']['k']}/{r['refusal']['n']}", r["refusal"]["cluster_bootstrap95"], r["refusal"]["wilson"]]
             for name, p in t["pools"].items() for v, r in p["versions"].items()]
     B.add("pools", "Like-for-like pools under both label sets, with a percentile interval from 4,000 bootstrap resamples of papers and Wilson intervals",
-          ["Pool names: sets blind to a version, or blind to both versions compared (\"strictly blind\" leaves out the qualified cells). \"Without the debatable requests\" leaves out every request a labelling session flagged. \"Without requests whose reference rests on an approximation module\" leaves out every plan item whose reference includes a module described as \"-style\" in the registry.", ""] +
+          ["Pool names: sets blind to a version, or blind to both versions compared (\"strictly blind\" leaves out the qualified cells). \"Without the debatable requests\" leaves out every request a labelling session flagged. \"Without requests whose reference rests on an approximation module\" leaves out every plan item whose reference includes a module described as \"-style\" in the registry. The Papers column counts papers with at least one request of the row's kind; a paper with no routed requests (G:P4) therefore appears in the refusal rows' count but not the plan rows'.", ""] +
           pipe(["Pool", "Planner", "Sets", "Papers", "Exact", "Bootstrap 95%", "Wilson 95%", "Refusals", "Bootstrap 95%", "Wilson 95%"], rows),
           "Like-for-like pools with intervals over papers.")
     rows = []
@@ -524,7 +524,7 @@ def main() -> int:
     B.add("ledger", "Session ledger: every agent session of this study since 13 December 2026",
           ["From the agent runtime's session records. " + led["limit"] + ". Each session's first message is kept verbatim under `results/session_ledger/briefs/`.", ""] +
           pipe(["Started", "Ended", "Minutes", "Tokens in (cache read) / out", "Tool uses", "Kind", "Brief (words)"],
-               [[r["started"][5:], (r["ended"] or "running")[11:] if r["ended"] else "running", r["duration_min"], f"{(r['tokens_input'] or 0):,} ({(r['tokens_cache_read'] or 0):,}) / {(r['tokens_output'] or 0):,}", (r["tool_uses"] if r["tool_uses"] is not None else "–"), r["kind"], r["brief_words"]] for r in led["sessions"]]),
+               [[r["started"][5:], (r["ended"] or "running")[11:] if r["ended"] else "running", r["duration_min"], (f"{(r['tokens_input'] or 0):,} ({(r['tokens_cache_read'] or 0):,}) / {(r['tokens_output'] or 0):,}" if r["tokens_input"] is not None else "– (–) / –"), (r["tool_uses"] if r["tool_uses"] is not None else "–"), r["kind"], r["brief_words"]] for r in led["sessions"]]),
           "Session ledger: every agent session of this study.")
     s34 = [
         ["Capability", "MicrobiomeAnalyst [[dhariwal2017,lu2023]]", "QIIME 2 [[bolyen2019]]", "Galaxy (with nf-core) [[afgan2018,ewels2020]]", "MetaboT [[bekbergenova2026]]", "Meta2bAnalyst"],

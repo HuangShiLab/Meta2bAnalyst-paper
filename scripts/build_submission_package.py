@@ -187,7 +187,8 @@ def sha(p: Path) -> str:
 
 
 def package() -> None:
-    for script in ("heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "build_supplementary.py", "session_ledger.py",
+    for script in ("session_ledger.py",            # first: Table S47 must be built from the current ledger
+                   "heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "build_supplementary.py",
                    "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
