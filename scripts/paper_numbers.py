@@ -283,10 +283,27 @@ def main() -> None:
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
     rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
     rep = N["repair"]
-    N["repair_pcts"] = [x["pct_gross"] for x in rep]
+    pb = t.get("pools", {}).get("first|blind to base", {}).get("versions", {}).get("base", {})
+    if pb:
+        N["blind_base_all"] = {"sets": t["pools"]["first|blind to base"]["sets"], "exact": pb["plan"]["k"], "n_plan": pb["plan"]["n"],
+                               "exact_ci": [round(100 * x) for x in pb["plan"]["cluster_bootstrap95"]],
+                               "refusals": pb["refusal"]["k"], "n_refusal": pb["refusal"]["n"],
+                               "refusal_ci": [round(100 * x) for x in pb["refusal"]["cluster_bootstrap95"]], "n_papers": pb["n_papers"]}
+    lm_v0 = {"exact": 0, "n_plan": 0, "refusals": 0, "n_refusal": 0}
+    for s, row in N["lm"]["per_set"].items():
+        c = row.get("llmv0")
+        if c:
+            lm_v0["exact"] += c["exact"]; lm_v0["n_plan"] += c["n_plan"]
+            lm_v0["refusals"] += c["refusals"]; lm_v0["n_refusal"] += c["n_refusal"]
+    N["lm_v0_all"] = lm_v0
+    N["repair_pcts"] = [x["pct_gross"] for x in rep]      # strictly blind pools (the primary reading)
     N["repair_points"] = [round(x["src_ref_points"]) for x in rep]
-    N["repair_strict"] = [x["wide_pct"] for x in rep]
+    N["repair_strict"] = [x["pct_gross"] for x in rep]      # same pools, named for the sentence that calls them strict
     N["repair_strict_signed"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
+    N["repair_wide"] = [x["wide_pct"] for x in rep]         # with the two qualified cells added
+    N["repair_wide_fixed"] = [f"{x['wide_fixed']} of {x['wide_open']}" for x in rep]
+    N["repair_strict_exact"] = [f"{x['ex_delta']:+d} of {x['n_plan']}" for x in rep]
+    N["repair_strict_gains"] = [(x["ex_gained"], x["ex_lost"]) for x in rep]
     si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
     N["si_last"] = len(si)
     N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},

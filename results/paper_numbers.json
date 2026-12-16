@@ -4274,6 +4274,37 @@
    "words": 1005
   }
  },
+ "blind_base_all": {
+  "sets": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "exact": 83,
+  "n_plan": 171,
+  "exact_ci": [
+   41,
+   57
+  ],
+  "refusals": 189,
+  "n_refusal": 319,
+  "refusal_ci": [
+   54,
+   64
+  ],
+  "n_papers": 37
+ },
+ "lm_v0_all": {
+  "exact": 140,
+  "n_plan": 171,
+  "refusals": 297,
+  "n_refusal": 319
+ },
  "repair_pcts": [
   29,
   25,
@@ -4288,8 +4319,8 @@
  ],
  "repair_strict": [
   29,
-  24,
-  3,
+  25,
+  2,
   5
  ],
  "repair_strict_signed": [
@@ -4297,6 +4328,42 @@
   15,
   1,
   1
+ ],
+ "repair_wide": [
+  29,
+  24,
+  3,
+  5
+ ],
+ "repair_wide_fixed": [
+  "31 of 106",
+  "21 of 87",
+  "2 of 64",
+  "2 of 39"
+ ],
+ "repair_strict_exact": [
+  "-1 of 113",
+  "+12 of 101",
+  "+4 of 83",
+  "+1 of 83"
+ ],
+ "repair_strict_gains": [
+  [
+   2,
+   3
+  ],
+  [
+   12,
+   0
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   1,
+   0
+  ]
  ],
  "si_last": 48,
  "llm_models": {
@@ -4957,9 +5024,9 @@
   }
  },
  "ledger": {
-  "n": 73,
-  "tokens_m": 106.8,
-  "out_k": 3929,
+  "n": 76,
+  "tokens_m": 122.1,
+  "out_k": 4134,
   "planning_min": 86677,
   "planning_max": 360218
  }

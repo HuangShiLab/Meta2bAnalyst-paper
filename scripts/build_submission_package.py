@@ -50,6 +50,7 @@ def source_data() -> None:
     for old in SD.glob("*.csv"):
         old.unlink()
     t = load(PB / "transfer_analysis.json")
+    t_cells = t["cells"]["first"]
     tl = load(PB / "blinding_timeline.json")
     ra = load(RA / "summary.json")
     sets = sorted({k.split("|")[0] for k in t["cells"]["first"]})
@@ -67,7 +68,7 @@ def source_data() -> None:
          for v, e in tl["versions"].items() if e.get("software_commit")] +
               [["set", s, k.replace("_", " "), e["time"], e["commit"]] for s in sets for k, e in tl["sets"][s].items()] +
               [["set", s, "a run of any version first committed", e["time"], e["commit"]] for s, e in tl["first_run_of_any_version"].items()])
-    write_csv("Fig1b_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
+    write_csv("Fig1a_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
               [[s, v, t["status"][f"{s}|{v}"], c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]] for s in sets for v in PLANNERS
                for c in [t["cells"]["first"].get(f"{s}|{v}")] if c])
 
@@ -87,28 +88,28 @@ def source_data() -> None:
                 r["refusal"]["k"], r["refusal"]["n"], *r["refusal"]["cluster_bootstrap95"]]
                for name, p in t["pools"].items() if name.startswith("first|") for v, r in p["versions"].items()])
     blind_all = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in PLANNERS[:5])]
-    write_csv("Fig2d_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
+    write_csv("Fig2e_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
               [[s, v, *[t["cells"]["first"][f"{s}|{v}"]["decomposition"][k] for k in ("exact", "extra only", "part of reference", "refused", "without reference")]]
                for s in blind_all for v in ("it4", "llmv0")])
 
-    write_csv("Fig2e_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
+    write_csv("Fig2d_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
               [[key.split("|")[1], r["before_version"], r["after_version"], kind, x["before"][0], x["before"][1], x["after"][0], x["after"][1], x["difference_points"], *x["paired_cluster_bootstrap95_points"],
                 x["share_of_resamples_below_zero"], x["papers_up"], x["papers_down"], x["papers_unchanged"], x["items_gained"], x["items_lost"]]
                for key, r in t.get("paired", {}).items() if key.startswith("first|") for kind in ("plan", "refusal") for x in [r[kind]]])
-    write_csv("Fig3b_repeats.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal", "requests_where_runs_differ", "n_requests"],
+    write_csv("Fig3d_repeats.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal", "requests_where_runs_differ", "n_requests"],
               [[key.split("|")[0], key.split("|")[1], i + 1, x["exact"], r["n_plan"], x["refusals"], r["n_refusal"], r["requests_where_runs_differ"], r["n_requests"]]
                for key, r in t.get("repeats", {}).items() for i, x in enumerate(r["runs"])])
-    write_csv("Fig1d_cells_status.csv", ["set", "planner", "status", "partly_exposed", "version_frozen", "frozen_evidenced_in", "items_committed", "run_committed"],
+    write_csv("Fig1a_cells_status.csv", ["set", "planner", "status", "partly_exposed", "version_frozen", "frozen_evidenced_in", "items_committed", "run_committed"],
               [[c["set"], c["version"], c["status"], c["partly_exposed"], c["version_frozen"], c["frozen_evidenced_in"], c["items_committed"], c["this_version_first_run_committed"]] for c in tl["cells"]])
 
     # Figure 3
-    write_csv("Fig3a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
+    write_csv("Fig4a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
               [[s, x["n_items"], x["first_labels"]["plan"], x["first_labels"]["refusal"], x["v2_labels"]["plan"], x["v2_labels"]["refusal"], x["n_unresolved"]] for s, x in ra["sets"].items()])
-    write_csv("Fig3b_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
+    write_csv("Fig4d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
               [[" ".join(blind_all), v, k, sum(ra["runs"][f"{s}_{v}|{k}"]["exact"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_exact"] for s in blind_all),
                 sum(ra["runs"][f"{s}_{v}|{k}"]["refusals"] for s in blind_all), sum(ra["runs"][f"{s}_{v}|{k}"]["n_refusals"] for s in blind_all)]
                for v in PLANNERS for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in blind_all)])
-    write_csv("Fig3c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
+    write_csv("Fig4c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                       "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed"],
               [[s, x["n_items"], *[x["agreement"][k] for k in ("decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                                                "kappa_decision_r1_r2", "kappa_decision_r1_first")],
@@ -116,19 +117,34 @@ def source_data() -> None:
 
     # Figure 4
     ent = load(PP / "entities_table.json")["rows"]
-    write_csv("Fig4a_entities.csv", ["run", "tier", "values"],
+    write_csv("Fig5b_entities.csv", ["run", "tier", "values"],
               [[run, tier, n] for (run, tier), n in sorted(Counter((r["run"], r["tier"]) for r in ent).items())])
     cov = load(PP / "coverage_summary.json")["papers"]
-    write_csv("Fig4b_coverage.csv", ["paper", "analysis_steps_in_plan", "analyses_in_methods", "planned_same", "planned_different_or_partial", "not_planned", "plan_steps_without_analysis"],
+    write_csv("Fig5a_coverage.csv", ["paper", "analysis_steps_in_plan", "analyses_in_methods", "planned_same", "planned_different_or_partial", "not_planned", "plan_steps_without_analysis"],
               [[p["paper"], p["plan_steps_analysis"], p["analyses_in_methods"], p["planned_same"], p["planned_different_or_partial"], p["not_planned"], len(p["unmatched_steps"])] for p in cov])
     own = load(PP / "own_data_comparison.json")
-    write_csv("Fig4c_own_data.csv", ["statement", "in_the_paper", "reading", "platform_and_independent_values"],
+    write_csv("Fig5c_own_data.csv", ["statement", "in_the_paper", "reading", "platform_and_independent_values"],
               [[k, v["paper"], v["reading"], json.dumps({q: v[q] for q in v if q not in ("paper", "reading")}, ensure_ascii=False)] for k, v in own.items() if k.startswith("S")])
     pro = load(R / "entity_cross_study_probes.json")["probes"]
-    write_csv("Fig4d_probes.csv", ["verdict", "source_schema", "column", "class", "target_schema", "returned", "tier"],
+    write_csv("Fig5d_probes.csv", ["verdict", "source_schema", "column", "class", "target_schema", "returned", "tier"],
               [[x["verdict"], x["source"], x["column"], x["class"] or "", x["target"], x["hit"] or "", x["method"] or ""] for x in pro])
     # Supplementary Figure 2 and the earlier main figures' data
     dev = load(PB / "aggregate.json")
+    write_csv("Fig3a_lm_source.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal"],
+              [[s, p_, "first", c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]]
+               for s in sorted({k.split("|")[0] for k in t_cells}) for p_ in ("llmv0", "llmv1")
+               for c in [t_cells.get(f"{s}|{p_}")] if c])
+    tr1 = t.get("transfer", {}).get("first", {}).get("llmv1")
+    if tr1:
+        write_csv("Fig3b_lm_blind.csv", ["set", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_refuse", "n_to_plan"],
+                  [[s, len(d["refusal_gained"]), len(d["refusal_lost"]), len(d["exact_gained"]), len(d["exact_lost"]), d["n_refusal"], d["n_plan"]]
+                   for s, d in sorted(tr1["sets"].items())])
+    common = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt")
+    if common:
+        write_csv("Fig3c_lm_common.csv", ["pool", "planner", "exact", "n_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals", "n_refusal", "refusal_bootstrap_low", "refusal_bootstrap_high"],
+                  [[v, r["plan"]["k"], r["plan"]["n"], r["plan"]["cluster_bootstrap95"][0], r["plan"]["cluster_bootstrap95"][1],
+                    r["refusal"]["k"], r["refusal"]["n"], r["refusal"]["cluster_bootstrap95"][0], r["refusal"]["cluster_bootstrap95"][1]]
+                   for v, r in common["versions"].items()])
     write_csv("SuppFig2_development_benchmark.csv", ["configuration", "macro_f1", "exact", "n_module_items", "refusals_correct", "n_refusal_items", "llm_calls"],
               [[name, round(dev[key]["macro"]["f1"], 4), dev[key]["exact_items"], dev[key]["n_module_items"], dev[key]["refusals_correct"], dev[key]["refusals_total"], calls]
                for name, key, calls in (("Rule planner", "rule_final", 0), ("Context-blind single model", "llm_only_glm47", 50))])

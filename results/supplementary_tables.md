@@ -691,7 +691,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T03:58:14Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T16:26:56Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3222,7 +3222,7 @@ container that holds its commit's whole application tree.
 From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
 
 | Started | Ended | Minutes | Tokens in (cache read) / out | Tool uses | Kind | Brief (words) |
-|------|------|------|---------|------|-------|------|
+|------|------|------|----------|------|-------|------|
 | 12-14 09:09:00 | 09:48:24 | 39.4 | 5,483,044 (5,255,936) / 149,159 | 59 | request-set authoring | 1078 |
 | 12-14 10:01:01 | 10:14:15 | 13.2 | 710,027 (622,016) / 52,137 | 33 | request-set authoring | 1021 |
 | 12-14 10:52:15 | 11:13:09 | 20.9 | 3,803,446 (3,620,288) / 112,773 | 57 | request-set authoring | 1194 |
@@ -3296,6 +3296,9 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-16 11:34:43 | 11:47:20 | 12.6 | 460,362 (407,872) / 31,310 | 10 | other | 405 |
 | 12-16 11:35:02 | 11:49:12 | 14.2 | 297,704 (227,072) / 31,159 | 6 | reference labelling | 430 |
 | 12-16 11:35:02 | 11:52:25 | 17.4 | 594,751 (518,336) / 45,651 | 9 | reference labelling | 430 |
+| 12-16 11:59:52 | 12:19:26 | 19.6 | 4,588,460 (4,419,968) / 80,533 | 49 | review | 237 |
+| 12-16 11:59:52 | 12:13:57 | 14.1 | 2,428,642 (2,262,912) / 55,776 | 23 | review | 229 |
+| 12-16 11:59:52 | 12:17:04 | 17.2 | 8,079,286 (7,896,256) / 68,299 | 92 | review | 210 |
 
 ## Table S48. Platform comparison (architectural)
 

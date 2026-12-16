@@ -16,3 +16,15 @@ before any run of it, and before request sets G and H existed as items.
 - The brief of every planning session is rendered by
   `scripts/heldout_session_briefs.py` and differs from the brief of the v0
   sessions only in the prompt file and the output names.
+
+## Session record of the set F repeat 2 run
+
+The session that wrote `set_F.plans.rep2.part{1,2}.jsonl` (started
+2026-12-14 17:19) was stopped at 17:35 when the account reached its five-hour
+use cap on GLM-5.4, after both parts were written but before its final
+verification and report. The files are complete (91 of 91 request ids, in
+order) and were accepted by the scorer's validation, which performs the same
+checks the session's own verification would have; the run scores 33 of 36
+exact and 51 of 55 refusals. The session's ledger entry records status
+"failed" with the stop; the plan files are kept as the run's output. Every
+other run of the study ended with its session's verification passing.

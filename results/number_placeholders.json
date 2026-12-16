@@ -50,27 +50,14 @@
   "text": "187"
  },
  {
-  "placeholder": "{{N:paired.base_it4.plan.diff|+d}}",
-  "value": 14.5,
-  "text": "+14"
+  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
+  "value": 29,
+  "text": "29"
  },
  {
-  "placeholder": "{{N:paired.base_it4.plan.ci|ci}}",
-  "value": [
-   4.4,
-   23.3
-  ],
-  "text": "+4.4 to +23.3"
- },
- {
-  "placeholder": "{{N:ef.llmv0.exact}}",
-  "value": 48,
-  "text": "48"
- },
- {
-  "placeholder": "{{N:ef.n_plan}}",
-  "value": 51,
-  "text": "51"
+  "placeholder": "{{N:lm_blind_all.n_plan}}",
+  "value": 32,
+  "text": "32"
  },
  {
   "placeholder": "{{N:modules.n}}",
@@ -144,24 +131,24 @@
   "text": "+11.3 to +24.3"
  },
  {
-  "placeholder": "{{N:ef.llmv0.exact}}",
-  "value": 48,
-  "text": "48"
+  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
+  "value": 29,
+  "text": "29"
  },
  {
-  "placeholder": "{{N:ef.n_plan}}",
-  "value": 51,
-  "text": "51"
+  "placeholder": "{{N:lm_blind_all.n_plan}}",
+  "value": 32,
+  "text": "32"
  },
  {
-  "placeholder": "{{N:ef.base.exact}}",
+  "placeholder": "{{N:prereg.first.GH_base_it4.exact_before}}",
   "value": 20,
   "text": "20"
  },
  {
-  "placeholder": "{{N:ef.it4.exact}}",
-  "value": 28,
-  "text": "28"
+  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
+  "value": 24,
+  "text": "24"
  },
  {
   "placeholder": "{{N:coverage.same}}",
@@ -257,11 +244,11 @@
   "placeholder": "{{N:repair_strict|pcts}}",
   "value": [
    29,
-   24,
-   3,
+   25,
+   2,
    5
   ],
-  "text": "29%, 24%, 3% and 5%"
+  "text": "29%, 25%, 2% and 5%"
  },
  {
   "placeholder": "{{N:repair_strict_signed|signed}}",
@@ -272,6 +259,36 @@
    1
   ],
   "text": "+19, +15, +1 and +1"
+ },
+ {
+  "placeholder": "{{N:repair_strict_exact|join}}",
+  "value": [
+   "-1 of 113",
+   "+12 of 101",
+   "+4 of 83",
+   "+1 of 83"
+  ],
+  "text": "-1 of 113, +12 of 101, +4 of 83 and +1 of 83"
+ },
+ {
+  "placeholder": "{{N:repair_wide_fixed.0}}",
+  "value": "31 of 106",
+  "text": "31 of 106"
+ },
+ {
+  "placeholder": "{{N:repair_wide.0}}",
+  "value": 29,
+  "text": "29"
+ },
+ {
+  "placeholder": "{{N:repair_wide_fixed.1}}",
+  "value": "21 of 87",
+  "text": "21 of 87"
+ },
+ {
+  "placeholder": "{{N:repair_wide.1}}",
+  "value": 24,
+  "text": "24"
  },
  {
   "placeholder": "{{N:cells.E.it4.exact}}",
@@ -332,6 +349,11 @@
   "placeholder": "{{N:cells.F.base.refusals}}",
   "value": 30,
   "text": "30"
+ },
+ {
+  "placeholder": "{{N:paired.base_it4.papers}}",
+  "value": 16,
+  "text": "16"
  },
  {
   "placeholder": "{{N:every.base.exact}}",
@@ -425,14 +447,44 @@
   "text": "55"
  },
  {
-  "placeholder": "{{N:sets.plan}}",
+  "placeholder": "{{N:blind_base_all.exact}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.n_plan}}",
   "value": 171,
   "text": "171"
  },
  {
-  "placeholder": "{{N:sets.refusal}}",
+  "placeholder": "{{N:blind_base_all.exact_ci.0}}",
+  "value": 41,
+  "text": "41"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.exact_ci.1}}",
+  "value": 57,
+  "text": "57"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.refusals}}",
+  "value": 189,
+  "text": "189"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.n_refusal}}",
   "value": 319,
   "text": "319"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.refusal_ci.0}}",
+  "value": 54,
+  "text": "54"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.refusal_ci.1}}",
+  "value": 64,
+  "text": "64"
  },
  {
   "placeholder": "{{N:every.it4.exact}}",
@@ -475,6 +527,11 @@
   "text": "36"
  },
  {
+  "placeholder": "{{N:strata.upstream.it4.n_refusal}}",
+  "value": 81,
+  "text": "81"
+ },
+ {
   "placeholder": "{{N:strata.upstream.it4.refusals}}",
   "value": 78,
   "text": "78"
@@ -483,6 +540,11 @@
   "placeholder": "{{N:strata.upstream.base.refusals}}",
   "value": 57,
   "text": "57"
+ },
+ {
+  "placeholder": "{{N:strata.analysis-level.it4.n_refusal}}",
+  "value": 106,
+  "text": "106"
  },
  {
   "placeholder": "{{N:strata.analysis-level.it4.refusals}}",
@@ -505,12 +567,22 @@
   "text": "a15c1706"
  },
  {
-  "placeholder": "{{N:sets.plan}}",
+  "placeholder": "{{N:lm_v0_all.exact}}",
+  "value": 140,
+  "text": "140"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.n_plan}}",
   "value": 171,
   "text": "171"
  },
  {
-  "placeholder": "{{N:sets.refusal}}",
+  "placeholder": "{{N:lm_v0_all.refusals}}",
+  "value": 297,
+  "text": "297"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.n_refusal}}",
   "value": 319,
   "text": "319"
  },
@@ -573,26 +645,6 @@
   "placeholder": "{{N:repeats.F_llmv0.n}}",
   "value": 91,
   "text": "91"
- },
- {
-  "placeholder": "{{N:repeats.E_llmv0.exact_range.0}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:repeats.E_llmv0.exact_range.1}}",
-  "value": 14,
-  "text": "14"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv0.exact_range.0}}",
-  "value": 34,
-  "text": "34"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv0.exact_range.1}}",
-  "value": 34,
-  "text": "34"
  },
  {
   "placeholder": "{{N:prompts.llmv1.words}}",
@@ -1230,34 +1282,39 @@
   "text": "32"
  },
  {
-  "placeholder": "{{N:ef.base.exact}}",
+  "placeholder": "{{N:prereg.first.GH_base_it4.exact_before}}",
   "value": 20,
   "text": "20"
  },
  {
-  "placeholder": "{{N:ef.it4.exact}}",
-  "value": 28,
-  "text": "28"
+  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
+  "value": 24,
+  "text": "24"
  },
  {
-  "placeholder": "{{N:ef.llmv0.refusals}}",
-  "value": 98,
-  "text": "98"
+  "placeholder": "{{N:lm_blind_all.llmv0_refusals}}",
+  "value": 73,
+  "text": "73"
  },
  {
-  "placeholder": "{{N:ef.n_refusal}}",
-  "value": 110,
-  "text": "110"
+  "placeholder": "{{N:lm_blind_all.n_refusal}}",
+  "value": 77,
+  "text": "77"
  },
  {
-  "placeholder": "{{N:ef.base.refusals}}",
-  "value": 64,
-  "text": "64"
+  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_before}}",
+  "value": 53,
+  "text": "53"
  },
  {
-  "placeholder": "{{N:ef.it4.refusals}}",
-  "value": 83,
-  "text": "83"
+  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_after}}",
+  "value": 66,
+  "text": "66"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.exact}}",
+  "value": 140,
+  "text": "140"
  },
  {
   "placeholder": "{{N:sets.plan}}",
@@ -1265,9 +1322,24 @@
   "text": "171"
  },
  {
+  "placeholder": "{{N:blind_base_all.exact}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:lm_v0_all.refusals}}",
+  "value": 297,
+  "text": "297"
+ },
+ {
   "placeholder": "{{N:sets.refusal}}",
   "value": 319,
   "text": "319"
+ },
+ {
+  "placeholder": "{{N:blind_base_all.refusals}}",
+  "value": 189,
+  "text": "189"
  },
  {
   "placeholder": "{{N:coverage.same}}",
