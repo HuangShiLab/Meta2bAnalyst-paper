@@ -691,7 +691,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T16:26:56Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T16:54:03Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 

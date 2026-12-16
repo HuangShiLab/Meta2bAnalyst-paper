@@ -105,7 +105,7 @@ def source_data() -> None:
     # Figure 3
     write_csv("Fig4a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
               [[s, x["n_items"], x["first_labels"]["plan"], x["first_labels"]["refusal"], x["v2_labels"]["plan"], x["v2_labels"]["refusal"], x["n_unresolved"]] for s, x in ra["sets"].items()])
-    db = json.loads((RES / "planner_benchmark" / "transfer_analysis.json").read_text()).get("debatable", {})
+    db = load(PB / "transfer_analysis.json").get("debatable", {})
     if db:
         write_csv("Fig4b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
                   [[s, d.get("plan_flagged"), d.get("plan_total"), d.get("refusal_flagged"), d.get("refusal_total")] for s, d in sorted(db.items())])
