@@ -57,6 +57,8 @@ def main() -> None:
     for (s, ver, tag), sess in sorted(runs.items()):
         if ver == 0 and not tag:
             plans = V / "v0" / f"set_{s}.plans.jsonl"
+            if not plans.exists():
+                plans = V / "v0" / f"set_{s}.plans.part1.jsonl"
         else:
             plans = V / f"v{ver}" / f"set_{s}.plans{tag and ('.' + tag)}.part1.jsonl"
         out["runs"][f"{s}|llmv{ver}{('' if not tag else tag)}"] = {
