@@ -1,0 +1,490 @@
+{
+ "planner_sha256": "60646d33181cff87b4e62f54d0337de2c26347b6e18dd3076ba2d49baf0c86c4",
+ "items_file": "/tmp/heldout_g_items.json",
+ "n_items": 42,
+ "n_clarifications": 24,
+ "n_plain_clarifications": 3,
+ "flags": {
+  "HG01": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: raw mass"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG02": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 进行注释，注释"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG03": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "imputation",
+    "normalization",
+    "outlier_detection"
+   ],
+   "all_modules": [
+    "data_validator",
+    "imputation",
+    "normalization",
+    "outlier_detection"
+   ]
+  },
+  "HG04": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 功能和分类学注释",
+    "raw-data processing: 分类学注释",
+    "raw-data processing: 代谢物进行功能和分类学注释"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG05": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: raw reads"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG06": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 原始测序数据",
+    "raw-data processing: 测序数据",
+    "raw-data processing: 去噪"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG07": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: assign taxonomy"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG08": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_marker"
+   ],
+   "all_modules": [
+    "data_validator",
+    "microbiome_marker",
+    "report_generator"
+   ]
+  },
+  "HG09": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolome_pca"
+   ],
+   "all_modules": [
+    "data_validator",
+    "metabolome_pca"
+   ]
+  },
+  "HG10": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "opls_da"
+   ],
+   "all_modules": [
+    "data_validator",
+    "opls_da"
+   ]
+  },
+  "HG11": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "opls_da"
+   ],
+   "all_modules": [
+    "data_validator",
+    "opls_da"
+   ]
+  },
+  "HG12": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolome_marker"
+   ],
+   "all_modules": [
+    "data_validator",
+    "metabolome_marker"
+   ]
+  },
+  "HG13": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "volcano"
+   ],
+   "all_modules": [
+    "data_validator",
+    "volcano"
+   ]
+  },
+  "HG14": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "random_forest"
+   ],
+   "all_modules": [
+    "data_validator",
+    "random_forest"
+   ]
+  },
+  "HG15": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "random_forest"
+   ],
+   "all_modules": [
+    "data_validator",
+    "random_forest"
+   ]
+  },
+  "HG16": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": true,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG17": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "chi-square"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG18": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "ANOVA"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG19": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha"
+   ],
+   "all_modules": [
+    "data_validator",
+    "microbiome_alpha"
+   ]
+  },
+  "HG20": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_pcoa"
+   ],
+   "all_modules": [
+    "data_validator",
+    "microbiome_pcoa"
+   ]
+  },
+  "HG21": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "microbiome_alpha"
+   ],
+   "all_modules": [
+    "data_validator",
+    "microbiome_alpha"
+   ]
+  },
+  "HG22": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "permanova"
+   ],
+   "all_modules": [
+    "data_validator",
+    "permanova"
+   ]
+  },
+  "HG23": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "pre-trained",
+    "eHOMD",
+    "rRNA"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG24": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "LEfSe"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG25": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "time-course"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG26": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "Pre-process"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG27": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolome_marker"
+   ],
+   "all_modules": [
+    "data_validator",
+    "metabolome_marker",
+    "report_generator"
+   ]
+  },
+  "HG28": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "metabolome_marker",
+    "metabolome_pca"
+   ],
+   "all_modules": [
+    "data_validator",
+    "metabolome_marker",
+    "metabolome_pca"
+   ]
+  },
+  "HG29": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": true,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG30": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [
+    "normalization"
+   ],
+   "all_modules": [
+    "data_validator",
+    "normalization"
+   ]
+  },
+  "HG31": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "VOI",
+    "SUV"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG32": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "TMT"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG33": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 功能注释",
+    "raw-data processing: 进行GO功能注释",
+    "raw-data processing: 注释和KEGG通路"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG34": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: raw reads",
+    "raw-data processing: clean reads"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG35": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 质控后的测序序列",
+    "raw-data processing: 参考基因组"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG36": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: peak detection"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG37": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "raw-data processing: 进行注释"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG38": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": [
+    "data_validator",
+    "normalization"
+   ]
+  },
+  "HG39": {
+   "clarification_needed": false,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": [
+    "data_validator",
+    "normalization"
+   ]
+  },
+  "HG40": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": false,
+   "plain_clarification": true,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG41": {
+   "clarification_needed": true,
+   "unavailable_methods": [],
+   "data_blocker": true,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  },
+  "HG42": {
+   "clarification_needed": true,
+   "unavailable_methods": [
+    "ANOVA"
+   ],
+   "data_blocker": false,
+   "plain_clarification": false,
+   "analysis_steps": [],
+   "all_modules": []
+  }
+ }
+}

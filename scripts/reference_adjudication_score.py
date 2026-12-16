@@ -38,7 +38,8 @@ _IDENT = {v: v for v in ("base", "it1", "it2", "it3", "it4")}
 SETS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
         "B": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3", "it4": "post4"},
         "C": {"base": "base", "it1": "prefix", "it2": "postfix", "it3": "post3", "it4": "post4"}}
-for _s in "DEFGH":                      # sets measured after all five versions were frozen
+SETS["D"] = {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"}
+for _s in "EFGH":                      # sets measured after all five versions were frozen
     SETS[_s] = dict(_IDENT)
 VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0"]
 SCAFFOLD = {"data_validator", "normalization", "imputation", "report_generator"}
