@@ -92,7 +92,7 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 
 ## GitHub push record (independent of the committer's clock)
 
-Fetched 2026-12-16T18:05:26Z; 12 push events. For each commit below, the earliest push whose head contains it.
+Fetched 2026-12-16T18:29:56Z; 12 push events. For each commit below, the earliest push whose head contains it.
 
 | what | commit | earliest GitHub push containing it (UTC) |
 |---|---|---|

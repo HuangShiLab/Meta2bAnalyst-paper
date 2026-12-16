@@ -33,7 +33,8 @@ software source is in
   report. Unmatched analyses feed a feature-request intake loop.
 - Planning-accuracy benchmark: 50 requests × expert reference module sets,
   four configurations — rule 46/46 F1 = 1.000; production 46/46 F1 = 1.000
-  at zero LLM calls; single-model glm-4.7 35/46 F1 = 0.874 (refusals 2/4).
+  at zero LLM calls; single-model glm-4.7 35/46 F1 = 0.874 (refusals 2/4);
+  language-model planner with the session context 45/46 exact, 4/4 refusals.
   Frozen evidence: `results/planner_benchmark/`; script:
   `scripts/planner_benchmark.py` in the software repo.
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,

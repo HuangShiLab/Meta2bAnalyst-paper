@@ -606,7 +606,7 @@ Each cell: requests planned exactly; requests correctly refused. Every run was r
 
 Local time (UTC+8). git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8. A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the first commit that holds the prompt file. blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools
 
-| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Minutes from freeze to software commit | Registry = shipped |
+| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = shipped |
 |---|---|---|---|---|---|---|---|---|---|
 | Baseline | rule planner | 30454f79 | 2026-12-04 10:22:44 | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
 | Iteration 1 | rule planner | dabd9295 | 2026-12-14 10:02:02 | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-16T18:05:26Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
+GitHub's public activity feed, fetched 2026-12-16T18:29:56Z, lists 12 push events; the earliest one that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`. No push event exists for the commits of 13 and 14 December, so no time independent of the committer's clock is on record for this study.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3291,9 +3291,9 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 00:41:03 | 00:50:36 | 9.5 | 977,641 (828,416) / 39,954 | 16 | review | 193 |
 | 12-17 00:41:04 | 01:02:23 | 21.3 | 6,958,569 (6,750,016) / 77,826 | 53 | review | 185 |
 | 12-17 00:41:04 | 00:50:31 | 9.4 | 3,739,564 (3,560,832) / 56,516 | 52 | review | 184 |
-| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 298 |
-| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 347 |
-| 12-17 01:23:14 | running | 0.0 | 0 (0) / 0 | None | review | 340 |
+| 12-17 01:23:14 | 01:37:25 | 14.2 | 9,832,841 (9,635,136) / 80,969 | 91 | review | 298 |
+| 12-17 01:23:14 | 01:41:30 | 18.3 | 10,079,229 (9,869,568) / 97,599 | 99 | review | 347 |
+| 12-17 01:23:14 | 01:35:04 | 11.8 | 7,997,168 (7,818,752) / 70,150 | 84 | review | 340 |
 
 ## Table S48. Platform comparison (architectural)
 
