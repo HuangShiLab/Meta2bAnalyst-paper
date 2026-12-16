@@ -125,21 +125,21 @@
   "class": "typed",
   "context": "request, so that exact planning on set E reads ⟦4,⟧ 2, 5, 5 and 5 of 15 (Methods). ## Repair raise",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration count in 'iterations 2 to 4, each written'"
  },
  {
   "token": "2,",
   "class": "typed",
   "context": "quest, so that exact planning on set E reads 4, ⟦2,⟧ 5, 5 and 5 of 15 (Methods). ## Repair raised t",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration index in 'iteration 2, which was being finished'"
  },
  {
   "token": "5,",
   "class": "typed",
   "context": "st, so that exact planning on set E reads 4, 2, ⟦5,⟧ 5 and 5 of 15 (Methods). ## Repair raised the",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "count in Results failure-class sentences (recorded rows)"
  },
  {
   "token": "5",
@@ -191,28 +191,28 @@
   "class": "typed",
   "context": "Fig. 2a). Refusals correct rose from 3 to 5 of ⟦5,⟧ from 25 to 41 of 46, from 16 to 23 of 23 and fr",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "count in Results failure-class sentences (recorded rows)"
  },
  {
   "token": "25",
   "class": "typed",
   "context": "). Refusals correct rose from 3 to 5 of 5, from ⟦25⟧ to 41 of 46, from 16 to 23 of 23 and from 35 to",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)"
  },
  {
   "token": "41",
   "class": "typed",
   "context": "usals correct rose from 3 to 5 of 5, from 25 to ⟦41⟧ of 46, from 16 to 23 of 23 and from 35 to 47 of",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "46,",
   "class": "typed",
   "context": "correct rose from 3 to 5 of 5, from 25 to 41 of ⟦46,⟧ from 16 to 23 of 23 and from 35 to 47 of 58: ga",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "16",
@@ -254,7 +254,7 @@
   "class": "typed",
   "context": "of 46, from 16 to 23 of 23 and from 35 to 47 of ⟦58⟧: gains of percentage points, which fixed 2 of",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "2",
@@ -268,7 +268,7 @@
   "class": "typed",
   "context": "gains of percentage points, which fixed 2 of ⟦2,⟧ 16 of 21, 7 of 7 and 12 of 23 of the refusal fa",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration index in 'iteration 2, which was being finished'"
  },
  {
   "token": "16",
@@ -282,7 +282,7 @@
   "class": "typed",
   "context": "percentage points, which fixed 2 of 2, 16 of ⟦21,⟧ 7 of 7 and 12 of 23 of the refusal failures ope",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "7",
@@ -317,14 +317,14 @@
   "class": "typed",
   "context": "ilures open on each set. Exact planning rose by ⟦4,⟧ 11, 3 and 9 requests. On sets strictly blind t",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration count in 'iterations 2 to 4, each written'"
  },
  {
   "token": "11,",
   "class": "typed",
   "context": "res open on each set. Exact planning rose by 4, ⟦11,⟧ 3 and 9 requests. On sets strictly blind to bo",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "3",
@@ -357,7 +357,7 @@
   "class": "typed",
   "context": "ct changed by ; exact planning changed by 0 of ⟦81⟧ (two gained, two lost), +9 of 69, +3 of 69 (fou",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "strictly blind plan denominators (transfer_analysis.json)"
  },
  {
   "token": "9",
@@ -371,7 +371,7 @@
   "class": "typed",
   "context": "hanged by 0 of 81 (two gained, two lost), +9 of ⟦69,⟧ +3 of 69 (four gained, one lost) and 0 of 51. W",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "3",
@@ -385,7 +385,7 @@
   "class": "typed",
   "context": "0 of 81 (two gained, two lost), +9 of 69, +3 of ⟦69⟧ (four gained, one lost) and 0 of 51. With the t",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "0",
@@ -399,7 +399,7 @@
   "class": "typed",
   "context": "f 69, +3 of 69 (four gained, one lost) and 0 of ⟦51⟧. With the two qualified cells added, the first",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "28",
@@ -413,35 +413,35 @@
   "class": "typed",
   "context": "ified cells added, the first repair fixed 28 of ⟦104⟧ open failures (27%) and the second 14 of 69 (20",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "qualified-pool open failures (transfer_analysis.json)"
  },
  {
   "token": "27%",
   "class": "typed",
   "context": "the first repair fixed 28 of 104 open failures (⟦27%⟧) and the second 14 of 69 (20%): the same readin",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "post hoc qualified-pool share"
  },
  {
   "token": "14",
   "class": "typed",
   "context": "ed 28 of 104 open failures (27%) and the second ⟦14⟧ of 69 (20%): the same reading. Taken together,",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
  },
  {
   "token": "69",
   "class": "typed",
   "context": "of 104 open failures (27%) and the second 14 of ⟦69⟧ (20%): the same reading. Taken together, the f",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "20%",
   "class": "typed",
   "context": "04 open failures (27%) and the second 14 of 69 (⟦20%⟧): the same reading. Taken together, the four r",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "post hoc qualified-pool share"
  },
  {
   "token": "2",
@@ -479,7 +479,7 @@
   "class": "typed",
   "context": "F, blind to the baseline, the baseline planned ⟦63⟧ of supported requests exactly (cluster bootst",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "baseline exact plans over sets A-F (pools table)"
  },
  {
   "token": "38",
@@ -493,28 +493,28 @@
   "class": "typed",
   "context": "s exactly (cluster bootstrap over papers, 38 to ⟦53%⟧) and refused 136 of (52 to 61%). On sets E an",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "cluster-bootstrap upper bound of the same pool"
  },
  {
   "token": "136",
   "class": "typed",
   "context": "r bootstrap over papers, 38 to 53%) and refused ⟦136⟧ of (52 to 61%). On sets E and F, blind to the",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "baseline correct refusals over sets A-F (pools table)"
  },
  {
   "token": "52",
   "class": "typed",
   "context": "p over papers, 38 to 53%) and refused 136 of (⟦52⟧ to 61%). On sets E and F, blind to the shipped",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set refusal counts in Results (recorded rows)"
  },
  {
   "token": "61%",
   "class": "typed",
   "context": "papers, 38 to 53%) and refused 136 of (52 to ⟦61%⟧). On sets E and F, blind to the shipped planner",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "cluster-bootstrap bound"
  },
  {
   "token": "15",
@@ -527,7 +527,7 @@
   "token": "10",
   "class": "typed",
   "context": "ted requests it planned the reference module in ⟦10⟧: five exactly and five with extra modules (Fig.",
-  "accounted": false,
+  "accounted": true,
   "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules"
  },
  {
@@ -540,20 +540,20 @@
   "class": "typed",
   "context": "one plan contained no reference module. Of the ⟦55⟧ requests to refuse it planned another analysis",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set refusal denominators in Results"
  },
  {
   "token": "5",
   "class": "typed",
   "context": "uests to refuse it planned another analysis for ⟦5⟧ and only scaffolding steps for 4. On set F it p",
-  "accounted": false,
+  "accounted": true,
   "reason": "set counts in the failure-class sentences of Results (recorded rows)"
  },
  {
   "token": "4",
   "class": "typed",
   "context": "r analysis for 5 and only scaffolding steps for ⟦4⟧. On set F it planned of supported requests",
-  "accounted": false,
+  "accounted": true,
   "reason": "iteration count; four papers of the plan audits"
  },
  {
@@ -568,14 +568,14 @@
   "class": "typed",
   "context": "nd planned two without the reference module; of ⟦55⟧ requests to refuse it planned another analysis",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set refusal denominators in Results"
  },
  {
   "token": "15,",
   "class": "typed",
   "context": "uests to refuse it planned another analysis for ⟦15,⟧ 2 of them the default pipeline, and only scaffo",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set plan denominators"
  },
  {
   "token": "2",
@@ -603,7 +603,7 @@
   "class": "typed",
   "context": "er refuses against for the baseline, and of ⟦63⟧ analysis-level requests against . ## A lang",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "baseline exact plans over sets A-F (pools table)"
  },
  {
   "token": "3",
@@ -615,7 +615,7 @@
   "class": "typed",
   "context": "and the request, with a generic prompt (version ⟦0,⟧ words, sha256 ): name the modules, or return",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "prompt version number in 'version 0, 172 words'"
  },
  {
   "token": "45",
@@ -643,7 +643,7 @@
   "class": "typed",
   "context": "46 supported requests exactly and refused 4 of ⟦4,⟧ against 46 and 4 for the rule planner that had",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration count in 'iterations 2 to 4, each written'"
  },
  {
   "token": "46",
@@ -678,14 +678,14 @@
   "class": "typed",
   "context": "d 35 and 2. On the six held-out sets it planned ⟦111⟧ of exactly and refused 224 of . On set E it",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "language-model exact plans over sets A-F (cells)"
  },
  {
   "token": "224",
   "class": "typed",
   "context": "ut sets it planned 111 of exactly and refused ⟦224⟧ of . On set E it planned of and refused",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "language-model correct refusals over sets A-F"
  },
  {
   "token": "11",
@@ -777,7 +777,7 @@
   "token": "4",
   "class": "typed",
   "context": "planners. **R1, the rule planner.** Iteration ⟦4⟧ against the baseline transferred without loss o",
-  "accounted": false,
+  "accounted": true,
   "reason": "iteration count; four papers of the plan audits"
  },
  {
@@ -816,21 +816,21 @@
   "class": "typed",
   "context": "ly those requests gives 7 of 15 exact and 45 of ⟦55⟧ refusals on set E and 25 of 36 and 35 of 55 on",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set refusal denominators in Results"
  },
  {
   "token": "25",
   "class": "typed",
   "context": "of 15 exact and 45 of 55 refusals on set E and ⟦25⟧ of 36 and 35 of 55 on set F for the shipped ver",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)"
  },
  {
   "token": "36",
   "class": "typed",
   "context": "exact and 45 of 55 refusals on set E and 25 of ⟦36⟧ and 35 of 55 on set F for the shipped version,",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set plan denominators"
  },
  {
   "token": "35",
@@ -844,7 +844,7 @@
   "class": "typed",
   "context": "of 55 refusals on set E and 25 of 36 and 35 of ⟦55⟧ on set F for the shipped version, a simulation",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set refusal denominators in Results"
  },
  {
   "token": "18",
@@ -865,14 +865,14 @@
   "class": "typed",
   "context": "fell from 18 to 9 requests to plan, set B from ⟦40⟧ to 14, set C from 12 to 7, set D from 18 to 15",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set plan denominators"
  },
  {
   "token": "14,",
   "class": "typed",
   "context": "from 18 to 9 requests to plan, set B from 40 to ⟦14,⟧ set C from 12 to 7, set D from 18 to 15 and set",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "version-2 plan counts of set B (relabel per-set table)"
  },
  {
   "token": "12",
@@ -886,7 +886,7 @@
   "class": "typed",
   "context": "to plan, set B from 40 to 14, set C from 12 to ⟦7,⟧ set D from 18 to 15 and set E from 15 to 11 (Fi",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set counts in Results failure-class sentences"
  },
  {
   "token": "18",
@@ -926,7 +926,7 @@
   "class": "typed",
   "context": "F, labelled under the rule from the start, kept ⟦36⟧ with four requests unresolved. We re-scored ev",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "per-set plan denominators"
  },
  {
   "token": "4",
@@ -943,7 +943,7 @@
   "class": "typed",
   "context": "d reported that plans from four papers executed ⟦49⟧ of 60 steps on the platform's bundled cohort. W",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "steps completed in the earlier report of the paper plans"
  },
  {
   "token": "60",
@@ -1026,7 +1026,7 @@
   "class": "typed",
   "context": "ce module, which fits no random effect, reports ⟦810⟧ significant taxa where the paper reports none,",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "significant taxa reported by MaAsLin 3 (own_data_comparison.json S3)"
  },
  {
   "token": "32",
@@ -1101,42 +1101,42 @@
   "class": "typed",
   "context": "on scores—perfect on the development benchmark, ⟦81⟧ to 100% refusal accuracy on each repair source—",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "strictly blind plan denominators (transfer_analysis.json)"
  },
  {
   "token": "100%",
   "class": "typed",
   "context": "res—perfect on the development benchmark, 81 to ⟦100%⟧ refusal accuracy on each repair source—would ha",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "in-distribution refusal accuracy range on repair sources"
  },
  {
   "token": "111",
   "class": "typed",
   "context": "against and ; over all six sets it planned ⟦111⟧ of against 63 and refused 224 of against 13",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "language-model exact plans over sets A-F (cells)"
  },
  {
   "token": "63",
   "class": "typed",
   "context": "; over all six sets it planned 111 of against ⟦63⟧ and refused 224 of against 136. And the devel",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "baseline exact plans over sets A-F (pools table)"
  },
  {
   "token": "224",
   "class": "typed",
   "context": "sets it planned 111 of against 63 and refused ⟦224⟧ of against 136. And the development-set evide",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "language-model correct refusals over sets A-F"
  },
  {
   "token": "136",
   "class": "typed",
   "context": "11 of against 63 and refused 224 of against ⟦136⟧. And the development-set evidence that had moti",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "baseline correct refusals over sets A-F (pools table)"
  },
  {
   "token": "45",
@@ -1270,7 +1270,7 @@
   "class": "typed",
   "context": "ession context. Planner–registry parity probes (⟦204,⟧ fixed before any routing result was inspected)",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "parity probe count (Methods)"
  },
  {
   "token": "165",
@@ -1347,7 +1347,7 @@
   "class": "typed",
   "context": ", which is distributed with the evidence (86 of ⟦86,⟧ 35 of 35, 76 of 76, 70 of 70, 91 of 91); the so",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "set B quote-verification counts"
  },
  {
   "token": "35",
@@ -1361,7 +1361,7 @@
   "class": "typed",
   "context": "distributed with the evidence (86 of 86, 35 of ⟦35,⟧ 76 of 76, 70 of 70, 91 of 91); the source texts",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "set C counts"
  },
  {
   "token": "76",
@@ -1375,7 +1375,7 @@
   "class": "typed",
   "context": "ed with the evidence (86 of 86, 35 of 35, 76 of ⟦76,⟧ 70 of 70, 91 of 91); the source texts of set A",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "set D counts"
  },
  {
   "token": "70",
@@ -1389,7 +1389,7 @@
   "class": "typed",
   "context": "e evidence (86 of 86, 35 of 35, 76 of 76, 70 of ⟦70,⟧ 91 of 91); the source texts of set A were no lo",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "set E counts"
  },
  {
   "token": "91",
@@ -1579,21 +1579,21 @@
   "class": "typed",
   "context": ", pooled rates carry a percentile interval from ⟦4,000⟧ bootstrap resamples of papers, and the pre-spec",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "bootstrap resamples of the paper-level cluster bootstrap (Methods, Analysis)"
  },
  {
   "token": "11,",
   "class": "typed",
   "context": "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps; captured DATE , with the",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "same"
  },
  {
   "token": "19,",
   "class": "typed",
   "context": "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps; captured DATE , with the gene",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "step counts of the four frozen plans (Methods, plan fixtures)"
  },
  {
   "token": "13",
@@ -1628,7 +1628,7 @@
   "class": "typed",
   "context": "bles (932 taxa × 1,638 metagenomic samples; the ⟦2,000⟧ most abundant metabolites × 546 samples; metada",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "most abundant metabolites of the bundled IBD tables (own_data_comparison.json)"
  },
  {
   "token": "546",
@@ -1642,7 +1642,7 @@
   "class": "typed",
   "context": "nd are reported as a corrected run. The bundled ⟦261⟧-sample cohort is from an earlier publication of",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "samples of the bundled gingival cohort (the authors' earlier publication)"
  },
  {
   "token": "2",
@@ -1698,7 +1698,7 @@
   "class": "typed",
   "context": "ll paper-to-plan flow, which stopped on an HTTP ⟦429⟧ response. ## Null calibration Null simulati",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "HTTP status that stopped the browser-level paper-to-plan test (e2e_summary.json)"
  },
  {
   "token": "200",
@@ -1800,14 +1800,14 @@
   "class": "typed",
   "context": "test it; the two qualified cells are iteration ⟦1,⟧ whose hash is first recorded with its run on se",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration index in 'iteration 1, whose hash'"
  },
  {
   "token": "2,",
   "class": "typed",
   "context": "t recorded with its run on set B, and iteration ⟦2,⟧ which was being finished when set C's delivery",
   "accounted": true,
-  "reason": "TODO"
+  "reason": "iteration index in 'iteration 2, which was being finished'"
  },
  {
   "token": "6.5",
