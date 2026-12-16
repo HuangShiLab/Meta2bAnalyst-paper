@@ -1,0 +1,192 @@
+{
+ "derived": "scripts/llm_run_models.py from results/session_ledger.json (the model of the session that wrote the run files)",
+ "runs": {
+  "A|llmv0": {
+   "set": "A",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_762a450e-5e3d-4b5a-8d08-cea4ef42b984",
+   "session_status": "completed",
+   "session_started": "2026-12-14 13:13:00",
+   "session_description": "LM planner run set A",
+   "plan_files_on_disk": true
+  },
+  "A|llmv1": {
+   "set": "A",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_1e2a2c06-1ad7-49bf-a76d-673a210379df",
+   "session_status": "completed",
+   "session_started": "2026-12-14 17:01:43",
+   "session_description": "LM v1 regression run set A",
+   "plan_files_on_disk": true
+  },
+  "B|llmv0": {
+   "set": "B",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_defdd20a-5027-4409-89df-633a9d8068fd",
+   "session_status": "completed",
+   "session_started": "2026-12-14 13:34:58",
+   "session_description": "LM planner run set B (relaunch)",
+   "plan_files_on_disk": true
+  },
+  "B|llmv1": {
+   "set": "B",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_8537d098-0412-4487-9af6-c64a814b7df0",
+   "session_status": "failed",
+   "session_started": "2026-12-14 17:01:43",
+   "session_description": "LM v1 regression run set B",
+   "plan_files_on_disk": false
+  },
+  "C|llmv0": {
+   "set": "C",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_974a272f-e0c5-4851-8f28-03a9229cbb5c",
+   "session_status": "completed",
+   "session_started": "2026-12-14 13:13:00",
+   "session_description": "LM planner run set C",
+   "plan_files_on_disk": true
+  },
+  "C|llmv1": {
+   "set": "C",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_627a2270-1e9c-4b42-9bc8-2171094dec6f",
+   "session_status": "completed",
+   "session_started": "2026-12-14 17:01:43",
+   "session_description": "LM v1 regression run set C",
+   "plan_files_on_disk": true
+  },
+  "D|llmv0": {
+   "set": "D",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_ab0f2af1-25d1-4817-b1aa-37186137c269",
+   "session_status": "completed",
+   "session_started": "2026-12-14 13:13:00",
+   "session_description": "LM planner run set D",
+   "plan_files_on_disk": true
+  },
+  "D|llmv1": {
+   "set": "D",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_91edfe74-449b-431a-ae2a-172096308616",
+   "session_status": "failed",
+   "session_started": "2026-12-14 17:19:51",
+   "session_description": "LM v1 regression run set D",
+   "plan_files_on_disk": false
+  },
+  "E|llmv0": {
+   "set": "E",
+   "version": "llmv0",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_156575ab-be15-4815-88ed-2c9b845e510b",
+   "session_status": "completed",
+   "session_started": "2026-12-14 13:13:00",
+   "session_description": "LM planner run set E",
+   "plan_files_on_disk": true
+  },
+  "E|llmv0rep2": {
+   "set": "E",
+   "version": "llmv0",
+   "run": "rep2",
+   "model": "GLM-5.4",
+   "session": "agent_b00aaa86-4aba-48a9-87b4-4a54699adcaa",
+   "session_status": "completed",
+   "session_started": "2026-12-14 16:21:31",
+   "session_description": "LM planner repeat run 2 set E",
+   "plan_files_on_disk": true
+  },
+  "E|llmv0rep3": {
+   "set": "E",
+   "version": "llmv0",
+   "run": "rep3",
+   "model": "GLM-5.4",
+   "session": "agent_5a4eab10-24af-4b4b-8c9b-5e9cb7ec7020",
+   "session_status": "completed",
+   "session_started": "2026-12-14 16:21:31",
+   "session_description": "LM planner repeat run 3 set E",
+   "plan_files_on_disk": true
+  },
+  "E|llmv1": {
+   "set": "E",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_8bc372ca-daaf-4693-806b-a41ba0c73f85",
+   "session_status": "failed",
+   "session_started": "2026-12-14 17:19:51",
+   "session_description": "LM v1 regression run set E",
+   "plan_files_on_disk": false
+  },
+  "F|llmv0rep2": {
+   "set": "F",
+   "version": "llmv0",
+   "run": "rep2",
+   "model": "GLM-5.4",
+   "session": "agent_384040df-cba2-4a6f-a842-fce8f08df68f",
+   "session_status": "completed",
+   "session_started": "2026-12-14 16:21:31",
+   "session_description": "LM planner repeat run 2 set F",
+   "plan_files_on_disk": true
+  },
+  "F|llmv0rep3": {
+   "set": "F",
+   "version": "llmv0",
+   "run": "rep3",
+   "model": "GLM-5.4",
+   "session": "agent_9322c4cc-2c11-436b-a471-11b93e773ae3",
+   "session_status": "completed",
+   "session_started": "2026-12-14 16:21:31",
+   "session_description": "LM planner repeat run 3 set F",
+   "plan_files_on_disk": true
+  },
+  "F|llmv1": {
+   "set": "F",
+   "version": "llmv1",
+   "run": "first",
+   "model": "GLM-5.4",
+   "session": "agent_846f4269-1554-481c-89e7-5fbefaa23cb4",
+   "session_status": "completed",
+   "session_started": "2026-12-14 17:01:43",
+   "session_description": "LM v1 run set F (first)",
+   "plan_files_on_disk": true
+  },
+  "F|llmv1rep2": {
+   "set": "F",
+   "version": "llmv1",
+   "run": "rep2",
+   "model": "GLM-5.4",
+   "session": "agent_9c05e59d-c09d-4b81-80b3-9002650a49d3",
+   "session_status": "failed",
+   "session_started": "2026-12-14 17:19:51",
+   "session_description": "LM v1 run set F (repeat 2)",
+   "plan_files_on_disk": true
+  },
+  "F|llmv1rep3": {
+   "set": "F",
+   "version": "llmv1",
+   "run": "rep3",
+   "model": "GLM-5.4",
+   "session": "agent_513d2987-7bcc-461e-9d39-ca2279ab61e7",
+   "session_status": "completed",
+   "session_started": "2026-12-14 17:01:43",
+   "session_description": "LM v1 run set F (repeat 3)",
+   "plan_files_on_disk": true
+  }
+ }
+}

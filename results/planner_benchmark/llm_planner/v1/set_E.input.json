@@ -1,0 +1,736 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v1.md",
+ "requests": [
+  {
+   "id": "HE01",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Process the PacBio raw reads using the RS_ReadsOfInsert protocol to obtain demultiplexed consensus sequences with a minimum of three full passes."
+  },
+  {
+   "id": "HE02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "在后续分析之前，先去除短于 1000 nt 的序列。"
+  },
+  {
+   "id": "HE03",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Perform de novo chimeric detection using the abundance-based algorithm implemented in UCHIME, with a reference dataset from RDP."
+  },
+  {
+   "id": "HE04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 UCLUST 按 97% 一致性的“开放参考”（open-reference）OTU 挑选方法，将剩余序列聚类为 OTU。"
+  },
+  {
+   "id": "HE05",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assign taxonomy to the representative sequence of each OTU using the RDP Classifier retrained toward the Greengenes database (V13.8)."
+  },
+  {
+   "id": "HE06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "为避免测序深度不均带来的偏差，先将 OTU 表抽平（rarefy）到每个样本 19,074 条序列的统一深度，再进行所有样本的比较。"
+  },
+  {
+   "id": "HE07",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "After rarefying the sequencing data, calculate the following alpha diversity measures: number of OTUs, Chao1 estimate of species richness, Shannon diversity, and Simpson diversity."
+  },
+  {
+   "id": "HE08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 Welch's t 检验比较泰国湾和安达曼海样本之间的相对丰度差异。"
+  },
+  {
+   "id": "HE09",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Determine the similarity among the different bacterial assemblages using the Euclidean distance matrix, and calculate the dendrogram using a UPGMA clustering algorithm."
+  },
+  {
+   "id": "HE10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 INDVAL（indicator value index，指示值指数）方法鉴定与不同采样地点的珊瑚显著相关的物种（P < 0.05）。"
+  },
+  {
+   "id": "HE11",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Identify candidate members of the P. lutea core microbiome at different levels of sample coverage (defined as the minimal percentage of all samples in which an OTU must be present to be considered part of the core microbiome)."
+  },
+  {
+   "id": "HE12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 CD-HIT 软件将来自 RDP 的细菌模式菌株（type strain）序列按 100% 一致性聚类，得到一套非冗余的参考序列。"
+  },
+  {
+   "id": "HE13",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "To identify candidate members of the core microbiome, align the full-length 16S rRNA sequences to the non-redundant RDP reference sequences using BLAST with a sequence identity cutoff of >90%."
+  },
+  {
+   "id": "HE14",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "为比较全长 16S rRNA、V3-V4 和 V5-V6 序列在物种鉴定中的能力，按侧翼引物序列从全长序列中提取 V3-V4 和 V5-V6 高变区。"
+  },
+  {
+   "id": "HE15",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Align the full-length 16S rRNA sequences along with their respective V3-V4 and V5-V6 regions to the non-redundant RDP reference (bacterial type strain) sequences using BLAST with an E-value cutoff of 10^-10."
+  },
+  {
+   "id": "HE16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用邻接法（neighbor-joining）构建所选物种的系统发育树。"
+  },
+  {
+   "id": "HE17",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "用 MassLynx 软件将原始数据转换为网络通用数据格式（NetCDF）。"
+  },
+  {
+   "id": "HE18",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Preprocess each dataset by peak detection: cut the UPLC-QTOF data into slices a fraction of a mass unit wide and apply a model peak matched filter on those individual slices over the chromatographic time domain."
+  },
+  {
+   "id": "HE19",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "检出各样本中的峰之后，用基于核密度估计、在质量域内对峰进行分组的分组方法，将各样本中的峰进行跨样本匹配。"
+  },
+  {
+   "id": "HE20",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Use these peak groups to identify and correct drifts in retention time (RT) from run to run."
+  },
+  {
+   "id": "HE21",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "数据预处理之后进行离子注释（ion annotation），以鉴定同位素、加合物和源内片段等衍生离子。"
+  },
+  {
+   "id": "HE22",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "First log-transform the ion intensities to satisfy the normality assumption underlying the ANOVA models."
+  },
+  {
+   "id": "HE23",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "根据实验设计，利用双因素方差分析（two-way ANOVA）模型合并不同批次的数据集以提高统计功效，模型包含组效应、批次效应和组-批次交互效应，用于分析来自不同批次的四种实验组合。"
+  },
+  {
+   "id": "HE24",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Select the ions with a significant group effect (q < 0.1), with q-values estimated based on Storey's pFDR method, for all four pair-wise combinations in both positive and negative modes."
+  },
+  {
+   "id": "HE25",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "利用离子注释信息，将已注释的同位素/加合物/中性丢失片段离子的 m/z 值转换为相应的中性单同位素质量，再在数据库中进行检索。"
+  },
+  {
+   "id": "HE26",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Find putative identifications of the monoisotopic masses using MetaboSearch to search against four databases: the Human Metabolite DataBase (HMDB), Metlin, Madison Metabolomics Consortium Database (MMCD), and LIPID MAPS, with a mass tolerance of 10 ppm."
+  },
+  {
+   "id": "HE27",
+   "lang": "zh",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "通过比较 MS/MS 碎片图谱和保留时间（RT）与标准品化合物是否一致，验证部分推测鉴定的代谢物身份。"
+  },
+  {
+   "id": "HE28",
+   "lang": "en",
+   "session_files": [
+    "metabolome_abundance.csv",
+    "sample_metadata.csv"
+   ],
+   "available_data": "metabolome_only",
+   "request": "Quantify the metabolites by correlating their ratio of SRM MS signals in the calibration curves constructed by relating the varying amounts of each analyte to their relative response factors (RRFs), i.e. the ratio of the peak area of the analyte to that of the corresponding isotope-labelled internal standard."
+  },
+  {
+   "id": "HE29",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Perform the quality assessment of the sequencing reads using prinseq-lite."
+  },
+  {
+   "id": "HE30",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 FLASH 软件按默认参数进行序列拼接（sequence joining）。"
+  },
+  {
+   "id": "HE31",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use the QIIME2 package to perform Operational Taxonomic Units (OTU) clustering and identification using the de novo methodology at a 97% similarity threshold."
+  },
+  {
+   "id": "HE32",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对微生物组数据进行多样性（diversity）分析。"
+  },
+  {
+   "id": "HE33",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Annotate the OTUs using the GreenGenes 13_8 database."
+  },
+  {
+   "id": "HE34",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "将 OTU 表导出到 SIMCA 软件中进行多变量分析。"
+  },
+  {
+   "id": "HE35",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Conduct the statistical analysis of the OTU table in R using the phyloseq, microbiome and DESeq2 packages."
+  },
+  {
+   "id": "HE36",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 CORBATA 方法鉴定核心菌群（core microbiome）中的细菌并绘图。"
+  },
+  {
+   "id": "HE37",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use the SIAMCAT tool to assess the potential effects of confounding factors such as sex, different hospitals and distinct drug types."
+  },
+  {
+   "id": "HE38",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对质谱峰按 lock mass 的偏差进行自动校正。"
+  },
+  {
+   "id": "HE39",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Scale and normalise the metabolomics data before uploading them to R for analysis."
+  },
+  {
+   "id": "HE40",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "进行主成分分析（PCA），检查样本代谢组之间的差异是否源于样本来源，并考虑其中一家医院采用的高压灭菌过程。"
+  },
+  {
+   "id": "HE41",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Exclude the metabolites whose expression differed between the hospitals, to avoid the bias introduced by the sample origin."
+  },
+  {
+   "id": "HE42",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "将在任一家医院中缺失值超过 30% 的代谢组特征从分析中剔除。"
+  },
+  {
+   "id": "HE43",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compute fold changes and p-values adjusted using the Bonferroni method for the metabolomic features."
+  },
+  {
+   "id": "HE44",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "随后选取差异峰，用 METLIN 数据库进行进一步的注释和代谢物鉴定。"
+  },
+  {
+   "id": "HE45",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use MetScape and Ingenuity Pathway Analysis to map the identified metabolites to their corresponding functionalities in humans."
+  },
+  {
+   "id": "HE46",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 FirePlex Analysis Workbench 软件分析流式细胞仪的输出数据。"
+  },
+  {
+   "id": "HE47",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Interpolate the cytokine concentration in each sample from the standard curve obtained in duplicate for each plate."
+  },
+  {
+   "id": "HE48",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对细胞因子数据进行对数归一化。"
+  },
+  {
+   "id": "HE49",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Then compute fold changes and Bonferroni-adjusted p-values to assess the differences between the cytokine profiles."
+  },
+  {
+   "id": "HE50",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 geNorm 算法选出用于归一化的三个 miRNA（hsa-miR-17-5p、hsa-miR-320b 和 hsa-let-7i-5p）。"
+  },
+  {
+   "id": "HE51",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Log-normalise the miRNA data."
+  },
+  {
+   "id": "HE52",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "然后计算倍数变化（fold changes）和经 Bonferroni 校正的 p 值，以评估 miRNA 谱之间的差异。"
+  },
+  {
+   "id": "HE53",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compute Spearman's correlation coefficients for the relationships between the relative abundances of microbiome bacteria at the identified genus level and the normalised individual metabolomic features."
+  },
+  {
+   "id": "HE54",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "为相关矩阵绘制经缩放的热图，按默认聚类方法聚类，并加入变量的 cladogram 分类。"
+  },
+  {
+   "id": "HE55",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Employ DIABLO (Data Integration Analysis for Biomarker Discovery using Latent cOmponents) to integrate the datasets of the fibromyalgia and control samples."
+  },
+  {
+   "id": "HE56",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用 DESeq2 的 counts 函数对微生物组数据进行归一化。"
+  },
+  {
+   "id": "HE57",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Within DIABLO, run the model with a full weighted design and 10 components to identify the optimal number of components, defined using the centroid distance technique."
+  },
+  {
+   "id": "HE58",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "在 DIABLO 中，通过测试分别对微生物组、代谢组、细胞因子和 miRNA 随机选取 10、5、5、5 个变量的模型，来决定每个成分中保留哪些变量。"
+  },
+  {
+   "id": "HE59",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 RStudio 中的 DADA2 进行测序数据分析：除注明外使用默认设置，用 truncLen=c(290,270) 去除低质量的末端，并去除 200 bp 以下的 reads（minLen=c(200,200)）。"
+  },
+  {
+   "id": "HE60",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Set maxMismatch = 1 and minOverlap = 20 so that only reads with at least 20 overlapping base pairs and 1 mismatching base pair are merged."
+  },
+  {
+   "id": "HE61",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "OTU 以 97% 的 cutoff 参照 SILVA rRNA SSU 132 数据库，并用 DADA2 在属水平对 OTU 进行分类。"
+  },
+  {
+   "id": "HE62",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Remove the poorly amplified samples, with a total of less than 1,000 reads, from the data set."
+  },
+  {
+   "id": "HE63",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "在统计分析中，对重复多次检测后仍低于检测限的 qPCR 数值，以检测限的一半作为其取值。"
+  },
+  {
+   "id": "HE64",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Perform Bray-Curtis dissimilarity analysis to calculate the distances and the percent variance explained."
+  },
+  {
+   "id": "HE65",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用 Adonis 检验确定排序簇（ordination clusters）的显著性。"
+  },
+  {
+   "id": "HE66",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Use analysis of variance (ANOVA) to determine the relationship between transcript abundances over time."
+  },
+  {
+   "id": "HE67",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用回归分析确定转录本丰度随时间变化的关系。"
+  },
+  {
+   "id": "HE68",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Use Student t tests to determine significant differences across gene/transcript quantifications."
+  },
+  {
+   "id": "HE69",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。"
+  },
+  {
+   "id": "HE70",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtained by qPCR for each sampled sequencing batch reactor cycle phase."
+  }
+ ]
+}

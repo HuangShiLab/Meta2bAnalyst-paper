@@ -31,8 +31,8 @@ def main() -> None:
     rule_blind = [x for x in sets if all(t["status"].get(f"{x}|{v}") == "blind" for v in VERSIONS)]
     lm = [p for p in ("llmv0", "llmv1") if any(f"{x}|{p}" in t["cells"]["first"] for x in sets)]
     lm_blind = [x for x in sets if all(t["status"].get(f"{x}|{p}") == "blind" for p in lm)]
-    fig = plt.figure(figsize=(W_DOUBLE, 150 * MM))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.05], width_ratios=[1.0, 1.0, 1.1], hspace=0.62, wspace=0.42, left=0.07, right=0.99, top=0.86, bottom=0.075)
+    fig = plt.figure(figsize=(W_DOUBLE, 172 * MM))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.0], width_ratios=[1.0, 1.0, 1.1], hspace=0.62, wspace=0.46, left=0.075, right=0.99, top=0.80, bottom=0.07)
 
     # ── a: plan / refusal per set under the two label sets ──────────
     ax = fig.add_subplot(gs[0, 0])
@@ -46,17 +46,16 @@ def main() -> None:
             ax.bar(i + off, d["refusal"], bottom=d["plan"], width=w, color=GRAY, alpha=alpha, linewidth=0)
             if unf:
                 ax.bar(i + off, unf, bottom=d["plan"] + d["refusal"], width=w, color="white", edgecolor=RED, hatch="////", linewidth=0.5)
-            if d["plan"] >= 6:
+            if d["plan"] >= 10:
                 ax.text(i + off, d["plan"] / 2, str(d["plan"]), ha="center", va="center", fontsize=FS, color="white", fontweight="bold")
     ax.set_xticks(range(len(sets)))
-    ax.set_xticklabels([f"Set {x}\n({s['sets'][x]['n_items']})" for x in sets], fontsize=FS)
+    ax.set_xticklabels([f"{x}\n({s['sets'][x]['n_items']})" for x in sets], fontsize=FS)
+    ax.set_xlabel("Request set (requests)", labelpad=2)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_ylabel("Requests")
     ax.set_ylim(0, max(s["sets"][x]["n_items"] for x in sets) * 1.12)
-    fig.legend(handles=[Patch(facecolor=GREEN, label="to plan, first labels"), Patch(facecolor=GRAY, label="to refuse, first labels"),
-                        Patch(facecolor=GREEN, alpha=0.62, label="to plan, labels agreed by both sessions"), Patch(facecolor=GRAY, alpha=0.62, label="to refuse, labels agreed by both sessions"),
-                        Patch(facecolor="white", edgecolor=RED, hatch="////", linewidth=0.5, label="the sessions disagree (unresolved)")],
-               loc="upper left", bbox_to_anchor=(0.05, 1.0), borderaxespad=0.0, ncol=3, columnspacing=1.0, handleheight=0.9)
+    ax.legend(handles=[Patch(facecolor=GREEN, label="to plan"), Patch(facecolor=GRAY, label="to refuse")], loc="lower left", bbox_to_anchor=(0.0, 1.0),
+              borderaxespad=0.0, ncol=2, columnspacing=0.8, handletextpad=0.3, title="solid: first labels; pale: labels agreed by both sessions; hatched: unresolved", title_fontsize=FS)
 
     # ── b: debatable flags by label type ────────────────────────────
     ax = fig.add_subplot(gs[0, 1])
@@ -69,13 +68,14 @@ def main() -> None:
             ax.bar(i + off, share, width=w, color=colour, alpha=0.9, linewidth=0)
             ax.text(i + off, share + 2, f"{d.get(k, '–')}/{d.get(n, '–')}", ha="center", va="bottom", fontsize=FS - 0.6, color=INK)
     ax.set_xticks(range(len(sets)))
-    ax.set_xticklabels([f"Set {x}" for x in sets], fontsize=FS)
+    ax.set_xticklabels([x for x in sets], fontsize=FS)
+    ax.set_xlabel("Request set", labelpad=2)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_ylim(0, 118)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("% flagged debatable")
-    fig.legend(handles=[Patch(facecolor=GREEN, label="b: supported requests (to plan)"), Patch(facecolor=GRAY, label="b: requests to refuse")],
-               loc="upper left", bbox_to_anchor=(0.395, 1.0), borderaxespad=0.0, ncol=2, columnspacing=1.0)
+    ax.legend(handles=[Patch(facecolor=GREEN, label="to plan"), Patch(facecolor=GRAY, label="to refuse")], loc="lower left", bbox_to_anchor=(0.0, 1.0),
+              borderaxespad=0.0, ncol=2, columnspacing=0.8, handletextpad=0.3)
 
     # ── c: agreement by set ────────────────────────────────────────
     ax = fig.add_subplot(gs[0, 2])
@@ -91,20 +91,20 @@ def main() -> None:
             ax.bar(i + off, 100 * dec / n, width=w, color=colour, alpha=1.0 if key == "r1_r2" else 0.45, linewidth=0)
             ax.bar(i + off, 100 * full / n, width=w * 0.5, color="white", edgecolor=colour, linewidth=0.6, hatch="....")
     ax.set_xticks(range(len(sets)))
-    ax.set_xticklabels([f"Set {x}\nκ {s['sets'][x]['agreement']['kappa_decision_r1_r2']:.2f} · {s['sets'][x]['agreement']['kappa_decision_r1_first']:.2f}" for x in sets], fontsize=FS)
+    ax.set_xticklabels([f"{x}\n{s['sets'][x]['agreement']['kappa_decision_r1_r2']:.2f}\n{s['sets'][x]['agreement']['kappa_decision_r1_first']:.2f}" for x in sets], fontsize=FS)
+    ax.set_xlabel("Request set; κ: the two sessions (upper),\na session and the first labels (lower)", labelpad=2)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_ylim(30, 108)
     ax.set_yticks([40, 60, 80, 100])
     ax.set_ylabel("% of decisions that agree")
-    fig.legend(handles=[Patch(facecolor=INK, label="c: the two sessions"), Patch(facecolor=BLUE, alpha=0.45, label="c: a session and the first labels"),
-                        Patch(facecolor="white", edgecolor=INK, hatch="....", linewidth=0.6, label="decision and module set agree (inner bar)")],
-               loc="upper left", bbox_to_anchor=(0.74, 1.0), borderaxespad=0.0, ncol=1, columnspacing=1.0)
+    ax.legend(handles=[Patch(facecolor=INK, label="the two sessions"), Patch(facecolor=BLUE, alpha=0.45, label="a session and the first labels")], loc="lower left",
+              bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0, ncol=1, columnspacing=1.0, handletextpad=0.3)
 
     # ── d: every planner on the sets blind to it, under label variants ─
     ax = fig.add_subplot(gs[1, :])
     panel_label(ax, "d", dx=-0.07, dy=0.03)
-    blocks = [(rule_blind, VERSIONS, "rule-planner versions on the sets blind to every rule-planner version"),
-              (lm_blind, lm, "language-model prompts on the sets blind to every prompt")] if lm_blind != rule_blind or lm else [(rule_blind, VERSIONS, "")]
+    blocks = [(rule_blind, VERSIONS, "Rule planner; sets blind to every rule-planner version"),
+              (lm_blind, lm, "Language model; sets blind to every prompt")]
     j = 0
     ticks = []
     for ss, planners, title in blocks:
@@ -127,11 +127,12 @@ def main() -> None:
                 ax.plot([j + 0.12, j + 0.12 + 0.76 * q[0] / max(1, q[1])], [len(ROWS) - 1 - r + 0.12] * 2, color=BLUE, linewidth=1.4, solid_capstyle="butt")
             ticks.append((j + 0.5, LABEL[p].replace("\n", " ")))
             j += 1
-        ax.text((j0 + j) / 2, len(ROWS) + 0.12, f"{title}: sets {', '.join(ss)}", ha="center", va="bottom", fontsize=FS, color=GRAY, style="italic")
+        ax.text((j0 + j - 0.35) / 2, -0.55, f"{title}: {', '.join(ss)}", ha="center", va="top", fontsize=FS, color=GRAY, style="italic")
         j += 0.35
         ax.plot([j - 0.175, j - 0.175], [0, len(ROWS)], color="#DDDDDD", linewidth=0.6)
     ax.set_xlim(0, j - 0.35)
-    ax.set_ylim(0, len(ROWS))
+    ax.set_ylim(-1.0, len(ROWS))
+    ax.set_yticks([len(ROWS) - 1 - r + 0.5 for r in range(len(ROWS))])
     ax.set_xticks([x for x, _ in ticks])
     ax.set_xticklabels([l for _, l in ticks], fontsize=FS)
     ax.xaxis.tick_top()
@@ -140,9 +141,9 @@ def main() -> None:
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
-    ax.text(0, -0.07, "Supported requests planned exactly (green) and requests correctly refused (blue); the bar under each count is the rate.",
+    ax.text(0, -0.13, "Supported requests planned exactly (green) and requests correctly refused (blue); the bar under each count is the rate.",
             transform=ax.transAxes, fontsize=FS, color=GRAY, style="italic", ha="left", va="top")
-    save(fig, "Fig3_relabel")
+    save(fig, "Fig4_relabel")
 
 
 if __name__ == "__main__":

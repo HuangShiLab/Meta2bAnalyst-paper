@@ -1,0 +1,254 @@
+"""Figure 5. Executed is not reconstructed.
+
+Reads, all frozen:
+  results/paper_plan_provenance/entities_table.json        (scripts/paper_plan_entities.py)
+  results/paper_plan_provenance/coverage_summary.json      (scripts/paper_plan_coverage_summary.py)
+  results/paper_plan_provenance/coverage_level_classification.json (scripts/paper_plan_coverage_level.py)
+  results/paper_plan_provenance/own_data_comparison.json   (scripts/ibd_own_data_comparison.py)
+  results/entity_cross_study_probes.json                   (software: scripts/entity_cross_study_probes.py)
+
+a  Coverage of the four Methods sections by the frozen plans, by where each
+   analysis sits: before an abundance table, or on a table.
+b  Every metadata entity the plans name, and the tier it received, on the
+   bundled gingival cohort; the IBD plan on its own cohort for comparison.
+c  The IBD plan on its own cohort's data: four statements fixed in advance.
+d  Cross-study entity-resolution probes: false hits by the schema probed and by
+   the method that produced the hit.
+e  Probes whose column has a counterpart in the target schema: right hits and misses.
+
+Run from the figures/src directory:  python3 make_fig5_plans_entities_v5.py
+"""
+from __future__ import annotations
+
+import textwrap
+from collections import Counter
+
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+from v5_common import (AMBER, AMBER_MID, BLUE, GRAY, GREEN, INK, LGRAY, MM, PB, RED, RES, W_DOUBLE, load, panel_label, save)
+
+PP = RES / "paper_plan_provenance"
+NAME_TIER = {"alias", "normalized", "color_by", "formula_first_term"}
+TIER = {"exact": ("value is a column", GREEN), "synonym": ("attached by role synonym", BLUE),
+        "name": ("attached by name", "#9DB8D8"), "default_reference": ("reference level defaulted", AMBER),
+        "unresolved": ("resolved to nothing", RED)}
+RUNS = [("huang2021_mbio@huang2021_261", "Huang 2021 plan\n(own cohort), 9 steps"),
+        ("lloydprice2019_ibd@hmp2_ibdmdb", "IBD plan\n(own cohort), 17 steps"),
+        ("lloydprice2019_ibd@huang2021_261", "IBD plan\n(gingival cohort), 17 steps"),
+        ("zhou2019_prediabetes@huang2021_261", "Prediabetes plan\n(gingival cohort), 11 steps"),
+        ("shibl2025_oral_obesity@huang2021_261", "Obesity plan\n(gingival cohort), 15 steps")]
+PAPERS = [("huang2021_mbio", "Huang 2021"), ("lloydprice2019_ibd", "Lloyd-Price 2019"),
+          ("zhou2019_prediabetes", "Zhou 2019"), ("shibl2025_oral_obesity", "Shibl 2025")]
+CATS = [("planned, same", "planned with the paper's parameters", GREEN), ("planned, different", "planned differently", AMBER),
+        ("planned, partial", "planned in part", AMBER_MID), ("not planned", "not planned", LGRAY)]
+METHOD = {"exact": ("identical name", GREEN), "synonym": ("role synonym", BLUE), "normalized": ("name normalized", "#9DB8D8")}
+FS = 7
+
+
+def sci(p: float) -> str:
+    m, e = f"{p:e}".split("e")
+    return f"{float(m):.1f} × 10$^{{{int(e)}}}$"
+
+
+def tier_of(r: dict) -> str:
+    return "name" if r["tier"] in NAME_TIER else r["tier"]
+
+
+def main() -> None:
+    ent = load(PP / "entities_table.json")
+    cov = load(PP / "coverage_summary.json")
+    lvl = load(PP / "coverage_level_classification.json")
+    own = load(PP / "own_data_comparison.json")
+    pro = load(RES / "entity_cross_study_probes.json")
+    fig = plt.figure(figsize=(W_DOUBLE, 228 * MM))
+    gs = fig.add_gridspec(3, 2, height_ratios=[0.78, 1.0, 0.72], width_ratios=[1.22, 1.0], hspace=0.44, wspace=0.56, left=0.075, right=0.985, top=0.905, bottom=0.075)
+
+    # ── a: coverage by level ───────────────────────────────────────
+    ax = fig.add_subplot(gs[0, 0])
+    panel_label(ax, "a", dx=-0.1, dy=0.03)
+    verdict = {(p["paper"], it["n"]): it["verdict"] for p in cov["papers"] for it in p["items"]}
+    cnt = Counter((r["paper"], r["level"], verdict[(r["paper"], r["n"])]) for r in lvl)
+    steps = {p["paper"]: p["plan_steps_analysis"] for p in cov["papers"]}
+    n_an = {p["paper"]: p["analyses_in_methods"] for p in cov["papers"]}
+    for i, (paper, name) in enumerate(PAPERS):
+        for q, level in enumerate(("before a table", "on a table")):
+            x = i * 2.6 + q
+            bottom, total = 0, sum(cnt[(paper, level, k)] for k, _, _ in CATS)
+            for key, _, colour in CATS:
+                v = cnt[(paper, level, key)]
+                if v:
+                    ax.bar(x, v, width=0.82, bottom=bottom, color=colour, edgecolor="white", linewidth=0.6)
+                    if v >= 5:
+                        ax.text(x, bottom + v / 2, str(v), ha="center", va="center", fontsize=FS, color="white" if colour is GREEN else INK)
+                    bottom += v
+            ax.text(x, total + 0.8, str(total), ha="center", va="bottom", fontsize=FS, color=INK)
+    ax.set_xticks([i * 2.6 + 0.5 for i in range(len(PAPERS))])
+    ax.set_xticklabels([f"{name}\n{n_an[p]} analyses\n{steps[p]}-step plan" for p, name in PAPERS], fontsize=FS, linespacing=1.15)
+    ax.tick_params(axis="x", length=0, pad=3)
+    ax.set_xlim(-0.6, (len(PAPERS) - 1) * 2.6 + 1.6)
+    ax.set_ylabel("Analyses in the paper's Methods section")
+    tot = Counter(verdict.values())
+    ax.text(0.99, 0.97, f"All four Methods sections:\n{tot['planned, same']} with the paper's parameters\n{tot['planned, different'] + tot['planned, partial']} differently or in part\n{tot['not planned']} not planned",
+            transform=ax.transAxes, ha="right", va="top", fontsize=FS, color=GRAY, linespacing=1.3)
+    ax.set_ylim(0, 66)
+    ax.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in (("planned, same", "with the paper's parameters", GREEN), ("planned, different", "differently", AMBER),
+                                                                  ("planned, partial", "in part", AMBER_MID), ("not planned", "not planned", LGRAY))],
+              loc="lower left", bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0, ncol=4, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
+              title="each paper: left bar, analyses before a table; right bar, on a table. Analyses:", title_fontsize=FS)
+
+    # ── b: entity tiers per run ───────────────────────────────────
+    ax = fig.add_subplot(gs[0, 1])
+    panel_label(ax, "b", dx=-0.12, dy=0.03)
+    for y, (run, _) in enumerate(RUNS):
+        counts = Counter(tier_of(r) for r in ent["rows"] if r["run"] == run)
+        left = 0
+        for key in ("exact", "name", "synonym", "default_reference", "unresolved"):
+            label, colour = TIER[key]
+            v = counts.get(key, 0)
+            if v:
+                ax.barh(y, v, left=left, height=0.66, color=colour, edgecolor="white", linewidth=0.6)
+                if v >= 2:
+                    ax.text(left + v / 2, y, str(v), ha="center", va="center", fontsize=FS, color="white" if colour in (GREEN, BLUE, RED) else INK)
+                left += v
+        ax.text(left + 0.35, y, f"{left}", ha="left", va="center", fontsize=FS, color=INK)
+    ax.set_yticks(range(len(RUNS)))
+    ax.set_yticklabels([l for _, l in RUNS], fontsize=FS)
+    ax.invert_yaxis()
+    ax.set_xlabel("Values the plan names for metadata entities; attached by name:\nalias, normalized form, colour variable or first term of a formula")
+    ax.set_xlim(0, 18.6)
+    ax.set_xticks([0, 5, 10, 15])
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(handles=[Patch(facecolor=TIER[k][1], label=TIER[k][0]) for k in ("exact", "name", "synonym", "default_reference", "unresolved")],
+              loc="lower left", bbox_to_anchor=(-0.12, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8)
+
+    # ── c: own-data comparison ─────────────────────────────────────
+    ax = fig.add_subplot(gs[1, :])
+    ax.axis("off")
+    panel_label(ax, "c", dx=-0.058, dy=-0.04)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    s1, s2, s3, s4 = own["S1"], own["S2"], own["S3"], own["S4"]
+    g = s1["independent"]["gini_simpson_mean"]
+    n_sp = s3["independent_no_random_effect"]["n_species"]
+    s4m = s4["independent_shannon_of_intensities"]["mean"]
+    rows = [
+        ("S1", "α diversity lower in Crohn's disease than in non-IBD; ulcerative colitis not lower",
+         f"Kruskal–Wallis on Shannon and Simpson by diagnosis group (P = {sci(s1['platform_plan_as_generated']['shannon_p'])}, {sci(s1['platform_plan_as_generated']['simpson_p'])})",
+         f"Gini–Simpson: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Wald P = 0.014 for CD against non-IBD",
+         "agrees in direction; samples, not subjects, are treated as independent", GREEN),
+        ("S2", "inter-individual variation is largest; IBD phenotype captures little variation",
+         "the plan's PERMANOVA step failed (subject column not found); run again with the column named and one parameter set chosen by hand: "
+         f"R² = {s2['platform_one_parameter_set_by_hand']['r_squared']:.3f}, P = {s2['platform_one_parameter_set_by_hand']['pvalue']:.2f}",
+         f"unstratified, {s2['independent_unstratified']['n_samples']} samples: R² = {s2['independent_unstratified']['R2']:.3f} (P = {s2['independent_unstratified']['p']:.3f})",
+         "agrees on the size of the effect; the plan's step failed", GREEN),
+        ("S3", "no metagenomic species differs between IBD and controls after FDR (mixed model, subject as random effect)",
+         f"MaAsLin 3, no random effect: {s3['platform_plan_as_generated']['n_significant']} of {n_sp} species significant",
+         f"Kruskal–Wallis per species on CLR profiles, no random effect: {s3['independent_no_random_effect']['n_FDR_below_0.05']} of {n_sp} below FDR 0.05",
+         "differs: the module fits no random effect", RED),
+        ("S4", "metabolite pools were less diverse in individuals with IBD",
+         "metabolome α diversity on the 2,000 most abundant metabolites; no group statistic returned",
+         f"Shannon of intensities: CD {s4m['CD']:.3f}, UC {s4m['UC']:.3f}, non-IBD {s4m['nonIBD']:.3f} (P = {sci(s4['independent_shannon_of_intensities']['kruskal_p'])})",
+         "differs in direction: a different construct", RED),
+    ]
+    # columns are placed after measuring the wrapped texts, so that no column overlaps the next
+    COLS = (("statement", "Statement in the paper"), ("platform", "Platform, plan as generated"), ("independent", "Independent computation"), ("reading", "Reading"))
+    W = {"statement": 40, "platform": 34, "independent": 27, "reading": 19}
+    GAP = 2.2
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    for _ in range(6):
+        cells = [{col: textwrap.wrap(text, W[col]) for col, text in zip(("statement", "platform", "independent", "reading"), row[1:5])} for row in rows]
+        wide = {col: max(len(line) for c in cells for line in c[col]) for col in W}
+        if sum(wide.values()) * 3.45 + 3 * GAP * 4.7 + 14 < 100 * 4.7:
+            break
+        W = {col: max(10, w - 2) for col, w in W.items()}
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    k = 100 / (ax.get_window_extent().width * 72 / fig.dpi)       # data units per point
+    X, x = {"id": 0.0}, 3.2
+    for col, head in COLS:
+        X[col] = x
+        w_pt = 0
+        for c in cells:
+            t_ = ax.text(0, -50, "\n".join(c[col]), fontsize=FS)
+            w_pt = max(w_pt, t_.get_window_extent(renderer=r).width * 72 / fig.dpi)
+            t_.remove()
+        x += w_pt * k + GAP
+    assert x <= 100.5, x
+    half0 = max(len(v) for v in cells[0].values()) * FS * 1.3 / 2
+    for col, head in COLS:
+        ax.text(X[col], 100 + half0 + 4, head, fontsize=FS, color=GRAY, va="bottom")
+    y = 100
+    top = 100 + half0 + 4 + 11
+    for i, ((key, statement, plat, ind, reading, colour), c) in enumerate(zip(rows, cells)):
+        n = max(len(v) for v in c.values())
+        half = n * FS * 1.3 / 2
+        ax.text(X["id"], y, key, fontsize=FS, color=INK, fontweight="bold", va="center")
+        for col, lines in c.items():
+            ax.text(X[col], y, "\n".join(lines), fontsize=FS, color=colour if col == "reading" else INK, va="center", linespacing=1.3,
+                    style="italic" if col == "reading" else "normal")
+        y -= half + 7
+        if i < len(rows) - 1:
+            ax.plot([0, 100], [y, y], color="#E8E8E8", linewidth=0.6)
+    ax.set_ylim(y + 3, top)
+    # ── d: probes without a counterpart ───────────────────────────
+    ax = fig.add_subplot(gs[2, 0])
+    panel_label(ax, "d", dx=-0.42, dy=0.03)
+    pr = pro["probes"]
+    sm = pro["summary"]
+    schemas = sorted({x["source"] for x in pr}, key=lambda s: -sum(1 for x in pr if x["source"] == s and not x["counterpart_in_target"]))
+    for y, s in enumerate(schemas):
+        rows_s = [x for x in pr if x["source"] == s and not x["counterpart_in_target"]]
+        left = 0
+        for m in ("exact", "synonym", "normalized"):
+            v = sum(1 for x in rows_s if x["verdict"] == "false hit" and x["method"] == m)
+            if v:
+                ax.barh(y, 100 * v / len(rows_s), left=left, height=0.62, color=METHOD[m][1], edgecolor="white", linewidth=0.6)
+                if 100 * v / len(rows_s) >= 9:
+                    ax.text(left + 50 * v / len(rows_s), y, str(v), ha="center", va="center", fontsize=FS, color="white" if m != "normalized" else INK)
+                left += 100 * v / len(rows_s)
+        k = sum(1 for x in rows_s if x["verdict"] == "false hit")
+        ax.text(left + 1.6, y, f"{k} of {len(rows_s)} ({100 * k / len(rows_s):.0f}%)", ha="left", va="center", fontsize=FS, color=INK)
+    ax.set_yticks(range(len(schemas)))
+    ax.set_yticklabels(schemas, fontsize=FS)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 80)
+    ax.set_xticks([0, 25, 50])
+    ax.set_xticklabels(["0", "25", "50"])
+    ax.set_xlabel("% of the schema's probes without a counterpart in the\ntarget schema that returned a hit (8 bundled schemas)")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(handles=[Patch(facecolor=METHOD[m][1], label=METHOD[m][0]) for m in METHOD],
+              loc="lower left", bbox_to_anchor=(-0.33, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
+              title=f"{sm['false_hits']} false hits in {sm['probes_without_counterpart']} probes without a counterpart ({100 * sm['false_hit_rate']:.1f}%), by:", title_fontsize=FS)
+
+    # ── e: probes with a counterpart ──────────────────────────────
+    ax = fig.add_subplot(gs[2, 1])
+    panel_label(ax, "e", dx=-0.42, dy=0.03)
+    with_c = [x for x in pr if x["counterpart_in_target"]]
+    schemas_c = sorted({x["source"] for x in with_c}, key=lambda s: -sum(1 for x in with_c if x["source"] == s))
+    for y, s in enumerate(schemas_c):
+        rows_s = [x for x in with_c if x["source"] == s]
+        right = sum(1 for x in rows_s if x["verdict"] == "right hit")
+        ax.barh(y, 100 * right / len(rows_s), height=0.62, color=GREEN, edgecolor="white", linewidth=0.6)
+        ax.barh(y, 100 * (len(rows_s) - right) / len(rows_s), left=100 * right / len(rows_s), height=0.62, color=AMBER, edgecolor="white", linewidth=0.6)
+        ax.text(101, y, f"{right} of {len(rows_s)}", ha="left", va="center", fontsize=FS, color=INK)
+    ax.set_yticks(range(len(schemas_c)))
+    ax.set_yticklabels(schemas_c, fontsize=FS)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 128)
+    ax.set_xticks([0, 50, 100])
+    ax.set_xticklabels(["0", "50", "100"])
+    ax.set_xlabel("% of the schema's probes whose column has a counterpart\nin the target schema that were resolved to it")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(handles=[Patch(facecolor=GREEN, label="right hit"), Patch(facecolor=AMBER, label="miss")],
+              loc="lower left", bbox_to_anchor=(-0.42, 1.0), borderaxespad=0.0, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=1.0,
+              title=f"{sm['probes_with_counterpart']} probes with a counterpart", title_fontsize=FS)
+    save(fig, "Fig5_plans_entities")
+
+
+if __name__ == "__main__":
+    main()

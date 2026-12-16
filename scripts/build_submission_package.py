@@ -141,7 +141,7 @@ def package() -> None:
                    "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
-    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_relabel_v5.py", "make_fig4_plans_entities_v5.py"):
+    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_lm_prompt_v5.py", "make_fig4_relabel_v5.py", "make_fig5_plans_entities_v5.py"):
         subprocess.run([sys.executable, str(FIG / "src" / fig)], check=True, capture_output=True, cwd=str(FIG / "src"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docx.py")], check=True)
     if PKG.exists():
@@ -161,7 +161,8 @@ def package() -> None:
                    check=True, capture_output=True)
     raw.unlink()
     sub = FIG / "submission"
-    names = {"Fig1_protocol.pdf": "Fig1", "Fig2_transfer.pdf": "Fig2", "Fig3_relabel.pdf": "Fig3", "Fig4_plans_entities.pdf": "Fig4",
+    names = {"Fig1_protocol.pdf": "Fig1", "Fig2_transfer.pdf": "Fig2", "Fig3_lm_prompt.pdf": "Fig3", "Fig4_relabel.pdf": "Fig4",
+             "Fig5_plans_entities.pdf": "Fig5",
              "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2"}
     with tempfile.TemporaryDirectory() as tmp:
         for src, name in names.items():

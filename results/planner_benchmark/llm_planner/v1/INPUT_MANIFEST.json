@@ -1,0 +1,38 @@
+{
+ "prompt_file": "prompt_v1.md",
+ "prompt_sha256": "2b29fe22f046060c3eb0deb73e2aa9624fa60eb4938c5f28a9359b6700e59223",
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "catalogue_sha256": "498984de6d6b0f4ed16fd5eca03879e1fcd281bc952d0439010ad5d592666726",
+ "sets": {
+  "A": {
+   "file": "set_A.input.json",
+   "n_requests": 23,
+   "sha256": "ec2f09918a8d4969a854e88ab5d0b7b5375f37cdfab6a6b75bde1ca195617d69"
+  },
+  "B": {
+   "file": "set_B.input.json",
+   "n_requests": 86,
+   "sha256": "215ae20651a23202c7c6c058e1cc6cc5bfc0dbfbeb762bc2c046796b3de90ab8"
+  },
+  "C": {
+   "file": "set_C.input.json",
+   "n_requests": 35,
+   "sha256": "ebc6623783022473947784f46fbabae9b094a4db0483832d56817177c1f29517"
+  },
+  "D": {
+   "file": "set_D.input.json",
+   "n_requests": 76,
+   "sha256": "8f44447486f20f61c91dfa3b735b0dadd80b305c79fb0806e009edd584b9a565"
+  },
+  "E": {
+   "file": "set_E.input.json",
+   "n_requests": 70,
+   "sha256": "caadda51bf1e8bd1da5877d7e06fb9fb5bf0f5d727d45429d7d7e052391cd7c0"
+  },
+  "F": {
+   "file": "set_F.input.json",
+   "n_requests": 91,
+   "sha256": "36b06331a57a8f5ac1a2468ea8a7d6127298cc48be9e82a1adeb8b28c4b938f4"
+  }
+ }
+}

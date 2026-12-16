@@ -468,6 +468,7 @@ def main() -> None:
             md.append(f"| {s} | {v} | {stratum} | {d['plan'][0]}/{d['plan'][1]} | {d['refusal'][0]}/{d['refusal'][1]} |")
         md.append("")
     # 8. run-to-run spread of the language-model planner
+    run_models = json.loads(RUN_MODELS_PATH.read_text())["runs"] if RUN_MODELS_PATH.exists() else {}
     rep = {}
     for s in SETS:
         for v in LM:
@@ -484,6 +485,7 @@ def main() -> None:
             disagree = [i for i in ids if len({(bool(x[i].get("got_refusal")), tuple(sorted(x[i].get("planned") or []))) for x in runs}) > 1]
             flip = [i for i in ids if len({bool(x[i].get("got_refusal")) for x in runs}) > 1]
             rep[f"{s}|{v}"] = {"n_runs": len(runs), "runs": per,
+                               "models": [run_models.get(f"{s}|{v}{r}", {}).get("model") for r in REPEATS[:len(runs)]],
                                "exact_range": [min(x["exact"] for x in per), max(x["exact"] for x in per)], "n_plan": per[0]["n_plan"],
                                "refusals_range": [min(x["refusals"] for x in per), max(x["refusals"] for x in per)], "n_refusal": per[0]["n_refusal"],
                                "requests_where_runs_differ": len(disagree), "n_requests": len(ids), "share_differ": round(len(disagree) / len(ids), 3) if ids else None,
@@ -491,10 +493,10 @@ def main() -> None:
     out["repeats"] = rep
     if rep:
         md += ["## Run-to-run spread of the language-model planner (first run scored; repeats measure spread)", "",
-               "| set | prompt | runs | exact per run | exact range | refusals correct per run | refusals range | requests where the runs differ | of which the decision (plan or refusal) differs |", "|---|---|---|---|---|---|---|---|---|"]
+               "| set | prompt | runs (model per run) | exact per run | exact range | refusals correct per run | refusals range | requests where the runs differ | of which the decision (plan or refusal) differs |", "|---|---|---|---|---|---|---|---|---|"]
         for key, r in rep.items():
             s, v = key.split("|")
-            md.append(f"| {s} | {v} | {r['n_runs']} | {', '.join(str(x['exact']) for x in r['runs'])} of {r['n_plan']} | {r['exact_range'][0]}–{r['exact_range'][1]} | "
+            md.append(f"| {s} | {v} | {r['n_runs']} ({', '.join(m or '?' for m in r['models'])}) | {', '.join(str(x['exact']) for x in r['runs'])} of {r['n_plan']} | {r['exact_range'][0]}–{r['exact_range'][1]} | "
                       f"{', '.join(str(x['refusals']) for x in r['runs'])} of {r['n_refusal']} | {r['refusals_range'][0]}–{r['refusals_range'][1]} | {r['requests_where_runs_differ']} of {r['n_requests']} ({round(100 * (r['share_differ'] or 0))}%) | {r['requests_where_the_decision_differs']} |")
     (ROOT / "results" / "heldout_transfer_tables.md").write_text("\n".join(md))
     (PB / "transfer_analysis.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

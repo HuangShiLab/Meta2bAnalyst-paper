@@ -107,7 +107,8 @@ def main() -> None:
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%H:%M"))
     ax.set_xlabel(f"Local time (UTC+8) on {x0.strftime('%d %B %Y')}; events before that day sit at the left edge with their date", labelpad=2)
     ax.grid(axis="x", color="#EEEEEE", linewidth=0.5, zorder=0)
-    ax.annotate("planner versions", (0, 1), xycoords="axes fraction", xytext=(0, 2), textcoords="offset points", fontsize=FS, color=GRAY, style="italic")
+    for name, ys in (("planner versions", [y_ver[v] for v in versions]), ("request sets", [y_set[s] for s in sets])):
+        ax.annotate(name, (x1, sum(ys) / len(ys)), ha="right", va="center", fontsize=FS, color=GRAY, style="italic", xytext=(-4, 0), textcoords="offset points")
     handles = [Line2D([], [], marker="D", color=INK, linestyle="none", markersize=4.8, label="version frozen (content evidenced)"),
                Line2D([], [], marker="D", color=INK, markerfacecolor="white", linestyle="none", markersize=4.4, label="committed to the software repository"),
                Line2D([], [], marker="|", color=AMBER, linestyle="none", markersize=8, markeredgewidth=1.2, label="hash recorded in the paper repository"),

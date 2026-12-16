@@ -78,7 +78,7 @@ identical in all five.
 
 ## Figures
 
-- Figures 1 to 4: `figures/submission/Fig1_protocol`, `Fig2_transfer`, `Fig3_relabel`, `Fig4_plans_entities` (pdf, svg, png and tiff at 600 dpi), each with a source-data CSV per panel under `results/source_data/`.
+- Figures 1 to 5: `figures/submission/Fig1_protocol`, `Fig2_transfer`, `Fig3_lm_prompt`, `Fig4_relabel`, `Fig5_plans_entities` (pdf, svg, png and tiff at 600 dpi), each with a source-data CSV per panel under `results/source_data/`.
 - Supplementary Figures 1 and 2: `figures/submission/SupplementaryFig1_mediation`, `SupplementaryFig2_development_benchmark` (from `figures/src/make_figures.py` and `make_fig4_benchmark.py`).
 - `figures/numbered/` holds the figures of the earlier manuscript versions and their manifest.
 
