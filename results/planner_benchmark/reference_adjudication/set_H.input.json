@@ -1,0 +1,1127 @@
+{
+ "rule_file": "RULE.md",
+ "requests": [
+  {
+   "id": "HH01",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Process the 16S rRNA sequences in QIIME2 to generate amplicon sequence variants and assign taxonomy against the Greengenes database.",
+   "source": {
+    "quote": "Amplicon sequence variants (ASVs) were generated and assigned taxonomy using the Greengenes database (gg-13-8-99-nb-classifier)",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH02",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用fastp对宏基因组原始测序数据进行质控，并通过与人类参考基因组比对去除宿主污染。",
+   "source": {
+    "quote": "Raw reads were preprocessed with fastp, and host contamination was removed by aligning reads to the human reference genome (hg38) via Bowtie2",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH03",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Do taxonomic profiling of the shotgun metagenomic data with MetaPhlAn4.",
+   "source": {
+    "quote": "Taxonomic profiling and functional metabolic pathway analysis were conducted using MetaPhlAn4 (v4.0.6)",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH04",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用HUMAnN3对宏基因组测序数据进行功能代谢通路分析。",
+   "source": {
+    "quote": "functional metabolic pathway analysis were conducted using MetaPhlAn4 (v4.0.6)\n23\n and HUMAnN3 (v3.9),\n24\n respectively.",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH05",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Visualize beta-diversity with principal coordinates analysis based on Bray-Curtis distance.",
+   "source": {
+    "quote": "Beta-diversity was visualized using Principal Coordinates Analysis (PCoA) based on Bray-Curtis distance",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH06",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用LEfSe鉴定组间差异特征。",
+   "source": {
+    "quote": "Differential features were identified via LEfSe or Student’s t-test",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH07",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Generate heatmaps of the feature profiles across the samples.",
+   "source": {
+    "quote": "and heatmaps were generated using the Pheatmap package in R.",
+    "section": "Bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH08",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用AMDIS软件对GC-MS谱图进行去卷积，并与质谱库比对鉴定化合物。",
+   "source": {
+    "quote": "Compounds were deconvoluted and identified using AMDIS software against an in-house MCF mass spectral library",
+    "section": "Untargeted metabolomics of fecal samples"
+   }
+  },
+  {
+   "id": "HH09",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Normalize the metabolite levels to the internal standards and the dry stool weight.",
+   "source": {
+    "quote": "Metabolite levels were normalized to internal standards and dry stool weight using the MassOmics R package",
+    "section": "Untargeted metabolomics of fecal samples"
+   }
+  },
+  {
+   "id": "HH10",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "对移植后各时间点的粮便样本，用Shannon指数、Bray-Curtis距离变化量和丰度排名变化来追踪微生物群落的动态变化。",
+   "source": {
+    "quote": "microbial dynamics (Shannon index, Delta Bray-Curtis distance, and Delta Abundance Rank Change [RC])",
+    "section": "Monitoring of growth and physiological phenotypes"
+   }
+  },
+  {
+   "id": "HH11",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Identify differentially expressed genes between the transplantation groups with DESeq2.",
+   "source": {
+    "quote": "Gene counts (featureCounts v2.0.3) were analyzed with DESeq2 (v1.38.3; significance: |log2FC| ≥ 1, FDR < 0.05).",
+    "section": "RNA sequencing of mouse tissues and transcriptomic data processing"
+   }
+  },
+  {
+   "id": "HH12",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "通过计算出生体重偏差、双胎配对差值和时间加权差值等衍生变量来量化双胎间的不一致性和时间演替。",
+   "source": {
+    "quote": "To quantify intra-pair discordance and temporal succession, four derivative variables were defined",
+    "section": "Statistical variable derivation and spatiotemporal modeling"
+   }
+  },
+  {
+   "id": "HH13",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Correlate the baseline-corrected delta values between microbial shifts and bile acid shifts to identify co-evolutionary relationships between the two dimensions.",
+   "source": {
+    "quote": "Correlation analysis performed on baseline-corrected delta values to identify co-evolutionary relationships between different biological dimensions (e.g., microbial shift vs. BA shift) while minimizing inter-individual noise",
+    "section": "Statistical variable derivation and spatiotemporal modeling"
+   }
+  },
+  {
+   "id": "HH14",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用Shapiro-Wilk检验评估数据的正态性。",
+   "source": {
+    "quote": "Normal distribution was assessed using the Shapiro-Wilk test",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH15",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Compare the groups with independent-sample t-tests or the Mann-Whitney U test, applying Bonferroni correction for multiple comparisons.",
+   "source": {
+    "quote": "Normally distributed data were analyzed using independent-sample t-tests or paired-sample t-tests as appropriate. Non-normally distributed data were analyzed using the Mann-Whitney U test or Fisher's exact test (SPSS v26.0). Statistical significance was set at a two-sided P value < 0.05.",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH16",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用PERMANOVA检验组间beta多样性差异是否显著。",
+   "source": {
+    "quote": "For multiple comparisons, Bonferroni correction was applied where applicable, with a corrected threshold of P < 0.05/k (where k is the number of comparisons per analysis). PERMANOVA was used for beta-diversity significance",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH17",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Run Spearman rank correlation analyses between the microbial taxa and the metabolite levels.",
+   "source": {
+    "quote": "Correlation analyses were performed using Spearman’s rank correlation (SciPy/Pandas",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH18",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用GC-MS定量检测发酵液中的短链脂肪酸，并用外标法校准。",
+   "source": {
+    "quote": "SCFAs were quantified by GC-MS (TQ8040-NX, Shimadzu, Japan).",
+    "section": "Determination of pH and short-chain fatty acids (SCFAs)"
+   }
+  },
+  {
+   "id": "HH19",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Quality-filter the paired-end 16S reads at a Q20 threshold, merge them and remove the chimeric sequences.",
+   "source": {
+    "quote": "Raw paired-end reads were quality-filtered with a Q20 threshold using fastp (v0.23.4), merged using FLASH (v1.2.11), and chimeric sequences were removed via UCHIME",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH20",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用UPARSE算法按97%的序列相似度将有效序列聚类为操作分类单元。",
+   "source": {
+    "quote": "Valid sequences were clustered into operational taxonomic units (OTUs) at 97% sequence similarity using the UPARSE algorithm (v7.1)",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH21",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Classify the operational taxonomic units with the RDP Classifier against the Silva 16S rRNA database.",
+   "source": {
+    "quote": "Taxonomic classification was conducted using the RDP Classifier against the Silva 16S rRNA database (v138) with a confidence cutoff of 70%",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH22",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "计算每个发酵样品的alpha多样性指数（Sobs、Chao1、Shannon、Simpson）。",
+   "source": {
+    "quote": "Alpha diversity indices (Sobs, Chao1, Shannon, Simpson) and beta diversity based on Bray–Curtis dissimilarity were calculated",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH23",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Test between-group differences in alpha diversity with the Kruskal-Wallis rank-sum test.",
+   "source": {
+    "quote": "Between-group differences in alpha diversity were tested by Kruskal-Wallis rank-sum test",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH24",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "基于Bray-Curtis相异度计算beta多样性并进行可视化。",
+   "source": {
+    "quote": "and beta diversity based on Bray–Curtis dissimilarity were calculated using Mothur (v1.30.2) and visualized in R (v3.3.1)",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH25",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Screen differentially abundant taxa between the groups with LEfSe, using an LDA score threshold of 3.0.",
+   "source": {
+    "quote": "Differentially abundant taxa were screened via linear discriminant analysis effect size (LEfSe), with an LDA score threshold set at 3.0",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH26",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用PICRUSt2基于eggNOG和KEGG数据库预测菌群的功能谱。",
+   "source": {
+    "quote": "Functional profiles were predicted using PICRUSt2 (v2.2.0) based on the eggNOG and KEGG databases",
+    "section": "16S rRNA gene sequencing and bioinformatics analysis"
+   }
+  },
+  {
+   "id": "HH27",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Identify the volatile compounds by NIST20 library matching and quantify them relative to the internal standard.",
+   "source": {
+    "quote": "Compounds were identified by NIST20 library matching and relatively quantified by internal standard method",
+    "section": "Analysis of volatile compounds in Baijiu"
+   }
+  },
+  {
+   "id": "HH28",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用Progenesis QI对LC-MS原始数据进行峰对齐等处理。",
+   "source": {
+    "quote": "Raw data were processed using Progenesis QI (Waters Corporation, Milford, USA)",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH29",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Remove metabolite features with a missing rate above 20% in any group and impute the remaining missing values with the minimum intensity value across all samples.",
+   "source": {
+    "quote": "Features with a missing rate > 20% in any single group were removed. Remaining missing values were imputed with the minimum intensity value across all samples",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH30",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "将代谢组数据按总峰面积归一化并做log10转换后再进行统计分析。",
+   "source": {
+    "quote": "Data were normalized by total peak area sum and subjected to log10 transformation prior to statistical analysis",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH31",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RSD thresholds.",
+   "source": {
+    "quote": "Data quality control was enforced based on three criteria: (1) no obvious drift in peak shape or retention time in QC total ion chromatograms; (2) z-scores of all internal standards within ±2 standard deviations (95% confidence interval); (3) relative standard deviations (RSDs) of peak area for all QC metabolic features ≤30%",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH32",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "将代谢物与HMDB和Metlin数据库进行比对，完成代谢物注释。",
+   "source": {
+    "quote": "Metabolite annotation was performed against the HMDB (http://www.hmdb.ca/), Metlin (https://metlin.scripps.edu/), and Majorbio in-house databases, with a mass error threshold of <10 ppm and MS/MS spectral matching",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH33",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Identify differential metabolites by PLS-DA with 7-fold cross-validation and 200 permutation tests, using VIP > 1 and P < 0.05.",
+   "source": {
+    "quote": "Differential metabolites were identified by partial least squares discriminant analysis (PLS-DA), validated by 7-fold cross-validation and 200 permutation tests, with thresholds of VIP > 1 and raw P < 0.05 (Student's t-test); Benjamini-Hochberg FDR was used as reference",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH34",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "对差异代谢物进行KEGG通路分析。",
+   "source": {
+    "quote": "Pathway analysis was performed using HMDB and KEGG databases via Python scipy.stats",
+    "section": "Non-targeted metabolomics analysis"
+   }
+  },
+  {
+   "id": "HH35",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Compare the SCFA concentrations across the fermentation groups with one-way ANOVA followed by Tukey's HSD post hoc test.",
+   "source": {
+    "quote": "For SCFA concentrations, intergroup comparisons were conducted using one-way ANOVA with Tukey's HSD post hoc test for multiple comparisons correction",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH36",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用Wilcoxon秩和检验对差异菌属进行亚组验证。",
+   "source": {
+    "quote": "followed by Wilcoxon rank-sum test for subgroup validation, and linear discriminant analysis (LDA) for contribution estimation",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH37",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Calculate average daily feed intake, average daily gain, feed-to-gain ratio and diarrhea rate from the piglet weight, feed intake and diarrhea score records.",
+   "source": {
+    "quote": "Piglet weight, feed intake, and diarrhea score were recorded to calculate the average daily feed intake (ADFI), average daily gain (ADG), feed to gain ratio (F/G), and diarrhea rate in the experiment",
+    "section": "Animals and experimental design"
+   }
+  },
+  {
+   "id": "HH38",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用2-ΔΔCt法以β-actin为内参计算基因的相对表达量。",
+   "source": {
+    "quote": "Relative gene expression was quantified using the 2−ΔΔCt method and calculated using β-actin as the normalization control (Livak and Schmittgen, 2001)",
+    "section": "Quantitative real-time PCR (qRT-PCR) analysis"
+   }
+  },
+  {
+   "id": "HH39",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Cluster the 16S rRNA gene sequences into operational taxonomic units at 97% sequence similarity.",
+   "source": {
+    "quote": "16S rRNA gene sequencing was performed with 97% similarity for operational taxonomic unit (OTU) clustering",
+    "section": "Microbial composition analysis"
+   }
+  },
+  {
+   "id": "HH40",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "绘制稀释曲线，确认每个样本的测序深度足以覆盖其中的微生物群。",
+   "source": {
+    "quote": "The average sequencing depth was 45,000 reads per sample, and all rarefaction curves tended to be flat, indicating that the sequencing depth was sufficient to cover most microbiota in the samples",
+    "section": "Microbial composition analysis"
+   }
+  },
+  {
+   "id": "HH41",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Measure the concentrations of short-chain fatty acids in the colon contents by GC-MS.",
+   "source": {
+    "quote": "the concentration of SCFA was measured using gas chromatography-mass spectrometry (GC–MS) (TRACE 1310-ISQ, Thermo Fisher Scientific Inc., Waltham, MA, USA) analysis",
+    "section": "Determination of SCFA concentrations"
+   }
+  },
+  {
+   "id": "HH42",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用Progenesis QI对非靶向代谢组数据进行峰对齐和总离子流归一化。",
+   "source": {
+    "quote": "Untargeted metabolomics data were processed using Progenesis QI software (vensinon3.0, Nonlinear Dynamics Ltd., Newcastle upon Tyne, UK) for peak alignment and normalization (total ion current normalization",
+    "section": "Untargeted metabolomics"
+   }
+  },
+  {
+   "id": "HH43",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Impute the missing values in the metabolomics data with 1/20 of the minimum value.",
+   "source": {
+    "quote": "missing values were imputed with 1/20 of the minimum value for the screening of differential metabolites, on the basis of P < 0.05 and a |log2(fold change [FC])| > 1, false discovery rate (FDR) < 0.05 was added to reduce false positives",
+    "section": "Untargeted metabolomics"
+   }
+  },
+  {
+   "id": "HH44",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "按P < 0.05、|log2倍数变化| > 1且FDR < 0.05的标准筛选不同时间点间的差异代谢物。",
+   "source": {
+    "quote": "for the screening of differential metabolites, on the basis of P < 0.05 and a |log2(fold change [FC])| > 1, false discovery rate (FDR) < 0.05 was added to reduce false positives",
+    "section": "Untargeted metabolomics"
+   }
+  },
+  {
+   "id": "HH45",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Map the differential metabolites to their biochemical pathways and run pathway enrichment analysis against the KEGG database.",
+   "source": {
+    "quote": "Metabolic pathways and networks were identified through database searches (Kyoto Encyclopedia of Genes and Genomes [KEGG]; http://www.genome.jp/kegg/) and pathway analysis",
+    "section": "Untargeted metabolomics"
+   }
+  },
+  {
+   "id": "HH46",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "对生长性能等指标做单因素方差分析，并用Duncan法进行多重比较。",
+   "source": {
+    "quote": "The data were analyzed using one-way analysis of variance (ANOVA) in IBM SPSS Statistics version 27.0 (IBM Corp., Armonk, NY, USA)",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH47",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Use the Kruskal-Wallis test instead of ANOVA when the data do not conform to the assumption of homogeneity of variances.",
+   "source": {
+    "quote": "When the data did not conform the assumption of homogeneity of variances, the nonparametric tests of Kruskal-Wallis test was used with SPSS software",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH48",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "用线性回归模型和二次回归模型评估断奶后天数效应的线性和二次变化。",
+   "source": {
+    "quote": "Regression analysis was performed in SPSS using the linear regression model (y = ax + b) and quadratic regression model (y = ax2 + bx + c) to evaluate the linear and quadratic effects",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH49",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "Run Pearson correlation analysis between post-weaning days, feed intake and the intestinal morphology and marker expression variables.",
+   "source": {
+    "quote": "analysis was performed in GraphPad Prism (version 10.1.2, GraphPad Software, LLC, Boston, MA, USA) to investigate the associations between the day of post-weaning, ADFI and intestinal morphology, intestinal stem cells, and enteric glial cells",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH50",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "metabolome_abundance.csv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": null
+   },
+   "request": "对差异微生物与差异代谢物做Spearman相关分析并绘制相关性热图。",
+   "source": {
+    "quote": "Heatmap models for correlation analyses were constructed using Spearman correlation in Metware Cloud (https://cloud.metware.cn)",
+    "section": "Statistical analysis"
+   }
+  },
+  {
+   "id": "HH51",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用非配对t检验比较生物膜与废水样本中产ESBL大肠杆菌的比例差异。",
+   "source": {
+    "quote": "The proportion of ESBL-producing E. coli among all E. coli isolates was compared across samples, and statistical significance was evaluated using an unpaired t-test based on biological triplicates",
+    "section": "Bacterial isolation"
+   }
+  },
+  {
+   "id": "HH52",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Identify the bacterial isolates through 16S rRNA gene sequencing based on the closest sequence match.",
+   "source": {
+    "quote": "Colonies with distinct morphologies were identified through 16S rRNA gene sequencing based on the closest sequence match",
+    "section": "Bacterial isolation"
+   }
+  },
+  {
+   "id": "HH53",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "对宏基因组测序数据去除接头和低质量reads，并通过与人类参考基因组比对去除人源污染。",
+   "source": {
+    "quote": "Adapter trimming and low-quality read removal were performed using bbduk.sh (version 39.01; https://sourceforge.net/projects/bbmap/). Reads were mapped to a masked human reference genome using bbmap.sh (version 39.01; https://sourceforge.net/projects/bbmap/), and those aligning to the human genome were removed to eliminate human genome contamination",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH54",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Assemble the metagenomic reads de novo with SPAdes and discard contigs shorter than 200 bp.",
+   "source": {
+    "quote": "De novo assembly was performed using SPAdes (version 3.15.5) [20]. Contigs shorter than 200 bp were removed using seqkit (version 2.6.1) [21]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH55",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用MetaBAT2和MaxBin2对组装结果进行分箱构建MAG，并用MAGScoT合并。",
+   "source": {
+    "quote": "Binning was performed using MetaBAT2 (version 2.15) [22] and MaxBin2 (version 2.2.7) [23] to construct MAGs. The MAGs obtained through binning process were merged using MAGScoT (version 1.0.0) [24]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH56",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Assess the completeness and contamination rate of the metagenome-assembled genomes with CheckM.",
+   "source": {
+    "quote": "The completeness and contamination rate of MAGs were assessed using CheckM (version 1.1.3) [25]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH57",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用GTDB-Tk对宏基因组组装基因组进行物种分类注释。",
+   "source": {
+    "quote": "Taxonomy of MAGs was assigned using GTDB-Tk (version 2.3.2) [26]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH58",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Predict the antimicrobial resistance genes, metal-resistance genes, biocide-resistance genes and heat-resistance genes with AMRFinderPlus.",
+   "source": {
+    "quote": "AMRFinderPlus (version 4.0.15) [27] was used to predict AMR genes, metal-resistance genes (MRGs), biocide-resistance genes (BRGs), and heat-resistance genes (HRGs)",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH59",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用Platon识别质粒来源的序列。",
+   "source": {
+    "quote": "Plasmid-derived sequences were identified using Platon (version 1.6) [28]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH60",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Detect the insertion sequence and integron sequences in the shotgun genomic data using BLAST.",
+   "source": {
+    "quote": "The insertion sequences (ISs) from ISfinder [29] and the major integron sequences intI1 (AB709942), intI2 (JX469830), and intI3 (EF467661) [30] were retrieved from TnCentral [31] and the NCBI database [32], respectively (accessed on January 22, 2025), and these sequences were detected in shotgun genomic data using BLAST (version 2.15.0) [33]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH61",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "根据宏基因组中各基因的丰度构建基因共现网络。",
+   "source": {
+    "quote": "A gene co-occurrence network was generated using Cytoscape (version 3.10.3) [34]",
+    "section": "Shotgun metagenomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH62",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Quality-filter the metatranscriptomic reads with Fastp.",
+   "source": {
+    "quote": "Quality filtering was performed using Fastp (version 0.19.5) [35]",
+    "section": "Shotgun metatranscriptomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH63",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用非配对t检验比较生物膜与废水样本中各基因的表达差异，并用edgeR计算FDR进行多重检验校正。",
+   "source": {
+    "quote": "Differential expression analysis between wastewater and biofilm samples was performed using an unpaired t-test for each gene to compare group means. To correct for multiple testing, false discovery rates (FDRs) were subsequently calculated using the “edgeR” package in R [41]",
+    "section": "Shotgun metatranscriptomic sequencing analysis"
+   }
+  },
+  {
+   "id": "HH64",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Determine the sequence type of the isolates by multi-locus sequence typing.",
+   "source": {
+    "quote": "Sequence type was determined by multi-locus sequence typing [46]",
+    "section": "Whole-genome sequencing analysis"
+   }
+  },
+  {
+   "id": "HH65",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用EasyFig比对绘制含碳青霉烯酶基因的组装序列的遗传环境图。",
+   "source": {
+    "quote": "EasyFig (version 2.2.2) [48] was used to align assembled reads containing carbapenemase genes",
+    "section": "Whole-genome sequencing analysis"
+   }
+  },
+  {
+   "id": "HH66",
+   "lang": "en",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "Perform pan-genome analysis of the isolate genomes with Roary.",
+   "source": {
+    "quote": "Following annotation with Prokka (version 1.13) [49], pan-genome analysis was performed using Roary (version 3.13.0) [50], incorporating complete genome sequences of 20 Citrobacter species strains from previous studies [51,52]",
+    "section": "Whole-genome sequencing analysis"
+   }
+  },
+  {
+   "id": "HH67",
+   "lang": "zh",
+   "session": {
+    "files": [
+     "microbiome_abundance.tsv",
+     "sample_metadata.tsv"
+    ],
+    "available_data": "microbiome_only"
+   },
+   "request": "用IQ-TREE构建最大似然法系统发育树并用iTOL可视化。",
+   "source": {
+    "quote": "A maximum-likelihood tree was built using IQ-TREE (version 2.3.0) [53] and visualized with iTOL (version 7) [54]",
+    "section": "Whole-genome sequencing analysis"
+   }
+  }
+ ]
+}

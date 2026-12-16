@@ -1,0 +1,90 @@
+# Methods and materials
+## Subject recruitment and clinical data collection
+Approved by the Peking University Third Hospital Ethics Committee (IRB00006761-2016145), this study adhered to the Declaration of Helsinki. We obtained informed consent from all participants and anonymized all data to protect confidentiality. This case-control study included monochorionic diamniotic (MCDA) twin pregnancies delivered by cesarean section at our institution between September 2017 and December 2021. The exclusion criteria were as follows: (1) maternal chronic diseases; (2) major fetal congenital or structural anomalies; (3) other MCDA-specific complications (TTTS, TRAP, or TAPS); (4) history of selective fetal reduction; (5) maternal antibiotic use during the third trimester; and (6) loss to follow-up or specimen issues (failed collection or fecal contamination). sFGR was defined as a birth weight discordance (BWD) ≥ 20%, calculated as (birth weight of the larger twin − birth weight of the smaller twin)/birth weight of the larger twin × 100%.
+17
+ Cases were further classified as Type II or Type III based on the presence of constantly or intermittently absent or reversed end-diastolic flow (cAREDF or iAREDF) in the umbilical artery.
+18
+ Following screening, 22 pairs of Type II/III sFGR twins were included. A control group of 25 uncomplicated MCDA twin pairs was matched by maternal age and BMI. For comparative analysis, neonates were categorized into three groups: MCDA (concordant birth weight controls), sFGR-S (smaller twin), and sFGR-L (larger twin).
+19
+ Clinical data, encompassing maternal characteristics, neonatal parameters, and initial postnatal blood test results (including total bile acids [TBA]), were extracted from the electronic medical record system within 48 hours post-delivery. Detailed variables for each dimension are presented in Supplementary Table S1.
+
+## Neonatal fecal sampling, DNA extraction, and high-throughput sequencing
+Serial neonatal fecal samples were collected within 72 hours of birth using a standardized protocol. Approximately 1.0–1.5 g of meconium/feces was sampled using sterile instruments, placed in sterile tubes, immediately frozen at −20 °C, and transferred to −80 °C storage within 24 hours.
+
+For the pairwise cohort (samples collected within 24 hours postpartum, 12 sFGR pairs + 10 MCDA pairs, n = 44), we selected twin pairs in which both twins yielded > 0.5 μg of DNA. Shotgun metagenomic sequencing was performed on these samples. DNA was fragmented by Covaris ultrasonication. Libraries were subsequently constructed, and concentrations were quantified using a Qubit 3.0 fluorometer and quantitative real-time PCR (qPCR). Sequencing was performed on the Illumina HiSeq platform (PE150). High-quality data were obtained from all 44 samples, with an average sequencing depth of 6 Gb per sample.
+
+For the temporal cohort (samples collected at two consecutive time points within 72 hours after birth with a 24-hour interval between collections, n = 116), 16S rRNA gene sequencing was performed. DNA was extracted and the V3-V4 hypervariable regions of the 16S rRNA gene were amplified using primers 341F (5’-CCTACGGGNGGCWGCAG-3’) and 806 R (5’-GACTACHVGGGTATCTAATCC-3’).
+20
+ Sequencing was performed on the Illumina HiSeq 2500 platform (PE250), ensuring a minimum of 50,000 effective sequences (tags) per sample.
+
+## Bioinformatics analysis
+For 16S rRNA data: Sequences were processed using QIIME2.
+21
+ Amplicon sequence variants (ASVs) were generated and assigned taxonomy using the Greengenes database (gg-13-8-99-nb-classifier).
+22
+
+For shotgun metagenomic data: Raw reads were preprocessed with fastp, and host contamination was removed by aligning reads to the human reference genome (hg38) via Bowtie2. Taxonomic profiling and functional metabolic pathway analysis were conducted using MetaPhlAn4 (v4.0.6)
+23
+ and HUMAnN3 (v3.9),
+24
+ respectively.
+
+Beta-diversity was visualized using Principal Coordinates Analysis (PCoA) based on Bray-Curtis distance. Differential features were identified via LEfSe or Student’s t-test, and heatmaps were generated using the Pheatmap package in R.
+25
+
+## Untargeted metabolomics of fecal samples
+Fecal samples were lyophilized in a SpeedVac. 10 mg of dried stool was extracted with 600 μL of methanol containing internal standards (2,3,3,3-d4-alanine, 2,3,4,5,6-d5-phenylalanine, 3,3-d2-tyrosine). Gas chromatography-mass spectrometry (GC-MS, Agilent) was performed following established protocols.
+15
+ Compounds were deconvoluted and identified using AMDIS software against an in-house MCF mass spectral library.
+
+26
+
+,
+
+27
+ Metabolite levels were normalized to internal standards and dry stool weight using the MassOmics R package.
+28
+
+## Fecal microbiota transplantation (FMT) in mice
+To evaluate the causal impact of sFGR-S dysbiosis on host bile acid (BA) metabolism and health, a mouse FMT model was established, with the experimental procedure detailed in Supplementary Figure S1. The animal experiments in the study adhered to the Animal Research: Reporting of In Vivo Experiments (ARRIVE) guidelines. Fifteen 3-week-old male C57BL/6J mice were maintained in a specific pathogen-free (SPF) environment with constant temperature (22 ± 2°C) with a 12-h light/dark cycle with ad libitum access to standard chow diet and water. Following a 1-week acclimatization, the native gut microbiota was depleted using a 5-day antibiotic cocktail (ampicillin (1 g/L), neomycin (1 g/L), metronidazole (1 g/L), and vancomycin (0.5 g/L) administered in drinking water)
+29
+
+,
+
+30
+ followed by a 2-day washout period. Mice were randomized into three groups (n = 5 per group): (A) PBS Control, (B) sFGR-S FMT (meconium derived from the smaller twin in sFGR pregnancies), and (C) MCDA FMT (meconium derived from gestational age-matched concordant MCDA twins).
+
+### Preparation of donor meconium and FMT
+Meconium samples were collected immediately after passage from neonatal donors and stored at −80 °C until use. Prior to transplantation, frozen meconium was thawed, diluted in sterile PBS (0.1 g/mL), and subjected to vortexing, standing, and centrifugation at 1000 rpm (approximately 130 × g) for 5 min each. The resulting supernatant was collected for oral gavage, and the same procedure was applied to both sFGR-S and MCDA donor samples. Following antibiotic depletion and washout, control mice received sterile PBS, whereas the sFGR-S and MCDA groups were gavaged with the corresponding donor microbiota preparation at a dose of 10 μL/g body weight. The transplantation regimen consisted of two consecutive daily gavages followed by a 1‑day interval, repeated over a 3‑week period (14 gavages per mouse). To minimize inter‑batch variability, all mice within each group received microbiota suspension from the same batch preparation at each gavage session.
+
+### Longitudinal fecal sample collection and analysis
+Fresh fecal samples were collected at five predefined time points: before antibiotic treatment (baseline), immediately before microbiota transplantation after completion of the antibiotic treatment and washout period, and at the end of weeks 1, 2, and 3 after transplantation. Samples were collected individually, immediately frozen, and stored at −80 °C until further analysis. Fecal samples were subjected to 16S rRNA gene sequencing and to targeted bile acid metabolomic profiling by ultra-performance liquid chromatography coupled with mass spectrometry (UPLC-MS; Waters Corp).
+
+### Monitoring of growth and physiological phenotypes
+Throughout the 3-week post-transplantation period, body weight, food intake, water intake, and defecation status were monitored according to the predefined experimental schedule. Monitored indicators included growth and development (absolute body weight and Body-weight-normalized food intake), microbial dynamics (Shannon index, Delta Bray-Curtis distance, and Delta Abundance Rank Change [RC]), and bile acid metabolism.
+
+### Tissue collection and histological analysis
+At the end of the 3-week transplantation period, mice were euthanized by cervical dislocation in accordance with the American Veterinary Medical Association (AVMA) guidelines and the Chinese national standard GB/T 39760-2021. All animals weighed < 200 g, and the procedure was performed by experienced personnel to ensure rapid and painless euthanasia. Death was confirmed according to institutional animal care guidelines. The liver, jejunum, ileum, and colon were immediately collected. Tissue portions were fixed, paraffin‑embedded, sectioned at 5 μm, and stained with H&E for histological examination, with sections digitized using an Aperio ScanScope XT (Leica). Remaining tissues were snap‑frozen for RNA‑seq analysis.
+
+### RNA sequencing of mouse tissues and transcriptomic data processing
+RNA from liver, jejunum, ileum, and colon tissues was extracted (TRIzol) and assessed for quality (RIN > 6.8; 260/280 > 2.0). Poly(A) + mRNA was enriched, fragmented, and converted to strand-specific cDNA libraries (KAPA Hyper Prep Kit). Libraries were sequenced on Illumina NovaSeq 6000 (PE150, 6 Gb/sample, Q30 ≥ 85%). Raw reads were quality-filtered (fastp v0.23.2) and aligned to GRCm38 (HISAT2 v2.2.1). Gene counts (featureCounts v2.0.3) were analyzed with DESeq2 (v1.38.3; significance: |log2FC| ≥ 1, FDR < 0.05). BA metabolism genes (Nr1h4, Cyp7a1, Abcb11, etc.) were quantified. Target genes Nr1h4 (Fxr) and Nr0b2 (Shp) were validated via qPCR (primers: Supplementary Table S2).
+
+## Statistical variable derivation and spatiotemporal modeling
+To quantify intra-pair discordance and temporal succession, four derivative variables were defined:
+
+1.Birth Weight Deviation (BWD): The difference between individual birth weight and the mean birth weight of the twin pair.
+
+2.Intra-pair Delta (Δpair): Calculated by subtracting the values (BAs, microbes, metabolites) of the larger twin (as baseline) from the smaller twin.
+
+3.Time-weighted Delta (Δtime): The change between the second (T2) and first (T1) sampling points, weighted by the day interval, to represent microbial succession velocity.
+
+4.Delta-Delta Correlation: Correlation analysis performed on baseline-corrected delta values to identify co-evolutionary relationships between different biological dimensions (e.g., microbial shift vs. BA shift) while minimizing inter-individual noise.
+
+## Statistical analysis
+Normal distribution was assessed using the Shapiro-Wilk test. Normally distributed data were analyzed using independent-sample t-tests or paired-sample t-tests as appropriate. Non-normally distributed data were analyzed using the Mann-Whitney U test or Fisher's exact test (SPSS v26.0). Statistical significance was set at a two-sided P value < 0.05. For multiple comparisons, Bonferroni correction was applied where applicable, with a corrected threshold of P < 0.05/k (where k is the number of comparisons per analysis). PERMANOVA was used for beta-diversity significance.
+31
+ Correlation analyses were performed using Spearman’s rank correlation (SciPy/Pandas). Visualizations were generated using ggplot2 in R and JMP Pro 15.
+
+32
+
+# Supplementary Material

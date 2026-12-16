@@ -1,0 +1,726 @@
+{
+ "catalogue_file": "heldout_b_module_catalogue.txt",
+ "prompt_file": "prompt_v1.md",
+ "requests": [
+  {
+   "id": "HH01",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Process the 16S rRNA sequences in QIIME2 to generate amplicon sequence variants and assign taxonomy against the Greengenes database."
+  },
+  {
+   "id": "HH02",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用fastp对宏基因组原始测序数据进行质控，并通过与人类参考基因组比对去除宿主污染。"
+  },
+  {
+   "id": "HH03",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Do taxonomic profiling of the shotgun metagenomic data with MetaPhlAn4."
+  },
+  {
+   "id": "HH04",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用HUMAnN3对宏基因组测序数据进行功能代谢通路分析。"
+  },
+  {
+   "id": "HH05",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Visualize beta-diversity with principal coordinates analysis based on Bray-Curtis distance."
+  },
+  {
+   "id": "HH06",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用LEfSe鉴定组间差异特征。"
+  },
+  {
+   "id": "HH07",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Generate heatmaps of the feature profiles across the samples."
+  },
+  {
+   "id": "HH08",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用AMDIS软件对GC-MS谱图进行去卷积，并与质谱库比对鉴定化合物。"
+  },
+  {
+   "id": "HH09",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Normalize the metabolite levels to the internal standards and the dry stool weight."
+  },
+  {
+   "id": "HH10",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对移植后各时间点的粮便样本，用Shannon指数、Bray-Curtis距离变化量和丰度排名变化来追踪微生物群落的动态变化。"
+  },
+  {
+   "id": "HH11",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Identify differentially expressed genes between the transplantation groups with DESeq2."
+  },
+  {
+   "id": "HH12",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "通过计算出生体重偏差、双胎配对差值和时间加权差值等衍生变量来量化双胎间的不一致性和时间演替。"
+  },
+  {
+   "id": "HH13",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Correlate the baseline-corrected delta values between microbial shifts and bile acid shifts to identify co-evolutionary relationships between the two dimensions."
+  },
+  {
+   "id": "HH14",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Shapiro-Wilk检验评估数据的正态性。"
+  },
+  {
+   "id": "HH15",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compare the groups with independent-sample t-tests or the Mann-Whitney U test, applying Bonferroni correction for multiple comparisons."
+  },
+  {
+   "id": "HH16",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用PERMANOVA检验组间beta多样性差异是否显著。"
+  },
+  {
+   "id": "HH17",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run Spearman rank correlation analyses between the microbial taxa and the metabolite levels."
+  },
+  {
+   "id": "HH18",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用GC-MS定量检测发酵液中的短链脂肪酸，并用外标法校准。"
+  },
+  {
+   "id": "HH19",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Quality-filter the paired-end 16S reads at a Q20 threshold, merge them and remove the chimeric sequences."
+  },
+  {
+   "id": "HH20",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用UPARSE算法按97%的序列相似度将有效序列聚类为操作分类单元。"
+  },
+  {
+   "id": "HH21",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Classify the operational taxonomic units with the RDP Classifier against the Silva 16S rRNA database."
+  },
+  {
+   "id": "HH22",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "计算每个发酵样品的alpha多样性指数（Sobs、Chao1、Shannon、Simpson）。"
+  },
+  {
+   "id": "HH23",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Test between-group differences in alpha diversity with the Kruskal-Wallis rank-sum test."
+  },
+  {
+   "id": "HH24",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "基于Bray-Curtis相异度计算beta多样性并进行可视化。"
+  },
+  {
+   "id": "HH25",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Screen differentially abundant taxa between the groups with LEfSe, using an LDA score threshold of 3.0."
+  },
+  {
+   "id": "HH26",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用PICRUSt2基于eggNOG和KEGG数据库预测菌群的功能谱。"
+  },
+  {
+   "id": "HH27",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Identify the volatile compounds by NIST20 library matching and quantify them relative to the internal standard."
+  },
+  {
+   "id": "HH28",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Progenesis QI对LC-MS原始数据进行峰对齐等处理。"
+  },
+  {
+   "id": "HH29",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Remove metabolite features with a missing rate above 20% in any group and impute the remaining missing values with the minimum intensity value across all samples."
+  },
+  {
+   "id": "HH30",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "将代谢组数据按总峰面积归一化并做log10转换后再进行统计分析。"
+  },
+  {
+   "id": "HH31",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RSD thresholds."
+  },
+  {
+   "id": "HH32",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "将代谢物与HMDB和Metlin数据库进行比对，完成代谢物注释。"
+  },
+  {
+   "id": "HH33",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Identify differential metabolites by PLS-DA with 7-fold cross-validation and 200 permutation tests, using VIP > 1 and P < 0.05."
+  },
+  {
+   "id": "HH34",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对差异代谢物进行KEGG通路分析。"
+  },
+  {
+   "id": "HH35",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Compare the SCFA concentrations across the fermentation groups with one-way ANOVA followed by Tukey's HSD post hoc test."
+  },
+  {
+   "id": "HH36",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Wilcoxon秩和检验对差异菌属进行亚组验证。"
+  },
+  {
+   "id": "HH37",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Calculate average daily feed intake, average daily gain, feed-to-gain ratio and diarrhea rate from the piglet weight, feed intake and diarrhea score records."
+  },
+  {
+   "id": "HH38",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用2-ΔΔCt法以β-actin为内参计算基因的相对表达量。"
+  },
+  {
+   "id": "HH39",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Cluster the 16S rRNA gene sequences into operational taxonomic units at 97% sequence similarity."
+  },
+  {
+   "id": "HH40",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "绘制稀释曲线，确认每个样本的测序深度足以覆盖其中的微生物群。"
+  },
+  {
+   "id": "HH41",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Measure the concentrations of short-chain fatty acids in the colon contents by GC-MS."
+  },
+  {
+   "id": "HH42",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用Progenesis QI对非靶向代谢组数据进行峰对齐和总离子流归一化。"
+  },
+  {
+   "id": "HH43",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Impute the missing values in the metabolomics data with 1/20 of the minimum value."
+  },
+  {
+   "id": "HH44",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "按P < 0.05、|log2倍数变化| > 1且FDR < 0.05的标准筛选不同时间点间的差异代谢物。"
+  },
+  {
+   "id": "HH45",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Map the differential metabolites to their biochemical pathways and run pathway enrichment analysis against the KEGG database."
+  },
+  {
+   "id": "HH46",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对生长性能等指标做单因素方差分析，并用Duncan法进行多重比较。"
+  },
+  {
+   "id": "HH47",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Use the Kruskal-Wallis test instead of ANOVA when the data do not conform to the assumption of homogeneity of variances."
+  },
+  {
+   "id": "HH48",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "用线性回归模型和二次回归模型评估断奶后天数效应的线性和二次变化。"
+  },
+  {
+   "id": "HH49",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "Run Pearson correlation analysis between post-weaning days, feed intake and the intestinal morphology and marker expression variables."
+  },
+  {
+   "id": "HH50",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "metabolome_abundance.csv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": null,
+   "request": "对差异微生物与差异代谢物做Spearman相关分析并绘制相关性热图。"
+  },
+  {
+   "id": "HH51",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用非配对t检验比较生物膜与废水样本中产ESBL大肠杆菌的比例差异。"
+  },
+  {
+   "id": "HH52",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Identify the bacterial isolates through 16S rRNA gene sequencing based on the closest sequence match."
+  },
+  {
+   "id": "HH53",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "对宏基因组测序数据去除接头和低质量reads，并通过与人类参考基因组比对去除人源污染。"
+  },
+  {
+   "id": "HH54",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assemble the metagenomic reads de novo with SPAdes and discard contigs shorter than 200 bp."
+  },
+  {
+   "id": "HH55",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用MetaBAT2和MaxBin2对组装结果进行分箱构建MAG，并用MAGScoT合并。"
+  },
+  {
+   "id": "HH56",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Assess the completeness and contamination rate of the metagenome-assembled genomes with CheckM."
+  },
+  {
+   "id": "HH57",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用GTDB-Tk对宏基因组组装基因组进行物种分类注释。"
+  },
+  {
+   "id": "HH58",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Predict the antimicrobial resistance genes, metal-resistance genes, biocide-resistance genes and heat-resistance genes with AMRFinderPlus."
+  },
+  {
+   "id": "HH59",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用Platon识别质粒来源的序列。"
+  },
+  {
+   "id": "HH60",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Detect the insertion sequence and integron sequences in the shotgun genomic data using BLAST."
+  },
+  {
+   "id": "HH61",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "根据宏基因组中各基因的丰度构建基因共现网络。"
+  },
+  {
+   "id": "HH62",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Quality-filter the metatranscriptomic reads with Fastp."
+  },
+  {
+   "id": "HH63",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用非配对t检验比较生物膜与废水样本中各基因的表达差异，并用edgeR计算FDR进行多重检验校正。"
+  },
+  {
+   "id": "HH64",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Determine the sequence type of the isolates by multi-locus sequence typing."
+  },
+  {
+   "id": "HH65",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用EasyFig比对绘制含碳青霉烯酶基因的组装序列的遗传环境图。"
+  },
+  {
+   "id": "HH66",
+   "lang": "en",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "Perform pan-genome analysis of the isolate genomes with Roary."
+  },
+  {
+   "id": "HH67",
+   "lang": "zh",
+   "session_files": [
+    "microbiome_abundance.tsv",
+    "sample_metadata.tsv"
+   ],
+   "available_data": "microbiome_only",
+   "request": "用IQ-TREE构建最大似然法系统发育树并用iTOL可视化。"
+  }
+ ]
+}
