@@ -18,7 +18,8 @@ The editing master is manuscript/meta2banalyst_manuscript.md. It cites with
     not cite are left out of the list.
 
 Reference entries below were verified one by one against the publisher or
-index record (2026-12-05 for the original list, 2026-12-14 for the four added).
+index record (2026-12-05 for the original list, 2026-12-14 for four,
+2026-12-17 for two).
 
 Usage:  python3 scripts/build_manuscript.py [--max-main-words 5000]
 """
@@ -47,6 +48,8 @@ REFERENCES = {
     "bekbergenova2026": "Bekbergenova, M. et al. MetaboT: an LLM-based multi-agent framework for interactive analysis of mass spectrometry metabolomics knowledge graphs. J. Cheminform. 18, 146 (2026).",
     "huang2021": "Huang, S. et al. Longitudinal multi-omics and microbiome meta-analysis identify an asymptomatic gingival state that links gingivitis, periodontitis, and aging. mBio 12, e03281-20 (2021).",
     "shibl2025": "Shibl, A. et al. Integrative multi-omic analysis reveals oral microbiome–metabolome signatures of obesity. bioRxiv 2025.06.22.659458 (2025).",
+    "sun2022": "Sun, Z. et al. Species-resolved sequencing of low-biomass or degraded microbiomes using 2bRAD-M. Genome Biol. 23, 36 (2022).",
+    "liao2023": "Liao, H., Ji, Y. & Sun, Y. High-resolution strain-level microbiome composition analysis from short reads. Microbiome 11, 183 (2023).",
     "thomas2019": "Thomas, A. M. et al. Metagenomic analysis of colorectal cancer datasets identifies cross-cohort microbial diagnostic signatures and a link with choline degradation. Nat. Med. 25, 667–678 (2019).",
     "recht2019": "Recht, B., Roelofs, R., Schmidt, L. & Shankar, V. Do ImageNet classifiers generalize to ImageNet? In Proc. 36th International Conference on Machine Learning, PMLR 97, 5389–5400 (2019).",
     "cole2008": "Cole, S. R. & Hernán, M. A. Constructing inverse probability weights for marginal structural models. Am. J. Epidemiol. 168, 656–664 (2008).",

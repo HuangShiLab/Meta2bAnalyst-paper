@@ -32,8 +32,8 @@
  {
   "id": "U6",
   "title": "Citations for the 2bRAD tool family",
-  "where": "Methods, System architecture",
-  "needed": "references or confirmation for 2bRAD-M, Tag2bMap and Strain2bScan; they are described without citation because method papers could not be verified"
+  "where": "Methods, System architecture; Data and code availability",
+  "needed": "resolved 2026-12-17 by the authors' confirmation of the tools' status: 2bRAD-M is published (Sun et al., Genome Biology 2022;23:36) and is now cited; Tag2bMap was renamed Meta2bMap and is not published separately - it is distributed inside Fast2bRAD-M (the Rust implementation of 2bRAD-M), which the manuscript now names; Strain2bScan has no paper of its own, so the manuscript cites its StrainScan method basis (Liao et al., Microbiome 2023;11:183) and lists the four repositories in Data and code availability. Revisit at proof if the in-preparation Meta2bMap manuscript is published"
  },
  {
   "id": "U7",

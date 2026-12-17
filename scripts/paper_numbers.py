@@ -381,6 +381,28 @@ def main() -> None:
         m = re.search(pat, (PB / f).read_text().replace("\n", " "))
         N["timeline"]["author_read"][s] = m.group(1) if m else None
 
+    # ── push record (every sentence about the feed derives from the shipped record) ──
+    pr = tl["github_push_record"]
+    events = pr.get("events") or []
+    until = max((e["created_at"] for e in events), default=None)
+    ut = until[:10] + " " + until[11:16] + " UTC" if until else None
+    ft = pr["fetched"]
+    ff = ft[:10] + " " + ft[11:16] + " UTC"
+    ghera = [pr[k].get("earliest_push_containing_it") for k in
+             ("set G items", "set H items", "set G pre-registration", "llmv1 frozen")]
+    ghera_ts = next((x for x in ghera if x and x.startswith("20")), None) if ghera else None
+    if ghera_ts:
+        gt = ghera_ts[:10] + " " + ghera_ts[11:16] + " UTC"
+        N["timeline"]["push"] = {"fetched_local": ff, "until_local": ut, "ghera_ts": gt,
+                                 "ghera_clause": (f"the four G/H-era ones (the set-G and set-H items, their pre-registration and "
+                                                  f"the prompt-v1 freeze) through the carrying push recorded on {gt}"),
+                                 "ghera_legend": f"through the carrying push recorded on {gt}"}
+    else:
+        N["timeline"]["push"] = {"fetched_local": ff, "until_local": ut, "ghera_ts": None,
+                                 "ghera_clause": ("the four G/H-era ones (the set-G and set-H items, their pre-registration and "
+                                                  "the prompt-v1 freeze) corroborated by their presence on the remote branch at fetch time"),
+                                 "ghera_legend": "by presence on the remote branch"}
+
     # ── paper plans ──────────────────────────────────────────────────────
     ent = load(PP / "entities_table.json")
     N["entities"] = {"totals": ent.get("totals"), "rows": len(ent["rows"]),
