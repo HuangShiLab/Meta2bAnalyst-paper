@@ -604,9 +604,9 @@ Each cell: requests planned exactly; requests correctly refused. Every run was r
 
 ## Table S11. Blinding timeline, derived from the commit histories of both repositories, with the status of every cell
 
-Local time (UTC+8). git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8. A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the first commit that holds the prompt file. blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools
+Local time (UTC+8). git histories of both repositories (paper repository HEAD; software repository HEAD for planner content, and the shipped planner's commit for the module registry); local time UTC+8. A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the first commit that holds the prompt file. blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools
 
-| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = shipped |
+| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = registry at d9a2199 |
 |---|---|---|---|---|---|---|---|---|---|
 | Baseline | rule planner | 30454f79 | 2026-12-04 10:22:44 | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
 | Iteration 1 | rule planner | dabd9295 | 2026-12-14 10:02:02 | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD, s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-17T09:37:44Z, lists 17 push events; push events are retained by GitHub only up to 2026-12-16T17:24:46Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-19T14:23:26Z, lists 23 push events; push events are retained by GitHub only up to 2026-12-17T09:39:06Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each repair against the version before it, in requests
 
@@ -3209,7 +3209,7 @@ container that holds its commit's whole application tree.
 From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
 
 | Started | Ended | Minutes | Tokens in (cache read) / out | Tool uses | Kind | Brief (words) |
-|------|------|------|----------|------|-------|------|
+|------|------|------|----------|------|------|------|
 | 12-14 09:09:00 | 09:48:24 | 39.4 | 5,483,044 (5,255,936) / 149,159 | 59 | request-set authoring | 1078 |
 | 12-14 10:01:01 | 10:14:15 | 13.2 | 710,027 (622,016) / 52,137 | 33 | request-set authoring | 1021 |
 | 12-14 10:52:15 | 11:13:09 | 20.9 | 3,803,446 (3,620,288) / 112,773 | 57 | request-set authoring | 1194 |
@@ -3312,6 +3312,19 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-17 17:18:24 | 17:24:00 | 5.6 | 1,060,583 (987,264) / 28,052 | 38 | review | 473 |
 | 12-17 17:18:24 | 17:27:09 | 8.7 | 1,382,771 (1,315,520) / 27,417 | 52 | review | 502 |
 | 12-17 17:18:24 | 17:27:49 | 9.4 | 3,740,004 (3,621,568) / 31,847 | 59 | review | 440 |
+| 12-19 13:22:49 | 13:28:02 | 5.2 | 4,904,261 (4,722,176) / 27,674 | 87 | other | 656 |
+| 12-19 13:22:49 | 13:26:07 | 3.3 | 2,092,001 (1,947,584) / 19,131 | 53 | other | 615 |
+| 12-19 13:22:49 | 13:28:26 | 5.6 | 1,712,409 (1,604,800) / 21,575 | 66 | other | 516 |
+| 12-19 15:23:19 | 16:14:45 | 51.4 | 13,582,718 (13,362,944) / 137,750 | 97 | other | 1493 |
+| 12-19 15:23:19 | 15:44:34 | 21.2 | 2,824,750 (2,680,000) / 91,754 | 29 | other | 1247 |
+| 12-19 15:23:19 | 15:58:05 | 34.8 | 5,798,360 (5,630,848) / 94,582 | 60 | other | 1481 |
+| 12-19 15:23:19 | 16:06:40 | 43.4 | 10,685,921 (10,481,792) / 125,640 | 85 | other | 1512 |
+| 12-19 15:23:19 | 16:06:16 | 42.9 | 6,967,188 (6,782,592) / 110,005 | 58 | other | 1421 |
+| 12-19 15:23:19 | 16:00:03 | 36.7 | 4,383,334 (4,251,456) / 69,394 | 67 | other | 1480 |
+| 12-19 16:34:10 | 17:23:28 | 49.3 | 17,763,356 (17,544,448) / 118,877 | 136 | other | 1241 |
+| 12-19 16:34:10 | 17:39:28 | 65.3 | 39,883,433 (39,351,488) / 143,968 | 207 | other | 1016 |
+| 12-19 16:34:10 | 17:29:28 | 55.3 | 27,940,989 (27,704,512) / 130,696 | 183 | other | 932 |
+| 12-19 16:34:10 | 17:28:13 | 54.1 | 21,389,223 (21,130,304) / 138,945 | 130 | other | 935 |
 
 ## Table S48. Platform comparison (architectural)
 

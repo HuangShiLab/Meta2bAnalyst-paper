@@ -220,7 +220,7 @@ def main() -> int:
 
     # ── blinding timeline ────────────────────────────────────────────────
     body = ["Local time (UTC+8). " + tl["derived"] + ". A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the first commit that holds the prompt file. " + tl["rule"], "",
-            "| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = shipped |", "|---|---|---|---|---|---|---|---|---|---|"]
+            f"| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = registry at {tl.get('registry_reference_commit', 'the shipped commit')} |", "|---|---|---|---|---|---|---|---|---|---|"]
     for v, e in tl["versions"].items():
         if e["kind"] == "rule planner":
             a, b = e["content_first_in_software"], e["hash_first_recorded_in_paper"]

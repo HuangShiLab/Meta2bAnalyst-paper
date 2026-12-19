@@ -116,7 +116,10 @@ def paper_events() -> dict:
 def version_evidence() -> dict:
     """When each version's content is first evidenced, and where."""
     ev = {}
-    shipped_blob = git(SOFTWARE, "rev-parse", "HEAD:backend/app/agent/module_registry.py").strip()
+    # "shipped" means the commit holding the shipped planner (iteration 4), which the manuscript names --
+    # not the software repository's current HEAD.  Pinned so that later development on that repository
+    # (new modules after the evaluation) cannot change what this record says about the evaluated planner.
+    shipped_blob = git(SOFTWARE, "rev-parse", f"{RULE_VERSIONS['it4'][0]}:backend/app/agent/module_registry.py").strip()
     messages = {c[0]: git(ROOT, "show", "-s", "--format=%B", c[0]) for c in log(ROOT)}
     for v, (commit, sha) in RULE_VERSIONS.items():
         blob = git(SOFTWARE, "rev-parse", f"{commit}:backend/app/agent/planner.py").strip()
@@ -242,7 +245,9 @@ def main() -> int:
                           "this_version_first_run_committed": run["time"] if run else None, "check_passes": ok})
     registry_ok = all(x.get("registry_same_as_shipped", True) for x in ev.values())
     any_run = {s: min((events[k] for k in events if k[0] == s and k[1].startswith("run:")), key=lambda e: e["time"]) for s in sets}
-    record = {"derived": "git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8",
+    record = {"derived": "git histories of both repositories (paper repository HEAD; software repository HEAD for planner content, "
+                         "and the shipped planner's commit for the module registry); local time UTC+8",
+              "registry_reference_commit": RULE_VERSIONS["it4"][0],
               "rule": "blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; "
                       "a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools",
               "sets": {s: {kind: events[(s, kind)] for kind in ("authoring brief", "items", "preregistration") if (s, kind) in events} for s in sets},
@@ -260,7 +265,7 @@ def main() -> int:
           "A rule-planner version is *frozen* at the earliest time its exact `planner.py` content is evidenced: the first software commit holding that file content, "
           "or the first paper-repository commit whose message records its hash, whichever is earlier. A language-model prompt version is frozen at the first commit that holds the prompt file.", "",
           "## Planner versions", "",
-          "| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = shipped |",
+          f"| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = registry at {RULE_VERSIONS['it4'][0]} |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for v in versions:
         e = ev[v]
@@ -287,7 +292,9 @@ def main() -> int:
     n = len(cells)
     n_ok = sum(1 for c in cells if c["check_passes"])
     pr = record["github_push_record"]
-    md += ["", f"{n_ok} of {n} cells pass; the module registry is identical in all five rule-planner versions: {'yes' if registry_ok else 'no'}.", "",
+    md += ["", f"{n_ok} of {n} cells pass; the module registry is identical in all five rule-planner versions: {'yes' if registry_ok else 'no'}. "
+           f"The reference registry is the one at commit {RULE_VERSIONS['it4'][0]}, the commit holding the shipped planner that the manuscript names; "
+           "the software repository's later development is not part of this record.", "",
            "## GitHub push record (independent of the committer's clock)", "",
            f"Fetched {pr['fetched']}" + (f"; {len(pr['events'])} push events. For each commit below, the earliest push whose head contains it." if pr["events"] else "."), "",
            "| what | commit | earliest GitHub push containing it (UTC) |", "|---|---|---|"]

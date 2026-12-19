@@ -4,7 +4,7 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 
 ## Planner versions
 
-| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = shipped |
+| version | kind | sha256 (prefix) | frozen at | evidenced by | hash first recorded in the paper repository | content first in the software repository | software commit | hours from freeze to software commit | registry = registry at d9a2199 |
 |---|---|---|---|---|---|---|---|---|---|
 | base | rule planner | 30454f79 | **2026-12-04 10:22:44** | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
 | it1 | rule planner | dabd9295 | **2026-12-14 10:02:02** | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
@@ -88,11 +88,11 @@ Written by `scripts/heldout_timeline.py` from the git logs of the paper reposito
 | H | llmv0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | llmv1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-56 of 56 cells pass; the module registry is identical in all five rule-planner versions: yes.
+56 of 56 cells pass; the module registry is identical in all five rule-planner versions: yes. The reference registry is the one at commit d9a2199, the commit holding the shipped planner that the manuscript names; the software repository's later development is not part of this record.
 
 ## GitHub push record (independent of the committer's clock)
 
-Fetched 2026-12-17T09:37:44Z; 17 push events. For each commit below, the earliest push whose head contains it.
+Fetched 2026-12-19T14:23:26Z; 23 push events. For each commit below, the earliest push whose head contains it.
 
 | what | commit | earliest GitHub push containing it (UTC) |
 |---|---|---|

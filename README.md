@@ -27,7 +27,11 @@ software source is in
 - 66 Agent modules registered (registry: `backend/app/agent/module_registry.py`
   in the software repo; frozen dump: `results/module_registry_dump.json`;
   categories: 23 individual-omics, 20 integration, 10 marker, 7
-  visualization/report, 6 preprocessing).
+  visualization/report, 6 preprocessing). Every number in this repository
+  describes that evaluated registry, frozen in the dump; the software
+  repository has continued to develop since (a multi-omics protocol round in
+  December 2026 raised it to 80 modules) and those later modules are not part
+  of the manuscript's benchmarks.
 - paper2agent: paper PDF/methods text → LLM plan over registered modules →
   user confirmation → real execution on uploaded data → figures, tables, PDF
   report. Unmatched analyses feed a feature-request intake loop.

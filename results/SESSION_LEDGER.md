@@ -7,7 +7,7 @@ Model, derived from the start time (the runtime records no model per session; th
 | model | sessions | tokens |
 |---|---|---|
 | GLM-5.4 | 52 | 87.7 M |
-| GLM-5.3 | 50 | 213.4 M |
+| GLM-5.3 | 63 | 374.6 M |
 
 | started | ended | min | model | tokens (input, of which cache read / output) | tool uses | kind | brief (words) |
 |---|---|---|---|---|---|---|---|
@@ -113,6 +113,19 @@ Model, derived from the start time (the runtime records no model per session; th
 | 12-17 17:18:24 | 17:24:00 | 5.6 | GLM-5.3 | 1,060,583 (987,264) / 28,052 | 38 | review | 473 |
 | 12-17 17:18:24 | 17:27:09 | 8.7 | GLM-5.3 | 1,382,771 (1,315,520) / 27,417 | 52 | review | 502 |
 | 12-17 17:18:24 | 17:27:49 | 9.4 | GLM-5.3 | 3,740,004 (3,621,568) / 31,847 | 59 | review | 440 |
+| 12-19 13:22:49 | 13:28:02 | 5.2 | GLM-5.3 | 4,904,261 (4,722,176) / 27,674 | 87 | other | 656 |
+| 12-19 13:22:49 | 13:26:07 | 3.3 | GLM-5.3 | 2,092,001 (1,947,584) / 19,131 | 53 | other | 615 |
+| 12-19 13:22:49 | 13:28:26 | 5.6 | GLM-5.3 | 1,712,409 (1,604,800) / 21,575 | 66 | other | 516 |
+| 12-19 15:23:19 | 16:14:45 | 51.4 | GLM-5.3 | 13,582,718 (13,362,944) / 137,750 | 97 | other | 1493 |
+| 12-19 15:23:19 | 15:44:34 | 21.2 | GLM-5.3 | 2,824,750 (2,680,000) / 91,754 | 29 | other | 1247 |
+| 12-19 15:23:19 | 15:58:05 | 34.8 | GLM-5.3 | 5,798,360 (5,630,848) / 94,582 | 60 | other | 1481 |
+| 12-19 15:23:19 | 16:06:40 | 43.4 | GLM-5.3 | 10,685,921 (10,481,792) / 125,640 | 85 | other | 1512 |
+| 12-19 15:23:19 | 16:06:16 | 42.9 | GLM-5.3 | 6,967,188 (6,782,592) / 110,005 | 58 | other | 1421 |
+| 12-19 15:23:19 | 16:00:03 | 36.7 | GLM-5.3 | 4,383,334 (4,251,456) / 69,394 | 67 | other | 1480 |
+| 12-19 16:34:10 | 17:23:28 | 49.3 | GLM-5.3 | 17,763,356 (17,544,448) / 118,877 | 136 | other | 1241 |
+| 12-19 16:34:10 | 17:39:28 | 65.3 | GLM-5.3 | 39,883,433 (39,351,488) / 143,968 | 207 | other | 1016 |
+| 12-19 16:34:10 | 17:29:28 | 55.3 | GLM-5.3 | 27,940,989 (27,704,512) / 130,696 | 183 | other | 932 |
+| 12-19 16:34:10 | 17:28:13 | 54.1 | GLM-5.3 | 21,389,223 (21,130,304) / 138,945 | 130 | other | 935 |
 
-102 sessions since 2026-12-13; 301.1 million tokens in total, of which 282.8 million were cache reads and 5734 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
+115 sessions since 2026-12-13; 462.3 million tokens in total, of which 440.0 million were cache reads and 6964 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
 

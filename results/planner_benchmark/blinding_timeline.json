@@ -1,5 +1,6 @@
 {
- "derived": "git histories of both repositories (paper repository HEAD, software repository HEAD); local time UTC+8",
+ "derived": "git histories of both repositories (paper repository HEAD; software repository HEAD for planner content, and the shipped planner's commit for the module registry); local time UTC+8",
+ "registry_reference_commit": "d9a2199",
  "rule": "blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools",
  "sets": {
   "A": {
@@ -1103,8 +1104,32 @@
  },
  "registry_identical_in_all_versions": true,
  "github_push_record": {
-  "fetched": "2026-12-17T09:37:44Z",
+  "fetched": "2026-12-19T14:23:26Z",
   "events": [
+   {
+    "created_at": "2026-12-17T09:39:06Z",
+    "head": "516b0c0"
+   },
+   {
+    "created_at": "2026-12-16T19:29:18Z",
+    "head": "86c8bf2"
+   },
+   {
+    "created_at": "2026-12-16T19:00:38Z",
+    "head": "aa659b1"
+   },
+   {
+    "created_at": "2026-12-16T18:07:10Z",
+    "head": "b533631"
+   },
+   {
+    "created_at": "2026-12-16T16:39:54Z",
+    "head": "e6f8909"
+   },
+   {
+    "created_at": "2026-12-16T16:53:49Z",
+    "head": "8f0e765"
+   },
    {
     "created_at": "2026-12-16T16:29:43Z",
     "head": "a503630"
@@ -1174,7 +1199,7 @@
     "head": "9537b9d"
    }
   ],
-  "note": "push events are retained by GitHub only up to 2026-12-16T17:24:46Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event",
+  "note": "push events are retained by GitHub only up to 2026-12-17T09:39:06Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event",
   "set A items": {
    "commit": "0bb14be",
    "earliest_push_containing_it": "2026-12-13T15:52:35Z"
