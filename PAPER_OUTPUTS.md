@@ -23,6 +23,7 @@ records it in `_meta.software_commit`).
 | 0 round trip | `scripts/workflow_builder_equivalence.py` (software repository) against a stack built from the commit, no model key | `results/v9/workflow_builder_equivalence.json` (copied with `_meta`) |
 | 0 round trip on x86 | the workflow's `round-trip-x86` job (GitHub Actions) runs the same script; `scripts/round_trip_x86.py --x86 <downloaded artifact> --run <id> --job <id>` compares it with the arm64 record | `results/v9/workflow_builder_equivalence_x86.json` |
 | 0 registry at named commits | `scripts/registry_count_at.py` (in the backend image; imports the registry file of each named commit) | `results/v9/registry_counts.json` |
+| 0 mappings derived again | `scripts/matrix_mapping_summaries.py` (the metadata summaries, no mapping in them), one blind session (brief in `results/v9/matrix_mapping_second/BRIEF.md`), then `scripts/matrix_mapping_second.py` (agreement role by role; the whole matrix re-run under the second derivation, 720 cells) | `results/v9/matrix_mapping_second/agreement.json` |
 | 0 refusal texts read again | `scripts/matrix_refusal_reading.py` (two isolated sessions read every refusal text under one written rule; the script scores their readings and screens the texts for fault signatures) | `results/v9/matrix_refusal_reading.json` (readings in `results/v9/matrix_refusal_reading/`) |
 | 0 engine statement | `scripts/engine_statement_check.py` (in the backend image with the commit mounted read-only: every module run once more through the matrix driver; its result searched for an engine statement) | `results/v9/engine_statement.json` |
 | 0 determinism, before and after | `scripts/v9_determinism_before_after.py --software <software repo> --before 37bf4ad --after <sha>` | `results/v9/determinism_before_after.json` |
@@ -80,7 +81,7 @@ identical in all five.
 | File | Written by |
 |---|---|
 | `{plan}@{dataset}.json`, `ibd_own_data_independent.json` | `scripts/paper_plan_provenance.py` (also in the software repo; run on 2026-12-29 against a stack built from the release commit), `scripts/ibd_corrected_permanova.py` (software repo), `scripts/ibd_own_data_comparison.py`; `scripts/replay_provenance.py` writes `REPLAY_PROVENANCE.json` (the container's code against the commit) |
-| `own_data_comparison.json` | the papers' words, the independent computations and the readings as first written; the platform's outputs are copied from the replay records by `scripts/ibd_own_data_platform.py` |
+| `own_data_comparison.json` | the papers' words, the independent computations and the readings (S1's reading and verdict revised after the sixth review, with a note in the file); the platform's outputs are copied from the replay records by `scripts/ibd_own_data_platform.py` |
 | `entities_table.{json,md}` | `scripts/paper_plan_entities.py` |
 | `coverage/{paper}.jsonl`, `coverage_summary.json`, `COVERAGE_TABLE.md` | four isolated audits under `COVERAGE_AUDIT_RULE.md`; `scripts/paper_plan_coverage_summary.py` |
 | `coverage_second/{paper}.jsonl`, `BRIEF_*.md`, `agreement.json` | four isolated sessions blind to the first audit, under the same rule and inputs (Lloyd-Price 2019 and Shibl 2025 on 2026-12-28; Huang 2021 and Zhou 2019 on 2026-12-29); `scripts/coverage_second_audit.py` matches the lists by quote and compares verdicts |
@@ -90,7 +91,7 @@ identical in all five.
 ## Other frozen evidence (`results/`)
 
 - `module_registry_dump.json` — the 66-module registry of the planner-evaluation commits (categories 6/23/10/20/7); the v9 text reads the registry of the shipped commit from `v9/module_registry_dump.json` (80 modules).
-- `v9/` — the platform as shipped: `module_registry_dump.json`, `demos.json`, `playbooks.json`, `access_control.json`, `workflow_builder_equivalence.json`, `workflow_builder_equivalence_x86.json`, `determinism_before_after.json`, `sample_data_matrix.json`, `registry_counts.json`, `matrix_refusal_reading.json`, `engine_statement.json` (each with `_meta` naming the commit or the rule).
+- `v9/` — the platform as shipped: `module_registry_dump.json`, `demos.json`, `playbooks.json`, `access_control.json`, `workflow_builder_equivalence.json`, `workflow_builder_equivalence_x86.json`, `determinism_before_after.json`, `sample_data_matrix.json`, `registry_counts.json`, `matrix_refusal_reading.json`, `engine_statement.json` (each with `_meta` naming the commit or the rule), and the directory `matrix_mapping_second/` (`BRIEF.md`, `metadata_summaries.json`, `mappings_blind.json`, `agreement.json`, `sensitivity/results.jsonl` (the re-run under the second derivation), `sensitivity/replicate/results.jsonl` (the run-to-run control with the driver's own mappings in place)).
 - `table1_modules.md` — Supplementary Table S1 (`scripts/export_table1.py`).
 - `planner_benchmark/items.json`, `rule_final.json`, `production_final.json`, `llm_only_glm47.json`, `heldout_DEV_llmv0_rule.json`, `aggregate.json`, `cost.json` — the 50-request development benchmark in four configurations.
 - `null_calibration.json` — null simulations against the real service functions (`scripts/null_calibration.py`, in the backend container).

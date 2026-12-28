@@ -20275,7 +20275,8 @@
   "github_run": "52370171545",
   "job": "161984002996",
   "runner": "GitHub Actions ubuntu-22.04 (x86_64)",
-  "arm64_record": "results/v9/workflow_builder_equivalence.json (the development host, arm64)"
+  "arm64_record": "results/v9/workflow_builder_equivalence.json (the development host, arm64)",
+  "across_hosts_rule": "every step that completed on both hosts is compared, the population of the same-host comparison; a step whose summary statistics are empty on both hosts counts as compared and identical; statistics compared exactly (NaN equal to itself) and by largest relative difference"
  },
  "across_hosts": {
   "summary_identical": true,
@@ -20536,8 +20537,8 @@
     ]
    }
   ],
-  "steps_with_statistics_compared": 87,
-  "statistics_identical_bit_for_bit": 68,
+  "steps_with_statistics_compared": 92,
+  "statistics_identical_bit_for_bit": 73,
   "statistics_max_relative_difference": null,
   "statistics_differing": [
    {

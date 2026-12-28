@@ -1,0 +1,130 @@
+{
+ "microbiome": {
+  "group_column": "Group",
+  "reference_group": "Low_bleeder",
+  "case_group": "High_bleeder",
+  "subject_column": "Host_ID",
+  "time_column": "Timepoint",
+  "site_column": "Plaque",
+  "outcome_column": "Halimeter",
+  "covariates": [
+   "Age",
+   "Gender",
+   "Smoking"
+  ],
+  "note": "Timepoint (with messy labels) competes with Visit and Day, Plaque may be a sub-site rather than a true body-site column, and Halimeter could be replaced by Mazza, Plaque_weight, sps or the Delta_R* columns as the numeric outcome."
+ },
+ "metabolome": {
+  "group_column": "Group",
+  "reference_group": "Low_bleeder",
+  "case_group": "High_bleeder",
+  "subject_column": "Host_ID",
+  "time_column": "Timepoint",
+  "site_column": null,
+  "outcome_column": "Halimeter",
+  "covariates": [
+   "Age",
+   "Gender",
+   "Smoking"
+  ],
+  "note": "Timepoint competes with the cleaner Visit column and Halimeter could be replaced by Mazza or the Delta_R* columns as the numeric outcome."
+ },
+ "multi-omics": {
+  "group_column": "Group",
+  "reference_group": "Low_bleeder",
+  "case_group": "High_bleeder",
+  "subject_column": "Host_ID",
+  "time_column": "Timepoint",
+  "site_column": "Plaque",
+  "outcome_column": "Halimeter",
+  "covariates": [
+   "Age",
+   "Gender",
+   "Smoking"
+  ],
+  "note": "Matched_metadata_261.tsv was chosen over Matched_metabolites_metadata_261.txt because it has more columns (20 vs 16), and Timepoint competes with Visit/Day while Plaque may be a sub-site rather than a body site."
+ },
+ "multi-site-multi-omics": {
+  "group_column": "Group",
+  "reference_group": "U_N",
+  "case_group": "U_P",
+  "subject_column": null,
+  "time_column": null,
+  "site_column": "Position",
+  "outcome_column": null,
+  "covariates": [
+   "Gender",
+   "Age"
+  ],
+  "note": "Both metadata tables tie at 5 columns so I used Urine_metadata.txt (saliva levels are S_-prefixed), Position is constant within each single-site table, Group mixes site and condition in one label, and subjects are only recoverable from the sample-ID prefix."
+ },
+ "hmp2-ibd-multi-omics": {
+  "group_column": "diagnosis",
+  "reference_group": "nonIBD",
+  "case_group": "CD",
+  "subject_column": null,
+  "time_column": "week_num",
+  "site_column": null,
+  "outcome_column": null,
+  "covariates": [
+   "age",
+   "sex",
+   "race",
+   "antibiotics"
+  ],
+  "note": "UC is a second disease level besides the chosen CD case level, the 'site' column is recruiting centre rather than body site so site_column is null, and repeated week_num values exist without any participant identifier column."
+ },
+ "crc-shotgun": {
+  "group_column": "Group",
+  "reference_group": "control",
+  "case_group": "CRC",
+  "subject_column": null,
+  "time_column": null,
+  "site_column": null,
+  "outcome_column": null,
+  "covariates": [],
+  "note": "Only sample_id and Group are available, so every optional column is null and there are no covariates."
+ },
+ "metacardis-cardiometabolic": {
+  "group_column": "status",
+  "reference_group": "HC",
+  "case_group": "IHD",
+  "subject_column": null,
+  "time_column": null,
+  "site_column": null,
+  "outcome_column": "hba1c",
+  "covariates": [
+   "age",
+   "sex",
+   "bmi",
+   "diabetes"
+  ],
+  "note": "IHD was chosen as the case level although MMC and UMCC are additional patient groups, and hba1c could be replaced by crp, triglycerides, adiponectin or blood pressure as the numeric outcome."
+ },
+ "2brad-m-example": {
+  "group_column": "group",
+  "reference_group": "Control",
+  "case_group": "Treatment",
+  "subject_column": null,
+  "time_column": null,
+  "site_column": null,
+  "outcome_column": null,
+  "covariates": [
+   "age",
+   "sex",
+   "bmi"
+  ],
+  "note": "A simple two-arm design with no ambiguity except that no numeric outcome column exists in the summary."
+ },
+ "humann3-page-example": {
+  "group_column": "Plaque",
+  "reference_group": "Low",
+  "case_group": "High",
+  "subject_column": "Subject",
+  "time_column": "Visit",
+  "site_column": null,
+  "outcome_column": null,
+  "covariates": [],
+  "note": "Plaque High/Low was chosen as the grouping although Bleeding (Yes/No) is an equally plausible binary grouping, and Bleeding is categorical so no numeric outcome column exists."
+ }
+}

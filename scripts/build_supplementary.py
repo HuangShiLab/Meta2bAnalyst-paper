@@ -522,45 +522,6 @@ def main() -> int:
                   "The agreement of the two coverage audits on a grid of matching constants.")
     rows = []
     for p in cov["papers"]:
-        for it in p["items"]:
-            c = cls.get((p["paper"], it["n"]), {})
-            rows.append([p["paper"], it["n"], it.get("level") or c.get("level", ""), it.get("data") or c.get("data", ""), it["verdict"], it["plan"] or "", it["analysis"][:150], (it.get("note") or "")[:160]])
-    extra = []
-    if (PP / "coverage" / "unaudited_steps_audit.jsonl").exists():
-        for line in (PP / "coverage" / "unaudited_steps_audit.jsonl").read_text().splitlines():
-            if line.strip():
-                x = json.loads(line)
-                extra.append(x)
-    if extra:
-        rows += [[x["paper"], "", "", "", x["verdict"], x["step"], x.get("analysis", "")[:150], (x.get("note") or "")[:160]] for x in extra]
-    B.add("coverage", "Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis",
-          ["Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.", ""] +
-          pipe(["Paper", "n", "Level", "Data", "Verdict", "Plan step", "Analysis", "Note"], rows),
-          "Coverage audit: every analysis in the four Methods sections against its plan, with its level and data type.")
-    agr = load(PP / "coverage_second" / "agreement.json") if (PP / "coverage_second" / "agreement.json").exists() else None
-    if agr:
-        PAPER_NAME = {"lloydprice2019_ibd": "Lloyd-Price 2019", "shibl2025_oral_obesity": "Shibl 2025"}
-        summary = [["both papers", agr["total"]["first"], agr["total"]["second"], agr["total"]["matched"], agr["total"]["v4"], agr["total"]["v3"], agr["total"]["wp"],
-                    agr["total"]["first_wp"], agr["total"]["second_wp"], agr["total"]["both_wp"]]]
-        for k, r in agr["papers"].items():
-            summary.insert(0, [PAPER_NAME.get(k, k), r["first_n"], r["second_n"], r["matched"], r["verdict4_agree"], r["verdict3_agree"], r["with_parameters_agree"],
-                               r["first_with_parameters_among_matched"], r["second_with_parameters_among_matched"], r["both_with_parameters"]])
-        disc = [[PAPER_NAME.get(k, k), x["first_n"], x["second_n"], x["first_verdict"], x["second_verdict"], x["first_analysis"][:80], x["second_analysis"][:80], f"{x['quote_similarity']:.2f}"]
-                for k, r in agr["papers"].items() for x in r["discordant"]]
-        only = [[PAPER_NAME.get(k, k), "first audit only", x["n"], x["verdict"], x["analysis"][:100]] for k, r in agr["papers"].items() for x in r["only_first"]] + \
-               [[PAPER_NAME.get(k, k), "second audit only", x["n"], x["verdict"], x["analysis"][:100]] for k, r in agr["papers"].items() for x in r["only_second"]]
-        B.add("coverage_second", "Second, blind coverage audit of two papers against the first: analyses matched one to one by quote, and verdict agreement",
-              ["Two isolated sessions, one per paper, blind to the first audit, listed the analyses of the same Methods sections again on 2026-12-28 under the same rule and inputs "
-               "(`coverage_second/BRIEF_*.md`). Matches: " + agr["_meta"]["matching"] + ". Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.", ""] +
-              pipe(["Paper", "Analyses, first audit", "Analyses, second audit", "Matched one to one", "Same verdict (of matched)", "Same group (same / different or partial / not planned)",
-                    "Same call on the paper's parameters", "With the paper's parameters, first (of matched)", "With the paper's parameters, second (of matched)", "Both"], summary) +
-              ["Matched analyses whose group differs", ""] +
-              pipe(["Paper", "n, first", "n, second", "First verdict", "Second verdict", "Analysis, first audit", "Analysis, second audit", "Quote similarity"], disc) +
-              ["Analyses listed by one audit only", ""] +
-              pipe(["Paper", "Listed by", "n", "Verdict", "Analysis"], only),
-              "Second, blind coverage audit of two papers against the first.")
-    rows = []
-    for p in cov["papers"]:
         its = [x for x in p["items"] if cls.get((p["paper"], x["n"]))] or p["items"]
         for level in ("before a table", "on a table", ""):
             sel = [x for x in its if (cls.get((p["paper"], x["n"]), {}).get("level", "") == level)]
@@ -689,6 +650,40 @@ def main() -> int:
                   ["Read from the per-cell records of the distributed matrix (`params` of every record in `docs/validation/sample_data_modules/matrix.json` of the software repository): for each dataset, the distinct values its cells hold for the columns a user of that dataset would name. One parameterization per cell was run; a module's own parameters vary by module and stay in the per-cell record.", ""] +
                   pipe(["Dataset", *[label for _, label in KEYS]], [[d, *[cell(d, k) for k, _ in KEYS]] for d in mx9["datasets"]]),
                   "Dataset-level parameters of the acceptance matrix.")
+    # the same parameters derived a second time, blind to the first derivation, and the matrix re-run under them (round-6 review, R2-M3)
+    ms = N.get("v9", {}).get("mapping_second")
+    if ms:
+        agr = load(R / "v9" / "matrix_mapping_second" / "agreement.json")
+        sens = agr.get("sensitivity") or {}
+        _rep = sens.get("replicate") or {}
+        _same_txt = (f"all {_rep['cells']}" if not _rep.get("status_changes") else f"{_rep['cells'] - _rep['status_changes']} of {_rep['cells']}") if _rep else ""
+        _shown = lambda st: "refused" if st == "error" else st  # noqa: E731
+        B.add("matrix_mapping_second", "The acceptance matrix's parameters derived a second time, blind to the first derivation, and the whole matrix re-run under the second derivation",
+              ["The eight roles of each dataset (group, reference level, case level, subject, time, site, outcome and covariates) were named again by one isolated language-model session given only the metadata summaries of the nine datasets "
+               "and the role definitions (`matrix_mapping_second/BRIEF.md`, `metadata_summaries.json`; its answers in `mappings_blind.json`). The driver's mappings are `FAMILY` of `scripts/sample_data_module_matrix.py`. "
+               f"{ms['agree']} of the {ms['total']} roles agree. Both derivations are model sessions'; agreement shows that the metadata make a role plain, not that a person would choose alike. "
+               + (f"The whole matrix was then run once more, in the backend image of the release commit and with the same driver, under the second derivation for all nine datasets "
+                  f"(the eight roles of the driver's per-dataset mapping replaced for every dataset; the driver's module-specific parameters are not roles and were left as written): "
+                  f"{sens.get('cells')} cells, {sens.get('params_differing_from_first')} with other parameters than under the first derivation and {sens.get('status_changes')} with another status; the rows that changed status are listed. "
+                  f"Under the first derivation the same {sens.get('cells')} cells had {json.dumps(sens.get('status_counts_first_same_cells'))}; under the second, {json.dumps(sens.get('status_counts_second'))} "
+                  f"(the driver's class name for a refused cell is `error`). "
+                  + (f"A re-run of the whole matrix in which the driver's own mappings were left in place gave the same status in {_same_txt} cells "
+                     f"({json.dumps(_rep['status_counts'])}), the run-to-run control (`matrix_mapping_second/sensitivity/replicate/`). " if _rep else "")
+                  + f"In the {'dataset' if len(sens.get('datasets_with_identical_mappings', [])) == 1 else 'datasets'} whose two derivations agree on every role ({', '.join(sens.get('datasets_with_identical_mappings', []))}), "
+                  f"{sens.get('identical_mapping_changes')} of {sens.get('identical_mapping_cells')} cells changed status (`matrix_mapping_second/sensitivity/`)." if sens else "")
+               + " Computed by `scripts/matrix_mapping_second.py` (`results/v9/matrix_mapping_second/agreement.json`).", ""] +
+              pipe(["Dataset", "Roles agreeing", "Role", "First derivation", "Second derivation"],
+                   [[d, f"{v['agree']} of {ms['roles_per_dataset']}", r, json.dumps(x["driver"], ensure_ascii=False), json.dumps(x["blind"], ensure_ascii=False)]
+                    for d, v in agr["per_dataset"].items() for r, x in v["differences"].items()] +
+                   [[d, f"{v['agree']} of {ms['roles_per_dataset']}", "—", "—", "—"] for d, v in agr["per_dataset"].items() if not v["differences"]]) +
+              (["Cells whose status changed under the second derivation", ""] +
+               pipe(["Dataset", "Module", "Status, first derivation", "Status, second derivation"],
+                    [[c["dataset"], f"`{c['module']}`", _shown(c["first"]), _shown(c["second"])] for c in sens.get("changes", [])]) if sens else []) +
+              (["Cells under the second derivation, by dataset and status", ""] +
+               pipe(["Dataset", "complete", "error"],
+                    [[d, sum(1 for c in sens_rows if c["dataset"] == d and c["status"] == "complete"), sum(1 for c in sens_rows if c["dataset"] == d and c["status"] != "complete")]
+                     for d in sorted({c["dataset"] for c in sens_rows})]) if (sens_rows := [json.loads(l) for l in (R / "v9" / "matrix_mapping_second" / "sensitivity" / "results.jsonl").read_text().splitlines() if l.strip()] if (R / "v9" / "matrix_mapping_second" / "sensitivity" / "results.jsonl").exists() else []) else []),
+              "The acceptance matrix's parameters derived a second time, blind to the first derivation.")
     # whether a planted-structure test existed for the module when the defect was present, and whether it would have caught the
     # defect (round-5 review, R2-M8): the planted tests were read at the release commit and their additions dated from the history
     defects_rows = [["`cross_site_permanova`", "complete on every two-layer dataset", "every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2", "6affa33", "`test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2`"],

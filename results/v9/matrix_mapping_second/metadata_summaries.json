@@ -1,0 +1,1739 @@
+{
+ "microbiome": {
+  "layers": [
+   {
+    "name": "Matched_microbes_abd_261.tsv",
+    "type": "microbiome",
+    "shape": [
+     45,
+     262
+    ]
+   },
+   {
+    "name": "Matched_metadata_261.tsv",
+    "type": "metadata",
+    "shape": [
+     261,
+     20
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "Matched_metadata_261.tsv": {
+    "n_rows": 261,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 261,
+      "examples": [
+       "H3003_0",
+       "H3003_1",
+       "H3003_14",
+       "H3003_21b",
+       "H3003_28",
+       "H3003_3",
+       "H3003_7",
+       "H3007_0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Host_ID": {
+      "n_distinct": 38,
+      "examples": [
+       "H3003",
+       "H3007",
+       "H3008",
+       "H3012",
+       "H3015",
+       "H3016",
+       "H3034",
+       "H3046"
+      ],
+      "numeric_share": 0.0
+     },
+     "PNO_identity": {
+      "n_distinct": 38,
+      "examples": [
+       "3003",
+       "3007",
+       "3008",
+       "3012",
+       "3015",
+       "3016",
+       "3034",
+       "3046"
+      ],
+      "numeric_share": 1.0
+     },
+     "Plaque": {
+      "n_distinct": 2,
+      "examples": [
+       "PlaqueA",
+       "PlaqueB"
+      ],
+      "numeric_share": 0.0
+     },
+     "Timepoint": {
+      "n_distinct": 7,
+      "examples": [
+       "DAY0",
+       "DAY01",
+       "DAY14",
+       "DAY_21",
+       "DAY28",
+       "DAY03",
+       "DAY07"
+      ],
+      "numeric_share": 0.0
+     },
+     "Day": {
+      "n_distinct": 7,
+      "examples": [
+       "0",
+       "1",
+       "14",
+       "-21",
+       "28",
+       "3",
+       "7"
+      ],
+      "numeric_share": 1.0
+     },
+     "Visit": {
+      "n_distinct": 7,
+      "examples": [
+       "T4",
+       "T5",
+       "T8",
+       "T1",
+       "T9",
+       "T6",
+       "T7"
+      ],
+      "numeric_share": 0.0
+     },
+     "Plaque_weight": {
+      "n_distinct": 169,
+      "examples": [
+       "0.0035",
+       "0.0081",
+       "0.0072",
+       "0.011",
+       "0.0085",
+       "0.0048",
+       "0.0092",
+       "0.005"
+      ],
+      "numeric_share": 0.99
+     },
+     "Bleeding": {
+      "n_distinct": 24,
+      "examples": [
+       "1",
+       "0",
+       "2",
+       "15",
+       "6",
+       "17",
+       "5",
+       "4"
+      ],
+      "numeric_share": 1.0
+     },
+     "Mazza": {
+      "n_distinct": 58,
+      "examples": [
+       "1.0179",
+       "1",
+       "1.0357",
+       "1.3571",
+       "1.0536",
+       "1.125",
+       "1.3929",
+       "1.1071"
+      ],
+      "numeric_share": 1.0
+     },
+     "Halimeter": {
+      "n_distinct": 175,
+      "examples": [
+       "171",
+       "141",
+       "110",
+       "94",
+       "120",
+       "87",
+       "243",
+       "98"
+      ],
+      "numeric_share": 1.0
+     },
+     "Group_short": {
+      "n_distinct": 2,
+      "examples": [
+       "H",
+       "L"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 2,
+      "examples": [
+       "High_bleeder",
+       "Low_bleeder"
+      ],
+      "numeric_share": 0.0
+     },
+     "Age": {
+      "n_distinct": 17,
+      "examples": [
+       "38",
+       "37",
+       "29",
+       "30",
+       "33",
+       "52",
+       "31",
+       "34"
+      ],
+      "numeric_share": 1.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "Smoking": {
+      "n_distinct": 2,
+      "examples": [
+       "N",
+       "Y"
+      ],
+      "numeric_share": 0.0
+     },
+     "Delta_R30": {
+      "n_distinct": 190,
+      "examples": [
+       "35",
+       "128",
+       "20",
+       "105",
+       "30",
+       "39",
+       "31",
+       "108"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R70": {
+      "n_distinct": 123,
+      "examples": [
+       "1",
+       "13",
+       "2",
+       "25",
+       "5",
+       "4",
+       "12",
+       "11"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R120": {
+      "n_distinct": 89,
+      "examples": [
+       "0",
+       "8",
+       "1",
+       "325",
+       "39",
+       "687",
+       "4",
+       "83"
+      ],
+      "numeric_share": 1.0
+     },
+     "sps": {
+      "n_distinct": 6,
+      "examples": [
+       "0",
+       "1",
+       "5",
+       "2",
+       "4",
+       "3"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "metabolome": {
+  "layers": [
+   {
+    "name": "Matched_metabolites_abd_261.txt",
+    "type": "metabolome",
+    "shape": [
+     1125,
+     262
+    ]
+   },
+   {
+    "name": "Matched_metabolites_metadata_261.txt",
+    "type": "metadata",
+    "shape": [
+     261,
+     16
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "Matched_metabolites_metadata_261.txt": {
+    "n_rows": 261,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 261,
+      "examples": [
+       "H3003_0",
+       "H3003_1",
+       "H3003_14",
+       "H3003_21b",
+       "H3003_28",
+       "H3003_3",
+       "H3003_7",
+       "H3007_0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 2,
+      "examples": [
+       "High_bleeder",
+       "Low_bleeder"
+      ],
+      "numeric_share": 0.0
+     },
+     "Visit": {
+      "n_distinct": 7,
+      "examples": [
+       "T4",
+       "T5",
+       "T8",
+       "T1",
+       "T9",
+       "T6",
+       "T7"
+      ],
+      "numeric_share": 0.0
+     },
+     "Host_ID": {
+      "n_distinct": 38,
+      "examples": [
+       "H3003",
+       "H3007",
+       "H3008",
+       "H3012",
+       "H3015",
+       "H3016",
+       "H3034",
+       "H3046"
+      ],
+      "numeric_share": 0.0
+     },
+     "Timepoint": {
+      "n_distinct": 7,
+      "examples": [
+       "DAY0",
+       "DAY01",
+       "DAY14",
+       "DAY-21",
+       "DAY28",
+       "DAY03",
+       "DAY07"
+      ],
+      "numeric_share": 0.0
+     },
+     "Bleeding": {
+      "n_distinct": 24,
+      "examples": [
+       "1",
+       "0",
+       "2",
+       "15",
+       "6",
+       "17",
+       "5",
+       "4"
+      ],
+      "numeric_share": 1.0
+     },
+     "Mazza": {
+      "n_distinct": 58,
+      "examples": [
+       "1.0179",
+       "1",
+       "1.0357",
+       "1.3571",
+       "1.0536",
+       "1.125",
+       "1.3929",
+       "1.1071"
+      ],
+      "numeric_share": 1.0
+     },
+     "Halimeter": {
+      "n_distinct": 175,
+      "examples": [
+       "171",
+       "141",
+       "110",
+       "94",
+       "120",
+       "87",
+       "243",
+       "98"
+      ],
+      "numeric_share": 1.0
+     },
+     "Age": {
+      "n_distinct": 17,
+      "examples": [
+       "38",
+       "37",
+       "29",
+       "30",
+       "33",
+       "52",
+       "31",
+       "34"
+      ],
+      "numeric_share": 1.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "Smoking": {
+      "n_distinct": 2,
+      "examples": [
+       "N",
+       "Y"
+      ],
+      "numeric_share": 0.0
+     },
+     "Remark": {
+      "n_distinct": 261,
+      "examples": [
+       "CSD2017073_3003_DAY0",
+       "CSD2017073_3003_DAY01",
+       "CSD2017073_3003_DAY14",
+       "CSD2017073_3003_DAY_21",
+       "CSD2017073_3003_DAY28",
+       "CSD2017073_3003_DAY03",
+       "CSD2017073_3003_DAY07",
+       "CSD2017073_3007_DAY0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Delta_R30": {
+      "n_distinct": 190,
+      "examples": [
+       "35",
+       "128",
+       "20",
+       "105",
+       "30",
+       "39",
+       "31",
+       "108"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R70": {
+      "n_distinct": 123,
+      "examples": [
+       "1",
+       "13",
+       "2",
+       "25",
+       "5",
+       "4",
+       "12",
+       "11"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R120": {
+      "n_distinct": 89,
+      "examples": [
+       "0",
+       "8",
+       "1",
+       "325",
+       "39",
+       "687",
+       "4",
+       "83"
+      ],
+      "numeric_share": 1.0
+     },
+     "sps": {
+      "n_distinct": 6,
+      "examples": [
+       "0",
+       "1",
+       "5",
+       "2",
+       "4",
+       "3"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "multi-omics": {
+  "layers": [
+   {
+    "name": "Matched_microbes_abd_261.tsv",
+    "type": "microbiome",
+    "shape": [
+     45,
+     262
+    ]
+   },
+   {
+    "name": "Matched_metabolites_abd_261.txt",
+    "type": "metabolome",
+    "shape": [
+     1125,
+     262
+    ]
+   },
+   {
+    "name": "Matched_metabolites_metadata_261.txt",
+    "type": "metadata",
+    "shape": [
+     261,
+     16
+    ]
+   },
+   {
+    "name": "Matched_metadata_261.tsv",
+    "type": "metadata",
+    "shape": [
+     261,
+     20
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "Matched_metabolites_metadata_261.txt": {
+    "n_rows": 261,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 261,
+      "examples": [
+       "H3003_0",
+       "H3003_1",
+       "H3003_14",
+       "H3003_21b",
+       "H3003_28",
+       "H3003_3",
+       "H3003_7",
+       "H3007_0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 2,
+      "examples": [
+       "High_bleeder",
+       "Low_bleeder"
+      ],
+      "numeric_share": 0.0
+     },
+     "Visit": {
+      "n_distinct": 7,
+      "examples": [
+       "T4",
+       "T5",
+       "T8",
+       "T1",
+       "T9",
+       "T6",
+       "T7"
+      ],
+      "numeric_share": 0.0
+     },
+     "Host_ID": {
+      "n_distinct": 38,
+      "examples": [
+       "H3003",
+       "H3007",
+       "H3008",
+       "H3012",
+       "H3015",
+       "H3016",
+       "H3034",
+       "H3046"
+      ],
+      "numeric_share": 0.0
+     },
+     "Timepoint": {
+      "n_distinct": 7,
+      "examples": [
+       "DAY0",
+       "DAY01",
+       "DAY14",
+       "DAY-21",
+       "DAY28",
+       "DAY03",
+       "DAY07"
+      ],
+      "numeric_share": 0.0
+     },
+     "Bleeding": {
+      "n_distinct": 24,
+      "examples": [
+       "1",
+       "0",
+       "2",
+       "15",
+       "6",
+       "17",
+       "5",
+       "4"
+      ],
+      "numeric_share": 1.0
+     },
+     "Mazza": {
+      "n_distinct": 58,
+      "examples": [
+       "1.0179",
+       "1",
+       "1.0357",
+       "1.3571",
+       "1.0536",
+       "1.125",
+       "1.3929",
+       "1.1071"
+      ],
+      "numeric_share": 1.0
+     },
+     "Halimeter": {
+      "n_distinct": 175,
+      "examples": [
+       "171",
+       "141",
+       "110",
+       "94",
+       "120",
+       "87",
+       "243",
+       "98"
+      ],
+      "numeric_share": 1.0
+     },
+     "Age": {
+      "n_distinct": 17,
+      "examples": [
+       "38",
+       "37",
+       "29",
+       "30",
+       "33",
+       "52",
+       "31",
+       "34"
+      ],
+      "numeric_share": 1.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "Smoking": {
+      "n_distinct": 2,
+      "examples": [
+       "N",
+       "Y"
+      ],
+      "numeric_share": 0.0
+     },
+     "Remark": {
+      "n_distinct": 261,
+      "examples": [
+       "CSD2017073_3003_DAY0",
+       "CSD2017073_3003_DAY01",
+       "CSD2017073_3003_DAY14",
+       "CSD2017073_3003_DAY_21",
+       "CSD2017073_3003_DAY28",
+       "CSD2017073_3003_DAY03",
+       "CSD2017073_3003_DAY07",
+       "CSD2017073_3007_DAY0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Delta_R30": {
+      "n_distinct": 190,
+      "examples": [
+       "35",
+       "128",
+       "20",
+       "105",
+       "30",
+       "39",
+       "31",
+       "108"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R70": {
+      "n_distinct": 123,
+      "examples": [
+       "1",
+       "13",
+       "2",
+       "25",
+       "5",
+       "4",
+       "12",
+       "11"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R120": {
+      "n_distinct": 89,
+      "examples": [
+       "0",
+       "8",
+       "1",
+       "325",
+       "39",
+       "687",
+       "4",
+       "83"
+      ],
+      "numeric_share": 1.0
+     },
+     "sps": {
+      "n_distinct": 6,
+      "examples": [
+       "0",
+       "1",
+       "5",
+       "2",
+       "4",
+       "3"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   },
+   "Matched_metadata_261.tsv": {
+    "n_rows": 261,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 261,
+      "examples": [
+       "H3003_0",
+       "H3003_1",
+       "H3003_14",
+       "H3003_21b",
+       "H3003_28",
+       "H3003_3",
+       "H3003_7",
+       "H3007_0"
+      ],
+      "numeric_share": 0.0
+     },
+     "Host_ID": {
+      "n_distinct": 38,
+      "examples": [
+       "H3003",
+       "H3007",
+       "H3008",
+       "H3012",
+       "H3015",
+       "H3016",
+       "H3034",
+       "H3046"
+      ],
+      "numeric_share": 0.0
+     },
+     "PNO_identity": {
+      "n_distinct": 38,
+      "examples": [
+       "3003",
+       "3007",
+       "3008",
+       "3012",
+       "3015",
+       "3016",
+       "3034",
+       "3046"
+      ],
+      "numeric_share": 1.0
+     },
+     "Plaque": {
+      "n_distinct": 2,
+      "examples": [
+       "PlaqueA",
+       "PlaqueB"
+      ],
+      "numeric_share": 0.0
+     },
+     "Timepoint": {
+      "n_distinct": 7,
+      "examples": [
+       "DAY0",
+       "DAY01",
+       "DAY14",
+       "DAY_21",
+       "DAY28",
+       "DAY03",
+       "DAY07"
+      ],
+      "numeric_share": 0.0
+     },
+     "Day": {
+      "n_distinct": 7,
+      "examples": [
+       "0",
+       "1",
+       "14",
+       "-21",
+       "28",
+       "3",
+       "7"
+      ],
+      "numeric_share": 1.0
+     },
+     "Visit": {
+      "n_distinct": 7,
+      "examples": [
+       "T4",
+       "T5",
+       "T8",
+       "T1",
+       "T9",
+       "T6",
+       "T7"
+      ],
+      "numeric_share": 0.0
+     },
+     "Plaque_weight": {
+      "n_distinct": 169,
+      "examples": [
+       "0.0035",
+       "0.0081",
+       "0.0072",
+       "0.011",
+       "0.0085",
+       "0.0048",
+       "0.0092",
+       "0.005"
+      ],
+      "numeric_share": 0.99
+     },
+     "Bleeding": {
+      "n_distinct": 24,
+      "examples": [
+       "1",
+       "0",
+       "2",
+       "15",
+       "6",
+       "17",
+       "5",
+       "4"
+      ],
+      "numeric_share": 1.0
+     },
+     "Mazza": {
+      "n_distinct": 58,
+      "examples": [
+       "1.0179",
+       "1",
+       "1.0357",
+       "1.3571",
+       "1.0536",
+       "1.125",
+       "1.3929",
+       "1.1071"
+      ],
+      "numeric_share": 1.0
+     },
+     "Halimeter": {
+      "n_distinct": 175,
+      "examples": [
+       "171",
+       "141",
+       "110",
+       "94",
+       "120",
+       "87",
+       "243",
+       "98"
+      ],
+      "numeric_share": 1.0
+     },
+     "Group_short": {
+      "n_distinct": 2,
+      "examples": [
+       "H",
+       "L"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 2,
+      "examples": [
+       "High_bleeder",
+       "Low_bleeder"
+      ],
+      "numeric_share": 0.0
+     },
+     "Age": {
+      "n_distinct": 17,
+      "examples": [
+       "38",
+       "37",
+       "29",
+       "30",
+       "33",
+       "52",
+       "31",
+       "34"
+      ],
+      "numeric_share": 1.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "Smoking": {
+      "n_distinct": 2,
+      "examples": [
+       "N",
+       "Y"
+      ],
+      "numeric_share": 0.0
+     },
+     "Delta_R30": {
+      "n_distinct": 190,
+      "examples": [
+       "35",
+       "128",
+       "20",
+       "105",
+       "30",
+       "39",
+       "31",
+       "108"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R70": {
+      "n_distinct": 123,
+      "examples": [
+       "1",
+       "13",
+       "2",
+       "25",
+       "5",
+       "4",
+       "12",
+       "11"
+      ],
+      "numeric_share": 1.0
+     },
+     "Delta_R120": {
+      "n_distinct": 89,
+      "examples": [
+       "0",
+       "8",
+       "1",
+       "325",
+       "39",
+       "687",
+       "4",
+       "83"
+      ],
+      "numeric_share": 1.0
+     },
+     "sps": {
+      "n_distinct": 6,
+      "examples": [
+       "0",
+       "1",
+       "5",
+       "2",
+       "4",
+       "3"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "multi-site-multi-omics": {
+  "layers": [
+   {
+    "name": "Urine_microbiome_GTDB_abd.txt",
+    "type": "microbiome",
+    "shape": [
+     5186,
+     108
+    ]
+   },
+   {
+    "name": "Saliva_microbiome_GTDB_abd.txt",
+    "type": "microbiome",
+    "shape": [
+     5186,
+     108
+    ]
+   },
+   {
+    "name": "metabolome_neg_saliva_renamed.csv",
+    "type": "metabolome",
+    "shape": [
+     101,
+     845
+    ]
+   },
+   {
+    "name": "metabolome_pos_saliva_renamed.csv",
+    "type": "metabolome",
+    "shape": [
+     101,
+     1303
+    ]
+   },
+   {
+    "name": "Urine_metadata.txt",
+    "type": "metadata",
+    "shape": [
+     101,
+     5
+    ]
+   },
+   {
+    "name": "Saliva_metadata.txt",
+    "type": "metadata",
+    "shape": [
+     101,
+     5
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "Urine_metadata.txt": {
+    "n_rows": 101,
+    "columns": {
+     "Unnamed: 0": {
+      "n_distinct": 101,
+      "examples": [
+       "u7_U_PC",
+       "u8_U_PC",
+       "u9_U_PCD",
+       "u10_U_PC",
+       "u11_U_PC",
+       "u12_U_PCD",
+       "u13_U_PC",
+       "u14_U_PCD"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 5,
+      "examples": [
+       "U_PC",
+       "U_PCD",
+       "U_N",
+       "U_P",
+       "U_PD"
+      ],
+      "numeric_share": 0.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "M",
+       "F"
+      ],
+      "numeric_share": 0.0
+     },
+     "Age": {
+      "n_distinct": 44,
+      "examples": [
+       "62",
+       "32",
+       "47",
+       "55",
+       "69",
+       "28",
+       "46",
+       "51"
+      ],
+      "numeric_share": 1.0
+     },
+     "Position": {
+      "n_distinct": 1,
+      "examples": [
+       "U"
+      ],
+      "numeric_share": 0.0
+     }
+    }
+   },
+   "Saliva_metadata.txt": {
+    "n_rows": 101,
+    "columns": {
+     "Unnamed: 0": {
+      "n_distinct": 101,
+      "examples": [
+       "u1_S_PC",
+       "u2_S_PCD",
+       "u3_S_PC",
+       "u4_S_PC",
+       "u5_S_PCD",
+       "u6_S_PC",
+       "u7_S_PC",
+       "u8_S_PC"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 5,
+      "examples": [
+       "S_PC",
+       "S_PCD",
+       "S_N",
+       "S_P",
+       "S_PD"
+      ],
+      "numeric_share": 0.0
+     },
+     "Gender": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "Age": {
+      "n_distinct": 44,
+      "examples": [
+       "51",
+       "41",
+       "34",
+       "54",
+       "39",
+       "62",
+       "32",
+       "47"
+      ],
+      "numeric_share": 1.0
+     },
+     "Position": {
+      "n_distinct": 1,
+      "examples": [
+       "S"
+      ],
+      "numeric_share": 0.0
+     }
+    }
+   }
+  }
+ },
+ "hmp2-ibd-multi-omics": {
+  "layers": [
+   {
+    "name": "HMP2_species.tsv",
+    "type": "microbiome",
+    "shape": [
+     578,
+     107
+    ]
+   },
+   {
+    "name": "HMP2_metabolites.tsv",
+    "type": "metabolome",
+    "shape": [
+     2000,
+     107
+    ]
+   },
+   {
+    "name": "HMP2_metadata.tsv",
+    "type": "metadata",
+    "shape": [
+     106,
+     9
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "HMP2_metadata.tsv": {
+    "n_rows": 106,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 106,
+      "examples": [
+       "C3001",
+       "C3002",
+       "C3003",
+       "C3004",
+       "C3005",
+       "C3006",
+       "C3008",
+       "C3009"
+      ],
+      "numeric_share": 0.0
+     },
+     "diagnosis": {
+      "n_distinct": 3,
+      "examples": [
+       "CD",
+       "UC",
+       "nonIBD"
+      ],
+      "numeric_share": 0.0
+     },
+     "week_num": {
+      "n_distinct": 21,
+      "examples": [
+       "0",
+       "7",
+       "15",
+       "8",
+       "1",
+       "2",
+       "4",
+       "10"
+      ],
+      "numeric_share": 1.0
+     },
+     "site": {
+      "n_distinct": 5,
+      "examples": [
+       "Cedars-Sinai",
+       "Emory",
+       "Cincinnati",
+       "MGH",
+       "MGH Pediatrics"
+      ],
+      "numeric_share": 0.0
+     },
+     "age": {
+      "n_distinct": 49,
+      "examples": [
+       "43",
+       "76",
+       "47",
+       "32",
+       "53",
+       "56",
+       "51",
+       "37"
+      ],
+      "numeric_share": 0.98
+     },
+     "sex": {
+      "n_distinct": 2,
+      "examples": [
+       "Female",
+       "Male"
+      ],
+      "numeric_share": 0.0
+     },
+     "race": {
+      "n_distinct": 5,
+      "examples": [
+       "White",
+       "Other",
+       "More than one race",
+       "Black or African American",
+       "American Indian or Alaska Native"
+      ],
+      "numeric_share": 0.0
+     },
+     "antibiotics": {
+      "n_distinct": 2,
+      "examples": [
+       "No",
+       "Yes"
+      ],
+      "numeric_share": 0.0
+     },
+     "age_at_diagnosis": {
+      "n_distinct": 36,
+      "examples": [
+       "28",
+       "47",
+       "29",
+       "33",
+       "58",
+       "24",
+       "44",
+       "30"
+      ],
+      "numeric_share": 0.97
+     }
+    }
+   }
+  }
+ },
+ "crc-shotgun": {
+  "layers": [
+   {
+    "name": "thomas_species_abundance.tsv",
+    "type": "microbiome",
+    "shape": [
+     241,
+     194
+    ]
+   },
+   {
+    "name": "thomas_metadata.tsv",
+    "type": "metadata",
+    "shape": [
+     193,
+     2
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "thomas_metadata.tsv": {
+    "n_rows": 193,
+    "columns": {
+     "sample_id": {
+      "n_distinct": 193,
+      "examples": [
+       "LILT_GF06_16",
+       "LILT_GF15_16",
+       "LILT_VF00TL_16",
+       "LILT_VF06_16",
+       "LILT_VF10_T016",
+       "LILT_VF100_T016",
+       "LILT_VF107_16",
+       "LILT_VF114_T017"
+      ],
+      "numeric_share": 0.0
+     },
+     "Group": {
+      "n_distinct": 2,
+      "examples": [
+       "control",
+       "CRC"
+      ],
+      "numeric_share": 0.0
+     }
+    }
+   }
+  }
+ },
+ "metacardis-cardiometabolic": {
+  "layers": [
+   {
+    "name": "MetaCardis_species.tsv",
+    "type": "microbiome",
+    "shape": [
+     729,
+     844
+    ]
+   },
+   {
+    "name": "MetaCardis_serum_metabolites.tsv",
+    "type": "metabolome",
+    "shape": [
+     1212,
+     844
+    ]
+   },
+   {
+    "name": "MetaCardis_metadata.tsv",
+    "type": "metadata",
+    "shape": [
+     843,
+     14
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "MetaCardis_metadata.tsv": {
+    "n_rows": 843,
+    "columns": {
+     "#SampleID": {
+      "n_distinct": 843,
+      "examples": [
+       "x14MCx2088",
+       "x14MCx1929",
+       "x14MCx1616",
+       "x14MCx1706",
+       "x14MCx2468",
+       "x14MCx2365",
+       "x14MCx1621",
+       "x14MCx1313"
+      ],
+      "numeric_share": 0.0
+     },
+     "status": {
+      "n_distinct": 4,
+      "examples": [
+       "HC",
+       "MMC",
+       "IHD",
+       "UMCC"
+      ],
+      "numeric_share": 0.0
+     },
+     "age": {
+      "n_distinct": 56,
+      "examples": [
+       "56",
+       "66",
+       "63",
+       "52",
+       "62",
+       "70",
+       "29",
+       "64"
+      ],
+      "numeric_share": 1.0
+     },
+     "sex": {
+      "n_distinct": 2,
+      "examples": [
+       "Female",
+       "Male"
+      ],
+      "numeric_share": 0.0
+     },
+     "country": {
+      "n_distinct": 3,
+      "examples": [
+       "France",
+       "Germany",
+       "Danemark"
+      ],
+      "numeric_share": 0.0
+     },
+     "bmi": {
+      "n_distinct": 831,
+      "examples": [
+       "21.22839",
+       "23.89748",
+       "19.55902",
+       "23.59283",
+       "23.91582",
+       "21.59865",
+       "20.70082",
+       "23.34971"
+      ],
+      "numeric_share": 1.0
+     },
+     "diabetes": {
+      "n_distinct": 2,
+      "examples": [
+       "No",
+       "Yes"
+      ],
+      "numeric_share": 0.0
+     },
+     "hba1c": {
+      "n_distinct": 119,
+      "examples": [
+       "5.2",
+       "5.5",
+       "5.3",
+       "5.4",
+       "",
+       "5.8",
+       "5.6",
+       "5.1"
+      ],
+      "numeric_share": 0.99
+     },
+     "crp": {
+      "n_distinct": 583,
+      "examples": [
+       "0.475",
+       "1.08",
+       "0.1",
+       "1.34",
+       "4.77",
+       "0.622",
+       "0.524",
+       "1.51"
+      ],
+      "numeric_share": 1.0
+     },
+     "triglycerides": {
+      "n_distinct": 356,
+      "examples": [
+       "0.4674",
+       "0.7866",
+       "0.8094",
+       "0.6612",
+       "1.026",
+       "0.912",
+       "0.741",
+       "0.7752"
+      ],
+      "numeric_share": 1.0
+     },
+     "adiponectin": {
+      "n_distinct": 530,
+      "examples": [
+       "13.03",
+       "8.48",
+       "10.08",
+       "8.55",
+       "5.14",
+       "11.19",
+       "18.95",
+       "11.39"
+      ],
+      "numeric_share": 1.0
+     },
+     "systolic_bp": {
+      "n_distinct": 153,
+      "examples": [
+       "134.0",
+       "119.5",
+       "124.5",
+       "118.0",
+       "158.0",
+       "110.0",
+       "95.5",
+       "138.0"
+      ],
+      "numeric_share": 0.99
+     },
+     "diastolic_bp": {
+      "n_distinct": 104,
+      "examples": [
+       "75.5",
+       "69.5",
+       "72.0",
+       "74.0",
+       "91.5",
+       "72.5",
+       "58.0",
+       "61.5"
+      ],
+      "numeric_share": 0.99
+     },
+     "physical_activity": {
+      "n_distinct": 354,
+      "examples": [
+       "9.78125",
+       "6.5104167",
+       "8.5833333",
+       "",
+       "10.0666667",
+       "4.8854167",
+       "2.0",
+       "15.46875"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "2brad-m-example": {
+  "layers": [
+   {
+    "name": "2brad_m_species.csv",
+    "type": "microbiome",
+    "shape": [
+     100,
+     31
+    ]
+   },
+   {
+    "name": "metadata_gut.csv",
+    "type": "metadata",
+    "shape": [
+     30,
+     5
+    ]
+   },
+   {
+    "name": "2brad_m_function.csv",
+    "type": "function",
+    "shape": [
+     50,
+     31
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "metadata_gut.csv": {
+    "n_rows": 30,
+    "columns": {
+     "sample_id": {
+      "n_distinct": 30,
+      "examples": [
+       "S01",
+       "S02",
+       "S03",
+       "S04",
+       "S05",
+       "S06",
+       "S07",
+       "S08"
+      ],
+      "numeric_share": 0.0
+     },
+     "group": {
+      "n_distinct": 2,
+      "examples": [
+       "Control",
+       "Treatment"
+      ],
+      "numeric_share": 0.0
+     },
+     "age": {
+      "n_distinct": 22,
+      "examples": [
+       "58",
+       "48",
+       "34",
+       "62",
+       "27",
+       "40",
+       "38",
+       "42"
+      ],
+      "numeric_share": 1.0
+     },
+     "sex": {
+      "n_distinct": 2,
+      "examples": [
+       "F",
+       "M"
+      ],
+      "numeric_share": 0.0
+     },
+     "bmi": {
+      "n_distinct": 27,
+      "examples": [
+       "19.9",
+       "25.3",
+       "20.4",
+       "18.4",
+       "29.9",
+       "23.1",
+       "24.3",
+       "18.3"
+      ],
+      "numeric_share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "humann3-page-example": {
+  "layers": [
+   {
+    "name": "humann3_pathabundance.tsv",
+    "type": "function",
+    "shape": [
+     15,
+     21
+    ]
+   },
+   {
+    "name": "humann3_metadata.tsv",
+    "type": "metadata",
+    "shape": [
+     20,
+     5
+    ]
+   }
+  ],
+  "metadata_tables": {
+   "humann3_metadata.tsv": {
+    "n_rows": 20,
+    "columns": {
+     "SampleID": {
+      "n_distinct": 20,
+      "examples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4",
+       "S5",
+       "S6",
+       "S7",
+       "S8"
+      ],
+      "numeric_share": 0.0
+     },
+     "Visit": {
+      "n_distinct": 2,
+      "examples": [
+       "T4",
+       "T5"
+      ],
+      "numeric_share": 0.0
+     },
+     "Subject": {
+      "n_distinct": 10,
+      "examples": [
+       "P01",
+       "P02",
+       "P03",
+       "P04",
+       "P05",
+       "P06",
+       "P07",
+       "P08"
+      ],
+      "numeric_share": 0.0
+     },
+     "Plaque": {
+      "n_distinct": 2,
+      "examples": [
+       "High",
+       "Low"
+      ],
+      "numeric_share": 0.0
+     },
+     "Bleeding": {
+      "n_distinct": 2,
+      "examples": [
+       "Yes",
+       "No"
+      ],
+      "numeric_share": 0.0
+     }
+    }
+   }
+  }
+ }
+}

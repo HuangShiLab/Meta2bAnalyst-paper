@@ -72,8 +72,8 @@ def main(output: str = "Fig5_plans_entities") -> None:
     lvl = load(PP / "coverage_level_classification.json")
     own = load(PP / "own_data_comparison.json")
     pro = load(RES / "entity_cross_study_probes.json")
-    fig = plt.figure(figsize=(W_DOUBLE, 228 * MM))
-    gs = fig.add_gridspec(3, 2, height_ratios=[0.78, 1.0, 0.72], width_ratios=[1.22, 1.0], hspace=0.44, wspace=0.56, left=0.075, right=0.985, top=0.905, bottom=0.075)
+    fig = plt.figure(figsize=(W_DOUBLE, 240 * MM))
+    gs = fig.add_gridspec(3, 2, height_ratios=[0.76, 1.10, 0.70], width_ratios=[1.22, 1.0], hspace=0.34, wspace=0.56, left=0.075, right=0.985, top=0.905, bottom=0.075)
 
     # ── a: coverage of each Methods section by its frozen plan ──────
     # one stacked bar per paper in four verdict classes; the four counts are repeated as text in
@@ -155,16 +155,17 @@ def main(output: str = "Fig5_plans_entities") -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     s1, s2, s3, s4 = own["S1"], own["S2"], own["S3"], own["S4"]
+    FSC = FS - 0.5   # panel c's four columns are set a little smaller than the figure's size so that the quoted statement and both readings fit
     g = s1["independent"]["gini_simpson_mean"]
     n_sp = s3["independent_no_random_effect"]["n_species"]
     s4m = s4["independent_shannon_of_intensities"]["mean"]
     rows = [
-        ("S1", "α diversity lower in Crohn's disease than in non-IBD (Wald P = 0.014); ulcerative colitis not lower",
-         f"Kruskal–Wallis on Shannon and Simpson by diagnosis group (P = {sci(s1['platform_plan_as_generated']['shannon_p'])}, {sci(s1['platform_plan_as_generated']['simpson_p'])})",
+        ("S1", "IBD samples, CD especially, weakly lower in Gini–Simpson diversity (Wald P 0.014 CD, 0.26 UC)",
+         f"Kruskal–Wallis by diagnosis group, Shannon and Simpson (P = {sci(s1['platform_plan_as_generated']['shannon_p'])}, {sci(s1['platform_plan_as_generated']['simpson_p'])})",
          # each number is tied to its test (round-5 review, R2-m5): the omnibus Kruskal-Wallis across the three groups with its statistic, then the two pairwise tests
          f"Gini–Simpson means: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Kruskal–Wallis across the three groups H = {s1['independent']['gini_simpson_kruskal_H']}, "
          f"P = {sci(s1['independent']['gini_simpson_kruskal_p'])}; Mann–Whitney against non-IBD P = {sci(s1['independent']['CD_vs_nonIBD_p'])} (CD), {s1['independent']['UC_vs_nonIBD_p']:.2f} (UC)",
-         "agrees in direction; samples, not subjects, are treated as independent", GREEN),
+         "agrees in direction only; the omnibus P is outside the range expected", AMBER),
         ("S2", "inter-individual variation is largest; IBD phenotype captures little variation",
          "the plan's PERMANOVA step failed (subject column not found); run again with the column named and one parameter set chosen by hand: "
          f"R² = {s2['platform_one_parameter_set_by_hand']['r_squared']:.3f}, P = {s2['platform_one_parameter_set_by_hand']['pvalue']:.2f}",
@@ -185,31 +186,35 @@ def main(output: str = "Fig5_plans_entities") -> None:
     GAP = 3.4
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
-    for _ in range(6):
-        cells = [{col: textwrap.wrap(text, W[col]) for col, text in zip(("statement", "platform", "independent", "reading"), row[1:5])} for row in rows]
-        wide = {col: max(len(line) for c in cells for line in c[col]) for col in W}
-        if sum(wide.values()) * 3.45 + 3 * GAP * 4.7 + 14 < 100 * 4.7:
-            break
-        W = {col: max(10, w - 2) for col, w in W.items()}
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
     k = 100 / (ax.get_window_extent().width * 72 / fig.dpi)       # data units per point
     ky = 160 / (ax.get_window_extent().height * 72 / fig.dpi)     # provisional data units per point on y (relaid below)
-    X, x = {"id": 0.0}, 3.2
-    for col, head in COLS:
-        X[col] = x
-        w_pt = 0
-        for c in cells:
-            t_ = ax.text(0, -50, "\n".join(c[col]), fontsize=FS, style="italic" if col == "reading" else "normal")
-            w_pt = max(w_pt, t_.get_window_extent(renderer=r).width * 72 / fig.dpi)
-            t_.remove()
-        x += w_pt * k + GAP
-    assert x <= 100.5, x
+
+    def laid_out(widths):
+        """The four columns wrapped at `widths` and placed by their measured widths; None when they do not fit the panel."""
+        cells_ = [{col: textwrap.wrap(text, widths[col]) for col, text in zip(("statement", "platform", "independent", "reading"), row[1:5])} for row in rows]
+        X_, x_ = {"id": 0.0}, 3.2
+        for col, head in COLS:
+            X_[col] = x_
+            w_pt = 0
+            for c in cells_:
+                t_ = ax.text(0, -50, "\n".join(c[col]), fontsize=FSC, style="italic" if col == "reading" else "normal")
+                w_pt = max(w_pt, t_.get_window_extent(renderer=r).width * 72 / fig.dpi)
+                t_.remove()
+            x_ += w_pt * k + GAP
+        return (cells_, X_) if x_ <= 100.5 else None
+    cells = X = None
+    for _ in range(30):   # the columns narrow, by measured widths, until the four of them fit the panel (round-6 review: the S1 statement now quotes the paper and is longer)
+        cells, X = laid_out(W) or (None, None)
+        if cells is not None:
+            break
+        W = {col: max(10, w - 2) for col, w in W.items()}
+    assert cells is not None, W
+    assert max(X.values()) < 100.5, X
     h_px = []
     for c in cells:                                               # measured, not estimated: real rendered heights
         hs = []
         for col, lines in c.items():
-            t_ = ax.text(0, -2000, "\n".join(lines), fontsize=FS, linespacing=1.3, style="italic" if col == "reading" else "normal")
+            t_ = ax.text(0, -2000, "\n".join(lines), fontsize=FSC, linespacing=1.3, style="italic" if col == "reading" else "normal")
             hs.append(t_.get_window_extent(renderer=r).height)
             t_.remove()
         h_px.append(max(hs))
@@ -226,21 +231,24 @@ def main(output: str = "Fig5_plans_entities") -> None:
 
     ax_h = ax.get_window_extent().height
     halves, top, placed, y_end = layout(160 / ax_h)
-    for _ in range(4):                                            # the final y range fixes the true data units per pixel
+    for _ in range(12):                                           # the final y range fixes the true data units per pixel
         u = (top - (y_end - 3)) / ax_h
         halves, top, placed, y_end = layout(u)
+    assert abs(u * ax_h - (top - y_end - 3)) < 1e-6 * max(1, abs(top)) or sum(h_px) + 10 * len(h_px) < ax_h, "panel c is taller than its axes"
     for col, head in COLS:                                        # headers sit just above the first row, now that its height is known
-        ax.text(X[col], 100 + (h_px[0] / 2 + 4) * (top - (y_end + 3)) / ax_h, head, fontsize=FS, color=GRAY, va="bottom")
+        ax.text(X[col], 100 + (h_px[0] / 2 + 4) * (top - (y_end + 3)) / ax_h, head, fontsize=FSC, color=GRAY, va="bottom")
     for i, ((key, statement, plat, ind, reading, colour), c) in enumerate(zip(rows, cells)):
         y = placed[i]
-        ax.text(X["id"], y, key, fontsize=FS, color=INK, fontweight="bold", va="center")
+        ax.text(X["id"], y, key, fontsize=FSC, color=INK, fontweight="bold", va="center")
         for col, lines in c.items():
-            ax.text(X[col], y, "\n".join(lines), fontsize=FS, color=colour if col == "reading" else INK, va="center", linespacing=1.3,
+            ax.text(X[col], y, "\n".join(lines), fontsize=FSC, color=colour if col == "reading" else INK, va="center", linespacing=1.3,
                     style="italic" if col == "reading" else "normal")
         if i < len(rows) - 1:
             sep = (placed[i] - placed[i + 1]) / 2
             ax.plot([0, 100], [placed[i] - sep + (halves[i] - halves[i + 1]) / 2, placed[i] - sep + (halves[i] - halves[i + 1]) / 2], color="#E8E8E8", linewidth=0.6)
     ax.set_ylim(y_end + 3, top)
+    ax.set_xticks([])
+    ax.set_yticks([])       # the axes is off; its ticks would still be measured by the collision audit
     # ── d: probes without a counterpart ───────────────────────────
     ax = fig.add_subplot(gs[2, 0])
     panel_label(ax, "d", dx=-0.42, dy=0.03)

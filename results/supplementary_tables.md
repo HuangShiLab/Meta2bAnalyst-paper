@@ -243,15 +243,15 @@ A session file is a file-name preset of the platform session (the uploaded files
 | Set | Author | Papers chosen by | Record of the item file |
 |------|------|---------------------|------------------------------------------------------------|
 | A | working session | development working session; source texts not kept | Held-out planning-accuracy benchmark (round 15, 2026-12-13). Items are derived from the Methods sections of published studies that were NOT used to author or tune the 50-request development benchmark: Moving Pictures (Caporaso et al. 2011, Genome Biol), EMP release 1 (Thompson et al. 2017, Nature), American Gut Project (McDonald et al. 2018, mSystems), Thomas et al. 2019 (Nat Med, CRC shotgun), Li et al. 2025 (Front Microbiol, osteosarcoma microbiome-metabolome), Cosma et al. 2025/2026 (PLoS ONE, cross-omics prediction), plus two method-name-anchored cross-omics requests whose method provenance is a 2025 field review (PMC12010094). Each item records the verbatim source sentence (or its faithful translation into the query language). Reference module sets contain exactly the modules the query names; refusal items name analyses that are genuinely outside the platform (absent module or absen |
-| B | isolated session | prescribed searches given in the session's brief (53) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
-| C | isolated session | prescribed searches given in the session's brief (53) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
-| D | isolated session | prescribed searches given in the session's brief (53) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
-| E | isolated session | prescribed searches given in the session's brief (53) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
+| B | isolated session | prescribed searches given in the session's brief (51) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
+| C | isolated session | prescribed searches given in the session's brief (51) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
+| D | isolated session | prescribed searches given in the session's brief (51) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
+| E | isolated session | prescribed searches given in the session's brief (51) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
 | F | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-14 by an isolated session that received only the module catalogue, the reference rule and the four prescribed searches. Each search was run once through the Europe PMC REST API (sorted by publication date, most recent first) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 2 (1 result skipped: review); search 2 qualified at rank 11 (10 skipped: 1 already taken as P1 and carrying a microbiome layer, 3 further papers carrying a microbiome layer, 5 judged not to be metabolomics studies because metabolomics was only an auxiliary assay in a study of another kind, 1 with no Methods section in the JATS full text); search 3 qualified at rank 2 (1 skipped: the paper already taken as P1); search 4 qualified at rank 7 (6 skipped: 5 reviews, 1 whose JATS Methods contain no analysis steps because they are delegated to supporting infor |
 | G | isolated session | prescribed searches, fixed in a committed brief | Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); sea |
 | H | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-16 by an isolated session that was given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches; no planner output, no item of any earlier set and no project code was consulted. Each search was run exactly once against the Europe PMC REST API (open access, full text, FIRST_PDATE 2024-07-01 to 2026-11-30, sorted P_PDATE_D desc) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 8 (seven candidates skipped: three reviews, one paper whose Methods contained fewer than five statistical or bioinformatic analysis steps, three papers failing the layer requirement); search 2 qualified at rank 7 (six skipped: one paper on the exclusion list, two reviews, three failing the layer requirement); search 3 qualified at rank 5 (four skipped: two papers on the exclusion list, one review, one failing the laye |
 
-The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (53).
+The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (51).
 
 ## Table S7. Every source of every request set
 
@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD; s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-28T20:51:33Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-28T23:02:41Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
@@ -3048,273 +3048,7 @@ Each cell: matched pairs over the four papers; the same verdict; the same group;
 | 0.8 | 40 | 110 | 93 | 96 | 107 | 8 |
 | 0.8 | 60 | 109 | 93 | 96 | 106 | 8 |
 
-## Table S39. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
-
-Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.
-
-| Paper | n | Level | Data | Verdict | Plan step | Analysis | Note |
-|-------|------|------|------|------|------|------------------------|--------------------------------------|
-| huang2021_mbio | 1 | before a table | microbiome | not planned |  | 16S raw-read preprocessing (QIIME 1.9.1 pipeline) | Plan starts from processed tables; no read-level processing step or module. |
-| huang2021_mbio | 2 | before a table | microbiome | not planned |  | OTU clustering at 97% similarity against OralCore database | No clustering or reference-database assignment step in plan. |
-| huang2021_mbio | 3 | on a table | microbiome | not planned |  | Genus-level agglomeration of taxonomically assigned sequences | Steps 6 and 10 request genus level as a parameter, but no step performs the agglomeration. |
-| huang2021_mbio | 4 | before a table | metabolome | not planned |  | Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM) | Vendor peak processing and annotation; no spectra-processing step in plan. |
-| huang2021_mbio | 5 | before a table | metabolome | not planned |  | Pooled QC samples for system stability (targeted and untargeted batches) | Stated twice, for targeted and untargeted batches; plan has no analytical QC step. |
-| huang2021_mbio | 6 | before a table | metabolome | not planned |  | Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence | In-house MS/MS database, LS score above 30 for confident annotation; not in plan. |
-| huang2021_mbio | 7 | on a table | metabolome | not planned |  | Missing-value imputation (half of minimum value) | Step 1 only detects missing values; imputation module is unused. |
-| huang2021_mbio | 8 | on a table | metabolome | not planned |  | Peak-area normalization relative to mean total area per sample | Steps 3 and 7 apply log/Pareto/log1p only; no total-area normalization step. |
-| huang2021_mbio | 9 | before a table | other | not planned |  | Cytokine concentration from five-parameter standard-curve fit (xPONENT) | Assay readout processing (also cubic spline beyond LOD); outside plan scope. |
-| huang2021_mbio | 10 | on a table | microbiome | planned, partial | step2_microbiome_pcoa | PCoA of plaque microbiome | Bray-Curtis only, one metric of the stated range; grouped by timepoint, colored by bleeding. |
-| huang2021_mbio | 11 | on a table | metabolome | planned, different | step3_metabolome_pca | PCoA of plaque metabolome | PCA with log transformation and Pareto scaling instead of distance-based PCoA. |
-| huang2021_mbio | 12 | on a table | microbiome | planned, different | step4_permanova | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) | One joint four-term Bray-Curtis model with subject-stratified permutations, not independent single-variable R2. |
-| huang2021_mbio | 13 | on a table | metabolome | not planned |  | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) | Step 4 is a single Bray-Curtis PERMANOVA wired to the microbiome ordination; no metabolome run. |
-| huang2021_mbio | 14 | on a table | other | not planned |  | PERMANOVA variance explained, salivary cytokines (each variable fitted independently) | No cytokine PERMANOVA; cytokines appear only as random-forest block in step 5. |
-| huang2021_mbio | 15 | on a table | microbiome | planned, same | step6_microbiome_marker | CLR transformation of microbial taxonomic profiles | Step 6 applies CLR before differential abundance testing. |
-| huang2021_mbio | 16 | on a table | microbiome | planned, same | step6_microbiome_marker | Differential abundance of microbial taxa between time points or groups | Genus-level CLR abundances, Mann-Whitney versus Day 0, Bonferroni, as in Results. |
-| huang2021_mbio | 17 | on a table | metabolome | planned, different | step7_metabolome_marker | Differential abundance of plaque metabolites between time points or groups | Welch t-test with FDR and log1p; paper reports Bonferroni-corrected significance for metabolites. |
-| huang2021_mbio | 18 | on a table | other | not planned |  | Differential abundance of salivary cytokines between time points or groups | Cytokines versus Day 0 (Fig. 2d) have no marker step in plan. |
-| huang2021_mbio | 19 | on a table | both | planned, partial | step9_cross_correlation | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Method and thresholds match; only genus-metabolite edges, no metabolite-metabolite or cytokine edges. |
-| lloydprice2019_ibd | 1 | before a table | microbiome | not planned |  | Metagenome read demultiplexing and BAM/FASTQ generation (Picard) | Raw-read processing with Picard; no demultiplexing step in plan. |
-| lloydprice2019_ibd | 2 | before a table | other | not planned |  | Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk) | Raw-read processing of virome data; no virome or read-processing step in plan. |
-| lloydprice2019_ibd | 3 | before a table | other | not planned |  | Putative viral genome assembly (clustering/mapping assembly) | Mapping assembly with nucleotide and translated alignments; no virome analysis in plan. |
-| lloydprice2019_ibd | 4 | before a table | other | not planned |  | Viral taxonomy assignment | Taxonomy assignment with per-base alignment scoring; no virome analysis in plan. |
-| lloydprice2019_ibd | 5 | before a table | metabolome | not planned |  | LC–MS peak processing (Progenesis QI) | Raw-spectra processing: peak detection, de-isotoping, alignment, integration; no such step in plan. |
-| lloydprice2019_ibd | 6 | before a table | metabolome | not planned |  | Metabolite identification by retention time and mass matching | Annotation against reference mixtures and an internal database; no annotation step in plan. |
-| lloydprice2019_ibd | 7 | on a table | metabolome | not planned |  | Metabolite temporal drift normalisation with pooled reference samples | Pooled-reference drift correction; step3 z-scores metabolite features, which is not drift correction. |
-| lloydprice2019_ibd | 8 | before a table | other | not planned |  | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) | Search against HMP reference genomes, protein FDR 1%, one unique peptide; no proteomics in plan. |
-| lloydprice2019_ibd | 9 | before a table | microbiome | not planned |  | 16S read demultiplexing and pair merging (USEARCH) | Raw-read processing with USEARCH; no 16S data in plan. |
-| lloydprice2019_ibd | 10 | before a table | microbiome | not planned |  | 16S OTU clustering at 97% similarity (UPARSE) | OTU clustering; no 16S or OTU step in plan. |
-| lloydprice2019_ibd | 11 | before a table | microbiome | not planned |  | OTU taxonomy assignment (SILVA V4 subset) | Taxonomic assignment to SILVA V4; no 16S annotation step in plan. |
-| lloydprice2019_ibd | 12 | before a table | microbiome | not planned |  | Taxonomic profiles by mapping reads to OTUs | Abundance recovery by read mapping; no 16S profiling step in plan. |
-| lloydprice2019_ibd | 13 | before a table | microbiome | not planned |  | 16S sample QC filter (at least 1,000 mapped reads) | Read-depth filter; plan's validation step is scaffolding (format, dimensions, missing values). |
-| lloydprice2019_ibd | 14 | before a table | other | not planned |  | Host RNA-seq demultiplexing and lane aggregation (Picard pipeline) | Raw-read processing; no host transcriptome in plan. |
-| lloydprice2019_ibd | 15 | before a table | other | not planned |  | Exome read alignment and pre-processing (Picard/GATK pipeline) | Read mapping, alignment and cleanup; no genetic data in plan. |
-| lloydprice2019_ibd | 16 | before a table | other | not planned |  | Per-sample variant calling and joint genotyping (GATK) | Variant discovery; no genetic data in plan. |
-| lloydprice2019_ibd | 17 | before a table | other | not planned |  | Variant filtering to callset (GATK) | Variant filtering; no genetic data in plan. |
-| lloydprice2019_ibd | 18 | before a table | other | not planned |  | RRBS alignment and QC metrics (Picard) | Alignment to hg19 plus CpG coverage and bisulfite conversion QC; no methylation data in plan. |
-| lloydprice2019_ibd | 19 | before a table | microbiome | not planned |  | MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts) | Raw-read processing, up to one barcode mismatch, terminal-G trimming; no demultiplexing step in plan. |
-| lloydprice2019_ibd | 20 | before a table | microbiome | not planned |  | Human-read filtering (KneadData) | Removal of human reads; no such filtering step in plan. |
-| lloydprice2019_ibd | 21 | before a table | microbiome | not planned |  | Taxonomic profiling (MetaPhlAn2) | Taxonomic profiling upstream of the plan; plan has no profiling step. |
-| lloydprice2019_ibd | 22 | before a table | microbiome | not planned |  | Functional profiling (HUMAnN2) | Gene-family profiles stratified by species, summarised to EC/KO; no functional profiling step in plan. |
-| lloydprice2019_ibd | 23 | before a table | microbiome | not planned |  | MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance) | Read-depth and detection filter; plan's validation step is scaffolding (format, dimensions, missing values). |
-| lloydprice2019_ibd | 24 | on a table | both | planned, same | step5_pcoa | Principal coordinates analysis (cmdscale) | Distance and grouping not stated in Methods; plan uses Bray–Curtis PCoA, consistent with the paper's dissimilarity. |
-| lloydprice2019_ibd | 25 | on a table | microbiome | not planned |  | Species-level functional summaries and transcription ratios | Sum-normalised per-species abundances and MTX/MGX expression ratios; not in plan. |
-| lloydprice2019_ibd | 26 | before a table | other | not planned |  | Metaproteomic gene family profiles (peptides to UniRef90 via Diamond) | Peptides mapped to UniRef90 at minimum 90% identity; no proteomics in plan. |
-| lloydprice2019_ibd | 27 | on a table | both | planned, same | step2_norm_microbiome | Normalisation of profiles before dissimilarity calculation | Method not stated in Methods; plan applies TSS to microbiome before dissimilarity-based steps. |
-| lloydprice2019_ibd | 28 | on a table | other | not planned |  | Dietary distance matrix (ordinal intake frequencies, Manhattan distance) | Distance matrix from questionnaire metadata; not in plan. |
-| lloydprice2019_ibd | 29 | on a table | both | not planned |  | Mantel tests of covariation between measurement types (inter-individual and within-subject) | Subject-averaged or within-subject distances with restricted permutations; catalogue has mantel_test but plan omits it. |
-| lloydprice2019_ibd | 30 | on a table | both | planned, partial | step7_permanova_mb | PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis) | Bray–Curtis matches; plan tests diagnosis only, no KO-level profiles, other covariates, Subject/All rows or permutation schemes; step10 uses Euclidean. |
-| lloydprice2019_ibd | 31 | on a table | both | planned, different | step11_maaslin | Differential abundance by per-feature linear mixed-effects model | MaAsLin3 with CLR and diagnosis only; no nested dysbiosis, antibiotic, age or site effects, FDR 0.25; step12 uses Welch t-test for metabolites. |
-| lloydprice2019_ibd | 32 | before a table | other | planned, different | step11_maaslin | Viral presence/absence differential testing (logistic random-effects model) | MaAsLin3 prevalence family is a logistic presence/absence model, but with diagnosis only; no dysbiosis, antibiotic or age terms. |
-| lloydprice2019_ibd | 33 | before a table | other | not planned |  | Differential host gene expression (edgeR glmQLFit) | Negative-binomial quasi-likelihood model per intestinal section, FDR 0.05, 1.5 log-fold; no host transcriptome in plan. |
-| lloydprice2019_ibd | 34 | before a table | other | planned, different | step15_kegg | KEGG enrichment of differentially expressed host genes (hypergeometric test) | Plan enriches microbial features from MaAsLin against KEGG, not differentially expressed host genes; hypergeometric test not specified. |
-| lloydprice2019_ibd | 35 | before a table | other | not planned |  | Partial Spearman association of host gene expression with biopsy taxa | Adjusted for BMI, age, sex, diagnosis per biopsy location; step16 is unadjusted genera–metabolites Spearman without host genes. |
-| lloydprice2019_ibd | 36 | before a table | other | not planned |  | Linkage-disequilibrium pruning of SNPs (PLINK) | indep-pairwise 1500 150 0.1 pruning; no genetic data in plan. |
-| lloydprice2019_ibd | 37 | before a table | other | not planned |  | Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK) | MDS plot of two PCs; 20 PCs used as association covariates; not in plan. |
-| lloydprice2019_ibd | 38 | before a table | other | not planned |  | SNP–taxon association linear mixed-effects model | Additive SNP effect with covariates and subject random effect; step11 models diagnosis, not genotypes. |
-| lloydprice2019_ibd | 39 | before a table | other | not planned |  | LCT SNP association with dairy intake (mixed-effects model) | Same mixed model with coded dairy intake; not in plan. |
-| lloydprice2019_ibd | 40 | on a table | both | not planned |  | Weighted kernel density ridgeline plots of differentially abundant features | Sheather–Jones bandwidth, inverse per-subject sample weighting; step17 volcano plot is a different display, not density estimation. |
-| lloydprice2019_ibd | 41 | on a table | microbiome | planned, different | step4_outlier | Dysbiosis score and classification (median Bray–Curtis to non-IBD reference) | Plan: Aitchison-distance outlier detection by diagnosis; no median Bray–Curtis score, non-IBD week-20 reference or 90th-percentile threshold. |
-| lloydprice2019_ibd | 42 | on a table | both | not planned |  | Metabolomic dysbiosis score and concordance with metagenomic dysbiosis | Fisher's exact test on temporally matched samples; not in plan. |
-| lloydprice2019_ibd | 43 | on a table | microbiome | not planned |  | Sensitivity of dysbiosis classification to reference set (HMP1-II) | Spearman and Fisher's exact concordance with HMP1-II reference; not in plan. |
-| lloydprice2019_ibd | 44 | on a table | microbiome | not planned |  | Censored maximum-likelihood estimates of dysbiosis durations and intervals | Exponential mean estimated with censoring; not in plan. |
-| lloydprice2019_ibd | 45 | on a table | microbiome | not planned |  | Dysbiosis versus disease location in CD (logistic random-effects regression) | Kenward–Roger F-test, glmer, CD only; step11 models features by diagnosis, not dysbiosis by disease location. |
-| lloydprice2019_ibd | 46 | on a table | both | not planned |  | Power-law fits of Bray–Curtis dissimilarity versus time lag | Least-squares fit with nloptr, F-tests against flat line and between disease groups; not in plan. |
-| lloydprice2019_ibd | 47 | on a table | both | not planned |  | Microbiome and metabolome shift detection by kernel density thresholds | Time-dependent (microbiome) and single (metabolome) Bray–Curtis thresholds from non-IBD distributions; not in plan. |
-| lloydprice2019_ibd | 48 | on a table | both | not planned |  | Lenient cross-measurement temporal sample matching | Window-based greedy matching with two- or four-week leniency; not in plan. |
-| lloydprice2019_ibd | 49 | on a table | both | planned, partial | step16_crosscorr | Cross-measurement association testing (covariate residualisation, HAllA Spearman) | Genera–metabolite Spearman only; no covariate residualisation, HAllA, adjusted/unadjusted models or other data types. |
-| zhou2019_prediabetes | 1 | before a table | other | not planned |  | Exome variant calling | Personalis ACE exome; in-house pipeline; variants used to personalise RNA-seq alignment. |
-| zhou2019_prediabetes | 2 | before a table | other | not planned |  | RNA-seq alignment and quantification | TopHat to hg19 and personal exome, HTSeq and DESeq2 for transcript assembly and expression quantification. |
-| zhou2019_prediabetes | 3 | before a table | microbiome | not planned |  | 16S read processing and quality control | One primer mismatch, zero barcode mismatches for read assignment; primers and barcodes removed; UChime chimera removal in QIIME. |
-| zhou2019_prediabetes | 4 | before a table | microbiome | not planned |  | 16S OTU picking and taxonomic assignment | Usearch OTU clustering against GreenGenes (May 2013), RDP-classifier taxonomy, all in QIIME with custom scripts. |
-| zhou2019_prediabetes | 5 | before a table | microbiome | not planned |  | mWGS read processing | BMTagger human-read masking, duplicate removal, quality trimming, PRINSEQ low-complexity screening; reads under 60 bp removed. |
-| zhou2019_prediabetes | 6 | before a table | other | not planned |  | Transcriptome low-count gene filtering | Genes below 0.5 mean reads and samples below 0.5 removed; genes below 1 dropped for variance and correlation analyses. |
-| zhou2019_prediabetes | 7 | before a table | other | not planned |  | xCell PBMC cell-type deconvolution | xCell abundance scores (rnaseq = TRUE, N = 64); no deconvolution step in plan or catalogue. |
-| zhou2019_prediabetes | 8 | before a table | metabolome | not planned |  | LC–MS feature processing and filtering | Progenesis QI; blank and non-linear features discarded; features kept if present in more than 33% of samples. |
-| zhou2019_prediabetes | 9 | on a table | metabolome | not planned |  | KNN imputation of metabolomics missing values | Catalogue has an imputation module; plan has no imputation step. |
-| zhou2019_prediabetes | 10 | on a table | metabolome | not planned |  | LOESS normalisation of MS signal drift | Per-feature LOESS fitted to pooled QC samples injected every 10 samples; no drift-correction step in plan. |
-| zhou2019_prediabetes | 11 | before a table | metabolome | not planned |  | Metabolite annotation | Identification by retention time and fragmentation spectra against authentic standards or public repositories; no annotation step in plan. |
-| zhou2019_prediabetes | 12 | before a table | other | not planned |  | SWATH proteomics processing and quantification | pyProphet scoring, TRIC alignment (1% peptide, 10% protein FDR), top3 peptide-sum protein abundances. |
-| zhou2019_prediabetes | 13 | before a table | other | not planned |  | Proteomics batch correction by PC subtraction | Catalogue has batch_correction; plan has no batch-effect removal step. |
-| zhou2019_prediabetes | 14 | on a table | other | not planned |  | Luminex cross-batch correction | Cytokine batches corrected with shared control and replicate samples; no plan step. |
-| zhou2019_prediabetes | 15 | on a table | metabolome | planned, different | step3_norm_metabolome | Log transformation of metabolite and protein intensities | Step3 z-scores the metabolome instead of log transform; plan has no proteome step. |
-| zhou2019_prediabetes | 16 | before a table | other | not planned |  | log2(n + 1) transformation of transcript counts | Plan has no transcriptome step. |
-| zhou2019_prediabetes | 17 | on a table | microbiome | not planned |  | Microbial taxa and gene prevalence filtering | Features kept only if prevalent in more than half of samples; plan has no prevalence filter. |
-| zhou2019_prediabetes | 18 | on a table | microbiome | planned, different | step2_norm_microbiome | Arcsine transformation of microbial taxa and genes | Step2 applies TSS instead of arcsine transformation. |
-| zhou2019_prediabetes | 19 | on a table | both | not planned |  | Cohort and individual interquartile range | IQR (type = 8) of standardised analytes over all healthy visits (cohort) and per subject; no plan step. |
-| zhou2019_prediabetes | 20 | on a table | both | planned, different | step12_icc_stability | Healthy baseline variance decomposition (LME, ICC) | Step12 computes ICC on CLR microbiome only, without fixed factors Days, A1C, SSPG, FPG; Methods covers every 'ome. |
-| zhou2019_prediabetes | 21 | on a table | both | not planned |  | Variance explained by fixed factors (ANOVA) | Fixed-effect variance from anova() on the LME fit; absent from step12. |
-| zhou2019_prediabetes | 22 | on a table | both | planned, different | step4_mb_pcoa | NMDS of healthy visits | Step4 is Bray-Curtis PCoA coloured by insulin resistance, not Manhattan NMDS by participant; step7 metabolome PCA likewise. |
-| zhou2019_prediabetes | 23 | on a table | both | not planned |  | Individuality score | Average pairwise distance between participants' median healthy baselines across selected molecules; no plan step. |
-| zhou2019_prediabetes | 24 | on a table | both | not planned |  | Association with time (rmcorr) | Repeated-measures correlation of delta expression with delta days per analyte; sensitivity set of 27 subjects; FDR. |
-| zhou2019_prediabetes | 25 | on a table | both | planned, different | step9_met_marker | Association with SSPG (partial Pearson correlation) | Steps 9 and 8 compare SSPG-defined groups by unadjusted group tests; no continuous SSPG, ppcor or BMI, age, sex adjustment. |
-| zhou2019_prediabetes | 26 | on a table | both | planned, different | step8_mb_marker | Insulin-resistant versus insulin-sensitive association in healthy baseline | Steps 8 and 9 use unadjusted CLR Mann-Whitney and log1p Welch tests; Methods uses covariate-adjusted partial correlation on every 'ome. |
-| zhou2019_prediabetes | 27 | on a table | both | planned, different | step8_mb_marker | AUC test for differential 'omics during stress events | Steps 8 and 9 compare insulin-resistant with insulin-sensitive, unpaired; no event stages, personal-baseline correction or AUC statistic. |
-| zhou2019_prediabetes | 28 | on a table | both | not planned |  | Linear regression with time covariate (benchmark for AUC test) | statsmodel OLS per feature with time and individual ID as covariates; benchmark against AUC test only. |
-| zhou2019_prediabetes | 29 | on a table | both | planned, different | step9_met_marker | Paired t-test per event category | Steps 9 and 8 are unpaired two-group tests on another grouping variable; no paired stage-versus-baseline design. |
-| zhou2019_prediabetes | 30 | before a table | other | not planned |  | Transcriptome size-factor normalisation and log(x + 0.5) | DESeq2 median-of-ratios size factors plus log(x + 0.5); plan has no transcriptome step. |
-| zhou2019_prediabetes | 31 | before a table | other | not planned |  | DESeq2 comparison for stage-wise transcript tests | DESeq2 Wald test as benchmark for stage-wise transcript tests; no plan step. |
-| zhou2019_prediabetes | 32 | on a table | metabolome | not planned |  | Ingenuity pathway analysis | Fisher exact enrichment and activation z-scores, integrated canonical pathways across four 'omes; no enrichment step in plan. |
-| zhou2019_prediabetes | 33 | on a table | both | planned, different | step11_wgcna | Fuzzy c-means clustering of temporal patterns | Step11 detects WGCNA-style co-occurrence modules instead of fuzzy c-means time-course clusters with elbow-selected k. |
-| zhou2019_prediabetes | 34 | on a table | both | not planned |  | Classifier data preparation (VST, size factor, z-transformation) | VST, size-factor correction, feature and HS-CRP sample filtering, z-transformation of all features; plan has no classifier. |
-| zhou2019_prediabetes | 35 | on a table | both | not planned |  | L1-regularised logistic regression and SVM classification | ROC/AUC per 'ome, combined and pairwise; 100 repeated subject-separated 70/30 splits; C tuned within training set. |
-| zhou2019_prediabetes | 36 | on a table | both | planned, different | step10_cross_corr | Within-individual correlation network (rmcorr) | Step10 is pooled Spearman for genera versus metabolites; no repeated-measures model, insulin-resistance stratification or intra-'ome pairs. |
-| zhou2019_prediabetes | 37 | on a table | both | planned, different | step10_cross_corr | Between-individual correlation network (partial correlation) | Step10 Spearman lacks sex, age, BMI correction and per-subject medians; only genus-metabolite pairs. |
-| zhou2019_prediabetes | 38 | on a table | both | planned, different | step10_cross_corr | Microbiome–host network (CLR + rmcorr) | Step10 uses Spearman on TSS-normalised microbiome, not per-level CLR plus rmcorr; host side limited to metabolites. |
-| zhou2019_prediabetes | 39 | on a table | microbiome | planned, different | step11_wgcna | SparCC microbial–microbial network | Step11 builds WGCNA-style co-occurrence modules; no SparCC parameters, 100 bootstrap P values, per-rank or group-specific networks. |
-| zhou2019_prediabetes | 40 | on a table | both | not planned |  | Personal outlier analysis | Per-subject log2 Z-scores against healthy-visit median; 95th-percentile outliers; outlier proportion per 'ome; no plan step. |
-| shibl2025_oral_obesity | 1 | before a table | microbiome | not planned |  | Read quality assessment of 16S reads (FastQC) | Plan starts from a feature table; it has no read-level quality-control step. |
-| shibl2025_oral_obesity | 2 | before a table | microbiome | not planned |  | ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal) | No amplicon denoising or ASV inference step in plan; ASV table is assumed as input. |
-| shibl2025_oral_obesity | 3 | before a table | microbiome | not planned |  | Taxonomic assignment of ASVs (RDP classifier, SILVA v138) | No taxonomic assignment step in plan. |
-| shibl2025_oral_obesity | 4 | before a table | microbiome | not planned |  | Sequence alignment (DECIPHER) and phylogenetic tree (phangorn) | No alignment or tree-building step in plan, although UniFrac steps need a phylogeny. |
-| shibl2025_oral_obesity | 5 | on a table | microbiome | not planned |  | Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs | No prevalence filtering or removal of eukaryotic and unresolved ASVs in plan. |
-| shibl2025_oral_obesity | 6 | on a table | other | not planned |  | Linear regression with VIF screening for BMI-associated variables | No covariate-selection regression or VIF screening in plan. |
-| shibl2025_oral_obesity | 7 | on a table | other | not planned |  | Cohort matching (MatchIt) | No cohort matching step in plan; obesity grouping is used as given. |
-| shibl2025_oral_obesity | 8 | on a table | other | not planned |  | PCA of blood and urine biomarkers (prcomp) | Plan PCA (step14) is on metabolite intensities, not blood and urine clinical markers. |
-| shibl2025_oral_obesity | 9 | on a table | other | not planned |  | Removal of sex effect from biomarkers (limma) | No sex-effect removal; plan's ComBat step (step11) targets metabolome batch effects. |
-| shibl2025_oral_obesity | 10 | on a table | other | not planned |  | EnvFit of metadata on biomarker composition | Catalogue has an envfit module but the plan contains no EnvFit step. |
-| shibl2025_oral_obesity | 11 | on a table | other | not planned |  | Random forest classifier on blood and urine biomarkers (AUC) | Plan's only random forest (step4) is the ASV classifier; no clinical-marker classifier planned. |
-| shibl2025_oral_obesity | 12 | before a table | microbiome | not planned |  | Demultiplexing of metagenomic reads (bcl2fastq2) | No raw-read demultiplexing in plan. |
-| shibl2025_oral_obesity | 13 | before a table | microbiome | not planned |  | Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC) | No read trimming or quality reporting (FastQC, MultiQC) in plan. |
-| shibl2025_oral_obesity | 14 | before a table | microbiome | not planned |  | Host read removal (metaWRAP, hg38) | No host-read filtering in plan. |
-| shibl2025_oral_obesity | 15 | before a table | microbiome | not planned |  | Taxonomic profiling (MetaPhlAn v4) | No metagenomic taxonomic profiling step in plan. |
-| shibl2025_oral_obesity | 16 | before a table | microbiome | not planned |  | Functional profiling (HUMAnN 3.5, CPM-normalised gene families) | No functional profiling in plan; catalogue's functional_prediction module is PICRUSt2-based and unused. |
-| shibl2025_oral_obesity | 17 | before a table | microbiome | not planned |  | De novo assembly (MEGAHIT) and assembly quality check (QUAST) | No metagenomic assembly or assembly quality assessment in plan. |
-| shibl2025_oral_obesity | 18 | before a table | microbiome | not planned |  | Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP) | No genome binning or MAG refinement in plan. |
-| shibl2025_oral_obesity | 19 | before a table | microbiome | not planned |  | MAG quality assessment (CheckM, MIMAG criteria) | No MAG quality assessment in plan. |
-| shibl2025_oral_obesity | 20 | before a table | microbiome | not planned |  | MAG taxonomic classification (GTDB-Tk) | No MAG taxonomic classification in plan. |
-| shibl2025_oral_obesity | 21 | before a table | microbiome | not planned |  | Gene prediction and functional annotation of MAGs (Bakta) | No gene prediction or annotation of MAGs in plan. |
-| shibl2025_oral_obesity | 22 | before a table | microbiome | not planned |  | MAG dereplication (FastANI, 95% ANI) and novel-species designation | No MAG dereplication or novelty assessment in plan. |
-| shibl2025_oral_obesity | 23 | before a table | microbiome | not planned |  | Phylogenomic tree of MAGs (GToTree, FastTree) | No phylogenomic tree inference in plan. |
-| shibl2025_oral_obesity | 24 | before a table | microbiome | not planned |  | MAG annotation curation and functional categories (DRAM) | No DRAM annotation curation or metabolic category inference in plan. |
-| shibl2025_oral_obesity | 25 | before a table | microbiome | not planned |  | Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG) | No pangenomics or COG/KEGG enrichment of MAGs in plan; pathway_kegg module unused. |
-| shibl2025_oral_obesity | 26 | before a table | metabolome | not planned |  | LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels) | Plan assumes a processed metabolite table; no peak picking, alignment, deconvolution or annotation. |
-| shibl2025_oral_obesity | 27 | on a table | microbiome | planned, same | step2_rarefaction | Rarefaction curves and rarefied alpha diversity (richness, Shannon) | Observed and Shannon metrics with 100 iterations match; 4,000-read depth threshold and sample exclusion not set. |
-| shibl2025_oral_obesity | 28 | on a table | microbiome | planned, different | step3_microbiome_alpha | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Plan compares richness by obesity group only; Kruskal-Wallis with Dunn post-hoc at 4,000 reads not specified. |
-| shibl2025_oral_obesity | 29 | on a table | microbiome | planned, different | step3_microbiome_alpha | Generalised linear mixed model of Shannon diversity on covariates | Plan compares Shannon between obesity groups; no mixed model with covariates and sample random effect. |
-| shibl2025_oral_obesity | 30 | on a table | microbiome | planned, same | step4_random_forest | Random forest classifier on ASVs, obese vs control (AUC, varImp) | Obesity grouping and 500 trees match; 80/20 split and repeated ten-fold CV not stated in plan. |
-| shibl2025_oral_obesity | 31 | on a table | microbiome | planned, same | step5_microbiome_pcoa_unifrac_uw | Beta diversity PCoA, unweighted UniFrac (ASV level) | Distance and ordination match; ASV-level input and the reference tree are not specified in plan. |
-| shibl2025_oral_obesity | 32 | on a table | microbiome | planned, same | step6_microbiome_pcoa_unifrac_w | Beta diversity PCoA, weighted UniFrac (ASV level) | Weighted UniFrac PCoA matches; the phylogenetic tree it needs is not built by any plan step. |
-| shibl2025_oral_obesity | 33 | on a table | microbiome | planned, same | step7_microbiome_pcoa_bray | Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts) | Distance and ordination match; log+1 transform of non-rarefied counts not specified in plan. |
-| shibl2025_oral_obesity | 34 | on a table | microbiome | not planned |  | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Plan's single Bray-Curtis PCoA (step7) serves the ASV analysis; no species-level metagenomic step. |
-| shibl2025_oral_obesity | 35 | on a table | microbiome | planned, different | step9_permanova | PERMANOVA of oral microbial composition on covariates (10,000 randomizations) | 10,000 permutations match; plan tests obesity only with Bray-Curtis, Methods tests multiple covariates. |
-| shibl2025_oral_obesity | 36 | on a table | microbiome | not planned |  | EnvFit of covariates on ordination axes (10,000 randomizations) | Catalogue has an envfit module but the plan contains no EnvFit step. |
-| shibl2025_oral_obesity | 37 | on a table | microbiome | not planned |  | Generalised linear mixed model of top 3 PCo axes on covariates | No mixed model of ordination axes on covariates in plan. |
-| shibl2025_oral_obesity | 38 | on a table | microbiome | planned, different | step8_unifrac | Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312) | Weighted UniFrac and 10,000 permutations match; plan tests obesity only, not 27 covariates, and omits EnvFit. |
-| shibl2025_oral_obesity | 39 | on a table | microbiome | not planned |  | Reduced-model association analysis repeated in 618 individuals | No reduced-model sensitivity analysis on the larger 618-individual cohort in plan. |
-| shibl2025_oral_obesity | 40 | on a table | microbiome | planned, different | step10_maaslin3 | Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR) | Plan uses MaAsLin3 with TSS normalisation; Methods uses MaAsLin2 on ASVs, species, pathways and enzymes. |
-| shibl2025_oral_obesity | 41 | on a table | metabolome | planned, same | step11_batch_correction | Batch-to-batch correction of LC-MS peaks | Methods names no correction method; plan uses ComBat on the metabolome preserving obesity. |
-| shibl2025_oral_obesity | 42 | on a table | metabolome | planned, same | step12_normalization_tss | Total sum normalisation of metabolites | Sum normalisation of the metabolome matches. |
-| shibl2025_oral_obesity | 43 | on a table | metabolome | planned, same | step13_normalization_log | Log transformation of metabolite abundances | log1p transformation of the metabolome matches the stated log transformation. |
-| shibl2025_oral_obesity | 44 | on a table | metabolome | planned, same | step14_metabolome_pca | PCA of metabolites (mean-centred, unit-variance scaled; Simca P16) | z-Score transformation equals mean-centering with unit-variance scaling; obesity grouping matches. |
-| shibl2025_oral_obesity | 45 | on a table | metabolome | not planned |  | PLS-DA of metabolites (obese vs control) | No PLS-DA in plan; catalogue has no PLS-DA module. |
-| shibl2025_oral_obesity | 46 | on a table | metabolome | not planned |  | OPLS-DA of metabolites (obese vs control) | Catalogue has an opls_da module but the plan does not include it. |
-| shibl2025_oral_obesity | 47 | on a table | metabolome | not planned |  | Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR) | No OPLS-DA VIP, p(corr) or t-test with FDR metabolite selection in plan; metabolome_marker module unused. |
-| shibl2025_oral_obesity | 48 | on a table | metabolome | not planned |  | Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst) | Catalogue has metabolite_class_enrichment module but the plan omits metabolite enrichment. |
-| shibl2025_oral_obesity | 49 | on a table | both | planned, same | step15_procrustes | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations) | Bray-Curtis, PCoA and 1,000 permutations match; the single step serves pathway and enzyme comparisons. |
-| shibl2025_oral_obesity | 50 | on a table | both | planned, partial | step16_cross_correlation | Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR) | Plan covers genus-metabolite Spearman only; species-level taxa, pathways and clinical markers are not covered. |
-| shibl2025_oral_obesity | 51 | on a table | both | not planned |  | Hierarchical clustering of the correlation matrix | No clustering of the correlation matrix in plan. |
-| shibl2025_oral_obesity | 52 | on a table | microbiome | not planned |  | Hypergeometric enrichment of obesity-related features in clusters | No hypergeometric enrichment test in plan. |
-| shibl2025_oral_obesity | 53 | on a table | both | not planned |  | Correlation network metrics (igraph: degree, betweenness, edge density, transitivity) | No correlation network or centrality metrics in plan. |
-| lloydprice2019_ibd |  |  |  | planned, different | step3_norm_metabolome | Transformation/normalisation of metabolite profiles before differential abundance testing | The Methods transform metabolite profiles by log with pseudo count 1 for zeros (and correct LC-MS drift with pooled reference samples); no z-score scaling of th |
-| lloydprice2019_ibd |  |  |  | planned, different | step10_permanova_mbx | PERMANOVA (adonis) of variance explained by diagnosis in metabolite profiles, Fig. 1F | Diagnosis as sole variable and the metabolome as data type match the Methods (metabolite profiles are among the Fig. 1F datasets), but the Methods computes Bray |
-| lloydprice2019_ibd |  |  |  | planned, different | step12_mbx_marker | Differential abundance of metabolite profiles by diagnosis with a linear mixed-effects model, Fig. 2A | The log1p transformation is close to the Methods' log transform with pseudocount 1, but the test and the covariates differ: the Methods fits a per-feature linea |
-| lloydprice2019_ibd |  |  |  | no counterpart | step17_volcano |  | Neither the Methods nor any figure legend of the paper describes a volcano plot; differentially abundant features are displayed only as density ridgeline plots  |
-| zhou2019_prediabetes |  |  |  | planned, different | step7_met_pca | Multidimensional scaling of healthy-visit profiles for each ome (metabolome included) showing separation between participants, Extended Data Fig. 2d | The Methods were obtained from PMC (author manuscript PMC6666404) and cross-checked on the publisher's page; no PCA of the metabolome and no ordination grouped  |
-
-## Table S40. Second, blind coverage audit of two papers against the first: analyses matched one to one by quote, and verdict agreement
-
-Two isolated sessions, one per paper, blind to the first audit, listed the analyses of the same Methods sections again on 2026-12-28 under the same rule and inputs (`coverage_second/BRIEF_*.md`). Matches: normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score. Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.
-
-| Paper | Analyses, first audit | Analyses, second audit | Matched one to one | Same verdict (of matched) | Same group (same / different or partial / not planned) | Same call on the paper's parameters | With the paper's parameters, first (of matched) | With the paper's parameters, second (of matched) | Both |
-|------|------|------|------|------|------|------|------|------|------|
-| zhou2019_prediabetes | 40 | 32 | 27 | 18 | 19 | 27 | 0 | 0 | 0 |
-| huang2021_mbio | 19 | 10 | 10 | 7 | 7 | 8 | 1 | 1 | 0 |
-| Shibl 2025 | 53 | 52 | 47 | 44 | 44 | 46 | 7 | 8 | 7 |
-| Lloyd-Price 2019 | 49 | 39 | 35 | 32 | 34 | 35 | 2 | 2 | 2 |
-| both papers | 161 | 133 | 119 | 101 | 104 | 116 | 10 | 11 | 9 |
-
-Matched analyses whose group differs
-
-| Paper | n, first | n, second | First verdict | Second verdict | Analysis, first audit | Analysis, second audit | Quote similarity |
-|------|------|------|------|------|-----------------------|---------------------|------|
-| Lloyd-Price 2019 | 7 | 6 | not planned | planned, different | Metabolite temporal drift normalisation with pooled reference samples | Metabolite drift correction with pooled references | 1.00 |
-| Shibl 2025 | 34 | 34 | not planned | planned, same | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Metagenomic species PCoA (Bray-Curtis) | 1.00 |
-| Shibl 2025 | 29 | 29 | planned, different | not planned | Generalised linear mixed model of Shannon diversity on covariates | GLMM for Shannon diversity covariates | 1.00 |
-| Shibl 2025 | 28 | 28 | planned, different | not planned | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Kruskal-Wallis with Dunn post-hoc on richness | 1.00 |
-| huang2021_mbio | 19 | 10 | planned, partial | planned, same | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Spearman co-occurrence network of multi-omics features (/rho/>0.6, FDR p<0.05, C | 1.00 |
-| huang2021_mbio | 15 | 9 | planned, same | planned, partial | CLR transformation of microbial taxonomic profiles | Differential abundance analysis of all measurement types (CLR for taxa, custom R | 1.00 |
-| huang2021_mbio | 14 | 8 | not planned | planned, different | PERMANOVA variance explained, salivary cytokines (each variable fitted independe | PERMANOVA variance quantification per variable (adonis) | 1.00 |
-| zhou2019_prediabetes | 39 | 31 | planned, different | not planned | SparCC microbial–microbial network | SparCC microbial co-occurrence networks with bootstrapping | 1.00 |
-| zhou2019_prediabetes | 33 | 27 | planned, different | not planned | Fuzzy c-means clustering of temporal patterns | Fuzzy c-means clustering of temporal response patterns | 1.00 |
-| zhou2019_prediabetes | 29 | 24 | planned, different | not planned | Paired t-test per event category | Paired t-tests per event stage versus personal baseline | 1.00 |
-| zhou2019_prediabetes | 27 | 22 | planned, different | not planned | AUC test for differential 'omics during stress events | AUC test for stress-event differential signatures | 1.00 |
-| zhou2019_prediabetes | 25 | 19 | planned, different | not planned | Association with SSPG (partial Pearson correlation) | Between-individual associations with SSPG (partial correlation) | 1.00 |
-| zhou2019_prediabetes | 16 | 13 | not planned | planned, different | log2(n + 1) transformation of transcript counts | Log transformation of MS intensities and transcript counts | 1.00 |
-| zhou2019_prediabetes | 24 | 29 | not planned | planned, different | Association with time (rmcorr) | Within-individual cross-omics correlations (rmcorr; CLR+rmcorr) | 0.93 |
-| zhou2019_prediabetes | 37 | 30 | planned, different | not planned | Between-individual correlation network (partial correlation) | Between-individual cohort-level correlation networks (pcor) | 0.70 |
-
-Analyses listed by one audit only
-
-| Paper | Listed by | n | Verdict | Analysis |
-|------|------|------|------|-----------------------|
-| Lloyd-Price 2019 | first audit only | 4 | not planned | Viral taxonomy assignment |
-| Lloyd-Price 2019 | first audit only | 8 | not planned | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) |
-| Lloyd-Price 2019 | first audit only | 9 | not planned | 16S read demultiplexing and pair merging (USEARCH) |
-| Lloyd-Price 2019 | first audit only | 12 | not planned | Taxonomic profiles by mapping reads to OTUs |
-| Lloyd-Price 2019 | first audit only | 13 | not planned | 16S sample QC filter (at least 1,000 mapped reads) |
-| Lloyd-Price 2019 | first audit only | 14 | not planned | Host RNA-seq demultiplexing and lane aggregation (Picard pipeline) |
-| Lloyd-Price 2019 | first audit only | 15 | not planned | Exome read alignment and pre-processing (Picard/GATK pipeline) |
-| Lloyd-Price 2019 | first audit only | 17 | not planned | Variant filtering to callset (GATK) |
-| Lloyd-Price 2019 | first audit only | 19 | not planned | MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts) |
-| Lloyd-Price 2019 | first audit only | 32 | planned, different | Viral presence/absence differential testing (logistic random-effects model) |
-| Lloyd-Price 2019 | first audit only | 36 | not planned | Linkage-disequilibrium pruning of SNPs (PLINK) |
-| Lloyd-Price 2019 | first audit only | 37 | not planned | Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK) |
-| Lloyd-Price 2019 | first audit only | 48 | not planned | Lenient cross-measurement temporal sample matching |
-| Lloyd-Price 2019 | first audit only | 49 | planned, partial | Cross-measurement association testing (covariate residualisation, HAllA Spearman) |
-| Shibl 2025 | first audit only | 12 | not planned | Demultiplexing of metagenomic reads (bcl2fastq2) |
-| Shibl 2025 | first audit only | 30 | planned, same | Random forest classifier on ASVs, obese vs control (AUC, varImp) |
-| Shibl 2025 | first audit only | 39 | not planned | Reduced-model association analysis repeated in 618 individuals |
-| Shibl 2025 | first audit only | 41 | planned, same | Batch-to-batch correction of LC-MS peaks |
-| Shibl 2025 | first audit only | 45 | not planned | PLS-DA of metabolites (obese vs control) |
-| Shibl 2025 | first audit only | 49 | planned, same | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutati |
-| huang2021_mbio | first audit only | 3 | not planned | Genus-level agglomeration of taxonomically assigned sequences |
-| huang2021_mbio | first audit only | 5 | not planned | Pooled QC samples for system stability (targeted and untargeted batches) |
-| huang2021_mbio | first audit only | 7 | not planned | Missing-value imputation (half of minimum value) |
-| huang2021_mbio | first audit only | 10 | planned, partial | PCoA of plaque microbiome |
-| huang2021_mbio | first audit only | 12 | planned, different | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) |
-| huang2021_mbio | first audit only | 13 | not planned | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) |
-| huang2021_mbio | first audit only | 16 | planned, same | Differential abundance of microbial taxa between time points or groups |
-| huang2021_mbio | first audit only | 17 | planned, different | Differential abundance of plaque metabolites between time points or groups |
-| huang2021_mbio | first audit only | 18 | not planned | Differential abundance of salivary cytokines between time points or groups |
-| zhou2019_prediabetes | first audit only | 3 | not planned | 16S read processing and quality control |
-| zhou2019_prediabetes | first audit only | 5 | not planned | mWGS read processing |
-| zhou2019_prediabetes | first audit only | 8 | not planned | LC–MS feature processing and filtering |
-| zhou2019_prediabetes | first audit only | 15 | planned, different | Log transformation of metabolite and protein intensities |
-| zhou2019_prediabetes | first audit only | 17 | not planned | Microbial taxa and gene prevalence filtering |
-| zhou2019_prediabetes | first audit only | 19 | not planned | Cohort and individual interquartile range |
-| zhou2019_prediabetes | first audit only | 21 | not planned | Variance explained by fixed factors (ANOVA) |
-| zhou2019_prediabetes | first audit only | 23 | not planned | Individuality score |
-| zhou2019_prediabetes | first audit only | 30 | not planned | Transcriptome size-factor normalisation and log(x + 0.5) |
-| zhou2019_prediabetes | first audit only | 34 | not planned | Classifier data preparation (VST, size factor, z-transformation) |
-| zhou2019_prediabetes | first audit only | 36 | planned, different | Within-individual correlation network (rmcorr) |
-| zhou2019_prediabetes | first audit only | 38 | planned, different | Microbiome–host network (CLR + rmcorr) |
-| zhou2019_prediabetes | first audit only | 40 | not planned | Personal outlier analysis |
-| Lloyd-Price 2019 | second audit only | 7 | not planned | MSGF+ peptide identification with decoy FDR |
-| Lloyd-Price 2019 | second audit only | 27 | not planned | LD pruning, IBD estimation and genetic PCs |
-| Lloyd-Price 2019 | second audit only | 38 | not planned | Lenient cross-omic temporal matching |
-| Lloyd-Price 2019 | second audit only | 39 | planned, partial | Residualized HAllA cross-omic associations |
-| Shibl 2025 | second audit only | 27 | planned, same | Alpha diversity comparison between obesity groups |
-| Shibl 2025 | second audit only | 30 | planned, partial | Random forest classifier on ASVs |
-| Shibl 2025 | second audit only | 39 | not planned | EnvFit on weighted UniFrac PCo axes |
-| Shibl 2025 | second audit only | 42 | planned, same | Total sum normalization of metabolites |
-| Shibl 2025 | second audit only | 48 | planned, same | Procrustes analysis of microbiome-metabolite ordinations |
-| zhou2019_prediabetes | second audit only | 6 | not planned | Metagenomic shotgun read processing |
-| zhou2019_prediabetes | second audit only | 15 | not planned | Cohort and individual interquartile-range dispersion analysis |
-| zhou2019_prediabetes | second audit only | 18 | not planned | Longitudinal associations with time (rmcorr/LME, FDR) |
-| zhou2019_prediabetes | second audit only | 21 | planned, different | Metabolite differences between insulin-resistant and insulin-sensitive baselines |
-| zhou2019_prediabetes | second audit only | 32 | not planned | Outlier analysis via per-subject Z-scores |
-
-## Table S41. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
+## Table S39. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
 
 | Paper | Level | Data | Analyses | Planned, same | Planned, different | Planned, partial | Not planned | Planned, same (%) |
 |-------|------|---------|------|------|------|------|------|------|
@@ -3339,18 +3073,18 @@ Analyses listed by one audit only
 | shibl2025_oral_obesity | on a table | microbiome or metabolome data | 28 | 10 | 5 | 1 | 12 | 35.7 |
 | shibl2025_oral_obesity | not classified | all data | 0 | 0 | 0 | 0 | 0 |  |
 
-Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 39; they are not counted in this table unless the completion audit linked them.
+Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 36; they are not counted in this table unless the completion audit linked them.
 
-## Table S42. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
+## Table S40. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
 
 | Statement | In the paper | Platform and independent computation | Reading |
-|------|-----------------------------|------------------------------------------------------------|-------------------------------------------------------|
-| S1 | CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26) | {"independent": {"gini_simpson_mean": {"CD": 0.9117, "UC": 0.9042, "nonIBD": 0.9157}, "shannon_mean": {"CD": 2.8474, "UC": 2.8754, "nonIBD": 2.9582}, "CD_vs_nonIBD_p": 3.317295207585015e-08, "UC_vs_nonIBD_p": 0.06138484345879167, "gini_simpson_kruskal_H": 30.64, "gini_simpson_kruskal_p": 2.217111195476875e-07, "shannon_kruskal_H": 41.1, "shannon_kruskal_p": 1.1878792501571782e-09}, "platform_plan_as_generated": {"module": "microbiome_alpha", "test": "Kruskal-Wallis test", "shannon_p": 1.1878792501571782e-09, "simpson_p": 2.217111195476875e-07}} | agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent |
-| S2 | inter-individual variation is largest; IBD phenotype captures little variation | {"independent_unstratified": {"pseudo_F": 4.76, "R2": 0.0118, "p": 0.001, "n_samples": 800, "note": "computed on a random subset of 800 samples for speed"}, "platform_plan_as_generated": {"outcome": "step_error", "error": "subject column 'subject' not found in metadata"}, "platform_one_parameter_set_by_hand": {"pseudo_f": 9.575382085760808, "r_squared": 0.011577399464620892, "pvalue": 0.419, "significant": false, "n_samples": 1638, "n_permutations": 999}} | agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42) |
-| S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 64, "nonIBD significant": 766, "n_significant_total": 830}} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
-| S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06, "kruskal_H": 23.19}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": null}} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
+|------|-----------------------------|------------------------------------------------------------|------------------------------------------------------------|
+| S1 | CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26) | {"independent": {"gini_simpson_mean": {"CD": 0.9117, "UC": 0.9042, "nonIBD": 0.9157}, "shannon_mean": {"CD": 2.8474, "UC": 2.8754, "nonIBD": 2.9582}, "CD_vs_nonIBD_p": 3.317295207585015e-08, "UC_vs_nonIBD_p": 0.06138484345879167, "gini_simpson_kruskal_H": 30.64, "gini_simpson_kruskal_p": 2.217111195476875e-07, "shannon_kruskal_H": 41.1, "shannon_kruskal_p": 1.1878792501571782e-09}, "platform_plan_as_generated": {"module": "microbiome_alpha", "test": "Kruskal-Wallis test", "shannon_p": 1.1878792501571782e-09, "simpson_p": 2.217111195476875e-07}, "verdict": "agrees in direction only"} | agrees in direction (CD below non-IBD; UC below it without significance, Mann–Whitney P = 0.06); the omnibus Kruskal–Wallis P (2.2 × 10⁻⁷) lies outside the 0.001 to 0.3 expected in advance, because samples, not subjects, are treated as independent |
+| S2 | inter-individual variation is largest; IBD phenotype captures little variation | {"independent_unstratified": {"pseudo_F": 4.76, "R2": 0.0118, "p": 0.001, "n_samples": 800, "note": "computed on a random subset of 800 samples for speed"}, "platform_plan_as_generated": {"outcome": "step_error", "error": "subject column 'subject' not found in metadata"}, "platform_one_parameter_set_by_hand": {"pseudo_f": 9.575382085760808, "r_squared": 0.011577399464620892, "pvalue": 0.419, "significant": false, "n_samples": 1638, "n_permutations": 999}, "verdict": "agrees"} | agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42) |
+| S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 64, "nonIBD significant": 766, "n_significant_total": 830}, "verdict": "differs"} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
+| S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06, "kruskal_H": 23.19}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": null}, "verdict": "differs"} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
 
-## Table S43. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
+## Table S41. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
 
 Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Right hits: 8.
 
@@ -3422,7 +3156,7 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | miss | urine_multisite | Gender | sex | agp_2018 | None |  |
 | false hit | urine_multisite | Position |  | saliva_multisite | Position | exact |
 
-## Table S44. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
+## Table S42. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
 
 Built and run after every pre-registered measurement (SM6); none enters a headline number. Rule planner: 8 as expected, 17 planned when it should not have, 5 asked instead of planning. Language model (prompt v1): 14 as expected, 1 planned when it should not have, 15 asked. Verdicts: exact, the expected answer; wrong-plan, a plan where a clarification or refusal was expected or a different plan than the base item's; wrong-clarified, a clarification where the base item's plan was expected; clarified, the expected clarification.
 
@@ -3459,7 +3193,7 @@ Built and run after every pre-registered measurement (SM6); none enters a headli
 | UE29 | vague | clarification | wrong-plan | clarified |
 | UE30 | vague | clarification | wrong-plan | clarified |
 
-## Table S45. Null-calibration simulations
+## Table S43. Null-calibration simulations
 
 Four modules were simulated against their real service functions (SM13), read from `results/null_calibration.json`: differential prevalence, 4.9% of features below 0.05 under the null (nominal 5%), with a distribution of probabilities that departs from uniform (KS D = 0.1036, n = 5996); metabolite class enrichment, 2.0% of class P values below 0.05, conservative, KS D = 0.2765 (n = 895); environmental-vector fitting, 4.3% below 0.05 and uniform (KS D = 0.0483, p = 0.1173); causal-effect estimation, 95% intervals covering the planted effect of 1.5 in 95.5% of 400 cross-sectional replicates (mean bias 0.1006) and 95.8% of 400 longitudinal-clustered replicates (mean bias 0.0937). Since software commit a4de855 the two departing modules carry a calibration note in their statistics, a registry constraint and a method-database caution.
 
@@ -3471,7 +3205,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 | causal_effect (cross-sectional WLS/HC1) | 400 reps, planted ATE = 1.5, confounded exposure, correct PS | coverage 0.955 | bias 0.1006 |
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
-## Table S46. Adversarial entity-resolution evaluation within a study
+## Table S44. Adversarial entity-resolution evaluation within a study
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
 |------|------|------|------|------|
@@ -3483,7 +3217,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 
 Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1.0, outcome-guard 1.0.
 
-## Table S47. Module registry: category by implementation class
+## Table S45. Module registry: category by implementation class
 
 | Category | R bridge | Python | Native | Approximation | total |
 |------|------|------|------|------|------|
@@ -3494,7 +3228,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | visualization | 0 | 4 | 3 | 0 | 7 |
 | total | 8 | 45 | 11 | 2 | 66 |
 
-## Table S48. Measured language-model usage by scenario (platform log)
+## Table S46. Measured language-model usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
 |------|------|------|------|------|------|
@@ -3505,7 +3239,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | probe_b4 | 1 | 3060 | 3060.0 | 0 | glm-4.7 |
 | write_paper_polish | 107 | 49237 | 460.2 | 0 | glm-4.7 |
 
-## Table S49. Planted-chain mediation: ground truth versus recovery
+## Table S47. Planted-chain mediation: ground truth versus recovery
 
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
 |------|------|------|------|
@@ -3513,7 +3247,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | b | 1.2 | 1.1288 | — |
 | indirect a×b | 1.44 | 1.6488 | 0.946–2.401 |
 
-## Table S50. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
+## Table S48. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
 
 The first report of the four replays, made before the recorded replay of the same plans (34); where the two differ the recorded replay is the evidence the text uses.
 
@@ -3532,7 +3266,7 @@ The first report of the four replays, made before the recorded replay of the sam
 | Case-control metabolomics | Huang 2021 | 5/5 |
 | Paired intervention 16S | Huang 2021 | 9/9 |
 
-## Table S51. Tests, sample-data acceptance and browser-level runs
+## Table S49. Tests, sample-data acceptance and browser-level runs
 
 Backend test suite at the shipped commit (1bb3a27c8cc3066f65561a188d3cf865c20ed046): 1847 passed, 0 failed, 2 skipped of 1849; 399 in planner test files.
 Sample-data acceptance: 13 of 13 datasets pass. A dataset passes when no step fails or when the plan returns a clarification; a clarification counts as a pass whether or not it is right.
@@ -3554,7 +3288,7 @@ Browser-level suite: 73 of 74 pass; failing: none; recorded cause: none.
 | collections/moving-pictures | True | honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a |
 | collections/agp-2018 | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
 
-## Table S52. Correction of the measurement environment: the record as written before the corrected runs
+## Table S50. Correction of the measurement environment: the record as written before the corrected runs
 
 # Measurement-environment correction (written before the corrected runs)
 
@@ -3656,7 +3390,7 @@ were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
 Consequence for the record: from here on a frozen version is run only in a
 container that holds its commit's whole application tree.
 
-## Table S53. Session ledger: every agent session of this study since 13 December 2026
+## Table S51. Session ledger: every agent session of this study since 13 December 2026
 
 From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
 
@@ -3801,8 +3535,12 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-29 03:34:19 | 03:44:35 | 10.3 | 180,491 (150,592) / 24,511 | 4 | refusal-text reading | 203 |
 | 12-29 03:35:03 | 03:37:17 | 2.2 | 332,357 (282,240) / 15,138 | 11 | coverage audit | 33 |
 | 12-29 03:35:08 | 03:42:36 | 7.5 | 471,539 (370,496) / 56,008 | 13 | coverage audit | 33 |
+| 12-29 04:54:04 | 05:04:58 | 10.9 | 2,243,548 (2,092,416) / 72,785 | 23 | review | 34 |
+| 12-29 04:54:04 | 05:03:01 | 8.9 | 772,818 (653,632) / 58,883 | 15 | review | 34 |
+| 12-29 04:54:04 | 05:04:46 | 10.7 | 800,146 (694,528) / 43,941 | 17 | review | 34 |
+| 12-29 05:11:27 | 05:13:35 | 2.1 | 96,819 (53,760) / 8,816 | 3 | other | 27 |
 
-## Table S54. Platform comparison (architectural)
+## Table S52. Platform comparison (architectural)
 
 | Capability | MicrobiomeAnalyst [[dhariwal2017,lu2023]] | QIIME 2 [[bolyen2019]] | Galaxy (with nf-core) [[afgan2018,ewels2020]] | MetaboT [[bekbergenova2026]] | Meta2bAnalyst |
 |----------|------|------|------|------------|--------------------------|
@@ -3814,12 +3552,12 @@ From the agent runtime's session records. the records hold each session's first 
 | Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one retry of a failing step, refusal finality, on every plan |
 | Planning-accuracy evaluation | None reported | None reported | None reported | 49-question expert-authored benchmark | 50-request development benchmark; request sets blind to frozen planner versions (9 to 17) |
 | Regression testing of plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
-| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (48) |
+| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (46) |
 | Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |
 
 The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.
 
-## Table S55. The shipped module library (80 modules at commit 1bb3a27): category, required inputs and fidelity record
+## Table S53. The shipped module library (80 modules at commit 1bb3a27): category, required inputs and fidelity record
 
 | Module | Category | Required inputs | Fidelity record | Reference implementation | What running it needs |
 |------|------|-------|------|-------------|------|
@@ -3906,7 +3644,7 @@ The comparison is architectural. The figures quoted for other systems are theirs
 
 Fidelity records are the registry's own words, read as the executor reads them: published software (the original R package through the embedded bridge, or a published Python implementation); reimplementation of a published method; in the style of a published approach; disclosed approximation; or no record (standard procedures, utilities, and Python implementations of named methods not compared with reference software).
 
-## Table S56. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells at commit 1bb3a27)
+## Table S54. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells at commit 1bb3a27)
 
 | Dataset | Cells | Complete | Refused (error caught) | Crashed or timed out | Condition named in the text (most frequent) |
 |------|------|------|------|------|-------------------------------------------------------|
@@ -3920,9 +3658,9 @@ Fidelity records are the registry's own words, read as the executor reads them: 
 | multi-omics | 80 | 74 | 6 | 0 | needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1); needs a metadata column the dataset lacks (1) |
 | multi-site-multi-omics | 80 | 67 | 13 | 0 | needs a metadata column the dataset lacks (8); needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1) |
 
-A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S57).
+A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S55).
 
-## Table S57. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
+## Table S55. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
 
 Read from the per-cell records of the distributed matrix (`params` of every record in `docs/validation/sample_data_modules/matrix.json` of the software repository): for each dataset, the distinct values its cells hold for the columns a user of that dataset would name. One parameterization per cell was run; a module's own parameters vary by module and stay in the per-cell record.
 
@@ -3938,7 +3676,55 @@ Read from the per-cell records of the distributed matrix (`params` of every reco
 | multi-omics | Group; Timepoint | Low_bleeder | High_bleeder | Host_ID | Timepoint; Day | Plaque | Bleeding | Age, Gender, Smoking |
 | multi-site-multi-omics | Group | S_PD | S_N | — | — | Position | Age | Gender |
 
-## Table S58. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
+## Table S56. The acceptance matrix's parameters derived a second time, blind to the first derivation, and the whole matrix re-run under the second derivation
+
+The eight roles of each dataset (group, reference level, case level, subject, time, site, outcome and covariates) were named again by one isolated language-model session given only the metadata summaries of the nine datasets and the role definitions (`matrix_mapping_second/BRIEF.md`, `metadata_summaries.json`; its answers in `mappings_blind.json`). The driver's mappings are `FAMILY` of `scripts/sample_data_module_matrix.py`. 54 of the 72 roles agree. Both derivations are model sessions'; agreement shows that the metadata make a role plain, not that a person would choose alike. The whole matrix was then run once more, in the backend image of the release commit and with the same driver, under the second derivation for all nine datasets (the eight roles of the driver's per-dataset mapping replaced for every dataset; the driver's module-specific parameters are not roles and were left as written): 720 cells, 637 with other parameters than under the first derivation and 3 with another status; the rows that changed status are listed. Under the first derivation the same 720 cells had {"error": 260, "complete": 460}; under the second, {"error": 263, "complete": 457} (the driver's class name for a refused cell is `error`). A re-run of the whole matrix in which the driver's own mappings were left in place gave the same status in all 720 cells ({"error": 260, "complete": 460}), the run-to-run control (`matrix_mapping_second/sensitivity/replicate/`). In the dataset whose two derivations agree on every role (crc-shotgun), 0 of 80 cells changed status (`matrix_mapping_second/sensitivity/`). Computed by `scripts/matrix_mapping_second.py` (`results/v9/matrix_mapping_second/agreement.json`).
+
+| Dataset | Roles agreeing | Role | First derivation | Second derivation |
+|-------|------|------|------|------|
+| microbiome | 7 of 8 | outcome_column | "Bleeding" | "Halimeter" |
+| metabolome | 7 of 8 | outcome_column | "Bleeding" | "Halimeter" |
+| multi-omics | 7 of 8 | outcome_column | "Bleeding" | "Halimeter" |
+| multi-site-multi-omics | 4 of 8 | reference_group | "S_N" | "U_N" |
+| multi-site-multi-omics | 4 of 8 | case_group | "S_P" | "U_P" |
+| multi-site-multi-omics | 4 of 8 | outcome_column | "Age" | null |
+| multi-site-multi-omics | 4 of 8 | covariates | ["Gender"] | ["Gender", "Age"] |
+| hmp2-ibd-multi-omics | 5 of 8 | time_column | null | "week_num" |
+| hmp2-ibd-multi-omics | 5 of 8 | outcome_column | "age" | null |
+| hmp2-ibd-multi-omics | 5 of 8 | covariates | ["sex", "site"] | ["age", "sex", "race", "antibiotics"] |
+| metacardis-cardiometabolic | 6 of 8 | outcome_column | "crp" | "hba1c" |
+| metacardis-cardiometabolic | 6 of 8 | covariates | ["age", "sex", "bmi"] | ["age", "sex", "bmi", "diabetes"] |
+| 2brad-m-example | 6 of 8 | outcome_column | "age" | null |
+| 2brad-m-example | 6 of 8 | covariates | ["sex", "bmi"] | ["age", "sex", "bmi"] |
+| humann3-page-example | 4 of 8 | group_column | "Bleeding" | "Plaque" |
+| humann3-page-example | 4 of 8 | reference_group | "No" | "Low" |
+| humann3-page-example | 4 of 8 | case_group | "Yes" | "High" |
+| humann3-page-example | 4 of 8 | site_column | "Plaque" | null |
+| crc-shotgun | 8 of 8 | — | — | — |
+
+Cells whose status changed under the second derivation
+
+| Dataset | Module | Status, first derivation | Status, second derivation |
+|------|--------|------|------|
+| 2brad-m-example | `bidirectional_mediation` | complete | refused |
+| multi-site-multi-omics | `bidirectional_mediation` | complete | refused |
+| hmp2-ibd-multi-omics | `bidirectional_mediation` | complete | refused |
+
+Cells under the second derivation, by dataset and status
+
+| Dataset | complete | error |
+|------|------|------|
+| 2brad-m-example | 66 | 14 |
+| crc-shotgun | 34 | 46 |
+| hmp2-ibd-multi-omics | 63 | 17 |
+| humann3-page-example | 22 | 58 |
+| metabolome | 24 | 56 |
+| metacardis-cardiometabolic | 65 | 15 |
+| microbiome | 43 | 37 |
+| multi-omics | 74 | 6 |
+| multi-site-multi-omics | 66 | 14 |
+
+## Table S57. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
 
 Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit. The last column says whether a planted-structure test (Supplementary Methods 17) existed for the module when the defect was present and whether it would have caught it.
 
@@ -3951,7 +3737,7 @@ Found by reading every refusal text and every completed result of the matrix; th
 | data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` | none: a utility without a fidelity record |
 | `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` | none at the time: the planted test was written with the fix (2026-12-28) and asserts both that the planted edges are recovered and that the network is far from complete; a recovery-only check would have passed on the complete network |
 
-## Table S59. Abbreviations
+## Table S58. Abbreviations
 
 Expanded at first use in the main text where the text allows; listed here once for reference.
 
@@ -3979,7 +3765,7 @@ Expanded at first use in the main text where the text allows; listed here once f
 | StARS | stability approach to regularization selection |
 | VIP | variable importance in projection |
 
-## Table S60. Workflow Builder round trip: every playbook, three runs each
+## Table S59. Workflow Builder round trip: every playbook, three runs each
 
 | Playbook | Steps | Plan identical after save and load | Layout identical | Same steps and outcomes | Statistics identical (engine repeat) | Statistics identical (round trip) | Steps with statistics compared | Largest relative difference | Seconds (run 1 + run 2 + reloaded) |
 |---------|------|------|------|------|------|------|------|------|------|
@@ -4003,7 +3789,7 @@ What the save endpoint refuses
 
 Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the event stream the browser could not parse: 0.
 
-## Table S61. Tests of account isolation, of the execution stream and of determinism
+## Table S60. Tests of account isolation, of the execution stream and of determinism
 
 | Test file (class) | Tests | What it pins |
 |--------------|------|------------------------------------------------------------|
@@ -4016,7 +3802,7 @@ Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the e
 
 End-to-end specifications of the software repository (`frontend/e2e/`): `analysis.spec.ts`, `footer.spec.ts`, `home.spec.ts`, `mcp_access.spec.ts`, `modules.spec.ts`, `paper2agent.spec.ts`, `paper_saved_plan.spec.ts`, `playbooks.spec.ts`, `upload.spec.ts`, `workflow_builder.spec.ts`; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.
 
-## Table S62. Planner versions against request sets (the first table of the previous version of this manuscript)
+## Table S61. Planner versions against request sets (the first table of the previous version of this manuscript)
 
 | Planner | Set A | Set B | Set C | Set D | Set E | Set F | Set G | Set H |
 |---|---|---|---|---|---|---|---|---|
@@ -4032,7 +3818,7 @@ End-to-end specifications of the software repository (`frontend/e2e/`): `analysi
 
 Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the same commit as the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
 
-## Table S63. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
+## Table S62. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
 
 One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
 
@@ -4047,7 +3833,7 @@ One row per request set. Requests are given as all (supported / refusal); source
 | Set G | 42 (15 / 27) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 | Set H | 67 (17 / 50) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 
-## Table S64. What was measured against what ships: the three gaps between the evaluated and the released configurations
+## Table S63. What was measured against what ships: the three gaps between the evaluated and the released configurations
 
 Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed.
 
@@ -4057,7 +3843,7 @@ Each gap is disclosed where its numbers appear (Results; Discussion). The first 
 | Production configuration of the planner | simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7) | the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification | running the fallback prompt on eight sets needs the paid model endpoint | Results (planner); SM7; Table 1 |
 | The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
 
-## Table S65. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
+## Table S64. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
 
 Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 45 carried no record and 37 gave the same result in both runs; of the 27 with a record, 8 completed as written with a different result and no error, 13 were refused as written and completed reconciled, 6 gave the same result; 14 steps refused in both runs. The 21 steps the layer changed are listed with what the live replay recorded for each. The outcome of a run is read as the live execution path reads a step: an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete. This table counts runs of a step alone, without the retry; the replay of the same plans through the execution endpoint (Results; SM10) counts a step only when it was reached and keeps its record only when it completed. The two records joined on plan, dataset and step: of the 54 steps the replay completed, 54 complete here and 0 are refused here (run alone, without the retry); of the 14 the replay refused, 14 are refused here and 0 complete here; of the 4 the replay did not reach (a dependency had failed), 4 complete and 0 are refused here; among the steps complete in both, run as written 33 give the same result, 8 a different result and 13 are refused. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 04:40:53 by `scripts/paper_plan_ablation.py`.
 
@@ -4085,7 +3871,7 @@ Every analysis step of the five replays (the four plans on the bundled gingival 
 | lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 | lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 
-## Table S66. Which modules state in their result what computed it
+## Table S65. Which modules state in their result what computed it
 
 Every module was run once more inside the backend image of the release commit, through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result was searched for an engine statement: a key named `engine`, `r_engine_used`, `is_approximation` or `fidelity` at any depth, a provenance record carrying one of them, or a string value in the form of an engine identifier; a figure's plot data was excluded. Of 80 modules, 74 ran and 74 completed on the dataset chosen; 28 state an engine and 46 do not. By the fidelity class of the registry: 5 of 7 published software; 8 of 12 reimplementation; 7 of 7 in the style of; 2 of 4 approximation; 6 of 44 not stated. The 6 modules that complete on no dataset of the matrix were not run: `functional_prediction`, `knowledge_linked_association`, `pathway_kegg`, `source_tracking`, `strain_analyzer`, `unifrac`. The statement is the convention of the modules built for the eight-step protocol (a `provenance` record naming the engine and the reference), of the modules with an R bridge (which name the engine that ran, or say whether the R engine ran) and of six modules without a fidelity record, which keep it beside their statistics or parameters. A module with one Python implementation and no such convention carries none: among the 46 are the two that run a published Python library (the cross-omics correlation and PERMANOVA), four reimplementations and the two approximations MaAsLin3 and the metabolic contribution, which the registry names as approximations and their results do not. Run by `scripts/engine_statement_check.py` (`results/v9/engine_statement.json`).
 
@@ -4166,7 +3952,7 @@ Every module was run once more inside the backend image of the release commit, t
 | `volcano` | not stated | multi-omics | no | — | — |
 | `wgcna` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules |
 
-## Table S67. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
+## Table S66. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
 
 A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.
 

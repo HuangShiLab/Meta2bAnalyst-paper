@@ -20,7 +20,7 @@ software source is in
   and entity-resolution evaluations, the second coverage audit, the second
   blind audit of every paper's coverage and its agreement with the first
   (`paper_plan_provenance/coverage_second/`), generated Table 1 and
-  Supplementary Tables S1–S67, LLM usage extracts, mediation ground truth.
+  Supplementary Tables S1–S66, LLM usage extracts, mediation ground truth.
 - `figures/`: publication figures (five main figures and six supplementary
   figures in pdf/svg/png/tiff, the sixth a screen capture of the plan-review
   interface, regenerated from the frozen JSONs by
@@ -59,7 +59,8 @@ software source is in
   protocol), and the Workflow Builder (a canvas whose saved workflows are
   plans: save, list, load and re-run; `results/v9/workflow_builder_equivalence.json`
   records the round trip, three runs per playbook; the same record made on
-  the workflow's x86 runner and compared with the arm64 one is
+  the workflow's x86 runner and compared with the arm64 one over every
+  step that completed on both hosts is
   `results/v9/workflow_builder_equivalence_x86.json`).
   Every plan the interface proposes is shown, before confirmation, with what
   the executor will change in it and which steps it will refuse on the session's
@@ -80,6 +81,12 @@ software source is in
   cell for cell except in recorded run times). Every refusal text was then read by
   two further blind sessions under one written rule and screened for the
   signatures of a software fault (`results/v9/matrix_refusal_reading.json`).
+  The matrix's per-dataset column mappings were derived a second time by one
+  blind session given only the metadata summaries (54 of 72 roles agree), and
+  the whole matrix was then run again under that second derivation, in the
+  backend image of the release commit with the same driver
+  (`results/v9/matrix_mapping_second/`, the 720 re-run cells under
+  `sensitivity/`; `scripts/matrix_mapping_second.py`).
 - Which modules state in their result what computed it: every module run
   once more through the matrix driver in the backend image at the release
   commit and its whole result searched for an engine statement

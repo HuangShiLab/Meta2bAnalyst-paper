@@ -1,0 +1,243 @@
+{
+ "_meta": {
+  "what": "the eight column roles of each acceptance-matrix dataset derived a second time by one isolated language-model session blind to the driver's mappings, compared role by role; and the whole matrix re-run under the second derivation",
+  "how": "the session was given results/v9/matrix_mapping_second/metadata_summaries.json (columns, distinct counts, example values, numeric share; no mapping) and BRIEF.md; the driver's mappings are FAMILY of scripts/sample_data_module_matrix.py at the release commit; the sensitivity run used a copy of the driver with the eight roles of FAMILY replaced for all nine datasets by the second derivation's (for a dataset whose two derivations agree on every role the replacement equals the driver's); the driver's module-specific parameters are not roles and were left as written; backend image of the release commit, the same driver otherwise, six containers in parallel. The replicate is a first attempt whose replacement was placed after the entry point and so did not take effect: the whole matrix ran with the driver's own mappings (params_differing_from_first is 0) and is kept as the run-to-run control",
+  "limitation": "both derivations are model sessions'; agreement between them shows that the metadata make a role plain, not that a person would choose alike",
+  "date": "2026-12-29"
+ },
+ "roles_agreeing": 54,
+ "roles_total": 72,
+ "per_role_disagreements": {
+  "outcome_column": 7,
+  "reference_group": 2,
+  "case_group": 2,
+  "covariates": 4,
+  "time_column": 1,
+  "group_column": 1,
+  "site_column": 1
+ },
+ "datasets_whose_grouping_differs": [
+  "multi-site-multi-omics",
+  "hmp2-ibd-multi-omics",
+  "humann3-page-example"
+ ],
+ "per_dataset": {
+  "microbiome": {
+   "agree": 7,
+   "note": "Timepoint (with messy labels) competes with Visit and Day, Plaque may be a sub-site rather than a true body-site column, and Halimeter could be replaced by Mazza, Plaque_weight, sps or the Delta_R* columns as the numeric outcome.",
+   "differences": {
+    "outcome_column": {
+     "driver": "Bleeding",
+     "blind": "Halimeter"
+    }
+   }
+  },
+  "metabolome": {
+   "agree": 7,
+   "note": "Timepoint competes with the cleaner Visit column and Halimeter could be replaced by Mazza or the Delta_R* columns as the numeric outcome.",
+   "differences": {
+    "outcome_column": {
+     "driver": "Bleeding",
+     "blind": "Halimeter"
+    }
+   }
+  },
+  "multi-omics": {
+   "agree": 7,
+   "note": "Matched_metadata_261.tsv was chosen over Matched_metabolites_metadata_261.txt because it has more columns (20 vs 16), and Timepoint competes with Visit/Day while Plaque may be a sub-site rather than a body site.",
+   "differences": {
+    "outcome_column": {
+     "driver": "Bleeding",
+     "blind": "Halimeter"
+    }
+   }
+  },
+  "multi-site-multi-omics": {
+   "agree": 4,
+   "note": "Both metadata tables tie at 5 columns so I used Urine_metadata.txt (saliva levels are S_-prefixed), Position is constant within each single-site table, Group mixes site and condition in one label, and subjects are only recoverable from the sample-ID prefix.",
+   "differences": {
+    "reference_group": {
+     "driver": "S_N",
+     "blind": "U_N"
+    },
+    "case_group": {
+     "driver": "S_P",
+     "blind": "U_P"
+    },
+    "outcome_column": {
+     "driver": "Age",
+     "blind": null
+    },
+    "covariates": {
+     "driver": [
+      "Gender"
+     ],
+     "blind": [
+      "Gender",
+      "Age"
+     ]
+    }
+   }
+  },
+  "hmp2-ibd-multi-omics": {
+   "agree": 5,
+   "note": "UC is a second disease level besides the chosen CD case level, the 'site' column is recruiting centre rather than body site so site_column is null, and repeated week_num values exist without any participant identifier column.",
+   "differences": {
+    "time_column": {
+     "driver": null,
+     "blind": "week_num"
+    },
+    "outcome_column": {
+     "driver": "age",
+     "blind": null
+    },
+    "covariates": {
+     "driver": [
+      "sex",
+      "site"
+     ],
+     "blind": [
+      "age",
+      "sex",
+      "race",
+      "antibiotics"
+     ]
+    }
+   }
+  },
+  "crc-shotgun": {
+   "agree": 8,
+   "note": "Only sample_id and Group are available, so every optional column is null and there are no covariates.",
+   "differences": {}
+  },
+  "metacardis-cardiometabolic": {
+   "agree": 6,
+   "note": "IHD was chosen as the case level although MMC and UMCC are additional patient groups, and hba1c could be replaced by crp, triglycerides, adiponectin or blood pressure as the numeric outcome.",
+   "differences": {
+    "outcome_column": {
+     "driver": "crp",
+     "blind": "hba1c"
+    },
+    "covariates": {
+     "driver": [
+      "age",
+      "sex",
+      "bmi"
+     ],
+     "blind": [
+      "age",
+      "sex",
+      "bmi",
+      "diabetes"
+     ]
+    }
+   }
+  },
+  "2brad-m-example": {
+   "agree": 6,
+   "note": "A simple two-arm design with no ambiguity except that no numeric outcome column exists in the summary.",
+   "differences": {
+    "outcome_column": {
+     "driver": "age",
+     "blind": null
+    },
+    "covariates": {
+     "driver": [
+      "sex",
+      "bmi"
+     ],
+     "blind": [
+      "age",
+      "sex",
+      "bmi"
+     ]
+    }
+   }
+  },
+  "humann3-page-example": {
+   "agree": 4,
+   "note": "Plaque High/Low was chosen as the grouping although Bleeding (Yes/No) is an equally plausible binary grouping, and Bleeding is categorical so no numeric outcome column exists.",
+   "differences": {
+    "group_column": {
+     "driver": "Bleeding",
+     "blind": "Plaque"
+    },
+    "reference_group": {
+     "driver": "No",
+     "blind": "Low"
+    },
+    "case_group": {
+     "driver": "Yes",
+     "blind": "High"
+    },
+    "site_column": {
+     "driver": "Plaque",
+     "blind": null
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "cells": 720,
+  "datasets": [
+   "2brad-m-example",
+   "crc-shotgun",
+   "hmp2-ibd-multi-omics",
+   "humann3-page-example",
+   "metabolome",
+   "metacardis-cardiometabolic",
+   "microbiome",
+   "multi-omics",
+   "multi-site-multi-omics"
+  ],
+  "status_counts_second": {
+   "error": 263,
+   "complete": 457
+  },
+  "params_differing_from_first": 637,
+  "replicate": {
+   "cells": 720,
+   "status_counts": {
+    "error": 260,
+    "complete": 460
+   },
+   "status_changes": 0,
+   "params_differing_from_first": 0
+  },
+  "status_changes": 3,
+  "changes": [
+   {
+    "dataset": "2brad-m-example",
+    "module": "bidirectional_mediation",
+    "first": "complete",
+    "second": "error"
+   },
+   {
+    "dataset": "multi-site-multi-omics",
+    "module": "bidirectional_mediation",
+    "first": "complete",
+    "second": "error"
+   },
+   {
+    "dataset": "hmp2-ibd-multi-omics",
+    "module": "bidirectional_mediation",
+    "first": "complete",
+    "second": "error"
+   }
+  ],
+  "status_counts_first_same_cells": {
+   "error": 260,
+   "complete": 460
+  },
+  "changes_by_dataset": {
+   "2brad-m-example": 1,
+   "multi-site-multi-omics": 1,
+   "hmp2-ibd-multi-omics": 1
+  },
+  "datasets_with_identical_mappings": [
+   "crc-shotgun"
+  ],
+  "identical_mapping_cells": 80,
+  "identical_mapping_changes": 0
+ }
+}

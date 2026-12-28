@@ -4835,7 +4835,9 @@
   "refusal_changed": 32,
   "rule_exact": 103,
   "rule_refusals": 200,
-  "n_items": 381
+  "n_items": 381,
+  "exact_gain": 4,
+  "refusal_gain": -4
  },
  "prompts": {
   "llmv0": {
@@ -4974,6 +4976,24 @@
    0
   ]
  ],
+ "repair_strict_lost": [
+  12,
+  5,
+  0,
+  1
+ ],
+ "repair_strict_net": [
+  19,
+  15,
+  1,
+  1
+ ],
+ "repair_strict_net_pct1": [
+  17.9,
+  19.0,
+  2.5,
+  2.6
+ ],
  "repair_first": {
   "ref_gained": 31,
   "ref_lost": 12,
@@ -4990,7 +5010,7 @@
   "n_plan": 113,
   "n_ref": 268
  },
- "si_last": 65,
+ "si_last": 66,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -5319,7 +5339,7 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-28 20:51 UTC",
+   "fetched_local": "2026-12-28 23:02 UTC",
    "until_local": "2026-12-28 15:35 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
@@ -5416,6 +5436,32 @@
    "shibl2025_oral_obesity": [
     10,
     53
+   ]
+  },
+  "per_paper_verdicts": {
+   "huang2021_mbio": [
+    2,
+    3,
+    2,
+    12
+   ],
+   "lloydprice2019_ibd": [
+    2,
+    4,
+    2,
+    41
+   ],
+   "zhou2019_prediabetes": [
+    0,
+    13,
+    0,
+    27
+   ],
+   "shibl2025_oral_obesity": [
+    10,
+    5,
+    1,
+    37
    ]
   },
   "before": 70,
@@ -5526,7 +5572,8 @@
     "shannon_p": 1.1878792501571782e-09,
     "simpson_p": 2.217111195476875e-07
    },
-   "reading": "agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent"
+   "reading": "agrees in direction (CD below non-IBD; UC below it without significance, Mann–Whitney P = 0.06); the omnibus Kruskal–Wallis P (2.2 × 10⁻⁷) lies outside the 0.001 to 0.3 expected in advance, because samples, not subjects, are treated as independent",
+   "verdict": "agrees in direction only"
   },
   "S2": {
    "paper": "inter-individual variation is largest; IBD phenotype captures little variation",
@@ -5549,7 +5596,8 @@
     "n_samples": 1638,
     "n_permutations": 999
    },
-   "reading": "agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42)"
+   "reading": "agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42)",
+   "verdict": "agrees"
   },
   "S3": {
    "paper": "no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect)",
@@ -5569,7 +5617,8 @@
     "nonIBD significant": 766,
     "n_significant_total": 830
    },
-   "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper"
+   "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper",
+   "verdict": "differs"
   },
   "S4": {
    "paper": "metabolite pools were less diverse in individuals with IBD",
@@ -5586,13 +5635,20 @@
     "module": "metabolome_alpha",
     "statistics_returned": null
    },
-   "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic"
+   "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic",
+   "verdict": "differs"
   },
   "_note_kruskal_H": "Kruskal-Wallis statistics and P values copied by script from ibd_own_data_independent.json on 2026-12-29 (the script was re-run after it was extended to record H; every other value is unchanged)",
   "_platform": {
    "what": "the platform's outputs copied by scripts/ibd_own_data_platform.py from the replay records; the papers' words, the independent computations and the readings are not touched",
    "replay_date": "2026-12-29 04:47:02",
    "corrected_run_date": null
+  },
+  "_revision_2026_12_29": "after the sixth blind review: the S1 reading first said 'agrees in direction (CD below non-IBD, UC weakly below)' against a figure statement that paraphrased the paper as 'ulcerative colitis not lower'; the statement now quotes the paper (IBD samples weakly lower, CD in particular; Wald P = 0.26 UC, 0.014 CD), the two pairwise P values are printed separately, and the verdict is 'agrees in direction only' because the omnibus P does not meet the expectation fixed in PRESPECIFIED_COMPARISON.md (between 0.001 and 0.3); every number is unchanged",
+  "verdicts": {
+   "agrees": 1,
+   "direction_only": 1,
+   "differs": 2
   }
  },
  "replay": {
@@ -5862,10 +5918,23 @@
    "both_complete_as_written_identical": 33,
    "both_complete_as_written_different": 8,
    "both_complete_as_written_refused": 13,
-   "sentence": "Joined on plan, dataset and step, the two records agree: of the 54 steps the live replay completed, 54 complete here too; of the 14 it refused, 14 are refused alike; of the four it never reached, because a dependency had failed, four complete when run alone."
+   "replay_recorded_steps": 26,
+   "replay_recorded_in_ablation": 25,
+   "ablation_recorded": 27,
+   "never_reached_with_record": 2,
+   "never_reached": 4,
+   "sentence": "The two records agree step for step: 54 steps complete in both, 14 refused in both, and the four the live replay never reached, a dependency having failed, complete when run alone."
   }
  },
  "probes": {
+  "pairs": 56,
+  "pairs_possible": 56,
+  "other_nc": 406,
+  "other_fh": 34,
+  "sex_nc": 15,
+  "sex_fh": 0,
+  "dx_nc": 12,
+  "dx_fh": 4,
   "n": 455,
   "schemas": 8,
   "no_counterpart": 433,
@@ -9121,7 +9190,9 @@
  },
  "acceptance": {
   "passed": 13,
-  "n": 13
+  "n": 13,
+  "clarification": 1,
+  "full": 12
  },
  "e2e": {
   "passed": 73,
@@ -9171,9 +9242,9 @@
   }
  },
  "ledger": {
-  "n": 139,
-  "tokens_m": 509.9,
-  "out_k": 8269,
+  "n": 143,
+  "tokens_m": 514.0,
+  "out_k": 8454,
   "planning_min": 86677,
   "planning_max": 360218
  },
@@ -9935,7 +10006,18 @@
     "multiomics_protocol_knowledge",
     "multiomics_protocol_prediction",
     "multiomics_protocol_subtyping"
-   ]
+   ],
+   "steps": {
+    "case_control_16s": 13,
+    "case_control_shotgun": 13,
+    "metabolome_case_control": 5,
+    "longitudinal_multiomics": 13,
+    "multiomics_protocol_core": 21,
+    "multiomics_protocol_prediction": 6,
+    "multiomics_protocol_subtyping": 5,
+    "multiomics_protocol_knowledge": 8,
+    "paired_intervention_16s": 9
+   }
   },
   "builder": {
    "playbooks_tried": 9,
@@ -10407,8 +10489,8 @@
    "steps_per_run": 93,
    "statistics_compared": 92,
    "within_host_max_relative_difference": 0.0,
-   "across_hosts_steps_compared": 87,
-   "across_hosts_identical": 68,
+   "across_hosts_steps_compared": 92,
+   "across_hosts_identical": 73,
    "across_hosts_differing": 19,
    "across_hosts_max_relative_difference": 0.0025392926493294325,
    "across_hosts_max_relative_difference_sci": "2.5 × 10⁻³",
@@ -10454,6 +10536,121 @@
    ]
   },
   "registry_at_capture": 56,
+  "mapping_second": {
+   "agree": 54,
+   "total": 72,
+   "roles_per_dataset": 8,
+   "outcome_disagree": 7,
+   "covariate_disagree": 4,
+   "datasets": 9,
+   "grouping_differs": 3,
+   "grouping_datasets": [
+    "multi-site-multi-omics",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example"
+   ],
+   "sens_cells": 720,
+   "sens_status_changes": 3,
+   "sens_clause": ", every one of them in the module `bidirectional_mediation`, which was then refused for want of an outcome column",
+   "sens_ident_sentence": "in the one dataset whose two derivations agree on every role, 0 of 80 cells changed status",
+   "replicate_cells": 720,
+   "replicate_changes": 0,
+   "sens": {
+    "cells": 720,
+    "datasets": [
+     "2brad-m-example",
+     "crc-shotgun",
+     "hmp2-ibd-multi-omics",
+     "humann3-page-example",
+     "metabolome",
+     "metacardis-cardiometabolic",
+     "microbiome",
+     "multi-omics",
+     "multi-site-multi-omics"
+    ],
+    "status_counts_second": {
+     "error": 263,
+     "complete": 457
+    },
+    "params_differing_from_first": 637,
+    "replicate": {
+     "cells": 720,
+     "status_counts": {
+      "error": 260,
+      "complete": 460
+     },
+     "status_changes": 0,
+     "params_differing_from_first": 0
+    },
+    "status_changes": 3,
+    "changes": [
+     {
+      "dataset": "2brad-m-example",
+      "module": "bidirectional_mediation",
+      "first": "complete",
+      "second": "error"
+     },
+     {
+      "dataset": "multi-site-multi-omics",
+      "module": "bidirectional_mediation",
+      "first": "complete",
+      "second": "error"
+     },
+     {
+      "dataset": "hmp2-ibd-multi-omics",
+      "module": "bidirectional_mediation",
+      "first": "complete",
+      "second": "error"
+     }
+    ],
+    "status_counts_first_same_cells": {
+     "error": 260,
+     "complete": 460
+    },
+    "changes_by_dataset": {
+     "2brad-m-example": 1,
+     "multi-site-multi-omics": 1,
+     "hmp2-ibd-multi-omics": 1
+    },
+    "datasets_with_identical_mappings": [
+     "crc-shotgun"
+    ],
+    "identical_mapping_cells": 80,
+    "identical_mapping_changes": 0
+   }
+  },
+  "upload_examples": {
+   "2brad": {
+    "microbiome": {
+     "features": 100,
+     "samples": 30
+    },
+    "function": {
+     "features": 50,
+     "samples": 30
+    },
+    "metadata_rows": 30,
+    "metadata_columns": [
+     "group",
+     "age",
+     "sex",
+     "bmi"
+    ]
+   },
+   "humann3": {
+    "function": {
+     "features": 15,
+     "samples": 20
+    },
+    "metadata_rows": 20,
+    "metadata_columns": [
+     "Visit",
+     "Subject",
+     "Plaque",
+     "Bleeding"
+    ]
+   }
+  },
   "registry_at_freeze": 66
  },
  "adversarial": {

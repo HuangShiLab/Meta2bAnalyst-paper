@@ -68,9 +68,9 @@ def main() -> int:
             xt = (x.get("direct_steps") or {}).get(sid)
             if not xt or st.get("outcome") != "step_complete" or xt.get("outcome") != "step_complete":
                 continue
+            # every step that completed on both hosts is compared, as the same-host comparison counts them: a step whose
+            # summary statistics are empty on both hosts (a heatmap, a diversity table) counts as compared and identical
             sa, sb = st.get("statistics"), xt.get("statistics")
-            if sa is None or sb is None:
-                continue
             n_cmp += 1
             eq = same(sa, sb)
             n_same += eq
@@ -88,7 +88,9 @@ def main() -> int:
         "what": "the Workflow Builder round trip of results/v9/workflow_builder_equivalence.json, run by the same script on a hosted x86 runner: the hosted end-to-end "
                 "workflow's job round-trip-x86 builds the commit's images, starts the stack and runs scripts/workflow_builder_equivalence.py; this is its uploaded record",
         "software_commit": arm["_meta"]["software_commit"], "github_run": a.run, "job": a.job, "runner": "GitHub Actions ubuntu-22.04 (x86_64)",
-        "arm64_record": "results/v9/workflow_builder_equivalence.json (the development host, arm64)"},
+        "arm64_record": "results/v9/workflow_builder_equivalence.json (the development host, arm64)",
+        "across_hosts_rule": "every step that completed on both hosts is compared, the population of the same-host comparison; a step whose summary statistics are "
+                             "empty on both hosts counts as compared and identical; statistics compared exactly (NaN equal to itself) and by largest relative difference"},
         "across_hosts": {"summary_identical": same({k: v for k, v in x86["summary"].items() if k != "max_relative_difference"},
                                                    {k: v for k, v in arm["summary"].items() if k != "max_relative_difference"}),
                          "playbooks": rows, "steps_with_statistics_compared": n_cmp, "statistics_identical_bit_for_bit": n_same,

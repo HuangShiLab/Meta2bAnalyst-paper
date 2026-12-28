@@ -100,6 +100,16 @@
   "text": "11"
  },
  {
+  "placeholder": "{{N:v9.modules.fidelity.reimplementation}}",
+  "value": 12,
+  "text": "12"
+ },
+ {
+  "placeholder": "{{N:v9.modules.reimplementation_without_planted_tests}}",
+  "value": 1,
+  "text": "1"
+ },
+ {
   "placeholder": "{{N:v9.modules.fidelity.in_the_style_of}}",
   "value": 8,
   "text": "8"
@@ -116,8 +126,8 @@
  },
  {
   "placeholder": "{{T:modules_v9}}",
-  "value": 55,
-  "text": "55"
+  "value": 53,
+  "text": "53"
  },
  {
   "placeholder": "{{N:v9.engine.n_complete}}",
@@ -181,8 +191,8 @@
  },
  {
   "placeholder": "{{T:engine_statement}}",
-  "value": 66,
-  "text": "66"
+  "value": 65,
+  "text": "65"
  },
  {
   "placeholder": "{{N:v9.matrix.n_modules}}",
@@ -216,8 +226,18 @@
  },
  {
   "placeholder": "{{T:matrix_v9}}",
-  "value": 56,
-  "text": "56"
+  "value": 54,
+  "text": "54"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_status_changes}}",
+  "value": 3,
+  "text": "3"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_cells}}",
+  "value": 720,
+  "text": "720"
  },
  {
   "placeholder": "{{N:v9.matrix.second_layer_refusals}}",
@@ -235,14 +255,14 @@
   "text": "44"
  },
  {
+  "placeholder": "{{N:v9.matrix.cells_offline_reference_server|w}}",
+  "value": 1,
+  "text": "one"
+ },
+ {
   "placeholder": "{{N:v9.matrix.cells_reference_input_not_shipped|w}}",
   "value": 7,
   "text": "seven"
- },
- {
-  "placeholder": "{{N:v9.matrix.cells_offline_reference_server}}",
-  "value": 1,
-  "text": "1"
  },
  {
   "placeholder": "{{N:v9.matrix.refused}}",
@@ -276,13 +296,28 @@
  },
  {
   "placeholder": "{{T:defects_found}}",
-  "value": 58,
-  "text": "58"
+  "value": 57,
+  "text": "57"
+ },
+ {
+  "placeholder": "{{N:v9.modules.reimplementation_with_planted_tests}}",
+  "value": 11,
+  "text": "11"
  },
  {
   "placeholder": "{{N:acceptance.n}}",
   "value": 13,
   "text": "13"
+ },
+ {
+  "placeholder": "{{N:acceptance.full|w}}",
+  "value": 12,
+  "text": "twelve"
+ },
+ {
+  "placeholder": "{{N:acceptance.clarification|w}}",
+  "value": 1,
+  "text": "one"
  },
  {
   "placeholder": "{{N:null.n_modules|w}}",
@@ -291,8 +326,8 @@
  },
  {
   "placeholder": "{{T:null_calibration}}",
-  "value": 45,
-  "text": "45"
+  "value": 43,
+  "text": "43"
  },
  {
   "placeholder": "{{N:null.envfit.ks_uniformity.D}}",
@@ -391,8 +426,8 @@
  },
  {
   "placeholder": "{{T:builder_v9}}",
-  "value": 60,
-  "text": "60"
+  "value": 59,
+  "text": "59"
  },
  {
   "placeholder": "{{N:v9.x86.plans_identical}}",
@@ -406,13 +441,13 @@
  },
  {
   "placeholder": "{{N:v9.x86.across_hosts_identical}}",
-  "value": 68,
-  "text": "68"
+  "value": 73,
+  "text": "73"
  },
  {
   "placeholder": "{{N:v9.x86.across_hosts_steps_compared}}",
-  "value": 87,
-  "text": "87"
+  "value": 92,
+  "text": "92"
  },
  {
   "placeholder": "{{N:v9.x86.across_hosts_differing}}",
@@ -541,8 +576,8 @@
  },
  {
   "placeholder": "{{T:coverage}}",
-  "value": 39,
-  "text": "39"
+  "value": 36,
+  "text": "36"
  },
  {
   "placeholder": "{{N:coverage.alt_n}}",
@@ -580,29 +615,9 @@
   "text": "116"
  },
  {
-  "placeholder": "{{N:coverage.grid.matched_min}}",
-  "value": 109,
-  "text": "109"
- },
- {
-  "placeholder": "{{N:coverage.grid.matched_max}}",
-  "value": 125,
-  "text": "125"
- },
- {
-  "placeholder": "{{N:coverage.grid.wp_min}}",
-  "value": 106,
-  "text": "106"
- },
- {
-  "placeholder": "{{N:coverage.grid.wp_max}}",
-  "value": 121,
-  "text": "121"
- },
- {
-  "placeholder": "{{T:coverage_second}}",
-  "value": 40,
-  "text": "40"
+  "placeholder": "{{T:coverage_grid}}",
+  "value": 38,
+  "text": "38"
  },
  {
   "placeholder": "{{N:coverage.bounds.both_matched_and_marked}}",
@@ -613,6 +628,21 @@
   "placeholder": "{{N:coverage.bounds.marked_by_either_session}}",
   "value": 17,
   "text": "17"
+ },
+ {
+  "placeholder": "{{N:own.verdicts.agrees|w}}",
+  "value": 1,
+  "text": "one"
+ },
+ {
+  "placeholder": "{{N:own.verdicts.direction_only|w}}",
+  "value": 1,
+  "text": "one"
+ },
+ {
+  "placeholder": "{{N:own.verdicts.differs|w}}",
+  "value": 2,
+  "text": "two"
  },
  {
   "placeholder": "{{N:probes.n}}",
@@ -636,8 +666,8 @@
  },
  {
   "placeholder": "{{T:probe_false_hits}}",
-  "value": 67,
-  "text": "67"
+  "value": 66,
+  "text": "66"
  },
  {
   "placeholder": "{{N:probes.baseline.name.false_hits}}",
@@ -675,14 +705,54 @@
   "text": "38"
  },
  {
+  "placeholder": "{{N:probes.n}}",
+  "value": 455,
+  "text": "455"
+ },
+ {
+  "placeholder": "{{N:probes.pairs}}",
+  "value": 56,
+  "text": "56"
+ },
+ {
+  "placeholder": "{{N:probes.schemas}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:probes.other_fh}}",
+  "value": 34,
+  "text": "34"
+ },
+ {
+  "placeholder": "{{N:probes.other_nc}}",
+  "value": 406,
+  "text": "406"
+ },
+ {
+  "placeholder": "{{N:probes.sex_fh|w}}",
+  "value": 0,
+  "text": "zero"
+ },
+ {
+  "placeholder": "{{N:probes.sex_nc}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:probes.dx_fh}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
+  "placeholder": "{{N:probes.dx_nc}}",
+  "value": 12,
+  "text": "12"
+ },
+ {
   "placeholder": "{{N:probes.by_class.sex.n}}",
   "value": 35,
   "text": "35"
- },
- {
-  "placeholder": "{{N:probes.by_class.sex.with_counterpart}}",
-  "value": 20,
-  "text": "20"
  },
  {
   "placeholder": "{{N:probes.by_class.sex.misses}}",
@@ -690,24 +760,14 @@
   "text": "12"
  },
  {
-  "placeholder": "{{N:probes.by_class.diagnosis.n}}",
-  "value": 14,
-  "text": "14"
- },
- {
-  "placeholder": "{{N:probes.by_class.diagnosis.false_hits}}",
-  "value": 4,
-  "text": "4"
- },
- {
   "placeholder": "{{N:ablation.n}}",
   "value": 72,
   "text": "72"
  },
  {
-  "placeholder": "{{N:ablation.replay_steps}}",
-  "value": 79,
-  "text": "79"
+  "placeholder": "{{N:replay.all_runs_steps}}",
+  "value": 81,
+  "text": "81"
  },
  {
   "placeholder": "{{N:replay.corrected_steps}}",
@@ -730,14 +790,19 @@
   "text": "45"
  },
  {
-  "placeholder": "{{N:ablation.written_different}}",
-  "value": 8,
-  "text": "8"
+  "placeholder": "{{N:ablation.changed}}",
+  "value": 21,
+  "text": "21"
  },
  {
   "placeholder": "{{N:ablation.corrected}}",
   "value": 27,
   "text": "27"
+ },
+ {
+  "placeholder": "{{N:ablation.written_different}}",
+  "value": 8,
+  "text": "8"
  },
  {
   "placeholder": "{{N:ablation.written_refused}}",
@@ -766,13 +831,28 @@
  },
  {
   "placeholder": "{{T:ablation}}",
-  "value": 65,
-  "text": "65"
+  "value": 64,
+  "text": "64"
  },
  {
   "placeholder": "{{N:ablation.bridge.sentence}}",
-  "value": "Joined on plan, dataset and step, the two records agree: of the 54 steps the live replay completed, 54 complete here too; of the 14 it refused, 14 are refused alike; of the four it never reached, because a dependency had failed, four complete when run alone.",
-  "text": "Joined on plan, dataset and step, the two records agree: of the 54 steps the live replay completed, 54 complete here too; of the 14 it refused, 14 are refused alike; of the four it never reached, because a dependency had failed, four complete when run alone."
+  "value": "The two records agree step for step: 54 steps complete in both, 14 refused in both, and the four the live replay never reached, a dependency having failed, complete when run alone.",
+  "text": "The two records agree step for step: 54 steps complete in both, 14 refused in both, and the four the live replay never reached, a dependency having failed, complete when run alone."
+ },
+ {
+  "placeholder": "{{N:ablation.bridge.ablation_recorded}}",
+  "value": 27,
+  "text": "27"
+ },
+ {
+  "placeholder": "{{N:ablation.bridge.replay_recorded_in_ablation}}",
+  "value": 25,
+  "text": "25"
+ },
+ {
+  "placeholder": "{{N:ablation.bridge.never_reached_with_record|w}}",
+  "value": 2,
+  "text": "two"
  },
  {
   "placeholder": "{{N:ablation.written_refused}}",
@@ -806,8 +886,8 @@
  },
  {
   "placeholder": "{{T:design}}",
-  "value": 63,
-  "text": "63"
+  "value": 62,
+  "text": "62"
  },
  {
   "placeholder": "{{N:sets.plan}}",
@@ -853,6 +933,26 @@
    "2 of 39"
   ],
   "text": "31 of 106, 20 of 79, 1 of 40 and 2 of 39"
+ },
+ {
+  "placeholder": "{{N:repair_strict_lost|joinint}}",
+  "value": [
+   12,
+   5,
+   0,
+   1
+  ],
+  "text": "12, 5, 0 and 1"
+ },
+ {
+  "placeholder": "{{N:repair_strict_net|joinint}}",
+  "value": [
+   19,
+   15,
+   1,
+   1
+  ],
+  "text": "19, 15, 1 and 1"
  },
  {
   "placeholder": "{{N:every.base.exact}}",
@@ -1077,19 +1177,9 @@
   "text": "127"
  },
  {
-  "placeholder": "{{N:relabel.first_all.it4.n_plan}}",
-  "value": 171,
-  "text": "171"
- },
- {
   "placeholder": "{{N:relabel.first_all.it4.refusals}}",
   "value": 266,
   "text": "266"
- },
- {
-  "placeholder": "{{N:relabel.first_all.it4.n_refusal}}",
-  "value": 319,
-  "text": "319"
  },
  {
   "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
@@ -1237,16 +1327,6 @@
   "text": "19"
  },
  {
-  "placeholder": "{{N:relabel.unresolved_from_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:relabel.unresolved_from_refusal}}",
-  "value": 4,
-  "text": "4"
- },
- {
   "placeholder": "{{T:relabel}}",
   "value": 25,
   "text": "25"
@@ -1257,9 +1337,9 @@
   "text": "13"
  },
  {
-  "placeholder": "{{N:prodsim_it4.handed_to_model}}",
-  "value": 37,
-  "text": "37"
+  "placeholder": "{{T:prodsim}}",
+  "value": 22,
+  "text": "22"
  },
  {
   "placeholder": "{{N:prodsim_it4.n_items}}",
@@ -1267,14 +1347,14 @@
   "text": "381"
  },
  {
-  "placeholder": "{{N:prodsim_it4.rule_exact}}",
-  "value": 103,
-  "text": "103"
+  "placeholder": "{{N:prodsim_it4.handed_to_model}}",
+  "value": 37,
+  "text": "37"
  },
  {
-  "placeholder": "{{N:prodsim_it4.exact}}",
-  "value": 107,
-  "text": "107"
+  "placeholder": "{{N:prodsim_it4.exact_gain|+d}}",
+  "value": 4,
+  "text": "+4"
  },
  {
   "placeholder": "{{N:prodsim_it4.n_plan}}",
@@ -1282,14 +1362,9 @@
   "text": "139"
  },
  {
-  "placeholder": "{{N:prodsim_it4.rule_refusals}}",
-  "value": 200,
-  "text": "200"
- },
- {
-  "placeholder": "{{N:prodsim_it4.refusals}}",
-  "value": 196,
-  "text": "196"
+  "placeholder": "{{N:prodsim_it4.refusal_gain|+d}}",
+  "value": -4,
+  "text": "−4"
  },
  {
   "placeholder": "{{N:prodsim_it4.n_refusal}}",
@@ -1333,8 +1408,8 @@
  },
  {
   "placeholder": "{{T:user_probes}}",
-  "value": 44,
-  "text": "44"
+  "value": 42,
+  "text": "42"
  },
  {
   "placeholder": "{{N:v9.demos.n}}",
@@ -1348,8 +1423,8 @@
  },
  {
   "placeholder": "{{T:platform}}",
-  "value": 54,
-  "text": "54"
+  "value": 52,
+  "text": "52"
  },
  {
   "placeholder": "{{N:ablation.changed}}",
@@ -1393,8 +1468,8 @@
  },
  {
   "placeholder": "{{T:configurations}}",
-  "value": 64,
-  "text": "64"
+  "value": 63,
+  "text": "63"
  },
  {
   "placeholder": "{{N:sets.refusal}}",
@@ -1453,8 +1528,8 @@
  },
  {
   "placeholder": "{{T:modules_v9}}",
-  "value": 55,
-  "text": "55"
+  "value": 53,
+  "text": "53"
  },
  {
   "placeholder": "{{N:v9.modules.fidelity.published_software}}",
@@ -1463,8 +1538,8 @@
  },
  {
   "placeholder": "{{T:engine_statement}}",
-  "value": 66,
-  "text": "66"
+  "value": 65,
+  "text": "65"
  },
  {
   "placeholder": "{{N:v9.modules.fidelity.reimplementation}}",
@@ -1497,14 +1572,134 @@
   "text": "49"
  },
  {
+  "placeholder": "{{N:v9.playbooks.n|w}}",
+  "value": 9,
+  "text": "nine"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.case_control_16s}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.case_control_shotgun}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.metabolome_case_control}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.longitudinal_multiomics}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.paired_intervention_16s}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.n_protocol|w}}",
+  "value": 4,
+  "text": "four"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.multiomics_protocol_core}}",
+  "value": 21,
+  "text": "21"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.multiomics_protocol_prediction}}",
+  "value": 6,
+  "text": "6"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.multiomics_protocol_subtyping}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.steps.multiomics_protocol_knowledge}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
   "placeholder": "{{T:matrix_params}}",
-  "value": 57,
-  "text": "57"
+  "value": 55,
+  "text": "55"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.roles_per_dataset|w}}",
+  "value": 8,
+  "text": "eight"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.agree}}",
+  "value": 54,
+  "text": "54"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.total}}",
+  "value": 72,
+  "text": "72"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.outcome_disagree}}",
+  "value": 7,
+  "text": "7"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.covariate_disagree}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.grouping_differs|w}}",
+  "value": 3,
+  "text": "three"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_cells}}",
+  "value": 720,
+  "text": "720"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_status_changes}}",
+  "value": 3,
+  "text": "3"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_clause}}",
+  "value": ", every one of them in the module `bidirectional_mediation`, which was then refused for want of an outcome column",
+  "text": ", every one of them in the module `bidirectional_mediation`, which was then refused for want of an outcome column"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.sens_ident_sentence}}",
+  "value": "in the one dataset whose two derivations agree on every role, 0 of 80 cells changed status",
+  "text": "in the one dataset whose two derivations agree on every role, 0 of 80 cells changed status"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.replicate_changes}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{N:v9.mapping_second.replicate_cells}}",
+  "value": 720,
+  "text": "720"
+ },
+ {
+  "placeholder": "{{T:matrix_mapping_second}}",
+  "value": 56,
+  "text": "56"
  },
  {
   "placeholder": "{{T:defects_found}}",
-  "value": 58,
-  "text": "58"
+  "value": 57,
+  "text": "57"
  },
  {
   "placeholder": "{{N:v9.matrix.refused}}",
@@ -1512,9 +1707,14 @@
   "text": "260"
  },
  {
+  "placeholder": "{{N:v9.refusal_reading.kappa}}",
+  "value": 1.0,
+  "text": "1.0"
+ },
+ {
   "placeholder": "{{T:access_v9}}",
-  "value": 61,
-  "text": "61"
+  "value": 60,
+  "text": "60"
  },
  {
   "placeholder": "{{N:v9.access.total}}",
@@ -1540,6 +1740,36 @@
   "placeholder": "{{N:v9.demos.public.metacardis-cardiometabolic.tables.metabolome.0}}",
   "value": 1212,
   "text": "1212"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.2brad.microbiome.features}}",
+  "value": 100,
+  "text": "100"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.2brad.microbiome.samples}}",
+  "value": 30,
+  "text": "30"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.2brad.function.features}}",
+  "value": 50,
+  "text": "50"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.2brad.function.samples}}",
+  "value": 30,
+  "text": "30"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.humann3.function.features}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:v9.upload_examples.humann3.function.samples}}",
+  "value": 20,
+  "text": "20"
  },
  {
   "placeholder": "{{N:v9.modules.n}}",
@@ -1587,9 +1817,14 @@
   "text": "80"
  },
  {
+  "placeholder": "{{N:v9.registry_at_capture}}",
+  "value": 56,
+  "text": "56"
+ },
+ {
   "placeholder": "{{T:coverage_second}}",
-  "value": 40,
-  "text": "40"
+  "value": 37,
+  "text": "37"
  },
  {
   "placeholder": "{{N:probes.schemas}}",
@@ -1603,8 +1838,8 @@
  },
  {
   "placeholder": "{{T:ablation}}",
-  "value": 65,
-  "text": "65"
+  "value": 64,
+  "text": "64"
  },
  {
   "placeholder": "{{N:tests.passed}}",
@@ -1623,8 +1858,8 @@
  },
  {
   "placeholder": "{{T:tests}}",
-  "value": 51,
-  "text": "51"
+  "value": 49,
+  "text": "49"
  },
  {
   "placeholder": "{{N:v9.paper_plan_tests.tests}}",
@@ -1660,14 +1895,9 @@
   "text": "13"
  },
  {
-  "placeholder": "{{N:acceptance.n}}",
-  "value": 13,
-  "text": "13"
- },
- {
   "placeholder": "{{T:llm_usage}}",
-  "value": 48,
-  "text": "48"
+  "value": 46,
+  "text": "46"
  },
  {
   "placeholder": "{{N:usage.plan_from_paper}}",
@@ -1691,13 +1921,18 @@
  },
  {
   "placeholder": "{{T:modules_v9}}",
-  "value": 55,
-  "text": "55"
+  "value": 53,
+  "text": "53"
  },
  {
   "placeholder": "{{N:v9.matrix.n_datasets|w}}",
   "value": 9,
   "text": "nine"
+ },
+ {
+  "placeholder": "{{N:v9.refusal_reading.n}}",
+  "value": 260,
+  "text": "260"
  },
  {
   "placeholder": "{{N:v9.builder_protocol_steps.core}}",
@@ -1731,63 +1966,8 @@
  },
  {
   "placeholder": "{{T:coverage}}",
-  "value": 39,
-  "text": "39"
- },
- {
-  "placeholder": "{{N:probes.n}}",
-  "value": 455,
-  "text": "455"
- },
- {
-  "placeholder": "{{N:probes.with_counterpart}}",
-  "value": 22,
-  "text": "22"
- },
- {
-  "placeholder": "{{N:probes.no_counterpart}}",
-  "value": 433,
-  "text": "433"
- },
- {
-  "placeholder": "{{N:probes.no_counterpart}}",
-  "value": 433,
-  "text": "433"
- },
- {
-  "placeholder": "{{N:probes.false_hits}}",
-  "value": 38,
-  "text": "38"
- },
- {
-  "placeholder": "{{N:probes.baseline.name.false_hits}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:probes.baseline.name_synonym.false_hits}}",
   "value": 36,
   "text": "36"
- },
- {
-  "placeholder": "{{N:probes.baseline.full.false_hits}}",
-  "value": 38,
-  "text": "38"
- },
- {
-  "placeholder": "{{N:probes.with_counterpart}}",
-  "value": 22,
-  "text": "22"
- },
- {
-  "placeholder": "{{N:probes.right}}",
-  "value": 8,
-  "text": "8"
- },
- {
-  "placeholder": "{{N:probes.misses}}",
-  "value": 14,
-  "text": "14"
  },
  {
   "placeholder": "{{N:decomp.per_set_n.E}}",
@@ -1946,7 +2126,7 @@
  },
  {
   "placeholder": "{{N:si_last}}",
-  "value": 65,
-  "text": "65"
+  "value": 66,
+  "text": "66"
  }
 ]

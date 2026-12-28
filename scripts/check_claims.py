@@ -114,7 +114,7 @@ def main() -> int:
         # round 4: the abstract says "error text recorded" (the cause text is one session's reading), names the auditor of the coverage
         # count and keeps the one-session scope and the retried-parameter classes
         ok("C3 abstract scopes the round trip, the matrix reading and the retry",
-           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "error text recorded", "a reference level or a covariate list", "a model session"))
+           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "error text recorded", "a reference level or a covariate list", "model session"))
            and "shipped planner" not in abstract_text and "cause recorded" not in abstract_text,
            "the abstract lacks the API path, the one-session scope, the error-text wording, the retried-parameter classes or the named auditor of the coverage count")
         # round 5: the show-before-run claim is the web interface's (R1-M3, R2-m2); the coverage count is given under both enumerations (R1-M4, R2-M1, R3-M3)
@@ -254,7 +254,9 @@ def main() -> int:
         "Fig4_plans_entities": [f"{N['probes']['false_hits']} false hits in {N['probes']['no_counterpart']} probes without a counterpart ({N['probes']['rate']:.1f}%);",
                                 f"cumulative {N['probes']['baseline']['name']['false_hits']} by exact name alone, {N['probes']['baseline']['name_synonym']['false_hits']} with role synonyms,",
                                 f"{N['probes']['baseline']['full']['false_hits']} with normalized forms;",
-                                f"{N['probes']['with_counterpart']} probes with a counterpart: {N['probes']['right']} right hits, {N['probes']['misses']} misses;"],
+                                f"{N['probes']['with_counterpart']} probes with a counterpart: {N['probes']['right']} right hits, {N['probes']['misses']} misses;"]
+                               # Fig. 4a's label lines: each paper's four verdict counts in the legend's order (round-6 review, R1-m4)
+                               + ["/".join(str(x) for x in v) for v in N["coverage"]["per_paper_verdicts"].values()],
         "Fig2_library_matrix": [f"({N['v9']['matrix']['refused']} of {N['v9']['matrix']['cells']} cells; {N['v9']['matrix']['complete']} completed, {N['v9']['matrix']['crash']} crashed)"]
                                + [f"{v['complete']} / {v['refused']}" for v in N["v9"]["matrix_by_dataset"].values()],
     }

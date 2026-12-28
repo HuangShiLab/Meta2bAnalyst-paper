@@ -37,7 +37,8 @@
    "shannon_p": 1.1878792501571782e-09,
    "simpson_p": 2.217111195476875e-07
   },
-  "reading": "agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent"
+  "reading": "agrees in direction (CD below non-IBD; UC below it without significance, Mann–Whitney P = 0.06); the omnibus Kruskal–Wallis P (2.2 × 10⁻⁷) lies outside the 0.001 to 0.3 expected in advance, because samples, not subjects, are treated as independent",
+  "verdict": "agrees in direction only"
  },
  "S2": {
   "paper": "inter-individual variation is largest; IBD phenotype captures little variation",
@@ -60,7 +61,8 @@
    "n_samples": 1638,
    "n_permutations": 999
   },
-  "reading": "agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42)"
+  "reading": "agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42)",
+  "verdict": "agrees"
  },
  "S3": {
   "paper": "no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect)",
@@ -80,7 +82,8 @@
    "nonIBD significant": 766,
    "n_significant_total": 830
   },
-  "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper"
+  "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper",
+  "verdict": "differs"
  },
  "S4": {
   "paper": "metabolite pools were less diverse in individuals with IBD",
@@ -97,12 +100,14 @@
    "module": "metabolome_alpha",
    "statistics_returned": null
   },
-  "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic"
+  "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic",
+  "verdict": "differs"
  },
  "_note_kruskal_H": "Kruskal-Wallis statistics and P values copied by script from ibd_own_data_independent.json on 2026-12-29 (the script was re-run after it was extended to record H; every other value is unchanged)",
  "_platform": {
   "what": "the platform's outputs copied by scripts/ibd_own_data_platform.py from the replay records; the papers' words, the independent computations and the readings are not touched",
   "replay_date": "2026-12-29 04:47:02",
   "corrected_run_date": null
- }
+ },
+ "_revision_2026_12_29": "after the sixth blind review: the S1 reading first said 'agrees in direction (CD below non-IBD, UC weakly below)' against a figure statement that paraphrased the paper as 'ulcerative colitis not lower'; the statement now quotes the paper (IBD samples weakly lower, CD in particular; Wald P = 0.26 UC, 0.014 CD), the two pairwise P values are printed separately, and the verdict is 'agrees in direction only' because the omnibus P does not meet the expectation fixed in PRESPECIFIED_COMPARISON.md (between 0.001 and 0.3); every number is unchanged"
 }

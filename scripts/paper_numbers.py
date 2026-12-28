@@ -375,6 +375,8 @@ def main() -> None:
                             "plan_changed": _sum("plan_items_changed_by_model"), "refusal_changed": _sum("refusal_items_changed_by_model"),
                             "rule_exact": sum(N["cells"][s]["it4"]["exact"] for s in _ps), "rule_refusals": sum(N["cells"][s]["it4"]["refusals"] for s in _ps),
                             "n_items": sum(N["cells"][s]["it4"]["n_items"] for s in _ps)}
+    N["prodsim_it4"]["exact_gain"] = N["prodsim_it4"]["exact"] - N["prodsim_it4"]["rule_exact"]        # what the simulated production configuration added
+    N["prodsim_it4"]["refusal_gain"] = N["prodsim_it4"]["refusals"] - N["prodsim_it4"]["rule_refusals"]
     N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
     rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
@@ -414,6 +416,9 @@ def main() -> None:
     N["repair_strict_pct1"] = [round(100 * x['fixed_gross'] / x['open'], 1) for x in rep]
     N["repair_strict_exact"] = [f"{x['ex_delta']:+d} of {x['n_plan']}" for x in rep]
     N["repair_strict_gains"] = [(x["ex_gained"], x["ex_lost"]) for x in rep]
+    N["repair_strict_lost"] = [x["ref_lost"] for x in rep]                                   # refusal failures the same revision opened on the same sets
+    N["repair_strict_net"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
+    N["repair_strict_net_pct1"] = [round(100 * (x["ref_gained"] - x["ref_lost"]) / x["open"], 1) for x in rep]
     N["repair_first"] = {k: rep[0][k] for k in ("ref_gained", "ref_lost", "ex_gained", "ex_lost", "sets", "n_plan", "n_ref")}   # the repair that regressed on the blind sets
     si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
     N["si_last"] = len(si)
@@ -510,6 +515,8 @@ def main() -> None:
     N["coverage"] = {"n": sum(p["analyses_in_methods"] for p in cov["papers"]), "same": sum(p["planned_same"] for p in cov["papers"]),
                      "different": sum(p["planned_different_or_partial"] for p in cov["papers"]), "not_planned": sum(p["not_planned"] for p in cov["papers"]),
                      "per_paper": {p["paper"]: [p["planned_same"], p["analyses_in_methods"]] for p in cov["papers"]},
+                     # per paper, the four verdict counts in the order Fig. 4a's legend prints them (round-6 review, R1-m4: the label is read back from the figure)
+                     "per_paper_verdicts": {p["paper"]: [sum(1 for it in p["items"] if it["verdict"] == v) for v in ("planned, same", "planned, different", "planned, partial", "not planned")] for p in cov["papers"]},
                      "before": c["before"], "other": c["other"], "not_confident": c["not_confident"],
                      "ontable": v("ontable_"), "ontable_same": c["ontable_planned, same"], "ontable_not": c["ontable_not planned"],
                      "ontable_diff": c["ontable_planned, different"], "ontable_part": c["ontable_planned, partial"],
@@ -519,6 +526,9 @@ def main() -> None:
     N["coverage"]["pct_all"] = frac(N["coverage"]["same"], N["coverage"]["n"])
     N["coverage"]["pct_mb"] = frac(N["coverage"]["ontable_mb_same"], N["coverage"]["ontable_mb"])
     N["own"] = load(PP / "own_data_comparison.json")
+    from collections import Counter as _Counter
+    _vc = _Counter(v.get("verdict") for k, v in N["own"].items() if k.startswith("S") and isinstance(v, dict))
+    N["own"]["verdicts"] = {"agrees": _vc.get("agrees", 0), "direction_only": _vc.get("agrees in direction only", 0), "differs": _vc.get("differs", 0)}
     bundled = [f for f in sorted(PP.glob("*@huang2021_261.json")) if "permanova_corrected" not in f.name]
     oc = Counter(st["outcome"] for f in bundled for st in load(f)["steps"])
     N["replay"] = {"runs": len(bundled), "steps": sum(oc.values()), "complete": oc.get("step_complete", 0), "error": oc.get("step_error", 0), "not_reached": oc.get("not reached", 0),
@@ -571,6 +581,7 @@ def main() -> None:
         # live replay recorded against the outcome of the reconciled run. The replay keeps a step's outcome only when the step was
         # reached, applies the executor's retry and runs on the stack of the evidence commit; the ablation runs every step alone,
         # without the retry, at the release commit.
+        abl_steps = {(run["plan"], run["dataset"], st["id"]): st for run in abl["runs"] for st in run["steps"] if not st.get("skipped")}
         live = {}
         for f in bundled + ([own_run] if own_run.exists() else []):
             rec = load(f)
@@ -609,11 +620,23 @@ def main() -> None:
         _w = lambda n: {0: "no", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}.get(n, str(n))  # noqa: E731
         b = N["ablation"]["bridge"]
         agree = b["rc_ablation_refused"] == 0 and b["rr_ablation_complete"] == 0 and b["rn_ablation_refused"] == 0
+        _rec_live = {k for k, st in live.items() if st.get("param_corrections")}
+        _rec_abl = {k for k, st in abl_steps.items() if st["reconciled"].get("param_corrections")}
+        _nr = [k for k in live if live[k]["outcome"] == "not reached"]
+        # the replay's recorded steps over its 81 runs: the five replays and the corrected runs
+        _corr_path = PP / "lloydprice2019_ibd@hmp2_ibdmdb_permanova_corrected.json"
+        _rec_live_all = len(_rec_live) + (sum(1 for st in load(_corr_path)["steps"] if st.get("param_corrections")) if _corr_path.exists() else 0)
+        N["ablation"]["bridge"].update({
+            "replay_recorded_steps": _rec_live_all,
+            "replay_recorded_in_ablation": len(_rec_live & set(abl_steps)),                           # the same steps, all of them inside the 72
+            "ablation_recorded": len(_rec_abl), "never_reached_with_record": len(set(_nr) & _rec_abl),
+            "never_reached": len(_nr)})
+        _bc = b["cells"]
         N["ablation"]["bridge"]["sentence"] = (
-            f"Joined on plan, dataset and step, the two records {'agree' if agree else 'read'}: of the {b['replay_complete']} steps the live replay completed, "
-            f"{b['rc_ablation_complete']} complete here too" + (f" and {_w(b['rc_ablation_refused'])} {'is' if b['rc_ablation_refused'] == 1 else 'are'} refused here (run alone, without the retry)" if b["rc_ablation_refused"] else "")
-            + f"; of the {b['replay_refused']} it refused, {b['rr_ablation_refused']} are refused alike" + (f" and {b['rr_ablation_complete']} complete here" if b["rr_ablation_complete"] else "")
-            + f"; of the {_w(b['replay_not_reached'])} it never reached, because a dependency had failed, {_w(b['rn_ablation_complete'])} {'completes' if b['rn_ablation_complete'] == 1 else 'complete'} when run alone"
+            f"The two records {'agree' if agree else 'read'} step for step: {_bc.get('replay complete | ablation complete', 0)} steps complete in both, {_bc.get('replay refused | ablation error', 0)} refused in both"
+            + (f", {_w(_bc.get('replay complete | ablation error', 0))} completed in the replay and refused here" if _bc.get("replay complete | ablation error") else "")
+            + (f", {_w(_bc.get('replay refused | ablation complete', 0))} refused in the replay and complete here" if _bc.get("replay refused | ablation complete") else "")
+            + f", and the {_w(b['replay_not_reached'])} the live replay never reached, a dependency having failed, {'completes' if b['rn_ablation_complete'] == 1 else 'complete'} when run alone"
             + (f" and {_w(b['rn_ablation_refused'])} {'is' if b['rn_ablation_refused'] == 1 else 'are'} refused" if b["rn_ablation_refused"] else "") + ".")
         for r in rows:   # what the live replay recorded for each listed step
             ls = live.get((r["plan"], r["dataset"], r["step"]))
@@ -626,7 +649,16 @@ def main() -> None:
     wc = [x for x in probes if x["verdict"] in ("right hit", "miss")]
     no_c = [x for x in probes if x["verdict"] in ("no hit", "false hit")]
     no_c_rest = [x for x in rest if x["verdict"] in ("no hit", "false hit")]
-    N["probes"] = {"n": len(probes), "schemas": len({x["source"] for x in probes}), "no_counterpart": len(no_c), "false_hits": len(fh), "rate": frac(len(fh), len(no_c)),
+    _pairs = {(x["source"], x["target"]) for x in probes}
+    _schemas = {x["source"] for x in probes} | {x["target"] for x in probes}
+    # by the probe's class: probes without a counterpart, and the false hits among them (the not-in-a-class probes have none by construction)
+    _nc = [x for x in probes if x["verdict"] in ("false hit", "no hit")]
+    _cls = lambda name: [x for x in _nc if (x.get("class") or "none") == name]  # noqa: E731
+    N["probes"] = {"pairs": len(_pairs), "pairs_possible": len(_schemas) * (len(_schemas) - 1),
+                   "other_nc": len(_cls("none")), "other_fh": sum(1 for x in _cls("none") if x["verdict"] == "false hit"),
+                   "sex_nc": len(_cls("sex")), "sex_fh": sum(1 for x in _cls("sex") if x["verdict"] == "false hit"),
+                   "dx_nc": len(_cls("diagnosis")), "dx_fh": sum(1 for x in _cls("diagnosis") if x["verdict"] == "false hit"),
+                   "n": len(probes), "schemas": len({x["source"] for x in probes}), "no_counterpart": len(no_c), "false_hits": len(fh), "rate": frac(len(fh), len(no_c)),
                    "emp_n": len(emp), "emp_false": sum(1 for x in emp if x["verdict"] == "false hit"), "rest_n": len(rest), "rest_no_counterpart": len(no_c_rest),
                    "rest_false": sum(1 for x in rest if x["verdict"] == "false hit"), "rest_rate": frac(sum(1 for x in rest if x["verdict"] == "false hit"), len(no_c_rest)),
                    "name": sum(1 for x in fh if x["method"] == "exact"), "synonym": sum(1 for x in fh if x["method"] == "synonym"), "normalized": sum(1 for x in fh if x["method"] == "normalized"),
@@ -745,7 +777,8 @@ def main() -> None:
         ce["bias"] = round(max(abs(ce["cross_sectional_WLS_HC1"]["bias"]), abs(ce["longitudinal_clustered"]["bias"])), 2)
     ts, ac, e2 = load(RES / "test_suite_summary.json"), load(RES / "sample_data_acceptance.json"), load(RES / "e2e_summary.json")
     N["tests"] = {"passed": ts["passed"], "failed": ts["failed"], "skipped": ts["skipped"], "total": ts["total"], "planner": ts["planner_tests"]["tests_in_files_test_planner_py"]}
-    N["acceptance"] = {"passed": ac["n_passed"], "n": ac["n_datasets"]}
+    _clar = sum(1 for d in ac["datasets"] if "clarification" in str(d.get("detail") or "").lower() and not str(d.get("detail") or "").startswith("steps ok"))
+    N["acceptance"] = {"passed": ac["n_passed"], "n": ac["n_datasets"], "clarification": _clar, "full": ac["n_passed"] - _clar}
     N["e2e"] = {"passed": e2["passed"], "total": e2["total"]}
     lu = load(RES / "llm_usage_summary.json")
     sc = lu["scenarios"]
@@ -913,6 +946,43 @@ def main() -> None:
     # the registry's size at the commits the text names: the capture dates of the paper plans and the planner's freeze (scripts/registry_count_at.py)
     _rc = load(V9 / "registry_counts.json") if (V9 / "registry_counts.json").exists() else {}
     N["v9"]["registry_at_capture"] = _rc.get("paper_plans_captured")
+    # the acceptance matrix's parameter mappings derived a second time, blind to the first (round-6 review, R2-M3), and the matrix re-run under them
+    _ms = V9 / "matrix_mapping_second" / "agreement.json"
+    if _ms.exists():
+        ms = load(_ms)
+        sens = ms.get("sensitivity") or {}
+        # what the cells that changed status have in common, read from the records (empty when they share no single module and no single reason)
+        _chg = sens.get("changes") or []
+        _mods = sorted({c["module"] for c in _chg})
+        _sens_p = V9 / "matrix_mapping_second" / "sensitivity" / "results.jsonl"
+        _errs = [str(r.get("error") or "") for r in (json.loads(l) for l in _sens_p.read_text().splitlines() if l.strip())
+                 if any(c["dataset"] == r["dataset"] and c["module"] == r["module"] for c in _chg)] if (_chg and _sens_p.exists()) else []
+        _clause = (f", every one of them in the module `{_mods[0]}`, which was then refused for want of an outcome column"
+                   if _chg and len(_mods) == 1 and all(c["second"] == "error" for c in _chg) and _errs and all("outcome column" in e for e in _errs) else "")
+        # the control: the datasets whose two derivations agree on every role, where the re-run measures run-to-run variation only
+        _ident = sens.get("datasets_with_identical_mappings") or []
+        _w = {1: "one", 2: "two", 3: "three"}
+        _ident_sentence = (f"in the {_w.get(len(_ident), str(len(_ident)))} {'dataset' if len(_ident) == 1 else 'datasets'} whose two derivations agree on every role, "
+                           f"{sens.get('identical_mapping_changes')} of {sens.get('identical_mapping_cells')} cells changed status" if _ident else "")
+        N["v9"]["mapping_second"] = {"agree": ms["roles_agreeing"], "total": ms["roles_total"], "roles_per_dataset": ms["roles_total"] // len(ms["per_dataset"]),
+                                     "outcome_disagree": ms["per_role_disagreements"].get("outcome_column", 0), "covariate_disagree": ms["per_role_disagreements"].get("covariates", 0),
+                                     "datasets": len(ms["per_dataset"]), "grouping_differs": len(ms["datasets_whose_grouping_differs"]), "grouping_datasets": ms["datasets_whose_grouping_differs"],
+                                     "sens_cells": sens.get("cells"), "sens_status_changes": sens.get("status_changes"), "sens_clause": _clause, "sens_ident_sentence": _ident_sentence,
+                                     "replicate_cells": (sens.get("replicate") or {}).get("cells"), "replicate_changes": (sens.get("replicate") or {}).get("status_changes"),
+                                     "sens": sens}
+    # the steps of each shipped playbook, from the round-trip record, and the shapes of the two upload-page examples, from the summaries the second derivation read
+    N["v9"]["playbooks"]["steps"] = {r["playbook"]: r["n_steps"] for r in eq.get("round_trips", [])} if eq else {}
+    _su = V9 / "matrix_mapping_second" / "metadata_summaries.json"
+    if _su.exists():
+        su = load(_su)
+        def _ex(ds, kind):
+            layers = [l for l in su[ds]["layers"] if l["type"] == kind]
+            return {"features": layers[0]["shape"][0], "samples": layers[0]["shape"][1] - 1} if layers else None
+        _md = lambda ds: next(iter(su[ds]["metadata_tables"].values()))  # noqa: E731
+        N["v9"]["upload_examples"] = {"2brad": {"microbiome": _ex("2brad-m-example", "microbiome"), "function": _ex("2brad-m-example", "function"),
+                                                "metadata_rows": _md("2brad-m-example")["n_rows"], "metadata_columns": [c for c in _md("2brad-m-example")["columns"] if c.lower() not in ("sample_id",)]},
+                                      "humann3": {"function": _ex("humann3-page-example", "function"), "metadata_rows": _md("humann3-page-example")["n_rows"],
+                                                  "metadata_columns": [c for c in _md("humann3-page-example")["columns"] if c.lower() not in ("sampleid", "sample_id")]}}
     N["v9"]["registry_at_freeze"] = _rc.get("planner_frozen")
     # the planner file of the shipped commit against the last evaluated iteration's frozen source: the
     # evaluation describes the planner as of that commit; the shipped file descends from it and was not run
