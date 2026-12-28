@@ -238,12 +238,15 @@ def main() -> None:
         P[f"{a}_{b}"] = paired("blind to every rule-planner version", a, b)
     P["unflagged_base_it4"] = paired("blind to every rule-planner version, without the debatable requests", "base", "it4")
     P["noapprox_base_it4"] = paired("blind to every rule-planner version, without requests whose reference rests on an approximation module", "base", "it4")
+    for a_, b_ in (("base", "it4"),):          # the headline pair under the agreed second labels as well (round-4 review, R2-M4, R2-m7)
+        P[f"v2_{a_}_{b_}"] = paired("blind to every rule-planner version", a_, b_, labels="v2")
     for s in every:
         P[f"{s}_only_base_it4"] = paired(f"{s} only", "base", "it4")
     P["EF_only_base_it4"] = paired("E and F only", "base", "it4")
     for a, b in (("base", "it4"), ("it4", "llmv0"), ("base", "llmv0"), ("llmv0", "llmv1"), ("it4", "llmv1"), ("base", "llmv1")):
         P[f"lm_{a}_{b}"] = paired(nm, a, b)
         P[f"lm_{a}_{b}_unflagged"] = paired(nm + ", without the debatable requests", a, b)
+    P["v2_lm_it4_llmv0"] = paired(nm, "it4", "llmv0", labels="v2")     # the same pair under the second labels
     N["paired"] = {k: v for k, v in P.items() if v}
     N["sensitivity"] = {}
     for key, short in (("blind to every rule-planner version, without the debatable requests", "rule_unflagged"),
@@ -275,6 +278,9 @@ def main() -> None:
                     "to_plan": sum(1 for s in S for a in attrs.get(s, {}).values() if a.get("first") and a.get("v2") and a["first"]["decision"] == "refusal" and a["v2"]["decision"] == "plan"),
                     "modules_changed": sum(1 for s in S for a in attrs.get(s, {}).values() if a.get("first") and a.get("v2") and a["first"]["decision"] == a["v2"]["decision"] == "plan" and sorted(a["first"]["modules"]) != sorted(a["v2"]["modules"])),
                     "unresolved": sum(x["n_unresolved"] for x in S.values()), "disputed": sum(x["n_disputed"] for x in S.values()),
+                    # the requests the two re-labelling sessions left unresolved, by their first label (round-4 review, R2-m3)
+                    "unresolved_from_plan": sum(1 for d in attrs.values() for a in d.values() if a.get("first") and not a.get("v2") and a["first"]["decision"] == "plan"),
+                    "unresolved_from_refusal": sum(1 for d in attrs.values() for a in d.values() if a.get("first") and not a.get("v2") and a["first"]["decision"] == "refusal"),
                     "kappa_min": min(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()), "kappa_max": max(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()),
                     "kappa_first_min": min(x["agreement"]["kappa_decision_r1_first"] for x in S.values()), "kappa_first_max": max(x["agreement"]["kappa_decision_r1_first"] for x in S.values()),
                     "per_set": {s: {"kappa": x["agreement"]["kappa_decision_r1_r2"], "kappa_first": x["agreement"]["kappa_decision_r1_first"], "changed": x["n_changed_from_first"]} for s, x in S.items()}}
@@ -508,6 +514,40 @@ def main() -> None:
     corrected = PP / "lloydprice2019_ibd@hmp2_ibdmdb_permanova_corrected.json"
     N["replay"]["corrected_steps"] = len(load(corrected)["steps"]) if corrected.exists() else 0
     N["replay"]["all_runs_steps"] = N["replay"].get("all_steps", sum(oc.values())) + N["replay"]["corrected_steps"]
+    # among the recorded corrections, the data-layer records are not changes to the plan: the executor notes the layer a step ran
+    # on after routing it by the module's declared inputs ("the swap is then a no-op", executor 5c); the plan had named the layer
+    # ── what the reconciling layer changes: the frozen plans run with their parameters as written (round-4 review, R1-M1) ──
+    abl = load(RES / "paper_plan_ablation.json") if (RES / "paper_plan_ablation.json").exists() else None
+    if abl:
+        cats, rows = Counter(), []
+        for run in abl["runs"]:
+            for st in run["steps"]:
+                if st.get("skipped"):
+                    cats["left_out"] += 1
+                    continue
+                r, l = st["reconciled"], st["as_written"]
+                corrected = bool(r.get("param_corrections"))
+                if r["outcome"] == "error" and l["outcome"] == "error":
+                    cat = "refused_both"
+                elif r["outcome"] == "complete" and l["outcome"] == "error":
+                    cat = "written_refused"
+                elif r["outcome"] == "error":
+                    cat = "written_completes_only"
+                else:
+                    cat = "written_identical" if st.get("result_identical") else "written_different"
+                cats[cat] += 1
+                cats["corrected" if corrected else "uncorrected"] += 1
+                if cat in ("written_refused", "written_completes_only", "written_different"):
+                    rows.append({"plan": run["plan"], "dataset": run["dataset"], "step": st["id"], "module": st["module"], "as_written": cat,
+                                 "error_as_written": (l.get("error") or "")[:160],
+                                 "corrections": "; ".join(f"{c.get('parameter')}: {c.get('from')} -> {c.get('to')} ({c.get('kind')})" for c in (r.get("param_corrections") or []))})
+        N["ablation"] = {"runs": len(abl["runs"]), "left_out": cats["left_out"], "n": sum(v for k, v in cats.items() if k not in ("left_out", "corrected", "uncorrected")),
+                         "uncorrected": cats["uncorrected"], "corrected": cats["corrected"], "written_identical": cats["written_identical"],
+                         "written_different": cats["written_different"], "written_refused": cats["written_refused"], "refused_both": cats["refused_both"],
+                         "written_completes_only": cats["written_completes_only"], "changed": cats["written_different"] + cats["written_refused"] + cats["written_completes_only"],
+                         "corrected_identical": cats["corrected"] - cats["written_different"] - cats["written_refused"] - cats["written_completes_only"],
+                         "uncorrected_identical": cats["uncorrected"] - cats["refused_both"] - cats["written_completes_only"],
+                         "rows": rows, "software_commit": abl["_meta"]["software_commit"], "date": abl["_meta"]["date"]}
     pr = load(RES / "entity_cross_study_probes.json")
     probes = pr["probes"]
     emp = [x for x in probes if x["source"] == "emp_release1"]
@@ -523,10 +563,42 @@ def main() -> None:
                    "with_counterpart": len(wc), "right": sum(1 for x in wc if x["verdict"] == "right hit"), "right_exact": sum(1 for x in wc if x["verdict"] == "right hit" and x["method"] == "exact"),
                    "misses": sum(1 for x in wc if x["verdict"] == "miss"),
                    "miss_pairs": dict(Counter(f"{x['source']}:{x['column']} to {x['target']}" for x in wc if x["verdict"] == "miss"))}
+    # the same 455 probes scored with the tiers switched off one at a time: name only, name then role synonym, the full resolver.
+    # A probe is taken to hit under a tier when the method the full resolver used for it belongs to that tier, which is exact for
+    # the recorded outcome and conservative nowhere: the tiers are tried in this order, so a probe the full resolver settled by
+    # exact name would have settled the same way with the later tiers absent (round-4 review, R2-M6).
+    def _tiers(methods):
+        hit = lambda x: x["method"] in methods and x["verdict"] in ("false hit", "right hit")
+        return {"false_hits": sum(1 for x in no_c if hit(x)), "right": sum(1 for x in wc if hit(x) and x["verdict"] == "right hit"),
+                "wrong_column_on_a_counterpart": sum(1 for x in wc if hit(x) and x["verdict"] == "miss"),
+                "misses": sum(1 for x in wc if not hit(x) or x["verdict"] != "right hit")}
+    N["probes"]["baseline"] = {"name": _tiers({"exact"}), "name_synonym": _tiers({"exact", "synonym"}), "full": _tiers({"exact", "synonym", "normalized"})}
+    N["probes"]["misses_returned_nothing"] = all(x["hit"] is None for x in wc if x["verdict"] == "miss")
+    N["probes"]["false_hits_added_by_synonym"] = N["probes"]["baseline"]["name_synonym"]["false_hits"] - N["probes"]["baseline"]["name"]["false_hits"]
+    N["probes"]["false_hits_added_by_normalized"] = N["probes"]["baseline"]["full"]["false_hits"] - N["probes"]["baseline"]["name_synonym"]["false_hits"]
+    N["probes"]["synonym_recovered"] = N["probes"]["baseline"]["name_synonym"]["right"] - N["probes"]["baseline"]["name"]["right"]
+    byc = {}
+    for cls in ("sex", "diagnosis"):
+        pc = [x for x in probes if x["class"] == cls]
+        byc[cls] = {"n": len(pc), "with_counterpart": sum(1 for x in pc if x["counterpart_in_target"]),
+                    "right": sum(1 for x in pc if x["verdict"] == "right hit"), "misses": sum(1 for x in pc if x["verdict"] == "miss"),
+                    "without_counterpart": sum(1 for x in pc if not x["counterpart_in_target"]),
+                    "false_hits": sum(1 for x in pc if x["verdict"] == "false hit"),
+                    "false_hits_name": sum(1 for x in pc if x["verdict"] == "false hit" and x["method"] == "exact"),
+                    "false_hits_synonym": sum(1 for x in pc if x["verdict"] == "false hit" and x["method"] == "synonym")}
+    pc = [x for x in probes if not x["class"]]
+    byc["other"] = {"n": len(pc), "with_counterpart": sum(1 for x in pc if x["counterpart_in_target"]), "right": 0, "misses": 0,
+                    "without_counterpart": sum(1 for x in pc if not x["counterpart_in_target"]),
+                    "false_hits": sum(1 for x in pc if x["verdict"] == "false hit"),
+                    "false_hits_name": sum(1 for x in pc if x["verdict"] == "false hit" and x["method"] == "exact"),
+                    "false_hits_synonym": sum(1 for x in pc if x["verdict"] == "false hit" and x["method"] == "synonym")}
+    N["probes"]["by_class"] = byc
+    N["probes"]["false_hit_list"] = [{"source": x["source"], "value": x["column"], "class": x["class"] or "", "target": x["target"], "returned": x["hit"], "method": x["method"]}
+                                     for x in sorted(fh, key=lambda x: (x["class"] or "zzz", x["source"], x["column"], x["target"]))]
     # what became of the supported requests on the sets blind to every version: the plan-item
     # decomposition of Fig. 5e, pooled over those sets, for the baseline and the last iteration
     ev_sets = sorted({s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in ("base", "it1", "it2", "it3", "it4"))})
-    N["decomp"] = {"sets": ev_sets}
+    N["decomp"] = {"sets": ev_sets, "per_set_n": {s_: sum(t["cells"]["first"][f"{s_}|base"]["decomposition"].values()) for s_ in ev_sets}}
     for v in ("base", "it4"):
         tot = {}
         for s in ev_sets:
@@ -543,13 +615,41 @@ def main() -> None:
     rp = list(N.get("repeats", {}).values())
     N["repeats_summary"] = {"cells": len(rp), "max_differ": max((x["differ"] for x in rp), default=0), "min_differ": min((x["differ"] for x in rp), default=0),
                             "min_n": min((x["n"] for x in rp), default=0), "max_n": max((x["n"] for x in rp), default=0), "runs": sorted({x["runs"] for x in rp})}
+    # the two blind sets side by side: the last revision, the language model's first run and its repeats (round-4 review, R3-M3)
+    _c1 = t["cells"]["first"]
+    N["lm_side"] = {}
+    for s_ in ("G", "H"):
+        if f"{s_}_llmv0" not in N.get("repeats", {}):
+            continue
+        r_, l_ = _c1[f"{s_}|it4"], _c1[f"{s_}|llmv0"]
+        N["lm_side"][s_] = {"rule_exact": r_["exact"], "rule_n_plan": r_["n_plan"], "rule_refusals": r_["refusals"], "rule_n_refusal": r_["n_refusal"],
+                            "lm_exact": l_["exact"], "lm_n_plan": l_["n_plan"], "lm_refusals": l_["refusals"], "lm_n_refusal": l_["n_refusal"],
+                            "lm_runs_exact": list(N["repeats"][f"{s_}_llmv0"]["exact"]), "lm_runs_refusals": list(N["repeats"][f"{s_}_llmv0"]["refusals"])}
     # the second, blind coverage audit of two papers and its agreement with the first
     agr = load(PP / "coverage_second" / "agreement.json") if (PP / "coverage_second" / "agreement.json").exists() else {}
     N["coverage_second"] = {**{k: v for k, v in (agr.get("total") or {}).items()},
                             "per_paper": {k_: {kk: vv for kk, vv in v.items() if kk not in ("rows", "discordant")} for k_, v in (agr.get("papers") or {}).items()},
                             "per_paper_discordant": {k_: v["discordant"] for k_, v in (agr.get("papers") or {}).items()},
                             "per_paper_rows": {k_: v["rows"] for k_, v in (agr.get("papers") or {}).items()}}
+    # the same ratio with the two re-audited papers taken from the second session's enumeration and verdicts (round-4 review, R1-M2, R2-M3)
+    N["coverage"]["alt_n"] = N["coverage"]["n"] - sum(v["first_n"] for v in N["coverage_second"]["per_paper"].values()) + sum(v["second_n"] for v in N["coverage_second"]["per_paper"].values())
+    N["coverage"]["alt_same"] = (N["coverage"]["same"] - sum(v["first_counts"]["planned, same"] for v in N["coverage_second"]["per_paper"].values())
+                                + sum(v["second_counts"]["planned, same"] for v in N["coverage_second"]["per_paper"].values()))
+    N["coverage"]["pct_all_alt"] = frac(N["coverage"]["alt_same"], N["coverage"]["alt_n"])
     N["null"] = load(RES / "null_calibration.json")
+    # where the two calibrated modules depart: shares below cuts, deciles and point masses of the null values
+    # (scripts/null_calibration_shape.py; round-4 review, R2-M5: both departures are conservative, the text had said "opposite")
+    N["null_shape"] = load(RES / "null_calibration_shape.json") if (RES / "null_calibration_shape.json").exists() else {}
+    for _mod in ("differential_prevalence", "metabolite_class_enrichment"):
+        for _blk in (N["null_shape"].get(_mod, {}), N["null_shape"].get(_mod, {}).get("all_classes", {})):
+            for _cut, _share in list(_blk.get("share_below", {}).items()):
+                _blk["below_" + _cut.replace("0.", "") + "_pct"] = round(100 * _share, 1)
+            _blk["deciles_pct"] = [round(100 * x, 1) for x in _blk.get("deciles", [])]
+            for _i, _name in ((7, "eighth"), (8, "ninth")):
+                _blk[f"{_name}_decile_pct"] = _blk["deciles_pct"][_i] if len(_blk["deciles_pct"]) == 10 else None
+                _blk[f"{_name}_decile_empty"] = (not _blk["deciles_pct"][_i]) if len(_blk["deciles_pct"]) == 10 else None
+            _mp = _blk.get("largest_point_masses") or []
+            _blk["smallest_value"] = min((m["value"] for m in _mp), default=None)
     for mod, pk, vk in (("differential_prevalence", "per_run_any_significant", "per_run_any_pct"),
                         ("metabolite_class_enrichment", "typeI_alpha0.05", "typeI_at005_pct")):
         if N["null"] and mod in N["null"] and pk in N["null"][mod]:
@@ -650,6 +750,9 @@ def main() -> None:
         "builder_refusals": eq.get("refusals", []),
         "builder_refused_steps": refused,
         "builder_playbooks_with_a_refused_step": len(refused),
+        "builder_refusals_tested": len(eq.get("refusals", [])),
+        # the module steps of each protocol playbook (the eight protocol steps expand into them; Fig. 3 legend)
+        "builder_protocol_steps": {r["playbook"].replace("multiomics_protocol_", ""): r["n_steps"] for r in eq.get("round_trips", []) if str(r.get("playbook", "")).startswith("multiomics_protocol_")},
         "builder_playbooks_where_it_refused_alike": sum(1 for x in refused if x["alike_in_every_run"]),
         "determinism": {"procrustes_fits": len(det.get("procrustes", {}).get("before", {}).get("m2", [])),
                         "procrustes_spread_before": sci_sci(det.get("procrustes", {}).get("before", {}).get("m2", [])),
@@ -662,6 +765,9 @@ def main() -> None:
         "matrix": {**{k: mx.get(k) for k in ("n_datasets", "n_modules", "cells", "complete", "refused", "crash", "datasets")},
                    "second_layer_refusals": dict(mx.get("all_reasons", [])).get("needs a second omics layer", 0),
                    "reason_metadata": dict(mx.get("all_reasons", [])).get("needs a metadata column the dataset lacks", 0),
+                   # refusals that are properties of what ships or of the offline matrix containers, not of module on dataset (round-4 review, R2-M1)
+                   "cells_reference_input_not_shipped": dict(mx.get("all_reasons", [])).get("not available: reference input not shipped", 0),
+                   "cells_offline_reference_server": dict(mx.get("all_reasons", [])).get("needs a reference server (offline in this run)", 0),
                    "reasons": dict(mx.get("all_reasons", []))},
         "matrix_by_dataset": mx.get("by_dataset", {}),
         "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],
@@ -670,6 +776,9 @@ def main() -> None:
                              for d in demos["datasets"] if "groups" in d}},
         "access": {"tests": acc["tests"], "total": acc["total"], "n_e2e_specs": len(acc["e2e_specs"])},
         "replay_repairs": {"steps": _steps, "corrections": sum(_kinds.values()), "correction_kinds": dict(_kinds),
+                           # a data-layer record names the layer a step ran on after the executor routed it by the module's declared
+                           # inputs; the plan had named that layer, so the record changes nothing (round-4 ablation)
+                           "layer_records": _kinds.get("data_layer", 0), "parameter_changes": sum(_kinds.values()) - _kinds.get("data_layer", 0),
                            "steps_with_corrections": _with_corr, "repairs": sum(_repairs.values()), "repair_kinds": dict(_repairs)},
         "fixture_tests": {**_ft.get("playbooks", {}), "playbooks_n": len(_ft.get("playbooks", {}).get("playbooks_named", []))},
         "paper_plan_tests": _ft.get("paper_plans", {}),

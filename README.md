@@ -19,7 +19,7 @@ software source is in
   acceptance matrix), the complete planner-benchmark package, null-calibration
   and entity-resolution evaluations, the second coverage audit and its
   agreement with the first, generated Table 1 and Supplementary Tables
-  S1–S59, LLM usage extracts, mediation ground truth.
+  S1–S63, LLM usage extracts, mediation ground truth.
 - `figures/`: publication figures (five main figures and six supplementary
   figures in pdf/svg/png/tiff, the sixth a screen capture of the plan-review
   interface, regenerated from the frozen JSONs by
@@ -55,6 +55,9 @@ software source is in
   the executor will change in it and which steps it will refuse on the session's
   data (`POST /agent/preview`; Supplementary Fig. 6); a paper plan also names
   the model and registry it was built with (`built_with`).
+- What the reconciling layer changes in an analysis, measured on the frozen paper plans: every analysis step of the five replays run as written beside the reconciled run
+  (`results/paper_plan_ablation.json`; Table S62), and the name-only baseline of the entity-resolution probes (Results; Table S63).
+  The design of the planner evaluation is one table (Table S60) and what was measured against what ships another (Table S61).
 - Acceptance matrix: every module on each of the nine datasets the platform
   offers from its pages, 720 cells, none crashed or timed out
   (`results/v9/sample_data_matrix.json`; per-cell records in the software

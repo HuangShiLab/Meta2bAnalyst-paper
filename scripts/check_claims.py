@@ -110,10 +110,12 @@ def main() -> int:
         abstract_text = re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0]
         n_strict = bm.words(re.sub(r"[—–]+", " ", abstract_text))        # em and en dashes split; a hyphenated term stays one word
         ok("L1b abstract within 150 words with dash-joined pairs split", n_strict <= 150, f"{n_strict} words")
-        ok("C3 abstract scopes the round trip, the matrix reading and the repair",
-           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "cause recorded", "a reference level or a covariate list"))
-           and "shipped planner" not in abstract_text,
-           "the abstract lacks the API path, the one-session scope, the recorded-cause wording or the repaired-parameter classes")
+        # round 4: the abstract says "error text recorded" (the cause text is one session's reading), names the auditor of the coverage
+        # count and keeps the one-session scope and the retried-parameter classes
+        ok("C3 abstract scopes the round trip, the matrix reading and the retry",
+           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "error text recorded", "a reference level or a covariate list", "a model session enumerated"))
+           and "shipped planner" not in abstract_text and "cause recorded" not in abstract_text,
+           "the abstract lacks the API path, the one-session scope, the error-text wording, the retried-parameter classes or the named auditor of the coverage count")
     n_refs = len(re.findall(r"^\s*(?:\d+\.|-)\s+\w", built.split("# References")[-1], re.M)) if "# References" in built else 0
     ok("L3 references within 50", n_refs <= 50, f"{n_refs} references")
     figures = sorted(set(re.findall(r"figures/submission/(Fig\d+)[^.)\s]*\.(?:png|pdf)", built)))
@@ -214,6 +216,17 @@ def main() -> int:
                     + [f"Supplementary_Figure_{n}" for n in set(re.findall(r"figures/submission/SupplementaryFig(\d+)[^.)\s]*\.(?:png|pdf)", si_text))])
     unshipped = sorted(f for f in want_figures if f not in shipped)
     ok("C4 every figure the built texts embed is one the package builder ships", not unshipped, "no shipping rule for " + ", ".join(unshipped))
+
+    # 3c. round-4 corrections that must not come back: the direction of the two null departures (both conservative), the path of the MCP
+    # tool (outside the executor), and one name per planner version in the text
+    si_built = (M / "SUPPLEMENTARY_INFORMATION.md").read_text() if (M / "SUPPLEMENTARY_INFORMATION.md").exists() else ""
+    ok("C5 the two null departures are not said to go in opposite directions",
+       "opposite direction" not in plain and "opposite direction" not in re.sub(r"\s+", " ", si_built),
+       "the text still says the two departures go in opposite directions; both are conservative (Table S42, results/null_calibration_shape.json)")
+    mcp_sentences = [x for x in re.split(r"(?<=[.;])\s+", plain) if "MCP" in x and "record the corrections" in x]
+    ok("C6 no sentence has the MCP tool recording the executor's corrections", not mcp_sentences, "; ".join(mcp_sentences)[:300])
+    stray_iteration = [x for x in re.split(r"(?<=[.;])\s+", plain) if re.search(r"\b[Ii]teration", x) and "revision" not in x.lower()]
+    ok("C7 every mention of an iteration says it is a revision", not stray_iteration, "; ".join(stray_iteration)[:300])
 
     # 4. typed numerals
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_literal_numbers.py")], capture_output=True, text=True)

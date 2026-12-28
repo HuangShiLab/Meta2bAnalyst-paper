@@ -20,15 +20,15 @@ HEADER = ("| Plan source | Starts from | Language model | Deterministic | Bound 
 RULE = "|---|---|---|---|---|---|---|"
 
 ROWS = [
-    "| Natural-language planner | A sentence (Chinese or English) | Consulted only when the rules return a plain clarification | "
+    "| Natural-language planner | A sentence (Chinese or English) | Consulted only when the rules return a plain clarification (one with no named unavailable method and no missing data) | "
     "Yes (rule component; a version is its source plus the registry) | Steps pruned against the session's files; roles bound by name, then by role "
     "| Blind, run-once request sets (Fig. 5) | Revisions transferred unevenly: {{N:every.base.exact}} to {{N:every.it4.exact}} of {{N:every.n_plan}} "
     "supported requests planned exactly and {{N:every.base.refusals}} to {{N:every.it4.refusals}} of {{N:every.n_refusal}} refused on the sets blind to every version; "
-    "the release commit's planner file matched the last revision on all but one of {{N:sets.items}} requests (run after the evaluations) |",
-    "| Paper-to-plan | A paper's Methods section | One recorded generation per plan, by the model and registry of its day (the audited plans: an earlier model, "
-    "2026-11-06, a 66-module registry); the interface names both with every plan | No | Entities named in the paper's vocabulary and "
+    "the same gains under the agreed second labels ({{N:relabel.v2_every.base.v2.exact}} to {{N:relabel.v2_every.it4.v2.exact}} of {{N:relabel.v2_every.it4.v2.n_plan}} and {{N:relabel.v2_every.base.v2.refusals}} to {{N:relabel.v2_every.it4.v2.refusals}} of {{N:relabel.v2_every.it4.v2.n_refusal}}; Table S{{T:transfer_v2}}); the release planner matched the last revision on all but one of {{N:sets.items}} requests (run after the evaluations; the production configuration was simulated, not run) |",
+    "| Paper-to-plan | A paper's Methods section | One recorded generation per plan, by the model and registry of its day (the audited plans: three captured on 2026-11-06 from an earlier model "
+    "and one frozen on 2026-11-12 with its generating model not recorded, all under a 66-module registry); the interface names both with every plan | No | Entities named in the paper's vocabulary and "
     "bound at execution, each with the tier that resolved it | Four papers: coverage audit, replay, own-data comparison (Fig. 4) | Plans execute; "
-    "{{N:coverage.same}} of {{N:coverage.n}} audited analyses planned with the paper's parameters (plans of 2026-11-06, not regenerated) |",
+    "{{N:coverage.same}} of {{N:coverage.n}} analyses planned with the paper's parameters, the analyses enumerated and the verdicts written by model sessions and audited by no person (plans not regenerated) |",
     "| Playbooks | A study design or a written protocol | No | Yes | Roles bound to the metadata at instantiation; a role that cannot be bound "
     "stops instantiation | Replayed through the real executor as fixtures; protocol steps in the acceptance matrix | {{N:v9.playbooks.n}} playbooks, "
     "{{N:v9.playbooks.n_protocol}} of them the eight-step multi-omics protocol |",

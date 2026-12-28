@@ -160,9 +160,24 @@
   "text": "44"
  },
  {
+  "placeholder": "{{N:v9.matrix.cells_reference_input_not_shipped|w}}",
+  "value": 7,
+  "text": "seven"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.cells_offline_reference_server}}",
+  "value": 1,
+  "text": "1"
+ },
+ {
   "placeholder": "{{T:defects_found}}",
   "value": 55,
   "text": "55"
+ },
+ {
+  "placeholder": "{{N:acceptance.n}}",
+  "value": 13,
+  "text": "13"
  },
  {
   "placeholder": "{{N:null.n_modules|w}}",
@@ -200,9 +215,29 @@
   "text": "1.5"
  },
  {
-  "placeholder": "{{N:null.differential_prevalence.typeI_at005_pct}}",
+  "placeholder": "{{N:null_shape.differential_prevalence.below_01_pct}}",
+  "value": 1.1,
+  "text": "1.1"
+ },
+ {
+  "placeholder": "{{N:null_shape.differential_prevalence.below_05_pct}}",
   "value": 4.9,
   "text": "4.9"
+ },
+ {
+  "placeholder": "{{N:null_shape.differential_prevalence.below_1_pct}}",
+  "value": 10.4,
+  "text": "10.4"
+ },
+ {
+  "placeholder": "{{N:null_shape.differential_prevalence.below_25_pct}}",
+  "value": 25.4,
+  "text": "25.4"
+ },
+ {
+  "placeholder": "{{N:null_shape.differential_prevalence.eighth_decile_pct}}",
+  "value": 16.3,
+  "text": "16.3"
  },
  {
   "placeholder": "{{N:null.differential_prevalence.ks_uniformity.D}}",
@@ -215,9 +250,29 @@
   "text": "5,996"
  },
  {
-  "placeholder": "{{N:null.metabolite_class_enrichment.typeI_at005_pct}}",
+  "placeholder": "{{N:null_shape.metabolite_class_enrichment.n_distinct}}",
+  "value": 6,
+  "text": "6"
+ },
+ {
+  "placeholder": "{{N:null_shape.metabolite_class_enrichment.smallest_value}}",
+  "value": 0.002574,
+  "text": "0.002574"
+ },
+ {
+  "placeholder": "{{N:null_shape.metabolite_class_enrichment.below_05_pct}}",
   "value": 2.0,
   "text": "2.0"
+ },
+ {
+  "placeholder": "{{N:null_shape.metabolite_class_enrichment.below_1_pct}}",
+  "value": 2.0,
+  "text": "2.0"
+ },
+ {
+  "placeholder": "{{N:null_shape.metabolite_class_enrichment.below_25_pct}}",
+  "value": 10.9,
+  "text": "10.9"
  },
  {
   "placeholder": "{{N:null.metabolite_class_enrichment.ks_uniformity.D}}",
@@ -230,14 +285,9 @@
   "text": "895"
  },
  {
-  "placeholder": "{{N:acceptance.n}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:v9.builder.playbooks_tried|w}}",
-  "value": 9,
-  "text": "nine"
+  "placeholder": "{{T:null_calibration}}",
+  "value": 42,
+  "text": "42"
  },
  {
   "placeholder": "{{N:v9.builder.plans_identical_after_round_trip}}",
@@ -295,32 +345,14 @@
   "text": "one"
  },
  {
-  "placeholder": "{{N:v9.builder.refusals_ok|of}}",
-  "value": [
-   3,
-   3
-  ],
-  "text": "3 of 3"
+  "placeholder": "{{N:v9.builder_refusals_tested|w}}",
+  "value": 3,
+  "text": "three"
  },
  {
   "placeholder": "{{T:builder_v9}}",
   "value": 57,
   "text": "57"
- },
- {
-  "placeholder": "{{N:v9.determinism.procrustes_spread_before}}",
-  "value": "3.7 × 10⁻⁸",
-  "text": "3.7 × 10⁻⁸"
- },
- {
-  "placeholder": "{{N:v9.determinism.procrustes_m2}}",
-  "value": "0.9096",
-  "text": "0.9096"
- },
- {
-  "placeholder": "{{N:v9.determinism.procrustes_fits}}",
-  "value": 5,
-  "text": "5"
  },
  {
   "placeholder": "{{N:v9.determinism.frames_per_stream}}",
@@ -336,6 +368,21 @@
   "placeholder": "{{N:v9.determinism.frames_rejected_after}}",
   "value": 0,
   "text": "0"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_spread_before}}",
+  "value": "3.7 × 10⁻⁸",
+  "text": "3.7 × 10⁻⁸"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_m2}}",
+  "value": "0.9096",
+  "text": "0.9096"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_fits}}",
+  "value": 5,
+  "text": "5"
  },
  {
   "placeholder": "{{T:builder_v9}}",
@@ -371,6 +418,26 @@
   "placeholder": "{{N:replay.corrected_steps}}",
   "value": 2,
   "text": "2"
+ },
+ {
+  "placeholder": "{{N:v9.replay_repairs.parameter_changes}}",
+  "value": 41,
+  "text": "41"
+ },
+ {
+  "placeholder": "{{N:v9.replay_repairs.layer_records}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{T:replay}}",
+  "value": 34,
+  "text": "34"
+ },
+ {
+  "placeholder": "{{T:entities}}",
+  "value": 35,
+  "text": "35"
  },
  {
   "placeholder": "{{N:replay.complete}}",
@@ -428,6 +495,11 @@
   "text": "117"
  },
  {
+  "placeholder": "{{T:coverage}}",
+  "value": 36,
+  "text": "36"
+ },
+ {
   "placeholder": "{{N:coverage_second.first}}",
   "value": 102,
   "text": "102"
@@ -458,6 +530,36 @@
   "text": "37"
  },
  {
+  "placeholder": "{{N:coverage.alt_same}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:coverage.alt_n}}",
+  "value": 150,
+  "text": "150"
+ },
+ {
+  "placeholder": "{{N:coverage.pct_all_alt}}",
+  "value": 10.0,
+  "text": "10.0"
+ },
+ {
+  "placeholder": "{{N:coverage.same}}",
+  "value": 14,
+  "text": "14"
+ },
+ {
+  "placeholder": "{{N:coverage.n}}",
+  "value": 161,
+  "text": "161"
+ },
+ {
+  "placeholder": "{{N:coverage.pct_all}}",
+  "value": 8.7,
+  "text": "8.7"
+ },
+ {
   "placeholder": "{{N:probes.n}}",
   "value": 455,
   "text": "455"
@@ -478,6 +580,106 @@
   "text": "22"
  },
  {
+  "placeholder": "{{T:probe_false_hits}}",
+  "value": 63,
+  "text": "63"
+ },
+ {
+  "placeholder": "{{N:probes.baseline.name.false_hits}}",
+  "value": 16,
+  "text": "16"
+ },
+ {
+  "placeholder": "{{N:probes.baseline.name.right}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:probes.baseline.name.misses}}",
+  "value": 14,
+  "text": "14"
+ },
+ {
+  "placeholder": "{{N:probes.false_hits_added_by_synonym}}",
+  "value": 20,
+  "text": "20"
+ },
+ {
+  "placeholder": "{{N:probes.by_class.sex.n}}",
+  "value": 35,
+  "text": "35"
+ },
+ {
+  "placeholder": "{{N:probes.by_class.sex.with_counterpart}}",
+  "value": 20,
+  "text": "20"
+ },
+ {
+  "placeholder": "{{N:probes.by_class.sex.misses}}",
+  "value": 12,
+  "text": "12"
+ },
+ {
+  "placeholder": "{{N:probes.by_class.diagnosis.n}}",
+  "value": 14,
+  "text": "14"
+ },
+ {
+  "placeholder": "{{N:probes.by_class.diagnosis.false_hits}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
+  "placeholder": "{{N:ablation.written_different}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:ablation.corrected}}",
+  "value": 28,
+  "text": "28"
+ },
+ {
+  "placeholder": "{{N:ablation.written_refused}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:ablation.corrected_identical}}",
+  "value": 7,
+  "text": "7"
+ },
+ {
+  "placeholder": "{{N:ablation.uncorrected}}",
+  "value": 44,
+  "text": "44"
+ },
+ {
+  "placeholder": "{{N:ablation.uncorrected_identical}}",
+  "value": 33,
+  "text": "33"
+ },
+ {
+  "placeholder": "{{N:ablation.refused_both}}",
+  "value": 11,
+  "text": "11"
+ },
+ {
+  "placeholder": "{{T:ablation}}",
+  "value": 62,
+  "text": "62"
+ },
+ {
+  "placeholder": "{{N:ablation.written_refused}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:ablation.written_different}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
   "placeholder": "{{N:v9.modules.n}}",
   "value": 80,
   "text": "80"
@@ -491,6 +693,11 @@
   "placeholder": "{{N:sets.items}}",
   "value": 490,
   "text": "490"
+ },
+ {
+  "placeholder": "{{T:design}}",
+  "value": 60,
+  "text": "60"
  },
  {
   "placeholder": "{{N:sets.plan}}",
@@ -629,34 +836,65 @@
   "text": "+11.3 to +24.3"
  },
  {
-  "placeholder": "{{N:decomp.base.exact}}",
-  "value": 40,
-  "text": "40"
+  "placeholder": "{{N:relabel.v2_every.base.v2.exact}}",
+  "value": 37,
+  "text": "37"
  },
  {
-  "placeholder": "{{N:decomp.base.extra}}",
-  "value": 24,
-  "text": "24"
+  "placeholder": "{{N:relabel.v2_every.it4.v2.exact}}",
+  "value": 47,
+  "text": "47"
  },
  {
-  "placeholder": "{{N:decomp.base.without}}",
-  "value": 9,
-  "text": "9"
+  "placeholder": "{{N:relabel.v2_every.it4.v2.n_plan}}",
+  "value": 74,
+  "text": "74"
  },
  {
-  "placeholder": "{{N:decomp.it4.exact}}",
-  "value": 52,
-  "text": "52"
+  "placeholder": "{{N:relabel.v2_every.base.v2.refusals}}",
+  "value": 116,
+  "text": "116"
  },
  {
-  "placeholder": "{{N:decomp.it4.extra}}",
-  "value": 15,
-  "text": "15"
+  "placeholder": "{{N:relabel.v2_every.it4.v2.refusals}}",
+  "value": 148,
+  "text": "148"
  },
  {
-  "placeholder": "{{N:decomp.it4.without}}",
-  "value": 5,
-  "text": "5"
+  "placeholder": "{{N:relabel.v2_every.it4.v2.n_refusal}}",
+  "value": 189,
+  "text": "189"
+ },
+ {
+  "placeholder": "{{N:paired.v2_base_it4.plan.diff|+p1}}",
+  "value": 13.5,
+  "text": "+13.5"
+ },
+ {
+  "placeholder": "{{N:paired.v2_base_it4.plan.ci|ci}}",
+  "value": [
+   5.0,
+   21.4
+  ],
+  "text": "+5.0 to +21.4"
+ },
+ {
+  "placeholder": "{{N:paired.v2_base_it4.refusal.diff|+p1}}",
+  "value": 16.9,
+  "text": "+16.9"
+ },
+ {
+  "placeholder": "{{N:paired.v2_base_it4.refusal.ci|ci}}",
+  "value": [
+   11.7,
+   23.0
+  ],
+  "text": "+11.7 to +23.0"
+ },
+ {
+  "placeholder": "{{T:transfer_v2}}",
+  "value": 13,
+  "text": "13"
  },
  {
   "placeholder": "{{N:planner_drift.added}}",
@@ -764,6 +1002,68 @@
   "text": "10"
  },
  {
+  "placeholder": "{{N:paired.lm_it4_llmv0.papers}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:paired.lm_it4_llmv0.plan.diff|+p1}}",
+  "value": 15.6,
+  "text": "+15.6"
+ },
+ {
+  "placeholder": "{{N:paired.lm_it4_llmv0.plan.ci|ci}}",
+  "value": [
+   -5.0,
+   36.6
+  ],
+  "text": "−5.0 to +36.6"
+ },
+ {
+  "placeholder": "{{N:paired.lm_it4_llmv0.refusal.diff|+p1}}",
+  "value": 9.1,
+  "text": "+9.1"
+ },
+ {
+  "placeholder": "{{N:paired.lm_it4_llmv0.refusal.ci|ci}}",
+  "value": [
+   1.6,
+   14.8
+  ],
+  "text": "+1.6 to +14.8"
+ },
+ {
+  "placeholder": "{{N:paired.v2_lm_it4_llmv0.plan.diff|+p1}}",
+  "value": 7.4,
+  "text": "+7.4"
+ },
+ {
+  "placeholder": "{{N:paired.v2_lm_it4_llmv0.plan.ci|ci}}",
+  "value": [
+   -8.7,
+   21.9
+  ],
+  "text": "−8.7 to +21.9"
+ },
+ {
+  "placeholder": "{{N:paired.v2_lm_it4_llmv0.refusal.diff|+p1}}",
+  "value": 8.6,
+  "text": "+8.6"
+ },
+ {
+  "placeholder": "{{N:paired.v2_lm_it4_llmv0.refusal.ci|ci}}",
+  "value": [
+   0.0,
+   15.4
+  ],
+  "text": "+0.0 to +15.4"
+ },
+ {
+  "placeholder": "{{T:paired}}",
+  "value": 18,
+  "text": "18"
+ },
+ {
   "placeholder": "{{N:repeats_summary.min_differ}}",
   "value": 0,
   "text": "0"
@@ -815,6 +1115,41 @@
   "placeholder": "{{N:relabel.to_refusal}}",
   "value": 42,
   "text": "42"
+ },
+ {
+  "placeholder": "{{N:relabel.to_plan}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:relabel.modules_changed}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:relabel.unresolved}}",
+  "value": 19,
+  "text": "19"
+ },
+ {
+  "placeholder": "{{N:relabel.unresolved_from_plan}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:relabel.unresolved_from_refusal}}",
+  "value": 4,
+  "text": "4"
+ },
+ {
+  "placeholder": "{{T:relabel}}",
+  "value": 25,
+  "text": "25"
+ },
+ {
+  "placeholder": "{{T:transfer_v2}}",
+  "value": 13,
+  "text": "13"
  },
  {
   "placeholder": "{{N:prodsim_it4.handed_to_model}}",
@@ -912,6 +1247,16 @@
   "text": "51"
  },
  {
+  "placeholder": "{{N:ablation.changed}}",
+  "value": 21,
+  "text": "21"
+ },
+ {
+  "placeholder": "{{N:ablation.corrected}}",
+  "value": 28,
+  "text": "28"
+ },
+ {
   "placeholder": "{{N:coverage_second.v4}}",
   "value": 76,
   "text": "76"
@@ -937,6 +1282,11 @@
   "text": "490"
  },
  {
+  "placeholder": "{{T:configurations}}",
+  "value": 61,
+  "text": "61"
+ },
+ {
   "placeholder": "{{N:sets.refusal}}",
   "value": 319,
   "text": "319"
@@ -950,6 +1300,11 @@
   "placeholder": "{{N:relabel.v2_refusals}}",
   "value": 352,
   "text": "352"
+ },
+ {
+  "placeholder": "{{T:configurations}}",
+  "value": 61,
+  "text": "61"
  },
  {
   "placeholder": "{{N:v9.modules.fidelity_unstated}}",
@@ -1122,6 +1477,16 @@
   "text": "8"
  },
  {
+  "placeholder": "{{N:ablation.left_out}}",
+  "value": 7,
+  "text": "7"
+ },
+ {
+  "placeholder": "{{T:ablation}}",
+  "value": 62,
+  "text": "62"
+ },
+ {
   "placeholder": "{{N:tests.passed}}",
   "value": 1845,
   "text": "1845"
@@ -1210,9 +1575,64 @@
   "text": "nine"
  },
  {
+  "placeholder": "{{N:v9.builder_protocol_steps.core}}",
+  "value": 21,
+  "text": "21"
+ },
+ {
+  "placeholder": "{{N:v9.builder_protocol_steps.prediction}}",
+  "value": 6,
+  "text": "6"
+ },
+ {
+  "placeholder": "{{N:v9.builder_protocol_steps.subtyping}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:v9.builder_protocol_steps.knowledge}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:v9.builder.playbooks_tried|w}}",
+  "value": 9,
+  "text": "nine"
+ },
+ {
+  "placeholder": "{{N:v9.builder.steps_executed_per_run}}",
+  "value": 93,
+  "text": "93"
+ },
+ {
   "placeholder": "{{T:coverage}}",
   "value": 36,
   "text": "36"
+ },
+ {
+  "placeholder": "{{N:decomp.per_set_n.E}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:decomp.per_set_n.F}}",
+  "value": 36,
+  "text": "36"
+ },
+ {
+  "placeholder": "{{N:decomp.per_set_n.G}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:decomp.per_set_n.H}}",
+  "value": 17,
+  "text": "17"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.it4.v2.n_plan}}",
+  "value": 74,
+  "text": "74"
  },
  {
   "placeholder": "{{N:every.base.exact}}",
@@ -1243,6 +1663,41 @@
   "placeholder": "{{N:every.n_refusal}}",
   "value": 187,
   "text": "187"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.base.v2.exact}}",
+  "value": 37,
+  "text": "37"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.it4.v2.exact}}",
+  "value": 47,
+  "text": "47"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.it4.v2.n_plan}}",
+  "value": 74,
+  "text": "74"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.base.v2.refusals}}",
+  "value": 116,
+  "text": "116"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.it4.v2.refusals}}",
+  "value": 148,
+  "text": "148"
+ },
+ {
+  "placeholder": "{{N:relabel.v2_every.it4.v2.n_refusal}}",
+  "value": 189,
+  "text": "189"
+ },
+ {
+  "placeholder": "{{T:transfer_v2}}",
+  "value": 13,
+  "text": "13"
  },
  {
   "placeholder": "{{N:sets.items}}",
@@ -1281,7 +1736,7 @@
  },
  {
   "placeholder": "{{N:si_last}}",
-  "value": 59,
-  "text": "59"
+  "value": 63,
+  "text": "63"
  }
 ]

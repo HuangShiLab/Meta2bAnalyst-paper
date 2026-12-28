@@ -41,5 +41,5 @@
  "skipped_flows": [
   "e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"
  ],
- "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: 73 passed, 1 skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) and none failed; the hosted continuous-integration run of the same commit passed 59 of 60 with the same skip."
+ "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the release commit: 73 passed, 1 skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) and none failed, 74 flows in all; the hosted continuous-integration run of the same commit passed 59 of 60 with the same skip, its workflow running four of the seven specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook and saved-plan specs running on the development stack."
 }

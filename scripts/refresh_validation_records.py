@@ -85,9 +85,12 @@ def main() -> int:
     dev_flows = sum(parts[0][k] for k in ("passed", "skipped", "failed"))
     nokey_flows = sum(parts[1][k] for k in ("passed", "skipped", "failed")) if len(parts) > 1 else 0
     # passed, skipped and failed are counted from the logs; the skip is named with its cause (round-3 review)
-    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: {local['passed']} passed, "
+    # the hosted run is smaller because its workflow runs four specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain);
+    # the upload, playbook and saved-paper-plan specs run on the development stack only (round-4 review, R3-m12)
+    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the release commit: {local['passed']} passed, "
                 f"{local['skipped']} skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) "
-                f"and none failed; the hosted continuous-integration run of the same commit passed {github['passed']} of {github['total']} with the same skip.")
+                f"and none failed, {local['total']} flows in all; the hosted continuous-integration run of the same commit passed {github['passed']} of {github['total']} with the same skip, "
+                f"its workflow running four of the seven specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook and saved-plan specs running on the development stack.")
     if local["failed"] or local["did_not_run"] or local["skipped"] != 1 or github["failed"]:
         sys.exit(f"the end-to-end logs are not clean: local {local}, github {github}")
     e2e = {

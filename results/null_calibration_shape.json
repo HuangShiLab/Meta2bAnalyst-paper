@@ -1,0 +1,158 @@
+{
+ "_designs": "designs A and B of scripts/null_calibration.py, same seeds, same real service functions",
+ "differential_prevalence": {
+  "n": 5996,
+  "share_below": {
+   "0.01": 0.0115,
+   "0.05": 0.0492,
+   "0.1": 0.1044,
+   "0.25": 0.2538,
+   "0.5": 0.5125
+  },
+  "share_equal_1": 0.002,
+  "deciles": [
+   0.1044,
+   0.1109,
+   0.0861,
+   0.1224,
+   0.0887,
+   0.1061,
+   0.0774,
+   0.1633,
+   0.0,
+   0.1408
+  ],
+  "n_distinct": 1478,
+  "largest_point_masses": [
+   {
+    "value": 0.991,
+    "share": 0.0042
+   },
+   {
+    "value": 0.998,
+    "share": 0.004
+   },
+   {
+    "value": 0.9975,
+    "share": 0.004
+   },
+   {
+    "value": 0.9965,
+    "share": 0.004
+   },
+   {
+    "value": 0.992,
+    "share": 0.0038
+   },
+   {
+    "value": 0.99,
+    "share": 0.0038
+   }
+  ],
+  "design": "200 null replicates x 30 features (20+20 samples, equal prevalence)",
+  "seconds": 2.8
+ },
+ "metabolite_class_enrichment": {
+  "n": 895,
+  "share_below": {
+   "0.01": 0.0011,
+   "0.05": 0.0201,
+   "0.1": 0.0201,
+   "0.25": 0.1095,
+   "0.5": 0.3698
+  },
+  "share_equal_1": 0.0,
+  "deciles": [
+   0.0201,
+   0.0894,
+   0.0,
+   0.2603,
+   0.0,
+   0.0,
+   0.3587,
+   0.0,
+   0.0,
+   0.2715
+  ],
+  "n_distinct": 6,
+  "largest_point_masses": [
+   {
+    "value": 0.646312,
+    "share": 0.3587
+   },
+   {
+    "value": 0.913246,
+    "share": 0.2715
+   },
+   {
+    "value": 0.31598,
+    "share": 0.2603
+   },
+   {
+    "value": 0.10113,
+    "share": 0.0894
+   },
+   {
+    "value": 0.020561,
+    "share": 0.019
+   },
+   {
+    "value": 0.002574,
+    "share": 0.0011
+   }
+  ],
+  "design": "1000 draws of 12 significant from 60 features, 6 balanced classes (no planted enrichment); the P of one fixed class per draw, as in the record",
+  "all_classes": {
+   "n": 5449,
+   "share_below": {
+    "0.01": 0.0029,
+    "0.05": 0.022,
+    "0.1": 0.022,
+    "0.25": 0.1103,
+    "0.5": 0.3533
+   },
+   "share_equal_1": 0.0,
+   "deciles": [
+    0.022,
+    0.0883,
+    0.0,
+    0.243,
+    0.0,
+    0.0,
+    0.3604,
+    0.0,
+    0.0,
+    0.2863
+   ],
+   "n_distinct": 6,
+   "largest_point_masses": [
+    {
+     "value": 0.646312,
+     "share": 0.3604
+    },
+    {
+     "value": 0.913246,
+     "share": 0.2863
+    },
+    {
+     "value": 0.31598,
+     "share": 0.243
+    },
+    {
+     "value": 0.10113,
+     "share": 0.0883
+    },
+    {
+     "value": 0.020561,
+     "share": 0.0191
+    },
+    {
+     "value": 0.002574,
+     "share": 0.0029
+    }
+   ],
+   "design": "the same draws, the P of every class (six per draw)"
+  },
+  "seconds": 0.2
+ }
+}

@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD; s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-28T18:17:56Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-28T19:11:44Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
@@ -3452,6 +3452,9 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-28 23:37:04 | 23:49:21 | 12.3 | 720,505 (573,440) / 72,411 | 14 | review | 718 |
 | 12-28 23:37:04 | 23:48:40 | 11.6 | 742,519 (635,008) / 41,485 | 15 | review | 702 |
 | 12-28 23:37:04 | 23:49:18 | 12.2 | 846,831 (703,872) / 72,766 | 13 | review | 674 |
+| 12-29 02:19:53 | 02:26:37 | 6.7 | 610,945 (511,744) / 40,799 | 15 | other | 120 |
+| 12-29 02:19:53 | 02:29:34 | 9.7 | 936,636 (824,064) / 54,984 | 15 | other | 120 |
+| 12-29 02:19:53 | 02:32:58 | 13.1 | 932,231 (821,504) / 53,494 | 15 | other | 120 |
 
 ## Table S51. Platform comparison (architectural)
 
@@ -3682,4 +3685,102 @@ End-to-end specifications of the software repository (`frontend/e2e/`): `analysi
 | Language-model planner, prompt v1 (repaired from set F) | 8/18; 5/5† | 27/40; 45/46†‖ | 8/12; 23/23† | 16/18; 53/58†‖ | 13/15; 51/55†‖ | 34/36; 51/55‡ | 13/15; 27/27 | 16/17; 48/50 |
 
 Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the same commit as the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
+
+## Table S60. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
+
+One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
+
+| Set | Requests (supported / refusal) | Sources | Authored by | Items committed | Blind to every rule-planner version | Blind to every prompt | Enters |
+|------|------|------|-----------------------------|------|-----------|------|-------------|
+| Set A | 23 (18 / 5) | 7 | the working session, no fixed rule | 2026-12-13 | no (in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set B | 86 (40 / 46) | 6 | an isolated agent session; committed before its first run; no rule fixed in advance | 2026-12-14 | no (in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set C | 35 (12 / 23) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set D | 76 (18 / 58) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set E | 70 (15 / 55) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (in-distribution) | every comparison |
+| Set F | 91 (36 / 55) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (repair source) | every comparison |
+| Set G | 42 (15 / 27) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
+| Set H | 67 (17 / 50) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
+
+## Table S61. What was measured against what ships: the three gaps between the evaluated and the released configurations
+
+Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed.
+
+| Component | Measured in this paper | What ships | Why not measured as shipped | Where stated |
+|------|------------------------------------------------------------|---------------------------------------------|----------------------------------------|----------------|
+| Paper-derived plans | four plans captured on 2026-11-06 (three) and frozen on 2026-11-12 (one), by Moonshot's `moonshot-v1-8k` or a model not recorded, over a 66-module registry; replayed and audited, not regenerated | the current model over the release registry (80 modules), with the reading model, its date and the registry recorded with every plan (`built_with`) | regenerating the four plans needs the paid model endpoint (author item U13); the resolver probes use no model and describe the release resolver | Results (paper-derived plans); Discussion; Table 1 |
+| Production configuration of the planner | simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7) | the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification | running the fallback prompt on eight sets needs the paid model endpoint | Results (planner); SM7; Table 1 |
+| The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
+
+## Table S62. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
+
+Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 44 carried no record and 40 gave the same result in both runs; of the 28 with a record, 13 completed as written with a different result and no error, 8 were refused as written and completed reconciled, 7 gave the same result; 11 steps refused in both runs. The 21 steps the layer changed are listed. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 02:44:17 by `scripts/paper_plan_ablation.py`.
+
+| Plan and dataset | Step | Module | Records before execution (parameter: from -> to, kind) | Run as written | Error as written |
+|-----------|------|------|--------------------------------------------------|-----------|-----------------------------------------------------|
+| huang2021_mbio on huang2021_261 | step2_microbiome_pcoa | `microbiome_pcoa` | distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — |
+| huang2021_mbio on huang2021_261 | step3_metabolome_pca | `metabolome_pca` | group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — |
+| huang2021_mbio on huang2021_261 | step4_permanova | `permanova` | distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling) | completed with a different result | — |
+| huang2021_mbio on huang2021_261 | step5_random_forest | `random_forest` | reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | completed with a different result | — |
+| huang2021_mbio on huang2021_261 | step6_microbiome_marker | `microbiome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
+| huang2021_mbio on huang2021_261 | step7_metabolome_marker | `metabolome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
+| lloydprice2019_ibd on huang2021_261 | step4_outlier | `outlier_detection` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step5_pcoa | `microbiome_pcoa` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step6_alpha | `microbiome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step7_permanova_mb | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step8_mbx_pca | `metabolome_pca` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step9_mbx_alpha | `metabolome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step10_permanova_mbx | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step11_maaslin | `maaslin3` | fixed_effects: diagnosis -> Group (column_snap) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step12_mbx_marker | `metabolome_marker` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
+| lloydprice2019_ibd on huang2021_261 | step13_rf | `random_forest` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
+| lloydprice2019_ibd on huang2021_261 | step17_volcano | `volcano` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
+| lloydprice2019_ibd on huang2021_261 | step18_mofa | `mofa` | group_column: diagnosis -> Group (column_synonym) | refused | ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding |
+| zhou2019_prediabetes on huang2021_261 | step12_icc_stability | `icc_stability` | subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized) | refused | ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass  |
+| lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] |
+| lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] |
+
+## Table S63. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
+
+A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.
+
+| Source schema | Value named by the probe | Class | Target schema | Column returned | Method |
+|------|------|------|------|------|------|
+| hmp2_ibdmdb | `diagnosis` | diagnosis | gingival_261 | `Group` | synonym |
+| hmp2_ibdmdb | `diagnosis` | diagnosis | saliva_multisite | `Group` | synonym |
+| hmp2_ibdmdb | `diagnosis` | diagnosis | thomas2019_crc | `Group` | synonym |
+| hmp2_ibdmdb | `diagnosis` | diagnosis | urine_multisite | `Group` | synonym |
+| agp_2018 | `race` | not in a class | hmp2_ibdmdb | `race` | exact |
+| gingival_261 | `Day` | not in a class | moving_pictures | `day` | normalized |
+| gingival_261 | `Group` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| gingival_261 | `Group` | not in a class | saliva_multisite | `Group` | exact |
+| gingival_261 | `Group` | not in a class | thomas2019_crc | `Group` | exact |
+| gingival_261 | `Group` | not in a class | urine_multisite | `Group` | exact |
+| gingival_261 | `Group_short` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| gingival_261 | `Group_short` | not in a class | saliva_multisite | `Group` | synonym |
+| gingival_261 | `Group_short` | not in a class | thomas2019_crc | `Group` | synonym |
+| gingival_261 | `Group_short` | not in a class | urine_multisite | `Group` | synonym |
+| gingival_261 | `Timepoint` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| gingival_261 | `Timepoint` | not in a class | saliva_multisite | `Group` | synonym |
+| gingival_261 | `Timepoint` | not in a class | thomas2019_crc | `Group` | synonym |
+| gingival_261 | `Timepoint` | not in a class | urine_multisite | `Group` | synonym |
+| gingival_261 | `Visit` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| gingival_261 | `Visit` | not in a class | saliva_multisite | `Group` | synonym |
+| gingival_261 | `Visit` | not in a class | thomas2019_crc | `Group` | synonym |
+| gingival_261 | `Visit` | not in a class | urine_multisite | `Group` | synonym |
+| hmp2_ibdmdb | `race` | not in a class | agp_2018 | `race` | exact |
+| moving_pictures | `day` | not in a class | gingival_261 | `Day` | normalized |
+| saliva_multisite | `Group` | not in a class | gingival_261 | `Group` | exact |
+| saliva_multisite | `Group` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| saliva_multisite | `Group` | not in a class | thomas2019_crc | `Group` | exact |
+| saliva_multisite | `Group` | not in a class | urine_multisite | `Group` | exact |
+| saliva_multisite | `Position` | not in a class | urine_multisite | `Position` | exact |
+| thomas2019_crc | `Group` | not in a class | gingival_261 | `Group` | exact |
+| thomas2019_crc | `Group` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| thomas2019_crc | `Group` | not in a class | saliva_multisite | `Group` | exact |
+| thomas2019_crc | `Group` | not in a class | urine_multisite | `Group` | exact |
+| urine_multisite | `Group` | not in a class | gingival_261 | `Group` | exact |
+| urine_multisite | `Group` | not in a class | hmp2_ibdmdb | `diagnosis` | synonym |
+| urine_multisite | `Group` | not in a class | saliva_multisite | `Group` | exact |
+| urine_multisite | `Group` | not in a class | thomas2019_crc | `Group` | exact |
+| urine_multisite | `Position` | not in a class | saliva_multisite | `Position` | exact |
 

@@ -46,8 +46,8 @@
  },
  {
   "placeholder": "{{N:timeline.push.fetched_local}}",
-  "value": "2026-12-28 18:17 UTC",
-  "text": "2026-12-28 18:17 UTC"
+  "value": "2026-12-28 19:11 UTC",
+  "text": "2026-12-28 19:11 UTC"
  },
  {
   "placeholder": "{{N:timeline.push.ghera_clause}}",
@@ -148,6 +148,122 @@
   "placeholder": "{{N:null.causal_effect.planted_ate}}",
   "value": 1.5,
   "text": "1.5"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.rule_exact}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.rule_n_plan}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.rule_refusals}}",
+  "value": 24,
+  "text": "24"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.rule_n_refusal}}",
+  "value": 27,
+  "text": "27"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.rule_exact}}",
+  "value": 11,
+  "text": "11"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.rule_n_plan}}",
+  "value": 17,
+  "text": "17"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.rule_refusals}}",
+  "value": 42,
+  "text": "42"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.rule_n_refusal}}",
+  "value": 50,
+  "text": "50"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_exact}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_n_plan}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_refusals}}",
+  "value": 25,
+  "text": "25"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_n_refusal}}",
+  "value": 27,
+  "text": "27"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_exact}}",
+  "value": 16,
+  "text": "16"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_n_plan}}",
+  "value": 17,
+  "text": "17"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_refusals}}",
+  "value": 48,
+  "text": "48"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_n_refusal}}",
+  "value": 50,
+  "text": "50"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_runs_exact|joinint}}",
+  "value": [
+   13,
+   13,
+   13
+  ],
+  "text": "13, 13 and 13"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_runs_exact|joinint}}",
+  "value": [
+   16,
+   17,
+   15
+  ],
+  "text": "16, 17 and 15"
+ },
+ {
+  "placeholder": "{{N:lm_side.G.lm_runs_refusals|joinint}}",
+  "value": [
+   25,
+   25,
+   25
+  ],
+  "text": "25, 25 and 25"
+ },
+ {
+  "placeholder": "{{N:lm_side.H.lm_runs_refusals|joinint}}",
+  "value": [
+   48,
+   46,
+   46
+  ],
+  "text": "48, 46 and 46"
  },
  {
   "placeholder": "{{N:sets.plan}}",

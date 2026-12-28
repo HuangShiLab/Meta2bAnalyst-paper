@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 35,
+ "n_checks": 38,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -25,22 +25,22 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "150 words"
+   "detail": "148 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4489 words"
+   "detail": "4941 words"
   },
   {
    "id": "L1b abstract within 150 words with dash-joined pairs split",
    "ok": true,
-   "detail": "150 words"
+   "detail": "148 words"
   },
   {
-   "id": "C3 abstract scopes the round trip, the matrix reading and the repair",
+   "id": "C3 abstract scopes the round trip, the matrix reading and the retry",
    "ok": true,
-   "detail": "the abstract lacks the API path, the one-session scope, the recorded-cause wording or the repaired-parameter classes"
+   "detail": "the abstract lacks the API path, the one-session scope, the error-text wording, the retried-parameter classes or the named auditor of the coverage count"
   },
   {
    "id": "L3 references within 50",
@@ -115,7 +115,7 @@
   {
    "id": "L6 Supplementary Fig. 4: every panel its legend defines is cited",
    "ok": true,
-   "detail": "defined ['b', 'c', 'd'], cited ['a', 'b', 'c', 'd']"
+   "detail": "defined ['b', 'c', 'd'], cited as a whole"
   },
   {
    "id": "L6 Supplementary Fig. 5: every panel its legend defines is cited",
@@ -173,9 +173,24 @@
    "detail": "no shipping rule for "
   },
   {
+   "id": "C5 the two null departures are not said to go in opposite directions",
+   "ok": true,
+   "detail": "the text still says the two departures go in opposite directions; both are conservative (Table S42, results/null_calibration_shape.json)"
+  },
+  {
+   "id": "C6 no sentence has the MCP tool recording the executor's corrections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C7 every mention of an iteration says it is a revision",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "116 typed numerals in the manuscript source: 61 data-like (each allow-listed with a reason), 55 years, labels, identifiers or digests."
+   "detail": "135 typed numerals in the manuscript source: 75 data-like (each allow-listed with a reason), 60 years, labels, identifiers or digests."
   }
  ]
 }

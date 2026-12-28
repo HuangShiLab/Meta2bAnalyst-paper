@@ -6,12 +6,13 @@
   ]
  },
  "1": {
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)",
+  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data",
   "contexts": [
    "given in Supplementary Methods ⟦1⟧–9 and 12–13",
    "Information file contains Supplementary Methods ⟦1⟧–17, Supplementary Tables S1–S and Supplementar",
-   "them a site's explained variance understated by ⟦1⟧/n, a mixOmics fit refused on a near-zero-varian",
-   "ementary Tables S1–S and Supplementary Figures ⟦1⟧–6."
+   "ementary Tables S1–S and Supplementary Figures ⟦1⟧–6.",
+   "them a site's explained variance understated by ⟦1⟧/n and a network module whose stability selectio",
+   "step expanding into one or more modules (steps ⟦1⟧–5: module steps; step 6a: ; step 6b: ; step"
   ]
  },
  "4": {
@@ -21,8 +22,7 @@
  "2": {
   "reason": "disclosed approximations",
   "contexts": [
-   "es of the datasets bundled with the platform (⟦2⟧ to 76 columns). For every ordered pair of disti",
-   "k and four revisions (Supplementary Figs. 1 and ⟦2⟧)—reading the registry as of the freeze (66 modu"
+   "es of the datasets bundled with the platform (⟦2⟧ to 76 columns). For every ordered pair of disti"
   ]
  },
  "30": {
@@ -46,12 +46,16 @@
   "contexts": []
  },
  "5,": {
-  "reason": "count in Results failure-class sentences (recorded rows)",
-  "contexts": []
+  "reason": "nominal percentages (5, 10 and 25) beside the null-shape shares; not measured values",
+  "contexts": [
+   "0.05, % below 0.10 and % below 0.25 (nominal ⟦5,⟧ 10 and 25; D over ), and its q values inheri"
+  ]
  },
  "5": {
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)",
-  "contexts": []
+  "reason": "set counts in the failure-class sentences of Results (recorded rows); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data",
+  "contexts": [
+   "tep expanding into one or more modules (steps 1–⟦5⟧: module steps; step 6a: ; step 6b: ; steps"
+  ]
  },
  "15": {
   "reason": "attached by role synonym (entities_table.json)",
@@ -62,8 +66,10 @@
   "contexts": []
  },
  "25": {
-  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)",
-  "contexts": []
+  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json); nominal percentage in the null-shape sentence",
+  "contexts": [
+   "below 0.10 and % below 0.25 (nominal 5, 10 and ⟦25⟧; D over ), and its q values inherit the cons"
+  ]
  },
  "41": {
   "reason": "same",
@@ -98,9 +104,10 @@
   "contexts": []
  },
  "7": {
-  "reason": "unrelated-module plans of the language-model planner on set F; Supplementary Methods section number (a cross-reference, not a measurement)",
+  "reason": "unrelated-module plans of the language-model planner on set F; Supplementary Methods section number (a cross-reference, not a measurement); step labels of the eight-step protocol in the Fig. 3 legend (7–8)",
   "contexts": [
-   "run on the held-out sets (Supplementary Methods ⟦7⟧). In this paper the shipped planner is the plan"
+   "run on the held-out sets (Supplementary Methods ⟦7⟧). In this paper the *release planner* is the pl",
+   ": module steps; step 6a: ; step 6b: ; steps ⟦7⟧–8: ), so that the playbooks run steps per"
   ]
  },
  "12": {
@@ -113,16 +120,15 @@
   ]
  },
  "11,": {
-  "reason": "same",
+  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)",
   "contexts": [
-   "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps) were generated on DATE b"
+   "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps) were made under the catalo"
   ]
  },
  "9": {
   "reason": "extra modules added by the baseline on set F (recorded rows)",
   "contexts": [
-   "given in Supplementary Methods 1–⟦9⟧ and 12–13",
-   "een versions is reported (Supplementary Methods ⟦9⟧). A prompt written from set F alone under the s"
+   "given in Supplementary Methods 1–⟦9⟧ and 12–13"
   ]
  },
  "0": {
@@ -132,7 +138,7 @@
  "14": {
   "reason": "language-model exact plans on set E and per-set counts (recorded rows); Supplementary Methods section number (a cross-reference, not a measurement)",
   "contexts": [
-   "near-duplicate decoys, is Supplementary Methods ⟦14⟧. ## Tests, regression and acceptance The back"
+   "near-duplicate decoys, is Supplementary Methods ⟦14⟧. ## Ablation of the reconciling layer CODE"
   ]
  },
  "38": {
@@ -140,9 +146,10 @@
   "contexts": []
  },
  "10": {
-  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules",
+  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules; nominal percentage in the null-shape sentence",
   "contexts": [
-   "Supplementary Tables 9, ⟦10⟧ and 12 of the paper"
+   "Supplementary Tables 9, ⟦10⟧ and 12 of the paper",
+   "05, % below 0.10 and % below 0.25 (nominal 5, ⟦10⟧ and 25; D over ), and its q values inherit t"
   ]
  },
  "55": {
@@ -178,8 +185,10 @@
   "contexts": []
  },
  "40": {
-  "reason": "per-set plan denominators",
-  "contexts": []
+  "reason": "per-set plan denominators; MIN_FRAGMENT of scripts/coverage_second_audit.py, quoted from the script",
+  "contexts": [
+   "arity of at least 0.60, or the containment of a ⟦40⟧-character fragment; a quote similarity down to"
+  ]
  },
  "14,": {
   "reason": "version-2 plan counts of set B (relabel per-set table)",
@@ -218,9 +227,10 @@
   "contexts": []
  },
  "8": {
-  "reason": "R-bridge modules; vegan version in the backend image, read with Rscript packageVersion('vegan') on 2026-12-28 (2.7-8)",
+  "reason": "R-bridge modules; vegan version in the backend image, read with Rscript packageVersion('vegan') on 2026-12-28 (2.7-8); step labels of the eight-step protocol in the Fig. 3 legend (7–8)",
   "contexts": [
-   "verification fixes, and R 4.4.2 with vegan 2.7-⟦8⟧ is installed in that image, so the adonis2 equi"
+   "verification fixes, and R 4.4.2 with vegan 2.7-⟦8⟧ is installed in that image, so the adonis2 equi",
+   "module steps; step 6a: ; step 6b: ; steps 7–⟦8⟧: ), so that the playbooks run steps per ro"
   ]
  },
  "204,": {
@@ -290,24 +300,25 @@
   "contexts": []
  },
  "19,": {
-  "reason": "step counts of the four frozen plans (Methods, plan fixtures)",
+  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)",
   "contexts": [
-   "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps) were generated on DATE by Mo"
+   "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps) were made under the catalogue"
   ]
  },
  "13": {
-  "reason": "prediabetes plan steps",
+  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)",
   "contexts": [
    "Supplementary Methods 1–9 and 12–⟦13⟧",
-   "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps) were generated on DATE by Moons",
-   "t for modules (Methods; Supplementary Methods ⟦13⟧). Environmental-vector fitting (envfit) gave un"
+   "t for modules (Methods; Supplementary Methods ⟦13⟧). Environmental-vector fitting (envfit) gave un",
+   "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps) were made under the catalogue of"
   ]
  },
  "17": {
-  "reason": "11+6: IBD plan steps; also 17 steps of the IBD plan",
+  "reason": "step counts of the four frozen plans (17 steps of the obesity plan, the fixture's file); Supplementary Methods section number (a cross-reference, not a measurement)",
   "contexts": [
-   "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps) were generated on DATE by Moonshot's",
-   "ss that module by module (Supplementary Methods ⟦17⟧). Null simulations against the real service fun"
+   "ss that module by module (Supplementary Methods ⟦17⟧). Separately, all sample-data sets pass the a",
+   "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps) were made under the catalogue of a 66-mo",
+   "el the platform no longer uses, and the fourth (⟦17⟧ steps) was frozen on DATE with its generating"
   ]
  },
  "932": {
@@ -373,7 +384,7 @@
  "57": {
   "reason": "fallback calls on 2026-12-03 (usage log)",
   "contexts": [
-   "-4.7 (Zhipu AI) made plan-from-paper calls, ⟦57⟧ fallback calls on DATE during development run"
+   "rozen, so that no audited plan depends on them, ⟦57⟧ fallback calls on DATE during development run"
   ]
  },
  "29": {
@@ -387,10 +398,10 @@
   ]
  },
  "0.05": {
-  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct)",
+  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct); a threshold of the null-shape sentence (null_calibration_shape.json)",
   "contexts": [
-   "rather than frequentist P values, calibrated at ⟦0.05⟧ ( % below it under the null) but not uniform ov",
-   "ic test under-calls with few features ( % below ⟦0.05⟧; D over ), and its q values inherit the cons"
+   "%, %, % and % of its null values below 0.01, ⟦0.05⟧, 0.10 and 0.25) but its null distribution is a",
+   "in the design, the smallest , so % fell below ⟦0.05⟧, % below 0.10 and % below 0.25 (nominal 5, 10"
   ]
  },
  "91,": {
@@ -434,13 +445,12 @@
   "contexts": []
  },
  "66": {
-  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)",
+  "reason": "registry size at the planner-evaluation commit 5d5039b and of the four frozen paper plans (Table S1 holds 66 modules; the saved-plan records)",
   "contexts": [
-   "the platform no longer uses under a registry of ⟦66⟧ modules (Methods), were frozen and replayed thr",
-   "ading the registry as of the freeze, which held ⟦66⟧ modules against in the shipped platform—were",
-   "latform no longer uses, with the catalogue of a ⟦66⟧-module registry; the shipped registry has , an",
-   "1 and 2)—reading the registry as of the freeze (⟦66⟧ modules; the shipped registry has ), and ran e",
-   ", with plans made by an earlier model under the ⟦66⟧-module registry and not regenerated; what the r"
+   "ing model not recorded, all under a registry of ⟦66⟧ modules (Methods)—were frozen and replayed thro",
+   "Fig. 2)—reading the registry as of the freeze (⟦66⟧ modules; the release registry has ), and ran e",
+   "ading the registry as of the freeze, which held ⟦66⟧ modules against in the release—were evaluated",
+   "nd 17 steps) were made under the catalogue of a ⟦66⟧-module registry: three were captured on DATE"
   ]
  },
  "17,": {
@@ -451,9 +461,9 @@
   ]
  },
  "0.6": {
-  "reason": "matching threshold of the second coverage audit, THRESHOLD in scripts/coverage_second_audit.py (stated in the record's _meta.matching)",
+  "reason": "score weights of scripts/coverage_second_audit.py (0.4 of the quote similarity and 0.6 of the name similarity), quoted from the script",
   "contexts": [
-   "Methods quotes (a quote similarity of at least ⟦0.6⟧, or a weaker one that the analysis names suppor"
+   "the score then 0.4 of the quote similarity and ⟦0.6⟧ of the name similarity; the constants CODE ,"
   ]
  },
  "2.7": {
@@ -496,6 +506,39 @@
   "reason": "",
   "contexts": [
    "t of 800 of the 1,638 metagenomic samples (seed ⟦20261214,⟧ 999 free permutations; drawn for speed); for S3"
+  ]
+ },
+ "0.01": {
+  "reason": "significance thresholds at which the share of null values below is reported (results/null_calibration_shape.json share_below); not measured values",
+  "contexts": [
+   "ked ( %, %, % and % of its null values below ⟦0.01⟧, 0.05, 0.10 and 0.25) but its null distribution"
+  ]
+ },
+ "0.10": {
+  "reason": "significance thresholds at which the share of null values below is reported (results/null_calibration_shape.json share_below); not measured values",
+  "contexts": [
+   "% and % of its null values below 0.01, 0.05, ⟦0.10⟧ and 0.25) but its null distribution is a spike",
+   "the smallest , so % fell below 0.05, % below ⟦0.10⟧ and % below 0.25 (nominal 5, 10 and 25; D ov"
+  ]
+ },
+ "0.25": {
+  "reason": "a threshold of the null-shape sentence (null_calibration_shape.json share_below); NAME_SUPPORT of scripts/coverage_second_audit.py, quoted from the script",
+  "contexts": [
+   "% of its null values below 0.01, 0.05, 0.10 and ⟦0.25⟧) but its null distribution is a spike train, be",
+   "% fell below 0.05, % below 0.10 and % below ⟦0.25⟧ (nominal 5, 10 and 25; D over ), and its q v",
+   "-character fragment; a quote similarity down to ⟦0.25⟧ is raised to a match when the analysis names ar"
+  ]
+ },
+ "0.60": {
+  "reason": "THRESHOLD of scripts/coverage_second_audit.py, quoted from the script",
+  "contexts": [
+   "Methods quotes (a quote similarity of at least ⟦0.60⟧, or the containment of a 40-character fragment;"
+  ]
+ },
+ "0.4": {
+  "reason": "score weights of scripts/coverage_second_audit.py (0.4 of the quote similarity and 0.6 of the name similarity), quoted from the script",
+  "contexts": [
+   "s names are at least half alike, the score then ⟦0.4⟧ of the quote similarity and 0.6 of the name sim"
   ]
  }
 }

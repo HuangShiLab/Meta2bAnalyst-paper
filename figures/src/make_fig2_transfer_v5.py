@@ -1,10 +1,10 @@
 """Figure 2 (drawn as Figure 5 in v9). Revision of the rule planner on a held-out set and transfer to unseen studies.
 
-a  Each rule-planner iteration on the set it was revised from: refusal
+a  Each rule-planner revision on the set it was revised from: refusal
    accuracy and exact planning before (open) and after (filled) the revision.
    ("Repair" is kept in the code for the executor's single parameter retry; the planner's
-   iterations are called revisions in the main text.)
-b  The same iterations on the sets blind to both the earlier and the later
+   iterations of the code are called revisions.)
+b  The same revisions on the sets blind to both the earlier and the later
    version: requests gained and lost against the version before.
 c  Every version against the others on one common basis, the sets blind to
    every rule-planner version: exact planning and refusal accuracy with
@@ -12,7 +12,7 @@ c  Every version against the others on one common basis, the sets blind to
    last against the first.
 d  Per paper, last against first: refusal accuracy and exact planning.
 e  What became of the supported requests on those sets: decomposition of the
-   plan items for the baseline and the last iteration.
+   plan items for the baseline and the last revision.
 
 Run from the figures/src directory:  python3 make_fig2_transfer_v5.py
 """
@@ -24,7 +24,7 @@ from matplotlib.patches import Patch
 
 from v5_common import (AMBER, BLUE, GRAY, GREEN, INK, LGRAY, MM, PB, RED, VERSIONS, W_DOUBLE, load, panel_label, save)
 
-LABEL = {"base": "Baseline", "it1": "Iteration 1", "it2": "Iteration 2", "it3": "Iteration 3", "it4": "Iteration 4"}
+LABEL = {"base": "Baseline", "it1": "Revision 1", "it2": "Revision 2", "it3": "Revision 3", "it4": "Revision 4"}
 COLOUR = {"base": "#8A8A8A", "it1": "#9DB8D8", "it2": "#6E93C4", "it3": "#3E6FB0", "it4": "#1F3F6E"}
 DEC = [("exact", "exact", GREEN), ("extra only", "reference planned,\nextra modules only", "#A9D0B4"),
        ("part of reference", "part of the\nreference", AMBER), ("refused", "refused", RED),
@@ -60,7 +60,7 @@ def main(output: str = "Fig2_transfer") -> None:
     ax.set_xlim(-0.6, len(its) - 0.4)
     ax.set_ylim(-6, 118)
     ax.set_xticks(range(len(its)))
-    ax.set_xticklabels([f"Iteration {k[2:]}\nfrom set {tr[k]['repair_source']}" for k in its], fontsize=FS)
+    ax.set_xticklabels([f"Revision {k[2:]}\nfrom set {tr[k]['repair_source']}" for k in its], fontsize=FS)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("% correct before → after\non the revision set")
     ax.legend(handles=[Line2D([], [], marker="s", color=BLUE, linestyle="none", markersize=4.8, label="refusals correct"),
@@ -83,7 +83,7 @@ def main(output: str = "Fig2_transfer") -> None:
     ax.set_xlim(-0.6, len(its) - 0.4)
     ax.set_ylim(-14, 36)
     ax.set_xticks(range(len(its)))
-    ax.set_xticklabels([f"Iteration {k[2:]}\nsets {tr[k]['strict_blind_pool']['sets'][0]} to {tr[k]['strict_blind_pool']['sets'][-1]}" for k in its], fontsize=FS)
+    ax.set_xticklabels([f"Revision {k[2:]}\nsets {tr[k]['strict_blind_pool']['sets'][0]} to {tr[k]['strict_blind_pool']['sets'][-1]}" for k in its], fontsize=FS)
     ax.set_ylabel("requests gained (+) and lost (−)\non sets blind to both versions")
     ax.legend(handles=[Patch(facecolor=BLUE, label="refusals correct"), Patch(facecolor=GREEN, label="supported requests planned exactly"),
                        Patch(facecolor="white", edgecolor=INK, hatch="//////", linewidth=0.6, label="lost")],
@@ -113,8 +113,8 @@ def main(output: str = "Fig2_transfer") -> None:
         ax.plot(xs, [100 * pool[v][kind]["k"] / pool[v][kind]["n"] for v in VERSIONS], color=colour, linewidth=0.8, zorder=1)
     p = t["paired"][f"first|{POOL}|base>it4"]
     ax.text(0.98, 1.0, f"last against first, paired over papers:\nexact {p['plan']['difference_points']:+.1f} points ({p['plan']['paired_cluster_bootstrap95_points'][0]:+.1f} to {p['plan']['paired_cluster_bootstrap95_points'][1]:+.1f}); "
-            f"up {p['plan']['papers_up']}, down {p['plan']['papers_down']}\nrefusals {p['refusal']['difference_points']:+.1f} points ({p['refusal']['paired_cluster_bootstrap95_points'][0]:+.1f} to "
-            f"{p['refusal']['paired_cluster_bootstrap95_points'][1]:+.1f}); up {p['refusal']['papers_up']}, down {p['refusal']['papers_down']}".replace("-", "−"),
+            f"papers up {p['plan']['papers_up']}, down {p['plan']['papers_down']}\nrefusals {p['refusal']['difference_points']:+.1f} points ({p['refusal']['paired_cluster_bootstrap95_points'][0]:+.1f} to "
+            f"{p['refusal']['paired_cluster_bootstrap95_points'][1]:+.1f}); papers up {p['refusal']['papers_up']}, down {p['refusal']['papers_down']}".replace("-", "−"),
             transform=ax.transAxes, fontsize=FS - 0.4, va="top", ha="right", color=INK, linespacing=1.35)
     ax.set_xlim(-0.55, len(VERSIONS) - 0.35)
     ax.set_ylim(0, 128)
@@ -159,7 +159,7 @@ def main(output: str = "Fig2_transfer") -> None:
     ax.set_ylim(-4, 122)
     ax.set_xlim(-2.0, 4.7)
     ax.set_xticks([0.5, 3.9])
-    ax.set_xticklabels(["baseline → iteration 4", "baseline → iteration 4"], fontsize=FS)
+    ax.set_xticklabels(["baseline → revision 4", "baseline → revision 4"], fontsize=FS)
     ax.set_ylabel("per paper: % correct")
 
     # ── e: decomposition of the supported requests ──────────────────
@@ -180,7 +180,7 @@ def main(output: str = "Fig2_transfer") -> None:
     ax.set_xlim(-0.7, len(groups) - 0.3)
     ax.set_ylim(0, 100)
     ax.set_xticks(range(len(groups)))
-    ax.set_xticklabels([f"Set {s}\n{'baseline' if v == 'base' else 'iteration 4'}" for s, v in groups], fontsize=FS)
+    ax.set_xticklabels([f"Set {s}\n{'baseline' if v == 'base' else 'revision 4'}" for s, v in groups], fontsize=FS)
     ax.set_ylabel("% of supported requests")
     ax.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in DEC], loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=5, handlelength=1.0, handletextpad=0.3, columnspacing=1.0)
     save(fig, output)

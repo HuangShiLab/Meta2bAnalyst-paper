@@ -244,6 +244,9 @@ def main(output: str = "Fig5_plans_entities") -> None:
     panel_label(ax, "d", dx=-0.42, dy=0.03)
     pr = pro["probes"]
     sm = pro["summary"]
+    n_name = sum(1 for x in pr if x["verdict"] == "false hit" and x["method"] == "exact")
+    n_syn = sum(1 for x in pr if x["verdict"] == "false hit" and x["method"] == "synonym")
+    n_norm = sum(1 for x in pr if x["verdict"] == "false hit" and x["method"] == "normalized")
     schemas = sorted({x["source"] for x in pr}, key=lambda s: (-sum(1 for x in pr if x["source"] == s and not x["counterpart_in_target"]), s))
     for y, s in enumerate(schemas):
         rows_s = [x for x in pr if x["source"] == s and not x["counterpart_in_target"]]
@@ -269,7 +272,12 @@ def main(output: str = "Fig5_plans_entities") -> None:
     ax.tick_params(axis="y", length=0)
     ax.legend(handles=[Patch(facecolor=METHOD[m][1], label=METHOD[m][0]) for m in METHOD],
               loc="lower left", bbox_to_anchor=(-0.33, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
-              title=f"{sm['false_hits']} false hits in {sm['probes_without_counterpart']} probes without a counterpart ({100 * sm['false_hit_rate']:.1f}%),\nby the method that produced the hit; a number inside a segment counts that segment", title_fontsize=FS)
+              # three short lines: a longer one ran under panel e's legend title (the builder's collision check)
+              title=(f"{sm['false_hits']} false hits in {sm['probes_without_counterpart']} probes without a counterpart ({100 * sm['false_hit_rate']:.1f}%);\n"
+                     # the name-only baseline: the tiers are tried in order, so the false hits a later tier adds are the ones it produced
+                     f"cumulative {n_name} by exact name alone, {n_name + n_syn} with role synonyms,\n"
+                     f"{n_name + n_syn + n_norm} with normalized forms; a number inside a segment counts it"),
+              title_fontsize=FS)
 
     # ── e: probes with a counterpart ──────────────────────────────
     ax = fig.add_subplot(gs[2, 1])
@@ -296,7 +304,9 @@ def main(output: str = "Fig5_plans_entities") -> None:
     n_right = sum(1 for x in with_c if x["verdict"] == "right hit")
     ax.legend(handles=[Patch(facecolor=GREEN, label="right hit"), Patch(facecolor=AMBER, label="miss")],
               loc="lower left", bbox_to_anchor=(-0.42, 1.0), borderaxespad=0.0, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=1.0,
-              title=f"{sm['probes_with_counterpart']} probes with a counterpart: {n_right} right hits, {len(with_c) - n_right} misses", title_fontsize=FS)
+              title=(f"{sm['probes_with_counterpart']} probes with a counterpart: {n_right} right hits, {len(with_c) - n_right} misses;\n"
+                     f"every right hit by exact name, every miss returns nothing"),
+              title_fontsize=FS)
     save(fig, output)
 
 

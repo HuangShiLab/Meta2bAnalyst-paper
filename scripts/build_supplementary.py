@@ -681,6 +681,73 @@ def main() -> int:
         B.add("versions_x_sets", "Planner versions against request sets (the first table of the previous version of this manuscript)",
               [re.sub(r"^\*\*Table 1\.", "**Table S§VERSIONS§.", heldout_t1.read_text().strip(), count=1, flags=re.M).replace("§VERSIONS§", str(-1)).replace("§", "‖"), ""],
               "Planner versions against request sets.")
+    # ── round-4 review: the design in one table; what was measured against what ships; the ablation; every false hit ──
+    cells_tl = {(c["set"], c["version"]): c["status"] for c in tl.get("cells", [])}
+    vers = ["base", "it1", "it2", "it3", "it4"]
+    def blind_to_every_version(s_: str) -> str:
+        sts = {cells_tl.get((s_, v), "") for v in vers}
+        if sts == {"blind"}:
+            return "yes"
+        if sts <= {"blind", "qualified"}:
+            return "qualified"
+        return "no (" + ", ".join(sorted(sts - {"blind"})) + ")"
+    def blind_to_every_prompt(s_: str) -> str:
+        sts = {N["lm"]["per_set"][s_][p_]["status"] for p_ in ("llmv0", "llmv1") if s_ in N["lm"]["per_set"] and p_ in N["lm"]["per_set"][s_]}
+        return "yes" if sts == {"blind"} else "no (" + ", ".join(sorted(sts - {"blind"})) + ")"
+    design_rows = []
+    for s_ in "ABCDEFGH":
+        ps = N["sets"]["per_set"][s_]
+        committed = (tl.get("sets", {}).get(s_, {}) or {}).get("items", {}).get("time", "")[:10]
+        design_rows.append([f"Set {s_}", f"{ps['items']} ({ps['plan']} / {ps['refusal']})", ps["sources"],
+                            "the working session, no fixed rule" if s_ == "A" else ("an isolated agent session; committed before its first run; decision rule fixed in advance" if s_ >= "C" else "an isolated agent session; committed before its first run; no rule fixed in advance"),
+                            committed or "—", blind_to_every_version(s_), blind_to_every_prompt(s_),
+                            "every comparison" if blind_to_every_version(s_) == "yes" else "the comparisons its status allows (SM4)"])
+    B.add("design", "The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters",
+          ["One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. "
+           "Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S§Ltimeline§): a set is blind to every rule-planner version when no version was written with knowledge of it, "
+           "qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.", ""] +
+          pipe(["Set", "Requests (supported / refusal)", "Sources", "Authored by", "Items committed", "Blind to every rule-planner version", "Blind to every prompt", "Enters"], design_rows),
+          "The design of the planner evaluation.")
+    B.add("configurations", "What was measured against what ships: the three gaps between the evaluated and the released configurations",
+          ["Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed.", ""] +
+          pipe(["Component", "Measured in this paper", "What ships", "Why not measured as shipped", "Where stated"],
+               [["Paper-derived plans",
+                 "four plans captured on 2026-11-06 (three) and frozen on 2026-11-12 (one), by Moonshot's `moonshot-v1-8k` or a model not recorded, over a 66-module registry; replayed and audited, not regenerated",
+                 f"the current model over the release registry ({N['v9']['modules']['n']} modules), with the reading model, its date and the registry recorded with every plan (`built_with`)",
+                 "regenerating the four plans needs the paid model endpoint (author item U13); the resolver probes use no model and describe the release resolver",
+                 "Results (paper-derived plans); Discussion; Table 1"],
+                ["Production configuration of the planner",
+                 "simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7)",
+                 "the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification",
+                 "running the fallback prompt on eight sets needs the paid model endpoint",
+                 "Results (planner); SM7; Table 1"],
+                ["The release planner",
+                 "run once on every set, in rule and in production mode, after the evaluations (Table S§Lship§); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version",
+                 "the release planner itself",
+                 "its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed",
+                 "Results (planner); Methods (Planner evaluation); Table S§Lship§"]]),
+          "What was measured against what ships.")
+    ab = N.get("ablation")
+    if ab:
+        B.add("ablation", "The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written",
+              [f"Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, "
+               f"with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of {ab['n']} analysis steps ({ab['left_out']} that summarise or read other steps' results left out), "
+               f"{ab['uncorrected']} carried no record and {ab['written_identical']} gave the same result in both runs; of the {ab['corrected']} with a record, {ab['written_different']} completed as written with a different result and no error, "
+               f"{ab['written_refused']} were refused as written and completed reconciled, {ab['corrected_identical']} gave the same result; {ab['refused_both']} steps refused in both runs. The {ab['changed']} steps the layer changed are listed. "
+               f"Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). "
+               f"Run on {ab['date']} by `scripts/paper_plan_ablation.py`.", ""] +
+              pipe(["Plan and dataset", "Step", "Module", "Records before execution (parameter: from -> to, kind)", "Run as written", "Error as written"],
+                   [[f"{r['plan']} on {r['dataset']}", r["step"], f"`{r['module']}`", r["corrections"] or "—",
+                     "completed with a different result" if r["as_written"] == "written_different" else "refused", r["error_as_written"] or "—"] for r in ab["rows"]]),
+              "The reconciling layer switched off on the frozen paper plans.")
+    if N.get("probes", {}).get("false_hit_list"):
+        B.add("probe_false_hits", "Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method",
+              ["A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). "
+               "The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. "
+               "Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.", ""] +
+              pipe(["Source schema", "Value named by the probe", "Class", "Target schema", "Column returned", "Method"],
+                   [[r["source"], f"`{r['value']}`", r["class"] or "not in a class", r["target"], f"`{r['returned']}`", r["method"]] for r in N["probes"]["false_hit_list"]]),
+              "Every false hit of the cross-study entity-resolution probes.")
     # the placeholder table number of the moved table is resolved after numbering
     # ── resolve table references, write ──────────────────────────────────
     numbers = B.numbers()
@@ -755,7 +822,7 @@ Yufeng Zhang, Shi Huang
 
 **SM15. Session ledger.** `scripts/session_ledger.py` reads the agent runtime's session records and lists every session of this study with its first message, times, duration and token counts (Table S{S['ledger']}). `scripts/heldout_session_briefs.py` renders the briefs of the authoring, planning and labelling sessions of a set.
 
-**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py` and `make_fig5_blind_evaluation_v9.py` generate the five main figures (the last two and Supplementary Figures 3–5 draw the panels of `make_fig5_plans_entities_v5.py`, `make_fig2_transfer_v5.py`, `make_fig1_protocol_v5.py`, `make_fig3_lm_prompt_v5.py` and `make_fig4_relabel_v5.py` under the numbers of this version); `make_suppfig2_development_v1.py` generates the second supplementary figure (the first is a static asset); `scripts/coverage_second_audit.py` matches the second coverage audit to the first; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py` and `make_fig5_blind_evaluation_v9.py` generate the five main figures (the last two and Supplementary Figures 3–5 draw the panels of `make_fig5_plans_entities_v5.py`, `make_fig2_transfer_v5.py`, `make_fig1_protocol_v5.py`, `make_fig3_lm_prompt_v5.py` and `make_fig4_relabel_v5.py` under the numbers of this version); `make_suppfig2_development_v1.py` generates the second supplementary figure (the first is a static asset); `scripts/coverage_second_audit.py` matches the second coverage audit to the first; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result: that every placeholder resolves and the recorded substitution equals a fresh derivation, the journal limits with the abstract counted two ways, that every figure, table and panel is cited, that the cover letter carries the record's numbers, that every figure the built texts embed is one the package builder ships, and, through `scripts/audit_literal_numbers.py`, every numeral typed by hand rather than substituted, each of which must appear in `results/literal_numerals_allowlist.json` with a reason. `scripts/null_calibration_shape.py` records the shape of the two null distributions the text describes, `scripts/paper_plan_ablation.py` the ablation of the reconciling layer, and `scripts/build_submission_package.py` assembles the package after running the steps above.
 
 **SM17. Planted-structure tests of the reimplementations.** Each test builds synthetic tables with a known structure, runs the module through its service function and requires the structure to be recovered; seeds are fixed, so a pass is reproducible. Files are under `backend/tests` of the software repository at the shipped commit; the counts of the main text are computed by `scripts/v9_software_facts.py`, which verifies each file and the tests named here.
 
@@ -794,7 +861,7 @@ Full tables: `results/supplementary_tables.md`.
 
 ![Supplementary Figure 3](../figures/submission/SupplementaryFig3_timeline.png){{width=6.5in}}
 
-**Supplementary Figure 4. A language-model prompt repaired under the same protocol.** a, The repaired prompt against the one it repairs, on the set the repair was derived from, every run of each shown (run-level values in the source data of d). b, The same comparison on the sets blind to both prompts, with the reading fixed before the run. c, Rule planner and language-model planner on one common basis, the sets blind to every version of either. d, Run-to-run spread: three independent runs of the generic prompt on sets E, F, G and H and of the repaired prompt on F, G and H, first run marked. Source data `results/source_data/SuppFig4_*.csv`.
+**Supplementary Figure 4. A language-model prompt written from one set, under the same protocol.** a, The prompt written from set F (version 1) against the generic one (version 0), on the set it was written from, every run of each shown (run-level values in the source data of d). b, The same comparison on the sets blind to both prompts, with the reading fixed before the run. c, Rule planner and language-model planner on one common basis, the sets blind to every version of either: under the first labels, the last revision planned {{{{N:lm_side.G.rule_exact}}}} of {{{{N:lm_side.G.rule_n_plan}}}} supported requests exactly and refused {{{{N:lm_side.G.rule_refusals}}}} of {{{{N:lm_side.G.rule_n_refusal}}}} refusal requests correctly on set G, and {{{{N:lm_side.H.rule_exact}}}} of {{{{N:lm_side.H.rule_n_plan}}}} and {{{{N:lm_side.H.rule_refusals}}}} of {{{{N:lm_side.H.rule_n_refusal}}}} on set H, against the language model's first runs of {{{{N:lm_side.G.lm_exact}}}} of {{{{N:lm_side.G.lm_n_plan}}}} and {{{{N:lm_side.G.lm_refusals}}}} of {{{{N:lm_side.G.lm_n_refusal}}}} on G and {{{{N:lm_side.H.lm_exact}}}} of {{{{N:lm_side.H.lm_n_plan}}}} and {{{{N:lm_side.H.lm_refusals}}}} of {{{{N:lm_side.H.lm_n_refusal}}}} on H; its three runs of the generic prompt gave exact counts of {{{{N:lm_side.G.lm_runs_exact|joinint}}}} on G and {{{{N:lm_side.H.lm_runs_exact|joinint}}}} on H and refusals correct of {{{{N:lm_side.G.lm_runs_refusals|joinint}}}} and {{{{N:lm_side.H.lm_runs_refusals|joinint}}}}, the rule planner being deterministic. d, Run-to-run spread: three independent runs of the generic prompt on sets E, F, G and H and of the version-1 prompt on F, G and H, first run marked. Source data `results/source_data/SuppFig4_*.csv`.
 
 ![Supplementary Figure 4](../figures/submission/SupplementaryFig4_language_model.png){{width=6.5in}}
 
@@ -802,7 +869,7 @@ Full tables: `results/supplementary_tables.md`.
 
 ![Supplementary Figure 5](../figures/submission/SupplementaryFig5_relabel.png){{width=6.5in}}
 
-**Supplementary Figure 6. The plan-review interface.** The Agent page of the platform at software commit 2d91b4e (a deployment without a language-model key) after a user uploaded the PDF of a paper the platform holds a saved plan for (Shibl 2025) on the bundled Multi-omics demo dataset. The card says which plan this is, when it was built and over which registry, and that modules added since are not in it; lists all 17 steps with their parameters and descriptions before anything runs, including the step whose engine is a disclosed approximation and is refused unless demo mode is asked for; and, read from the executor before any module runs, what it will change in the plan and which steps it will refuse on this session's data: here the three metabolome steps have their data layer recorded and nine steps name a grouping column (`obesity`) that the gingival cohort's metadata does not hold, so the user sees before confirming that the paper's analysis cannot be reconstructed on this dataset as the plan stands. Each step's parameters can be edited (pencil) before confirmation; the one repair a failing step may receive cannot be foreseen and is recorded when it happens. Captured with Playwright (`figures/src/suppfig6_capture.spec.ts`; viewport 1,200 by 3,400 pixels, cropped to the card) with no change to the content.
+**Supplementary Figure 6. The plan-review interface.** The Agent page of the platform at software commit 2d91b4e (a deployment without a language-model key) after a user uploaded the PDF of a paper the platform holds a saved plan for (Shibl 2025) on the bundled Multi-omics demo dataset. The saved plan shown is the audited fixture of that paper, the same 17 steps and parameters (Table S{S['replay']}), frozen on 2026-11-12 with its generating model not recorded, which is what the card states; the three other audited plans were captured on 2026-11-06. The card says which plan this is, when it was built and over which registry, and that modules added since are not in it; lists all 17 steps with their parameters and descriptions before anything runs, including the step whose engine is a disclosed approximation and is refused unless demo mode is asked for; and, read from the executor before any module runs, what it will change in the plan and which steps it will refuse on this session's data: here the three metabolome steps have their data layer recorded and nine steps name a grouping column (`obesity`) that the gingival cohort's metadata does not hold, so the user sees before confirming that the paper's analysis cannot be reconstructed on this dataset as the plan stands. Each step's parameters can be edited (pencil) before confirmation; the one retry a failing step may receive cannot be foreseen and is recorded when it happens. Captured with Playwright (`figures/src/suppfig6_capture.spec.ts`; viewport 1,200 by 3,400 pixels, cropped to the card) with no change to the content.
 
 ![Supplementary Figure 6](../figures/submission/SupplementaryFig6_plan_card.png){{width=6.5in}}
 """
