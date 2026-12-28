@@ -2,892 +2,73 @@
  {
   "token": "1",
   "class": "display-item label",
-  "context": "at reconciles a plan with the user's data (Fig. ⟦1⟧b,c). The natural-language planner decides what"
- },
- {
-  "token": "256",
-  "class": "name or identifier",
-  "context": "e versions of the rule planner were frozen (SHA-⟦256⟧ of the planner source; the module registry it r"
- },
- {
-  "token": "50",
-  "class": "typed",
-  "context": "The baseline is the planner as it stood after a ⟦50⟧-request development benchmark, on which it is e",
-  "accounted": true,
-  "reason": "development benchmark requests (results/planner_benchmark/items.json)"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "ent benchmark, on which it is exact. Iterations ⟦1⟧ to 4 are successive repairs: iteration 1 item b",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "enchmark, on which it is exact. Iterations 1 to ⟦4⟧ are successive repairs: iteration 1 item by ite",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "ations 1 to 4 are successive repairs: iteration ⟦1⟧ item by item from request set A, iterations 2 t",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "context": "ackend deployed as a Docker Compose stack (Fig. ⟦1⟧a; Methods). Its centre is a typed registry of"
  },
  {
   "token": "2",
-  "class": "typed",
-  "context": "n 1 item by item from request set A, iterations ⟦2⟧ to 4 by mechanism from sets B, C and D (Methods",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "tem by item from request set A, iterations 2 to ⟦4⟧ by mechanism from sets B, C and D (Methods). Th",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "ies it are , , and minutes, and iteration ⟦4⟧ was declared in advance to be the last. Reques",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
+  "class": "display-item label",
+  "context": "s integration and visualization modules (Fig. ⟦2⟧a; Methods). Four plan sources produce plans ov"
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "vance for every set from C on (Methods and Fig. ⟦1⟧a). In all, the eight sets hold requests from"
+  "context": "sources produce plans over that registry (Table ⟦1⟧). The natural-language planner routes a request"
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "ion inherits, had been used to repair it (Table ⟦1⟧ and Fig. 1a). Set F was added after the other"
- },
- {
-  "token": "1",
-  "class": "display-item label",
-  "context": "s, had been used to repair it (Table 1 and Fig. ⟦1⟧a). Set F was added after the other five sets h"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "topics of sets A to E and knew before iteration ⟦4⟧ was written that set E would contain a metabolo",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
+  "context": "e, then passes through one executor layer (Fig. ⟦1⟧b). It validates the plan against the registry,"
  },
  {
   "token": "2",
-  "class": "typed",
-  "context": "ome-only and a two-omics paper; while iteration ⟦2⟧ was being finished the author saw set C's deliv",
-  "accounted": true,
-  "reason": "disclosed approximations"
+  "class": "display-item label",
+  "context": "en compared with their reference software (Fig. ⟦2⟧a and Table S ). Every result states its engine,"
+ },
+ {
+  "token": "2",
+  "class": "display-item label",
+  "context": "with a reason and crashed or timed out (Fig. ⟦2⟧b; Table S ). The reasons name a condition the u"
+ },
+ {
+  "token": "2",
+  "class": "display-item label",
+  "context": "method the platform refuses to substitute (Fig. ⟦2⟧c). of the refusals name a second omics laye"
  },
  {
   "token": "1",
   "class": "typed",
-  "context": "tem identifiers with one-line topics. Iteration ⟦1⟧'s hash is first recorded with its first run on",
+  "context": "them a site's explained variance understated by ⟦1⟧/n, a mixOmics fit refused on a near-zero-varian",
   "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)"
  },
  {
-  "token": "2",
+  "token": "17",
   "class": "typed",
-  "context": "tion, and the two qualified cells are iteration ⟦2⟧ on set C and iteration 3 on set D, whose freeze",
+  "context": "ss that module by module (Supplementary Methods ⟦17⟧). Separately, all sample-data sets pass the s",
   "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "ed cells are iteration 2 on set C and iteration ⟦3⟧ on set D, whose freezes are recorded only in th",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "1",
-  "class": "display-item label",
-  "context": "in the same commits as their sets' items (Table ⟦1⟧). The readings below use strictly blind cells u"
- },
- {
-  "token": "56",
-  "class": "typed",
-  "context": "ner whose registry predated the frozen commits (⟦56⟧ modules against ); the correction rule was wri",
-  "accounted": true,
-  "reason": "modules in the stale container registry (correction section)"
- },
- {
-  "token": "19",
-  "class": "typed",
-  "context": "commit's whole tree, and the first files kept: ⟦19⟧ unaffected cells reproduce item for item, two c",
-  "accounted": true,
-  "reason": "unaffected cells that reproduced item for item"
- },
- {
-  "token": "1",
-  "class": "display-item label",
-  "context": "ed from, every iteration looked decisive (Table ⟦1⟧ and Fig. 2a). Refusals correct rose from 3 to 5"
- },
- {
-  "token": "2",
-  "class": "display-item label",
-  "context": "ery iteration looked decisive (Table 1 and Fig. ⟦2⟧a). Refusals correct rose from 3 to 5 of 5, from"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "able 1 and Fig. 2a). Refusals correct rose from ⟦3⟧ to 5 of 5, from 25 to 41 of 46, from 16 to 23 o",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "5",
-  "class": "typed",
-  "context": "1 and Fig. 2a). Refusals correct rose from 3 to ⟦5⟧ of 5, from 25 to 41 of 46, from 16 to 23 of 23",
-  "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
- },
- {
-  "token": "5,",
-  "class": "typed",
-  "context": "Fig. 2a). Refusals correct rose from 3 to 5 of ⟦5,⟧ from 25 to 41 of 46, from 16 to 23 of 23 and fr",
-  "accounted": true,
-  "reason": "count in Results failure-class sentences (recorded rows)"
- },
- {
-  "token": "25",
-  "class": "typed",
-  "context": "). Refusals correct rose from 3 to 5 of 5, from ⟦25⟧ to 41 of 46, from 16 to 23 of 23 and from 35 to",
-  "accounted": true,
-  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)"
- },
- {
-  "token": "41",
-  "class": "typed",
-  "context": "usals correct rose from 3 to 5 of 5, from 25 to ⟦41⟧ of 46, from 16 to 23 of 23 and from 35 to 47 of",
-  "accounted": true,
-  "reason": "same"
- },
- {
-  "token": "46,",
-  "class": "typed",
-  "context": "correct rose from 3 to 5 of 5, from 25 to 41 of ⟦46,⟧ from 16 to 23 of 23 and from 35 to 47 of 58: ga",
-  "accounted": true,
-  "reason": "same"
- },
- {
-  "token": "16",
-  "class": "typed",
-  "context": "ose from 3 to 5 of 5, from 25 to 41 of 46, from ⟦16⟧ to 23 of 23 and from 35 to 47 of 58: gains of",
-  "accounted": true,
-  "reason": "playbook replay tests (results/test_suites.json)"
- },
- {
-  "token": "23",
-  "class": "typed",
-  "context": "om 3 to 5 of 5, from 25 to 41 of 46, from 16 to ⟦23⟧ of 23 and from 35 to 47 of 58: gains of perce",
-  "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
- },
- {
-  "token": "23",
-  "class": "typed",
-  "context": "o 5 of 5, from 25 to 41 of 46, from 16 to 23 of ⟦23⟧ and from 35 to 47 of 58: gains of percentage",
-  "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
- },
- {
-  "token": "35",
-  "class": "typed",
-  "context": "om 25 to 41 of 46, from 16 to 23 of 23 and from ⟦35⟧ to 47 of 58: gains of percentage points, whic",
-  "accounted": true,
-  "reason": "set C items"
- },
- {
-  "token": "47",
-  "class": "typed",
-  "context": "to 41 of 46, from 16 to 23 of 23 and from 35 to ⟦47⟧ of 58: gains of percentage points, which fixe",
-  "accounted": true,
-  "reason": "Chinese development requests"
- },
- {
-  "token": "58",
-  "class": "typed",
-  "context": "of 46, from 16 to 23 of 23 and from 35 to 47 of ⟦58⟧: gains of percentage points, which fixed 2 of",
-  "accounted": true,
-  "reason": "same"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "f 58: gains of percentage points, which fixed ⟦2⟧ of 2, 16 of 21, 7 of 7 and 12 of 23 of the refu",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "2,",
-  "class": "typed",
-  "context": "gains of percentage points, which fixed 2 of ⟦2,⟧ 16 of 21, 7 of 7 and 12 of 23 of the refusal fa",
-  "accounted": true,
-  "reason": "iteration index in 'iteration 2, which was being finished'"
- },
- {
-  "token": "16",
-  "class": "typed",
-  "context": "ins of percentage points, which fixed 2 of 2, ⟦16⟧ of 21, 7 of 7 and 12 of 23 of the refusal failu",
-  "accounted": true,
-  "reason": "playbook replay tests (results/test_suites.json)"
- },
- {
-  "token": "21,",
-  "class": "typed",
-  "context": "percentage points, which fixed 2 of 2, 16 of ⟦21,⟧ 7 of 7 and 12 of 23 of the refusal failures ope",
-  "accounted": true,
-  "reason": "same"
- },
- {
-  "token": "7",
-  "class": "typed",
-  "context": "ercentage points, which fixed 2 of 2, 16 of 21, ⟦7⟧ of 7 and 12 of 23 of the refusal failures open",
-  "accounted": true,
-  "reason": "unrelated-module plans of the language-model planner on set F"
- },
- {
-  "token": "7",
-  "class": "typed",
-  "context": "tage points, which fixed 2 of 2, 16 of 21, 7 of ⟦7⟧ and 12 of 23 of the refusal failures open on ea",
-  "accounted": true,
-  "reason": "unrelated-module plans of the language-model planner on set F"
- },
- {
-  "token": "12",
-  "class": "typed",
-  "context": "oints, which fixed 2 of 2, 16 of 21, 7 of 7 and ⟦12⟧ of 23 of the refusal failures open on each set.",
-  "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
- },
- {
-  "token": "23",
-  "class": "typed",
-  "context": "which fixed 2 of 2, 16 of 21, 7 of 7 and 12 of ⟦23⟧ of the refusal failures open on each set. Exact",
-  "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
- },
- {
-  "token": "4,",
-  "class": "typed",
-  "context": "ilures open on each set. Exact planning rose by ⟦4,⟧ 11, 3 and 9 requests. On sets strictly blind t",
-  "accounted": true,
-  "reason": "iteration count in 'iterations 2 to 4, each written'"
- },
- {
-  "token": "11,",
-  "class": "typed",
-  "context": "res open on each set. Exact planning rose by 4, ⟦11,⟧ 3 and 9 requests. On sets strictly blind to bo",
-  "accounted": true,
-  "reason": "same"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "open on each set. Exact planning rose by 4, 11, ⟦3⟧ and 9 requests. On sets strictly blind to both",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "9",
-  "class": "typed",
-  "context": "n each set. Exact planning rose by 4, 11, 3 and ⟦9⟧ requests. On sets strictly blind to both the e",
-  "accounted": true,
-  "reason": "extra modules added by the baseline on set F (recorded rows)"
- },
- {
-  "token": "2",
-  "class": "display-item label",
-  "context": "version the same iterations did far less (Fig. ⟦2⟧b). Against the refusal failures that were open"
- },
- {
-  "token": "95%",
-  "class": "typed",
-  "context": "pen when each was written, they fixed (Wilson ⟦95%⟧ intervals ). In net requests, refusals correct",
-  "accounted": true,
-  "reason": "the confidence level of the Wilson intervals for the four repair percentages (paper_numbers repair_strict_wilson)"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": ". With the two qualified cells added—iteration ⟦2⟧ on set C and iteration 3 on set D—those iterati",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "cells added—iteration 2 on set C and iteration ⟦3⟧ on set D—those iterations' readings become (",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "2",
-  "class": "display-item label",
-  "context": "y to unseen studies, but not to every one (Fig. ⟦2⟧d,e). On set E the shipped planner against the b"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "give the same reading in fewer words. Iteration ⟦2⟧ on set C and iteration 3 on set D each gained o",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "fewer words. Iteration 2 on set C and iteration ⟦3⟧ on set D each gained one refusal and lost at mo",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "e rule of \"transferred without loss\"; iteration ⟦4⟧ on set E gained nothing, which by its rule is a",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "of and no routed request was lost. Reading ⟦1⟧ of that pre-registration also fixed the pooled",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "2",
-  "class": "display-item label",
-  "context": "o compared versions on sets blind to both (Fig. ⟦2⟧c). On all eight sets, blind to the baseline, th"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "er finds and overstates what it returns. Of the ⟦15⟧ supported requests it planned the reference mod",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "10",
-  "class": "typed",
-  "context": "ted requests it planned the reference module in ⟦10⟧: five exactly and five with extra modules (Fig.",
-  "accounted": true,
-  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules"
- },
- {
-  "token": "2",
-  "class": "display-item label",
-  "context": "five exactly and five with extra modules (Fig. ⟦2⟧e). It refused four supported requests, and one"
- },
- {
-  "token": "55",
-  "class": "typed",
-  "context": "one plan contained no reference module. Of the ⟦55⟧ requests to refuse it planned another analysis",
-  "accounted": true,
-  "reason": "per-set refusal denominators in Results"
- },
- {
-  "token": "5",
-  "class": "typed",
-  "context": "uests to refuse it planned another analysis for ⟦5⟧ and only scaffolding steps for 4. On set F it p",
-  "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "r analysis for 5 and only scaffolding steps for ⟦4⟧. On set F it planned of supported requests",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "5",
-  "class": "typed",
-  "context": "t planned of supported requests exactly and ⟦5⟧ more with extra modules; it refused five, plann",
-  "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
- },
- {
-  "token": "55",
-  "class": "typed",
-  "context": "he reference module and one with part of it; of ⟦55⟧ requests to refuse it planned another analysis",
-  "accounted": true,
-  "reason": "per-set refusal denominators in Results"
- },
- {
-  "token": "15,",
-  "class": "typed",
-  "context": "uests to refuse it planned another analysis for ⟦15,⟧ 2 of them the default pipeline, and only scaffo",
-  "accounted": true,
-  "reason": "per-set plan denominators"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "s to refuse it planned another analysis for 15, ⟦2⟧ of them the default pipeline, and only scaffold",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "efault pipeline, and only scaffolding steps for ⟦3⟧. By workflow position, the refusal gain came fr",
-  "accounted": true,
-  "reason": "English development requests"
+  "reason": "11+6: IBD plan steps; also 17 steps of the IBD plan"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "o a language model as planner (Methods and Fig. ⟦3⟧): the one-line module catalogue, the session's"
- },
- {
-  "token": "0,",
-  "class": "typed",
-  "context": "and the request, with a generic prompt (version ⟦0,⟧ words, sha256 )—name the modules, or return",
-  "accounted": true,
-  "reason": "prompt version number in 'version 0, 172 words'"
- },
- {
-  "token": "45",
-  "class": "typed",
-  "context": "larification. On the development set it planned ⟦45⟧ of 46 supported requests exactly and refused 4",
-  "accounted": true,
-  "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "46",
-  "class": "typed",
-  "context": "cation. On the development set it planned 45 of ⟦46⟧ supported requests exactly and refused 4 of 4,",
-  "accounted": true,
-  "reason": "development benchmark plan items"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "45 of 46 supported requests exactly and refused ⟦4⟧ of 4, against 46 and 4 for the rule planner tun",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "4,",
-  "class": "typed",
-  "context": "46 supported requests exactly and refused 4 of ⟦4,⟧ against 46 and 4 for the rule planner tuned on",
-  "accounted": true,
-  "reason": "iteration count in 'iterations 2 to 4, each written'"
- },
- {
-  "token": "46",
-  "class": "typed",
-  "context": "ed requests exactly and refused 4 of 4, against ⟦46⟧ and 4 for the rule planner tuned on those reque",
-  "accounted": true,
-  "reason": "development benchmark plan items"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "ests exactly and refused 4 of 4, against 46 and ⟦4⟧ for the rule planner tuned on those requests; t",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "35",
-  "class": "typed",
-  "context": "hat had motivated the rule-first design reached ⟦35⟧ and 2. On the eight held-out sets it planned",
-  "accounted": true,
-  "reason": "set C items"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "motivated the rule-first design reached 35 and ⟦2⟧. On the eight held-out sets it planned of e",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "11",
-  "class": "typed",
-  "context": "ned of exactly and refused of . On set F ⟦11⟧ of its exact plans and 11 of its correct refusa",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
- },
- {
-  "token": "11",
-  "class": "typed",
-  "context": "used of . On set F 11 of its exact plans and ⟦11⟧ of its correct refusals are requests that the s",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "ts failures differ in kind: on set B it refused ⟦15⟧ supported requests under the first labels, 9 of",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "9",
-  "class": "typed",
-  "context": "d 15 supported requests under the first labels, ⟦9⟧ of which the second labelling also marks as ref",
-  "accounted": true,
-  "reason": "extra modules added by the baseline on set F (recorded rows)"
- },
- {
-  "token": "7",
-  "class": "typed",
-  "context": "ls; on set F it planned an unrelated module for ⟦7⟧ unsupported requests. It never returned the def",
-  "accounted": true,
-  "reason": "unrelated-module plans of the language-model planner on set F"
+  "context": "changes nothing. We measured it (Methods; Fig. ⟦3⟧), on the API path—playbook plans saved as templ"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "nd F differ on of and of requests (Fig. ⟦3⟧d), so single-run readings carry a spread that t"
+  "context": "rejected before the fix and after it (Fig. ⟦3⟧c; Table S ). What the builder buys follows fro"
  },
  {
-  "token": "1",
+  "token": "66",
   "class": "typed",
-  "context": "on received set F only and wrote prompt version ⟦1⟧ ( words, sha256 , changes), frozen before a",
+  "context": "the platform no longer uses under a registry of ⟦66⟧ modules (Methods), were frozen and replayed thr",
   "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "1",
-  "class": "display-item label",
-  "context": "s), frozen before any further set existed (Fig. ⟦1⟧a; Methods). On set F, prompt v1 plans of su"
- },
- {
-  "token": "5",
-  "class": "typed",
-  "context": "for v0: the repair raised refusal accuracy by ⟦5⟧ requests on its own set with its exact count un",
-  "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
- },
- {
-  "token": "2022",
-  "class": "year",
-  "context": "red readings Set G ( requests, four papers of ⟦2022⟧–2024) and set H ( requests, four papers of 202"
- },
- {
-  "token": "2024",
-  "class": "year",
-  "context": "eadings Set G ( requests, four papers of 2022–⟦2024⟧) and set H ( requests, four papers of 2024–202"
- },
- {
-  "token": "2024",
-  "class": "year",
-  "context": "022–2024) and set H ( requests, four papers of ⟦2024⟧–2026) were committed and their readings registe"
- },
- {
-  "token": "2026",
-  "class": "year",
-  "context": "024) and set H ( requests, four papers of 2024–⟦2026⟧) were committed and their readings registered b"
- },
- {
-  "token": "1",
-  "class": "display-item label",
-  "context": "f both planners. **R1, the rule planner (Table ⟦1⟧; pooled basis Fig. 3c).** Iteration 4 against t"
- },
- {
-  "token": "3",
-  "class": "display-item label",
-  "context": "1, the rule planner (Table 1; pooled basis Fig. ⟦3⟧c).** Iteration 4 against the baseline transferr"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "er (Table 1; pooled basis Fig. 3c).** Iteration ⟦4⟧ against the baseline transferred without loss o",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "3",
-  "class": "display-item label",
-  "context": "e ( points, ). **R2, the prompt repair (Fig. ⟦3⟧a,b).** Prompt v1 against v0, same model, transf"
- },
- {
-  "token": "3",
-  "class": "display-item label",
-  "context": "and of exactly. **R3, planner kinds (Fig. ⟦3⟧c).** The generic prompt against the shipped rul"
- },
- {
-  "token": "30",
-  "class": "typed",
-  "context": "labelled post hoc (R5). A post hoc probe set of ⟦30⟧ requests simulating user errors, built from set",
-  "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
- },
- {
-  "token": "5.3",
-  "class": "name or identifier",
-  "context": "le planner and once to the repaired prompt (GLM-⟦5.3⟧). The rule planner planned silently on 14 of th"
- },
- {
-  "token": "14",
-  "class": "typed",
-  "context": "(GLM-5.3). The rule planner planned silently on ⟦14⟧ of the 15 error requests and gave wrong module",
-  "accounted": true,
-  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "The rule planner planned silently on 14 of the ⟦15⟧ error requests and gave wrong module sets for 2",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "5 error requests and gave wrong module sets for ⟦2⟧ of 6 paraphrases; the language model clarified",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "6",
-  "class": "typed",
-  "context": "or requests and gave wrong module sets for 2 of ⟦6⟧ paraphrases; the language model clarified on 14",
-  "accounted": true,
-  "reason": "six studies behind set A; six sets"
- },
- {
-  "token": "14",
-  "class": "typed",
-  "context": "6 paraphrases; the language model clarified on ⟦14⟧ of the 15 and kept the base plans for every par",
-  "accounted": true,
-  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "ases; the language model clarified on 14 of the ⟦15⟧ and kept the base plans for every paraphrase an",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "29",
-  "class": "typed",
-  "context": "the base plans for every paraphrase and switch (⟦29⟧ of 30 as expected against 12). The rule planner",
-  "accounted": true,
-  "reason": "probes handled as expected by the language model (user_error_probes_scores.json)"
- },
- {
-  "token": "30",
-  "class": "typed",
-  "context": "se plans for every paraphrase and switch (29 of ⟦30⟧ as expected against 12). The rule planner's saf",
-  "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
- },
- {
-  "token": "12",
-  "class": "typed",
-  "context": "phrase and switch (29 of 30 as expected against ⟦12⟧). The rule planner's safety on well-formed requ",
-  "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
- },
- {
-  "token": "5.4",
-  "class": "name or identifier",
-  "context": "r sessions. The model version changed once (GLM-⟦5.4⟧ until DATE , GLM-5.3 from DATE , after the ac"
- },
- {
-  "token": "5.3",
-  "class": "name or identifier",
-  "context": "version changed once (GLM-5.4 until DATE , GLM-⟦5.3⟧ from DATE , after the account's use cap stoppe"
- },
- {
-  "token": "7",
-  "class": "typed",
-  "context": "ge-model output on exactly those requests gives ⟦7⟧ of 15 exact and 45 of 55 refusals on set E, 25",
-  "accounted": true,
-  "reason": "unrelated-module plans of the language-model planner on set F"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "del output on exactly those requests gives 7 of ⟦15⟧ exact and 45 of 55 refusals on set E, 25 of 36",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "45",
-  "class": "typed",
-  "context": "exactly those requests gives 7 of 15 exact and ⟦45⟧ of 55 refusals on set E, 25 of 36 and 35 of 55",
-  "accounted": true,
-  "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "55",
-  "class": "typed",
-  "context": "ly those requests gives 7 of 15 exact and 45 of ⟦55⟧ refusals on set E, 25 of 36 and 35 of 55 on set",
-  "accounted": true,
-  "reason": "per-set refusal denominators in Results"
- },
- {
-  "token": "25",
-  "class": "typed",
-  "context": "s 7 of 15 exact and 45 of 55 refusals on set E, ⟦25⟧ of 36 and 35 of 55 on set F—a simulation, not a",
-  "accounted": true,
-  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)"
- },
- {
-  "token": "36",
-  "class": "typed",
-  "context": "15 exact and 45 of 55 refusals on set E, 25 of ⟦36⟧ and 35 of 55 on set F—a simulation, not a measu",
-  "accounted": true,
-  "reason": "per-set plan denominators"
- },
- {
-  "token": "35",
-  "class": "typed",
-  "context": "ct and 45 of 55 refusals on set E, 25 of 36 and ⟦35⟧ of 55 on set F—a simulation, not a measurement",
-  "accounted": true,
-  "reason": "set C items"
- },
- {
-  "token": "55",
-  "class": "typed",
-  "context": "45 of 55 refusals on set E, 25 of 36 and 35 of ⟦55⟧ on set F—a simulation, not a measurement (Metho",
-  "accounted": true,
-  "reason": "per-set refusal denominators in Results"
+  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "of decisions (Cohen's κ to by set; Fig. ⟦4⟧c) and on with their module sets. Both changed"
- },
- {
-  "token": "18",
-  "class": "typed",
-  "context": "alogue module became a refusal. Set A fell from ⟦18⟧ to 9 requests to plan, set B from 40 to 14, set",
-  "accounted": true,
-  "reason": "set A plan items under first labels"
- },
- {
-  "token": "9",
-  "class": "typed",
-  "context": "module became a refusal. Set A fell from 18 to ⟦9⟧ requests to plan, set B from 40 to 14, set C fr",
-  "accounted": true,
-  "reason": "extra modules added by the baseline on set F (recorded rows)"
- },
- {
-  "token": "40",
-  "class": "typed",
-  "context": "fell from 18 to 9 requests to plan, set B from ⟦40⟧ to 14, set C from 12 to 7, set D from 18 to 15,",
-  "accounted": true,
-  "reason": "per-set plan denominators"
- },
- {
-  "token": "14,",
-  "class": "typed",
-  "context": "from 18 to 9 requests to plan, set B from 40 to ⟦14,⟧ set C from 12 to 7, set D from 18 to 15, set E",
-  "accounted": true,
-  "reason": "version-2 plan counts of set B (relabel per-set table)"
- },
- {
-  "token": "12",
-  "class": "typed",
-  "context": "quests to plan, set B from 40 to 14, set C from ⟦12⟧ to 7, set D from 18 to 15, set E from 15 to 11",
-  "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
- },
- {
-  "token": "7,",
-  "class": "typed",
-  "context": "to plan, set B from 40 to 14, set C from 12 to ⟦7,⟧ set D from 18 to 15, set E from 15 to 11 (Fig.",
-  "accounted": true,
-  "reason": "per-set counts in Results failure-class sentences"
- },
- {
-  "token": "18",
-  "class": "typed",
-  "context": "B from 40 to 14, set C from 12 to 7, set D from ⟦18⟧ to 15, set E from 15 to 11 (Fig. 4a); set F, la",
-  "accounted": true,
-  "reason": "set A plan items under first labels"
- },
- {
-  "token": "15,",
-  "class": "typed",
-  "context": "40 to 14, set C from 12 to 7, set D from 18 to ⟦15,⟧ set E from 15 to 11 (Fig. 4a); set F, labelled",
-  "accounted": true,
-  "reason": "per-set plan denominators"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "C from 12 to 7, set D from 18 to 15, set E from ⟦15⟧ to 11 (Fig. 4a); set F, labelled under the rule",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "11",
-  "class": "typed",
-  "context": "12 to 7, set D from 18 to 15, set E from 15 to ⟦11⟧ (Fig. 4a); set F, labelled under the rule from",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "set D from 18 to 15, set E from 15 to 11 (Fig. ⟦4⟧a); set F, labelled under the rule from the star"
- },
- {
-  "token": "36",
-  "class": "typed",
-  "context": "F, labelled under the rule from the start, kept ⟦36⟧ with four unresolved. We re-scored every froze",
-  "accounted": true,
-  "reason": "per-set plan denominators"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "red every frozen run under the new labels (Fig. ⟦4⟧d and Supplementary Information). On the four se"
- },
- {
-  "token": "7",
-  "class": "typed",
-  "context": "rst labels; the second-label counts exclude the ⟦7⟧ unresolved requests. Without the supported re",
-  "accounted": true,
-  "reason": "unrelated-module plans of the language-model planner on set F"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "labelling session flagged debatable, of (Fig. ⟦4⟧b), every exact plan of the rule planner on set"
- },
- {
-  "token": "49",
-  "class": "typed",
-  "context": "d reported that plans from four papers executed ⟦49⟧ of 60 steps on the bundled cohort; we replayed",
-  "accounted": true,
-  "reason": "steps completed in the earlier report of the paper plans"
- },
- {
-  "token": "60",
-  "class": "typed",
-  "context": "rted that plans from four papers executed 49 of ⟦60⟧ steps on the bundled cohort; we replayed them t",
-  "accounted": true,
-  "reason": "browser-level suite passed count"
- },
- {
-  "token": "5",
-  "class": "display-item label",
-  "context": "for every step, what the executor changed (Fig. ⟦5⟧b and the Supplementary Information). On the bu"
- },
- {
-  "token": "11",
-  "class": "typed",
-  "context": "rt belongs to one of the four papers. Its plan, ⟦11⟧ steps, resolved the paper's vocabulary by name",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
+  "context": "RMANOVA runs), and no post-failure repair (Fig. ⟦4⟧a,b and the Supplementary Information). The cove"
  },
  {
   "token": "38",
@@ -906,158 +87,102 @@
  {
   "token": "20",
   "class": "typed",
-  "context": ", two empty reference levels took a default and ⟦20⟧ resolved to nothing (Fig. 5b). The attachments",
+  "context": ", two empty reference levels took a default and ⟦20⟧ resolved to nothing—the IBD plan's CODE becam",
   "accounted": true,
   "reason": "resolved to nothing (entities_table.json)"
  },
  {
-  "token": "5",
+  "token": "4",
   "class": "display-item label",
-  "context": "took a default and 20 resolved to nothing (Fig. ⟦5⟧b). The attachments changed the variable analyse"
+  "context": "iable or distance), and are not planned (Fig. ⟦4⟧a). The verdicts are one session's: a second iso"
  },
  {
-  "token": "12",
-  "class": "typed",
-  "context": "me the cohort's high and low bleeding groups in ⟦12⟧ steps, the metabolomics reference level became",
-  "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
- },
- {
-  "token": "5",
+  "token": "4",
   "class": "display-item label",
-  "context": "mpared each plan with its paper's Methods (Fig. ⟦5⟧a). The four Methods sections contain analyses"
+  "context": "where the model or the construct differed (Fig. ⟦4⟧c). The resolver's role-synonym tier is the mech"
  },
  {
-  "token": "11",
-  "class": "typed",
-  "context": "or distance or in part, and are not planned; ⟦11⟧ plan steps correspond to no analysis. Of the",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
+  "token": "4",
+  "class": "display-item label",
+  "context": "counterpart under another name in of (Fig. ⟦4⟧d,e). Executed is therefore not reconstructed,"
  },
  {
-  "token": "80",
+  "token": "50",
   "class": "typed",
-  "context": "nned with the paper's parameters (the remaining ⟦80⟧: 70 precede any table, 10 sit on tables the mod",
+  "context": "ed. We froze five versions—the baseline after a ⟦50⟧-request development benchmark and four revision",
   "accounted": true,
-  "reason": "analyses not on a table the modules could carry out: 161 audited − 81 on-table carriable (paper_numbers coverage); 70 of them precede any table, 10 sit on other table kinds"
+  "reason": "development benchmark requests (results/planner_benchmark/items.json)"
  },
  {
-  "token": "70",
+  "token": "66",
   "class": "typed",
-  "context": "with the paper's parameters (the remaining 80: ⟦70⟧ precede any table, 10 sit on tables the modules",
+  "context": "evisions—reading the registry as of the freeze (⟦66⟧ modules; the shipped registry has ), and ran e",
   "accounted": true,
-  "reason": "set E items"
+  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
-  "token": "10",
-  "class": "typed",
-  "context": "meters (the remaining 80: 70 precede any table, ⟦10⟧ sit on tables the modules cannot carry). Three",
-  "accounted": true,
-  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules"
+  "token": "3",
+  "class": "display-item label",
+  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧). Each revision raised refusal accuracy on the"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "cohort's data, which the platform bundles (Fig. ⟦5⟧c). Four steps failed: two PERMANOVA steps becau"
- },
- {
-  "token": "1%",
-  "class": "typed",
-  "context": "ed as independent, and diagnosis explains about ⟦1%⟧ of Bray–Curtis variation—and two differ: the di",
-  "accounted": true,
-  "reason": "Bray-Curtis variation explained by diagnosis (own_data_comparison.json S2)"
- },
- {
-  "token": "810",
-  "class": "typed",
-  "context": "ce module, which fits no random effect, reports ⟦810⟧ significant taxa where the paper reports none,",
-  "accounted": true,
-  "reason": "significant taxa reported by MaAsLin 3 (own_data_comparison.json S3)"
- },
- {
-  "token": "32",
-  "class": "typed",
-  "context": "lary onto the user's data had been evaluated on ⟦32⟧ misspellings of the true design column, 31 reso",
-  "accounted": true,
-  "reason": "misspelling probes of the layer's earlier evaluation"
- },
- {
-  "token": "31",
-  "class": "typed",
-  "context": "d on 32 misspellings of the true design column, ⟦31⟧ resolving correctly—no evidence about another s",
-  "accounted": true,
-  "reason": "of them resolved correctly"
- },
- {
-  "token": "12",
-  "class": "typed",
-  "context": "column of another; through an identical name, ⟦12⟧ of them a column called CODE that means diffe",
-  "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
+  "context": "e that the earlier version did not refuse; Fig. ⟦5⟧a, b). The first revision, written on set A, was"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "olved to CODE , nor CODE to IBD status (Fig. ⟦5⟧d,e). The counts for the layer's other two guar"
+  "context": "before the later revisions recovered it (Fig. ⟦5⟧b, c). Pooled over the four sets blind to every"
  },
  {
-  "token": "0",
+  "token": "5",
+  "class": "display-item label",
+  "context": "r papers of points ( ) and points ( ) (Fig. ⟦5⟧c, d). What changed was mostly whether a plan wa"
+ },
+ {
+  "token": "5",
+  "class": "display-item label",
+  "context": "ence module; the last revision , and (Fig. ⟦5⟧e). The revisions carried, unevenly: the first t"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "both label sets in Table S ; Supplementary Fig. ⟦4⟧c shows the first). A prompt written from set F"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "d in refusals correct ( ) (Supplementary Fig. ⟦4⟧a, b). The comparison rests on one run per cell"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "quests of each set's to (Supplementary Fig. ⟦4⟧d), where the rule planner does not differ at al"
+ },
+ {
+  "token": "5",
+  "class": "display-item label",
+  "context": "dering of versions survived (Supplementary Fig. ⟦5⟧). The rule planner is therefore the platform's"
+ },
+ {
+  "token": "3",
+  "class": "display-item label",
+  "context": "ce—is cheap (set A excepted; Supplementary Fig. ⟦3⟧) and distributed with every record. Post hoc p"
+ },
+ {
+  "token": "6",
   "class": "typed",
-  "context": "the replay above: the one-shot repair fired in ⟦0⟧ of steps, and a step that could not run stopp",
+  "context": "d planned on (Table S ; Supplementary Methods ⟦6⟧). ## Deployment and demo datasets The stack r",
   "accounted": true,
-  "reason": "version number of the generic prompt; also zero counts in the transfer sentences"
+  "reason": "six studies behind set A; six sets"
  },
  {
-  "token": "8",
+  "token": "66",
   "class": "typed",
-  "context": "and their validation status Of the modules, ⟦8⟧ call the original R package through a bridge, 4",
+  "context": ", with plans made by an earlier model under the ⟦66⟧-module registry. modules carry no fidelity re",
   "accounted": true,
-  "reason": "R-bridge modules"
- },
- {
-  "token": "45",
-  "class": "typed",
-  "context": "8 call the original R package through a bridge, ⟦45⟧ implement a named method in Python and have not",
-  "accounted": true,
-  "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "we do not describe the library as validated—and ⟦2⟧ are disclosed approximations; the acceptance ma",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "0.05",
-  "class": "typed",
-  "context": "atively, class enrichment conservatively ( % at ⟦0.05⟧) (Supplementary Information). # Discussion Th",
-  "accounted": true,
-  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct)"
- },
- {
-  "token": "5.4",
-  "class": "name or identifier",
-  "context": "d of against — and of them from the GLM-⟦5.4⟧ sessions on sets A to F, the rest from GLM-5.3"
- },
- {
-  "token": "5.3",
-  "class": "name or identifier",
-  "context": "-5.4 sessions on sets A to F, the rest from GLM-⟦5.3⟧ on G and H. And the development-set evidence th"
- },
- {
-  "token": "45",
-  "class": "typed",
-  "context": "the session context; with it, the model planned ⟦45⟧ of 46. For the platform the consequences are c",
-  "accounted": true,
-  "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "46",
-  "class": "typed",
-  "context": "ssion context; with it, the model planned 45 of ⟦46⟧. For the platform the consequences are concret",
-  "accounted": true,
-  "reason": "development benchmark plan items"
+  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
   "token": "2",
@@ -1070,578 +195,183 @@
   "context": "of the 2bRAD tool family of the authors' group (⟦2⟧bRAD-M for species tables, its Rust implementati"
  },
  {
-  "token": "8",
+  "token": "17,",
   "class": "typed",
-  "context": "both exist. Provenance is recorded per module: ⟦8⟧ modules call the original R package through an",
+  "context": "ondition are specified in Supplementary Methods ⟦17,⟧ which also names the exemptions: sparse CCA, wh",
   "accounted": true,
-  "reason": "R-bridge modules"
- },
- {
-  "token": "45",
-  "class": "typed",
-  "context": "an embedded bridge and record which engine ran; ⟦45⟧ implement a named method in Python and have n",
-  "accounted": true,
-  "reason": "Python-implemented modules not compared with reference software"
- },
- {
-  "token": "11",
-  "class": "typed",
-  "context": "not been compared with the reference software; ⟦11⟧ are native utilities or standard procedures ;",
-  "accounted": true,
-  "reason": "native-utility modules; also native-utility class count"
+  "reason": "Supplementary Methods range in the end note"
  },
  {
   "token": "2",
-  "class": "typed",
-  "context": "are native utilities or standard procedures ; ⟦2⟧ are disclosed approximations, UniFrac distances",
-  "accounted": true,
-  "reason": "disclosed approximations"
+  "class": "display-item label",
+  "context": "nd groups the texts into the conditions of Fig. ⟦2⟧c by patterns over their wording; the agent sess"
  },
  {
-  "token": "1",
-  "class": "typed",
-  "context": "oftware repository (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ); each comm",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "token": "9,",
+  "class": "display-item label",
+  "context": "ound names). MetaCardis : Supplementary Tables ⟦9,⟧ 10 and 12 of the paper, the four main groups, p"
  },
  {
-  "token": "4",
+  "token": "10",
   "class": "typed",
-  "context": "re repository (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ); each commit's",
+  "context": "d names). MetaCardis : Supplementary Tables 9, ⟦10⟧ and 12 of the paper, the four main groups, part",
   "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
+  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules"
+ },
+ {
+  "token": "12",
+  "class": "typed",
+  "context": "). MetaCardis : Supplementary Tables 9, 10 and ⟦12⟧ of the paper, the four main groups, participant",
+  "accounted": true,
+  "reason": "steps in which the IBD plan's diagnosis became bleeding groups; Supplementary Methods section number (a cross-reference, not a measurement)"
+ },
+ {
+  "token": "100",
+  "class": "typed",
+  "context": "named-serum-metabolite row, species scaled to ⟦100⟧ per sample and named serum metabolites; the m",
+  "accounted": true,
+  "reason": "per-sample rescaling of the species table in the MetaCardis demo cut (prepare_demo.py: each column sums to 100)"
+ },
+ {
+  "token": "11397775",
+  "class": "typed",
+  "context": "roup metadata of a published collection (Zenodo ⟦11397775⟧). ## Planner evaluation The rule planner rout",
+  "accounted": true,
+  "reason": "record identifier: Zenodo 11397775, chopin2 tutorial data holding the curatedMetagenomicData ThomasAM_2019_c species table (doi:10.5281/zenodo.11397775, verified with DataCite)"
+ },
+ {
+  "token": "12",
+  "class": "typed",
+  "context": "thod and no missing data (Supplementary Methods ⟦12⟧). Five frozen versions—commits of the software",
+  "accounted": true,
+  "reason": "steps in which the IBD plan's diagnosis became bleeding groups; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
  {
   "token": "256",
   "class": "name or identifier",
-  "context": "ODE ); each commit's planner source has the SHA-⟦256⟧ recorded beside it (baseline CODE , iterations"
+  "context": "s of the software repository, each with the SHA-⟦256⟧ of its planner source recorded beside it, all r"
  },
  {
-  "token": "1",
+  "token": "66",
   "class": "typed",
-  "context": "recorded beside it (baseline CODE , iterations ⟦1⟧ to 4 CODE , CODE , CODE , CODE ). Iteration",
+  "context": "ading the registry as of the freeze, which held ⟦66⟧ modules against in the shipped platform—were",
   "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
-  "token": "4",
+  "token": "7",
   "class": "typed",
-  "context": "ded beside it (baseline CODE , iterations 1 to ⟦4⟧ CODE , CODE , CODE , CODE ). Iteration 1 wa",
+  "context": "run on the held-out sets (Supplementary Methods ⟦7⟧). \"The shipped planner\" of this paper is the la",
   "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "to 4 CODE , CODE , CODE , CODE ). Iteration ⟦1⟧ was written item by item from set A: keyword co",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "sis no registered vocabulary covers. Iterations ⟦2⟧ to 4 were written by mechanism: an input contra",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "o registered vocabulary covers. Iterations 2 to ⟦4⟧ were written by mechanism: an input contract th",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "50",
-  "class": "typed",
-  "context": "parity probes The development benchmark holds ⟦50⟧ typed requests (47 Chinese, 3 English) with ref",
-  "accounted": true,
-  "reason": "development benchmark requests (results/planner_benchmark/items.json)"
- },
- {
-  "token": "47",
-  "class": "typed",
-  "context": "development benchmark holds 50 typed requests (⟦47⟧ Chinese, 3 English) with reference module sets",
-  "accounted": true,
-  "reason": "Chinese development requests"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "benchmark holds 50 typed requests (47 Chinese, ⟦3⟧ English) with reference module sets and session",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "46",
-  "class": "typed",
-  "context": "ith reference module sets and session contexts: ⟦46⟧ to plan and 4 to refuse. The requests and the r",
-  "accounted": true,
-  "reason": "development benchmark plan items"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "odule sets and session contexts: 46 to plan and ⟦4⟧ to refuse. The requests and the rule planner we",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "4.7",
-  "class": "name or identifier",
-  "context": "model given the request and the catalogue (GLM-⟦4.7⟧) ; and the language-model planner of this pape"
- },
- {
-  "token": "204,",
-  "class": "typed",
-  "context": "ession context. Planner–registry parity probes (⟦204,⟧ fixed before any routing result was inspected)",
-  "accounted": true,
-  "reason": "parity probe count (Methods)"
- },
- {
-  "token": "165",
-  "class": "typed",
-  "context": "ve term of its description; the baseline routed ⟦165⟧ and iterations 1 to 4 route 201; the three acce",
-  "accounted": true,
-  "reason": "parity probes routed by the baseline"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "ription; the baseline routed 165 and iterations ⟦1⟧ to 4 route 201; the three accepted non-routings",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "on; the baseline routed 165 and iterations 1 to ⟦4⟧ route 201; the three accepted non-routings are",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "201",
-  "class": "typed",
-  "context": "baseline routed 165 and iterations 1 to 4 route ⟦201⟧; the three accepted non-routings are declared i",
-  "accounted": true,
-  "reason": "parity probes routed by iterations 1-4"
- },
- {
-  "token": "23",
-  "class": "typed",
-  "context": "east five analysis steps in its Methods. Set A (⟦23⟧ items) was derived in the working session from",
-  "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
- },
- {
-  "token": "86",
-  "class": "typed",
-  "context": "on from six studies and a field review; sets B (⟦86⟧), C (35), D (76) and E (70) from six, four, fou",
-  "accounted": true,
-  "reason": "set B items; quote verification counts"
- },
- {
-  "token": "35",
-  "class": "typed",
-  "context": "six studies and a field review; sets B (86), C (⟦35⟧), D (76) and E (70) from six, four, four and fo",
-  "accounted": true,
-  "reason": "set C items"
- },
- {
-  "token": "76",
-  "class": "typed",
-  "context": "ies and a field review; sets B (86), C (35), D (⟦76⟧) and E (70) from six, four, four and four paper",
-  "accounted": true,
-  "reason": "set D items"
- },
- {
-  "token": "70",
-  "class": "typed",
-  "context": "ield review; sets B (86), C (35), D (76) and E (⟦70⟧) from six, four, four and four papers. Set F (",
-  "accounted": true,
-  "reason": "set E items"
- },
- {
-  "token": "86",
-  "class": "typed",
-  "context": "e text, which is distributed with the evidence (⟦86⟧ of 86, 35 of 35, 76 of 76, 70 of 70, 91 of 91,",
-  "accounted": true,
-  "reason": "set B items; quote verification counts"
- },
- {
-  "token": "86,",
-  "class": "typed",
-  "context": ", which is distributed with the evidence (86 of ⟦86,⟧ 35 of 35, 76 of 76, 70 of 70, 91 of 91, 42 of 4",
-  "accounted": true,
-  "reason": "set B quote-verification counts"
- },
- {
-  "token": "35",
-  "class": "typed",
-  "context": "ich is distributed with the evidence (86 of 86, ⟦35⟧ of 35, 76 of 76, 70 of 70, 91 of 91, 42 of 42 a",
-  "accounted": true,
-  "reason": "set C items"
- },
- {
-  "token": "35,",
-  "class": "typed",
-  "context": "distributed with the evidence (86 of 86, 35 of ⟦35,⟧ 76 of 76, 70 of 70, 91 of 91, 42 of 42 and 67 o",
-  "accounted": true,
-  "reason": "set C counts"
- },
- {
-  "token": "76",
-  "class": "typed",
-  "context": "tributed with the evidence (86 of 86, 35 of 35, ⟦76⟧ of 76, 70 of 70, 91 of 91, 42 of 42 and 67 of 6",
-  "accounted": true,
-  "reason": "set D items"
- },
- {
-  "token": "76,",
-  "class": "typed",
-  "context": "ed with the evidence (86 of 86, 35 of 35, 76 of ⟦76,⟧ 70 of 70, 91 of 91, 42 of 42 and 67 of 67); the",
-  "accounted": true,
-  "reason": "set D counts"
- },
- {
-  "token": "70",
-  "class": "typed",
-  "context": "ith the evidence (86 of 86, 35 of 35, 76 of 76, ⟦70⟧ of 70, 91 of 91, 42 of 42 and 67 of 67); the so",
-  "accounted": true,
-  "reason": "set E items"
- },
- {
-  "token": "70,",
-  "class": "typed",
-  "context": "e evidence (86 of 86, 35 of 35, 76 of 76, 70 of ⟦70,⟧ 91 of 91, 42 of 42 and 67 of 67); the source te",
-  "accounted": true,
-  "reason": "set E counts"
- },
- {
-  "token": "91",
-  "class": "typed",
-  "context": "idence (86 of 86, 35 of 35, 76 of 76, 70 of 70, ⟦91⟧ of 91, 42 of 42 and 67 of 67); the source texts",
-  "accounted": true,
-  "reason": "set F items"
- },
- {
-  "token": "91,",
-  "class": "typed",
-  "context": "(86 of 86, 35 of 35, 76 of 76, 70 of 70, 91 of ⟦91,⟧ 42 of 42 and 67 of 67); the source texts of set",
-  "accounted": true,
-  "reason": "set-F quote-verification count in the Methods list; the comma is the list separator"
- },
- {
-  "token": "42",
-  "class": "typed",
-  "context": "of 86, 35 of 35, 76 of 76, 70 of 70, 91 of 91, ⟦42⟧ of 42 and 67 of 67); the source texts of set A",
-  "accounted": true,
-  "reason": "set-G items whose verbatim Methods quote occurs in the saved source text (heldout_g_items.json, 42 of 42)"
- },
- {
-  "token": "42",
-  "class": "typed",
-  "context": ", 35 of 35, 76 of 76, 70 of 70, 91 of 91, 42 of ⟦42⟧ and 67 of 67); the source texts of set A were n",
-  "accounted": true,
-  "reason": "set-G items whose verbatim Methods quote occurs in the saved source text (heldout_g_items.json, 42 of 42)"
- },
- {
-  "token": "67",
-  "class": "typed",
-  "context": "35, 76 of 76, 70 of 70, 91 of 91, 42 of 42 and ⟦67⟧ of 67); the source texts of set A were no longe",
-  "accounted": true,
-  "reason": "set-H items whose verbatim Methods quote occurs in the saved source text (heldout_h_items.json, 67 of 67)"
- },
- {
-  "token": "67",
-  "class": "typed",
-  "context": "6 of 76, 70 of 70, 91 of 91, 42 of 42 and 67 of ⟦67⟧); the source texts of set A were no longer avai",
-  "accounted": true,
-  "reason": "set-H items whose verbatim Methods quote occurs in the saved source text (heldout_h_items.json, 67 of 67)"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "at DATE and a run on it at DATE ; iteration ⟦1⟧'s hash at DATE ; set C and iteration 2's chang",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "eration 1's hash at DATE ; set C and iteration ⟦2⟧'s change log at DATE and a run on set C at D",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "DATE and a run on set C at DATE ; iteration ⟦3⟧'s hash and set D's items at DATE , set D's pre",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "DATE and a run on set D at DATE ; iteration ⟦4⟧'s hash at DATE ; set E at DATE and a run on",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "13",
-  "class": "typed",
-  "context": "ts, fetched , give every artefact committed on ⟦13⟧–14 December a push-backed time, ; GitHub retai",
-  "accounted": true,
-  "reason": "prediabetes plan steps"
- },
- {
-  "token": "14",
-  "class": "typed",
-  "context": "fetched , give every artefact committed on 13–⟦14⟧ December a push-backed time, ; GitHub retains",
-  "accounted": true,
-  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "te branch at fetch time; the baseline's freeze (⟦4⟧ December, a commit of the software repository)",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "our topics of set E were fixed before iteration ⟦4⟧ was written, and the author knew the set would",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "very summary of set C, received while iteration ⟦2⟧ was being finished, listed item identifiers wit",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "4",
-  "class": "typed",
-  "context": "tes and referenced module names only. Iteration ⟦4⟧ was derived from set D alone. Set F's delivery",
-  "accounted": true,
-  "reason": "iteration count; four papers of the plan audits"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "and E with the baseline; D and E with iteration ⟦2⟧; E with iteration 3) had first been run in cont",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "ine; D and E with iteration 2; E with iteration ⟦3⟧) had first been run in containers built from th",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "56",
-  "class": "typed",
-  "context": "s registry predated the frozen commits and held ⟦56⟧ modules against . We wrote the correction rule",
-  "accounted": true,
-  "reason": "modules in the stale container registry (correction section)"
- },
- {
-  "token": "19",
-  "class": "typed",
-  "context": "olding its commit's whole application tree; the ⟦19⟧ unaffected cells must reproduce their frozen ro",
-  "accounted": true,
-  "reason": "unaffected cells that reproduced item for item"
- },
- {
-  "token": "25",
-  "class": "typed",
-  "context": "files whatever the direction of the change. The ⟦25⟧ cells of sets B to F, all five versions, were t",
-  "accounted": true,
-  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json)"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "d in the registry; exact planning of iterations ⟦2⟧ and 3 on set E went from 6 to 5 of 15. The firs",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "he registry; exact planning of iterations 2 and ⟦3⟧ on set E went from 6 to 5 of 15. The first file",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "6",
-  "class": "typed",
-  "context": "anning of iterations 2 and 3 on set E went from ⟦6⟧ to 5 of 15. The first files are kept with the e",
-  "accounted": true,
-  "reason": "six studies behind set A; six sets"
- },
- {
-  "token": "5",
-  "class": "typed",
-  "context": "g of iterations 2 and 3 on set E went from 6 to ⟦5⟧ of 15. The first files are kept with the eviden",
-  "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "iterations 2 and 3 on set E went from 6 to 5 of ⟦15⟧. The first files are kept with the evidence. Se",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "0",
-  "class": "typed",
-  "context": "ny reference. Two prompts are compared. Version ⟦0⟧ ( words, sha256 ) states that the session is",
-  "accounted": true,
-  "reason": "version number of the generic prompt; also zero counts in the transfer sentences"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "n otherwise, one JSON line per request. Version ⟦1⟧ ( words, sha256 ) was written by an isolated",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "reason": "unrelated-module plans of the language-model planner on set F; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
  {
   "token": "5.4",
   "class": "name or identifier",
-  "context": "model behind every run is recorded with it: GLM-⟦5.4⟧ for the sessions of DATE to DATE , GLM-5.3 f"
+  "context": "model version that wrote its first labels (GLM-⟦5.4⟧ for sets A to F, GLM-5.3 for sets G and H), so"
  },
  {
   "token": "5.3",
   "class": "name or identifier",
-  "context": "M-5.4 for the sessions of DATE to DATE , GLM-⟦5.3⟧ for the sessions of DATE on, the account's us"
+  "context": "its first labels (GLM-5.4 for sets A to F, GLM-⟦5.3⟧ for sets G and H), so that the re-labelling com"
  },
  {
   "token": "1",
-  "class": "display-item label",
-  "context": "v1 cells of sets B, D and E, marked so in Table ⟦1⟧. Plans were scored by the scoring function of t"
- },
- {
-  "token": "30",
   "class": "typed",
-  "context": "every pre-registered measurement was complete, ⟦30⟧ requests simulating user errors were built from",
+  "context": "are seeded, are given in Supplementary Methods ⟦1⟧–9 and 12–13; every record is distributed with t",
   "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
+  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)"
  },
  {
-  "token": "5.3",
-  "class": "name or identifier",
-  "context": "robe session is recorded with the evidence (GLM-⟦5.3⟧). Paraphrase, switch and typo probes are answer"
- },
- {
-  "token": "103,000",
+  "token": "9",
   "class": "typed",
-  "context": "the scored first-run set sessions used between ⟦103,000⟧ and 360,000 tokens for 23 to 91 requests, and t",
+  "context": "re seeded, are given in Supplementary Methods 1–⟦9⟧ and 12–13; every record is distributed with the",
   "accounted": true,
-  "reason": "lower bound of tokens used by a set session (session ledger)"
+  "reason": "extra modules added by the baseline on set F (recorded rows)"
  },
  {
-  "token": "360,000",
+  "token": "12",
   "class": "typed",
-  "context": "first-run set sessions used between 103,000 and ⟦360,000⟧ tokens for 23 to 91 requests, and the spread-me",
+  "context": "ded, are given in Supplementary Methods 1–9 and ⟦12⟧–13; every record is distributed with the eviden",
   "accounted": true,
-  "reason": "upper bound (session ledger)"
+  "reason": "steps in which the IBD plan's diagnosis became bleeding groups; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
  {
-  "token": "23",
+  "token": "13",
   "class": "typed",
-  "context": "ons used between 103,000 and 360,000 tokens for ⟦23⟧ to 91 requests, and the spread-measuring repeat",
+  "context": ", are given in Supplementary Methods 1–9 and 12–⟦13⟧; every record is distributed with the evidence.",
   "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
- },
- {
-  "token": "91",
-  "class": "typed",
-  "context": "ed between 103,000 and 360,000 tokens for 23 to ⟦91⟧ requests, and the spread-measuring repeats and",
-  "accounted": true,
-  "reason": "set F items"
- },
- {
-  "token": "602,000",
-  "class": "typed",
-  "context": "(the prompt-v1 cells of sets B, D and E) up to ⟦602,000⟧. ## Production-like configuration, simulated",
-  "accounted": true,
-  "reason": "rounded maximum tokens of the repeat and model-change regression sessions (paper_numbers sessions.repeat_and_regression_tokens_max = 602,133)"
- },
- {
-  "token": "2",
-  "class": "name or identifier",
-  "context": "le flag and a note. A request keeps the version-⟦2⟧ label when the two sessions agree on decision a"
- },
- {
-  "token": "4,000",
-  "class": "typed",
-  "context": ", pooled rates carry a percentile interval from ⟦4,000⟧ bootstrap resamples of papers, and the pre-spec",
-  "accounted": true,
-  "reason": "bootstrap resamples of the paper-level cluster bootstrap (Methods, Analysis)"
+  "reason": "prediabetes plan steps"
  },
  {
   "token": "11,",
   "class": "typed",
-  "context": "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps; captured DATE , with the",
+  "context": "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps) were generated on DATE b",
   "accounted": true,
   "reason": "same"
  },
  {
   "token": "19,",
   "class": "typed",
-  "context": "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps; captured DATE , with the gene",
+  "context": "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps) were generated on DATE by Mo",
   "accounted": true,
   "reason": "step counts of the four frozen plans (Methods, plan fixtures)"
  },
  {
   "token": "13",
   "class": "typed",
-  "context": "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps; captured DATE , with the generat",
+  "context": "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps) were generated on DATE by Moons",
   "accounted": true,
   "reason": "prediabetes plan steps"
  },
  {
   "token": "17",
   "class": "typed",
-  "context": "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps; captured DATE , with the generating mod",
+  "context": "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps) were generated on DATE by Moonshot's",
   "accounted": true,
   "reason": "11+6: IBD plan steps; also 17 steps of the IBD plan"
  },
  {
+  "token": "66",
+  "class": "typed",
+  "context": "latform no longer uses, with the catalogue of a ⟦66⟧-module registry; the shipped registry has , an",
+  "accounted": true,
+  "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
+ },
+ {
   "token": "932",
   "class": "typed",
-  "context": "the IBD plan on the bundled HMP2/IBDMDB tables (⟦932⟧ taxa × 1,638 metagenomic samples; the 2,000 mos",
+  "context": "es that the image bundles under CODE : CODE (⟦932⟧ taxa × 1,638 metagenomic samples) with CODE (",
   "accounted": true,
-  "reason": "taxa (own_data_comparison.json)"
+  "reason": "taxa (own_data_comparison.json); row count of the full HMP2/IBDMDB upload table sample_data/collections/hmp2_ibdmdb_2019/hmp2_mgx_upload.tsv (933 lines with header), the own-data comparison's input; distinct from the demo cut"
  },
  {
   "token": "1,638",
   "class": "typed",
-  "context": "n on the bundled HMP2/IBDMDB tables (932 taxa × ⟦1,638⟧ metagenomic samples; the 2,000 most abundant me",
+  "context": "image bundles under CODE : CODE (932 taxa × ⟦1,638⟧ metagenomic samples) with CODE (the 2,000 mos",
   "accounted": true,
-  "reason": "metagenomic samples (own_data_comparison.json)"
+  "reason": "metagenomic samples (own_data_comparison.json); column count less the index of hmp2_mgx_upload.tsv (1,639 columns with the index), the own-data comparison's input"
  },
  {
   "token": "2,000",
   "class": "typed",
-  "context": "bles (932 taxa × 1,638 metagenomic samples; the ⟦2,000⟧ most abundant metabolites × 546 samples; metada",
+  "context": "a × 1,638 metagenomic samples) with CODE (the ⟦2,000⟧ most abundant metabolites × 546 samples) and C",
   "accounted": true,
-  "reason": "most abundant metabolites of the bundled IBD tables (own_data_comparison.json)"
+  "reason": "most abundant metabolites of the bundled IBD tables (own_data_comparison.json); row count of hmp2_mbx_upload.tsv (2,001 lines with header), the own-data comparison's input"
  },
  {
   "token": "546",
   "class": "typed",
-  "context": "samples; the 2,000 most abundant metabolites × ⟦546⟧ samples; metadata with diagnosis, week and part",
+  "context": "h CODE (the 2,000 most abundant metabolites × ⟦546⟧ samples) and CODE (diagnosis, week and partic",
   "accounted": true,
-  "reason": "metabolomic samples of the bundled IBD tables (own_data_comparison.json)"
+  "reason": "metabolomic samples of the bundled IBD tables (own_data_comparison.json); column count less the index of hmp2_mbx_upload.tsv (547 columns with the index), the own-data comparison's input"
+ },
+ {
+  "token": "0.6",
+  "class": "typed",
+  "context": "Methods quotes (a quote similarity of at least ⟦0.6⟧, or a weaker one that the analysis names suppor",
+  "accounted": true,
+  "reason": "matching threshold of the second coverage audit, THRESHOLD in scripts/coverage_second_audit.py (stated in the record's _meta.matching)"
  },
  {
   "token": "261",
@@ -1669,104 +399,72 @@
   "class": "typed",
   "context": "urce schema (a text column, or one with at most ⟦12⟧ distinct values; identifier columns excluded) t",
   "accounted": true,
-  "reason": "steps in which the IBD plan's diagnosis became bleeding groups"
+  "reason": "steps in which the IBD plan's diagnosis became bleeding groups; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
  {
-  "token": "23",
+  "token": "14",
   "class": "typed",
-  "context": "ixtures and replayed through the real executor (⟦23⟧ tests), the five playbooks likewise (16 tests);",
+  "context": "near-duplicate decoys, is Supplementary Methods ⟦14⟧. ## Tests, regression and acceptance The back",
   "accounted": true,
-  "reason": "paper-plan fixture replay tests (results/test_suites.json)"
+  "reason": "language-model exact plans on set E and per-set counts (recorded rows); Supplementary Methods section number (a cross-reference, not a measurement)"
  },
  {
-  "token": "16",
+  "token": "4.4",
   "class": "typed",
-  "context": "ecutor (23 tests), the five playbooks likewise (⟦16⟧ tests); tests pin that dependent steps are skip",
+  "context": "cs engines and of the verification fixes, and R ⟦4.4⟧.2 with vegan 2.7-8 is installed in that image,",
   "accounted": true,
-  "reason": "playbook replay tests (results/test_suites.json)"
+  "reason": "R version in the backend image, read with Rscript R.version.string on 2026-12-28 (4.4.2)"
  },
  {
-  "token": "200",
+  "token": "2.7",
   "class": "typed",
-  "context": "eal service functions: differential prevalence (⟦200⟧ replicates of 30 features); metabolite class en",
+  "context": "the verification fixes, and R 4.4.2 with vegan ⟦2.7⟧-8 is installed in that image, so the adonis2 eq",
   "accounted": true,
-  "reason": "differential prevalence null replicates"
+  "reason": "vegan version in the backend image, read with Rscript packageVersion('vegan') on 2026-12-28 (2.7.8)"
  },
  {
-  "token": "30",
+  "token": "8",
   "class": "typed",
-  "context": "ons: differential prevalence (200 replicates of ⟦30⟧ features); metabolite class enrichment (1,000 d",
+  "context": "verification fixes, and R 4.4.2 with vegan 2.7-⟦8⟧ is installed in that image, so the adonis2 equi",
   "accounted": true,
-  "reason": "rule-planner cells first run in the stale container; also 30 feature null design"
- },
- {
-  "token": "1,000",
-  "class": "typed",
-  "context": "s of 30 features); metabolite class enrichment (⟦1,000⟧ draws, 895 after conditioning); environmental-v",
-  "accounted": true,
-  "reason": "metabolite class enrichment null draws"
- },
- {
-  "token": "895",
-  "class": "typed",
-  "context": "res); metabolite class enrichment (1,000 draws, ⟦895⟧ after conditioning); environmental-vector fitti",
-  "accounted": true,
-  "reason": "draws after conditioning"
- },
- {
-  "token": "300",
-  "class": "typed",
-  "context": "er conditioning); environmental-vector fitting (⟦300⟧ tables, 199 permutations); causal-effect estima",
-  "accounted": true,
-  "reason": "envfit null tables"
- },
- {
-  "token": "199",
-  "class": "typed",
-  "context": "ing); environmental-vector fitting (300 tables, ⟦199⟧ permutations); causal-effect estimation (400 cr",
-  "accounted": true,
-  "reason": "envfit permutations"
- },
- {
-  "token": "400",
-  "class": "typed",
-  "context": "s, 199 permutations); causal-effect estimation (⟦400⟧ cross-sectional and 400 longitudinal replicates",
-  "accounted": true,
-  "reason": "causal-effect null replicates per arm"
- },
- {
-  "token": "400",
-  "class": "typed",
-  "context": "usal-effect estimation (400 cross-sectional and ⟦400⟧ longitudinal replicates, a coverage study). Res",
-  "accounted": true,
-  "reason": "causal-effect null replicates per arm"
+  "reason": "R-bridge modules; vegan version in the backend image, read with Rscript packageVersion('vegan') on 2026-12-28 (2.7-8)"
  },
  {
   "token": "4.7",
   "class": "name or identifier",
-  "context": "el, scenario, tokens, latency). In that log GLM-⟦4.7⟧ (Zhipu AI) made plan-from-paper calls, 57 fal"
+  "context": "el, scenario, tokens, latency). In that log GLM-⟦4.7⟧ (Zhipu AI) made plan-from-paper calls, 57 f"
  },
  {
   "token": "57",
   "class": "typed",
-  "context": "LM-4.7 (Zhipu AI) made plan-from-paper calls, ⟦57⟧ fallback calls on DATE during development run",
+  "context": "-4.7 (Zhipu AI) made plan-from-paper calls, ⟦57⟧ fallback calls on DATE during development run",
   "accounted": true,
   "reason": "fallback calls on 2026-12-03 (usage log)"
  },
  {
   "token": "5.4",
   "class": "name or identifier",
-  "context": "nt sessions of the platform's model family (GLM-⟦5.4⟧ until DATE , GLM-5.3 from DATE ; Methods, Lan"
+  "context": "ssions of one model family (Zhipu AI's GLM: GLM-⟦5.4⟧ until DATE , GLM-5.3 from DATE to DATE , an"
  },
  {
   "token": "5.3",
   "class": "name or identifier",
-  "context": "tform's model family (GLM-5.4 until DATE , GLM-⟦5.3⟧ from DATE ; Methods, Language-model planner)."
+  "context": "mily (Zhipu AI's GLM: GLM-5.4 until DATE , GLM-⟦5.3⟧ from DATE to DATE , and GLM-5.4 again from"
+ },
+ {
+  "token": "5.4",
+  "class": "name or identifier",
+  "context": "DATE , GLM-5.3 from DATE to DATE , and GLM-⟦5.4⟧ again from DATE , the model the runtime named"
  },
  {
   "token": "2019",
   "class": "year",
-  "context": "t, Moving Pictures, HMP1, HMP2/IBDMDB , Thomas ⟦2019⟧ and the authors' cohort ). The four source p"
+  "context": "ures, HMP1, HMP2/IBDMDB , MetaCardis , Thomas ⟦2019⟧ and the authors' cohort ). The own-data comp"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "ors' cohort ). The own-data comparison of Fig. ⟦4⟧c ran on the full HMP2/IBDMDB tables that the im"
  },
  {
   "token": "2",
@@ -1781,105 +479,84 @@
  {
   "token": "1",
   "class": "display-item label",
-  "context": ".] # References # Figure legends **Figure ⟦1⟧. The protocol, its record and the instrument.**"
- },
- {
-  "token": "13",
-  "class": "typed",
-  "context": "and the instrument.** a, Timeline (local time, ⟦13⟧– DATE ; earlier events pinned at the left edge",
-  "accounted": true,
-  "reason": "prediabetes plan steps"
- },
- {
-  "token": "13",
-  "class": "typed",
-  "context": "ic remotes corroborate every artefact committed ⟦13⟧–14 December before DATE local time; the four",
-  "accounted": true,
-  "reason": "prediabetes plan steps"
- },
- {
-  "token": "14",
-  "class": "typed",
-  "context": "remotes corroborate every artefact committed 13–⟦14⟧ December before DATE local time; the four G/H",
-  "accounted": true,
-  "reason": "language-model exact plans on set E and per-set counts (recorded rows)"
- },
- {
-  "token": "2",
-  "class": "typed",
-  "context": "test it; the two qualified cells are iteration ⟦2⟧ on set C and iteration 3 on set D, whose freeze",
-  "accounted": true,
-  "reason": "disclosed approximations"
- },
- {
-  "token": "3",
-  "class": "typed",
-  "context": "ed cells are iteration 2 on set C and iteration ⟦3⟧ on set D, whose freezes are recorded in the sam",
-  "accounted": true,
-  "reason": "English development requests"
- },
- {
-  "token": "1",
-  "class": "typed",
-  "context": "he same commits as those sets' items; iteration ⟦1⟧'s hash is first recorded with its run on set B,",
-  "accounted": true,
-  "reason": "prompt version number and iteration indices"
+  "context": ".] # References # Figure legends **Figure ⟦1⟧. The platform: four plan sources, one reliabili"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "execution on the user's confirmation. {width=⟦6.5⟧in} **Figure 2. Repair on a held-out set and tr"
+  "context": "e while independent branches continue. {width=⟦6.5⟧in} **Figure 2. The module library and the acce"
  },
  {
   "token": "2",
   "class": "display-item label",
-  "context": "user's confirmation. {width=6.5in} **Figure ⟦2⟧. Repair on a held-out set and transfer to unsee"
+  "context": "nt branches continue. {width=6.5in} **Figure ⟦2⟧. The module library and the acceptance matrix.*"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "r the baseline and the last iteration. {width=⟦6.5⟧in} **Figure 3. A language-model prompt repaire"
+  "context": "ence table for functional prediction). {width=⟦6.5⟧in} **Figure 3. The Workflow Builder round trip"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "d the last iteration. {width=6.5in} **Figure ⟦3⟧. A language-model prompt repaired under the sam"
+  "context": "nctional prediction). {width=6.5in} **Figure ⟦3⟧. The Workflow Builder round trip and determinis"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "rompt on F, G and H, first run marked. {width=⟦6.5⟧in} **Figure 4. Reference answers labelled agai"
+  "context": "cells that a browser's parser rejects. {width=⟦6.5⟧in} **Figure 4. Executed is not reconstructed.*"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "H, first run marked. {width=6.5in} **Figure ⟦4⟧. Reference answers labelled again under one wri"
+  "context": "ser's parser rejects. {width=6.5in} **Figure ⟦4⟧. Executed is not reconstructed.** a, Coverage o"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "ts and without the debatable requests. {width=⟦6.5⟧in} **Figure 5. Executed is not reconstructed.*"
+  "context": "target schema: right hits and misses. {width=⟦6.5⟧in} **Figure 5. The natural-language planner un"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "e debatable requests. {width=6.5in} **Figure ⟦5⟧. Executed is not reconstructed.** a, Coverage o"
- },
- {
-  "token": "168",
-  "class": "typed",
-  "context": "uced the hit; the Earth Microbiome Project row (⟦168⟧ probes) has none. e, Probes whose column has a",
-  "accounted": true,
-  "reason": "no-counterpart probes whose source schema is the Earth Microbiome Project release (paper_numbers probes.emp_n); the row has no false hit"
+  "context": "ight hits and misses. {width=6.5in} **Figure ⟦5⟧. The natural-language planner under blind, run-"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "target schema: right hits and misses. {width=⟦6.5⟧in} **Table 1. Planner versions against request"
+  "context": "r the baseline and the last iteration. {width=⟦6.5⟧in} **Table 1. The four plan sources.** # S"
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "right hits and misses. {width=6.5in} **Table ⟦1⟧. Planner versions against request sets.** #"
+  "context": "nd the last iteration. {width=6.5in} **Table ⟦1⟧. The four plan sources.** # Supplementary i"
+ },
+ {
+  "token": "1",
+  "class": "typed",
+  "context": "Information file contains Supplementary Methods ⟦1⟧–17, Supplementary Tables S1–S and Supplementar",
+  "accounted": true,
+  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)"
+ },
+ {
+  "token": "17,",
+  "class": "typed",
+  "context": "formation file contains Supplementary Methods 1–⟦17,⟧ Supplementary Tables S1–S and Supplementary Fi",
+  "accounted": true,
+  "reason": "Supplementary Methods range in the end note"
+ },
+ {
+  "token": "1",
+  "class": "typed",
+  "context": "ementary Tables S1–S and Supplementary Figures ⟦1⟧–5.",
+  "accounted": true,
+  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)"
+ },
+ {
+  "token": "5",
+  "class": "typed",
+  "context": "entary Tables S1–S and Supplementary Figures 1–⟦5⟧.",
+  "accounted": true,
+  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
  }
 ]

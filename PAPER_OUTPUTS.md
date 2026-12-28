@@ -5,30 +5,43 @@
 > `results/`; nothing in the manuscript packet is typed by hand except the
 > text itself, and `scripts/check_claims.py` verifies the text's numbers.
 
-## Active manuscript — v8 (2026-12-17)
+## Active manuscript — v9 (2026-12-28)
 
-Title: *Benchmark repair of an analysis planner transfers unevenly to unseen
-studies: blind, run-once tests in a microbiome–metabolome platform.*
+Title: *Meta2bAnalyst: executable microbiome–metabolome workflows from
+sentences, papers, protocols and a visual builder, through one reliability
+layer.* Format: Nature Methods Article (abstract ≤150 words unreferenced;
+main text 3,000 words as a guideline, 5,000 with editorial discretion; up to
+six display items; Introduction without a heading; detailed protocols of the
+planner evaluation in Supplementary Methods 1–9 and 12–13, and of the platform's tests in Supplementary Method 17). Software commit
+the evidence was taken from: `2c27487` (every file under `results/v9/`
+records it in `_meta.software_commit`).
 
 | Step | Script | Output |
 |---|---|---|
+| 0 registry at the commit | `scripts/dump_registry_v9.py` (in the backend image, tree of the commit mounted read-only) | `results/v9/module_registry_dump.json` |
+| 0 software facts | `scripts/v9_software_facts.py --software <tree of the commit> --commit <sha>` | `results/v9/demos.json`, `playbooks.json`, `access_control.json`, `planted_tests.json`, `fixture_tests.json` |
+| 0 round trip | `scripts/workflow_builder_equivalence.py` (software repository) against a stack built from the commit, no model key | `results/v9/workflow_builder_equivalence.json` (copied with `_meta`) |
+| 0 determinism, before and after | `scripts/v9_determinism_before_after.py --software <software repo> --before 37bf4ad --after <sha>` | `results/v9/determinism_before_after.json` |
+| 0 acceptance matrix | `scripts/sample_data_module_matrix.py report` (software repo) → `docs/validation/sample_data_modules/matrix.json`; then `scripts/v9_matrix_record.py --software <software repo> --commit <sha>` | `results/v9/sample_data_matrix.json` |
 | 1 cells, transfer matrix, pools | `scripts/heldout_transfer_analysis.py` | `results/planner_benchmark/transfer_analysis.json`, `results/heldout_transfer_tables.md` |
 | 2 blinding timeline | `scripts/heldout_timeline.py` | `results/planner_benchmark/blinding_timeline.json`, `BLINDING_TIMELINE.md` (exit 1 if a cell's status fails its check) |
-| 3 Table 1 | `scripts/make_table_heldout.py` | `results/table1_heldout.md` |
-| 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` |
-| 5 manuscript | `scripts/build_manuscript.py` | `manuscript/meta2banalyst_manuscript_numbered.md` (numbered references, Table 1, end-to-end sentence, word limits) |
-
-| 6 claims | `scripts/check_claims.py` | `results/claim_checks.json` (19 checks; exit 1 on a mismatch) |
-| 7 figures | `figures/src/make_fig{1_protocol,2_transfer,3_lm_prompt,4_relabel,5_plans_entities}_v5.py` and `make_suppfig2_development_v1.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset) | `figures/submission/Fig{1..5}_*.{pdf,svg,png,tiff}`, `SupplementaryFig{1,2}_*` |
-| 8 Supplementary Information | `scripts/build_supplementary.py` (calls `scripts/export_supplementary.py` for the development-benchmark and legacy tables) | `results/supplementary_tables.md`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
+| 3 Table 1 | `scripts/make_table_plan_sources.py` (the planner-versions table of the previous version is Supplementary Table `versions_x_sets`) | `results/table1_plan_sources.md` |
+| 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` (the `v9` block reads the files under `results/v9/`; `planner_drift` is `git diff --numstat` of the planner file between the last evaluated iteration's commit and the shipped commit) |
+| 5 Supplementary Information | `scripts/build_supplementary.py` (Supplementary Methods 2–9, 12 and 13 take their text from `manuscript/planner_evaluation_methods.md`) | `results/supplementary_tables.md`, `results/si_table_numbers.json`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
+| 6 manuscript | `scripts/build_manuscript.py` (fills the number placeholders of the manuscript and then those of the Supplementary Information; drops the Introduction heading) | `manuscript/meta2banalyst_manuscript_numbered.md`, `results/number_placeholders.json`, `results/si_number_placeholders.json` |
+| 7 claims | `scripts/check_claims.py` | `results/claim_checks.json` (33 checks: placeholders and their freshness, the journal limits with the abstract counted two ways, every figure, table and panel cited, the planner's iterations named revisions in the Results and Table 1, the cover letter's numbers and scopes C1–C3, typed numerals against an allow-list with reasons; exit 1 on a mismatch) |
+| 8 figures | `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py`, `make_fig5_blind_evaluation_v9.py`, `make_suppfig2_development_v1.py`, `make_suppfig3_timeline_v9.py`, `make_suppfig4_language_model_v9.py`, `make_suppfig5_relabel_v9.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset) | `figures/submission/` (pdf, svg, png, tiff) |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
-| 10 package | `scripts/build_submission_package.py` (runs steps 1, 2, 3, 4, 5, 6, 7, 8, 9 first) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
+| 10 package | `scripts/build_submission_package.py` (runs steps 1–9 first) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
 
 One command rebuilds and re-checks everything: `python3 scripts/build_submission_package.py`.
+Steps 0 are run by hand when the software changes; their outputs are committed
+with the `_meta.software_commit` they were taken from.
 
 Previous versions of the manuscript are kept under `archive/`
-(`meta2banalyst_manuscript_v3.3.md`, `_v4.md`, `_v5_setsA-E.md`) with the
-review rounds that led to each (`archive/review_*.md`).
+(`meta2banalyst_manuscript_v8.md` is the version before this one; earlier ones
+and the review rounds that led to each are `archive/review_*.md` and
+`archive/storyline_decision_r17.md` for the decision behind v9).
 
 ## Held-out planner evaluation (`results/planner_benchmark/`)
 
@@ -62,26 +75,28 @@ identical in all five.
 | `{plan}@{dataset}.json`, `ibd_own_data_independent.json` | `scripts/paper_plan_provenance.py` (also in the software repo), `scripts/ibd_own_data_comparison.py`, `scripts/ibd_corrected_permanova.py` |
 | `entities_table.{json,md}` | `scripts/paper_plan_entities.py` |
 | `coverage/{paper}.jsonl`, `coverage_summary.json`, `COVERAGE_TABLE.md` | four isolated audits under `COVERAGE_AUDIT_RULE.md`; `scripts/paper_plan_coverage_summary.py` |
+| `coverage_second/{paper}.jsonl`, `BRIEF_*.md`, `agreement.json` | two isolated sessions on 2026-12-28, blind to the first audit, under the same rule and inputs; `scripts/coverage_second_audit.py` matches the lists by quote and compares verdicts |
 | `own_data_comparison.json`, `OWN_DATA_COMPARISON.md`, `PRESPECIFIED_COMPARISON.md` | as above |
 | `../entity_cross_study_probes.json` | `scripts/entity_cross_study_probes.py` (software repo) under `ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md` |
 
 ## Other frozen evidence (`results/`)
 
-- `module_registry_dump.json` — the 66-module registry (categories 6/23/10/20/7).
+- `module_registry_dump.json` — the 66-module registry of the planner-evaluation commits (categories 6/23/10/20/7); the v9 text reads the registry of the shipped commit from `v9/module_registry_dump.json` (80 modules).
+- `v9/` — the platform as shipped: `module_registry_dump.json`, `demos.json`, `playbooks.json`, `access_control.json`, `workflow_builder_equivalence.json`, `determinism_before_after.json`, `sample_data_matrix.json` (each with `_meta.software_commit`).
 - `table1_modules.md` — Supplementary Table S1 (`scripts/export_table1.py`).
 - `planner_benchmark/items.json`, `rule_final.json`, `production_final.json`, `llm_only_glm47.json`, `heldout_DEV_llmv0_rule.json`, `aggregate.json`, `cost.json` — the 50-request development benchmark in four configurations.
 - `null_calibration.json` — null simulations against the real service functions (`scripts/null_calibration.py`, in the backend container).
 - `entity_resolution_eval.json` — perturbation probes within a study (`scripts/entity_resolution_eval.py`).
 - `llm_usage_summary.json`, `llm_usage_plan_from_paper_records.json` — the platform's metering log.
-- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit (2026-12-14).
+- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit `2c27487` (2026-12-28).
 - `zhang2026_mediation/` — Supplementary Figure 1; `fig3_validation_data.json` — earlier playbook and four-paper outcomes (Table S44).
 - `items_for_authors.json` — what still needs the authors (`submission_package/ITEMS_FOR_AUTHORS.md`).
 
 ## Figures
 
-- Figures 1 to 5: `figures/submission/Fig1_protocol`, `Fig2_transfer`, `Fig3_lm_prompt`, `Fig4_relabel`, `Fig5_plans_entities` (pdf, svg, png and tiff at 600 dpi), each with a source-data CSV per panel under `results/source_data/`.
-- Supplementary Figures 1 and 2: `figures/submission/SupplementaryFig1_mediation`, `SupplementaryFig2_development_benchmark`. Supplementary Figure 2 comes from `figures/src/make_suppfig2_development_v1.py` (written in round 11 from the frozen development-benchmark evidence, through the same `v5_common.py` save path and collision guard); Supplementary Figure 1 is a static asset with no generator in the repository (written 2026-12-14; `git log -S` finds no script that ever wrote it).
-- `figures/numbered/` holds the figures of the earlier manuscript versions and their manifest.
+- Figures 1 to 5: `figures/submission/Fig1_architecture`, `Fig2_library_matrix`, `Fig3_builder`, `Fig4_plans_entities`, `Fig5_blind_evaluation` (pdf, svg, png and tiff at 600 dpi), each with source-data CSVs per panel under `results/source_data/` (`Fig1b_Fig2a_*`, `Fig2b_*`, `Fig2c_*`, `Fig3b_*`, `Fig3c_*`, `Fig4*`, `Fig5*`).
+- Supplementary Figures 1 to 5: `figures/submission/SupplementaryFig1_mediation` (static asset), `SupplementaryFig2_development_benchmark` (`make_suppfig2_development_v1.py`), `SupplementaryFig3_timeline`, `SupplementaryFig4_language_model`, `SupplementaryFig5_relabel` (the timeline, language-model and re-labelling panels of the previous version's Figures 1a, 3 and 4, drawn by the same generators under new names). Source data: `SuppFig3_*`, `SuppFig4*`, `SuppFig5*`.
+- `figures/numbered/` holds the figures of the earlier manuscript versions and their manifest; the v8 main figures (`Fig1_protocol`, `Fig2_transfer`, `Fig3_lm_prompt`, `Fig4_relabel`, `Fig5_plans_entities`) are regenerated by their `_v5.py` generators when needed.
 
 ## Related sources of truth (software repository)
 

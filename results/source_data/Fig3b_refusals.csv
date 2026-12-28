@@ -1,0 +1,4 @@
+case,status,expected,detail
+unknown module,422,422,unknown modules not in registry: ['no_such_module_xyz']
+dangling dependency,422,422,"dangling depends_on references: [('s1', 'ghost')]"
+empty workflow,422,422,plan.steps must be a non-empty list

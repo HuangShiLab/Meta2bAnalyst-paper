@@ -1,0 +1,27 @@
+{
+ "_meta": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "how": "test functions counted per file (def test_)"
+ },
+ "tests": {
+  "test_mcp_server_auth.py": 11,
+  "test_session_access_guard.py": 5,
+  "test_sse_json.py": 5,
+  "test_deterministic.py": 14,
+  "test_api_workflows.py::TestWorkflowOwnership": 6,
+  "test_api_workflows.py::TestOwnershipMigration": 1
+ },
+ "total": 42,
+ "e2e_specs": [
+  "analysis.spec.ts",
+  "footer.spec.ts",
+  "home.spec.ts",
+  "mcp_access.spec.ts",
+  "modules.spec.ts",
+  "paper2agent.spec.ts",
+  "paper_saved_plan.spec.ts",
+  "playbooks.spec.ts",
+  "upload.spec.ts",
+  "workflow_builder.spec.ts"
+ ]
+}

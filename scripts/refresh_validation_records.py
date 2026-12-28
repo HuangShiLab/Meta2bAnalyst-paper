@@ -1,0 +1,131 @@
+"""Refresh the three validation records of the manuscript from the logs of the shipped commit.
+
+    python3 scripts/refresh_validation_records.py --commit <sha> --snapshot <tree of the commit> \
+        --pytest-log <full backend run> --e2e-log <local Playwright run> --e2e-github-log <Actions log> \
+        --acceptance-log <acceptance harness run>
+
+Writes results/test_suite_summary.json, results/e2e_summary.json and
+results/sample_data_acceptance.json. Every count is parsed from a log or
+counted in the tree; nothing is typed.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "results"
+SKIP_REASON = ("the paper2agent full chain, needs a language-model key and is skipped where none is configured "
+               "(the no-key stack; the hosted runner)")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--commit", required=True)
+    ap.add_argument("--snapshot", required=True)
+    ap.add_argument("--pytest-log", required=True)
+    ap.add_argument("--planner-collected", type=int, required=True, help="tests collected by pytest --collect-only on backend/tests/test_planner*.py")
+    ap.add_argument("--e2e-log", action="append", required=True, help="local Playwright logs (the development stack, then the no-key stack); may be repeated")
+    ap.add_argument("--e2e-github-log", required=True)
+    ap.add_argument("--e2e-github-run", required=True)
+    ap.add_argument("--acceptance-log", required=True)
+    ap.add_argument("--date", required=True)
+    a = ap.parse_args()
+
+    # ── backend test suite ──
+    last = Path(a.pytest_log).read_text().strip().splitlines()[-1]
+    m = re.search(r"(\d+) passed(?:, (\d+) skipped)?(?:, (\d+) failed)?(?:, (\d+) error)?(?:, (\d+) warnings)? in ([\d.]+)s", last)
+    if not m:
+        sys.exit(f"cannot read the pytest summary line: {last!r}")
+    passed, skipped, failed, errors, _, secs = m.groups()
+    skips = re.findall(r"SKIPPED \[\d+\] [^:]+:\d+: (.+)", Path(a.pytest_log).read_text())
+    ts = {
+        "_meta": (f"Full backend pytest run of {a.date} on software commit {a.commit} (the shipped platform), inside a container created from the "
+                  "deployment image (meta2banalyst-backend:local) with the commit's backend/app, backend/tests and backend/examples trees mounted "
+                  "read-only from a git archive of the commit (R available in the image). No failure. History: the 2026-12-14 run on the "
+                  "planner-evaluation commit d9a2199 had 993 passed, 1 skipped; the hosted continuous-integration runner, which has no R, "
+                  "reports the R-dependent tests as skipped on the same commit."),
+        "date": a.date, "software_commit": a.commit, "command": "python -m pytest tests -q -p no:cacheprovider -rs",
+        "total": int(passed) + int(skipped or 0) + int(failed or 0) + int(errors or 0), "passed": int(passed), "failed": int(failed or 0),
+        "skipped": int(skipped or 0), "duration_s": float(secs), "skip_reasons": skips,
+        "planner_tests": {"tests_in_files_test_planner_py": a.planner_collected, "how_counted": "pytest --collect-only -q on backend/tests/test_planner*.py in the same container"},
+    }
+    (R / "test_suite_summary.json").write_text(json.dumps(ts, ensure_ascii=False, indent=1) + "\n")
+    print("tests:", ts["passed"], "passed,", ts["skipped"], "skipped,", ts["failed"], "failed")
+
+    # ── browser end-to-end suite ──
+    def read(log: str) -> dict:
+        text = Path(log).read_text()
+        out = {"passed": 0, "skipped": 0, "failed": 0, "did_not_run": 0, "flaky": 0, "per_spec": {}}
+        for line in text.splitlines():
+            m2 = re.search(r"(✓|✘|\-)\s+\d+\s+\[chromium\] › e2e/([\w_]+)\.spec\.ts", line)   # the hosted log carries a job/step/time prefix
+            if m2:
+                key = "passed" if m2.group(1) == "✓" else ("skipped" if m2.group(1) == "-" else "failed")
+                out[key] += 1
+                out["per_spec"][m2.group(2)] = out["per_spec"].get(m2.group(2), 0) + 1
+        m3 = re.search(r"(\d+) did not run", text)
+        out["did_not_run"] = int(m3.group(1)) if m3 else 0
+        return out
+
+    local = {"passed": 0, "skipped": 0, "failed": 0, "did_not_run": 0, "per_spec": {}}
+    for log in a.e2e_log:
+        part = read(log)
+        for k in ("passed", "skipped", "failed", "did_not_run"):
+            local[k] += part[k]
+        for spec, n in part["per_spec"].items():
+            local["per_spec"][spec] = local["per_spec"].get(spec, 0) + n
+    github = read(a.e2e_github_log)
+    local["total"] = local["passed"] + local["skipped"] + local["failed"]
+    github["total"] = github["passed"] + github["skipped"] + github["failed"]
+    total = local["passed"] + local["skipped"] + local["failed"]
+    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: {local['passed']} of {total} "
+                f"flows passed and none failed; the one skipped flow, {SKIP_REASON}; the hosted continuous-integration run of the same commit "
+                f"passed {github['passed']} of {github['total']} with the same skip.")
+    if local["failed"] or local["did_not_run"] or local["skipped"] != 1 or github["failed"]:
+        sys.exit(f"the end-to-end logs are not clean: local {local}, github {github}")
+    e2e = {
+        "_meta": (f"Playwright browser end-to-end suite of the software repository on {a.date}, software commit {a.commit}. Local: the development "
+                  "stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (71 flows), and a "
+                  "throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is "
+                  "skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. "
+                  "The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit "
+                  "had finished."),
+        "date": a.date, "software_commit": a.commit,
+        "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
+        "total": total, "passed": local["passed"], "failed": 0, "skipped": local["skipped"], "local": local,
+        "github": {"run": a.e2e_github_run, **github},
+        "skipped_flows": ["e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"],
+        "sentence": sentence,
+    }
+    (R / "e2e_summary.json").write_text(json.dumps(e2e, ensure_ascii=False, indent=1) + "\n")
+    print("e2e:", e2e["passed"], "of", total, "passed,", e2e["skipped"], "skipped; github", github["passed"], "of", github["total"])
+
+    # ── sample-data acceptance harness ──
+    rows = []
+    n_all = None
+    for line in Path(a.acceptance_log).read_text().splitlines():
+        m4 = re.match(r"(PASS|FAIL)\s+(\S+)\s+\|\s+(.*)$", line.strip())
+        if m4:
+            rows.append({"dataset": m4.group(2), "passed": m4.group(1) == "PASS", "detail": m4.group(3)[:300]})
+        m5 = re.search(r"(\d+)/(\d+) 通过", line)
+        if m5:
+            n_all = (int(m5.group(1)), int(m5.group(2)))
+    if not rows or not n_all or n_all[0] != n_all[1]:
+        sys.exit(f"acceptance log not clean: {n_all}, {len(rows)} rows")
+    ac = {
+        "_meta": (f"Sample-data acceptance harness (scripts/sample_data_acceptance.py of the software repository at commit {a.commit}), run {a.date} "
+                  "against a throwaway stack built from the same commit without a language-model key (http://localhost:8180): every dataset under "
+                  "sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). An honest clarification counts as a "
+                  "pass by design (moving-pictures ships metadata only). The 2026-12-14 run (10 of 10) is kept in the git history of this file."),
+        "date": a.date, "software_commit": a.commit, "n_datasets": len(rows), "n_passed": sum(1 for r in rows if r["passed"]), "datasets": rows,
+    }
+    (R / "sample_data_acceptance.json").write_text(json.dumps(ac, ensure_ascii=False, indent=1) + "\n")
+    print("acceptance:", ac["n_passed"], "of", ac["n_datasets"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

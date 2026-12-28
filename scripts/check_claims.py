@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
 SRC = ROOT / "manuscript" / "meta2banalyst_manuscript.md"
 BUILT = ROOT / "manuscript" / "meta2banalyst_manuscript_numbered.md"
+M = ROOT / "manuscript"
 
 failures: list = []
 checks: list = []
@@ -99,13 +100,19 @@ def main() -> int:
     plain = re.sub(r"\s+", " ", built)
     abst = re.split(r"#\s*Abstract", built, maxsplit=1)
     if len(abst) == 2:
-        body = re.split(r"\n#\s*", abst[1], maxsplit=1)[0]
+        body = re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0]
         n_words = bm.words(body)
         ok("L1 abstract within 150 words", n_words <= 150, f"{n_words} words")
-    main = re.search(r"#\s*Introduction(.*?)#\s*Methods", built, re.S)
-    if main:
-        n_main = bm.words(main.group(1))
+    main = re.search(r"#\s*Abstract(.*?)#\s*Methods", built, re.S)      # the Introduction follows the abstract without a heading
+    if main and len(abst) == 2:
+        n_main = bm.words(main.group(1)) - bm.words(re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0])
         ok("L2 main text (Introduction to Discussion) within 5,000 words", n_main <= 5000, f"{n_main} words")
+        abstract_text = re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0]
+        n_strict = bm.words(re.sub(r"[—–-]+", " ", abstract_text))        # dash-joined pairs counted as two words
+        ok("L1b abstract within 150 words with dash-joined pairs split", n_strict <= 150, f"{n_strict} words")
+        ok("C3 abstract scopes the round trip and the matrix reading",
+           all(x in abstract_text for x in ("API", "one session, cohort and image", "announced")) and "shipped planner" not in abstract_text,
+           "the abstract lacks the API path, the one-session scope or the announced-failures wording")
     n_refs = len(re.findall(r"^\s*(?:\d+\.|-)\s+\w", built.split("# References")[-1], re.M)) if "# References" in built else 0
     ok("L3 references within 50", n_refs <= 50, f"{n_refs} references")
     figures = sorted(set(re.findall(r"figures/submission/(Fig\d+)[^.)\s]*\.(?:png|pdf)", built)))
@@ -116,6 +123,51 @@ def main() -> int:
         ok(f"L5 {n} cited in the text", cites >= 2, "a figure is never cited outside its legend")
     for tbl in sorted(set(re.findall(r"\*\*(Table \d+)\.", built))):
         ok(f"L5 {tbl} cited in the text", len(re.findall(rf"{tbl}\b", built)) >= 2, "a table is never cited outside its legend")
+
+    # 2a. every panel a legend defines is cited for its figure in the text (main figures; Supplementary
+    # Figures 3 to 5 against the main text, since the Supplementary Methods cite them by number alone)
+    def panels_cited(text: str, n: int, supplementary: bool) -> set | None:
+        prefix = r"Supplementary " if supplementary else r"(?<!Supplementary )"
+        letters, whole = set(), False
+        for m in re.finditer(prefix + rf"Figs?\. {n}(?![0-9])([a-e])?", text):
+            if not m.group(1):
+                whole = True
+                continue
+            letters.add(m.group(1))
+            pos = m.end()
+            while True:
+                sep = re.match(r"(?:,\s?| to | and |–)([a-e])\b", text[pos:pos + 8])
+                if not sep:
+                    break
+                if text[pos:pos + 4] == " to " and sep.group(1) >= m.group(1):
+                    letters.update("abcde"["abcde".index(m.group(1)):"abcde".index(sep.group(1)) + 1])
+                else:
+                    letters.add(sep.group(1))
+                pos += sep.end()
+        return None if whole else letters
+
+    body, _, legends = built.partition("# Figure legends")
+    for n in sorted(figures, key=lambda x: int(x[3:])):
+        legend = re.search(rf"\*\*{n}\..*?(?=\n!\[|\n\*\*(?:Figure|Table)|\Z)", legends, re.S)
+        defined = set(re.findall(r"(?:^|[.;] )([a-e]), ", legend.group(0))) if legend else set()
+        cited = panels_cited(body, int(n[3:]), False)
+        ok(f"L6 {n}: every panel its legend defines is cited in the text", not defined or cited is None or defined <= cited,
+           f"defined {sorted(defined)}, cited {sorted(cited) if cited is not None else 'as a whole'}")
+    si_path = M / "SUPPLEMENTARY_INFORMATION.md"
+    if si_path.exists():
+        si_text = si_path.read_text()
+        for n in (3, 4, 5):
+            legend = re.search(rf"\*\*Supplementary Figure {n}\..*?(?=\n!\[|\n\*\*Supplementary Figure|\Z)", si_text, re.S)
+            defined = set(re.findall(r"(?:^|[.;] )([a-e]), ", legend.group(0))) if legend else set()
+            cited = panels_cited(body + " " + si_text.split("## Supplementary Figures")[0], n, True)
+            ok(f"L6 Supplementary Fig. {n}: every panel its legend defines is cited", not defined or cited is None or defined <= cited,
+               f"defined {sorted(defined)}, cited {sorted(cited) if cited is not None else 'as a whole'}")
+
+    # 2b. one meaning per term: the planner's iterations are revisions in the Results and Table 1; repair is the executor's retry
+    planner_section = re.search(r"## The natural-language planner under blind, run-once evaluation(.*?)## Deployment", built, re.S)
+    table1 = re.search(r"\*\*Table 1\..*?(?=\n# |\Z)", built, re.S)
+    stray = [name for name, block in (("Results, planner evaluation", planner_section), ("Table 1", table1)) if block and re.search(r"\brepairs?\b", block.group(0))]
+    ok("S5 the planner's iterations are called revisions in the Results and Table 1", not stray, "repair used for the planner in " + ", ".join(stray))
 
     # 2b. pool-label consistency: a wider pool's numbers may not sit inside a narrower pool's sentence
     mismatches = [f"'{val}' near '{wrong}'" for val, wrong in ((f"{N['every']['it4']['exact']} of {N['every']['n_plan']}", "sets E and F"),
@@ -129,6 +181,25 @@ def main() -> int:
     ok("S1 one run per version per set", "one run per version per set" in plain or "run once" in plain or "run-once" in plain, "the run-once rule is not stated")
     ok("S2 the model of the sessions is named", "GLM" in plain, "the session model is not named")
     ok("S3 no leftover draft markers", not re.findall(r"\b(TODO|XXX|TBD)\b", built), "draft markers remain")
+    leftovers = []
+    for name in ("meta2banalyst_manuscript_numbered.md", "SUPPLEMENTARY_INFORMATION.md", "COVER_LETTER.md"):
+        txt = (M / name).read_text() if (M / name).exists() else ""
+        if re.search(r"\{\{|\{N:|\{T:", txt):
+            leftovers.append(name)
+    ok("S4 no unfilled placeholder in any built text", not leftovers, "unfilled placeholder in " + ", ".join(leftovers))
+
+    # 3b. the cover letter states the record's numbers, not a stale copy of them
+    letter = (M / "COVER_LETTER.md").read_text() if (M / "COVER_LETTER.md").exists() else ""
+    w = bm.fmt
+    phrases = [("registry of {n} modules", f"registry of {N['v9']['modules']['n']} modules"),
+               ("{cells} cells over {k} datasets", f"{N['v9']['matrix']['cells']} cells over {w(N['v9']['matrix']['n_datasets'], 'w')} datasets"),
+               ("across {k} playbooks", f"across {w(N['v9']['builder']['playbooks_tried'], 'w')} playbooks"),
+               ("{k} one-click demo datasets", f"{w(N['v9']['demos']['n'], 'w')} one-click demo datasets")]
+    ok("C1 cover letter carries the record's numbers", letter and all(ph in letter for _, ph in phrases),
+       "; ".join(name for (name, ph) in phrases if ph not in letter))
+    ok("C2 cover letter scopes the review claim to the interface",
+       all(re.search(r"interface", sent) for sent in re.split(r"(?<=[.;])\s+", letter) if "before anything runs" in sent),
+       "a sentence shows corrections before anything runs without naming the interface")
 
     # 4. typed numerals
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_literal_numbers.py")], capture_output=True, text=True)

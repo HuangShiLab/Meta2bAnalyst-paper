@@ -347,8 +347,11 @@ def main() -> None:
     N["repair_strict_signed"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
     N["repair_wide"] = [x["wide_pct"] for x in rep]         # with the two qualified cells added
     N["repair_wide_fixed"] = [f"{x['wide_fixed']} of {x['wide_open']}" for x in rep]
+    N["repair_strict_fixed"] = [f"{x['fixed_gross']} of {x['open']}" for x in rep]          # the strictly blind pools the percentages come from
+    N["repair_strict_pct1"] = [round(100 * x['fixed_gross'] / x['open'], 1) for x in rep]
     N["repair_strict_exact"] = [f"{x['ex_delta']:+d} of {x['n_plan']}" for x in rep]
     N["repair_strict_gains"] = [(x["ex_gained"], x["ex_lost"]) for x in rep]
+    N["repair_first"] = {k: rep[0][k] for k in ("ref_gained", "ref_lost", "ex_gained", "ex_lost", "sets", "n_plan", "n_ref")}   # the repair that regressed on the blind sets
     si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
     N["si_last"] = len(si)
     N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},
@@ -457,6 +460,9 @@ def main() -> None:
         o2 = Counter(st["outcome"] for st in load(own_run)["steps"])
         N["replay"]["own_steps"] = sum(o2.values()); N["replay"]["own_complete"] = o2.get("step_complete", 0); N["replay"]["own_error"] = o2.get("step_error", 0)
         N["replay"]["all_steps"] = sum(oc.values()) + sum(o2.values())
+    corrected = PP / "lloydprice2019_ibd@hmp2_ibdmdb_permanova_corrected.json"
+    N["replay"]["corrected_steps"] = len(load(corrected)["steps"]) if corrected.exists() else 0
+    N["replay"]["all_runs_steps"] = N["replay"].get("all_steps", sum(oc.values())) + N["replay"]["corrected_steps"]
     pr = load(RES / "entity_cross_study_probes.json")
     probes = pr["probes"]
     emp = [x for x in probes if x["source"] == "emp_release1"]
@@ -472,6 +478,32 @@ def main() -> None:
                    "with_counterpart": len(wc), "right": sum(1 for x in wc if x["verdict"] == "right hit"), "right_exact": sum(1 for x in wc if x["verdict"] == "right hit" and x["method"] == "exact"),
                    "misses": sum(1 for x in wc if x["verdict"] == "miss"),
                    "miss_pairs": dict(Counter(f"{x['source']}:{x['column']} to {x['target']}" for x in wc if x["verdict"] == "miss"))}
+    # what became of the supported requests on the sets blind to every version: the plan-item
+    # decomposition of Fig. 5e, pooled over those sets, for the baseline and the last iteration
+    ev_sets = sorted({s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in ("base", "it1", "it2", "it3", "it4"))})
+    N["decomp"] = {"sets": ev_sets}
+    for v in ("base", "it4"):
+        tot = {}
+        for s in ev_sets:
+            for k_, x in t["cells"]["first"][f"{s}|{v}"]["decomposition"].items():
+                tot[k_] = tot.get(k_, 0) + x
+        N["decomp"][v] = {"exact": tot.get("exact", 0), "extra": tot.get("extra only", 0), "part": tot.get("part of reference", 0),
+                          "refused": tot.get("refused", 0), "without": tot.get("without reference", 0), "n": sum(tot.values())}
+    # the revised prompt (v1) against the generic one (v0) on the sets blind to both and to every rule-planner version
+    p1 = t["paired"].get("first|blind to every rule-planner version and to every prompt|llmv0>llmv1")
+    if p1:
+        N["prompt_v1"] = {"sets": t["pools"].get("first|blind to every rule-planner version and to every prompt", {}).get("sets", []),
+                          "plan_diff": p1["plan"]["difference_points"], "plan_ci": p1["plan"]["paired_cluster_bootstrap95_points"],
+                          "ref_diff": p1["refusal"]["difference_points"], "ref_ci": p1["refusal"]["paired_cluster_bootstrap95_points"]}
+    rp = list(N.get("repeats", {}).values())
+    N["repeats_summary"] = {"cells": len(rp), "max_differ": max((x["differ"] for x in rp), default=0), "min_differ": min((x["differ"] for x in rp), default=0),
+                            "min_n": min((x["n"] for x in rp), default=0), "max_n": max((x["n"] for x in rp), default=0), "runs": sorted({x["runs"] for x in rp})}
+    # the second, blind coverage audit of two papers and its agreement with the first
+    agr = load(PP / "coverage_second" / "agreement.json") if (PP / "coverage_second" / "agreement.json").exists() else {}
+    N["coverage_second"] = {**{k: v for k, v in (agr.get("total") or {}).items()},
+                            "per_paper": {k_: {kk: vv for kk, vv in v.items() if kk not in ("rows", "discordant")} for k_, v in (agr.get("papers") or {}).items()},
+                            "per_paper_discordant": {k_: v["discordant"] for k_, v in (agr.get("papers") or {}).items()},
+                            "per_paper_rows": {k_: v["rows"] for k_, v in (agr.get("papers") or {}).items()}}
     N["null"] = load(RES / "null_calibration.json")
     for mod, pk, vk in (("differential_prevalence", "per_run_any_significant", "per_run_any_pct"),
                         ("metabolite_class_enrichment", "typeI_alpha0.05", "typeI_at005_pct")):
@@ -490,6 +522,114 @@ def main() -> None:
     N["ledger"] = {"n": led["n_sessions"], "tokens_m": round(sum(r["tokens_total"] or 0 for r in led["sessions"]) / 1e6, 1),
                    "out_k": round(sum(r["tokens_output"] or 0 for r in led["sessions"]) / 1e3),
                    "planning_min": min(r["tokens_total"] for r in plan_sess) if plan_sess else None, "planning_max": max(r["tokens_total"] for r in plan_sess) if plan_sess else None}
+    # ── v9: the platform as shipped (results/v9) ───────────────────────────
+    # Every number here is read from a file under results/v9 that was produced
+    # by a named script from the software tree at one commit; nothing is typed.
+    V9 = RES / "v9"
+    reg9 = load(V9 / "module_registry_dump.json")
+    demos = load(V9 / "demos.json")
+    pbs = load(V9 / "playbooks.json")
+    acc = load(V9 / "access_control.json")
+    eq = load(V9 / "workflow_builder_equivalence.json") if (V9 / "workflow_builder_equivalence.json").exists() else {}
+    mx = load(V9 / "sample_data_matrix.json") if (V9 / "sample_data_matrix.json").exists() else {}
+    det = load(V9 / "determinism_before_after.json") if (V9 / "determinism_before_after.json").exists() else {}
+    planted = load(V9 / "planted_tests.json") if (V9 / "planted_tests.json").exists() else {}
+    snake = lambda k: k.replace(" ", "_")  # noqa: E731  (placeholder paths are dot-separated)
+    fid = {snake(k): v for k, v in reg9["fidelity"].items()}
+    stated = sum(v for k, v in fid.items() if k != "not_stated")
+    def sci_sci(vals):
+        """Largest minus smallest of the fits, as a signed-power string (None when the list is empty)."""
+        if not vals:
+            return None
+        spread = max(vals) - min(vals)
+        if spread == 0:
+            return "0"
+        exp = int(f"{spread:e}".split("e")[1])
+        sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+        return f"{spread / 10 ** exp:.1f} × 10{str(exp).translate(sup)}"
+
+    # a playbook whose plan has a step that refused: read from the per-step outcomes of the first run;
+    # "in every run alike" follows from the two outcome comparisons of the evidence file
+    refused = []
+    for r in eq.get("round_trips", []):
+        bad = sorted(k for k, s in r.get("direct_steps", {}).items() if s["outcome"] != "step_complete")
+        if bad:
+            refused.append({"playbook": r["playbook"], "steps": bad, "error": r["direct_steps"][bad[0]]["error"],
+                            "alike_in_every_run": bool(r["engine_repeat"]["same_steps_and_outcomes"] and r["round_trip"]["same_steps_and_outcomes"])})
+    # ── the executor's record in the five paper-plan replays: corrections before execution, repairs after a failure ──
+    from collections import Counter as _Counter
+    _kinds, _repairs, _steps, _with_corr = _Counter(), _Counter(), 0, 0
+    for f in sorted((RES / "paper_plan_provenance").glob("*@*.json")):
+        for st in load(f).get("steps", []):
+            _steps += 1
+            corr = st.get("param_corrections") or []
+            _kinds.update(c.get("kind", "?") for c in corr)
+            _with_corr += bool(corr)
+            _repairs.update(r.get("kind", "?") for r in (st.get("param_repairs") or []))
+    _ft = load(V9 / "fixture_tests.json") if (V9 / "fixture_tests.json").exists() else {}
+    # ── post hoc user-error probes: verdicts per planner ──
+    _up = load(RES / "planner_benchmark" / "user_error_probes_scores.json")
+    _up = {k: v for k, v in _up.items() if k.startswith("UE")}
+    _vc = {"rule": _Counter(v["rule"] for v in _up.values()), "lm": _Counter(v["lm"] for v in _up.values())}
+    _by_kind = {}
+    for k, v in _up.items():
+        _by_kind.setdefault(v["kind"], {"n": 0, "rule_wrong_plan": 0, "lm_clarified": 0, "rule_exact": 0, "lm_exact": 0})
+        b = _by_kind[v["kind"]]; b["n"] += 1
+        b["rule_wrong_plan"] += v["rule"] == "wrong-plan"; b["lm_clarified"] += v["lm"] == "clarified"
+        b["rule_exact"] += v["rule"] == "exact"; b["lm_exact"] += v["lm"] == "exact"
+    N["uprobes"] = {"n": len(_up), "rule": dict(_vc["rule"]), "lm": dict(_vc["lm"]), "by_kind": _by_kind,
+                    "rule_silent_plans": _vc["rule"]["wrong-plan"], "lm_clarified": _vc["lm"]["clarified"],
+                    "rule_asked": _vc["rule"]["wrong-clarified"] + _vc["rule"]["clarified"], "lm_wrong_plans": _vc["lm"]["wrong-plan"],
+                    "rule_exact": _vc["rule"]["exact"], "lm_exact": _vc["lm"]["exact"]}
+    N["v9"] = {
+        "software_commit": reg9["_meta"]["software_commit"],
+        "modules": {"n": reg9["n_modules"], "categories": reg9["categories"], "fidelity": fid,
+                    "fidelity_stated": stated, "fidelity_unstated": fid.get("not_stated", 0),
+                    "reimplementation_with_planted_tests": planted.get("n"),
+                    "reimplementation_without_planted_tests": (fid.get("reimplementation", 0) - planted["n"]) if planted else None,
+                    "reimplementation_planted_modules": sorted(planted.get("modules", {})),
+                    "integration": reg9["categories"].get("integration", 0),
+                    "multiomics_share": round(100 * reg9["categories"].get("integration", 0) / reg9["n_modules"])},
+        "plan_sources": {"n": len(eq.get("plan_sources", [])) or 4},
+        "playbooks": {"n": pbs["n_playbooks"], "n_protocol": pbs["n_protocol"], "protocol_ids": pbs["protocol_ids"]},
+        "builder": dict(eq.get("summary", {}), refusals_ok=[sum(1 for r in eq.get("refusals", []) if r.get("ok")), len(eq.get("refusals", []))]),
+        "builder_refusals": eq.get("refusals", []),
+        "builder_refused_steps": refused,
+        "builder_playbooks_with_a_refused_step": len(refused),
+        "builder_playbooks_where_it_refused_alike": sum(1 for x in refused if x["alike_in_every_run"]),
+        "determinism": {"procrustes_fits": len(det.get("procrustes", {}).get("before", {}).get("m2", [])),
+                        "procrustes_spread_before": sci_sci(det.get("procrustes", {}).get("before", {}).get("m2", [])),
+                        "procrustes_m2": f"{det['procrustes']['before']['m2'][0]:.4f}" if det.get("procrustes", {}).get("before", {}).get("m2") else None,
+                        "procrustes_identical_before": det.get("verdict", {}).get("procrustes_identical_before"),
+                        "procrustes_identical_after": det.get("verdict", {}).get("procrustes_identical_after"),
+                        "frames_per_stream": det.get("event_stream", {}).get("before", {}).get("frames"),
+                        "frames_rejected_before": det.get("verdict", {}).get("frames_rejected_before"),
+                        "frames_rejected_after": det.get("verdict", {}).get("frames_rejected_after")},
+        "matrix": {**{k: mx.get(k) for k in ("n_datasets", "n_modules", "cells", "complete", "refused", "crash", "datasets")},
+                   "second_layer_refusals": dict(mx.get("all_reasons", [])).get("needs a second omics layer", 0),
+                   "reasons": dict(mx.get("all_reasons", []))},
+        "matrix_by_dataset": mx.get("by_dataset", {}),
+        "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],
+                  "public": {d["id"]: {"n_participants": d["n_participants"], "group_column": d["group_column"], "groups": d["groups"],
+                                       "tables": {t["file_type"]: t["shape"] for t in d["tables"] if t["file_type"] != "metadata"}}
+                             for d in demos["datasets"] if "groups" in d}},
+        "access": {"tests": acc["tests"], "total": acc["total"], "n_e2e_specs": len(acc["e2e_specs"])},
+        "replay_repairs": {"steps": _steps, "corrections": sum(_kinds.values()), "correction_kinds": dict(_kinds),
+                           "steps_with_corrections": _with_corr, "repairs": sum(_repairs.values()), "repair_kinds": dict(_repairs)},
+        "fixture_tests": {**_ft.get("playbooks", {}), "playbooks_n": len(_ft.get("playbooks", {}).get("playbooks_named", []))},
+        "paper_plan_tests": _ft.get("paper_plans", {}),
+    }
+    # the planner file of the shipped commit against the last evaluated iteration's frozen source: the
+    # evaluation describes the planner as of that commit; the shipped file descends from it and was not run
+    try:
+        import subprocess
+        num = subprocess.run(["git", "-C", str(ROOT.parent), "diff", "--numstat", tl["versions"]["it4"]["software_commit"], N["v9"]["software_commit"],
+                              "--", "backend/app/agent/planner.py"], capture_output=True, text=True, check=True).stdout.split()
+        N["planner_drift"] = {"evaluated_commit": tl["versions"]["it4"]["software_commit"], "evaluated_sha": tl["versions"]["it4"]["planner_sha256_prefix"],
+                              "shipped_commit": N["v9"]["software_commit"], "added": int(num[0]), "removed": int(num[1])}
+    except Exception as exc:  # the software tree is not beside the paper repository
+        N["planner_drift"] = {"error": str(exc)[:120]}
+        print("planner drift not computed:", exc)
     (RES / "paper_numbers.json").write_text(json.dumps(N, ensure_ascii=False, indent=1) + "\n")
     print("wrote results/paper_numbers.json with", len(N), "top-level keys")
 

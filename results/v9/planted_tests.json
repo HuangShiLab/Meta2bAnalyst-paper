@@ -1,0 +1,98 @@
+{
+ "_meta": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "how": "test files at the commit in which a structure planted in synthetic data must be recovered; marker word and test names verified by this script"
+ },
+ "n": 11,
+ "modules": {
+  "mmvec": {
+   "file": "test_mmvec.py",
+   "tests_in_file": 7,
+   "tests_naming_the_planted_truth": [
+    "test_ranks_recover_planted_cooccurrence"
+   ]
+  },
+  "halla": {
+   "file": "test_halla.py",
+   "tests_in_file": 10,
+   "tests_naming_the_planted_truth": [
+    "test_planted_modules_recovered_with_precision_and_recall"
+   ]
+  },
+  "snf": {
+   "file": "test_subtyping.py",
+   "tests_in_file": 26,
+   "tests_naming_the_planted_truth": [
+    "test_recovers_cross_layer_subtypes_better_than_single_layers",
+    "test_recommends_the_planted_k_and_is_stable",
+    "test_group_column_crosstab_supports_planted_groups",
+    "test_recovers_shared_factor_subtypes",
+    "test_latent_dim_close_to_planted_and_stable"
+   ]
+  },
+  "icluster": {
+   "file": "test_subtyping.py",
+   "tests_in_file": 26,
+   "tests_naming_the_planted_truth": [
+    "test_recovers_cross_layer_subtypes_better_than_single_layers",
+    "test_recommends_the_planted_k_and_is_stable",
+    "test_group_column_crosstab_supports_planted_groups",
+    "test_recovers_shared_factor_subtypes",
+    "test_latent_dim_close_to_planted_and_stable"
+   ]
+  },
+  "adjusted_association": {
+   "file": "test_adjusted_association.py",
+   "tests_in_file": 13,
+   "tests_naming_the_planted_truth": [
+    "test_confounded_pair_is_lost_after_adjustment",
+    "test_kendall_and_ols_rank_planted_pair_first"
+   ]
+  },
+  "partial_mantel": {
+   "file": "test_partial_mantel.py",
+   "tests_in_file": 20,
+   "tests_naming_the_planted_truth": [
+    "test_batch_confounding_is_removed_by_partial_mantel",
+    "test_mrm_recovers_true_predictor_not_the_nuisance"
+   ]
+  },
+  "bidirectional_mediation": {
+   "file": "test_mediation_analysis.py",
+   "tests_in_file": 7,
+   "tests_naming_the_planted_truth": [
+    "test_planted_chain_detected_forward"
+   ]
+  },
+  "opls_da": {
+   "file": "test_opls_da.py",
+   "tests_in_file": 11,
+   "tests_naming_the_planted_truth": [
+    "test_discriminative_features_top_vip"
+   ]
+  },
+  "cross_site_permanova": {
+   "file": "test_cross_site_omics.py",
+   "tests_in_file": 25,
+   "tests_naming_the_planted_truth": [
+    "test_signal_site_outranks_noise_site",
+    "test_recovers_driver_feature"
+   ],
+   "equivalence_test": "test_public_demo_fixes.py::test_db_permanova_matches_vegan_adonis2 (vegan::adonis2 on the same permutation set)"
+  },
+  "procrustes": {
+   "file": "test_verification_fixes.py",
+   "tests_in_file": 22,
+   "tests_naming_the_planted_truth": [
+    "test_rotated_scaled_copy_fits_perfectly"
+   ]
+  },
+  "spiec_easi": {
+   "file": "test_spiec_easi_stars.py",
+   "tests_in_file": 10,
+   "tests_naming_the_planted_truth": [
+    "test_planted_edges_are_recovered_and_the_network_is_far_from_complete"
+   ]
+  }
+ }
+}

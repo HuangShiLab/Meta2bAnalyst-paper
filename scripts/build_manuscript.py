@@ -4,8 +4,8 @@ The editing master is manuscript/meta2banalyst_manuscript.md. It cites with
 [[key]] or [[key1,key2]] tokens and carries three placeholders; this script
 
   - numbers references in order of first appearance (Nature style),
-  - fills {{REFERENCES}}, {{TABLE1}} (results/table1_heldout.md, generated from
-    the frozen comparison) and {{E2E_SENTENCE}} (results/e2e_summary.json),
+  - fills {{REFERENCES}}, {{TABLE1}} (results/table1_plan_sources.md, the four
+    plan sources) and {{E2E_SENTENCE}} (results/e2e_summary.json),
   - fills every number placeholder {{N:path}} from results/paper_numbers.json
     (scripts/paper_numbers.py) and every {{T:key}} with the number of the
     Supplementary table of that key (results/si_table_numbers.json); a path
@@ -75,10 +75,14 @@ REFERENCES = {
     "anderson2001": "Anderson, M. J. A new method for non-parametric multivariate analysis of variance. Austral Ecol. 26, 32–46 (2001).",
     "love2014": "Love, M. I., Huber, W. & Anders, S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 15, 550 (2014).",
     "glm47": "Zhipu AI. GLM-4.7 large language model. https://open.bigmodel.cn (accessed 1 December 2026).",
-    "miao2025": "Miao, J., Davis, J. R., Zhang, Y., Pritchard, J. K. & Zou, J. Paper2Agent: reimagining research papers as interactive and reliable AI agents. Preprint at https://doi.org/10.48550/arXiv.2509.06917 (2025).",
+    "miao2025": "Miao, J., Davis, J. R., Zhang, Y., Pritchard, J. K. & Zou, J. Reimagining research papers as interactive and reliable AI agents. Nature 658, 1272–1280 (2026).",
+    "vegan": "Oksanen, J. et al. vegan: Community Ecology Package. R package version 2.7-8 (2024). https://CRAN.R-project.org/package=vegan",
     "lu2023": "Lu, Y., Zhou, G., Ewald, J., Pang, Z., Shiri, T. & Xia, J. MicrobiomeAnalyst 2.0: comprehensive statistical, functional and integrative analysis of microbiome data. Nucleic Acids Res. 51, W310–W318 (2023).",
     "kapoor2024": "Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N. & Narayanan, A. AI agents that matter. Preprint at https://doi.org/10.48550/arXiv.2407.01502 (2024).",
     "zhu2025": "Zhu, Y. et al. Establishing best practices for building rigorous agentic benchmarks. Preprint at https://doi.org/10.48550/arXiv.2507.02825 (2025).",
+    # v9
+    "muller2026": "Muller, E., Bamberger, T. & Borenstein, E. Navigating multi-omic integration methods for human microbiome research. Nat. Microbiol. 11, 1153–1167 (2026).",
+    "fromentin2022": "Fromentin, S. et al. Microbiome and metabolome features of the cardiometabolic disease spectrum. Nat. Med. 28, 303–314 (2022).",
 }
 
 
@@ -115,6 +119,8 @@ def fmt(val, f: str) -> str:
         return WORDS.get(val, str(val))
     if f == "+d":
         return f"{val:+.0f}" if isinstance(val, float) else f"{val:+d}".replace("-", "−")
+    if f == "+p1":                   # signed, one decimal: a point estimate printed beside a one-decimal interval
+        return f"{val:+.1f}"
     if f == "p1":
         return f"{val:.1f}"
     if f == "pct":
@@ -129,12 +135,16 @@ def fmt(val, f: str) -> str:
         return fmt(["%+d" % x for x in val], "join").replace("-", "−")
     if f == "ci":                     # [lo, hi] in points -> "+2.9 to +28.6"
         return f"{val[0]:+.1f} to {val[1]:+.1f}".replace("-", "−")
-    if f == "pcts":                   # list of percents -> "28%, 21%, 4% and 0%"
-        return fmt([f"{round(x)}%" for x in val], "join")
+    if f == "short":                  # a commit hash -> its first seven characters
+        return str(val)[:7]
+    if f == "joinint":                # list of ints -> "40, 35, 30 and 21"
+        return fmt([str(int(x)) for x in val], "join")
+    if f == "pcts":                   # list of percents -> "28%, 21%, 4% and 0%"; floats keep one decimal (29.2%, 25.3%, 2.5% and 5.1%)
+        return fmt([f"{round(x)}%" if float(x).is_integer() else f"{x:.1f}%" for x in val], "join")
     raise SystemExit(f"unknown number format {f!r}")
 
 
-def fill_numbers(src: str) -> tuple[str, list]:
+def fill_numbers(src: str, record_path: Path = ROOT / "results" / "number_placeholders.json") -> tuple[str, list]:
     N = json.loads((ROOT / "results" / "paper_numbers.json").read_text())
     T = json.loads((ROOT / "results" / "si_table_numbers.json").read_text())
     record = []
@@ -147,18 +157,30 @@ def fill_numbers(src: str) -> tuple[str, list]:
         return text
 
     out = re.sub(r"\{\{([NT]):([^}|]+)(?:\|([a-z0-9+]+))?\}\}", one, src)
-    (ROOT / "results" / "number_placeholders.json").write_text(json.dumps(record, ensure_ascii=False, indent=1))
+    record_path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
     return out, record
+
+
+def fill_si_numbers() -> int:
+    """The Supplementary Information may carry {{N:...}} placeholders (its Supplementary Methods
+    took over the detailed protocols of the planner evaluation); they are filled from the same file."""
+    path = ROOT / "manuscript" / "SUPPLEMENTARY_INFORMATION.md"
+    si, record = fill_numbers(path.read_text(), ROOT / "results" / "si_number_placeholders.json")
+    if re.search(r"\{\{|\{N:", si):
+        sys.exit("unresolved token left in the Supplementary Information")
+    path.write_text(si)
+    return len(record)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-main-words", type=int, default=5000)
+    ap.add_argument("--max-main-words", type=int, default=3000, help="Nature Methods guideline for an Article; the hard ceiling is --ceiling-main-words")
+    ap.add_argument("--ceiling-main-words", type=int, default=5000, help="allowed with editorial discretion")
     a = ap.parse_args()
     src = SRC.read_text()
 
     # ── placeholders ─────────────────────────────────────────────────────
-    table1 = (ROOT / "results" / "table1_heldout.md").read_text().strip()
+    table1 = (ROOT / "results" / "table1_plan_sources.md").read_text().strip()   # v9: plan sources (the versions-x-sets table is in the SI)
     e2e = json.loads((ROOT / "results" / "e2e_summary.json").read_text())
     e2e_sentence = e2e["sentence"]
     assert e2e["passed"] + e2e["failed"] + e2e["skipped"] == e2e["total"]
@@ -170,6 +192,7 @@ def main() -> int:
     # ── every number from the computed file ────────────────────────────
     src, record = fill_numbers(src)
     print(f"{len(record)} number placeholders filled from results/paper_numbers.json")
+    print(f"{fill_si_numbers()} number placeholders filled in the Supplementary Information")
 
     # ── references in order of first appearance ─────────────────────────
     order: list = []
@@ -213,15 +236,20 @@ def main() -> int:
     n_main = n_intro + n_res + n_dis
     n_meth = words(plain(methods))
     print(f"abstract {n_abs} words (limit 150)")
-    print(f"main text {n_main} words: introduction {n_intro}, results {n_res}, discussion {n_dis} (limit {a.max_main_words})")
+    print(f"main text {n_main} words: introduction {n_intro}, results {n_res}, discussion {n_dis} "
+          f"(guideline {a.max_main_words}; hard ceiling {a.ceiling_main_words})")
     print(f"methods {n_meth} words; references {len(order)}")
+    # Nature Methods: the Introduction has no heading; the marker stays in the source for the section counts
+    out = out.replace("\n# Introduction\n", "\n")
     DST.write_text(out)
     print("wrote", DST.relative_to(ROOT))
     problems = []
     if n_abs > 150:
         problems.append(f"abstract has {n_abs} words")
-    if n_main > a.max_main_words:
+    if n_main > a.ceiling_main_words:
         problems.append(f"main text has {n_main} words")
+    elif n_main > a.max_main_words:
+        print(f"NOTE: main text is {n_main - a.max_main_words} words above the {a.max_main_words}-word guideline")
     for p in problems:
         print("LIMIT EXCEEDED:", p)
     return 1 if problems else 0

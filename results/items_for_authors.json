@@ -27,7 +27,7 @@
   "id": "U5",
   "title": "Independent domain-expert labelling",
   "where": "Results, Reference answers are the instrument",
-  "needed": "reference answers written or audited by microbiome and metabolomics researchers who are not language-model sessions, in particular the requests flagged debatable"
+  "needed": "reference answers written or audited by microbiome and metabolomics researchers who are not language-model sessions, in particular the requests flagged debatable; raised again by two of the three round-1 reviewers of the Nature Methods version (no human audit of any label is recorded)"
  },
  {
   "id": "U6",
@@ -39,7 +39,7 @@
   "id": "U7",
   "title": "Zenodo archive",
   "where": "Declarations, Data and code availability",
-  "needed": "upload of the Docker image snapshot and of the evidence repository; an external publishing action, not performed by the automated workflow (both GitHub repositories are public)"
+  "needed": "upload of the Docker image snapshot and of the evidence repository; an external publishing action, not performed by the automated workflow (both GitHub repositories are public); a round-1 reviewer asks that the snapshot be taken at submission rather than at acceptance"
  },
  {
   "id": "U8",
@@ -55,9 +55,9 @@
  },
  {
   "id": "U10",
-  "title": "Browser-level suite failure",
+  "title": "Paper-to-plan end-to-end flow with a key",
   "where": "Methods, Tests, regression and acceptance",
-  "needed": "a re-run of the paper-to-plan end-to-end test once the provider accepts calls again; it stopped on HTTP 429 and is reported as failed"
+  "needed": "the full-chain case of e2e/paper2agent.spec.ts needs a language-model key; it is skipped on the no-key stack and on the hosted runner (the sibling case, a plan card or a graceful error, passes); the authors should run it once against a stack holding their key (the 2026-12-14 run stopped on HTTP 429 and is reported as failed in the record of that date)"
  },
  {
   "id": "U11",
@@ -83,5 +83,29 @@
   "where": "Data and code availability; results/planner_benchmark/sources/",
   "needed": "decide whether the saved publisher full texts of the source papers may be redistributed in the public evidence repository, or whether to replace them with the verbatim quotes already distributed (the quotes alone are sufficient for every verification in the paper); a license/consent decision for the authors",
   "why": "round-8 review flagged the redistribution question; resolved by removal, retention or permission, not silently"
+ },
+ {
+  "id": "U15",
+  "title": "Human audit of the paper-to-plan coverage verdicts",
+  "where": "Results, Executed is not reconstructed; Methods, Paper-derived plans; Fig. 4a",
+  "needed": "the four isolated audits that classified each analysis of a Methods section as planned with the paper's parameters, planned differently or in part, or not planned were run by language-model sessions; a second blind session re-audited two papers on 2026-12-28 (82 analyses matched by quote, the same verdict on 76, the same call on the paper's parameters on 81; one paper counted as 39 analyses against 49), which measures session-to-session agreement but is still model against model; a person should re-read a sample of the verdicts against the quoted Methods text and settle how finely a Methods section is split into analyses (raised by two of the three round-1 reviewers and by one of the round-2 reviewers of the Nature Methods version)"
+ },
+ {
+  "id": "U16",
+  "title": "Outcome-level comparison against a menu",
+  "where": "Discussion, second paragraph",
+  "needed": "a task-based comparison of the platform with a menu-driven route on the platform's own target users, or one more paper-to-plan statement check on a second paper and cohort; the paper states that no such measurement was made (the blocking concern of one round-2 reviewer, answered by narrowing the claims)"
+ },
+ {
+  "id": "U17",
+  "title": "Run the planner file of the shipped commit on the request sets",
+  "where": "Methods, Planner evaluation",
+  "needed": "the planner evaluated here is the last iteration (commit d9a2199, 66-module registry); the planner file of the shipped commit descends from it with 288 lines added and 8 removed and was not run on any set; running it once on sets F to H under the same protocol would measure the shipped planner itself"
+ },
+ {
+  "id": "U18",
+  "title": "Second parameterization of the acceptance matrix",
+  "where": "Methods, Acceptance matrix",
+  "needed": "each of the 720 cells ran one parameterization, the one a plan would carry; a second parameterization per module family would show whether completion depends on it (suggested by one round-2 reviewer; not run)"
  }
 ]

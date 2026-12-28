@@ -34,7 +34,11 @@ OUT = R / "session_ledger" / "briefs"
 #: 17:40 that day died on that error, none completed) and the host was switched to
 #: GLM-5.3 before the first session of 2026-12-16 (10:45 UTC+8). No session started in
 #: between.
-MODEL_ERAS = [("2026-12-14T17:40:00+08:00", "GLM-5.4"), ("2026-12-16T02:00:00+08:00", "GLM-5.3")]
+#: On 2026-12-28 the runtime named the directing session's model as GLM-5.4 (the system
+#: prompt of that session); the subagent sessions of that day are attributed to it on that
+#: statement, the runtime recording no model per subagent session.
+MODEL_ERAS = [("2026-12-14T17:40:00+08:00", "GLM-5.4"), ("2026-12-16T02:00:00+08:00", "GLM-5.3"),
+              ("2026-12-28T00:00:00+08:00", "GLM-5.4")]
 
 
 def model_of(started_hkt: str) -> str:
@@ -97,11 +101,13 @@ def main() -> None:
     rows.sort(key=lambda r: r["started"])
     led = {"derived": "the agent runtime's session records (~/.zcode/cli/agents/*/agent_*/metadata.json); local time UTC+8",
            "model_eras": [{"from": "2026-12-13", "to": "2026-12-14 17:40", "model": "GLM-5.4"},
-                          {"from": "2026-12-16 10:45", "to": None, "model": "GLM-5.3"}],
+                          {"from": "2026-12-16 10:45", "to": "2026-12-19", "model": "GLM-5.3"},
+                          {"from": "2026-12-28", "to": None, "model": "GLM-5.4"}],
            "model_note": ("the runtime records no model per session; the model is derived from the start time: sessions until 2026-12-14 17:40 "
-                          "ran on GLM-5.4, sessions from 2026-12-16 10:45 on GLM-5.3 (the account's five-hour use cap stopped GLM-5.4 on "
-                          "2026-12-14 at 17:24 and the host was switched; no session started in between). The working session itself ran on "
-                          "GLM-5.4 until 2026-12-14 and on GLM-5.3 from 2026-12-16"),
+                          "ran on GLM-5.4, sessions from 2026-12-16 10:45 to 2026-12-19 on GLM-5.3 (the account's five-hour use cap stopped GLM-5.4 on "
+                          "2026-12-14 at 17:24 and the host was switched; no session started in between), and sessions from 2026-12-28 on GLM-5.4, "
+                          "the model the runtime named to the directing session on that day; no session started between 2026-12-19 and 2026-12-28. "
+                          "The working session itself ran on GLM-5.4 until 2026-12-14, on GLM-5.3 from 2026-12-16 and on GLM-5.4 from 2026-12-28"),
            "limit": "the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls",
            "n_sessions": len(rows), "sessions": rows}
     (R / "session_ledger.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n")

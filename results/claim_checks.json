@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 19,
+ "n_checks": 33,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -25,17 +25,27 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "146 words"
+   "detail": "148 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4993 words"
+   "detail": "3832 words"
+  },
+  {
+   "id": "L1b abstract within 150 words with dash-joined pairs split",
+   "ok": true,
+   "detail": "150 words"
+  },
+  {
+   "id": "C3 abstract scopes the round trip and the matrix reading",
+   "ok": true,
+   "detail": "the abstract lacks the API path, the one-session scope or the announced-failures wording"
   },
   {
    "id": "L3 references within 50",
    "ok": true,
-   "detail": "32 references"
+   "detail": "33 references"
   },
   {
    "id": "L4 at most 6 display items",
@@ -73,6 +83,51 @@
    "detail": "a table is never cited outside its legend"
   },
   {
+   "id": "L6 Fig1: every panel its legend defines is cited in the text",
+   "ok": true,
+   "detail": "defined [], cited ['a', 'b']"
+  },
+  {
+   "id": "L6 Fig2: every panel its legend defines is cited in the text",
+   "ok": true,
+   "detail": "defined [], cited ['a', 'b', 'c']"
+  },
+  {
+   "id": "L6 Fig3: every panel its legend defines is cited in the text",
+   "ok": true,
+   "detail": "defined [], cited as a whole"
+  },
+  {
+   "id": "L6 Fig4: every panel its legend defines is cited in the text",
+   "ok": true,
+   "detail": "defined [], cited ['a', 'b', 'c', 'd', 'e']"
+  },
+  {
+   "id": "L6 Fig5: every panel its legend defines is cited in the text",
+   "ok": true,
+   "detail": "defined [], cited ['a', 'b', 'c', 'd', 'e']"
+  },
+  {
+   "id": "L6 Supplementary Fig. 3: every panel its legend defines is cited",
+   "ok": true,
+   "detail": "defined [], cited as a whole"
+  },
+  {
+   "id": "L6 Supplementary Fig. 4: every panel its legend defines is cited",
+   "ok": true,
+   "detail": "defined ['b', 'c', 'd'], cited ['a', 'b', 'c', 'd']"
+  },
+  {
+   "id": "L6 Supplementary Fig. 5: every panel its legend defines is cited",
+   "ok": true,
+   "detail": "defined ['b', 'c', 'd'], cited as a whole"
+  },
+  {
+   "id": "S5 the planner's iterations are called revisions in the Results and Table 1",
+   "ok": true,
+   "detail": "repair used for the planner in "
+  },
+  {
    "id": "P5 pooled numbers sit in sentences of their own pool",
    "ok": true,
    "detail": ""
@@ -93,9 +148,24 @@
    "detail": "draft markers remain"
   },
   {
+   "id": "S4 no unfilled placeholder in any built text",
+   "ok": true,
+   "detail": "unfilled placeholder in "
+  },
+  {
+   "id": "C1 cover letter carries the record's numbers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C2 cover letter scopes the review claim to the interface",
+   "ok": true,
+   "detail": "a sentence shows corrections before anything runs without naming the interface"
+  },
+  {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "287 typed numerals in the manuscript source: 224 data-like (each allow-listed with a reason), 63 years, labels, identifiers or digests."
+   "detail": "94 typed numerals in the manuscript source: 45 data-like (each allow-listed with a reason), 49 years, labels, identifiers or digests."
   }
  ]
 }

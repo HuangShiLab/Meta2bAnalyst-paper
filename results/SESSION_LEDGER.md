@@ -2,11 +2,11 @@
 
 Written by `scripts/session_ledger.py`. the agent runtime's session records (~/.zcode/cli/agents/*/agent_*/metadata.json); local time UTC+8. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls.
 
-Model, derived from the start time (the runtime records no model per session; the model is derived from the start time: sessions until 2026-12-14 17:40 ran on GLM-5.4, sessions from 2026-12-16 10:45 on GLM-5.3 (the account's five-hour use cap stopped GLM-5.4 on 2026-12-14 at 17:24 and the host was switched; no session started in between). The working session itself ran on GLM-5.4 until 2026-12-14 and on GLM-5.3 from 2026-12-16):
+Model, derived from the start time (the runtime records no model per session; the model is derived from the start time: sessions until 2026-12-14 17:40 ran on GLM-5.4, sessions from 2026-12-16 10:45 to 2026-12-19 on GLM-5.3 (the account's five-hour use cap stopped GLM-5.4 on 2026-12-14 at 17:24 and the host was switched; no session started in between), and sessions from 2026-12-28 on GLM-5.4, the model the runtime named to the directing session on that day; no session started between 2026-12-19 and 2026-12-28. The working session itself ran on GLM-5.4 until 2026-12-14, on GLM-5.3 from 2026-12-16 and on GLM-5.4 from 2026-12-28):
 
 | model | sessions | tokens |
 |---|---|---|
-| GLM-5.4 | 52 | 87.7 M |
+| GLM-5.4 | 63 | 126.2 M |
 | GLM-5.3 | 63 | 374.6 M |
 
 | started | ended | min | model | tokens (input, of which cache read / output) | tool uses | kind | brief (words) |
@@ -126,6 +126,17 @@ Model, derived from the start time (the runtime records no model per session; th
 | 12-19 16:34:10 | 17:39:28 | 65.3 | GLM-5.3 | 39,883,433 (39,351,488) / 143,968 | 207 | other | 1016 |
 | 12-19 16:34:10 | 17:29:28 | 55.3 | GLM-5.3 | 27,940,989 (27,704,512) / 130,696 | 183 | other | 932 |
 | 12-19 16:34:10 | 17:28:13 | 54.1 | GLM-5.3 | 21,389,223 (21,130,304) / 138,945 | 130 | other | 935 |
+| 12-28 16:00:11 | 16:53:23 | 53.2 | GLM-5.4 | 21,066,533 (20,673,088) / 91,324 | 174 | other | 718 |
+| 12-28 16:00:11 | 16:54:38 | 54.4 | GLM-5.4 | 7,738,864 (7,562,688) / 93,962 | 104 | other | 601 |
+| 12-28 16:00:11 | 16:45:23 | 45.2 | GLM-5.4 | 4,685,985 (4,512,192) / 101,169 | 72 | other | 683 |
+| 12-28 20:09:30 | 20:17:08 | 7.6 | GLM-5.4 | 529,532 (395,520) / 45,186 | 14 | review | 598 |
+| 12-28 20:09:30 | 20:21:59 | 12.5 | GLM-5.4 | 563,875 (471,232) / 46,822 | 13 | review | 601 |
+| 12-28 20:09:30 | 20:17:52 | 8.4 | GLM-5.4 | 539,882 (399,552) / 49,237 | 14 | review | 635 |
+| 12-28 22:37:44 | 22:50:26 | 12.7 | GLM-5.4 | 562,586 (448,384) / 47,554 | 13 | review | 702 |
+| 12-28 22:38:01 | 22:59:24 | 21.4 | GLM-5.4 | 1,049,682 (920,768) / 78,163 | 15 | review | 718 |
+| 12-28 22:38:17 | 22:54:30 | 16.2 | GLM-5.4 | 591,925 (457,920) / 61,994 | 13 | review | 674 |
+| 12-28 23:06:34 | 23:12:17 | 5.7 | GLM-5.4 | 250,963 (188,736) / 42,730 | 12 | coverage audit | 331 |
+| 12-28 23:06:34 | 23:09:58 | 3.4 | GLM-5.4 | 215,666 (145,856) / 22,686 | 6 | coverage audit | 302 |
 
-115 sessions since 2026-12-13; 462.3 million tokens in total, of which 440.0 million were cache reads and 6964 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
+126 sessions since 2026-12-13; 500.7 million tokens in total, of which 476.1 million were cache reads and 7645 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
 

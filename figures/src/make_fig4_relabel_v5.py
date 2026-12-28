@@ -24,7 +24,7 @@ ROWS = [("first", "all", "First labels"), ("v2", "all", "Labels agreed by\nboth 
 FS = 7
 
 
-def main() -> None:
+def main(output: str = "Fig4_relabel") -> None:
     s = load(RA / "summary.json")
     t = load(PB / "transfer_analysis.json")
     sets = sorted(s["sets"])
@@ -37,20 +37,19 @@ def main() -> None:
     # ── a: plan / refusal per set under the two label sets ──────────
     ax = fig.add_subplot(gs[0, 0])
     panel_label(ax, "a", dx=-0.14, dy=0.03)
-    w = 0.36
+    w = 0.44
     for i, x in enumerate(sets):
         f, v = s["sets"][x]["first_labels"], s["sets"][x]["v2_labels"]
         un = s["sets"][x]["n_unresolved"]
-        for off, d, unf, alpha in ((-w / 2 - 0.02, f, 0, 1.0), (w / 2 + 0.02, v, un, 0.62)):
+        for off, d, unf, alpha in ((-w / 2 - 0.01, f, 0, 1.0), (w / 2 + 0.01, v, un, 0.62)):
             ax.bar(i + off, d["plan"], width=w, color=GREEN, alpha=alpha, linewidth=0)
             ax.bar(i + off, d["refusal"], bottom=d["plan"], width=w, color=GRAY, alpha=alpha, linewidth=0)
             if unf:
                 ax.bar(i + off, unf, bottom=d["plan"] + d["refusal"], width=w, color="white", edgecolor=RED, hatch="////", linewidth=0.5)
-            if d["plan"] >= 10:
+            if d["plan"] >= 10:                      # both numerals sit inside their own bar: white on the solid bar, ink on the pale one
                 inside = off < 0
-                ax.text(i + off + (0 if inside else 0.02), d["plan"] / 2, str(d["plan"]),
-                        ha="center" if inside else "left", va="center", fontsize=FS - 1.6,
-                        color="white" if inside else GREEN, fontweight="bold", rotation=90 if not inside else 0)
+                ax.text(i + off, d["plan"] / 2, str(d["plan"]), ha="center", va="center", fontsize=FS - 2.4,
+                        color="white" if inside else INK, fontweight="bold")
     ax.set_xticks(range(len(sets)))
     ax.set_xticklabels([f"{x}\n({s['sets'][x]['n_items']})" for x in sets], fontsize=FS)
     ax.set_xlabel("Request set (requests)", labelpad=2)
@@ -153,7 +152,7 @@ def main() -> None:
         sp.set_visible(False)
     ax.text(0, -0.13, "Supported requests planned exactly (green) and requests correctly refused (blue); the bar under each count is the rate.",
             transform=ax.transAxes, fontsize=FS, color=GRAY, style="italic", ha="left", va="top")
-    save(fig, "Fig4_relabel")
+    save(fig, output)
 
 
 if __name__ == "__main__":

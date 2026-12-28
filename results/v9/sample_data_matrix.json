@@ -1,0 +1,409 @@
+{
+ "_meta": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "title_note": "",
+  "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
+  "rule": "complete: module returned a result; refused: module returned an error naming a missing input or a condition; crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
+  "condition_rules": [
+   "needs a second omics layer",
+   "needs a metadata column the dataset lacks",
+   "needs a table type not uploaded",
+   "needs user-supplied knowledge",
+   "not available: reference input not shipped",
+   "needs sources and sinks",
+   "needs non-negative abundances",
+   "needs counts, not relative abundances",
+   "needs more samples or features",
+   "needs a time series",
+   "the data lack the structure the method needs",
+   "needs a reference server (offline in this run)",
+   "another condition the module named"
+  ]
+ },
+ "n_datasets": 9,
+ "n_modules": 80,
+ "cells": 720,
+ "complete": 460,
+ "refused": 260,
+ "crash": 0,
+ "skipped": 0,
+ "datasets": [
+  "2brad-m-example",
+  "crc-shotgun",
+  "hmp2-ibd-multi-omics",
+  "humann3-page-example",
+  "metabolome",
+  "metacardis-cardiometabolic",
+  "microbiome",
+  "multi-omics",
+  "multi-site-multi-omics"
+ ],
+ "modules": [
+  "adjusted_association",
+  "aldex2",
+  "ancom_bc",
+  "anosim",
+  "batch_correction",
+  "bidirectional_mediation",
+  "causal_effect",
+  "cross_correlation",
+  "cross_omics_gbdt",
+  "cross_site_concordance",
+  "cross_site_network",
+  "cross_site_permanova",
+  "data_validator",
+  "diablo",
+  "differential_prevalence",
+  "dmi",
+  "dysbiosis_index",
+  "enterotype",
+  "envfit",
+  "functional_prediction",
+  "gbdt_interaction",
+  "halla",
+  "heatmap",
+  "icc_stability",
+  "icluster",
+  "imputation",
+  "integration_strategy",
+  "knowledge_linked_association",
+  "layer_association",
+  "maaslin3",
+  "mantel_test",
+  "mefisto",
+  "melonnpan",
+  "metabolic_contribution",
+  "metabolite_class_enrichment",
+  "metabolome_alpha",
+  "metabolome_marker",
+  "metabolome_pca",
+  "microbiome_alpha",
+  "microbiome_marker",
+  "microbiome_nmds",
+  "microbiome_pcoa",
+  "mimenet",
+  "mmvec",
+  "mofa",
+  "network_sparcc",
+  "normalization",
+  "o2pls",
+  "omics_qc",
+  "opls_da",
+  "outlier_detection",
+  "paired_differential_test",
+  "partial_mantel",
+  "pathway_kegg",
+  "permanova",
+  "permanova_strata",
+  "power_analysis",
+  "procrustes",
+  "random_forest",
+  "rarefaction",
+  "rda",
+  "report_generator",
+  "rgcca",
+  "sample_linkage",
+  "snf",
+  "songbird",
+  "source_tracking",
+  "sparse_cca",
+  "spatial_gradient",
+  "spiec_easi",
+  "spls",
+  "strain_analyzer",
+  "taxonomy_bar",
+  "tsne",
+  "umap",
+  "unifrac",
+  "upset",
+  "validation_plan",
+  "volcano",
+  "wgcna"
+ ],
+ "by_dataset": {
+  "2brad-m-example": {
+   "cells": 80,
+   "complete": 67,
+   "refused": 13,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 80,
+   "top_reasons": [
+    [
+     "needs a metadata column the dataset lacks",
+     8
+    ],
+    [
+     "needs a table type not uploaded",
+     2
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs user-supplied knowledge",
+     1
+    ],
+    [
+     "needs a reference server (offline in this run)",
+     1
+    ]
+   ]
+  },
+  "crc-shotgun": {
+   "cells": 80,
+   "complete": 34,
+   "refused": 46,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 48,
+   "top_reasons": [
+    [
+     "needs a second omics layer",
+     32
+    ],
+    [
+     "needs a metadata column the dataset lacks",
+     9
+    ],
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs counts, not relative abundances",
+     1
+    ]
+   ]
+  },
+  "hmp2-ibd-multi-omics": {
+   "cells": 80,
+   "complete": 64,
+   "refused": 16,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 80,
+   "top_reasons": [
+    [
+     "needs a metadata column the dataset lacks",
+     6
+    ],
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "needs more samples or features",
+     2
+    ],
+    [
+     "the data lack the structure the method needs",
+     2
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs user-supplied knowledge",
+     1
+    ]
+   ]
+  },
+  "humann3-page-example": {
+   "cells": 80,
+   "complete": 22,
+   "refused": 58,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 23,
+   "top_reasons": [
+    [
+     "needs a second omics layer",
+     54
+    ],
+    [
+     "needs a metadata column the dataset lacks",
+     2
+    ],
+    [
+     "the data lack the structure the method needs",
+     1
+    ],
+    [
+     "needs a table type not uploaded",
+     1
+    ]
+   ]
+  },
+  "metabolome": {
+   "cells": 80,
+   "complete": 24,
+   "refused": 56,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 48,
+   "top_reasons": [
+    [
+     "needs a second omics layer",
+     55
+    ],
+    [
+     "needs a table type not uploaded",
+     1
+    ]
+   ]
+  },
+  "metacardis-cardiometabolic": {
+   "cells": 80,
+   "complete": 65,
+   "refused": 15,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 80,
+   "top_reasons": [
+    [
+     "needs a metadata column the dataset lacks",
+     9
+    ],
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs user-supplied knowledge",
+     1
+    ],
+    [
+     "needs counts, not relative abundances",
+     1
+    ]
+   ]
+  },
+  "microbiome": {
+   "cells": 80,
+   "complete": 43,
+   "refused": 37,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 48,
+   "top_reasons": [
+    [
+     "needs a second omics layer",
+     32
+    ],
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs a metadata column the dataset lacks",
+     1
+    ]
+   ]
+  },
+  "multi-omics": {
+   "cells": 80,
+   "complete": 74,
+   "refused": 6,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 80,
+   "top_reasons": [
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs user-supplied knowledge",
+     1
+    ],
+    [
+     "needs a metadata column the dataset lacks",
+     1
+    ]
+   ]
+  },
+  "multi-site-multi-omics": {
+   "cells": 80,
+   "complete": 67,
+   "refused": 13,
+   "crash": 0,
+   "skipped": 0,
+   "in_scope": 80,
+   "top_reasons": [
+    [
+     "needs a metadata column the dataset lacks",
+     8
+    ],
+    [
+     "needs a table type not uploaded",
+     3
+    ],
+    [
+     "not available: reference input not shipped",
+     1
+    ],
+    [
+     "needs user-supplied knowledge",
+     1
+    ]
+   ]
+  }
+ },
+ "all_reasons": [
+  [
+   "needs a second omics layer",
+   173
+  ],
+  [
+   "needs a metadata column the dataset lacks",
+   44
+  ],
+  [
+   "needs a table type not uploaded",
+   22
+  ],
+  [
+   "not available: reference input not shipped",
+   7
+  ],
+  [
+   "needs user-supplied knowledge",
+   5
+  ],
+  [
+   "the data lack the structure the method needs",
+   3
+  ],
+  [
+   "needs counts, not relative abundances",
+   3
+  ],
+  [
+   "needs more samples or features",
+   2
+  ],
+  [
+   "needs a reference server (offline in this run)",
+   1
+  ]
+ ]
+}

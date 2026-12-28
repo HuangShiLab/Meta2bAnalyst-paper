@@ -55,10 +55,31 @@ def source_data() -> None:
     ra = load(RA / "summary.json")
     sets = sorted({k.split("|")[0] for k in t["cells"]["first"]})
 
-    # Figure 1
-    reg = load(R / "module_registry_dump.json")
-    write_csv("Fig1b_registry_categories.csv", ["category", "modules"], sorted(Counter(m["category"] for m in reg["modules"].values()).items()))
-    write_csv("Fig1a_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
+    # v9 Supplementary Figure 3 (timeline) was v8 Figure 1a
+    reg = load(R / "v9" / "module_registry_dump.json")
+    write_csv("Fig1b_Fig2a_registry_fidelity.csv", ["category", "fidelity", "modules"], sorted(Counter((m["category"], m["fidelity"]) for m in reg["modules"].values()).items()))
+    # v9 Figure 2: the acceptance matrix
+    mx9 = load(R / "v9" / "sample_data_matrix.json")
+    write_csv("Fig2b_matrix_by_dataset.csv", ["dataset", "cells", "complete", "refused", "crash", "skipped"],
+              [[d, x["cells"], x["complete"], x["refused"], x["crash"], x["skipped"]] for d, x in mx9["by_dataset"].items()])
+    write_csv("Fig2c_refusal_conditions.csv", ["condition", "cells"], mx9["all_reasons"])
+    # v9 Figure 3: the round trip and the engine against itself
+    eq9 = load(R / "v9" / "workflow_builder_equivalence.json")
+    det9 = load(R / "v9" / "determinism_before_after.json")
+    write_csv("Fig3b_round_trips.csv", ["playbook", "dataset", "steps", "statistics_compared", "plan_identical_after_round_trip", "layout_identical_after_round_trip",
+                                        "outcomes_identical_engine_repeat", "outcomes_identical_round_trip", "statistics_identical_engine_repeat", "statistics_identical_round_trip",
+                                        "statistics_max_relative_difference", "seconds_run_a", "seconds_run_b", "seconds_reloaded", "refused_steps"],
+              [[r["playbook"], r["dataset"], r["n_steps"], r["engine_repeat"]["statistics_compared_steps"], r["plan_identical_after_round_trip"], r["layout_identical_after_round_trip"],
+                r["engine_repeat"]["same_steps_and_outcomes"], r["round_trip"]["same_steps_and_outcomes"], r["engine_repeat"]["statistics_identical"],
+                r["round_trip"]["statistics_identical"], max(r["engine_repeat"]["max_relative_difference"], r["round_trip"]["max_relative_difference"]),
+                r["direct_a_seconds"], r["direct_b_seconds"], r["reloaded_seconds"],
+                " ".join(sorted(k for k, v in r["direct_steps"].items() if v["outcome"] != "step_complete"))] for r in eq9["round_trips"]])
+    write_csv("Fig3b_refusals.csv", ["case", "status", "expected", "detail"], [[r["case"], r["status"], r["expected"], r["detail"]] for r in eq9["refusals"]])
+    write_csv("Fig3c_determinism.csv", ["probe", "tree", "run", "value"],
+              [["procrustes_m2", tree, i + 1, v] for tree in ("before", "after") for i, v in enumerate(det9["procrustes"][tree]["m2"])] +
+              [["stream_frames_rejected", tree, 1, det9["event_stream"][tree]["frames_the_browser_rejects"]] for tree in ("before", "after")] +
+              [["stream_frames", tree, 1, det9["event_stream"][tree]["frames"]] for tree in ("before", "after")])
+    write_csv("SuppFig3_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
               [["version", v, "frozen at", tl["frozen_at"][v], ""] for v in tl["versions"]] +
               [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]]
          for v, e in tl["versions"].items() if e.get("content_first_in_software")] +
@@ -68,46 +89,46 @@ def source_data() -> None:
          for v, e in tl["versions"].items() if e.get("software_commit")] +
               [["set", s, k.replace("_", " "), e["time"], e["commit"]] for s in sets for k, e in tl["sets"][s].items()] +
               [["set", s, "a run of any version first committed", e["time"], e["commit"]] for s, e in tl["first_run_of_any_version"].items()])
-    write_csv("Fig1a_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
+    write_csv("SuppFig3_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
               [[s, v, t["status"][f"{s}|{v}"], c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]] for s in sets for v in PLANNERS
                for c in [t["cells"]["first"].get(f"{s}|{v}")] if c])
 
-    # Figure 2
+    # v9 Figure 5 (v8 Figure 2)
     tr = t["transfer"]["first"]
-    write_csv("Fig2a_repair_source.csv", ["iteration", "set", "refusals_before", "refusals_after", "n_to_refuse", "exact_before", "exact_after", "n_to_plan", "open_refusal_failures_before", "fixed"],
+    write_csv("Fig5a_repair_source.csv", ["iteration", "set", "refusals_before", "refusals_after", "n_to_refuse", "exact_before", "exact_after", "n_to_plan", "open_refusal_failures_before", "fixed"],
               [[k, e["repair_source"], d["refusals_before"], d["refusals_after"], d["n_refusal"], d["exact_before"], d["exact_after"], d["n_plan"],
                 d["open_refusal_failures_before"], len(d["refusal_gained"])] for k, e in tr.items() for d in [e["sets"][e["repair_source"]]]])
-    write_csv("Fig2b_blind_sets.csv", ["iteration", "pool", "sets", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_plan", "open_refusal_failures_before", "fixed"],
+    write_csv("Fig5b_blind_sets.csv", ["iteration", "pool", "sets", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_plan", "open_refusal_failures_before", "fixed"],
               [[k, name, " ".join(e[name]["sets"]), e[name]["refusal_gained"], e[name]["refusal_lost"],
                 sum(len(e["sets"][s]["exact_gained"]) for s in e[name]["sets"]), sum(len(e["sets"][s]["exact_lost"]) for s in e[name]["sets"]),
                 e[name]["n_plan"], e[name]["open_refusal_failures_before"], e[name]["open_fixed"]]
                for k, e in tr.items() for name in ("strict_blind_pool", "blind_pool") if e[name]["sets"]])
-    write_csv("Fig2c_pools.csv", ["pool", "planner", "sets", "papers", "exact", "n_to_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals_correct", "n_to_refuse",
+    write_csv("Fig5c_pools.csv", ["pool", "planner", "sets", "papers", "exact", "n_to_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals_correct", "n_to_refuse",
                                   "refusal_bootstrap_low", "refusal_bootstrap_high"],
               [[name, v, " ".join(p["sets"]), r["n_papers"], r["plan"]["k"], r["plan"]["n"], *r["plan"]["cluster_bootstrap95"],
                 r["refusal"]["k"], r["refusal"]["n"], *r["refusal"]["cluster_bootstrap95"]]
                for name, p in t["pools"].items() if name.startswith("first|") for v, r in p["versions"].items()])
     blind_all = [s for s in sets if all(t["status"].get(f"{s}|{v}") == "blind" for v in PLANNERS[:5])]
-    write_csv("Fig2e_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
+    write_csv("Fig5e_decomposition.csv", ["set", "planner", "exact", "extra_only", "part_of_reference", "refused", "without_reference"],
               [[s, v, *[t["cells"]["first"][f"{s}|{v}"]["decomposition"][k] for k in ("exact", "extra only", "part of reference", "refused", "without reference")]]
                for s in blind_all for v in ("base", "it4")])      # the eight rows panel e draws
 
-    write_csv("Fig2d_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
+    write_csv("Fig5d_paired.csv", ["pool", "before", "after", "endpoint", "k_before", "n_before", "k_after", "n_after", "difference_points", "ci_low", "ci_high", "share_resamples_le_zero", "papers_up", "papers_down", "papers_unchanged", "items_gained", "items_lost"],
               [[key.split("|")[1], r["before_version"], r["after_version"], kind, x["before"][0], x["before"][1], x["after"][0], x["after"][1], x["difference_points"], *x["paired_cluster_bootstrap95_points"],
                 x["share_of_resamples_below_zero"], x["papers_up"], x["papers_down"], x["papers_unchanged"], x["items_gained"], x["items_lost"]]
                for key, r in t.get("paired", {}).items() if key.startswith("first|") for kind in ("plan", "refusal") for x in [r[kind]]])
-    write_csv("Fig3d_repeats.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal", "requests_where_runs_differ", "n_requests"],
+    write_csv("SuppFig4d_repeats.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal", "requests_where_runs_differ", "n_requests"],
               [[key.split("|")[0], key.split("|")[1], i + 1, x["exact"], r["n_plan"], x["refusals"], r["n_refusal"], r["requests_where_runs_differ"], r["n_requests"]]
                for key, r in t.get("repeats", {}).items() for i, x in enumerate(r["runs"])])
-    write_csv("Fig1a_cells_status.csv", ["set", "planner", "status", "partly_exposed", "version_frozen", "frozen_evidenced_in", "items_committed", "run_committed"],
+    write_csv("SuppFig3_cells_status.csv", ["set", "planner", "status", "partly_exposed", "version_frozen", "frozen_evidenced_in", "items_committed", "run_committed"],
               [[c["set"], c["version"], c["status"], c["partly_exposed"], c["version_frozen"], c["frozen_evidenced_in"], c["items_committed"], c["this_version_first_run_committed"]] for c in tl["cells"]])
 
-    # Figure 3
-    write_csv("Fig4a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
+    # v9 Supplementary Figures 3 and 5 (v8 Figures 1 and 4)
+    write_csv("SuppFig5a_labels.csv", ["set", "requests", "plan_first", "refusal_first", "plan_second", "refusal_second", "unresolved"],
               [[s, x["n_items"], x["first_labels"]["plan"], x["first_labels"]["refusal"], x["v2_labels"]["plan"], x["v2_labels"]["refusal"], x["n_unresolved"]] for s, x in ra["sets"].items()])
     db = load(PB / "transfer_analysis.json").get("debatable", {})
     if db:
-        write_csv("Fig4b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
+        write_csv("SuppFig5b_debatable.csv", ["set", "plan_flagged", "plan_total", "refusal_flagged", "refusal_total"],
                   [[s, d.get("plan_flagged"), d.get("plan_total"), d.get("refusal_flagged"), d.get("refusal_total")] for s, d in sorted(db.items())])
     def _variant_rows(labels, variant, label, ss, planners):
         out = []
@@ -127,7 +148,7 @@ def source_data() -> None:
                 for v in planners for k in ("first", "v2", "first_minus_disputed", "v2_minus_disputed") if all(f"{s}_{v}|{k}" in ra["runs"] for s in ss)]
 
     # the rule rows cover the panel's E–H block; the language-model rows its G,H block
-    write_csv("Fig4d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
+    write_csv("SuppFig5d_rescoring.csv", ["sets", "planner", "variant", "exact", "n_exact", "refusals", "n_refusals"],
               _runs_rows(blind_all, [v for v in PLANNERS if not v.startswith("llm")]) +
               _runs_rows(lm_blind_sets, [v for v in PLANNERS if v.startswith("llm")]) +
               _variant_rows("first", "not_debatable", "first_minus_debatable", blind_all, [v for v in PLANNERS if not v.startswith("llm")])
@@ -136,43 +157,43 @@ def source_data() -> None:
               + _variant_rows("v2", "not_debatable", "v2_minus_debatable", lm_blind_sets, [v for v in PLANNERS if v.startswith("llm")]))
 
     # panel/CSV consistency (round-8 R3-M4): the rows a panel draws must be the rows its source data holds
-    fig2e_rows = [r for r in (SD / "Fig2e_decomposition.csv").read_text().splitlines()[1:] if r]
+    fig2e_rows = [r for r in (SD / "Fig5e_decomposition.csv").read_text().splitlines()[1:] if r]
     assert len(fig2e_rows) == 2 * len(blind_all) and {r.split(",")[1] for r in fig2e_rows} == {"base", "it4"}, fig2e_rows
-    fig4d_variants = {r.split(",")[2] for r in (SD / "Fig4d_rescoring.csv").read_text().splitlines()[1:] if r}
+    fig4d_variants = {r.split(",")[2] for r in (SD / "SuppFig5d_rescoring.csv").read_text().splitlines()[1:] if r}
     assert {"first_minus_debatable", "v2_minus_debatable"} <= fig4d_variants, fig4d_variants
-    write_csv("Fig4c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
+    write_csv("SuppFig5c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                       "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed"],
               [[s, x["n_items"], *[x["agreement"][k] for k in ("decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                                                "kappa_decision_r1_r2", "kappa_decision_r1_first")],
                 x["n_changed_from_first"], x["n_unresolved"], x["n_debatable"], x["n_disputed"]] for s, x in ra["sets"].items()])
 
-    # Figure 4
+    # v9 Figure 4 (v8 Figure 5)
     ent = load(PP / "entities_table.json")["rows"]
-    write_csv("Fig5b_entities.csv", ["run", "tier", "values"],
+    write_csv("Fig4b_entities.csv", ["run", "tier", "values"],
               [[run, tier, n] for (run, tier), n in sorted(Counter((r["run"], r["tier"]) for r in ent).items())])
     cov = load(PP / "coverage_summary.json")["papers"]
-    write_csv("Fig5a_coverage.csv", ["paper", "analysis_steps_in_plan", "analyses_in_methods", "planned_same", "planned_different_or_partial", "not_planned", "plan_steps_without_analysis"],
+    write_csv("Fig4a_coverage.csv", ["paper", "analysis_steps_in_plan", "analyses_in_methods", "planned_same", "planned_different_or_partial", "not_planned", "plan_steps_without_analysis"],
               [[p["paper"], p["plan_steps_analysis"], p["analyses_in_methods"], p["planned_same"], p["planned_different_or_partial"], p["not_planned"], len(p["unmatched_steps"])] for p in cov])
     own = load(PP / "own_data_comparison.json")
-    write_csv("Fig5c_own_data.csv", ["statement", "in_the_paper", "reading", "platform_and_independent_values"],
+    write_csv("Fig4c_own_data.csv", ["statement", "in_the_paper", "reading", "platform_and_independent_values"],
               [[k, v["paper"], v["reading"], json.dumps({q: v[q] for q in v if q not in ("paper", "reading")}, ensure_ascii=False)] for k, v in own.items() if k.startswith("S")])
     pro = load(R / "entity_cross_study_probes.json")["probes"]
-    write_csv("Fig5d_probes.csv", ["verdict", "source_schema", "column", "class", "target_schema", "returned", "tier"],
+    write_csv("Fig4d_probes.csv", ["verdict", "source_schema", "column", "class", "target_schema", "returned", "tier"],
               [[x["verdict"], x["source"], x["column"], x["class"] or "", x["target"], x["hit"] or "", x["method"] or ""] for x in pro])
-    # Supplementary Figure 2 and the earlier main figures' data
+    # Supplementary Figure 2 and v9 Supplementary Figure 4 (v8 Figure 3)
     dev = load(PB / "aggregate.json")
-    write_csv("Fig3a_lm_source.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal"],
+    write_csv("SuppFig4a_lm_source.csv", ["set", "prompt", "run", "exact", "n_plan", "refusals", "n_refusal"],
               [[s, p_, "first", c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]]
                for s in sorted({k.split("|")[0] for k in t_cells}) for p_ in ("llmv0", "llmv1")
                for c in [t_cells.get(f"{s}|{p_}")] if c])
     tr1 = t.get("transfer", {}).get("first", {}).get("llmv1")
     if tr1:
-        write_csv("Fig3b_lm_blind.csv", ["set", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_refuse", "n_to_plan"],
+        write_csv("SuppFig4b_lm_blind.csv", ["set", "refusal_gained", "refusal_lost", "exact_gained", "exact_lost", "n_to_refuse", "n_to_plan"],
                   [[s, len(d["refusal_gained"]), len(d["refusal_lost"]), len(d["exact_gained"]), len(d["exact_lost"]), d["n_refusal"], d["n_plan"]]
                    for s, d in sorted(tr1["sets"].items())])
     common = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt")
     if common:
-        write_csv("Fig3c_lm_common.csv", ["planner", "exact", "n_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals", "n_refusal", "refusal_bootstrap_low", "refusal_bootstrap_high"],
+        write_csv("SuppFig4c_lm_common.csv", ["planner", "exact", "n_plan", "exact_bootstrap_low", "exact_bootstrap_high", "refusals", "n_refusal", "refusal_bootstrap_low", "refusal_bootstrap_high"],
                   [[v, r["plan"]["k"], r["plan"]["n"], r["plan"]["cluster_bootstrap95"][0], r["plan"]["cluster_bootstrap95"][1],
                     r["refusal"]["k"], r["refusal"]["n"], r["refusal"]["cluster_bootstrap95"][0], r["refusal"]["cluster_bootstrap95"][1]]
                    for v, r in common["versions"].items()])
@@ -188,12 +209,13 @@ def sha(p: Path) -> str:
 
 def package() -> None:
     for script in ("session_ledger.py",            # first: Table S47 must be built from the current ledger
-                   "heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "build_supplementary.py",
-                   "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
+                   "heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "make_table_plan_sources.py",
+                   "build_supplementary.py", "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "check_claims.py")], check=True)
-    for fig in ("make_fig1_protocol_v5.py", "make_fig2_transfer_v5.py", "make_fig3_lm_prompt_v5.py", "make_fig4_relabel_v5.py", "make_fig5_plans_entities_v5.py",
-                "make_suppfig2_development_v1.py"):
+    for fig in ("make_fig1_architecture_v9.py", "make_fig2_library_matrix_v9.py", "make_fig3_builder_v9.py", "make_fig4_plans_entities_v9.py",
+                "make_fig5_blind_evaluation_v9.py", "make_suppfig2_development_v1.py", "make_suppfig3_timeline_v9.py",
+                "make_suppfig4_language_model_v9.py", "make_suppfig5_relabel_v9.py"):
         subprocess.run([sys.executable, str(FIG / "src" / fig)], check=True, capture_output=True, cwd=str(FIG / "src"))
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_docx.py")], check=True)
     if PKG.exists():
@@ -213,9 +235,11 @@ def package() -> None:
                    check=True, capture_output=True)
     raw.unlink()
     sub = FIG / "submission"
-    names = {"Fig1_protocol.pdf": "Fig1", "Fig2_transfer.pdf": "Fig2", "Fig3_lm_prompt.pdf": "Fig3", "Fig4_relabel.pdf": "Fig4",
-             "Fig5_plans_entities.pdf": "Fig5",
-             "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2"}
+    names = {"Fig1_architecture.pdf": "Fig1", "Fig2_library_matrix.pdf": "Fig2", "Fig3_builder.pdf": "Fig3", "Fig4_plans_entities.pdf": "Fig4",
+             "Fig5_blind_evaluation.pdf": "Fig5",
+             "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2",
+             "SupplementaryFig3_timeline.pdf": "Supplementary_Figure_3", "SupplementaryFig4_language_model.pdf": "Supplementary_Figure_4",
+             "SupplementaryFig5_relabel.pdf": "Supplementary_Figure_5"}
     with tempfile.TemporaryDirectory() as tmp:
         for src, name in names.items():
             shutil.copy(sub / src, PKG / "figures" / f"{name}.pdf")
@@ -223,7 +247,7 @@ def package() -> None:
             im = Image.open(Path(f"{tmp}/{name}-1.png"))
             im.save(PKG / "figures" / f"{name}.tiff", compression="tiff_lzw", dpi=(600, 600))
             print(f"   {name}: {im.size[0]}x{im.size[1]} px")
-    shutil.copy(R / "table1_heldout.md", PKG / "tables" / "Table1_planner_versions_against_request_sets.md")
+    shutil.copy(R / "table1_plan_sources.md", PKG / "tables" / "Table1_plan_sources.md")
     shutil.copy(R / "supplementary_tables.md", PKG / "tables" / "supplementary_tables.md")
     for f in sorted(SD.glob("*.csv")):
         shutil.copy(f, PKG / "source_data" / f.name)
@@ -238,10 +262,10 @@ def package() -> None:
         "# Submission package: Meta2bAnalyst (Nature Methods, Article)\n\n"
         "Built " + subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip() + " by scripts/build_submission_package.py.\n\n"
         "- text/manuscript.docx — main text with figures after the legends and tables at the end\n"
-        "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–2\n"
+        "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–5\n"
         f"- text/supplementary_tables.docx — Tables S1–S{len(load(R / 'si_table_numbers.json'))} (landscape)\n"
         "- text/cover_letter.docx\n"
-        "- figures/ — Figs. 1–5 and Supplementary Figs. 1–2 as PDF (vector) and TIFF (600 dpi)\n"
+        "- figures/ — Figs. 1–5 and Supplementary Figs. 1–5 as PDF (vector) and TIFF (600 dpi)\n"
         "- source_data/ — one CSV per figure panel\n"
         "- ITEMS_FOR_AUTHORS.md — what still needs the authors\n")
     manifest = {str(p.relative_to(PKG)): {"sha256": sha(p), "bytes": p.stat().st_size}

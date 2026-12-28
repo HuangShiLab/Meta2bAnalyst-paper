@@ -1,0 +1,263 @@
+{
+ "_meta": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "how": "frontend/src/lib/demoDatasets.ts and the tables under frontend/public/examples/demo/"
+ },
+ "n_datasets": 7,
+ "n_public": 3,
+ "datasets": [
+  {
+   "id": "microbiome",
+   "label": "Microbiome",
+   "description": "Huang mBio 2021 · 261-sample genus abundance table + metadata (19 clinical/visit variables)",
+   "n_files": 2,
+   "tables": [
+    {
+     "name": "Matched_microbes_abd_261.tsv",
+     "file_type": "microbiome",
+     "shape": [
+      45,
+      261
+     ]
+    },
+    {
+     "name": "Matched_metadata_261.tsv",
+     "file_type": "metadata",
+     "shape": [
+      261,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metabolome",
+   "label": "Metabolome",
+   "description": "Huang mBio 2021 · 261-sample metabolite abundance table + metadata",
+   "n_files": 2,
+   "tables": [
+    {
+     "name": "Matched_metabolites_abd_261.txt",
+     "file_type": "metabolome",
+     "shape": [
+      1125,
+      261
+     ]
+    },
+    {
+     "name": "Matched_metabolites_metadata_261.txt",
+     "file_type": "metadata",
+     "shape": [
+      261,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-omics",
+   "label": "Multi-omics",
+   "description": "Microbiome + metabolome (2 files each); merged 19-variable metadata uploaded last as the unified metadata",
+   "n_files": 4,
+   "tables": [
+    {
+     "name": "Matched_microbes_abd_261.tsv",
+     "file_type": "microbiome",
+     "shape": [
+      45,
+      261
+     ]
+    },
+    {
+     "name": "Matched_metabolites_abd_261.txt",
+     "file_type": "metabolome",
+     "shape": [
+      1125,
+      261
+     ]
+    },
+    {
+     "name": "Matched_metabolites_metadata_261.txt",
+     "file_type": "metadata",
+     "shape": [
+      261,
+      16
+     ]
+    },
+    {
+     "name": "Matched_metadata_261.tsv",
+     "file_type": "metadata",
+     "shape": [
+      261,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multi-site-multi-omics",
+   "label": "Multi-site Multi-omics",
+   "description": "Saliva + urine: GTDB microbiome tables, saliva neg/pos metabolome tables and per-site metadata (6 files)",
+   "n_files": 6,
+   "tables": [
+    {
+     "name": "Urine_microbiome_GTDB_abd.txt",
+     "file_type": "microbiome",
+     "shape": [
+      5186,
+      101
+     ]
+    },
+    {
+     "name": "Saliva_microbiome_GTDB_abd.txt",
+     "file_type": "microbiome",
+     "shape": [
+      5186,
+      101
+     ]
+    },
+    {
+     "name": "metabolome_neg_saliva_renamed.csv",
+     "file_type": "metabolome",
+     "shape": [
+      101,
+      844
+     ]
+    },
+    {
+     "name": "metabolome_pos_saliva_renamed.csv",
+     "file_type": "metabolome",
+     "shape": [
+      101,
+      1302
+     ]
+    },
+    {
+     "name": "Urine_metadata.txt",
+     "file_type": "metadata",
+     "shape": [
+      101,
+      5
+     ]
+    },
+    {
+     "name": "Saliva_metadata.txt",
+     "file_type": "metadata",
+     "shape": [
+      101,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hmp2-ibd-multi-omics",
+   "label": "IBD Multi-omics (HMP2)",
+   "description": "Public · IBDMDB/HMP2, Lloyd-Price 2019: 106 participants (CD / UC / nonIBD), one sample each ·  578 MetaPhlAn species + 2,000 metabolite features, paired by participant · diagnosis, site, age, sex",
+   "n_files": 3,
+   "tables": [
+    {
+     "name": "HMP2_species.tsv",
+     "file_type": "microbiome",
+     "shape": [
+      578,
+      106
+     ]
+    },
+    {
+     "name": "HMP2_metabolites.tsv",
+     "file_type": "metabolome",
+     "shape": [
+      2000,
+      106
+     ]
+    },
+    {
+     "name": "HMP2_metadata.tsv",
+     "file_type": "metadata",
+     "shape": [
+      106,
+      9
+     ]
+    }
+   ],
+   "group_column": "diagnosis",
+   "groups": {
+    "CD": 50,
+    "UC": 30,
+    "nonIBD": 26
+   },
+   "n_participants": 106
+  },
+  {
+   "id": "metacardis-cardiometabolic",
+   "label": "Cardiometabolic Multi-omics (MetaCardis)",
+   "description": "Public · Fromentin 2022 Nat Med: 843 participants (HC / MMC / UMCC / IHD), one sample each ·  729 gut species + 1,212 named serum metabolites, paired by participant · status, age, sex, BMI, diabetes, CRP",
+   "n_files": 3,
+   "tables": [
+    {
+     "name": "MetaCardis_species.tsv",
+     "file_type": "microbiome",
+     "shape": [
+      729,
+      843
+     ]
+    },
+    {
+     "name": "MetaCardis_serum_metabolites.tsv",
+     "file_type": "metabolome",
+     "shape": [
+      1212,
+      843
+     ]
+    },
+    {
+     "name": "MetaCardis_metadata.tsv",
+     "file_type": "metadata",
+     "shape": [
+      843,
+      14
+     ]
+    }
+   ],
+   "group_column": "status",
+   "groups": {
+    "HC": 220,
+    "IHD": 260,
+    "MMC": 239,
+    "UMCC": 124
+   },
+   "n_participants": 843
+  },
+  {
+   "id": "crc-shotgun",
+   "label": "CRC Shotgun (Thomas 2019)",
+   "description": "Public · Thomas 2019 Nat Med: 193 stool metagenomes (101 CRC / 92 control) ·  241 species relative abundances (MetaPhlAn) + group metadata",
+   "n_files": 2,
+   "tables": [
+    {
+     "name": "thomas_species_abundance.tsv",
+     "file_type": "microbiome",
+     "shape": [
+      241,
+      193
+     ]
+    },
+    {
+     "name": "thomas_metadata.tsv",
+     "file_type": "metadata",
+     "shape": [
+      193,
+      2
+     ]
+    }
+   ],
+   "group_column": "Group",
+   "groups": {
+    "CRC": 101,
+    "control": 92
+   },
+   "n_participants": 193
+  }
+ ]
+}

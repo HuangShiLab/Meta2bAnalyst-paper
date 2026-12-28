@@ -1,0 +1,30 @@
+{
+ "_meta": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "how": "test functions counted per file (def test_); fixtures named = string literals in the file that match a playbook file or a paper-plan fixture at the commit"
+ },
+ "playbooks": {
+  "file": "test_playbooks.py",
+  "tests": 41,
+  "playbooks_named": [
+   "case_control_16s",
+   "longitudinal_multiomics",
+   "multiomics_protocol_core",
+   "multiomics_protocol_knowledge",
+   "multiomics_protocol_prediction",
+   "multiomics_protocol_subtyping",
+   "paired_intervention_16s"
+  ]
+ },
+ "paper_plans": {
+  "file": "test_paper2agent_regression.py",
+  "tests": 23,
+  "paper_plans_named": [
+   "huang2021_mbio",
+   "lloydprice2019_ibd",
+   "shibl2025_oral_obesity",
+   "zhang2026_multisite",
+   "zhou2019_prediabetes"
+  ]
+ }
+}

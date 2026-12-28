@@ -1,154 +1,8 @@
 [
  {
-  "placeholder": "{{N:sets.research_papers}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:sets.items}}",
-  "value": 490,
-  "text": "490"
- },
- {
-  "placeholder": "{{N:repair_pcts|pcts}}",
-  "value": [
-   29,
-   25,
-   2,
-   5
-  ],
-  "text": "29%, 25%, 2% and 5%"
- },
- {
-  "placeholder": "{{N:every.base.exact}}",
-  "value": 40,
-  "text": "40"
- },
- {
-  "placeholder": "{{N:every.it4.exact}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:every.n_plan}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:every.base.refusals}}",
-  "value": 117,
-  "text": "117"
- },
- {
-  "placeholder": "{{N:every.it4.refusals}}",
-  "value": 149,
-  "text": "149"
- },
- {
-  "placeholder": "{{N:every.n_refusal}}",
-  "value": 187,
-  "text": "187"
- },
- {
-  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
-  "value": 29,
-  "text": "29"
- },
- {
-  "placeholder": "{{N:lm_blind_all.n_plan}}",
-  "value": 32,
-  "text": "32"
- },
- {
-  "placeholder": "{{N:modules.n}}",
-  "value": 66,
-  "text": "66"
- },
- {
-  "placeholder": "{{N:repair_pcts|pcts}}",
-  "value": [
-   29,
-   25,
-   2,
-   5
-  ],
-  "text": "29%, 25%, 2% and 5%"
- },
- {
-  "placeholder": "{{N:every.base.exact}}",
-  "value": 40,
-  "text": "40"
- },
- {
-  "placeholder": "{{N:every.it4.exact}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:every.n_plan}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:every.base.refusals}}",
-  "value": 117,
-  "text": "117"
- },
- {
-  "placeholder": "{{N:every.it4.refusals}}",
-  "value": 149,
-  "text": "149"
- },
- {
-  "placeholder": "{{N:every.n_refusal}}",
-  "value": 187,
-  "text": "187"
- },
- {
-  "placeholder": "{{N:paired.base_it4.plan.diff|+d}}",
-  "value": 14.5,
-  "text": "+14"
- },
- {
-  "placeholder": "{{N:paired.base_it4.plan.ci|ci}}",
-  "value": [
-   4.4,
-   23.3
-  ],
-  "text": "+4.4 to +23.3"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.diff|+d}}",
-  "value": 17.1,
-  "text": "+17"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.ci|ci}}",
-  "value": [
-   11.3,
-   24.3
-  ],
-  "text": "+11.3 to +24.3"
- },
- {
-  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
-  "value": 29,
-  "text": "29"
- },
- {
-  "placeholder": "{{N:lm_blind_all.n_plan}}",
-  "value": 32,
-  "text": "32"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_before}}",
-  "value": 20,
-  "text": "20"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
-  "value": 24,
-  "text": "24"
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
  },
  {
   "placeholder": "{{N:coverage.same}}",
@@ -161,1023 +15,287 @@
   "text": "161"
  },
  {
-  "placeholder": "{{N:probes.n}}",
-  "value": 455,
-  "text": "455"
- },
- {
-  "placeholder": "{{N:probes.false_hits}}",
-  "value": 38,
-  "text": "38"
- },
- {
-  "placeholder": "{{N:probes.misses}}",
-  "value": 14,
-  "text": "14"
- },
- {
-  "placeholder": "{{N:probes.with_counterpart}}",
-  "value": 22,
-  "text": "22"
- },
- {
-  "placeholder": "{{N:timeline.hash_commit_gap_min.it1}}",
-  "value": 43.2,
-  "text": "43.2"
- },
- {
-  "placeholder": "{{N:timeline.hash_commit_gap_min.it2}}",
-  "value": 9.7,
-  "text": "9.7"
- },
- {
-  "placeholder": "{{N:timeline.hash_commit_gap_min.it3}}",
-  "value": 6.8,
-  "text": "6.8"
- },
- {
-  "placeholder": "{{N:timeline.hash_commit_gap_min.it4}}",
-  "value": 34.1,
-  "text": "34.1"
- },
- {
-  "placeholder": "{{N:sets.items}}",
-  "value": 490,
-  "text": "490"
- },
- {
-  "placeholder": "{{N:sets.research_papers}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:sets.plan}}",
-  "value": 171,
-  "text": "171"
- },
- {
-  "placeholder": "{{N:sets.refusal}}",
-  "value": 319,
-  "text": "319"
- },
- {
-  "placeholder": "{{N:sets.microbiome_only}}",
-  "value": 195,
-  "text": "195"
- },
- {
-  "placeholder": "{{N:sets.two_omics}}",
-  "value": 240,
-  "text": "240"
- },
- {
-  "placeholder": "{{N:sets.metabolome_only}}",
-  "value": 50,
-  "text": "50"
- },
- {
-  "placeholder": "{{N:sets.empty}}",
-  "value": 5,
-  "text": "5"
- },
- {
-  "placeholder": "{{N:timeline.rerun_scope.cells}}",
-  "value": 25,
-  "text": "25"
- },
- {
-  "placeholder": "{{N:modules.n}}",
-  "value": 66,
-  "text": "66"
- },
- {
-  "placeholder": "{{N:repair_points|pcts}}",
-  "value": [
-   40,
-   35,
-   30,
-   21
-  ],
-  "text": "40%, 35%, 30% and 21%"
- },
- {
-  "placeholder": "{{N:repair_strict|pcts}}",
-  "value": [
-   29,
-   25,
-   2,
-   5
-  ],
-  "text": "29%, 25%, 2% and 5%"
- },
- {
-  "placeholder": "{{N:repair_strict_wilson|join}}",
-  "value": [
-   "21–39",
-   "17–36",
-   "0–13",
-   "1–17"
-  ],
-  "text": "21–39, 17–36, 0–13 and 1–17"
- },
- {
-  "placeholder": "{{N:repair_strict_signed|signed}}",
-  "value": [
-   19,
-   15,
-   1,
-   1
-  ],
-  "text": "+19, +15, +1 and +1"
- },
- {
-  "placeholder": "{{N:repair_strict_exact|join}}",
-  "value": [
-   "-1 of 113",
-   "+12 of 101",
-   "+4 of 83",
-   "+1 of 83"
-  ],
-  "text": "-1 of 113, +12 of 101, +4 of 83 and +1 of 83"
- },
- {
-  "placeholder": "{{N:repair_wide_fixed.1}}",
-  "value": "21 of 87",
-  "text": "21 of 87"
- },
- {
-  "placeholder": "{{N:repair_wide.1}}",
-  "value": 24,
-  "text": "24"
- },
- {
-  "placeholder": "{{N:repair_wide_fixed.2}}",
-  "value": "2 of 64",
-  "text": "2 of 64"
- },
- {
-  "placeholder": "{{N:repair_wide.2}}",
-  "value": 3,
-  "text": "3"
- },
- {
-  "placeholder": "{{N:cells.E.it4.exact}}",
-  "value": 5,
-  "text": "5"
- },
- {
-  "placeholder": "{{N:cells.E.it4.n_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:cells.E.base.exact}}",
-  "value": 4,
-  "text": "4"
- },
- {
-  "placeholder": "{{N:cells.E.it4.refusals}}",
-  "value": 46,
-  "text": "46"
- },
- {
-  "placeholder": "{{N:cells.E.it4.n_refusal}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:cells.E.base.refusals}}",
-  "value": 34,
-  "text": "34"
- },
- {
-  "placeholder": "{{N:cells.F.it4.exact}}",
-  "value": 23,
-  "text": "23"
- },
- {
-  "placeholder": "{{N:cells.F.it4.n_plan}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:cells.F.base.exact}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:cells.F.it4.refusals}}",
-  "value": 37,
-  "text": "37"
- },
- {
-  "placeholder": "{{N:cells.F.it4.n_refusal}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:cells.F.base.refusals}}",
-  "value": 30,
-  "text": "30"
- },
- {
-  "placeholder": "{{N:paired.base_it4.papers}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:every.base.exact}}",
-  "value": 40,
-  "text": "40"
- },
- {
-  "placeholder": "{{N:every.it4.exact}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:every.n_plan}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:every.base.refusals}}",
-  "value": 117,
-  "text": "117"
- },
- {
-  "placeholder": "{{N:every.it4.refusals}}",
-  "value": 149,
-  "text": "149"
- },
- {
-  "placeholder": "{{N:every.n_refusal}}",
-  "value": 187,
-  "text": "187"
- },
- {
-  "placeholder": "{{N:paired.base_it4.plan.diff|+d}}",
-  "value": 14.5,
-  "text": "+14"
- },
- {
-  "placeholder": "{{N:paired.base_it4.plan.ci|ci}}",
-  "value": [
-   4.4,
-   23.3
-  ],
-  "text": "+4.4 to +23.3"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.diff|+d}}",
-  "value": 17.1,
-  "text": "+17"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.ci|ci}}",
-  "value": [
-   11.3,
-   24.3
-  ],
-  "text": "+11.3 to +24.3"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.up}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:paired.base_it4.refusal.down}}",
-  "value": 0,
-  "text": "0"
- },
- {
-  "placeholder": "{{N:prereg.first.F_base_it4.refusals_before}}",
-  "value": 30,
-  "text": "30"
- },
- {
-  "placeholder": "{{N:prereg.first.F_base_it4.refusals_after}}",
-  "value": 37,
-  "text": "37"
- },
- {
-  "placeholder": "{{N:prereg.first.F_base_it4.n_refusal}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:ef_reg.exact}}",
-  "value": 28,
-  "text": "28"
- },
- {
-  "placeholder": "{{N:ef_reg.n_plan}}",
-  "value": 51,
-  "text": "51"
- },
- {
-  "placeholder": "{{N:ef_reg.exact_wilson.0}}",
-  "value": 41,
-  "text": "41"
- },
- {
-  "placeholder": "{{N:ef_reg.exact_wilson.1}}",
-  "value": 68,
-  "text": "68"
- },
- {
-  "placeholder": "{{N:ef_reg.exact_ci.0}}",
-  "value": 33,
-  "text": "33"
- },
- {
-  "placeholder": "{{N:ef_reg.exact_ci.1}}",
-  "value": 68,
-  "text": "68"
- },
- {
-  "placeholder": "{{N:ef_reg.refusals}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:ef_reg.n_refusal}}",
-  "value": 110,
-  "text": "110"
- },
- {
-  "placeholder": "{{N:ef_reg.refusal_wilson.0}}",
-  "value": 67,
-  "text": "67"
- },
- {
-  "placeholder": "{{N:ef_reg.refusal_wilson.1}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:ef_reg.refusal_ci.0}}",
-  "value": 67,
-  "text": "67"
- },
- {
-  "placeholder": "{{N:ef_reg.refusal_ci.1}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:ef_reg.v2.exact}}",
-  "value": 26,
-  "text": "26"
- },
- {
-  "placeholder": "{{N:ef_reg.v2.n_plan}}",
-  "value": 47,
-  "text": "47"
- },
- {
-  "placeholder": "{{N:ef_reg.v2.refusals}}",
-  "value": 82,
-  "text": "82"
- },
- {
-  "placeholder": "{{N:ef_reg.v2.n_refusal}}",
-  "value": 108,
-  "text": "108"
- },
- {
-  "placeholder": "{{N:blind_base_all.exact}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:blind_base_all.n_plan}}",
-  "value": 171,
-  "text": "171"
- },
- {
-  "placeholder": "{{N:blind_base_all.exact_ci.0}}",
-  "value": 41,
-  "text": "41"
- },
- {
-  "placeholder": "{{N:blind_base_all.exact_ci.1}}",
-  "value": 57,
-  "text": "57"
- },
- {
-  "placeholder": "{{N:blind_base_all.refusals}}",
-  "value": 189,
-  "text": "189"
- },
- {
-  "placeholder": "{{N:blind_base_all.n_refusal}}",
-  "value": 319,
-  "text": "319"
- },
- {
-  "placeholder": "{{N:blind_base_all.refusal_ci.0}}",
-  "value": 54,
-  "text": "54"
- },
- {
-  "placeholder": "{{N:blind_base_all.refusal_ci.1}}",
-  "value": 64,
-  "text": "64"
- },
- {
-  "placeholder": "{{N:every.it4.exact}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:every.n_plan}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:every.it4.refusals}}",
-  "value": 149,
-  "text": "149"
- },
- {
-  "placeholder": "{{N:every.n_refusal}}",
-  "value": 187,
-  "text": "187"
- },
- {
-  "placeholder": "{{N:sets.min_sources}}",
-  "value": 4,
-  "text": "4"
- },
- {
-  "placeholder": "{{N:sets.max_sources}}",
-  "value": 7,
-  "text": "7"
- },
- {
-  "placeholder": "{{N:cells.F.it4.exact}}",
-  "value": 23,
-  "text": "23"
- },
- {
-  "placeholder": "{{N:cells.F.it4.n_plan}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:strata.upstream.it4.n_refusal}}",
-  "value": 81,
-  "text": "81"
- },
- {
-  "placeholder": "{{N:strata.upstream.it4.refusals}}",
-  "value": 78,
-  "text": "78"
- },
- {
-  "placeholder": "{{N:strata.upstream.base.refusals}}",
-  "value": 57,
-  "text": "57"
- },
- {
-  "placeholder": "{{N:strata.analysis-level.it4.n_refusal}}",
-  "value": 106,
-  "text": "106"
- },
- {
-  "placeholder": "{{N:strata.analysis-level.it4.refusals}}",
-  "value": 71,
-  "text": "71"
- },
- {
-  "placeholder": "{{N:strata.analysis-level.base.refusals}}",
-  "value": 60,
-  "text": "60"
- },
- {
-  "placeholder": "{{N:prompts.llmv0.words}}",
-  "value": 172,
-  "text": "172"
- },
- {
-  "placeholder": "{{N:prompts.llmv0.sha}}",
-  "value": "a15c1706",
-  "text": "a15c1706"
- },
- {
-  "placeholder": "{{N:lm_v0_all.exact}}",
-  "value": 140,
-  "text": "140"
- },
- {
-  "placeholder": "{{N:lm_v0_all.n_plan}}",
-  "value": 171,
-  "text": "171"
- },
- {
-  "placeholder": "{{N:lm_v0_all.refusals}}",
-  "value": 297,
-  "text": "297"
- },
- {
-  "placeholder": "{{N:lm_v0_all.n_refusal}}",
-  "value": 319,
-  "text": "319"
- },
- {
-  "placeholder": "{{N:repeats.E_llmv0.differ}}",
-  "value": 6,
-  "text": "6"
- },
- {
-  "placeholder": "{{N:repeats.E_llmv0.n}}",
-  "value": 70,
-  "text": "70"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv0.differ}}",
-  "value": 5,
-  "text": "5"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv0.n}}",
-  "value": 91,
-  "text": "91"
- },
- {
-  "placeholder": "{{N:prompts.llmv1.words}}",
-  "value": 1005,
-  "text": "1005"
- },
- {
-  "placeholder": "{{N:prompts.llmv1.sha}}",
-  "value": "2b29fe22",
-  "text": "2b29fe22"
- },
- {
-  "placeholder": "{{N:lm_repair.0.changes}}",
-  "value": 11,
-  "text": "11"
- },
- {
-  "placeholder": "{{N:cells.F.llmv1.exact}}",
-  "value": 34,
-  "text": "34"
- },
- {
-  "placeholder": "{{N:cells.F.llmv1.n_plan}}",
-  "value": 36,
-  "text": "36"
- },
- {
-  "placeholder": "{{N:cells.F.llmv1.refusals}}",
-  "value": 51,
-  "text": "51"
- },
- {
-  "placeholder": "{{N:cells.F.llmv1.n_refusal}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.exact}}",
-  "value": 34,
-  "text": "34"
- },
- {
-  "placeholder": "{{N:cells.F.llmv0.refusals}}",
-  "value": 46,
-  "text": "46"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv1.differ}}",
-  "value": 1,
-  "text": "1"
- },
- {
-  "placeholder": "{{N:repeats.F_llmv1.n}}",
-  "value": 91,
-  "text": "91"
- },
- {
-  "placeholder": "{{N:cells.G.base.n_items}}",
-  "value": 42,
-  "text": "42"
- },
- {
-  "placeholder": "{{N:cells.H.base.n_items}}",
-  "value": 67,
-  "text": "67"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.refusals_before}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.refusals_after}}",
-  "value": 24,
-  "text": "24"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.n_refusal}}",
-  "value": 27,
-  "text": "27"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.exact_before}}",
-  "value": 11,
-  "text": "11"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.exact_after}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:prereg.first.G_base_it4.n_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:prereg.first.H_base_it4.refusals_before}}",
-  "value": 37,
-  "text": "37"
- },
- {
-  "placeholder": "{{N:prereg.first.H_base_it4.refusals_after}}",
-  "value": 42,
-  "text": "42"
- },
- {
-  "placeholder": "{{N:prereg.first.H_base_it4.n_refusal}}",
-  "value": 50,
-  "text": "50"
- },
- {
-  "placeholder": "{{N:prereg.first.H_base_it4.exact_before}}",
+  "placeholder": "{{N:v9.builder.playbooks_tried|w}}",
   "value": 9,
-  "text": "9"
+  "text": "nine"
  },
  {
-  "placeholder": "{{N:prereg.first.H_base_it4.exact_after}}",
-  "value": 11,
-  "text": "11"
+  "placeholder": "{{N:v9.matrix.n_datasets|w}}",
+  "value": 9,
+  "text": "nine"
  },
  {
-  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_before}}",
-  "value": 53,
-  "text": "53"
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
  },
  {
-  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_after}}",
-  "value": 66,
-  "text": "66"
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
  },
  {
-  "placeholder": "{{N:prereg.first.GH_base_it4.n_refusal}}",
-  "value": 77,
-  "text": "77"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_before}}",
-  "value": 20,
-  "text": "20"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
-  "value": 24,
-  "text": "24"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.n_plan}}",
-  "value": 32,
-  "text": "32"
- },
- {
-  "placeholder": "{{N:paired.H_only_base_it4.refusal.diff|p1}}",
-  "value": 10.0,
-  "text": "10.0"
- },
- {
-  "placeholder": "{{N:paired.H_only_base_it4.refusal.ci|ci}}",
-  "value": [
-   0.0,
-   23.1
-  ],
-  "text": "+0.0 to +23.1"
- },
- {
-  "placeholder": "{{N:prereg.first.G_llmv0_llmv1.refusals_before}}",
-  "value": 25,
-  "text": "25"
- },
- {
-  "placeholder": "{{N:prereg.first.G_llmv0_llmv1.refusals_after}}",
-  "value": 27,
-  "text": "27"
- },
- {
-  "placeholder": "{{N:prereg.first.G_llmv0_llmv1.n_refusal}}",
-  "value": 27,
-  "text": "27"
- },
- {
-  "placeholder": "{{N:prereg.first.G_llmv0_llmv1.exact_after}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:prereg.first.G_llmv0_llmv1.n_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_llmv0_llmv1.refusals_before}}",
-  "value": 73,
-  "text": "73"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_llmv0_llmv1.refusals_after}}",
-  "value": 75,
-  "text": "75"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_llmv0_llmv1.n_refusal}}",
-  "value": 77,
-  "text": "77"
- },
- {
-  "placeholder": "{{N:prereg.first.H_llmv0_llmv1.refusals_before}}",
-  "value": 48,
-  "text": "48"
- },
- {
-  "placeholder": "{{N:prereg.first.H_llmv0_llmv1.refusals_after}}",
-  "value": 48,
-  "text": "48"
- },
- {
-  "placeholder": "{{N:prereg.first.H_llmv0_llmv1.n_refusal}}",
-  "value": 50,
-  "text": "50"
- },
- {
-  "placeholder": "{{N:repeats.H_llmv0.exact.0}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:repeats.H_llmv0.exact.1}}",
-  "value": 17,
-  "text": "17"
- },
- {
-  "placeholder": "{{N:repeats.H_llmv0.exact.2}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:repeats.H_llmv0.n_plan}}",
-  "value": 17,
-  "text": "17"
- },
- {
-  "placeholder": "{{N:cells.G.llmv0.exact}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:cells.G.llmv0.n_plan}}",
-  "value": 15,
-  "text": "15"
- },
- {
-  "placeholder": "{{N:cells.G.llmv0.refusals}}",
-  "value": 25,
-  "text": "25"
- },
- {
-  "placeholder": "{{N:cells.G.llmv0.n_refusal}}",
-  "value": 27,
-  "text": "27"
- },
- {
-  "placeholder": "{{N:cells.G.it4.exact}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:cells.G.it4.refusals}}",
-  "value": 24,
-  "text": "24"
- },
- {
-  "placeholder": "{{N:cells.H.llmv0.exact}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:cells.H.llmv0.n_plan}}",
-  "value": 17,
-  "text": "17"
- },
- {
-  "placeholder": "{{N:cells.H.llmv0.refusals}}",
-  "value": 48,
-  "text": "48"
- },
- {
-  "placeholder": "{{N:cells.H.llmv0.n_refusal}}",
-  "value": 50,
-  "text": "50"
- },
- {
-  "placeholder": "{{N:cells.H.it4.exact}}",
-  "value": 11,
-  "text": "11"
- },
- {
-  "placeholder": "{{N:cells.H.it4.refusals}}",
-  "value": 42,
-  "text": "42"
- },
- {
-  "placeholder": "{{T:transfer_v2}}",
-  "value": 13,
-  "text": "13"
- },
- {
-  "placeholder": "{{N:relabel.agree_decisions}}",
-  "value": 474,
-  "text": "474"
- },
- {
-  "placeholder": "{{N:relabel.n}}",
-  "value": 490,
-  "text": "490"
- },
- {
-  "placeholder": "{{N:relabel.kappa_min|p1}}",
-  "value": 0.839,
-  "text": "0.8"
- },
- {
-  "placeholder": "{{N:relabel.kappa_max|p1}}",
-  "value": 1.0,
-  "text": "1.0"
- },
- {
-  "placeholder": "{{N:relabel.agree_full}}",
-  "value": 471,
-  "text": "471"
- },
- {
-  "placeholder": "{{N:relabel.changed}}",
-  "value": 55,
-  "text": "55"
- },
- {
-  "placeholder": "{{N:relabel.to_refusal}}",
-  "value": 42,
-  "text": "42"
- },
- {
-  "placeholder": "{{N:relabel.modules_changed}}",
+  "placeholder": "{{N:v9.modules.categories.preprocessing}}",
   "value": 8,
   "text": "8"
  },
  {
-  "placeholder": "{{N:relabel.to_plan}}",
-  "value": 5,
-  "text": "5"
+  "placeholder": "{{N:v9.modules.categories.individual_omics}}",
+  "value": 23,
+  "text": "23"
  },
  {
-  "placeholder": "{{N:relabel.unresolved}}",
-  "value": 19,
-  "text": "19"
+  "placeholder": "{{N:v9.modules.categories.marker}}",
+  "value": 10,
+  "text": "10"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.exact}}",
-  "value": 47,
-  "text": "47"
+  "placeholder": "{{N:v9.modules.categories.integration}}",
+  "value": 31,
+  "text": "31"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.n_plan}}",
-  "value": 74,
-  "text": "74"
+  "placeholder": "{{N:v9.modules.categories.visualization}}",
+  "value": 8,
+  "text": "8"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.refusals}}",
-  "value": 148,
-  "text": "148"
+  "placeholder": "{{N:v9.playbooks.n}}",
+  "value": 9,
+  "text": "9"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.n_refusal}}",
-  "value": 189,
-  "text": "189"
- },
- {
-  "placeholder": "{{N:every.it4.exact}}",
-  "value": 52,
-  "text": "52"
- },
- {
-  "placeholder": "{{N:every.n_plan}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:every.it4.refusals}}",
-  "value": 149,
-  "text": "149"
- },
- {
-  "placeholder": "{{N:every.n_refusal}}",
-  "value": 187,
-  "text": "187"
- },
- {
-  "placeholder": "{{N:relabel.disputed}}",
-  "value": 74,
-  "text": "74"
- },
- {
-  "placeholder": "{{N:relabel.v2_every.it4.first_minus_disputed.exact}}",
-  "value": 44,
-  "text": "44"
- },
- {
-  "placeholder": "{{N:relabel.v2_every.it4.first_minus_disputed.n_plan}}",
-  "value": 65,
-  "text": "65"
- },
- {
-  "placeholder": "{{N:relabel.v2_every.it4.first_minus_disputed.refusals}}",
-  "value": 146,
-  "text": "146"
- },
- {
-  "placeholder": "{{N:relabel.v2_every.it4.first_minus_disputed.n_refusal}}",
-  "value": 179,
-  "text": "179"
- },
- {
-  "placeholder": "{{N:debatable.every_plan_flagged}}",
-  "value": 49,
-  "text": "49"
- },
- {
-  "placeholder": "{{N:debatable.every_plan_total}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:debatable.E_llmv0_not_flagged.n}}",
+  "placeholder": "{{N:v9.playbooks.n_protocol}}",
   "value": 4,
   "text": "4"
  },
  {
-  "placeholder": "{{N:repeats.E_llmv0.exact.1}}",
-  "value": 14,
-  "text": "14"
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
  },
  {
-  "placeholder": "{{N:repeats.E_llmv0.n_plan}}",
-  "value": 15,
-  "text": "15"
+  "placeholder": "{{N:v9.modules.fidelity.published_software}}",
+  "value": 7,
+  "text": "7"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.base.v2.exact}}",
-  "value": 37,
-  "text": "37"
+  "placeholder": "{{N:v9.modules.fidelity.reimplementation}}",
+  "value": 12,
+  "text": "12"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.exact}}",
-  "value": 47,
-  "text": "47"
+  "placeholder": "{{N:v9.modules.reimplementation_with_planted_tests}}",
+  "value": 11,
+  "text": "11"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.n_plan}}",
-  "value": 74,
-  "text": "74"
+  "placeholder": "{{N:v9.modules.fidelity.in_the_style_of}}",
+  "value": 8,
+  "text": "8"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.base.v2.refusals}}",
-  "value": 116,
-  "text": "116"
+  "placeholder": "{{N:v9.modules.fidelity.approximation}}",
+  "value": 4,
+  "text": "4"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.refusals}}",
-  "value": 148,
-  "text": "148"
+  "placeholder": "{{N:v9.modules.fidelity_unstated}}",
+  "value": 49,
+  "text": "49"
  },
  {
-  "placeholder": "{{N:relabel.v2_every.it4.v2.n_refusal}}",
-  "value": 189,
-  "text": "189"
+  "placeholder": "{{T:modules_v9}}",
+  "value": 51,
+  "text": "51"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.n_modules}}",
+  "value": 80,
+  "text": "80"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.n_datasets|w}}",
+  "value": 9,
+  "text": "nine"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.cells}}",
+  "value": 720,
+  "text": "720"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.complete}}",
+  "value": 460,
+  "text": "460"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.refused}}",
+  "value": 260,
+  "text": "260"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.crash}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{T:matrix_v9}}",
+  "value": 52,
+  "text": "52"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.second_layer_refusals}}",
+  "value": 173,
+  "text": "173"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.refused}}",
+  "value": 260,
+  "text": "260"
+ },
+ {
+  "placeholder": "{{T:defects_found}}",
+  "value": 53,
+  "text": "53"
+ },
+ {
+  "placeholder": "{{N:acceptance.n}}",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "placeholder": "{{N:v9.builder.playbooks_tried|w}}",
+  "value": 9,
+  "text": "nine"
+ },
+ {
+  "placeholder": "{{N:v9.builder.plans_identical_after_round_trip}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.round_trips_executed}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.runs_identical_between_engine_repeats}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.round_trips_executed}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.runs_identical_after_round_trip}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.round_trips_executed}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.steps_executed_per_run}}",
+  "value": 93,
+  "text": "93"
+ },
+ {
+  "placeholder": "{{N:v9.builder.statistics_compared_steps}}",
+  "value": 92,
+  "text": "92"
+ },
+ {
+  "placeholder": "{{N:v9.builder.max_relative_difference}}",
+  "value": 0.0,
+  "text": "0.0"
+ },
+ {
+  "placeholder": "{{N:v9.builder_playbooks_with_a_refused_step|w}}",
+  "value": 1,
+  "text": "one"
+ },
+ {
+  "placeholder": "{{N:v9.builder.refusals_ok|of}}",
+  "value": [
+   3,
+   3
+  ],
+  "text": "3 of 3"
+ },
+ {
+  "placeholder": "{{T:builder_v9}}",
+  "value": 55,
+  "text": "55"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_spread_before}}",
+  "value": "8.6 × 10⁻⁹",
+  "text": "8.6 × 10⁻⁹"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_m2}}",
+  "value": "0.9096",
+  "text": "0.9096"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.procrustes_fits}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.frames_per_stream}}",
+  "value": 3,
+  "text": "3"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.frames_rejected_before}}",
+  "value": 1,
+  "text": "1"
+ },
+ {
+  "placeholder": "{{N:v9.determinism.frames_rejected_after}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{T:builder_v9}}",
+  "value": 55,
+  "text": "55"
+ },
+ {
+  "placeholder": "{{N:v9.replay_repairs.corrections}}",
+  "value": 46,
+  "text": "46"
+ },
+ {
+  "placeholder": "{{N:v9.replay_repairs.steps_with_corrections}}",
+  "value": 26,
+  "text": "26"
+ },
+ {
+  "placeholder": "{{N:v9.replay_repairs.steps}}",
+  "value": 81,
+  "text": "81"
+ },
+ {
+  "placeholder": "{{N:replay.steps}}",
+  "value": 60,
+  "text": "60"
+ },
+ {
+  "placeholder": "{{N:replay.own_steps}}",
+  "value": 19,
+  "text": "19"
+ },
+ {
+  "placeholder": "{{N:replay.corrected_steps}}",
+  "value": 2,
+  "text": "2"
  },
  {
   "placeholder": "{{N:replay.complete}}",
@@ -1210,19 +328,29 @@
   "text": "117"
  },
  {
-  "placeholder": "{{N:coverage.ontable_mb}}",
+  "placeholder": "{{N:coverage_second.first}}",
+  "value": 102,
+  "text": "102"
+ },
+ {
+  "placeholder": "{{N:coverage_second.matched}}",
+  "value": 82,
+  "text": "82"
+ },
+ {
+  "placeholder": "{{N:coverage_second.v4}}",
+  "value": 76,
+  "text": "76"
+ },
+ {
+  "placeholder": "{{N:coverage_second.wp}}",
   "value": 81,
   "text": "81"
  },
  {
-  "placeholder": "{{N:coverage.ontable_mb_same}}",
-  "value": 14,
-  "text": "14"
- },
- {
-  "placeholder": "{{N:probes.schemas}}",
-  "value": 8,
-  "text": "8"
+  "placeholder": "{{T:coverage_second}}",
+  "value": 36,
+  "text": "36"
  },
  {
   "placeholder": "{{N:probes.n}}",
@@ -1230,59 +358,9 @@
   "text": "455"
  },
  {
-  "placeholder": "{{N:probes.no_counterpart}}",
-  "value": 433,
-  "text": "433"
- },
- {
   "placeholder": "{{N:probes.false_hits}}",
   "value": 38,
   "text": "38"
- },
- {
-  "placeholder": "{{N:probes.rate|p1}}",
-  "value": 8.8,
-  "text": "8.8"
- },
- {
-  "placeholder": "{{N:probes.synonym}}",
-  "value": 20,
-  "text": "20"
- },
- {
-  "placeholder": "{{N:probes.name}}",
-  "value": 16,
-  "text": "16"
- },
- {
-  "placeholder": "{{N:probes.normalized}}",
-  "value": 2,
-  "text": "2"
- },
- {
-  "placeholder": "{{N:probes.emp_n}}",
-  "value": 168,
-  "text": "168"
- },
- {
-  "placeholder": "{{N:probes.rest_no_counterpart}}",
-  "value": 265,
-  "text": "265"
- },
- {
-  "placeholder": "{{N:probes.rest_false}}",
-  "value": 38,
-  "text": "38"
- },
- {
-  "placeholder": "{{N:probes.rest_rate|p1}}",
-  "value": 14.3,
-  "text": "14.3"
- },
- {
-  "placeholder": "{{N:probes.with_counterpart}}",
-  "value": 22,
-  "text": "22"
  },
  {
   "placeholder": "{{N:probes.misses}}",
@@ -1290,49 +368,278 @@
   "text": "14"
  },
  {
-  "placeholder": "{{N:replay.all_steps}}",
-  "value": 79,
-  "text": "79"
+  "placeholder": "{{N:probes.with_counterpart}}",
+  "value": 22,
+  "text": "22"
  },
  {
-  "placeholder": "{{N:modules.n}}",
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
+ },
+ {
+  "placeholder": "{{N:sets.research_papers}}",
+  "value": 36,
+  "text": "36"
+ },
+ {
+  "placeholder": "{{N:sets.items}}",
+  "value": 490,
+  "text": "490"
+ },
+ {
+  "placeholder": "{{N:repair_points|joinint}}",
+  "value": [
+   40,
+   35,
+   30,
+   21
+  ],
+  "text": "40, 35, 30 and 21"
+ },
+ {
+  "placeholder": "{{N:repair_strict_pct1|pcts}}",
+  "value": [
+   29.2,
+   25.3,
+   2.5,
+   5.1
+  ],
+  "text": "29.2%, 25.3%, 2.5% and 5.1%"
+ },
+ {
+  "placeholder": "{{N:repair_strict_fixed|join}}",
+  "value": [
+   "31 of 106",
+   "20 of 79",
+   "1 of 40",
+   "2 of 39"
+  ],
+  "text": "31 of 106, 20 of 79, 1 of 40 and 2 of 39"
+ },
+ {
+  "placeholder": "{{N:repair_first.ex_lost}}",
+  "value": 3,
+  "text": "3"
+ },
+ {
+  "placeholder": "{{N:repair_first.ref_lost}}",
+  "value": 12,
+  "text": "12"
+ },
+ {
+  "placeholder": "{{N:repair_first.ex_gained}}",
+  "value": 2,
+  "text": "2"
+ },
+ {
+  "placeholder": "{{N:repair_first.ref_gained}}",
+  "value": 31,
+  "text": "31"
+ },
+ {
+  "placeholder": "{{N:every.base.exact}}",
+  "value": 40,
+  "text": "40"
+ },
+ {
+  "placeholder": "{{N:every.it1.exact}}",
+  "value": 38,
+  "text": "38"
+ },
+ {
+  "placeholder": "{{N:every.n_plan}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:every.base.exact}}",
+  "value": 40,
+  "text": "40"
+ },
+ {
+  "placeholder": "{{N:every.it4.exact}}",
+  "value": 52,
+  "text": "52"
+ },
+ {
+  "placeholder": "{{N:every.n_plan}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:every.base.refusals}}",
+  "value": 117,
+  "text": "117"
+ },
+ {
+  "placeholder": "{{N:every.it4.refusals}}",
+  "value": 149,
+  "text": "149"
+ },
+ {
+  "placeholder": "{{N:every.n_refusal}}",
+  "value": 187,
+  "text": "187"
+ },
+ {
+  "placeholder": "{{N:paired.base_it4.plan.diff|+p1}}",
+  "value": 14.5,
+  "text": "+14.5"
+ },
+ {
+  "placeholder": "{{N:paired.base_it4.plan.ci|ci}}",
+  "value": [
+   4.4,
+   23.3
+  ],
+  "text": "+4.4 to +23.3"
+ },
+ {
+  "placeholder": "{{N:paired.base_it4.refusal.diff|+p1}}",
+  "value": 17.1,
+  "text": "+17.1"
+ },
+ {
+  "placeholder": "{{N:paired.base_it4.refusal.ci|ci}}",
+  "value": [
+   11.3,
+   24.3
+  ],
+  "text": "+11.3 to +24.3"
+ },
+ {
+  "placeholder": "{{N:decomp.base.exact}}",
+  "value": 40,
+  "text": "40"
+ },
+ {
+  "placeholder": "{{N:decomp.base.extra}}",
+  "value": 24,
+  "text": "24"
+ },
+ {
+  "placeholder": "{{N:decomp.base.without}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:decomp.it4.exact}}",
+  "value": 52,
+  "text": "52"
+ },
+ {
+  "placeholder": "{{N:decomp.it4.extra}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:decomp.it4.without}}",
+  "value": 5,
+  "text": "5"
+ },
+ {
+  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
+  "value": 29,
+  "text": "29"
+ },
+ {
+  "placeholder": "{{N:lm_blind_all.n_plan}}",
+  "value": 32,
+  "text": "32"
+ },
+ {
+  "placeholder": "{{N:lm_blind_all.llmv0_refusals}}",
+  "value": 73,
+  "text": "73"
+ },
+ {
+  "placeholder": "{{N:lm_blind_all.n_refusal}}",
+  "value": 77,
+  "text": "77"
+ },
+ {
+  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
+  "value": 24,
+  "text": "24"
+ },
+ {
+  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_after}}",
   "value": 66,
   "text": "66"
  },
  {
-  "placeholder": "{{N:null.differential_prevalence.per_run_any_pct|p1}}",
-  "value": 9.5,
-  "text": "9.5"
+  "placeholder": "{{N:relabel.v2_every_lm.llmv0.v2.exact}}",
+  "value": 23,
+  "text": "23"
  },
  {
-  "placeholder": "{{N:null.metabolite_class_enrichment.typeI_at005_pct|p1}}",
-  "value": 2.0,
-  "text": "2.0"
+  "placeholder": "{{N:relabel.v2_every_lm.llmv0.v2.n_plan}}",
+  "value": 27,
+  "text": "27"
  },
  {
-  "placeholder": "{{N:repair_pcts|pcts}}",
-  "value": [
-   29,
-   25,
-   2,
-   5
-  ],
-  "text": "29%, 25%, 2% and 5%"
+  "placeholder": "{{N:relabel.v2_every_lm.llmv0.v2.refusals}}",
+  "value": 73,
+  "text": "73"
  },
  {
-  "placeholder": "{{N:paired.base_it4.plan.diff|+d}}",
-  "value": 14.5,
-  "text": "+14"
+  "placeholder": "{{N:relabel.v2_every_lm.llmv0.v2.n_refusal}}",
+  "value": 81,
+  "text": "81"
  },
  {
-  "placeholder": "{{N:paired.base_it4.refusal.diff|+d}}",
-  "value": 17.1,
-  "text": "+17"
+  "placeholder": "{{N:relabel.v2_every_lm.it4.v2.exact}}",
+  "value": 21,
+  "text": "21"
  },
  {
-  "placeholder": "{{N:paired.base_it4.refusal.le0|pct}}",
+  "placeholder": "{{N:relabel.v2_every_lm.it4.v2.refusals}}",
+  "value": 66,
+  "text": "66"
+ },
+ {
+  "placeholder": "{{T:cells_labels}}",
+  "value": 10,
+  "text": "10"
+ },
+ {
+  "placeholder": "{{N:prompt_v1.plan_diff|+p1}}",
   "value": 0.0,
-  "text": "0%"
+  "text": "+0.0"
+ },
+ {
+  "placeholder": "{{N:prompt_v1.ref_diff|+p1}}",
+  "value": 2.6,
+  "text": "+2.6"
+ },
+ {
+  "placeholder": "{{N:prompt_v1.ref_ci|ci}}",
+  "value": [
+   -5.0,
+   11.3
+  ],
+  "text": "−5.0 to +11.3"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.min_differ}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.max_differ}}",
+  "value": 6,
+  "text": "6"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.min_n}}",
+  "value": 42,
+  "text": "42"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.max_n}}",
+  "value": 91,
+  "text": "91"
  },
  {
   "placeholder": "{{N:relabel.changed}}",
@@ -1350,94 +657,79 @@
   "text": "42"
  },
  {
-  "placeholder": "{{N:lm_blind_all.llmv0_exact}}",
-  "value": 29,
-  "text": "29"
+  "placeholder": "{{N:uprobes.rule_exact}}",
+  "value": 8,
+  "text": "8"
  },
  {
-  "placeholder": "{{N:lm_blind_all.n_plan}}",
-  "value": 32,
-  "text": "32"
+  "placeholder": "{{N:uprobes.n}}",
+  "value": 30,
+  "text": "30"
  },
  {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_before}}",
-  "value": 20,
-  "text": "20"
+  "placeholder": "{{N:uprobes.rule_silent_plans}}",
+  "value": 17,
+  "text": "17"
  },
  {
-  "placeholder": "{{N:prereg.first.GH_base_it4.exact_after}}",
-  "value": 24,
-  "text": "24"
+  "placeholder": "{{N:uprobes.rule_asked}}",
+  "value": 5,
+  "text": "5"
  },
  {
-  "placeholder": "{{N:lm_blind_all.llmv0_refusals}}",
-  "value": 73,
-  "text": "73"
- },
- {
-  "placeholder": "{{N:lm_blind_all.n_refusal}}",
-  "value": 77,
-  "text": "77"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_before}}",
-  "value": 53,
-  "text": "53"
- },
- {
-  "placeholder": "{{N:prereg.first.GH_base_it4.refusals_after}}",
-  "value": 66,
-  "text": "66"
- },
- {
-  "placeholder": "{{N:lm_v0_all.exact}}",
-  "value": 140,
-  "text": "140"
- },
- {
-  "placeholder": "{{N:sets.plan}}",
-  "value": 171,
-  "text": "171"
- },
- {
-  "placeholder": "{{N:blind_base_all.exact}}",
-  "value": 83,
-  "text": "83"
- },
- {
-  "placeholder": "{{N:lm_v0_all.refusals}}",
-  "value": 297,
-  "text": "297"
- },
- {
-  "placeholder": "{{N:sets.refusal}}",
-  "value": 319,
-  "text": "319"
- },
- {
-  "placeholder": "{{N:blind_base_all.refusals}}",
-  "value": 189,
-  "text": "189"
- },
- {
-  "placeholder": "{{N:lm_v0_all.exact_54}}",
-  "value": 111,
-  "text": "111"
- },
- {
-  "placeholder": "{{N:lm_v0_all.refusals_54}}",
-  "value": 224,
-  "text": "224"
- },
- {
-  "placeholder": "{{N:coverage.same}}",
+  "placeholder": "{{N:uprobes.lm_exact}}",
   "value": 14,
   "text": "14"
  },
  {
-  "placeholder": "{{N:coverage.n}}",
-  "value": 161,
-  "text": "161"
+  "placeholder": "{{N:uprobes.lm_clarified}}",
+  "value": 15,
+  "text": "15"
+ },
+ {
+  "placeholder": "{{N:uprobes.lm_wrong_plans}}",
+  "value": 1,
+  "text": "1"
+ },
+ {
+  "placeholder": "{{T:user_probes}}",
+  "value": 40,
+  "text": "40"
+ },
+ {
+  "placeholder": "{{N:v9.demos.n}}",
+  "value": 7,
+  "text": "7"
+ },
+ {
+  "placeholder": "{{N:v9.demos.n_public|w}}",
+  "value": 3,
+  "text": "three"
+ },
+ {
+  "placeholder": "{{T:platform}}",
+  "value": 50,
+  "text": "50"
+ },
+ {
+  "placeholder": "{{N:coverage_second.v4}}",
+  "value": 76,
+  "text": "76"
+ },
+ {
+  "placeholder": "{{N:coverage_second.matched}}",
+  "value": 82,
+  "text": "82"
+ },
+ {
+  "placeholder": "{{N:coverage_second.per_paper.lloydprice2019_ibd.second_n}}",
+  "value": 39,
+  "text": "39"
+ },
+ {
+  "placeholder": "{{N:coverage_second.per_paper.lloydprice2019_ibd.first_n}}",
+  "value": 49,
+  "text": "49"
  },
  {
   "placeholder": "{{N:sets.refusal}}",
@@ -1450,129 +742,149 @@
   "text": "490"
  },
  {
-  "placeholder": "{{N:sets.min_sources}}",
-  "value": 4,
-  "text": "4"
+  "placeholder": "{{N:v9.modules.fidelity_unstated}}",
+  "value": 49,
+  "text": "49"
  },
  {
-  "placeholder": "{{N:sets.max_sources}}",
-  "value": 7,
-  "text": "7"
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
  },
  {
-  "placeholder": "{{N:modules.n}}",
-  "value": 66,
-  "text": "66"
+  "placeholder": "{{N:v9.modules.categories.preprocessing}}",
+  "value": 8,
+  "text": "8"
  },
  {
-  "placeholder": "{{N:modules.categories.preprocessing}}",
-  "value": 6,
-  "text": "6"
- },
- {
-  "placeholder": "{{N:modules.categories.individual_omics}}",
+  "placeholder": "{{N:v9.modules.categories.individual_omics}}",
   "value": 23,
   "text": "23"
  },
  {
-  "placeholder": "{{N:modules.categories.marker}}",
+  "placeholder": "{{N:v9.modules.categories.marker}}",
   "value": 10,
   "text": "10"
  },
  {
-  "placeholder": "{{N:modules.categories.integration}}",
-  "value": 20,
-  "text": "20"
+  "placeholder": "{{N:v9.modules.categories.integration}}",
+  "value": 31,
+  "text": "31"
  },
  {
-  "placeholder": "{{N:modules.categories.visualization}}",
+  "placeholder": "{{N:v9.modules.categories.visualization}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{T:modules_v9}}",
+  "value": 51,
+  "text": "51"
+ },
+ {
+  "placeholder": "{{N:v9.modules.fidelity.published_software}}",
   "value": 7,
   "text": "7"
  },
  {
-  "placeholder": "{{T:modules}}",
-  "value": 1,
-  "text": "1"
+  "placeholder": "{{N:v9.modules.fidelity.reimplementation}}",
+  "value": 12,
+  "text": "12"
  },
  {
-  "placeholder": "{{N:sets.per_set.F.items}}",
-  "value": 91,
-  "text": "91"
- },
- {
-  "placeholder": "{{N:sets.microbiome_only}}",
-  "value": 195,
-  "text": "195"
- },
- {
-  "placeholder": "{{N:sets.two_omics}}",
-  "value": 240,
-  "text": "240"
- },
- {
-  "placeholder": "{{N:sets.metabolome_only}}",
-  "value": 50,
-  "text": "50"
- },
- {
-  "placeholder": "{{N:sets.empty}}",
-  "value": 5,
-  "text": "5"
- },
- {
-  "placeholder": "{{T:timeline}}",
+  "placeholder": "{{N:v9.modules.reimplementation_with_planted_tests}}",
   "value": 11,
   "text": "11"
  },
  {
-  "placeholder": "{{N:timeline.push.fetched_local}}",
-  "value": "2026-12-19 14:23 UTC",
-  "text": "2026-12-19 14:23 UTC"
+  "placeholder": "{{N:v9.modules.reimplementation_without_planted_tests}}",
+  "value": 1,
+  "text": "1"
  },
  {
-  "placeholder": "{{N:timeline.push.ghera_clause}}",
-  "value": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
-  "text": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC"
+  "placeholder": "{{N:v9.modules.fidelity.in_the_style_of}}",
+  "value": 8,
+  "text": "8"
  },
  {
-  "placeholder": "{{N:timeline.push.until_local}}",
-  "value": "2026-12-17 09:39 UTC",
-  "text": "2026-12-17 09:39 UTC"
- },
- {
-  "placeholder": "{{N:modules.n}}",
-  "value": 66,
-  "text": "66"
- },
- {
-  "placeholder": "{{N:prompts.llmv0.words}}",
-  "value": 172,
-  "text": "172"
- },
- {
-  "placeholder": "{{N:prompts.llmv0.sha}}",
-  "value": "a15c1706",
-  "text": "a15c1706"
- },
- {
-  "placeholder": "{{N:prompts.llmv1.words}}",
-  "value": 1005,
-  "text": "1005"
- },
- {
-  "placeholder": "{{N:prompts.llmv1.sha}}",
-  "value": "2b29fe22",
-  "text": "2b29fe22"
- },
- {
-  "placeholder": "{{N:sets.min_sources}}",
+  "placeholder": "{{N:v9.modules.fidelity.approximation}}",
   "value": 4,
   "text": "4"
  },
  {
-  "placeholder": "{{N:sets.max_sources}}",
-  "value": 7,
-  "text": "7"
+  "placeholder": "{{N:v9.modules.fidelity_unstated}}",
+  "value": 49,
+  "text": "49"
+ },
+ {
+  "placeholder": "{{T:defects_found}}",
+  "value": 53,
+  "text": "53"
+ },
+ {
+  "placeholder": "{{T:access_v9}}",
+  "value": 56,
+  "text": "56"
+ },
+ {
+  "placeholder": "{{N:v9.access.total}}",
+  "value": 42,
+  "text": "42"
+ },
+ {
+  "placeholder": "{{N:v9.demos.public.hmp2-ibd-multi-omics.tables.microbiome.0}}",
+  "value": 578,
+  "text": "578"
+ },
+ {
+  "placeholder": "{{N:v9.demos.public.hmp2-ibd-multi-omics.tables.metabolome.0}}",
+  "value": 2000,
+  "text": "2000"
+ },
+ {
+  "placeholder": "{{N:v9.demos.public.metacardis-cardiometabolic.tables.microbiome.0}}",
+  "value": 729,
+  "text": "729"
+ },
+ {
+  "placeholder": "{{N:v9.demos.public.metacardis-cardiometabolic.tables.metabolome.0}}",
+  "value": 1212,
+  "text": "1212"
+ },
+ {
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
+ },
+ {
+  "placeholder": "{{N:planner_drift.evaluated_commit}}",
+  "value": "d9a2199",
+  "text": "d9a2199"
+ },
+ {
+  "placeholder": "{{N:planner_drift.added}}",
+  "value": 288,
+  "text": "288"
+ },
+ {
+  "placeholder": "{{N:planner_drift.removed}}",
+  "value": 8,
+  "text": "8"
+ },
+ {
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
+ },
+ {
+  "placeholder": "{{N:v9.modules.n}}",
+  "value": 80,
+  "text": "80"
+ },
+ {
+  "placeholder": "{{T:coverage_second}}",
+  "value": 36,
+  "text": "36"
  },
  {
   "placeholder": "{{N:probes.schemas}}",
@@ -1581,18 +893,51 @@
  },
  {
   "placeholder": "{{N:tests.passed}}",
-  "value": 993,
-  "text": "993"
+  "value": 1832,
+  "text": "1832"
  },
  {
   "placeholder": "{{N:tests.skipped}}",
-  "value": 1,
-  "text": "1"
+  "value": 2,
+  "text": "2"
  },
  {
   "placeholder": "{{N:tests.planner}}",
-  "value": 357,
-  "text": "357"
+  "value": 399,
+  "text": "399"
+ },
+ {
+  "placeholder": "{{N:v9.paper_plan_tests.tests}}",
+  "value": 23,
+  "text": "23"
+ },
+ {
+  "placeholder": "{{N:v9.fixture_tests.tests}}",
+  "value": 41,
+  "text": "41"
+ },
+ {
+  "placeholder": "{{N:v9.fixture_tests.playbooks_n|w}}",
+  "value": 7,
+  "text": "seven"
+ },
+ {
+  "placeholder": "{{N:v9.fixture_tests.playbooks_named|join}}",
+  "value": [
+   "case_control_16s",
+   "longitudinal_multiomics",
+   "multiomics_protocol_core",
+   "multiomics_protocol_knowledge",
+   "multiomics_protocol_prediction",
+   "multiomics_protocol_subtyping",
+   "paired_intervention_16s"
+  ],
+  "text": "case_control_16s, longitudinal_multiomics, multiomics_protocol_core, multiomics_protocol_knowledge, multiomics_protocol_prediction, multiomics_protocol_subtyping and paired_intervention_16s"
+ },
+ {
+  "placeholder": "{{N:acceptance.n}}",
+  "value": 13,
+  "text": "13"
  },
  {
   "placeholder": "{{N:usage.plan_from_paper}}",
@@ -1610,28 +955,88 @@
   "text": "107"
  },
  {
-  "placeholder": "{{N:timeline.push.ghera_legend}}",
-  "value": "through the carrying push recorded on 2026-12-16 16:29 UTC",
-  "text": "through the carrying push recorded on 2026-12-16 16:29 UTC"
+  "placeholder": "{{N:v9.software_commit|short}}",
+  "value": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "text": "2c27487"
  },
  {
-  "placeholder": "{{T:cells}}",
+  "placeholder": "{{T:modules_v9}}",
+  "value": 51,
+  "text": "51"
+ },
+ {
+  "placeholder": "{{N:v9.matrix.n_datasets|w}}",
+  "value": 9,
+  "text": "nine"
+ },
+ {
+  "placeholder": "{{T:coverage}}",
+  "value": 35,
+  "text": "35"
+ },
+ {
+  "placeholder": "{{N:every.base.exact}}",
+  "value": 40,
+  "text": "40"
+ },
+ {
+  "placeholder": "{{N:every.it4.exact}}",
+  "value": 52,
+  "text": "52"
+ },
+ {
+  "placeholder": "{{N:every.n_plan}}",
+  "value": 83,
+  "text": "83"
+ },
+ {
+  "placeholder": "{{N:every.base.refusals}}",
+  "value": 117,
+  "text": "117"
+ },
+ {
+  "placeholder": "{{N:every.it4.refusals}}",
+  "value": 149,
+  "text": "149"
+ },
+ {
+  "placeholder": "{{N:every.n_refusal}}",
+  "value": 187,
+  "text": "187"
+ },
+ {
+  "placeholder": "{{N:coverage.same}}",
+  "value": 14,
+  "text": "14"
+ },
+ {
+  "placeholder": "{{N:coverage.n}}",
+  "value": 161,
+  "text": "161"
+ },
+ {
+  "placeholder": "{{N:v9.playbooks.n}}",
   "value": 9,
   "text": "9"
  },
  {
-  "placeholder": "{{T:cells_labels}}",
-  "value": 10,
-  "text": "10"
+  "placeholder": "{{N:v9.playbooks.n_protocol}}",
+  "value": 4,
+  "text": "4"
  },
  {
-  "placeholder": "{{T:timeline}}",
-  "value": 11,
-  "text": "11"
+  "placeholder": "{{N:v9.builder.plans_identical_after_round_trip}}",
+  "value": 9,
+  "text": "9"
+ },
+ {
+  "placeholder": "{{N:v9.builder.round_trips_executed}}",
+  "value": 9,
+  "text": "9"
  },
  {
   "placeholder": "{{N:si_last}}",
-  "value": 48,
-  "text": "48"
+  "value": 57,
+  "text": "57"
  }
 ]

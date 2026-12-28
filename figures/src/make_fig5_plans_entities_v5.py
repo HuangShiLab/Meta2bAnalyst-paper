@@ -32,8 +32,9 @@ from v5_common import (AMBER, AMBER_MID, BLUE, GRAY, GREEN, INK, LGRAY, MM, PB, 
 
 PP = RES / "paper_plan_provenance"
 NAME_TIER = {"alias", "normalized", "color_by", "formula_first_term"}
+LAVENDER = "#B3A2D6"        # attached by name: a hue apart from the blue of the role-synonym tier, which it sat next to
 TIER = {"exact": ("value is a column", GREEN), "synonym": ("attached by role synonym", BLUE),
-        "name": ("attached by name", "#9DB8D8"), "default_reference": ("reference level defaulted", AMBER),
+        "name": ("attached by name", LAVENDER), "default_reference": ("reference level defaulted", AMBER),
         "unresolved": ("resolved to nothing", RED)}
 # plan step counts read from the frozen plan fixtures (the coverage audit's
 # plan_steps_analysis counts analysis-mapped steps, a different number)
@@ -50,7 +51,7 @@ PAPERS = [("huang2021_mbio", "Huang 2021"), ("lloydprice2019_ibd", "Lloyd-Price 
           ("zhou2019_prediabetes", "Zhou 2019"), ("shibl2025_oral_obesity", "Shibl 2025")]
 CATS = [("planned, same", "planned with the paper's parameters", GREEN), ("planned, different", "planned differently", AMBER),
         ("planned, partial", "planned in part", AMBER_MID), ("not planned", "not planned", LGRAY)]
-METHOD = {"exact": ("identical name", GREEN), "synonym": ("role synonym", BLUE), "normalized": ("name normalized", "#9DB8D8")}
+METHOD = {"exact": ("identical name", GREEN), "synonym": ("role synonym", BLUE), "normalized": ("name normalized", LAVENDER)}
 FS = 7
 
 
@@ -63,7 +64,7 @@ def tier_of(r: dict) -> str:
     return "name" if r["tier"] in NAME_TIER else r["tier"]
 
 
-def main() -> None:
+def main(output: str = "Fig5_plans_entities") -> None:
     ent = load(PP / "entities_table.json")
     cov = load(PP / "coverage_summary.json")
     lvl = load(PP / "coverage_level_classification.json")
@@ -108,6 +109,13 @@ def main() -> None:
     # ── b: entity tiers per run ───────────────────────────────────
     ax = fig.add_subplot(gs[0, 1])
     panel_label(ax, "b", dx=-0.12, dy=0.03)
+    # the row label carries both bases: the plan's steps and the entities its steps name (a step names
+    # several entities, a plot step none), so that a step count is never read as a bar length
+    totals = {run: sum(1 for r in ent["rows"] if r["run"] == run) for run, _ in RUNS}
+    labels = []
+    for run, label in RUNS:
+        name, rest = label.split("\n")
+        labels.append(f"{name}\n{rest.split(', ')[0]}\n{rest.split(', ')[1].split()[0]} steps, {totals[run]} entities")
     for y, (run, _) in enumerate(RUNS):
         counts = Counter(tier_of(r) for r in ent["rows"] if r["run"] == run)
         left = 0
@@ -121,7 +129,7 @@ def main() -> None:
                 left += v
         ax.text(left + 0.35, y, f"{left}", ha="left", va="center", fontsize=FS, color=INK)
     ax.set_yticks(range(len(RUNS)))
-    ax.set_yticklabels([l for _, l in RUNS], fontsize=FS)
+    ax.set_yticklabels(labels, fontsize=FS)
     ax.invert_yaxis()
     ax.set_xlabel("Values the plan names for metadata entities; attached by name:\nalias, normalized form, colour variable or first term of a formula")
     ax.set_xlim(0, 18.6)
@@ -142,9 +150,9 @@ def main() -> None:
     n_sp = s3["independent_no_random_effect"]["n_species"]
     s4m = s4["independent_shannon_of_intensities"]["mean"]
     rows = [
-        ("S1", "α diversity lower in Crohn's disease than in non-IBD; ulcerative colitis not lower",
+        ("S1", "α diversity lower in Crohn's disease than in non-IBD (Wald P = 0.014); ulcerative colitis not lower",
          f"Kruskal–Wallis on Shannon and Simpson by diagnosis group (P = {sci(s1['platform_plan_as_generated']['shannon_p'])}, {sci(s1['platform_plan_as_generated']['simpson_p'])})",
-         f"Gini–Simpson: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Wald P = 0.014 for CD against non-IBD",
+         f"Gini–Simpson means: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Mann–Whitney P = {sci(s1['independent']['CD_vs_nonIBD_p'])} (CD against non-IBD), {s1['independent']['UC_vs_nonIBD_p']:.2f} (UC)",
          "agrees in direction; samples, not subjects, are treated as independent", GREEN),
         ("S2", "inter-individual variation is largest; IBD phenotype captures little variation",
          "the plan's PERMANOVA step failed (subject column not found); run again with the column named and one parameter set chosen by hand: "
@@ -239,7 +247,7 @@ def main() -> None:
                     ax.text(left + 50 * v / len(rows_s), y, str(v), ha="center", va="center", fontsize=FS, color="white" if m != "normalized" else INK)
                 left += 100 * v / len(rows_s)
         k = sum(1 for x in rows_s if x["verdict"] == "false hit")
-        ax.text(left + 1.6, y, f"{k} of {len(rows_s)} ({100 * k / len(rows_s):.0f}%)", ha="left", va="center", fontsize=FS, color=INK)
+        ax.text(left + 1.6, y, f"{k} false hit{'s' if k != 1 else ''} in {len(rows_s)} probes ({100 * k / len(rows_s):.0f}%)", ha="left", va="center", fontsize=FS, color=INK)
     ax.set_yticks(range(len(schemas)))
     ax.set_yticklabels(schemas, fontsize=FS)
     ax.invert_yaxis()
@@ -252,7 +260,7 @@ def main() -> None:
     ax.tick_params(axis="y", length=0)
     ax.legend(handles=[Patch(facecolor=METHOD[m][1], label=METHOD[m][0]) for m in METHOD],
               loc="lower left", bbox_to_anchor=(-0.33, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
-              title=f"{sm['false_hits']} false hits in {sm['probes_without_counterpart']} probes without a counterpart ({100 * sm['false_hit_rate']:.1f}%), by:", title_fontsize=FS)
+              title=f"{sm['false_hits']} false hits in {sm['probes_without_counterpart']} probes without a counterpart ({100 * sm['false_hit_rate']:.1f}%),\nby the method that produced the hit; a number inside a segment counts that segment", title_fontsize=FS)
 
     # ── e: probes with a counterpart ──────────────────────────────
     ax = fig.add_subplot(gs[2, 1])
@@ -264,7 +272,7 @@ def main() -> None:
         right = sum(1 for x in rows_s if x["verdict"] == "right hit")
         ax.barh(y, 100 * right / len(rows_s), height=0.62, color=GREEN, edgecolor="white", linewidth=0.6)
         ax.barh(y, 100 * (len(rows_s) - right) / len(rows_s), left=100 * right / len(rows_s), height=0.62, color=AMBER, edgecolor="white", linewidth=0.6)
-        ax.text(101, y, f"{right} of {len(rows_s)}", ha="left", va="center", fontsize=FS, color=INK)
+        ax.text(101, y, f"{right} right of {len(rows_s)}", ha="left", va="center", fontsize=FS, color=INK)
     ax.set_yticks(range(len(schemas_c)))
     ax.set_yticklabels(schemas_c, fontsize=FS)
     ax.invert_yaxis()
@@ -277,7 +285,7 @@ def main() -> None:
     ax.legend(handles=[Patch(facecolor=GREEN, label="right hit"), Patch(facecolor=AMBER, label="miss")],
               loc="lower left", bbox_to_anchor=(-0.42, 1.0), borderaxespad=0.0, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=1.0,
               title=f"{sm['probes_with_counterpart']} probes with a counterpart", title_fontsize=FS)
-    save(fig, "Fig5_plans_entities")
+    save(fig, output)
 
 
 if __name__ == "__main__":

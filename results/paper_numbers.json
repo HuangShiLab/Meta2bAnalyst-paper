@@ -4459,6 +4459,18 @@
   "2 of 64",
   "2 of 39"
  ],
+ "repair_strict_fixed": [
+  "31 of 106",
+  "20 of 79",
+  "1 of 40",
+  "2 of 39"
+ ],
+ "repair_strict_pct1": [
+  29.2,
+  25.3,
+  2.5,
+  5.1
+ ],
  "repair_strict_exact": [
   "-1 of 113",
   "+12 of 101",
@@ -4483,7 +4495,23 @@
    0
   ]
  ],
- "si_last": 48,
+ "repair_first": {
+  "ref_gained": 31,
+  "ref_lost": 12,
+  "ex_gained": 2,
+  "ex_lost": 3,
+  "sets": [
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "n_plan": 113,
+  "n_ref": 268
+ },
+ "si_last": 57,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -4675,8 +4703,13 @@
    },
    {
     "from": "2026-12-16 10:45",
-    "to": null,
+    "to": "2026-12-19",
     "model": "GLM-5.3"
+   },
+   {
+    "from": "2026-12-28",
+    "to": null,
+    "model": "GLM-5.4"
    }
   ]
  },
@@ -4807,8 +4840,8 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-19 14:23 UTC",
-   "until_local": "2026-12-17 09:39 UTC",
+   "fetched_local": "2026-12-28 15:33 UTC",
+   "until_local": "2026-12-19 14:25 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
    "ghera_legend": "through the carrying push recorded on 2026-12-16 16:29 UTC"
@@ -5032,7 +5065,9 @@
   "own_steps": 19,
   "own_complete": 15,
   "own_error": 4,
-  "all_steps": 79
+  "all_steps": 79,
+  "corrected_steps": 2,
+  "all_runs_steps": 81
  },
  "probes": {
   "n": 455,
@@ -5068,6 +5103,1589 @@
    "saliva_multisite:Gender to agp_2018": 1,
    "urine_multisite:Gender to hmp2_ibdmdb": 1,
    "urine_multisite:Gender to agp_2018": 1
+  }
+ },
+ "decomp": {
+  "sets": [
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "base": {
+   "exact": 40,
+   "extra": 24,
+   "part": 3,
+   "refused": 7,
+   "without": 9,
+   "n": 83
+  },
+  "it4": {
+   "exact": 52,
+   "extra": 15,
+   "part": 1,
+   "refused": 10,
+   "without": 5,
+   "n": 83
+  }
+ },
+ "prompt_v1": {
+  "sets": [
+   "G",
+   "H"
+  ],
+  "plan_diff": 0.0,
+  "plan_ci": [
+   0.0,
+   0.0
+  ],
+  "ref_diff": 2.6,
+  "ref_ci": [
+   -5.0,
+   11.3
+  ]
+ },
+ "repeats_summary": {
+  "cells": 7,
+  "max_differ": 6,
+  "min_differ": 0,
+  "min_n": 42,
+  "max_n": 91,
+  "runs": [
+   3
+  ]
+ },
+ "coverage_second": {
+  "first": 102,
+  "second": 91,
+  "matched": 82,
+  "v4": 76,
+  "v3": 78,
+  "wp": 81,
+  "first_wp": 9,
+  "second_wp": 10,
+  "both_wp": 9,
+  "per_paper": {
+   "lloydprice2019_ibd": {
+    "first_n": 49,
+    "second_n": 39,
+    "first_counts": {
+     "planned, same": 2,
+     "planned, different": 4,
+     "planned, partial": 2,
+     "not planned": 41
+    },
+    "second_counts": {
+     "planned, same": 2,
+     "planned, different": 4,
+     "planned, partial": 2,
+     "not planned": 31
+    },
+    "only_first": [
+     {
+      "n": 4,
+      "verdict": "not planned",
+      "analysis": "Viral taxonomy assignment"
+     },
+     {
+      "n": 8,
+      "verdict": "not planned",
+      "analysis": "Peptide identification and protein roll-up (MSGF+, target–decoy FDR)"
+     },
+     {
+      "n": 9,
+      "verdict": "not planned",
+      "analysis": "16S read demultiplexing and pair merging (USEARCH)"
+     },
+     {
+      "n": 12,
+      "verdict": "not planned",
+      "analysis": "Taxonomic profiles by mapping reads to OTUs"
+     },
+     {
+      "n": 13,
+      "verdict": "not planned",
+      "analysis": "16S sample QC filter (at least 1,000 mapped reads)"
+     },
+     {
+      "n": 14,
+      "verdict": "not planned",
+      "analysis": "Host RNA-seq demultiplexing and lane aggregation (Picard pipeline)"
+     },
+     {
+      "n": 15,
+      "verdict": "not planned",
+      "analysis": "Exome read alignment and pre-processing (Picard/GATK pipeline)"
+     },
+     {
+      "n": 17,
+      "verdict": "not planned",
+      "analysis": "Variant filtering to callset (GATK)"
+     },
+     {
+      "n": 19,
+      "verdict": "not planned",
+      "analysis": "MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts)"
+     },
+     {
+      "n": 32,
+      "verdict": "planned, different",
+      "analysis": "Viral presence/absence differential testing (logistic random-effects model)"
+     },
+     {
+      "n": 36,
+      "verdict": "not planned",
+      "analysis": "Linkage-disequilibrium pruning of SNPs (PLINK)"
+     },
+     {
+      "n": 37,
+      "verdict": "not planned",
+      "analysis": "Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK)"
+     },
+     {
+      "n": 48,
+      "verdict": "not planned",
+      "analysis": "Lenient cross-measurement temporal sample matching"
+     },
+     {
+      "n": 49,
+      "verdict": "planned, partial",
+      "analysis": "Cross-measurement association testing (covariate residualisation, HAllA Spearman)"
+     }
+    ],
+    "only_second": [
+     {
+      "n": 7,
+      "verdict": "not planned",
+      "analysis": "MSGF+ peptide identification with decoy FDR"
+     },
+     {
+      "n": 27,
+      "verdict": "not planned",
+      "analysis": "LD pruning, IBD estimation and genetic PCs"
+     },
+     {
+      "n": 38,
+      "verdict": "not planned",
+      "analysis": "Lenient cross-omic temporal matching"
+     },
+     {
+      "n": 39,
+      "verdict": "planned, partial",
+      "analysis": "Residualized HAllA cross-omic associations"
+     }
+    ],
+    "unmatched_steps_first": [
+     "step6_alpha",
+     "step8_mbx_pca",
+     "step9_mbx_alpha",
+     "step13_rf",
+     "step14_sparcc",
+     "step18_mofa"
+    ],
+    "unmatched_steps_second": [
+     "step6_alpha",
+     "step8_mbx_pca",
+     "step9_mbx_alpha",
+     "step13_rf",
+     "step14_sparcc",
+     "step17_volcano",
+     "step18_mofa"
+    ],
+    "matched": 35,
+    "verdict4_agree": 32,
+    "verdict3_agree": 34,
+    "with_parameters_agree": 35,
+    "first_with_parameters_among_matched": 2,
+    "second_with_parameters_among_matched": 2,
+    "both_with_parameters": 2
+   },
+   "shibl2025_oral_obesity": {
+    "first_n": 53,
+    "second_n": 52,
+    "first_counts": {
+     "planned, same": 10,
+     "planned, different": 5,
+     "planned, partial": 1,
+     "not planned": 37
+    },
+    "second_counts": {
+     "planned, same": 11,
+     "planned, different": 3,
+     "planned, partial": 2,
+     "not planned": 36
+    },
+    "only_first": [
+     {
+      "n": 12,
+      "verdict": "not planned",
+      "analysis": "Demultiplexing of metagenomic reads (bcl2fastq2)"
+     },
+     {
+      "n": 30,
+      "verdict": "planned, same",
+      "analysis": "Random forest classifier on ASVs, obese vs control (AUC, varImp)"
+     },
+     {
+      "n": 39,
+      "verdict": "not planned",
+      "analysis": "Reduced-model association analysis repeated in 618 individuals"
+     },
+     {
+      "n": 41,
+      "verdict": "planned, same",
+      "analysis": "Batch-to-batch correction of LC-MS peaks"
+     },
+     {
+      "n": 45,
+      "verdict": "not planned",
+      "analysis": "PLS-DA of metabolites (obese vs control)"
+     },
+     {
+      "n": 49,
+      "verdict": "planned, same",
+      "analysis": "Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations)"
+     }
+    ],
+    "only_second": [
+     {
+      "n": 27,
+      "verdict": "planned, same",
+      "analysis": "Alpha diversity comparison between obesity groups"
+     },
+     {
+      "n": 30,
+      "verdict": "planned, partial",
+      "analysis": "Random forest classifier on ASVs"
+     },
+     {
+      "n": 39,
+      "verdict": "not planned",
+      "analysis": "EnvFit on weighted UniFrac PCo axes"
+     },
+     {
+      "n": 42,
+      "verdict": "planned, same",
+      "analysis": "Total sum normalization of metabolites"
+     },
+     {
+      "n": 48,
+      "verdict": "planned, same",
+      "analysis": "Procrustes analysis of microbiome-metabolite ordinations"
+     }
+    ],
+    "unmatched_steps_first": [],
+    "unmatched_steps_second": [],
+    "matched": 47,
+    "verdict4_agree": 44,
+    "verdict3_agree": 44,
+    "with_parameters_agree": 46,
+    "first_with_parameters_among_matched": 7,
+    "second_with_parameters_among_matched": 8,
+    "both_with_parameters": 7
+   }
+  },
+  "per_paper_discordant": {
+   "lloydprice2019_ibd": [
+    {
+     "first_n": 7,
+     "second_n": 6,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Metabolite temporal drift normalisation with pooled reference samples",
+     "second_analysis": "Metabolite drift correction with pooled references",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "Temporal drift was monitored and normalized with the intensities of features measured in the pooled reference samples.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ],
+   "shibl2025_oral_obesity": [
+    {
+     "first_n": 34,
+     "second_n": 34,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, same",
+     "first_analysis": "PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn)",
+     "second_analysis": "Metagenomic species PCoA (Bray-Curtis)",
+     "first_plan": null,
+     "second_plan": "step7_microbiome_pcoa_bray",
+     "quote": "For the metagenomics data, microbial composition was assessed by PCoA performed using Bray–Curtis distances using the species level relative abundances obtained",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 29,
+     "second_n": 29,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Generalised linear mixed model of Shannon diversity on covariates",
+     "second_analysis": "GLMM for Shannon diversity covariates",
+     "first_plan": "step3_microbiome_alpha",
+     "second_plan": null,
+     "quote": "A generalized linear mixed-effects model was used to identify covariates associated with Shannon Diversity Index, treating samples as a random effect.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 28,
+     "second_n": 28,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Kruskal-Wallis test on species richness across groups with Dunn post-hoc",
+     "second_analysis": "Kruskal-Wallis with Dunn post-hoc on richness",
+     "first_plan": "step3_microbiome_alpha",
+     "second_plan": null,
+     "quote": "Kruskal–Wallis test was used to assess the differences in species richness between groups, with Dunn’s post-hoc applied for pairwise comparisons.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ]
+  },
+  "per_paper_rows": {
+   "lloydprice2019_ibd": [
+    {
+     "first_n": 47,
+     "second_n": 37,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Microbiome and metabolome shift detection by kernel density thresholds",
+     "second_analysis": "Shift detection via KDE thresholds",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "kernel density estimates were generated for the distribution of Bray–Curtis dissimilarities between profiles from different individuals without IBD",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 46,
+     "second_n": 36,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Power-law fits of Bray–Curtis dissimilarity versus time lag",
+     "second_analysis": "Power-law fits to Bray-Curtis vs time",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "were performed by fitting a power-law curve with free intercept by least-squares using the neldermead function from the R package nloptr",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 45,
+     "second_n": 35,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Dysbiosis versus disease location in CD (logistic random-effects regression)",
+     "second_analysis": "Dysbiosis vs disease location logistic mixed model",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "an F-test of no significance was used with a Kenward–Roger approximation of degrees of freedom91 in a logistic random effects regression that models dysbiosis a",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 44,
+     "second_n": 34,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Censored maximum-likelihood estimates of dysbiosis durations and intervals",
+     "second_analysis": "Censored MLE dysbiosis durations",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Estimates of the durations of and time between dysbioses were then obtained from a censored maximum likelihood estimator for the mean of an exponential distribu",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 43,
+     "second_n": 33,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Sensitivity of dysbiosis classification to reference set (HMP1-II)",
+     "second_analysis": "Dysbiosis reference-set sensitivity (HMP1-II)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we also performed the dysbiosis classification using the HMP1-II stool samples10 as the reference sample set instead of the non-IBD samples",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 42,
+     "second_n": 32,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metabolomic dysbiosis score and concordance with metagenomic dysbiosis",
+     "second_analysis": "Metabolomic dysbiosis concordance (Fisher's exact)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we defined a metabolomic dysbiosis score as the median Bray–Curtis dissimilarity of one metabolomic profile to the non-IBD metabolomic profiles (after the 20th ",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 40,
+     "second_n": 30,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Weighted kernel density ridgeline plots of differentially abundant features",
+     "second_analysis": "Density ridgeline plots (Sheather-Jones KDE)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "the bandwidth for kernel density estimation was selected independently for the portion of each feature above the detection limit",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 39,
+     "second_n": 29,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "LCT SNP association with dairy intake (mixed-effects model)",
+     "second_analysis": "LCT SNP association with milk intake",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Associations between the rs1042712 SNP of the LCT locus89 and self-reported milk intake from dietary recall forms were tested using the same mixed effect model.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 38,
+     "second_n": 28,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "SNP–taxon association linear mixed-effects model",
+     "second_analysis": "SNP-taxon linear mixed model",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We used the following linear mixed effect model with the SNP as a predictor variable, coded with an additive genetic model",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 35,
+     "second_n": 26,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Partial Spearman association of host gene expression with biopsy taxa",
+     "second_analysis": "Partial Spearman correlation host taxa-expression",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Associations between host gene expression and biopsy taxonomic profiles were assessed using partial Spearman correlation, accounting for BMI, age at consent, se",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 34,
+     "second_n": 25,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, partial",
+     "first_analysis": "KEGG enrichment of differentially expressed host genes (hypergeometric test)",
+     "second_analysis": "KEGG enrichment of differentially expressed genes",
+     "first_plan": "step15_kegg",
+     "second_plan": "step15_kegg",
+     "quote": "Gene enrichment analysis was performed on differentially expressed genes against the KEGG database82 using a one-sided hypergeometric test in the package limma8",
+     "verdict4": false,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 33,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Differential host gene expression (edgeR glmQLFit)",
+     "second_analysis": "Differential host gene expression (edgeR)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Differentially expressed human genes between disease groups were quantified using a quasi-likelihood negative binomial generalized log-linear model (glmQLFit)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 31,
+     "second_n": 23,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Differential abundance by per-feature linear mixed-effects model",
+     "second_analysis": "Differential abundance per-feature linear mixed model",
+     "first_plan": "step11_maaslin",
+     "second_plan": "step11_maaslin, step12_mbx_marker",
+     "quote": "Transformed abundances were then fit with the following per-feature linear mixed-effects model",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 30,
+     "second_n": 22,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis)",
+     "second_analysis": "PERMANOVA variance explained (adonis)",
+     "first_plan": "step7_permanova_mb",
+     "second_plan": "step7_permanova_mb, step10_permanova_mbx",
+     "quote": "Quantifications of variance explained in Fig. 1f were calculated using PERMANOVA with the adonis function in the R package Vegan",
+     "verdict4": false,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 21,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Mantel tests of covariation between measurement types (inter-individual and within-subject)",
+     "second_analysis": "Mantel tests across measurement types",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Quantifications of covariation between measurement types in Fig. 1e were done using Mantel tests.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 28,
+     "second_n": 20,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Dietary distance matrix (ordinal intake frequencies, Manhattan distance)",
+     "second_analysis": "Dietary Manhattan distance matrices",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Dietary distance matrices were calculated by ordering the dietary intake frequencies from less to more frequent, assigning integers to these levels, and calcula",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Normalisation of profiles before dissimilarity calculation",
+     "second_analysis": "Sum normalization of profiles before dissimilarities",
+     "first_plan": "step2_norm_microbiome",
+     "second_plan": "step2_norm_microbiome",
+     "quote": "Profiles were first normalized before calculation of dissimilarities.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 26,
+     "second_n": 18,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metaproteomic gene family profiles (peptides to UniRef90 via Diamond)",
+     "second_analysis": "Metaproteomic UniRef90 gene family mapping",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Gene family profiles were generated from metaproteomic peptides using UniRef90 identifiers by mapping peptide sequences to the Diamond-annotated reference in HU",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 16,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Principal coordinates analysis (cmdscale)",
+     "second_analysis": "Principal coordinate ordination plots",
+     "first_plan": "step5_pcoa",
+     "second_plan": "step5_pcoa",
+     "quote": "Principal coordinates plots were generated with the cmdscale function in the R package stats.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 23,
+     "second_n": 15,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance)",
+     "second_analysis": "Metagenome depth QC filtering",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "only samples (metagenomes and metatranscriptomes) with at least 1 million reads (after human filtering) and at least one non-zero microbial abundance detected b",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 22,
+     "second_n": 14,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Functional profiling (HUMAnN2)",
+     "second_analysis": "Functional profiling (HUMAnN2)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Functional profiling was performed by HUMAnN273 v0.11.0",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 21,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Taxonomic profiling (MetaPhlAn2)",
+     "second_analysis": "Taxonomic profiling (MetaPhlAn2)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Taxonomic profiles of shotgun metagenomes were generated using MetaPhlAn272 v2.6.0",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 20,
+     "second_n": 12,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Human-read filtering (KneadData)",
+     "second_analysis": "Human read filtering (KneadData)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "reads mapping to the human genome were first filtered out using KneadData 0.7.0",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 18,
+     "second_n": 11,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "RRBS alignment and QC metrics (Picard)",
+     "second_analysis": "RRBS alignment and methylation QC",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Samples were analysed with Picard 2.9.4 using default parameters, resulting in a mean alignment rate to the human genome hg19 of 95.1%.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Per-sample variant calling and joint genotyping (GATK)",
+     "second_analysis": "Host variant calling (GATK)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "variant discovery (including per-sample variant calling and joint genotyping)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "OTU taxonomy assignment (SILVA V4 subset)",
+     "second_analysis": "16S taxonomy assignment and read filter",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "OTUs were subsequently mapped to a subset of the SILVA database66 containing only sequences from the V4 region of the 16S rRNA gene to determine taxonomies.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 10,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "16S OTU clustering at 97% similarity (UPARSE)",
+     "second_analysis": "16S read merging and OTU clustering",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Sequences were clustered into OTUs at a similarity threshold of 97% using the UPARSE algorithm65",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 7,
+     "second_n": 6,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Metabolite temporal drift normalisation with pooled reference samples",
+     "second_analysis": "Metabolite drift correction with pooled references",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "Temporal drift was monitored and normalized with the intensities of features measured in the pooled reference samples.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 5,
+     "second_n": 4,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "LC–MS peak processing (Progenesis QI)",
+     "second_analysis": "Metabolomics peak detection and RT alignment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "processed using Progenesis QIsoftware (v 2.0, Nonlinear Dynamics) to detect and de-isotope peaks, perform chromatographic retention time alignment, and integrat",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 3,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Putative viral genome assembly (clustering/mapping assembly)",
+     "second_analysis": "Viral genome assembly and taxonomy assignment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "the viral analysis pipeline uses a clustering algorithm creates putative viral genomes using a mapping assembly strategy",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk)",
+     "second_analysis": "Virome read demultiplexing and trimming",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Demultiplexed reads were further processed by trimming off barcodes, semi-random primer sequences, and Illumina adapters.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metagenome read demultiplexing and BAM/FASTQ generation (Picard)",
+     "second_analysis": "Demultiplexing and BAM/FASTQ generation",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Post-sequencing de-multiplexing and generation of BAM and FASTQ files were generated using the Picard suite",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 17,
+     "quote_similarity": 0.66,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Species-level functional summaries and transcription ratios",
+     "second_analysis": "Species-level functional profile summaries",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Functional profiles per clade (typically species) were further quantified by summing the total sum-normalized stratified abundance attributed to each organism",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 41,
+     "second_n": 31,
+     "quote_similarity": 0.65,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Dysbiosis score and classification (median Bray–Curtis to non-IBD reference)",
+     "second_analysis": "Dysbiosis score (median Bray-Curtis to reference)",
+     "first_plan": "step4_outlier",
+     "second_plan": "step4_outlier",
+     "quote": "The dysbiosis score of a given sample was then defined as the median Bray–Curtis dissimilarity to this reference sample set, excluding samples that came from th",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 5,
+     "quote_similarity": 0.63,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metabolite identification by retention time and mass matching",
+     "second_analysis": "Metabolite identification by RT/mass matching",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Identification of nontargeted metabolite LC–MS peaks was conducted by: i) matching measured retention times and masses to mixtures of reference metabolites",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    }
+   ],
+   "shibl2025_oral_obesity": [
+    {
+     "first_n": 53,
+     "second_n": 52,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Correlation network metrics (igraph: degree, betweenness, edge density, transitivity)",
+     "second_analysis": "Network analysis with igraph metrics",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "An igraph object was created from the correlation matrix and global (degree centrality and betweenness) and cluster-specific (edge density and transitivity) net",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 52,
+     "second_n": 51,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Hypergeometric enrichment of obesity-related features in clusters",
+     "second_analysis": "Hypergeometric enrichment of obesity features in clusters",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Enrichment of obesity related microbiome and clinical features in the clusters was evaluated with hypergeometric tests.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 51,
+     "second_n": 50,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Hierarchical clustering of the correlation matrix",
+     "second_analysis": "Hierarchical clustering of correlation matrix",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Hierarchical clustering was applied to the correlation matrix to identify feature clusters.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 50,
+     "second_n": 49,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, partial",
+     "first_analysis": "Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR)",
+     "second_analysis": "Spearman correlations with clinical markers",
+     "first_plan": "step16_cross_correlation",
+     "second_plan": "step16_cross_correlation",
+     "quote": "We computed pairwise Spearman’s correlations between 366 bacterial species, 321 pathways, 285 metabolites, and 51 clinical markers.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 48,
+     "second_n": 47,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst)",
+     "second_analysis": "MetaboAnalyst metabolite class enrichment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Metabolite enrichment for structural classes, tissues, and dietary factors was performed using MetaboAnalyst and FDR-adjusted p-values<0.05 were considered sign",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 47,
+     "second_n": 46,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR)",
+     "second_analysis": "Differential metabolite selection (VIP, p(corr), t-test)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Variable importance in the projection (VIP)>1.0 of the OPLS-DA, correlation scaled loading absolute p(corr) value>0.4, and a Student t-Test p-value<0.05",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 44,
+     "second_n": 44,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "PCA of metabolites (mean-centred, unit-variance scaled; Simca P16)",
+     "second_analysis": "PCA of metabolite data",
+     "first_plan": "step14_metabolome_pca",
+     "second_plan": "step14_metabolome_pca",
+     "quote": "The imported dataset of the samples in the study was mean-centered and unit-variance scaled. Principal component analysis (PCA)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 43,
+     "second_n": 43,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Log transformation of metabolite abundances",
+     "second_analysis": "Log transformation of metabolites",
+     "first_plan": "step13_normalization_log",
+     "second_plan": "step13_normalization_log",
+     "quote": "The dataset was then log transformed to restore normality.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 42,
+     "second_n": 41,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Total sum normalisation of metabolites",
+     "second_analysis": "Metabolite batch-to-batch correction",
+     "first_plan": "step12_normalization_tss",
+     "second_plan": "step11_batch_correction",
+     "quote": "Raw LC-MS peaks were subjected to batch-to-batch correction and total sum normalization.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 40,
+     "second_n": 40,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR)",
+     "second_analysis": "MaAsLin2 differential abundance",
+     "first_plan": "step10_maaslin3",
+     "second_plan": "step10_maaslin3",
+     "quote": "MaAsLin234 was used to identify ASVs, species, microbial pathways and enzymes that were differentially abundant between the obese and control groups.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 38,
+     "second_n": 38,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312)",
+     "second_analysis": "Weighted UniFrac PERMANOVA association models",
+     "first_plan": "step8_unifrac",
+     "second_plan": "step8_unifrac",
+     "quote": "Association analyses were performed using analysis of the weighted UniFrac distances using two complementary approaches: PERMANOVA, which assesses microbiome di",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 37,
+     "second_n": 37,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Generalised linear mixed model of top 3 PCo axes on covariates",
+     "second_analysis": "GLMM on top 3 PCo axes",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Generalized linear mixed effect models with samples as the random effect were used to identify covariates associated with the top 3 Principal Coordinate (PCo) a",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 36,
+     "second_n": 36,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "EnvFit of covariates on ordination axes (10,000 randomizations)",
+     "second_analysis": "EnvFit on microbiome ordination",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 35,
+     "second_n": 35,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA of oral microbial composition on covariates (10,000 randomizations)",
+     "second_analysis": "PERMANOVA on oral microbiome composition",
+     "first_plan": "step9_permanova",
+     "second_plan": "step9_permanova",
+     "quote": "PERMANOVA and EnvFit were performed with 10,000 randomizations using the vegan package. Covariates with P < 0.05 were considered statistically significant.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 34,
+     "second_n": 34,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, same",
+     "first_analysis": "PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn)",
+     "second_analysis": "Metagenomic species PCoA (Bray-Curtis)",
+     "first_plan": null,
+     "second_plan": "step7_microbiome_pcoa_bray",
+     "quote": "For the metagenomics data, microbial composition was assessed by PCoA performed using Bray–Curtis distances using the species level relative abundances obtained",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 33,
+     "second_n": 33,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts)",
+     "second_analysis": "16S beta diversity PCoA, Bray-Curtis",
+     "first_plan": "step7_microbiome_pcoa_bray",
+     "second_plan": "step7_microbiome_pcoa_bray",
+     "quote": "weighted UniFrac, and Bray–Curtis distances calculated by log+1 transformation of non-rarefied 16S rRNA gene count data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 31,
+     "second_n": 31,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Beta diversity PCoA, unweighted UniFrac (ASV level)",
+     "second_analysis": "16S beta diversity PCoA, unweighted UniFrac",
+     "first_plan": "step5_microbiome_pcoa_unifrac_uw",
+     "second_plan": "step5_microbiome_pcoa_unifrac_uw",
+     "quote": "beta diversity was assessed at the ASV level using unweighted UniFrac, weighted UniFrac, and Bray–Curtis distances",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 29,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Generalised linear mixed model of Shannon diversity on covariates",
+     "second_analysis": "GLMM for Shannon diversity covariates",
+     "first_plan": "step3_microbiome_alpha",
+     "second_plan": null,
+     "quote": "A generalized linear mixed-effects model was used to identify covariates associated with Shannon Diversity Index, treating samples as a random effect.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 28,
+     "second_n": 28,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Kruskal-Wallis test on species richness across groups with Dunn post-hoc",
+     "second_analysis": "Kruskal-Wallis with Dunn post-hoc on richness",
+     "first_plan": "step3_microbiome_alpha",
+     "second_plan": null,
+     "quote": "Kruskal–Wallis test was used to assess the differences in species richness between groups, with Dunn’s post-hoc applied for pairwise comparisons.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 26,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Rarefaction curves and rarefied alpha diversity (richness, Shannon)",
+     "second_analysis": "Rarefaction curves for sequencing depth",
+     "first_plan": "step2_rarefaction",
+     "second_plan": "step2_rarefaction",
+     "quote": "Alpha diversity was assessed using species richness and Shannon’s Diversity Index, with reads rarefied to various depths between 1,000 and 10,000. For each dept",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 26,
+     "second_n": 25,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels)",
+     "second_analysis": "LC-MS peak pre-processing and annotation",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Data pre-processing for untargeted peak-picking, alignment, and deconvolution, and metabolite annotation was carried out using Compound Discoverer v3.3",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG)",
+     "second_analysis": "Anvi'o pangenomics and pathway enrichment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Pangenomics analysis and identification of enriched functional pathways within the 221 dereplicated MAGs were performed using Anvi’o",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 23,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "MAG annotation curation and functional categories (DRAM)",
+     "second_analysis": "DRAM functional curation of novel MAGs",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "DRAM v1.4.6 (Shaffer et al., 2020) was used to curate gene annotations and infer functional categories.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 22,
+     "second_n": 21,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "MAG dereplication (FastANI, 95% ANI) and novel-species designation",
+     "second_analysis": "FastANI dereplication of MAGs",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "MAGs were dereplicated using FastANI v1.32125 clustering with a cutoff of ≥95% Average Nucleotide Identity (ANI), resulting in 221 unique MAGs.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 21,
+     "second_n": 20,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Gene prediction and functional annotation of MAGs (Bakta)",
+     "second_analysis": "Bakta gene prediction and functional annotation",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Open reading frame prediction and functional annotation of microbial genes was performed with Bakta v1.6.1",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 20,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "MAG taxonomic classification (GTDB-Tk)",
+     "second_analysis": "GTDB-Tk taxonomic classification of MAGs",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Taxonomic classification of all MAGs was assigned using GTDB-Tk v2.4.1 (release R226)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 19,
+     "second_n": 18,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "MAG quality assessment (CheckM, MIMAG criteria)",
+     "second_analysis": "CheckM MAG quality assessment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "CheckM v1.2.270 used to assess the quality of MAGs by estimating several criteria established by MIMAG69, including completion, contamination",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 18,
+     "second_n": 17,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP)",
+     "second_analysis": "MAG binning and refinement",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Genome bins were initially constructed from resulting scaffolds with >1,000 base pairs using three binning tools; CONCOCT121, MaxBin2122 and metaBAT2123.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 17,
+     "second_n": 16,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "De novo assembly (MEGAHIT) and assembly quality check (QUAST)",
+     "second_analysis": "MEGAHIT de novo assembly with QUAST assessment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "MEGAHIT v1.2.9119 was used for independent de novo assembly of metagenomic samples and assembly quality was assessed with QUAST v5.0.2120.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 15,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Functional profiling (HUMAnN 3.5, CPM-normalised gene families)",
+     "second_analysis": "HUMAnN functional profiling with CPM normalization",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Functional characterization of the metagenomic reads was performed using HUMAnN 3.5118 using the ChocoPhlAn and UniRef90 databases (release 201901b).",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 15,
+     "second_n": 14,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Taxonomic profiling (MetaPhlAn v4)",
+     "second_analysis": "MetaPhlAn taxonomic profiling",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Taxonomic profiling was conducted using MetaPhlAn v4.0.433 to generate relative abundances of microbial species identified in each sample.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 14,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Host read removal (metaWRAP, hg38)",
+     "second_analysis": "Human read removal with metaWRAP",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "High quality reads were mapped to the human genome (hg38) with metaWRAP117 to remove human derived sequences.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 13,
+     "second_n": 12,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC)",
+     "second_analysis": "Metagenomic read QC and trimming",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "quality trimmed with Trimmomatic v0.36 and processed with fastp115 in order to remove poly-G tails. After quality trimming, reads were assessed for quality usin",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 11,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Random forest classifier on blood and urine biomarkers (AUC)",
+     "second_analysis": "Random forest on biomarkers with AUC",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "a random forest classifier was trained on the residualized data, and performance was assessed using area under the receiver operating characteristic curve (AUC)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 10,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "EnvFit of metadata on biomarker composition",
+     "second_analysis": "envfit of metadata on biomarker composition",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Associations between metadata and biomarker composition were assessed using the envfit function.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 9,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Removal of sex effect from biomarkers (limma)",
+     "second_analysis": "limma residualization of sex effect on biomarkers",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we regressed out the effect of sex using the limma package and conducted all downstream analyses on the residualized biomarker data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 8,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "PCA of blood and urine biomarkers (prcomp)",
+     "second_analysis": "PCA of blood and urine biomarkers",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Principal component analysis (PCA) was performed on a set of 49 non-redundant blood and urine biomarkers",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 7,
+     "second_n": 7,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Cohort matching (MatchIt)",
+     "second_analysis": "MatchIt cohort matching on confounders",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We then used MatchIt v4.5.4 to match for sex, age, and other variables significantly associated with oral health.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 6,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Linear regression with VIF screening for BMI-associated variables",
+     "second_analysis": "Covariate screening by linear regression with VIF removal",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we first conducted a linear regression analysis to identify variables significantly associated with BMI. We removed highly multicollinear variables from this re",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 5,
+     "second_n": 5,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs",
+     "second_analysis": "ASV prevalence filtering",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "ASVs present in less than 5% of the samples were removed, leaving 5,851,506 reads that were assigned to 384 taxa.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 4,
+     "second_n": 4,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Sequence alignment (DECIPHER) and phylogenetic tree (phangorn)",
+     "second_analysis": "Multiple sequence alignment and ASV phylogenetic tree",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Multiple sequence alignment was conducted with DECIPHER113, and a maximum likelihood tree was built using the neighbor-joining method in phangorn114.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 3,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Taxonomic assignment of ASVs (RDP classifier, SILVA v138)",
+     "second_analysis": "ASV taxonomy assignment (RDP, SILVA v138)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Taxonomy was assigned using the RDP classifier112 utilizing the SILVA v138 training set as the reference.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Read quality assessment of 16S reads (FastQC)",
+     "second_analysis": "16S read quality assessment and trimming",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Quality assessment of the sequenced reads using FastQC revealed poor quality in the reverse reads, preventing their merge with the forward reads.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 46,
+     "second_n": 45,
+     "quote_similarity": 0.91,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "OPLS-DA of metabolites (obese vs control)",
+     "second_analysis": "PLS-DA and OPLS-DA supervised modeling",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "partial least squares - discriminant analysis (OPLS-DA) were used for checking the analytical performance and modeling the differences between samples",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 0.73,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal)",
+     "second_analysis": "DADA2 amplicon processing and ASV inference",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "processed with an in-house pipeline based on a previous study110, which implements DADA2111 to learn error rates, dereplicate amplicons, remove chimeras, identi",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 23,
+     "second_n": 22,
+     "quote_similarity": 0.71,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Phylogenomic tree of MAGs (GToTree, FastTree)",
+     "second_analysis": "SCG alignment and phylogenomic tree inference",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "alignments of their single-copy gene (SCGs) using hidden Markov model (HMM) profiles on GToTree v1.7.06126. Phylogenomic trees were inferred with FastTree v2.1.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 32,
+     "second_n": 32,
+     "quote_similarity": 0.62,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, same",
+     "first_analysis": "Beta diversity PCoA, weighted UniFrac (ASV level)",
+     "second_analysis": "16S beta diversity PCoA, weighted UniFrac",
+     "first_plan": "step6_microbiome_pcoa_unifrac_w",
+     "second_plan": "step6_microbiome_pcoa_unifrac_w",
+     "quote": "Unsupervised clustering was performed with Principal Coordinate Analyses (PCoA) using the phyloseq package and visualized with the ggplot2 package in R.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    }
+   ]
   }
  },
  "null": {
@@ -5119,19 +6737,19 @@
   }
  },
  "tests": {
-  "passed": 993,
+  "passed": 1832,
   "failed": 0,
-  "skipped": 1,
-  "total": 994,
-  "planner": 357
+  "skipped": 2,
+  "total": 1834,
+  "planner": 399
  },
  "acceptance": {
-  "passed": 10,
-  "n": 10
+  "passed": 13,
+  "n": 13
  },
  "e2e": {
-  "passed": 60,
-  "total": 61
+  "passed": 72,
+  "total": 73
  },
  "usage": {
   "interpret_narrative": 3,
@@ -5177,10 +6795,593 @@
   }
  },
  "ledger": {
-  "n": 115,
-  "tokens_m": 462.3,
-  "out_k": 6964,
+  "n": 126,
+  "tokens_m": 500.7,
+  "out_k": 7645,
   "planning_min": 86677,
   "planning_max": 360218
+ },
+ "uprobes": {
+  "n": 30,
+  "rule": {
+   "exact": 8,
+   "wrong-plan": 17,
+   "wrong-clarified": 4,
+   "clarified": 1
+  },
+  "lm": {
+   "exact": 14,
+   "clarified": 15,
+   "wrong-plan": 1
+  },
+  "by_kind": {
+   "paraphrase": {
+    "n": 6,
+    "rule_wrong_plan": 2,
+    "lm_clarified": 0,
+    "rule_exact": 4,
+    "lm_exact": 6
+   },
+   "language_switch": {
+    "n": 4,
+    "rule_wrong_plan": 0,
+    "lm_clarified": 0,
+    "rule_exact": 3,
+    "lm_exact": 4
+   },
+   "typo": {
+    "n": 5,
+    "rule_wrong_plan": 1,
+    "lm_clarified": 1,
+    "rule_exact": 1,
+    "lm_exact": 4
+   },
+   "wrong_layer": {
+    "n": 5,
+    "rule_wrong_plan": 5,
+    "lm_clarified": 5,
+    "rule_exact": 0,
+    "lm_exact": 0
+   },
+   "contradiction": {
+    "n": 5,
+    "rule_wrong_plan": 4,
+    "lm_clarified": 4,
+    "rule_exact": 0,
+    "lm_exact": 0
+   },
+   "vague": {
+    "n": 5,
+    "rule_wrong_plan": 5,
+    "lm_clarified": 5,
+    "rule_exact": 0,
+    "lm_exact": 0
+   }
+  },
+  "rule_silent_plans": 17,
+  "lm_clarified": 15,
+  "rule_asked": 5,
+  "lm_wrong_plans": 1,
+  "rule_exact": 8,
+  "lm_exact": 14
+ },
+ "v9": {
+  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "modules": {
+   "n": 80,
+   "categories": {
+    "individual_omics": 23,
+    "integration": 31,
+    "marker": 10,
+    "preprocessing": 8,
+    "visualization": 8
+   },
+   "fidelity": {
+    "approximation": 4,
+    "in_the_style_of": 8,
+    "not_stated": 49,
+    "published_software": 7,
+    "reimplementation": 12
+   },
+   "fidelity_stated": 31,
+   "fidelity_unstated": 49,
+   "reimplementation_with_planted_tests": 11,
+   "reimplementation_without_planted_tests": 1,
+   "reimplementation_planted_modules": [
+    "adjusted_association",
+    "bidirectional_mediation",
+    "cross_site_permanova",
+    "halla",
+    "icluster",
+    "mmvec",
+    "opls_da",
+    "partial_mantel",
+    "procrustes",
+    "snf",
+    "spiec_easi"
+   ],
+   "integration": 31,
+   "multiomics_share": 39
+  },
+  "plan_sources": {
+   "n": 4
+  },
+  "playbooks": {
+   "n": 9,
+   "n_protocol": 4,
+   "protocol_ids": [
+    "multiomics_protocol_core",
+    "multiomics_protocol_knowledge",
+    "multiomics_protocol_prediction",
+    "multiomics_protocol_subtyping"
+   ]
+  },
+  "builder": {
+   "playbooks_tried": 9,
+   "round_trips_executed": 9,
+   "plans_identical_after_round_trip": 9,
+   "layouts_identical_after_round_trip": 9,
+   "steps_executed_per_run": 93,
+   "statistics_compared_steps": 92,
+   "runs_identical_between_engine_repeats": 9,
+   "runs_identical_after_round_trip": 9,
+   "identical": 9,
+   "modules_whose_statistics_differ_between_identical_runs": [],
+   "max_relative_difference": 0.0,
+   "not_instantiable": [],
+   "refusals_all_as_expected": true,
+   "sse_frames_the_browser_cannot_parse": 0,
+   "refusals_ok": [
+    3,
+    3
+   ]
+  },
+  "builder_refusals": [
+   {
+    "case": "unknown module",
+    "status": 422,
+    "expected": 422,
+    "detail": "unknown modules not in registry: ['no_such_module_xyz']",
+    "ok": true
+   },
+   {
+    "case": "dangling dependency",
+    "status": 422,
+    "expected": 422,
+    "detail": "dangling depends_on references: [('s1', 'ghost')]",
+    "ok": true
+   },
+   {
+    "case": "empty workflow",
+    "status": 422,
+    "expected": 422,
+    "detail": "plan.steps must be a non-empty list",
+    "ok": true
+   }
+  ],
+  "builder_refused_steps": [
+   {
+    "playbook": "paired_intervention_16s",
+    "steps": [
+     "step6_paired_marker"
+    ],
+    "error": "Some subjects have more than one sample at the same level (e.g. [('H3003', 'High_bleeder'), ('H3007', 'High_bleeder'), ('H3008', 'High_bleeder'), ('H3012', 'High_bleeder'), ('H3015', 'High_bleeder')]); pairing is ambiguous. Aggregate or remove replicates first. This table merges body sites: its samp",
+    "alike_in_every_run": true
+   }
+  ],
+  "builder_playbooks_with_a_refused_step": 1,
+  "builder_playbooks_where_it_refused_alike": 1,
+  "determinism": {
+   "procrustes_fits": 5,
+   "procrustes_spread_before": "8.6 × 10⁻⁹",
+   "procrustes_m2": "0.9096",
+   "procrustes_identical_before": false,
+   "procrustes_identical_after": true,
+   "frames_per_stream": 3,
+   "frames_rejected_before": 1,
+   "frames_rejected_after": 0
+  },
+  "matrix": {
+   "n_datasets": 9,
+   "n_modules": 80,
+   "cells": 720,
+   "complete": 460,
+   "refused": 260,
+   "crash": 0,
+   "datasets": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "second_layer_refusals": 173,
+   "reasons": {
+    "needs a second omics layer": 173,
+    "needs a metadata column the dataset lacks": 44,
+    "needs a table type not uploaded": 22,
+    "not available: reference input not shipped": 7,
+    "needs user-supplied knowledge": 5,
+    "the data lack the structure the method needs": 3,
+    "needs counts, not relative abundances": 3,
+    "needs more samples or features": 2,
+    "needs a reference server (offline in this run)": 1
+   }
+  },
+  "matrix_by_dataset": {
+   "2brad-m-example": {
+    "cells": 80,
+    "complete": 67,
+    "refused": 13,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 80,
+    "top_reasons": [
+     [
+      "needs a metadata column the dataset lacks",
+      8
+     ],
+     [
+      "needs a table type not uploaded",
+      2
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs user-supplied knowledge",
+      1
+     ],
+     [
+      "needs a reference server (offline in this run)",
+      1
+     ]
+    ]
+   },
+   "crc-shotgun": {
+    "cells": 80,
+    "complete": 34,
+    "refused": 46,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 48,
+    "top_reasons": [
+     [
+      "needs a second omics layer",
+      32
+     ],
+     [
+      "needs a metadata column the dataset lacks",
+      9
+     ],
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs counts, not relative abundances",
+      1
+     ]
+    ]
+   },
+   "hmp2-ibd-multi-omics": {
+    "cells": 80,
+    "complete": 64,
+    "refused": 16,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 80,
+    "top_reasons": [
+     [
+      "needs a metadata column the dataset lacks",
+      6
+     ],
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "needs more samples or features",
+      2
+     ],
+     [
+      "the data lack the structure the method needs",
+      2
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs user-supplied knowledge",
+      1
+     ]
+    ]
+   },
+   "humann3-page-example": {
+    "cells": 80,
+    "complete": 22,
+    "refused": 58,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 23,
+    "top_reasons": [
+     [
+      "needs a second omics layer",
+      54
+     ],
+     [
+      "needs a metadata column the dataset lacks",
+      2
+     ],
+     [
+      "the data lack the structure the method needs",
+      1
+     ],
+     [
+      "needs a table type not uploaded",
+      1
+     ]
+    ]
+   },
+   "metabolome": {
+    "cells": 80,
+    "complete": 24,
+    "refused": 56,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 48,
+    "top_reasons": [
+     [
+      "needs a second omics layer",
+      55
+     ],
+     [
+      "needs a table type not uploaded",
+      1
+     ]
+    ]
+   },
+   "metacardis-cardiometabolic": {
+    "cells": 80,
+    "complete": 65,
+    "refused": 15,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 80,
+    "top_reasons": [
+     [
+      "needs a metadata column the dataset lacks",
+      9
+     ],
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs user-supplied knowledge",
+      1
+     ],
+     [
+      "needs counts, not relative abundances",
+      1
+     ]
+    ]
+   },
+   "microbiome": {
+    "cells": 80,
+    "complete": 43,
+    "refused": 37,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 48,
+    "top_reasons": [
+     [
+      "needs a second omics layer",
+      32
+     ],
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs a metadata column the dataset lacks",
+      1
+     ]
+    ]
+   },
+   "multi-omics": {
+    "cells": 80,
+    "complete": 74,
+    "refused": 6,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 80,
+    "top_reasons": [
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs user-supplied knowledge",
+      1
+     ],
+     [
+      "needs a metadata column the dataset lacks",
+      1
+     ]
+    ]
+   },
+   "multi-site-multi-omics": {
+    "cells": 80,
+    "complete": 67,
+    "refused": 13,
+    "crash": 0,
+    "skipped": 0,
+    "in_scope": 80,
+    "top_reasons": [
+     [
+      "needs a metadata column the dataset lacks",
+      8
+     ],
+     [
+      "needs a table type not uploaded",
+      3
+     ],
+     [
+      "not available: reference input not shipped",
+      1
+     ],
+     [
+      "needs user-supplied knowledge",
+      1
+     ]
+    ]
+   }
+  },
+  "demos": {
+   "n": 7,
+   "n_public": 3,
+   "public": {
+    "hmp2-ibd-multi-omics": {
+     "n_participants": 106,
+     "group_column": "diagnosis",
+     "groups": {
+      "CD": 50,
+      "UC": 30,
+      "nonIBD": 26
+     },
+     "tables": {
+      "microbiome": [
+       578,
+       106
+      ],
+      "metabolome": [
+       2000,
+       106
+      ]
+     }
+    },
+    "metacardis-cardiometabolic": {
+     "n_participants": 843,
+     "group_column": "status",
+     "groups": {
+      "HC": 220,
+      "IHD": 260,
+      "MMC": 239,
+      "UMCC": 124
+     },
+     "tables": {
+      "microbiome": [
+       729,
+       843
+      ],
+      "metabolome": [
+       1212,
+       843
+      ]
+     }
+    },
+    "crc-shotgun": {
+     "n_participants": 193,
+     "group_column": "Group",
+     "groups": {
+      "CRC": 101,
+      "control": 92
+     },
+     "tables": {
+      "microbiome": [
+       241,
+       193
+      ]
+     }
+    }
+   }
+  },
+  "access": {
+   "tests": {
+    "test_mcp_server_auth.py": 11,
+    "test_session_access_guard.py": 5,
+    "test_sse_json.py": 5,
+    "test_deterministic.py": 14,
+    "test_api_workflows.py::TestWorkflowOwnership": 6,
+    "test_api_workflows.py::TestOwnershipMigration": 1
+   },
+   "total": 42,
+   "n_e2e_specs": 10
+  },
+  "replay_repairs": {
+   "steps": 81,
+   "corrections": 46,
+   "correction_kinds": {
+    "alias": 7,
+    "color_by": 2,
+    "metric_spelling": 2,
+    "column_normalized": 6,
+    "formula_first_term": 1,
+    "synonym": 1,
+    "level_normalized": 3,
+    "data_layer": 5,
+    "default_reference": 4,
+    "column_synonym": 14,
+    "column_snap": 1
+   },
+   "steps_with_corrections": 26,
+   "repairs": 0,
+   "repair_kinds": {}
+  },
+  "fixture_tests": {
+   "file": "test_playbooks.py",
+   "tests": 41,
+   "playbooks_named": [
+    "case_control_16s",
+    "longitudinal_multiomics",
+    "multiomics_protocol_core",
+    "multiomics_protocol_knowledge",
+    "multiomics_protocol_prediction",
+    "multiomics_protocol_subtyping",
+    "paired_intervention_16s"
+   ],
+   "playbooks_n": 7
+  },
+  "paper_plan_tests": {
+   "file": "test_paper2agent_regression.py",
+   "tests": 23,
+   "paper_plans_named": [
+    "huang2021_mbio",
+    "lloydprice2019_ibd",
+    "shibl2025_oral_obesity",
+    "zhang2026_multisite",
+    "zhou2019_prediabetes"
+   ]
+  }
+ },
+ "planner_drift": {
+  "evaluated_commit": "d9a2199",
+  "evaluated_sha": "60646d33",
+  "shipped_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "added": 288,
+  "removed": 8
  }
 }

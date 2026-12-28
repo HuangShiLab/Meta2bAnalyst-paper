@@ -34,6 +34,11 @@ LEGACY = {1: "dev_items", 2: "dev_outcomes", 3: "dev_aggregates", 4: "null_calib
           7: "llm_usage", 8: "mediation", 9: "fourpaper"}
 
 
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+WORDS = {i: w for i, w in enumerate(_ONES)}
+
+
 def load(p: Path):
     return json.loads(p.read_text())
 
@@ -95,9 +100,9 @@ def main() -> int:
     out: list[str] = ["# Supplementary Tables (generated from frozen evidence; do not edit)", ""]
 
     # ── module library ───────────────────────────────────────────────────
-    B.add("modules", "The module library (66 modules): description, required inputs and implementation provenance",
+    B.add("modules", "The module library as the planner evaluation read it (66 modules at software commit 5d5039b): description, required inputs and implementation provenance; the shipped registry is the later table of the same name with 80 modules",
           [re.sub(r"^\*\*Table 1\.", "**Table S1.", (R / "table1_modules.md").read_text().strip(), count=1, flags=re.M), ""],
-          "The module library (66 modules): description, required inputs and implementation provenance.")
+          "The module library as the planner evaluation read it (66 modules at software commit 5d5039b): description, required inputs and implementation provenance; the shipped registry is the later table of the same name with 80 modules.")
 
     # ── development benchmark ────────────────────────────────────────────
     dev_items = load(PB / "items.json")["items"]
@@ -257,9 +262,9 @@ def main() -> int:
                 if p["sets"]:
                     rows.append([NAME.get(k, k), f"{name.replace('_', ' ')}: {', '.join(p['sets'])}", "blind" if name == "strict_blind_pool" else "blind or qualified", f"net {p['refusal_delta']:+d} of {p['n_refusal']}", p["refusal_gained"], p["refusal_lost"],
                                  p["open_refusal_failures_before"], f"net exact {p['exact_delta']:+d} of {p['n_plan']}", "", "", ""])
-        B.add(f"transfer_{labels}", f"Transfer matrix under the {'first' if labels == 'first' else 'second'} labels: each repair against the version before it, in requests",
+        B.add(f"transfer_{labels}", f"Transfer matrix under the {'first' if labels == 'first' else 'second'} labels: each iteration against the version before it, in requests",
               ["Open refusal failures: requests to refuse that the earlier version did not refuse. A reading fixed in advance exists only for the cells that carry one ({{T:prereg}}). The strictly blind pool leaves out the qualified cells (Table 1).", ""] +
-              pipe(["Repair", "Set or pool", "Status of the later version", "Refusals correct", "Gained", "Lost", "Open failures before", "Exact", "Gained", "Lost", "Reading fixed in advance"], rows),
+              pipe(["Iteration", "Set or pool", "Status of the later version", "Refusals correct", "Gained", "Lost", "Open failures before", "Exact", "Gained", "Lost", "Reading fixed in advance"], rows),
               f"Transfer matrix under the {'first' if labels == 'first' else 'second'} labels.")
     lookup = {s: {it["id"]: it for it in items[s]["items"]} for s in sets}
     rows = []
@@ -455,6 +460,28 @@ def main() -> int:
           ["Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.", ""] +
           pipe(["Paper", "n", "Level", "Data", "Verdict", "Plan step", "Analysis", "Note"], rows),
           "Coverage audit: every analysis in the four Methods sections against its plan, with its level and data type.")
+    agr = load(PP / "coverage_second" / "agreement.json") if (PP / "coverage_second" / "agreement.json").exists() else None
+    if agr:
+        PAPER_NAME = {"lloydprice2019_ibd": "Lloyd-Price 2019", "shibl2025_oral_obesity": "Shibl 2025"}
+        summary = [["both papers", agr["total"]["first"], agr["total"]["second"], agr["total"]["matched"], agr["total"]["v4"], agr["total"]["v3"], agr["total"]["wp"],
+                    agr["total"]["first_wp"], agr["total"]["second_wp"], agr["total"]["both_wp"]]]
+        for k, r in agr["papers"].items():
+            summary.insert(0, [PAPER_NAME.get(k, k), r["first_n"], r["second_n"], r["matched"], r["verdict4_agree"], r["verdict3_agree"], r["with_parameters_agree"],
+                               r["first_with_parameters_among_matched"], r["second_with_parameters_among_matched"], r["both_with_parameters"]])
+        disc = [[PAPER_NAME.get(k, k), x["first_n"], x["second_n"], x["first_verdict"], x["second_verdict"], x["first_analysis"][:80], x["second_analysis"][:80], f"{x['quote_similarity']:.2f}"]
+                for k, r in agr["papers"].items() for x in r["discordant"]]
+        only = [[PAPER_NAME.get(k, k), "first audit only", x["n"], x["verdict"], x["analysis"][:100]] for k, r in agr["papers"].items() for x in r["only_first"]] + \
+               [[PAPER_NAME.get(k, k), "second audit only", x["n"], x["verdict"], x["analysis"][:100]] for k, r in agr["papers"].items() for x in r["only_second"]]
+        B.add("coverage_second", "Second, blind coverage audit of two papers against the first: analyses matched one to one by quote, and verdict agreement",
+              ["Two isolated sessions, one per paper, blind to the first audit, listed the analyses of the same Methods sections again on 2026-12-28 under the same rule and inputs "
+               "(`coverage_second/BRIEF_*.md`). Matches: " + agr["_meta"]["matching"] + ". Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.", ""] +
+              pipe(["Paper", "Analyses, first audit", "Analyses, second audit", "Matched one to one", "Same verdict (of matched)", "Same group (same / different or partial / not planned)",
+                    "Same call on the paper's parameters", "With the paper's parameters, first (of matched)", "With the paper's parameters, second (of matched)", "Both"], summary) +
+              ["Matched analyses whose group differs", ""] +
+              pipe(["Paper", "n, first", "n, second", "First verdict", "Second verdict", "Analysis, first audit", "Analysis, second audit", "Quote similarity"], disc) +
+              ["Analyses listed by one audit only", ""] +
+              pipe(["Paper", "Listed by", "n", "Verdict", "Analysis"], only),
+              "Second, blind coverage audit of two papers against the first.")
     rows = []
     for p in cov["papers"]:
         its = [x for x in p["items"] if cls.get((p["paper"], x["n"]))] or p["items"]
@@ -496,6 +523,14 @@ def main() -> int:
           pipe(["Verdict", "Source schema", "Column probed", "Class", "Target schema", "Returned", "Tier"],
                [[x["verdict"], x["source"], x["column"], x["class"] or "", x["target"], x["hit"], x["method"] or ""] for x in fh]),
           "Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss.")
+
+    # ── post hoc user-error probes ───────────────────────────────────────
+    ue = {k: v for k, v in load(R / "planner_benchmark" / "user_error_probes_scores.json").items() if k.startswith("UE")}
+    B.add("user_probes", "Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)",
+          [f"Built and run after every pre-registered measurement (SM6); none enters a headline number. Rule planner: {sum(1 for v in ue.values() if v['rule'] == 'exact')} as expected, {sum(1 for v in ue.values() if v['rule'] == 'wrong-plan')} planned when it should not have, {sum(1 for v in ue.values() if v['rule'] in ('wrong-clarified', 'clarified'))} asked instead of planning. Language model (prompt v1): {sum(1 for v in ue.values() if v['lm'] == 'exact')} as expected, {sum(1 for v in ue.values() if v['lm'] == 'wrong-plan')} planned when it should not have, {sum(1 for v in ue.values() if v['lm'] == 'clarified')} asked. Verdicts: exact, the expected answer; wrong-plan, a plan where a clarification or refusal was expected or a different plan than the base item's; wrong-clarified, a clarification where the base item's plan was expected; clarified, the expected clarification.", ""] +
+          pipe(["Probe", "Kind", "Expected", "Rule planner", "Language model"],
+               [[k, v["kind"], v["exp"], v["rule"], v["lm"]] for k, v in sorted(ue.items())]),
+          "Post hoc user-error probes: kind, expected answer and each planner's verdict.")
 
     # ── legacy blocks ────────────────────────────────────────────────────
     for n in range(4, 10):
@@ -542,6 +577,80 @@ def main() -> int:
           pipe(s34[0], s34[1:]) + ["The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.", ""],
           "Platform comparison (architectural).")
 
+    # ── v9: the platform as shipped ──────────────────────────────────────
+    def maybe(name):
+        f = R / "v9" / name
+        return load(f) if f.exists() else None
+
+    reg9 = maybe("module_registry_dump.json")
+    if reg9:
+        B.add("modules_v9", f"The shipped module library ({reg9['n_modules']} modules at commit {reg9['_meta']['software_commit'][:7]}): category, required inputs and fidelity record",
+              pipe(["Module", "Category", "Required inputs", "Fidelity record", "Reference implementation", "What running it needs"],
+                   [[n, m["category"], ", ".join(k for k, v in m["input_requirements"].items() if v == "required") or "—",
+                     m["fidelity"], (m.get("reference") or "—").replace("|", "/")[:90], (m.get("resources") or "—").replace("|", "/")[:70]]
+                    for n, m in sorted(reg9["modules"].items())]) +
+              ["Fidelity records are the registry's own words, read as the executor reads them: published software (the original R package through the embedded bridge, or a published Python implementation); reimplementation of a published method; in the style of a published approach; disclosed approximation; or no record (standard procedures, utilities, and Python implementations of named methods not compared with reference software).", ""],
+              f"The shipped module library ({reg9['n_modules']} modules): category, required inputs and fidelity record.")
+    mx9 = maybe("sample_data_matrix.json")
+    if mx9:
+        B.add("matrix_v9", f"Acceptance matrix: every module on each of the {WORDS[mx9['n_datasets']] if mx9.get('n_datasets') in WORDS else mx9['n_datasets']} datasets the platform offers from its pages ({mx9['cells']} cells at commit {mx9['_meta']['software_commit'][:7]}{'; ' + mx9['_meta']['title_note'] if mx9['_meta'].get('title_note') else ''})",
+              pipe(["Dataset", "Cells", "Complete", "Refused with a reason", "Crashed or timed out", "Refusals naming the condition (most frequent)"],
+                   [[d, v["cells"], v["complete"], v["refused"], v["crash"], "; ".join(f"{k} ({n})" for k, n in v.get("top_reasons", [])[:4]) or "—"]
+                    for d, v in mx9["by_dataset"].items()]) +
+              ["A cell is complete when the module returns a result, refused when it returns an error that names the missing input or the condition it needs, and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset.", ""],
+              f"Acceptance matrix of every module on every bundled dataset ({mx9['cells']} cells).")
+    B.add("defects_found", "Defects that the acceptance matrix exposed, each with the commit that fixed it and its test",
+          ["Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. "
+           "Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit.", ""] +
+          pipe(["Module or component", "What the matrix recorded", "What was wrong", "Fixed in", "Test"],
+               [["`cross_site_permanova`", "complete on every two-layer dataset", "every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2", "6affa33", "`test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2`"],
+                ["`diablo`, `spls` (R engine)", "refused on the two public datasets", "the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report", "6affa33", "`test_diablo_removes_near_zero_variance_features_before_the_fit`"],
+                ["`rarefaction`", "refused with 'Max depth too small' on the three public datasets", "a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason", "6affa33", "`test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it`"],
+                ["`sparse_cca`, `rda`", "two cells timed out on the 843-sample dataset", "the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once", "595620f", "`test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations`"],
+                ["data validator", "complete: distances ran on the 843-sample dataset's metabolome", "the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances", "49aa028", "`test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning`"],
+                ["`spiec_easi`", "complete on every dataset with a microbiome table", "the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17)", "2c27487", "`test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda`"]]),
+          "Defects that the acceptance matrix exposed, with the fixing commit and the test.")
+    B.add("abbreviations", "Abbreviations",
+          ["Expanded at first use in the main text where the text allows; listed here once for reference.", ""] +
+          pipe(["Abbreviation", "Meaning"],
+               [["ANI", "average nucleotide identity"], ["API", "application programming interface"], ["AUC", "area under the receiver-operating characteristic curve"],
+                ["CCA", "canonical correlation analysis (sparse CCA, the penalized matrix decomposition)"], ["CLR", "centered log-ratio"], ["DIABLO", "data integration analysis for biomarker discovery using latent components"],
+                ["FDR", "false discovery rate"], ["HAllA", "hierarchical all-against-all association"], ["KEGG", "Kyoto Encyclopedia of Genes and Genomes"], ["KO", "KEGG orthology"],
+                ["KS", "Kolmogorov–Smirnov"], ["MCP", "Model Context Protocol"], ["MOFA", "multi-omics factor analysis"], ["OPLS-DA", "orthogonal partial least-squares discriminant analysis"],
+                ["PERMANOVA", "permutational multivariate analysis of variance"], ["RGCCA", "regularized generalized canonical correlation analysis"], ["SSE", "server-sent events"], ["SNF", "similarity network fusion"],
+                ["StARS", "stability approach to regularization selection"], ["VIP", "variable importance in projection"]]),
+          "Abbreviations used in the main text and the Supplementary Information.")
+    eq9 = maybe("workflow_builder_equivalence.json")
+    if eq9:
+        B.add("builder_v9", "Workflow Builder round trip: every playbook, three runs each",
+              pipe(["Playbook", "Steps", "Plan identical after save and load", "Layout identical", "Same steps and outcomes", "Statistics identical (engine repeat)", "Statistics identical (round trip)", "Steps with statistics compared", "Largest relative difference", "Seconds (run 1 + run 2 + reloaded)"],
+                   [[r["playbook"], r.get("n_steps"), r.get("plan_identical_after_round_trip"), r.get("layout_identical_after_round_trip"), r.get("same_steps_and_outcomes"),
+                     r.get("engine_repeat", {}).get("statistics_identical"), r.get("statistics_identical"), r.get("statistics_compared_steps"),
+                     r.get("statistics_max_relative_difference"), f"{r.get('direct_a_seconds')} + {r.get('direct_b_seconds')} + {r.get('reloaded_seconds')}"]
+                    for r in eq9["round_trips"]]) +
+              ["What the save endpoint refuses", ""] +
+              pipe(["Case", "Status", "Expected", "Detail"],
+                   [[x["case"], x["status"], x["expected"], x.get("detail", "")] for x in eq9["refusals"]]) +
+              [f"Run at software commit {eq9.get('_meta', {}).get('software_commit', eq9.get('software_commit', '—'))}; frames of the event stream the browser could not parse: {eq9['summary'].get('sse_frames_the_browser_cannot_parse')}.", ""],
+              "Workflow Builder round trip: every playbook, three runs each.")
+    acc9 = maybe("access_control.json")
+    if acc9:
+        pins = {"test_mcp_server_auth.py": "The MCP endpoint refuses a request without a token; a deployment token enters as the service identity; a user's own token enters as that user and is what the loopback sends; a disabled account's token is refused; with accounts off everything passes",
+                "test_session_access_guard.py": "The agent endpoints that carry the session id in the body: another user's session is refused, a guest is asked to sign in, the owner is served",
+                "test_api_workflows.py::TestWorkflowOwnership": "A saved workflow is visible, overwritable and deletable only by its owner or an administrator; workflows saved before accounts existed are shared and read-only; the same name in two accounts gives two workflows",
+                "test_api_workflows.py::TestOwnershipMigration": "A workflow table without an owner column is rebuilt at start-up with its rows kept, once",
+                "test_sse_json.py": "Every frame of the execution stream is JSON a browser can parse; a step whose statistics hold empty cells sends them as null, through the real route",
+                "test_deterministic.py": "Permutation tests run on one thread and repeat bit for bit; every PCA call in the services carries a seed"}
+        B.add("access_v9", "Tests of account isolation, of the execution stream and of determinism",
+              pipe(["Test file (class)", "Tests", "What it pins"], [[k, v, pins.get(k, "")] for k, v in acc9["tests"].items()]) +
+              [f"End-to-end specifications of the software repository (`frontend/e2e/`): {', '.join('`' + x + '`' for x in acc9['e2e_specs'])}; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.", ""],
+              "Tests of account isolation, of the execution stream and of determinism.")
+    heldout_t1 = (R / "table1_heldout.md")
+    if heldout_t1.exists():
+        B.add("versions_x_sets", "Planner versions against request sets (the first table of the previous version of this manuscript)",
+              [re.sub(r"^\*\*Table 1\.", "**Table S§VERSIONS§.", heldout_t1.read_text().strip(), count=1, flags=re.M).replace("§VERSIONS§", str(-1)).replace("§", "‖"), ""],
+              "Planner versions against request sets.")
+    # the placeholder table number of the moved table is resolved after numbering
     # ── resolve table references, write ──────────────────────────────────
     numbers = B.numbers()
     text = "\n".join(B.lines)
@@ -553,6 +662,7 @@ def main() -> int:
         return str(numbers[key])
 
     text = re.sub(r"\{\{T:([a-z0-9_]+)\}\}", sub_tq, text)
+    text = text.replace("Table S-1.", f"Table S{numbers['versions_x_sets']}.") if "versions_x_sets" in numbers else text
     text = re.sub(r"S§L([a-z_]+)§", lambda m: "S" + str(numbers[m.group(1)]), text)
     assert "{{" not in text and "§" not in text, "unresolved table reference"
     (R / "supplementary_tables.md").write_text("\n".join(out) + "\n" + text + "\n")
@@ -562,6 +672,18 @@ def main() -> int:
     title = (ROOT / "manuscript" / "meta2banalyst_manuscript.md").read_text().splitlines()[0].lstrip("# ")
     S = numbers
     n_sets = len(sets)
+    push_sentence = load(R / "paper_numbers.json")["timeline"]["push"]["ghera_legend"]
+    # the detailed protocols of the planner evaluation, moved from the main Methods of the previous version
+    moved = {}
+    for block in re.split(r"\n(?=## )", (ROOT / "manuscript" / "planner_evaluation_methods.md").read_text().split("-->", 1)[1]):
+        head, _, body = block.partition("\n")
+        if head.startswith("## "):
+            moved[head.strip("# \n")] = body.strip()
+    eval_protocol, eval_record = [x.strip() for x in moved["Evaluation protocol and the blinding record"].split("\n\n", 1)]
+    # the protocol paragraph opens with a summary of the record paragraph that follows it; one of the two is enough
+    eval_protocol = re.sub(r"^For every set and version:.*?edited after a run\.\s*", "", eval_protocol, count=1, flags=re.S)
+    devbench = moved["Development benchmark and parity probes"].replace(" [[glm47]]", "")
+    assert len(moved) == 10, sorted(moved)
     si = f"""# Supplementary Information
 
 **{title}**
@@ -572,35 +694,54 @@ Yufeng Zhang, Shi Huang
 
 **SM1. Scoring of planning accuracy.** Per item, the planned module set is compared with the reference set after removing the auto-injected scaffolding steps (validation, normalization, imputation, report generation) from both sides, unless the request names one. A plan is exact when the two sets are equal. A refusal item is correct when the planner sets its clarification flag. Every cell carries Wilson 95% intervals; failure classes are assigned by a fixed rule from the recorded planner output alone (`scripts/heldout_taxonomy.py`, Table S{S['taxonomy_it4']}). The 50 development requests are `results/planner_benchmark/items.json` (Tables S{S['dev_items']}–S{S['dev_aggregates']}); the development benchmark itself is Supplementary Figure 2.
 
-**SM2. Request sets and their validation.** `scripts/validate_heldout_items.py` checks, independently of the authoring session: consecutive identifiers; exactly one of `ref` / `expect_refusal` per request; every referenced module registered; no two-layer module in a one-layer session; every Methods quote verbatim in the saved source text (whitespace-insensitive, nothing else removed); language alternation within each paper; no source shared with an earlier set; no near-duplicate request (similarity ratio above 0.8); session context constant within each paper. Sets D to H pass every check with every quote verbatim. Sets A, B and C carry listed problems that predate the written validation and were accepted with them: set A 13 (non-consecutive identifiers, several reference modules with a mid difficulty tier, refusals without a stated reason, context changing within the paper), set B 6 (three items with several reference modules but a mid tier, context changing within three papers), set C 3 (one item whose reference needs a metabolome layer the session does not hold, context changing within one paper); none of these changes a reference after any run. The source texts of set A were no longer available, so its quotes could not be re-verified. The saved sources are under `results/planner_benchmark/sources/`.
+**SM2. Request sets and their validation.** {moved['Request sets']}\n\n`scripts/validate_heldout_items.py` checks, independently of the authoring session: consecutive identifiers; exactly one of `ref` / `expect_refusal` per request; every referenced module registered; no two-layer module in a one-layer session; every Methods quote verbatim in the saved source text (whitespace-insensitive, nothing else removed); language alternation within each paper; no source shared with an earlier set; no near-duplicate request (similarity ratio above 0.8); session context constant within each paper. Sets D to H pass every check with every quote verbatim. Sets A, B and C carry listed problems that predate the written validation and were accepted with them: set A 13 (non-consecutive identifiers, several reference modules with a mid difficulty tier, refusals without a stated reason, context changing within the paper), set B 6 (three items with several reference modules but a mid tier, context changing within three papers), set C 3 (one item whose reference needs a metabolome layer the session does not hold, context changing within one paper); none of these changes a reference after any run. The saved sources are under `results/planner_benchmark/sources/`.
 
-**SM3. Held-out evaluation protocol.** For every set and version: the planner source frozen and hashed; the item file validated and committed before the first run (the pre-registrations `heldout_{{c,d,e,f}}_preregistration.md` and `heldout_gh_preregistration.md` were each committed before the first run of their set); the planner run once in rule mode and once in production mode with the language-model endpoint disabled (`scripts/heldout_benchmark.py` inside a container holding the version's whole application tree; `scripts/heldout_run_set.py` drove sets F to H), the two agreeing on every item; then aggregates (`scripts/planner_aggregate.py`), clarification flags (`scripts/heldout_planner_flags.py`), failure classes (`scripts/heldout_taxonomy.py`), cells, transfer matrix, pools and the paired analysis (`scripts/heldout_transfer_analysis.py`), the second labels (`scripts/reference_adjudication_score.py`) and every table, all generated by script from the recorded rows. No item, reference or score was edited after a run.
+**SM3. Held-out evaluation protocol.** {eval_protocol}\n\nFor every set and version: the planner source frozen and hashed; the item file validated and committed before the first run (the pre-registrations `heldout_{{c,d,e,f}}_preregistration.md` and `heldout_gh_preregistration.md` were each committed before the first run of their set); the planner run once in rule mode and once in production mode with the language-model endpoint disabled (`scripts/heldout_benchmark.py` inside a container holding the version's whole application tree; `scripts/heldout_run_set.py` drove sets F to H), the two agreeing on every item; then aggregates (`scripts/planner_aggregate.py`), clarification flags (`scripts/heldout_planner_flags.py`), failure classes (`scripts/heldout_taxonomy.py`), cells, transfer matrix, pools and the paired analysis (`scripts/heldout_transfer_analysis.py`), the second labels (`scripts/reference_adjudication_score.py`) and every table, all generated by script from the recorded rows. No item, reference or score was edited after a run. In the pre-registrations and in these Methods the planner the platform shipped when the sets were run is called the shipped planner; it is the last iteration (Methods).
 
 **SM4. Blinding status and timeline.** `scripts/heldout_timeline.py` derives the timeline from the commit histories of the paper repository and the software repository (Table S{S['timeline']}; `results/planner_benchmark/BLINDING_TIMELINE.md`) and derives the status of every cell by one rule. A rule-planner version is frozen at the earliest time its exact `planner.py` content is evidenced; a language-model prompt at the first commit that holds the prompt file. A cell is *blind* only when that evidence is in an earlier commit than the one holding the set's items and earlier than the first committed run; when the evidence is in the same commit as the items the cell is qualified; when it is later the cell is *in-distribution*, whatever the intentions of the sessions. The timeline was derived after all runs: it is a check of the record, not a pre-registration. The record cannot show what a session read: the briefs that bound each session are in the session ledger (Table S{S['ledger']}).
 
-**SM5. Correction of the measurement environment.** Six cells of sets C to E had first been run in a container whose module registry predated the frozen commits. The correction rule was written and committed before the corrected runs (Table S{S['correction']}); the first files are kept under `superseded_stale_registry/`.
+{eval_record}
 
-**SM6. Language-model planner.** `scripts/llm_planner_pack.py` writes, per set, a file with each request's identifier, language, session files, omics availability and text, and no reference; its hash is in `llm_planner/v{{version}}/INPUT_MANIFEST.json`. A planning session read that file, the one-line catalogue and the frozen prompt (Table S{S['prompts']}). `scripts/llm_planner_score.py` scores the written plans with the scoring function of the benchmark runner, taken from its source text and executed unchanged. One run per set and prompt version is the scored run; further independent sessions with the same prompt measure run-to-run spread only (Table S{S['repeats']}). Prompt v0 was written and committed on 14 December 2026 at 13:12, after the rule planner had been run on sets A to E; prompt v1 was written by an isolated session from set F and committed before sets G and H were committed (Table S{S['timeline']}).
+**SM5. Correction of the measurement environment.** {moved['Correction of the measurement environment']}\n\nSix cells of sets C to E had first been run in a container whose module registry predated the frozen commits. The correction rule was written and committed before the corrected runs (Table S{S['correction']}); the first files are kept under `superseded_stale_registry/`.
 
-**SM7. Production-like configuration, simulated.** `scripts/llm_planner_production_sim.py` substitutes the recorded language-model output for the recorded rule output on exactly the requests whose flags say the rule planner returned a plain clarification (Table S{S['prodsim']}).
+**SM6. Language-model planner.** {moved['Language-model planner']}\n\n`scripts/llm_planner_pack.py` writes, per set, a file with each request's identifier, language, session files, omics availability and text, and no reference; its hash is in `llm_planner/v{{version}}/INPUT_MANIFEST.json`. A planning session read that file, the one-line catalogue and the frozen prompt (Table S{S['prompts']}). `scripts/llm_planner_score.py` scores the written plans with the scoring function of the benchmark runner, taken from its source text and executed unchanged. The repeat runs are in Table S{S['repeats']}. Prompt v0 was written and committed on 14 December 2026 at 13:12, after the rule planner had been run on sets A to E; prompt v1 was written by an isolated session from set F and committed before sets G and H were committed (Table S{S['timeline']}).
 
-**SM8. Reference re-labelling.** The rule is `reference_adjudication/RULE.md`; `scripts/reference_adjudication_pack.py` writes what a labelling session may see (request, session, Methods quote; no label) and the full module specifications. Two sessions per set wrote one line per request; `scripts/reference_adjudication_score.py` forms the agreed label and the disputed set and re-scores every frozen run under both label sets (Tables S{S['cells_labels']} and S{S['relabel']}). Set F's first labels were themselves written under this rule.
+**SM7. Production-like configuration, simulated.** {moved['Production-like configuration, simulated']}\n\n`scripts/llm_planner_production_sim.py` substitutes the recorded language-model output for the recorded rule output on exactly the requests whose flags say the rule planner returned a plain clarification (Table S{S['prodsim']}).
 
-**SM9. Analysis.** Transfer matrix: each repair against the version before it, per set, in requests gained and lost, with pools of the sets blind to both (strictly blind: without the qualified cells). Like-for-like pools with a percentile interval from 4,000 bootstrap resamples of papers. Paired paper-level analysis: per-paper changes, a paired cluster bootstrap of the difference and a sign count (Table S{S['paired']}). Requests are classed as upstream when both labelling sessions placed them before an abundance table. Each pre-registered reading is applied verbatim to the cell it was written for.
+**SM8. Reference re-labelling.** {moved['Reference re-labelling']}\n\nThe rule is `reference_adjudication/RULE.md`; `scripts/reference_adjudication_pack.py` writes what a labelling session may see (request, session, Methods quote; no label) and the full module specifications. Two sessions per set wrote one line per request; `scripts/reference_adjudication_score.py` forms the agreed label and the disputed set and re-scores every frozen run under both label sets (Tables S{S['cells_labels']} and S{S['relabel']}). Set F's first labels were themselves written under this rule. Both labelling sessions of a set ran under the model version that wrote the set's first labels, GLM-5.4 for sets A to F and GLM-5.3 for sets G and H (Table S{S['ledger']}), so the re-labelling compares two sessions of one model under the rule; the first and second labels of no set span the version change.
 
-**SM10. Paper-derived plans.** `scripts/paper_plan_provenance.py` replays the frozen plans through the execution endpoint of the live stack and records every event; `scripts/paper_plan_entities.py` lists every metadata entity and its tier (Table S{S['entities']}); `scripts/paper_plan_coverage_summary.py` summarises four isolated audits made under `COVERAGE_AUDIT_RULE.md` (Table S{S['coverage']}); each audited analysis was classed as before a table or on a table by an isolated session under `COVERAGE_LEVEL_RULE.md` (Table S{S['coverage_level']}); `scripts/ibd_own_data_comparison.py` and `scripts/ibd_corrected_permanova.py` give the own-data comparison (Table S{S['own_data']}).
+**SM9. Analysis.** {moved['Analysis']}\n\nEvery bootstrap resamples papers with a fixed seed (`SEED = 20261214` in `scripts/heldout_transfer_analysis.py`), so each interval regenerates exactly. An open refusal failure, the denominator of the transfer percentages, is a request to refuse that the earlier version did not refuse (Table S{S['transfer_first']}). Requests are classed as upstream when both labelling sessions placed them before an abundance table. Each pre-registered reading is applied verbatim to the cell it was written for.
+
+**SM10. Paper-derived plans.** `scripts/paper_plan_provenance.py` replays the frozen plans through the execution endpoint of the live stack and records every event; `scripts/paper_plan_entities.py` lists every metadata entity and its tier (Table S{S['entities']}); `scripts/paper_plan_coverage_summary.py` summarises four isolated audits made under `COVERAGE_AUDIT_RULE.md` (Table S{S['coverage']}; a plan step carries an analysis with the paper's parameters only when its model, grouping variable, distance and correction are those the Methods state, one that carries it with any of these changed or with fewer factors is planned differently, one that covers part of it is planned in part, and the rest are not planned; wet-lab work, sample collection, ethics and deposition are excluded); `scripts/coverage_second_audit.py` matches a second, blind audit of two papers to the first by quote and compares verdicts (Table S{S['coverage_second']}); each audited analysis was classed as before a table or on a table by an isolated session under `COVERAGE_LEVEL_RULE.md` (Table S{S['coverage_level']}); `scripts/ibd_own_data_comparison.py` and `scripts/ibd_corrected_permanova.py` give the own-data comparison (Table S{S['own_data']}).
 
 **SM11. Cross-study entity-resolution probes.** `scripts/entity_cross_study_probes.py` (software repository), rule fixed in `ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md` before the run (Table S{S['probes']}).
 
-**SM12. Planner–registry parity probes.** `backend/tests/fixtures/planner_parity_probes.json` (software commit 5d5039b), run by `scripts/planner_parity.py`; results `results/planner_registry_parity_{{prefix,postfix,post2,post3,post4}}.json`.
+**SM12. Planner versions, development benchmark and parity probes.** {moved['Planner and planner versions']}\n\n{devbench}\n\n`backend/tests/fixtures/planner_parity_probes.json` (software commit 5d5039b), run by `scripts/planner_parity.py`; results `results/planner_registry_parity_{{prefix,postfix,post2,post3,post4}}.json`.
 
-**SM13. Null-calibration simulations.** Designs and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S{S['null_calibration']}; the mediation module's planted-chain recovery, Supplementary Figure 1.
+**SM13. Null-calibration simulations.** {moved['Null calibration']}\n\nThe two modules whose null P values depart from uniformity are differential prevalence (KS D = {{{{N:null.differential_prevalence.ks_uniformity.D}}}}, n = {{{{N:null.differential_prevalence.n_pvalues}}}} P values) and metabolite class enrichment (KS D = {{{{N:null.metabolite_class_enrichment.ks_uniformity.D}}}}, n = {{{{N:null.metabolite_class_enrichment.n_pvalues}}}}); environmental-vector fitting does not depart (KS D = {{{{N:null.envfit.ks_uniformity.D}}}}, p = {{{{N:null.envfit.ks_uniformity.p}}}}).\n\nDesigns and seeds in `scripts/null_calibration.py` (run inside the backend container): (A) 200 replicates of 30 features, equal prevalence across two 20-sample groups; (B) 1,000 draws of 12 significant features from 60 across six balanced classes; (C) 300 random tables with two random numeric metadata variables, 199 permutations; (D) 400 replicates each of cross-sectional (n = 120) and longitudinal-clustered (40 subjects × 3) planted-effect designs. Results in Table S{S['null_calibration']}; the mediation module's planted-chain recovery, Supplementary Figure 1.
 
 **SM14. Adversarial entity-resolution evaluation within a study.** `scripts/entity_resolution_eval.py`: for each collection's design column, perturbations of seven kinds are resolved in group mode; near-duplicate decoy columns are planted (Table S{S['adversarial_entity']}).
 
 **SM15. Session ledger.** `scripts/session_ledger.py` reads the agent runtime's session records and lists every session of this study with its first message, times, duration and token counts (Table S{S['ledger']}). `scripts/heldout_session_briefs.py` renders the briefs of the authoring, planning and labelling sessions of a set.
 
-**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_protocol_v5.py`, `make_fig2_transfer_v5.py`, `make_fig3_lm_prompt_v5.py`, `make_fig4_relabel_v5.py` and `make_fig5_plans_entities_v5.py` generate the five main figures and `make_suppfig2_development_v1.py` the second supplementary figure (the first is a static asset); `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+**SM16. Runnable environment.** Service-level scripts run in the platform's backend container (Docker Compose stack, `/app`). Figure and table generators run on Python 3.14 with matplotlib against the frozen JSON files. `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py` and `make_fig5_blind_evaluation_v9.py` generate the five main figures (the last two and Supplementary Figures 3–5 draw the panels of `make_fig5_plans_entities_v5.py`, `make_fig2_transfer_v5.py`, `make_fig1_protocol_v5.py`, `make_fig3_lm_prompt_v5.py` and `make_fig4_relabel_v5.py` under the numbers of this version); `make_suppfig2_development_v1.py` generates the second supplementary figure (the first is a static asset); `scripts/coverage_second_audit.py` matches the second coverage audit to the first; `scripts/paper_numbers.py` computes every number quoted in the text, `scripts/build_manuscript.py` substitutes them and `scripts/check_claims.py` verifies the result.
+
+**SM17. Planted-structure tests of the reimplementations.** Each test builds synthetic tables with a known structure, runs the module through its service function and requires the structure to be recovered; seeds are fixed, so a pass is reproducible. Files are under `backend/tests` of the software repository at the shipped commit; the counts of the main text are computed by `scripts/v9_software_facts.py`, which verifies each file and the tests named here.
+
+- *mmvec* (`test_mmvec.py`, `test_ranks_recover_planted_cooccurrence`). 150 samples of three sample types; 15 microbes (5 per type) and 12 metabolites (4 per type) drawn from multinomials of 8,000 and 6,000 reads, in which a microbe's own type raises its share nine-fold and the metabolites of its type nine-fold; the planted pairs are microbe with a metabolite of the same type. Pass: the area under the curve of planted against unplanted pairs in the rank table exceeds 0.85, and for at least 80% of microbes the top-ranked metabolite is of the microbe's own type (60 epochs, seed 3).
+- *HAllA* (`test_halla.py`, `test_planted_modules_recovered_with_precision_and_recall`). 100 samples; 38 microbes and 38 metabolites; two independent latent variables each drive five microbes and five metabolites (modules A–B and C–D), the other features are noise (multinomial, 20,000 reads; log-normal intensities). Pass with 300 permutations: precision of at least 0.9 and recall of at least 0.7 over the 50 planted pairs, and every reported pair has q < 0.05.
+- *adjusted association* (`test_adjusted_association.py`, `test_confounded_pair_is_lost_after_adjustment` and `test_direct_effect_survives_adjustment_and_ranks_first`). 80 samples; one microbe–metabolite pair driven by a covariate (age) and one by its own latent variable, with 18 noise features per layer (multinomial, 10,000 reads; log-normal intensities); covariates age and sex. Pass: the confounded pair is significant before adjustment (q < 0.05) and not after (q ≥ 0.05); the direct pair ranks first with |partial r| > 0.5; the residual degrees of freedom are n − 3.
+- *partial Mantel* (`test_partial_mantel.py`, `test_batch_confounding_is_removed_by_partial_mantel` and `test_mrm_recovers_true_predictor_not_the_nuisance`). (i) 24 samples in two batches, both layers shifted by batch and no cross-omics link (999 permutations): plain Mantel p < 0.05, partial Mantel given batch p > 0.05, and the verdict names the batch. (ii) 24 samples in which every metabolite tracks two taxa, with an unrelated site covariate (multiple regression on distance matrices, 499 permutations): the microbiome term has p < 0.05, the site term p > 0.05, the standardised microbiome coefficient exceeds the site coefficient in absolute value, and the model R² exceeds 0.3 with p < 0.05.
+- *bidirectional mediation* (`test_mediation_analysis.py`, `test_planted_chain_detected_forward`). 60 samples; one chain X → M → Y (coefficients 0.8 and 0.7, noise 0.2) with four noise features per layer; 200 bootstrap draws, seed 5. Pass: the forward chain X1 → M1 → Y is in the significant table with a positive indirect effect and a lower confidence bound above zero.
+- *OPLS-DA* (`test_opls_da.py`, `test_discriminative_features_top_vip`). 25 samples per group; 8 discriminative features (shift 2.0) and 40 noise features; 50 permutations, seed 3. Pass: at least 6 of the 8 discriminative features are among the 8 highest variable-importance scores.
+- *similarity network fusion* (`test_subtyping.py`, `test_recovers_cross_layer_subtypes_better_than_single_layers`, `test_recommends_the_planted_k_and_is_stable`, `test_group_column_crosstab_supports_planted_groups`). 120 samples in three groups: A differs in 30 of 80 microbiome features (25-fold), B in 40 of 100 metabolites (30-fold), N in neither; seed 7, 15 bootstrap draws. Pass: the adjusted Rand index against the planted types exceeds 0.8 and is higher than that of either layer clustered alone at k = 3; k = 3 is selected; the mean stability Jaccard exceeds 0.8 (minimum 0.5); a group column equal to the types gives Cramér's V above 0.8 with p below 10⁻⁶.
+- *iCluster* (`test_subtyping.py`, `test_recovers_shared_factor_subtypes`, `test_latent_dim_close_to_planted_and_stable`). 90 samples; three groups formed from two latent factors that drive both blocks; seed 7, 15 bootstrap draws. Pass: adjusted Rand index above 0.8; the selected latent dimension is 1, 2 or 3 (two planted); k = 3; mean stability Jaccard above 0.8.
+- *Procrustes* (`test_verification_fixes.py`, `test_matches_scipy_and_is_bounded`, `test_rotated_scaled_copy_fits_perfectly`, `test_unrelated_configurations_are_not_significant`). The statistic equals that of SciPy's `procrustes` to 10⁻¹² (50 samples); a rotated (0.7 rad), scaled (3-fold) and shifted copy of a configuration of 30 samples gives m² of 0 within 10⁻¹⁰ and P at the floor of 1/100 with 99 permutations; two unrelated configurations of 40 samples give m² above 0.8 and P above 0.05 with 199 permutations.
+- *cross-site PERMANOVA* (`test_cross_site_omics.py`, `test_signal_site_outranks_noise_site`; `test_public_demo_fixes.py`, `test_db_permanova_matches_vegan_adonis2`). 60 samples; a latent variable drives the metabolome and two features of the signal site while the noise site's features are noise; 99 permutations. Pass: the signal site's cumulative R² exceeds the noise site's and the planted driver is among its significant features. The equivalence test gives the NumPy sequential model and `vegan::adonis2` (vegan 2.7-8) the same 199 permutations of 30 samples and requires the same R², F, residual degrees of freedom and P for every term, the same model R², and for each single-feature model the same F and P; it runs where R is installed and is skipped elsewhere.
+
+- *SPIEC-EASI* (`test_spiec_easi_stars.py`, `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`; `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`; `test_instability_is_pulsar_formula_over_the_whole_matrix`; `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda`). 800 compositional count samples of 24 features from a sparse Gaussian model: six isolated pairs with precision entry −0.5 and two equicorrelated blocks of five (26 planted edges of 276 possible), 20,000 reads per sample; seed 3; the module's defaults (neighborhood selection, 40 lambdas, 20 subsamples, threshold 0.05). Pass: every planted pair is in the network, at least 0.8 of its edges are planted, and it holds at most half the possible edges; the instability at the selected lambda is below the threshold and non-decreasing along the path. The selection rule and the instability formula are additionally pinned to pulsar's and huge's code by unit tests, and the warm-started neighborhood path to one cold Lasso fit per lambda (coefficients within 5 × 10⁻³, the same edges). The deployment image has no build of the SpiecEasi package, so the engine every run uses is this implementation (`python::spiec-easi`); no equivalence test against the package exists. Until this revision its selection took the lambda of the highest mean selection frequency, the densest end of the path, and every dataset's network was complete.
+
+The one reimplementation held to behaviour tests only is sparse CCA. Its reference implementation (the PMA R package) is not in the deployment image, so no reference-equivalence test exists for it; what the tests pin is that sparse CCA repeats bit for bit under a seed and refuses the inputs it cannot analyse with a reason. For Procrustes the comparison is with SciPy's statistic, not with a permutation test of vegan's `protest`, whose procedure the platform's implementation does not reproduce step for step.
 
 ## Supplementary Tables
 
@@ -617,7 +758,21 @@ Full tables: `results/supplementary_tables.md`.
 **Supplementary Figure 2. Development planning benchmark.** a, Per-tier precision, recall and F1 of the planner configurations. b, Refusal correctness. c, Over-planning by the context-blind single model on one cross-omics request. d, Measured model cost of the single model (50 calls, 123,107 tokens; none for the rule planner). e, Summary: exact plans and F1 per configuration, the single model's precision, and its refusal misses. The benchmark is the set the rule planner was tuned on.
 
 ![Supplementary Figure 2](../figures/submission/SupplementaryFig2_development_benchmark.png){{width=6.5in}}
+
+**Supplementary Figure 3. The record of the planner evaluation in time.** Timeline (local time; earlier events pinned at the left edge with their dates) derived from the commit histories of both repositories: when each planner version's source is first evidenced—the five rule-planner versions and the two language-model prompts—and when each request set's authoring brief, items, pre-registration and first run were committed. Pushes to the public remotes corroborate every artefact committed 13–14 December before 15:36 local time; the four G/H-era artefacts, {push_sentence}; the baseline freeze, in no retained event (Methods). Five rule-planner versions were frozen before the sets they are blind to; prompt v1 was frozen before the sets authored to test it; the two qualified cells are iteration 2 on set C and iteration 3 on set D, whose freezes are recorded in the same commits as those sets' items; iteration 1's hash is first recorded with its run on set B, and that cell is in-distribution; set A was authored in the working session. Source data `results/source_data/SuppFig3_*.csv`.
+
+![Supplementary Figure 3](../figures/submission/SupplementaryFig3_timeline.png){{width=6.5in}}
+
+**Supplementary Figure 4. A language-model prompt repaired under the same protocol.** a, The repaired prompt against the one it repairs, on the set the repair was derived from, every run of each shown (run-level values in the source data of d). b, The same comparison on the sets blind to both prompts, with the reading fixed before the run. c, Rule planner and language-model planner on one common basis, the sets blind to every version of either. d, Run-to-run spread: three independent runs of the generic prompt on sets E, F, G and H and of the repaired prompt on F, G and H, first run marked. Source data `results/source_data/SuppFig4_*.csv`.
+
+![Supplementary Figure 4](../figures/submission/SupplementaryFig4_language_model.png){{width=6.5in}}
+
+**Supplementary Figure 5. Reference answers labelled again under one written rule.** a, Requests to plan and to refuse per set under the first labels and under the labels agreed by two independent sessions. b, Requests a labelling session flagged debatable, by set and label type. c, Agreement between the two sessions and against the first labels, by set. d, Every planner on the sets blind to it, under both label sets and without the debatable requests. Source data `results/source_data/SuppFig5_*.csv`.
+
+![Supplementary Figure 5](../figures/submission/SupplementaryFig5_relabel.png){{width=6.5in}}
 """
+    si = re.sub(r"\{\{T:([a-z0-9_]+)\}\}", sub_tq, si)
+    assert not re.search(r"\{\{(?!N:)|§", si), "unresolved table reference in the Supplementary Information"
     (ROOT / "manuscript" / "SUPPLEMENTARY_INFORMATION.md").write_text(si)
     print("wrote results/supplementary_tables.md, results/si_table_numbers.json and manuscript/SUPPLEMENTARY_INFORMATION.md;", len(B.tables), "tables")
     return 0

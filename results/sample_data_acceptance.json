@@ -1,14 +1,14 @@
 {
- "_meta": "Sample-data acceptance harness, re-run 2026-12-14 on the live stack (localhost:8080, student01 account) after the shipped planner (iteration 4, sha256 60646d33) was deployed to the backend container and the backend restarted: every dataset in sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). scripts/sample_data_acceptance.py. Honest clarification counts as a pass by design (moving-pictures ships metadata only; the urine metabolome files carry saliva sample IDs upstream, so the platform runs the usable part and discloses the unloaded layer). The 2026-12-05 run (10/10, before the held-out iterations) is kept in the git history of this file.",
- "date": "2026-12-14",
- "planner_sha256_prefix": "60646d33",
- "n_datasets": 10,
- "n_passed": 10,
+ "_meta": "Sample-data acceptance harness (scripts/sample_data_acceptance.py of the software repository at commit 2c2748721052a046c18062e20dbba1f6e32bf2df), run 2026-12-28 against a throwaway stack built from the same commit without a language-model key (http://localhost:8180): every dataset under sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). An honest clarification counts as a pass by design (moving-pictures ships metadata only). The 2026-12-14 run (10 of 10) is kept in the git history of this file.",
+ "date": "2026-12-28",
+ "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+ "n_datasets": 13,
+ "n_passed": 13,
  "datasets": [
   {
    "dataset": "microbiome/mBio-261",
    "passed": true,
-   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_microbiome_alpha', 'step4_report']...)"
+   "detail": "steps ok (['step1_validate', 'step4_microbiome_alpha', 'step2_mb_marker', 'step4_report']...)"
   },
   {
    "dataset": "metabolome/Matched-261",
@@ -27,6 +27,21 @@
   },
   {
    "dataset": "multi-site/urine",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...)"
+  },
+  {
+   "dataset": "public/hmp2-ibd-multi-omics",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_cross_correlation']...)"
+  },
+  {
+   "dataset": "public/metacardis-cardiometabolic",
+   "passed": true,
+   "detail": "steps ok (['step1_validate', 'step2_cross_correlation']...)"
+  },
+  {
+   "dataset": "public/crc-shotgun",
    "passed": true,
    "detail": "steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...)"
   },

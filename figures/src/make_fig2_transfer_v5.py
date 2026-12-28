@@ -1,7 +1,9 @@
-"""Figure 2. Repair on a held-out set and transfer to unseen studies (rule planner).
+"""Figure 2 (drawn as Figure 5 in v9). Revision of the rule planner on a held-out set and transfer to unseen studies.
 
-a  Each rule-planner iteration on the set it was repaired from: refusal
-   accuracy and exact planning before (open) and after (filled) the repair.
+a  Each rule-planner iteration on the set it was revised from: refusal
+   accuracy and exact planning before (open) and after (filled) the revision.
+   ("Repair" is kept in the code for the executor's single parameter retry; the planner's
+   iterations are called revisions in the main text.)
 b  The same iterations on the sets blind to both the earlier and the later
    version: requests gained and lost against the version before.
 c  Every version against the others on one common basis, the sets blind to
@@ -31,7 +33,7 @@ POOL = "blind to every rule-planner version"
 FS = 7
 
 
-def main() -> None:
+def main(output: str = "Fig2_transfer") -> None:
     t = load(PB / "transfer_analysis.json")
     cells, tr = t["cells"]["first"], t["transfer"]["first"]
     sets = sorted({k.split("|")[0] for k in cells})
@@ -40,7 +42,7 @@ def main() -> None:
     fig = plt.figure(figsize=(W_DOUBLE, 196 * MM))
     gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 0.95], hspace=0.62, wspace=0.30, left=0.075, right=0.99, top=0.94, bottom=0.05)
 
-    # ── a: on the set the repair was derived from ──────────────────
+    # ── a: on the set the revision was derived from ────────────────
     ax = fig.add_subplot(gs[0, 0])
     panel_label(ax, "a", dx=-0.1, dy=0.03)
     for i, k in enumerate(its):
@@ -57,7 +59,7 @@ def main() -> None:
     ax.set_xticks(range(len(its)))
     ax.set_xticklabels([f"Iteration {k[2:]}\nfrom set {tr[k]['repair_source']}" for k in its], fontsize=FS)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_ylabel("% correct before → after\non the repair set")
+    ax.set_ylabel("% correct before → after\non the revision set")
     ax.legend(handles=[Line2D([], [], marker="s", color=BLUE, linestyle="none", markersize=4.8, label="refusals correct"),
                        Line2D([], [], marker="o", color=GREEN, linestyle="none", markersize=4.8, label="supported requests planned exactly")],
               loc="lower right", handlelength=1.0, handletextpad=0.3, borderaxespad=0.0)
@@ -96,16 +98,22 @@ def main() -> None:
             lo, hi = r["cluster_bootstrap95"]
             ax.plot([x, x], [100 * lo, 100 * hi], color=colour, linewidth=0.9, solid_capstyle="butt", zorder=2)
             ax.plot([x], [100 * r["k"] / r["n"]], marker=marker, markersize=5, markerfacecolor=colour, markeredgecolor=colour, linestyle="none", zorder=3)
-            up = pct["refusal"][v] >= pct["plan"][v] if kind == "plan" else pct["refusal"][v] >= pct["plan"][v]
-            ax.text(x, pct[kind][v] + (2.0 if (kind == "refusal") == up else -2.0), f"{r['k']}/{r['n']}", ha="center",
-                    va="bottom" if (kind == "refusal") == up else "top", fontsize=FS, color=colour)
+            # each value sits beside its own marker, clear of the bootstrap bar and of the line: the refusal
+            # count above and left of the square, the plan count below and right of the circle
+            if kind == "refusal":
+                if x == xs[0]:        # the leftmost count goes below and left, clear of the axis, the bars and the rising line
+                    ax.text(x - 0.07, pct[kind][v] - 2.0, f"{r['k']}/{r['n']}", ha="right", va="top", fontsize=FS, color=colour)
+                else:
+                    ax.text(x - 0.07, pct[kind][v] + 2.0, f"{r['k']}/{r['n']}", ha="right", va="bottom", fontsize=FS, color=colour)
+            else:
+                ax.text(x + 0.07, pct[kind][v] - 2.0, f"{r['k']}/{r['n']}", ha="left", va="top", fontsize=FS, color=colour)
         ax.plot(xs, [100 * pool[v][kind]["k"] / pool[v][kind]["n"] for v in VERSIONS], color=colour, linewidth=0.8, zorder=1)
     p = t["paired"][f"first|{POOL}|base>it4"]
     ax.text(0.98, 1.0, f"last against first, paired over papers:\nexact {p['plan']['difference_points']:+.1f} points ({p['plan']['paired_cluster_bootstrap95_points'][0]:+.1f} to {p['plan']['paired_cluster_bootstrap95_points'][1]:+.1f}); "
             f"up {p['plan']['papers_up']}, down {p['plan']['papers_down']}\nrefusals {p['refusal']['difference_points']:+.1f} points ({p['refusal']['paired_cluster_bootstrap95_points'][0]:+.1f} to "
             f"{p['refusal']['paired_cluster_bootstrap95_points'][1]:+.1f}); up {p['refusal']['papers_up']}, down {p['refusal']['papers_down']}".replace("-", "−"),
             transform=ax.transAxes, fontsize=FS - 0.4, va="top", ha="right", color=INK, linespacing=1.35)
-    ax.set_xlim(-0.4, len(VERSIONS) - 0.6)
+    ax.set_xlim(-0.55, len(VERSIONS) - 0.35)
     ax.set_ylim(0, 128)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_xticks(xs)
@@ -172,7 +180,7 @@ def main() -> None:
     ax.set_xticklabels([f"Set {s}\n{'baseline' if v == 'base' else 'iteration 4'}" for s, v in groups], fontsize=FS)
     ax.set_ylabel("% of supported requests")
     ax.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in DEC], loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=5, handlelength=1.0, handletextpad=0.3, columnspacing=1.0)
-    save(fig, "Fig2_transfer")
+    save(fig, output)
 
 
 if __name__ == "__main__":

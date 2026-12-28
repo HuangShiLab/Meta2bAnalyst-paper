@@ -1,9 +1,9 @@
-"""Figure 3. A language-model prompt repaired under the same protocol.
+"""Figure 3 (drawn as Supplementary Figure 4 in v9). A language-model prompt revised under the same protocol.
 
 Reads results/planner_benchmark/transfer_analysis.json (scripts/heldout_transfer_analysis.py),
 which reads the frozen, committed run files and the blinding record.
 
-a  The repaired prompt against the one it repairs, on the set the repair was
+a  The revised prompt against the one it revises, on the set the revision was
    derived from: every run of each prompt (the first run is the one scored).
 b  The same comparison on the sets blind to both prompts: requests gained and
    lost, per set and pooled, with the reading fixed before the run.
@@ -41,7 +41,7 @@ def dumbbell(ax, x, before, after, n, colour, marker, off=0.0, label=True, size=
         ax.text(x + off + ldx, 100 * before / n - 3.0, f"{before}/{n}", ha=ha, va="top", fontsize=FS, color=colour)
 
 
-def main() -> None:
+def main(output: str = "Fig3_lm_prompt") -> None:
     t = load(PB / "transfer_analysis.json")
     cells, tr, rep = t["cells"]["first"], t["transfer"]["first"].get("llmv1"), t.get("repeats", {})
     if not tr:
@@ -53,7 +53,7 @@ def main() -> None:
     fig = plt.figure(figsize=(W_DOUBLE, 150 * MM))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0], hspace=0.60, wspace=0.36, left=0.085, right=0.985, top=0.93, bottom=0.09)
 
-    # ── a: on the set the prompt was repaired from ─────────────────
+    # ── a: on the set the prompt was revised from ───────────────────
     ax = fig.add_subplot(gs[0, 0])
     panel_label(ax, "a", dx=-0.1, dy=0.03)
     for x, v in enumerate(LM):
@@ -71,7 +71,7 @@ def main() -> None:
     ax.set_xticklabels([f"Prompt v0\n({len(rep.get(f'{src}|llmv0', {}).get('runs', [])) or 1} runs)", f"Prompt v1\n({len(rep.get(f'{src}|llmv1', {}).get('runs', [])) or 1} runs)"], fontsize=FS)
     ax.set_ylim(-8, 118)
     ax.set_yticks([0, 25, 50, 75, 100])
-    ax.set_ylabel("% correct, set F\n(the repair source)")
+    ax.set_ylabel("% correct, set F\n(the revision source)")
     ax.legend(handles=[Line2D([], [], marker="s", color=BLUE, linestyle="none", markersize=4.6, label="refusals correct"),
                        Line2D([], [], marker="o", color=GREEN, linestyle="none", markersize=4.6, label="supported requests planned exactly")],
               loc="lower left", bbox_to_anchor=(0.0, 1.0), handlelength=1.0, handletextpad=0.3, borderaxespad=0.0, ncol=2, columnspacing=0.8)
@@ -122,17 +122,23 @@ def main() -> None:
                 lo, hi = r["cluster_bootstrap95"]
                 ax.plot([x, x], [100 * lo, 100 * hi], color=colour, linewidth=0.9, solid_capstyle="butt", zorder=2)
                 ax.plot([x], [100 * r["k"] / r["n"]], marker=marker, markersize=5, markerfacecolor=colour, markeredgecolor=colour, linestyle="none", zorder=3)
-                up = pct["refusal"][v] >= pct["plan"][v]
                 y_ = 100 * r["k"] / r["n"]
-                ax.text(x, y_ + (2.0 if (kind == "refusal") == up else -2.0), f"{r['k']}/{r['n']}", ha="center",
-                        va="bottom" if (kind == "refusal") == up else "top", fontsize=FS, color=colour)
+                # each value sits beside its own marker (refusal count above left of the square, plan count
+                # below right of the circle) so that no count can be read as its neighbour's
+                if kind == "refusal":
+                    if x == xs[0]:    # the leftmost count goes below and left, clear of the axis, the bars and the rising line
+                        ax.text(x - 0.07, y_ - 2.0, f"{r['k']}/{r['n']}", ha="right", va="top", fontsize=FS, color=colour)
+                    else:
+                        ax.text(x - 0.07, y_ + 2.0, f"{r['k']}/{r['n']}", ha="right", va="bottom", fontsize=FS, color=colour)
+                else:
+                    ax.text(x + 0.07, y_ - 2.0, f"{r['k']}/{r['n']}", ha="left", va="top", fontsize=FS, color=colour)
             ax.plot(xs, [100 * common["versions"][v][kind]["k"] / common["versions"][v][kind]["n"] for v in versions], color=colour, linewidth=0.8, zorder=1)
         p = t["paired"].get(f"first|blind to every rule-planner version and to every prompt|llmv0>llmv1")
         if p:
             ax.text(0.98, 1.0, f"prompt v1 against v0, paired over papers:\nexact {p['plan']['difference_points']:+.1f} points ({p['plan']['paired_cluster_bootstrap95_points'][0]:+.1f} to {p['plan']['paired_cluster_bootstrap95_points'][1]:+.1f}); up {p['plan']['papers_up']}, down {p['plan']['papers_down']}\n"
                     f"refusals {p['refusal']['difference_points']:+.1f} points ({p['refusal']['paired_cluster_bootstrap95_points'][0]:+.1f} to {p['refusal']['paired_cluster_bootstrap95_points'][1]:+.1f}); up {p['refusal']['papers_up']}, down {p['refusal']['papers_down']}".replace("-", "−"),
                     transform=ax.transAxes, fontsize=FS, va="top", ha="right", color=INK, linespacing=1.35)
-        ax.set_xlim(-0.4, len(versions) - 0.6)
+        ax.set_xlim(-0.55, len(versions) - 0.35)
         ax.set_ylim(0, 140)
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.set_xticks(xs)
@@ -175,7 +181,7 @@ def main() -> None:
                        Line2D([], [], marker="o", color=GREEN, linestyle="none", markersize=4.2, label="planned exactly"),
                        Line2D([], [], marker="o", color=INK, markerfacecolor="white", linestyle="none", markersize=4.2, label="repeat run")],
               loc="lower left", bbox_to_anchor=(0.0, 1.0), handlelength=1.0, handletextpad=0.3, borderaxespad=0.0, ncol=3, columnspacing=0.8)
-    save(fig, "Fig3_lm_prompt")
+    save(fig, output)
 
 
 if __name__ == "__main__":
