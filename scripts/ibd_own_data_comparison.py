@@ -88,9 +88,13 @@ def diversities(mat: np.ndarray) -> dict:
 def by_group(values: dict, groups: np.ndarray) -> dict:
     out = {}
     for name, v in values.items():
+        # the omnibus test across the groups with its statistic (round-5 review, R2-m5: the figure printed the
+        # platform's Kruskal-Wallis P and the independent pairwise tests, so a reader could not tell which
+        # test each number answered)
+        h, p_kw = stats.kruskal(*[v[groups == g] for g in sorted(set(groups))])
         res = {"mean": {str(g): round(float(v[groups == g].mean()), 4) for g in sorted(set(groups))},
                "median": {str(g): round(float(np.median(v[groups == g])), 4) for g in sorted(set(groups))},
-               "kruskal_p": float(stats.kruskal(*[v[groups == g] for g in sorted(set(groups))]).pvalue)}
+               "kruskal_H": round(float(h), 2), "kruskal_p": float(p_kw)}
         for g in ("CD", "UC"):
             if g in set(groups) and "nonIBD" in set(groups):
                 res[f"{g}_below_nonIBD"] = bool(v[groups == g].mean() < v[groups == "nonIBD"].mean())

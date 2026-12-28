@@ -46,8 +46,8 @@
  },
  {
   "placeholder": "{{N:timeline.push.fetched_local}}",
-  "value": "2026-12-28 19:11 UTC",
-  "text": "2026-12-28 19:11 UTC"
+  "value": "2026-12-28 20:51 UTC",
+  "text": "2026-12-28 20:51 UTC"
  },
  {
   "placeholder": "{{N:timeline.push.ghera_clause}}",
@@ -148,6 +148,36 @@
   "placeholder": "{{N:null.causal_effect.planted_ate}}",
   "value": 1.5,
   "text": "1.5"
+ },
+ {
+  "placeholder": "{{N:adversarial.n_probes}}",
+  "value": 32,
+  "text": "32"
+ },
+ {
+  "placeholder": "{{N:adversarial.correct}}",
+  "value": 31,
+  "text": "31"
+ },
+ {
+  "placeholder": "{{N:adversarial.mis_resolution}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{N:adversarial.unresolved}}",
+  "value": 1,
+  "text": "1"
+ },
+ {
+  "placeholder": "{{N:adversarial.decoy_acceptable_rate}}",
+  "value": 1.0,
+  "text": "1.0"
+ },
+ {
+  "placeholder": "{{N:adversarial.outcome_guard_ok_rate}}",
+  "value": 1.0,
+  "text": "1.0"
  },
  {
   "placeholder": "{{N:lm_side.G.rule_exact}}",
@@ -266,6 +296,26 @@
   "text": "48, 46 and 46"
  },
  {
+  "placeholder": "{{N:repeats_summary.min_differ}}",
+  "value": 0,
+  "text": "0"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.max_differ}}",
+  "value": 6,
+  "text": "6"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.min_n}}",
+  "value": 42,
+  "text": "42"
+ },
+ {
+  "placeholder": "{{N:repeats_summary.max_n}}",
+  "value": 91,
+  "text": "91"
+ },
+ {
   "placeholder": "{{N:sets.plan}}",
   "value": 171,
   "text": "171"
@@ -289,5 +339,10 @@
   "placeholder": "{{N:relabel.v2_unlabelled}}",
   "value": 19,
   "text": "19"
+ },
+ {
+  "placeholder": "{{N:v9.software_commit|short}}",
+  "value": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "text": "1bb3a27"
  }
 ]

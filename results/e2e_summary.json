@@ -1,7 +1,7 @@
 {
- "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-29, software commit 2d91b4e747172c9fcfc07e5fa084442e561a100c. Local: the development stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (72 flows), and a throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished.",
+ "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-29, software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046. Local: the development stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (72 flows), and a throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of the paper on the x86 runner; its record is results/v9/workflow_builder_equivalence_x86.json.",
  "date": "2026-12-29",
- "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
+ "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
  "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
  "total": 74,
  "passed": 73,
@@ -24,7 +24,7 @@
   "total": 74
  },
  "github": {
-  "run": "52345703802",
+  "run": "52370171545",
   "passed": 59,
   "skipped": 1,
   "failed": 0,
@@ -36,7 +36,8 @@
    "mcp_access": 1,
    "paper2agent": 2
   },
-  "total": 60
+  "total": 60,
+  "round_trip_x86_job": "success"
  },
  "skipped_flows": [
   "e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"

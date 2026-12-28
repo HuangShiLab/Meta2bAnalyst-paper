@@ -1,13 +1,16 @@
 {
  "_meta": {
   "first_audit": "results/paper_plan_provenance/coverage/, one isolated session per paper, 2026-12-14",
-  "second_audit": "results/paper_plan_provenance/coverage_second/, one isolated session per paper, 2026-12-28, blind to the first; briefs BRIEF_<paper>.md beside the files",
+  "second_audit": "results/paper_plan_provenance/coverage_second/, one isolated session per paper, blind to the first; the date per paper is in papers.<paper>.second_date; briefs BRIEF_<paper>.md beside the files",
   "rule": "COVERAGE_AUDIT_RULE.md, written 2026-12-14 before the first audits",
   "matching": "normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score",
-  "levels": "verdict4: the four verdicts; verdict3: same / different or partial / not planned; with_parameters: planned, same against everything else"
+  "levels": "verdict4: the four verdicts; verdict3: same / different or partial / not planned; with_parameters: planned, same against everything else",
+  "grid": "the same matching on a grid of the two constants: matched pairs and the three agreements, per paper and in total",
+  "enumerations": "the four first sessions' lists as one enumeration and the four second sessions' lists as another: analyses and the four verdicts in each; the bounds count the analyses both sessions matched and both marked planned, same (carried under any reading) and the analyses either session marked planned, same"
  },
  "papers": {
   "lloydprice2019_ibd": {
+   "second_date": "2026-12-28",
    "first_n": 49,
    "second_n": 39,
    "first_counts": {
@@ -686,6 +689,7 @@
    ]
   },
   "shibl2025_oral_obesity": {
+   "second_date": "2026-12-28",
    "first_n": 53,
    "second_n": 52,
    "first_counts": {
@@ -1522,17 +1526,1517 @@
      "with_parameters": true
     }
    ]
+  },
+  "huang2021_mbio": {
+   "second_date": "2026-12-29",
+   "first_n": 19,
+   "second_n": 10,
+   "first_counts": {
+    "planned, same": 2,
+    "planned, different": 3,
+    "planned, partial": 2,
+    "not planned": 12
+   },
+   "second_counts": {
+    "planned, same": 1,
+    "planned, different": 2,
+    "planned, partial": 1,
+    "not planned": 6
+   },
+   "only_first": [
+    {
+     "n": 3,
+     "verdict": "not planned",
+     "analysis": "Genus-level agglomeration of taxonomically assigned sequences"
+    },
+    {
+     "n": 5,
+     "verdict": "not planned",
+     "analysis": "Pooled QC samples for system stability (targeted and untargeted batches)"
+    },
+    {
+     "n": 7,
+     "verdict": "not planned",
+     "analysis": "Missing-value imputation (half of minimum value)"
+    },
+    {
+     "n": 10,
+     "verdict": "planned, partial",
+     "analysis": "PCoA of plaque microbiome"
+    },
+    {
+     "n": 12,
+     "verdict": "planned, different",
+     "analysis": "PERMANOVA variance explained, plaque microbiome (each variable fitted independently)"
+    },
+    {
+     "n": 13,
+     "verdict": "not planned",
+     "analysis": "PERMANOVA variance explained, plaque metabolome (each variable fitted independently)"
+    },
+    {
+     "n": 16,
+     "verdict": "planned, same",
+     "analysis": "Differential abundance of microbial taxa between time points or groups"
+    },
+    {
+     "n": 17,
+     "verdict": "planned, different",
+     "analysis": "Differential abundance of plaque metabolites between time points or groups"
+    },
+    {
+     "n": 18,
+     "verdict": "not planned",
+     "analysis": "Differential abundance of salivary cytokines between time points or groups"
+    }
+   ],
+   "only_second": [],
+   "unmatched_steps_first": [
+    "step5_random_forest",
+    "step8_procrustes",
+    "step10_functional_prediction"
+   ],
+   "unmatched_steps_second": [
+    "step5_random_forest",
+    "step8_procrustes",
+    "step10_functional_prediction"
+   ],
+   "matched": 10,
+   "verdict4_agree": 7,
+   "verdict3_agree": 7,
+   "with_parameters_agree": 8,
+   "first_with_parameters_among_matched": 1,
+   "second_with_parameters_among_matched": 1,
+   "both_with_parameters": 0,
+   "discordant": [
+    {
+     "first_n": 19,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, same",
+     "first_analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+     "second_analysis": "Spearman co-occurrence network of multi-omics features (|rho|>0.6, FDR p<0.05, Cytoscape)",
+     "first_plan": "step9_cross_correlation",
+     "second_plan": "step9_cross_correlation",
+     "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05).",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 15,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, partial",
+     "first_analysis": "CLR transformation of microbial taxonomic profiles",
+     "second_analysis": "Differential abundance analysis of all measurement types (CLR for taxa, custom R functions)",
+     "first_plan": "step6_microbiome_marker",
+     "second_plan": "step6_microbiome_marker",
+     "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 14,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+     "second_analysis": "PERMANOVA variance quantification per variable (adonis)",
+     "first_plan": null,
+     "second_plan": "step4_permanova",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ],
+   "rows": [
+    {
+     "first_n": 19,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, same",
+     "first_analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+     "second_analysis": "Spearman co-occurrence network of multi-omics features (|rho|>0.6, FDR p<0.05, Cytoscape)",
+     "first_plan": "step9_cross_correlation",
+     "second_plan": "step9_cross_correlation",
+     "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05).",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 15,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, partial",
+     "first_analysis": "CLR transformation of microbial taxonomic profiles",
+     "second_analysis": "Differential abundance analysis of all measurement types (CLR for taxa, custom R functions)",
+     "first_plan": "step6_microbiome_marker",
+     "second_plan": "step6_microbiome_marker",
+     "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 14,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+     "second_analysis": "PERMANOVA variance quantification per variable (adonis)",
+     "first_plan": null,
+     "second_plan": "step4_permanova",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 7,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "PCoA of plaque metabolome",
+     "second_analysis": "PCoA ordination on a range of distance metrics (vegan, ape)",
+     "first_plan": "step3_metabolome_pca",
+     "second_plan": "step2_microbiome_pcoa",
+     "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 9,
+     "second_n": 6,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Cytokine concentration from five-parameter standard-curve fit (xPONENT)",
+     "second_analysis": "Cytokine concentration calculation: five-parameter fit with cubic-spline interpolation beyond LOD",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Cytokine concentrations were calculated by xPONENT build 4.2.1441.0 (Luminex Corp.) using a five-parameter fit algorithm.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 8,
+     "second_n": 5,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Peak-area normalization relative to mean total area per sample",
+     "second_analysis": "Metabolome normalization: half-minimum missing-value replacement and total-area peak normalization",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Peak areas were normalized relative to the mean of the total area of a sample.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 4,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM)",
+     "second_analysis": "Targeted metabolite identification and peak integration (Tracefinder, MRM)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Tracefinder (Thermo, USA) was applied for metabolite identification and peak integration. The peaks were manually checked for the analysis.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "OTU clustering at 97% similarity against OralCore database",
+     "second_analysis": "OTU clustering at 97% with OralCore database and genus-level agglomeration (Parallel-Meta 3)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Clustering of OTUs was conducted at the 97% similarity level using the OralCore database (38)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 0.9,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "16S raw-read preprocessing (QIIME 1.9.1 pipeline)",
+     "second_analysis": "16S raw-read pre-processing (QIIME v1.9.1 pipeline)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "raw sequences were pre-processed following the standard QIIME (v.1.9.1) pipeline (37)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 4,
+     "quote_similarity": 0.66,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence",
+     "second_analysis": "Untargeted metabolite identification via in-house MS/MS library with LS score >30 confidence",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Tracefinder (Thermo, USA) was used for metabolite identification based on MS/MS fragment matching. LS score was applied to confirm the confidence of metabolite ",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    }
+   ]
+  },
+  "zhou2019_prediabetes": {
+   "second_date": "2026-12-29",
+   "first_n": 40,
+   "second_n": 32,
+   "first_counts": {
+    "planned, same": 0,
+    "planned, different": 13,
+    "planned, partial": 0,
+    "not planned": 27
+   },
+   "second_counts": {
+    "planned, same": 0,
+    "planned, different": 6,
+    "planned, partial": 1,
+    "not planned": 25
+   },
+   "only_first": [
+    {
+     "n": 3,
+     "verdict": "not planned",
+     "analysis": "16S read processing and quality control"
+    },
+    {
+     "n": 5,
+     "verdict": "not planned",
+     "analysis": "mWGS read processing"
+    },
+    {
+     "n": 8,
+     "verdict": "not planned",
+     "analysis": "LC–MS feature processing and filtering"
+    },
+    {
+     "n": 15,
+     "verdict": "planned, different",
+     "analysis": "Log transformation of metabolite and protein intensities"
+    },
+    {
+     "n": 17,
+     "verdict": "not planned",
+     "analysis": "Microbial taxa and gene prevalence filtering"
+    },
+    {
+     "n": 19,
+     "verdict": "not planned",
+     "analysis": "Cohort and individual interquartile range"
+    },
+    {
+     "n": 21,
+     "verdict": "not planned",
+     "analysis": "Variance explained by fixed factors (ANOVA)"
+    },
+    {
+     "n": 23,
+     "verdict": "not planned",
+     "analysis": "Individuality score"
+    },
+    {
+     "n": 30,
+     "verdict": "not planned",
+     "analysis": "Transcriptome size-factor normalisation and log(x + 0.5)"
+    },
+    {
+     "n": 34,
+     "verdict": "not planned",
+     "analysis": "Classifier data preparation (VST, size factor, z-transformation)"
+    },
+    {
+     "n": 36,
+     "verdict": "planned, different",
+     "analysis": "Within-individual correlation network (rmcorr)"
+    },
+    {
+     "n": 38,
+     "verdict": "planned, different",
+     "analysis": "Microbiome–host network (CLR + rmcorr)"
+    },
+    {
+     "n": 40,
+     "verdict": "not planned",
+     "analysis": "Personal outlier analysis"
+    }
+   ],
+   "only_second": [
+    {
+     "n": 6,
+     "verdict": "not planned",
+     "analysis": "Metagenomic shotgun read processing"
+    },
+    {
+     "n": 15,
+     "verdict": "not planned",
+     "analysis": "Cohort and individual interquartile-range dispersion analysis"
+    },
+    {
+     "n": 18,
+     "verdict": "not planned",
+     "analysis": "Longitudinal associations with time (rmcorr/LME, FDR)"
+    },
+    {
+     "n": 21,
+     "verdict": "planned, different",
+     "analysis": "Metabolite differences between insulin-resistant and insulin-sensitive baselines"
+    },
+    {
+     "n": 32,
+     "verdict": "not planned",
+     "analysis": "Outlier analysis via per-subject Z-scores"
+    }
+   ],
+   "unmatched_steps_first": [
+    "step5_mb_alpha",
+    "step6_mb_permanova"
+   ],
+   "unmatched_steps_second": [
+    "step5_mb_alpha",
+    "step6_mb_permanova",
+    "step7_met_pca",
+    "step11_wgcna"
+   ],
+   "matched": 27,
+   "verdict4_agree": 18,
+   "verdict3_agree": 19,
+   "with_parameters_agree": 27,
+   "first_with_parameters_among_matched": 0,
+   "second_with_parameters_among_matched": 0,
+   "both_with_parameters": 0,
+   "discordant": [
+    {
+     "first_n": 39,
+     "second_n": 31,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "SparCC microbial–microbial network",
+     "second_analysis": "SparCC microbial co-occurrence networks with bootstrapping",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 33,
+     "second_n": 27,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Fuzzy c-means clustering of temporal patterns",
+     "second_analysis": "Fuzzy c-means clustering of temporal response patterns",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Paired t-test per event category",
+     "second_analysis": "Paired t-tests per event stage versus personal baseline",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 22,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "AUC test for differential 'omics during stress events",
+     "second_analysis": "AUC test for stress-event differential signatures",
+     "first_plan": "step8_mb_marker",
+     "second_plan": null,
+     "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) te",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Association with SSPG (partial Pearson correlation)",
+     "second_analysis": "Between-individual associations with SSPG (partial correlation)",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "log2(n + 1) transformation of transcript counts",
+     "second_analysis": "Log transformation of MS intensities and transcript counts",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "while transcripts read counts were log2(n + 1) transformed",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 29,
+     "quote_similarity": 0.93,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Association with time (rmcorr)",
+     "second_analysis": "Within-individual cross-omics correlations (rmcorr; CLR+rmcorr)",
+     "first_plan": null,
+     "second_plan": "step10_cross_corr",
+     "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 37,
+     "second_n": 30,
+     "quote_similarity": 0.7,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Between-individual correlation network (partial correlation)",
+     "second_analysis": "Between-individual cohort-level correlation networks (pcor)",
+     "first_plan": "step10_cross_corr",
+     "second_plan": null,
+     "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression p",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ],
+   "rows": [
+    {
+     "first_n": 39,
+     "second_n": 31,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "SparCC microbial–microbial network",
+     "second_analysis": "SparCC microbial co-occurrence networks with bootstrapping",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 35,
+     "second_n": 28,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "L1-regularised logistic regression and SVM classification",
+     "second_analysis": "Stress-event classification with L1-regularized LR and SVM",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We executed LR and SVM for our prediction models, as implemented in python package sklearn. For both methods, l1 regularization is used to encourage the sparsit",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 33,
+     "second_n": 27,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Fuzzy c-means clustering of temporal patterns",
+     "second_analysis": "Fuzzy c-means clustering of temporal response patterns",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 32,
+     "second_n": 26,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Ingenuity pathway analysis",
+     "second_analysis": "IPA integrated canonical pathway enrichment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We applied ingenuity pathway analysis (IPA)67 to search for enriched pathways in our list of differentially expressed ’omics molecules",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 31,
+     "second_n": 25,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "DESeq2 comparison for stage-wise transcript tests",
+     "second_analysis": "DESeq2 differential expression comparison for transcripts",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we compared the performance of the paired t-test with the DESeq2 method for differential analyses of transcriptome data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Paired t-test per event category",
+     "second_analysis": "Paired t-tests per event stage versus personal baseline",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 28,
+     "second_n": 23,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Linear regression with time covariate (benchmark for AUC test)",
+     "second_analysis": "Linear regression with time covariate (comparison to AUC test)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we compared the AUC performance with one of the standard methods for longitudinal analysis, that is, linear regression (LR) analysis with the time covariate",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 22,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "AUC test for differential 'omics during stress events",
+     "second_analysis": "AUC test for stress-event differential signatures",
+     "first_plan": "step8_mb_marker",
+     "second_plan": null,
+     "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) te",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 26,
+     "second_n": 20,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Insulin-resistant versus insulin-sensitive association in healthy baseline",
+     "second_analysis": "Gut taxon differences between insulin-resistant and insulin-sensitive baselines",
+     "first_plan": "step8_mb_marker",
+     "second_plan": "step8_mb_marker",
+     "quote": "insulin-resistant/insulin-sensitive classification was first applied as dummy variables (insulin-sensitive as 0, insulin-resistant as 1) before further analyses",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Association with SSPG (partial Pearson correlation)",
+     "second_analysis": "Between-individual associations with SSPG (partial correlation)",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 22,
+     "second_n": 17,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "NMDS of healthy visits",
+     "second_analysis": "MDS ordination of healthy visits with individuality score",
+     "first_plan": "step4_mb_pcoa",
+     "second_plan": "step4_mb_pcoa",
+     "quote": "The distance among healthy visits were calculated using Manhattan method in metaMDSdist() function from R vegan package and the MDS analysis using metaMDS() wit",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 20,
+     "second_n": 16,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, partial",
+     "first_analysis": "Healthy baseline variance decomposition (LME, ICC)",
+     "second_analysis": "ICC variance decomposition via LME models",
+     "first_plan": "step12_icc_stability",
+     "second_plan": "step12_icc_stability",
+     "quote": "lmer(Exp ~ 1 + Days + A1C + SSPG + FPG + (1|SubjectID), data = data set, REML = FALSE)",
+     "verdict4": false,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 18,
+     "second_n": 14,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Arcsine transformation of microbial taxa and genes",
+     "second_analysis": "Arcsine transformation of microbial taxa and genes",
+     "first_plan": "step2_norm_microbiome",
+     "second_plan": "step2_norm_microbiome",
+     "quote": "Microbial taxa and genes were arcsine transformed for downstream linear analyses62,63",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "log2(n + 1) transformation of transcript counts",
+     "second_analysis": "Log transformation of MS intensities and transcript counts",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "while transcripts read counts were log2(n + 1) transformed",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 14,
+     "second_n": 12,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Luminex cross-batch correction",
+     "second_analysis": "Cytokine inter-batch correction with shared controls",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Results from different batches were further corrected using controls and replicates shared between batches",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 13,
+     "second_n": 11,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Proteomics batch correction by PC subtraction",
+     "second_analysis": "Proteomics batch-effect removal by principal component subtraction",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "To reduce batch effects, we performed subtraction of the principal components showing a major batch bias using Perseus61 1.4.2.40",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metabolite annotation",
+     "second_analysis": "Metabolite annotation by retention time and MS/MS matching",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "among which 431 were identified by matching retention time and fragmentation spectra to authentic standards or by comparing fragmentation spectra to public repo",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 10,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "LOESS normalisation of MS signal drift",
+     "second_analysis": "LOESS normalization of MS signal drift",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Each metabolic feature signal drift with time was independently corrected by fitting a LOESS curve to the MS signal measured in QCs",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 9,
+     "second_n": 7,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "KNN imputation of metabolomics missing values",
+     "second_analysis": "Metabolomics feature filtering and KNN imputation",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "missing values were imputed using the k-nearest neighbours method",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 7,
+     "second_n": 4,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "xCell PBMC cell-type deconvolution",
+     "second_analysis": "xCell PBMC cell-type deconvolution",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We also used the xCell algorithm56 to deconvolute PBMC cell types based on RNA-seq data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Transcriptome low-count gene filtering",
+     "second_analysis": "RNA-seq gene and sample filtering",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "For data preprocessing, we first removed genes with average read counts over all samples smaller than 0.5.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 4,
+     "second_n": 5,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "16S OTU picking and taxonomic assignment",
+     "second_analysis": "16S amplicon QC, OTU picking and taxonomy assignment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "amplicon sequences were clustered and operational taxonomic units (OTU) picked by Usearch against GreenGenes database",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "RNA-seq alignment and quantification",
+     "second_analysis": "RNA-seq read alignment and transcript quantification",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "The TopHat package53 was used to align the reads to the hg19 reference genome",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Exome variant calling",
+     "second_analysis": "Exome variant calling (in-house automated pipeline)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Variant calling was performed using an in-house developed automated pipeline52.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 29,
+     "quote_similarity": 0.93,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Association with time (rmcorr)",
+     "second_analysis": "Within-individual cross-omics correlations (rmcorr; CLR+rmcorr)",
+     "first_plan": null,
+     "second_plan": "step10_cross_corr",
+     "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 12,
+     "second_n": 10,
+     "quote_similarity": 0.75,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "SWATH proteomics processing and quantification",
+     "second_analysis": "SWATH-MS proteomics processing (pyProphet, TRIC, top3)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Peak groups from individual runs were statistically scored with pyProphet59 and all runs were aligned using TRIC60 to produce a final data matrix with 1% FDR at",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 37,
+     "second_n": 30,
+     "quote_similarity": 0.7,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Between-individual correlation network (partial correlation)",
+     "second_analysis": "Between-individual cohort-level correlation networks (pcor)",
+     "first_plan": "step10_cross_corr",
+     "second_plan": null,
+     "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression p",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ]
   }
  },
  "total": {
-  "first": 102,
-  "second": 91,
-  "matched": 82,
-  "v4": 76,
-  "v3": 78,
-  "wp": 81,
-  "first_wp": 9,
-  "second_wp": 10,
+  "first": 161,
+  "second": 133,
+  "matched": 119,
+  "v4": 101,
+  "v3": 104,
+  "wp": 116,
+  "first_wp": 10,
+  "second_wp": 11,
   "both_wp": 9
+ },
+ "enumerations": {
+  "first": {
+   "n": 161,
+   "counts": {
+    "planned, same": 14,
+    "planned, different": 25,
+    "planned, partial": 5,
+    "not planned": 117
+   },
+   "per_paper": {
+    "lloydprice2019_ibd": {
+     "n": 49,
+     "planned_same": 2
+    },
+    "shibl2025_oral_obesity": {
+     "n": 53,
+     "planned_same": 10
+    },
+    "huang2021_mbio": {
+     "n": 19,
+     "planned_same": 2
+    },
+    "zhou2019_prediabetes": {
+     "n": 40,
+     "planned_same": 0
+    }
+   }
+  },
+  "second": {
+   "n": 133,
+   "counts": {
+    "planned, same": 14,
+    "planned, different": 15,
+    "planned, partial": 6,
+    "not planned": 98
+   },
+   "per_paper": {
+    "lloydprice2019_ibd": {
+     "n": 39,
+     "planned_same": 2
+    },
+    "shibl2025_oral_obesity": {
+     "n": 52,
+     "planned_same": 11
+    },
+    "huang2021_mbio": {
+     "n": 10,
+     "planned_same": 1
+    },
+    "zhou2019_prediabetes": {
+     "n": 32,
+     "planned_same": 0
+    }
+   }
+  },
+  "bounds": {
+   "both_matched_and_marked": 9,
+   "marked_by_either_session": 17,
+   "union_n": 175,
+   "note": "both_matched_and_marked: analyses matched one to one that both sessions marked planned, same; marked_by_either_session: those plus every analysis only one session listed that that session marked planned, same; union_n: the first enumeration's analyses plus those only the second sessions listed"
+  }
+ },
+ "grid": {
+  "constants_of_record": {
+   "threshold": 0.6,
+   "min_fragment": 40
+  },
+  "rows": [
+   {
+    "threshold": 0.5,
+    "min_fragment": 30,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 36,
+      "verdict4_agree": 33,
+      "verdict3_agree": 35,
+      "with_parameters_agree": 36,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 50,
+      "verdict4_agree": 46,
+      "verdict3_agree": 46,
+      "with_parameters_agree": 48,
+      "both_with_parameters": 9
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 29,
+      "verdict4_agree": 20,
+      "verdict3_agree": 21,
+      "with_parameters_agree": 29,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 125,
+     "v4": 106,
+     "v3": 109,
+     "wp": 121,
+     "both_wp": 11
+    }
+   },
+   {
+    "threshold": 0.5,
+    "min_fragment": 40,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 36,
+      "verdict4_agree": 33,
+      "verdict3_agree": 35,
+      "with_parameters_agree": 36,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 50,
+      "verdict4_agree": 46,
+      "verdict3_agree": 46,
+      "with_parameters_agree": 48,
+      "both_with_parameters": 9
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 29,
+      "verdict4_agree": 20,
+      "verdict3_agree": 21,
+      "with_parameters_agree": 29,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 125,
+     "v4": 106,
+     "v3": 109,
+     "wp": 121,
+     "both_wp": 11
+    }
+   },
+   {
+    "threshold": 0.5,
+    "min_fragment": 60,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 36,
+      "verdict4_agree": 33,
+      "verdict3_agree": 35,
+      "with_parameters_agree": 36,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 50,
+      "verdict4_agree": 46,
+      "verdict3_agree": 46,
+      "with_parameters_agree": 48,
+      "both_with_parameters": 9
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 29,
+      "verdict4_agree": 21,
+      "verdict3_agree": 22,
+      "with_parameters_agree": 29,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 125,
+     "v4": 107,
+     "v3": 110,
+     "wp": 121,
+     "both_wp": 11
+    }
+   },
+   {
+    "threshold": 0.6,
+    "min_fragment": 30,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 35,
+      "verdict4_agree": 32,
+      "verdict3_agree": 34,
+      "with_parameters_agree": 35,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 47,
+      "verdict4_agree": 44,
+      "verdict3_agree": 44,
+      "with_parameters_agree": 46,
+      "both_with_parameters": 7
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 18,
+      "verdict3_agree": 19,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 119,
+     "v4": 101,
+     "v3": 104,
+     "wp": 116,
+     "both_wp": 9
+    }
+   },
+   {
+    "threshold": 0.6,
+    "min_fragment": 40,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 35,
+      "verdict4_agree": 32,
+      "verdict3_agree": 34,
+      "with_parameters_agree": 35,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 47,
+      "verdict4_agree": 44,
+      "verdict3_agree": 44,
+      "with_parameters_agree": 46,
+      "both_with_parameters": 7
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 18,
+      "verdict3_agree": 19,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 119,
+     "v4": 101,
+     "v3": 104,
+     "wp": 116,
+     "both_wp": 9
+    }
+   },
+   {
+    "threshold": 0.6,
+    "min_fragment": 60,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 35,
+      "verdict4_agree": 32,
+      "verdict3_agree": 34,
+      "with_parameters_agree": 35,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 47,
+      "verdict4_agree": 44,
+      "verdict3_agree": 44,
+      "with_parameters_agree": 46,
+      "both_with_parameters": 7
+     },
+     "huang2021_mbio": {
+      "matched": 10,
+      "verdict4_agree": 7,
+      "verdict3_agree": 7,
+      "with_parameters_agree": 8,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 19,
+      "verdict3_agree": 20,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 119,
+     "v4": 102,
+     "v3": 105,
+     "wp": 116,
+     "both_wp": 9
+    }
+   },
+   {
+    "threshold": 0.7,
+    "min_fragment": 30,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 33,
+      "verdict4_agree": 30,
+      "verdict3_agree": 32,
+      "with_parameters_agree": 33,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 46,
+      "verdict4_agree": 43,
+      "verdict3_agree": 43,
+      "with_parameters_agree": 45,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 18,
+      "verdict3_agree": 19,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 115,
+     "v4": 97,
+     "v3": 100,
+     "wp": 112,
+     "both_wp": 8
+    }
+   },
+   {
+    "threshold": 0.7,
+    "min_fragment": 40,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 33,
+      "verdict4_agree": 30,
+      "verdict3_agree": 32,
+      "with_parameters_agree": 33,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 46,
+      "verdict4_agree": 43,
+      "verdict3_agree": 43,
+      "with_parameters_agree": 45,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 18,
+      "verdict3_agree": 19,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 115,
+     "v4": 97,
+     "v3": 100,
+     "wp": 112,
+     "both_wp": 8
+    }
+   },
+   {
+    "threshold": 0.7,
+    "min_fragment": 60,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 33,
+      "verdict4_agree": 30,
+      "verdict3_agree": 32,
+      "with_parameters_agree": 33,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 46,
+      "verdict4_agree": 43,
+      "verdict3_agree": 43,
+      "with_parameters_agree": 45,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 27,
+      "verdict4_agree": 18,
+      "verdict3_agree": 19,
+      "with_parameters_agree": 27,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 115,
+     "v4": 97,
+     "v3": 100,
+     "wp": 112,
+     "both_wp": 8
+    }
+   },
+   {
+    "threshold": 0.8,
+    "min_fragment": 30,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 32,
+      "verdict4_agree": 29,
+      "verdict3_agree": 31,
+      "with_parameters_agree": 32,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 44,
+      "verdict4_agree": 41,
+      "verdict3_agree": 41,
+      "with_parameters_agree": 43,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 25,
+      "verdict4_agree": 17,
+      "verdict3_agree": 18,
+      "with_parameters_agree": 25,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 110,
+     "v4": 93,
+     "v3": 96,
+     "wp": 107,
+     "both_wp": 8
+    }
+   },
+   {
+    "threshold": 0.8,
+    "min_fragment": 40,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 32,
+      "verdict4_agree": 29,
+      "verdict3_agree": 31,
+      "with_parameters_agree": 32,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 44,
+      "verdict4_agree": 41,
+      "verdict3_agree": 41,
+      "with_parameters_agree": 43,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 25,
+      "verdict4_agree": 17,
+      "verdict3_agree": 18,
+      "with_parameters_agree": 25,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 110,
+     "v4": 93,
+     "v3": 96,
+     "wp": 107,
+     "both_wp": 8
+    }
+   },
+   {
+    "threshold": 0.8,
+    "min_fragment": 60,
+    "papers": {
+     "lloydprice2019_ibd": {
+      "matched": 32,
+      "verdict4_agree": 29,
+      "verdict3_agree": 31,
+      "with_parameters_agree": 32,
+      "both_with_parameters": 2
+     },
+     "shibl2025_oral_obesity": {
+      "matched": 44,
+      "verdict4_agree": 41,
+      "verdict3_agree": 41,
+      "with_parameters_agree": 43,
+      "both_with_parameters": 6
+     },
+     "huang2021_mbio": {
+      "matched": 9,
+      "verdict4_agree": 6,
+      "verdict3_agree": 6,
+      "with_parameters_agree": 7,
+      "both_with_parameters": 0
+     },
+     "zhou2019_prediabetes": {
+      "matched": 24,
+      "verdict4_agree": 17,
+      "verdict3_agree": 18,
+      "with_parameters_agree": 24,
+      "both_with_parameters": 0
+     }
+    },
+    "total": {
+     "matched": 109,
+     "v4": 93,
+     "v3": 96,
+     "wp": 106,
+     "both_wp": 8
+    }
+   }
+  ]
  }
 }

@@ -17,9 +17,10 @@ software source is in
   at the commit, demo datasets, playbooks, access-control tests, the Workflow
   Builder round trip, determinism before and after the fixes, the
   acceptance matrix), the complete planner-benchmark package, null-calibration
-  and entity-resolution evaluations, the second coverage audit and its
-  agreement with the first, generated Table 1 and Supplementary Tables
-  S1–S63, LLM usage extracts, mediation ground truth.
+  and entity-resolution evaluations, the second coverage audit, the second
+  blind audit of every paper's coverage and its agreement with the first
+  (`paper_plan_provenance/coverage_second/`), generated Table 1 and
+  Supplementary Tables S1–S67, LLM usage extracts, mediation ground truth.
 - `figures/`: publication figures (five main figures and six supplementary
   figures in pdf/svg/png/tiff, the sixth a screen capture of the plan-review
   interface, regenerated from the frozen JSONs by
@@ -28,36 +29,45 @@ software source is in
 - `scripts/`: regeneration and evaluation scripts (numbers, tables,
   supplementary information, manuscript build, claim checks, benchmark
   runner, null calibration, entity-resolution eval, the agreement of the
-  second coverage audit).
+  second coverage audit and of the second audit of every paper, the
+  ablation of the reconciling layer and its bridge to the live replay, the
+  refusal-text readings, the engine-statement check, the registry count at a
+  named commit, the x86 round trip).
 - `archive/`: superseded drafts (`meta2banalyst_manuscript_v8.md` is the
   previous version), internal planning notes, and the frozen records of the
   automated review rounds.
 
 ## Platform facts referenced by the manuscript
 
-- 80 Agent modules registered at software commit `2d91b4e` (registry:
+- 80 Agent modules registered at software commit `1bb3a27` (registry:
   `backend/app/agent/module_registry.py` in the software repo; dump written
   by `scripts/dump_registry_v9.py` inside the backend image:
   `results/v9/module_registry_dump.json`; categories: 8 preprocessing,
   23 single-omics, 10 marker discovery, 31 integration, 8 visualization).
   Every number in the v9 manuscript is computed from files under
   `results/v9/`, each recording the commit it was taken from; the
-  planner-evaluation sections read the 66-module registry of the frozen
-  planner commits (`results/module_registry_dump.json`).
+  planner-evaluation sections read the registry of the frozen planner
+  commits (`results/module_registry_dump.json`); the registry held 56 modules
+  when the paper plans were captured (commit `fa14ef9` of 2026-11-06), 66 at
+  the planner's freeze (`33ca322` of 2026-12-05) and 80 at the release
+  (`results/v9/registry_counts.json`, imported and counted in the deployment
+  image by `scripts/registry_count_at.py`).
 - Four plan sources feed one executor layer: the natural-language planner,
   paper-to-plan (paper2agent in the code: paper Methods text → plan over
   registered modules with the quote per step → user confirmation → real
   execution), nine playbooks (four of them the eight-step multi-omics
   protocol), and the Workflow Builder (a canvas whose saved workflows are
   plans: save, list, load and re-run; `results/v9/workflow_builder_equivalence.json`
-  records the round trip, three runs per playbook).
+  records the round trip, three runs per playbook; the same record made on
+  the workflow's x86 runner and compared with the arm64 one is
+  `results/v9/workflow_builder_equivalence_x86.json`).
   Every plan the interface proposes is shown, before confirmation, with what
   the executor will change in it and which steps it will refuse on the session's
   data (`POST /agent/preview`; Supplementary Fig. 6); a paper plan also names
   the model and registry it was built with (`built_with`).
 - What the reconciling layer changes in an analysis, measured on the frozen paper plans: every analysis step of the five replays run as written beside the reconciled run
-  (`results/paper_plan_ablation.json`; Table S62), and the name-only baseline of the entity-resolution probes (Results; Table S63).
-  The design of the planner evaluation is one table (Table S60) and what was measured against what ships another (Table S61).
+  (`results/paper_plan_ablation.json`; the outcome of a run read as the live execution path reads a step; the table joins each listed step to what the live replay recorded), and the name-only baseline of the entity-resolution probes (Results).
+  The design of the planner evaluation is one table and what was measured against what ships another.
 - Acceptance matrix: every module on each of the nine datasets the platform
   offers from its pages, 720 cells, none crashed or timed out
   (`results/v9/sample_data_matrix.json`; per-cell records in the software
@@ -66,13 +76,29 @@ software source is in
   the software with a test before this record was taken (the registry dump,
   the software facts and the matrix record all carry the same commit; the
   software repository's validation record of it is documentation commit
-  `2de7487`).
+  `685af61`, after `2de7487` for `2d91b4e`; the two records are identical
+  cell for cell except in recorded run times). Every refusal text was then read by
+  two further blind sessions under one written rule and screened for the
+  signatures of a software fault (`results/v9/matrix_refusal_reading.json`).
+- Which modules state in their result what computed it: every module run
+  once more through the matrix driver in the backend image at the release
+  commit and its whole result searched for an engine statement
+  (`scripts/engine_statement_check.py`; `results/v9/engine_statement.json`).
 - Planning-accuracy benchmark of the planner versions: 50 requests × expert
   reference module sets; eight blind request sets, five frozen rule-planner
   versions, two frozen language-model prompts; frozen evidence under
   `results/planner_benchmark/`. The planner file of the release commit, run
   once on every set after the evaluations in rule and production mode
   (`heldout_*_ship_*.json`, `heldout_ship_run.json`; Table S ship).
+- The live replays of the frozen paper plans (the four plans on the bundled
+  cohort, the IBD plan on the full HMP2/IBDMDB tables, and the two corrected
+  PERMANOVA runs) were made on 2026-12-29 through the execution endpoint of a
+  stack built from the release commit; `results/paper_plan_provenance/REPLAY_PROVENANCE.json`
+  records the commit, the comparison of the container's code with it and the
+  dates of the records. They were first run on 2026-12-14, before the modules
+  that now refuse (UniFrac without a tree, functional prediction and KEGG
+  enrichment without KOs) were made to; the records of that run are in the
+  history of this file set (commit `cb36c9d`).
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,
   Lloyd-Price 2019, Zhou 2019, Shibl 2025 — the manuscript's four-paper
   exercise — plus Zhang 2026, whose fixture feeds the bidirectional-mediation

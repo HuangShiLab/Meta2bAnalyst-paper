@@ -2,26 +2,27 @@
  "_meta": {
   "what": "every analysis step of the five replays run twice inside the backend container: reconciled (as the executor runs it) and as written (the executor's parameter normalisation replaced by a no-op for that run; tables wired by the module's declared inputs as in the reconciled run)",
   "container": "meta2banalyst-nokey-backend-1",
-  "software_commit": "2de7487f4438117c65e4841d28f989aa2aae7746",
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "container_code": "the backend/app tree of the no-key backend container, compared file by file (md5) with the snapshot of the commit the evidence of the paper was taken at; the comparison is recorded in container_code_identical_to",
+  "outcome_rule": "read as the live execution path reads a step (_execute_step_with_events, without the retry): an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete",
+  "container_code_identical_to": {
+   "commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+   "files_compared": 123,
+   "files_differing": []
+  },
   "left_out": [
    "report_generator",
    "validation_plan",
    "pathway_kegg"
   ],
-  "date": "2026-12-29 02:44:17",
-  "container_code_identical_to": {
-   "commit": "2d91b4e",
-   "files_compared": 123,
-   "files_differing": []
-  },
-  "container_code": "the backend/app tree of the no-key backend container, compared file by file (md5) with the snapshot of the commit the evidence of the paper was taken at; the comparison is recorded in container_code_identical_to"
+  "date": "2026-12-29 04:40:53"
  },
  "runs": [
   {
-   "session_id": "93321948-1cee-4c24-9274-eb9abc7f5219",
+   "session_id": "ac81a2c7-cf27-43b8-8a6d-8df1d0735306",
    "plan": "huang2021_mbio",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 18:42:53",
+   "date": "2026-12-28 20:39:28",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -55,20 +56,35 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.1,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
+      "elapsed_s": 0.12,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "errors",
+      "report",
+      "statistics",
+      "valid",
+      "validated",
+      "warnings"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.03
      },
      "result_identical": true,
@@ -115,20 +131,22 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "coordinates",
+      "eigenvalues",
+      "group_metadata",
+      "metric",
+      "plot_data",
+      "variance_explained"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.02
+      "elapsed_s": 0.01
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "group_metadata",
+      "plot_data"
      ]
     },
     {
@@ -160,20 +178,22 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "cumulative_variance",
+      "explained_variance_ratio",
+      "loadings",
+      "n_components",
+      "pca_df",
+      "plot_data",
+      "transformation"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.08
+      "elapsed_s": 0.05
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "plot_data"
      ]
     },
     {
@@ -188,7 +208,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.16,
+      "elapsed_s": 0.17,
       "param_corrections": [
        {
         "parameter": "distance_metric",
@@ -217,21 +237,28 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "df_between",
+      "df_within",
+      "groups",
+      "n_permutations",
+      "n_samples",
+      "permutation_scheme",
+      "pseudo_f",
+      "pvalue",
+      "r_squared",
+      "random_seed",
+      "significant",
+      "ssb",
+      "sst",
+      "ssw",
+      "subject_column",
+      "warnings"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "result"
-     ]
+     }
     },
     {
      "id": "step5_random_forest",
@@ -251,7 +278,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.2,
+      "elapsed_s": 2.36,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -280,21 +307,24 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "accuracy",
+      "class_labels",
+      "confusion_matrix",
+      "confusion_matrix_plot",
+      "cv_folds",
+      "cv_mean_accuracy",
+      "cv_std_accuracy",
+      "feature_importance",
+      "n_estimators",
+      "n_features",
+      "n_samples",
+      "plot_data"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "result"
-     ]
+     }
     },
     {
      "id": "step6_microbiome_marker",
@@ -337,11 +367,17 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -366,7 +402,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.87,
+      "elapsed_s": 2.91,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -389,11 +425,17 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -413,8 +455,14 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.22,
+      "statistics": {
+       "m2": 0.9096061968329525,
+       "procrustes_r": 0.30065562221094,
+       "pvalue": 0.001,
+       "n_permutations": 999,
+       "n_common_samples": 261
+      },
+      "elapsed_s": 0.26,
       "param_corrections": [
        {
         "parameter": "n_permutations",
@@ -425,16 +473,22 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "plot_data",
+      "plots",
+      "procrustes",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.12
+      "statistics": {
+       "m2": 0.9096061968329525,
+       "procrustes_r": 0.30065562221094,
+       "pvalue": 0.001,
+       "n_permutations": 999,
+       "n_common_samples": 261
+      },
+      "elapsed_s": 0.11
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -456,20 +510,38 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.08,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
+      "elapsed_s": 0.09,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "correlation",
+      "data",
+      "plot_data",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
       "elapsed_s": 0.14
      },
      "result_identical": true,
@@ -523,10 +595,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "b65a937a-924c-47df-8b97-9e441a84e850",
+   "session_id": "efc47bec-aa39-4cdf-a03c-a8a83970eef6",
    "plan": "lloydprice2019_ibd",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 18:43:06",
+   "date": "2026-12-28 20:39:41",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -555,20 +627,35 @@
      "params_as_written": {},
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.1,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "errors",
+      "report",
+      "statistics",
+      "valid",
+      "validated",
+      "warnings"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.02
      },
      "result_identical": true,
@@ -584,20 +671,18 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -612,7 +697,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": [
        {
         "parameter": "df",
@@ -623,16 +708,14 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -658,20 +741,20 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "outlier_flags",
+      "plot_data",
+      "report"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "outlier_flags",
+      "plot_data",
+      "report"
      ]
     },
     {
@@ -685,7 +768,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.17,
+      "elapsed_s": 0.12,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -696,20 +779,22 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "coordinates",
+      "eigenvalues",
+      "group_metadata",
+      "metric",
+      "plot_data",
+      "variance_explained"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.02
+      "elapsed_s": 0.03
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "group_metadata",
+      "plot_data"
      ]
     },
     {
@@ -720,7 +805,11 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+       "shannon_pvalue": 0.01573609254468023,
+       "simpson_pvalue": 0.03794129476070514
+      },
       "elapsed_s": 0.03,
       "param_corrections": [
        {
@@ -732,11 +821,13 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "group_statistics",
+      "method_recommendation",
+      "plot_data",
+      "recommended_test_results",
+      "sample_diversity",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
@@ -745,7 +836,11 @@
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "group_statistics",
+      "method_recommendation",
+      "plot_data",
+      "recommended_test_results",
+      "statistics"
      ]
     },
     {
@@ -760,7 +855,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.6,
+      "elapsed_s": 0.59,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -777,21 +872,28 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "df_between",
+      "df_within",
+      "groups",
+      "n_permutations",
+      "n_samples",
+      "permutation_scheme",
+      "pseudo_f",
+      "pvalue",
+      "r_squared",
+      "random_seed",
+      "significant",
+      "ssb",
+      "sst",
+      "ssw",
+      "subject_column",
+      "warnings"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "result"
-     ]
+     }
     },
     {
      "id": "step8_mbx_pca",
@@ -814,20 +916,22 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "cumulative_variance",
+      "explained_variance_ratio",
+      "loadings",
+      "n_components",
+      "pca_df",
+      "plot_data",
+      "transformation"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.06
+      "elapsed_s": 0.11
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "plot_data"
      ]
     },
     {
@@ -839,7 +943,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.09,
+      "elapsed_s": 0.05,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -850,20 +954,19 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "alpha_diversity",
+      "metrics",
+      "plot_data",
+      "summary"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.04
+      "elapsed_s": 0.05
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "plot_data"
      ]
     },
     {
@@ -878,7 +981,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.58,
+      "elapsed_s": 0.55,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -901,21 +1004,28 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "df_between",
+      "df_within",
+      "groups",
+      "n_permutations",
+      "n_samples",
+      "permutation_scheme",
+      "pseudo_f",
+      "pvalue",
+      "r_squared",
+      "random_seed",
+      "significant",
+      "ssb",
+      "sst",
+      "ssw",
+      "subject_column",
+      "warnings"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "result"
-     ]
+     }
     },
     {
      "id": "step11_maaslin",
@@ -940,11 +1050,13 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "fixed_effects",
+      "model_split_note",
+      "n_significant",
+      "n_significant_abundance",
+      "n_significant_prevalence",
+      "plot_data"
      ],
      "as_written": {
       "outcome": "complete",
@@ -953,7 +1065,13 @@
      },
      "result_identical": false,
      "result_keys_differing": [
-      "result"
+      "data",
+      "fixed_effects",
+      "model_split_note",
+      "n_significant",
+      "n_significant_abundance",
+      "n_significant_prevalence",
+      "plot_data"
      ]
     },
     {
@@ -967,7 +1085,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.49,
+      "elapsed_s": 0.48,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -984,11 +1102,17 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -1005,7 +1129,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.11,
+      "elapsed_s": 2.09,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1016,21 +1140,24 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "accuracy",
+      "class_labels",
+      "confusion_matrix",
+      "confusion_matrix_plot",
+      "cv_folds",
+      "cv_mean_accuracy",
+      "cv_std_accuracy",
+      "feature_importance",
+      "n_estimators",
+      "n_features",
+      "n_samples",
+      "plot_data"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "result"
-     ]
+     }
     },
     {
      "id": "step14_sparcc",
@@ -1043,11 +1170,13 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "correlation_edges",
+      "feature_count",
+      "method",
+      "network",
+      "plot_data",
+      "pvalue_threshold",
+      "threshold"
      ],
      "as_written": {
       "outcome": "complete",
@@ -1073,20 +1202,38 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
       "elapsed_s": 0.14,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "correlation",
+      "data",
+      "plot_data",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
       "elapsed_s": 0.08
      },
      "result_identical": true,
@@ -1118,11 +1265,18 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "plot_data",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -1138,8 +1292,253 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 2.16,
+      "statistics": {
+       "n_factors": 5,
+       "n_samples": 261,
+       "n_microbiome_features": 45,
+       "n_metabolome_features": 1125,
+       "variance_explained_ratio": [
+        0.15341164074894897,
+        0.07066077389657704,
+        0.0658999948378729,
+        0.0541193788491483,
+        0.030170759448239826
+       ],
+       "variance_explained_microbiome": [
+        0.15400289489180352,
+        0.0583320530173177,
+        0.057584349153017134,
+        0.027688110809071742,
+        0.005152494397360097
+       ],
+       "variance_explained_metabolome": [
+        0.15282038660609443,
+        0.08298949477583639,
+        0.07421564052272867,
+        0.08055064688922486,
+        0.055189024499119554
+       ],
+       "total_variance_explained": {
+        "metabolome": 0.4456221593470472,
+        "microbiome": 0.2782700923277237
+       },
+       "n_active_factors": 5,
+       "top_features_per_factor": {
+        "Factor1": {
+         "microbiome": [
+          "Mic_Rothia.",
+          "Spi_Treponema.",
+          "Bur_Lautropia.",
+          "Rum_Ruminococcaceae_Group.",
+          "Rs__Rs_045_Group.",
+          "Str_Streptococcaceae_Group.",
+          "Pas_Haemophilus.",
+          "Cor_Atopobium.",
+          "Det_TG5.",
+          "Por_Paludibacter."
+         ],
+         "metabolome": [
+          "X3.Methylphenylacetic.acid_neg",
+          "X4.Coumaryl.alcohol_neg",
+          "Hydrocinnamic.acid_neg",
+          "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+          "Phenylacetic.acid_neg",
+          "X2.Phenylpropionate_neg",
+          "X..2S.4R.5S..Muscarine_pos.",
+          "Ketoleucine_neg",
+          "X6.Hydroxyhexanoic.acid_neg",
+          "Leucinic.acid..Hydroxyisocaproic.acid_neg"
+         ]
+        },
+        "Factor2": {
+         "microbiome": [
+          "Pas_Haemophilus.",
+          "Det_TG5.",
+          "Rs__Rs_045_Group.",
+          "Str_Streptococcaceae_Group.",
+          "Spi_Treponema.",
+          "Tis_Parvimonas.",
+          "Vei_Selenomonas.",
+          "Fla_Bergeyella.",
+          "Bur_Lautropia.",
+          "Nei_Neisseria."
+         ],
+         "metabolome": [
+          "X..2S.4R.5S..Muscarine_pos.",
+          "L.Lactic.acid.2_TSQ",
+          "lactate_neg",
+          "Pyruvic.acid_neg",
+          "Glucose.6.phosphate_TSQ",
+          "Thymine_neg",
+          "Uracil_neg",
+          "X4.Hydroxyretinoic.acid_pos",
+          "X5..Methylthioadenosine_pos",
+          "X.15.Deoxy.d.12.14.PGJ2_pos."
+         ]
+        },
+        "Factor3": {
+         "microbiome": [
+          "Mic_Rothia.",
+          "Rum_Ruminococcaceae_Group.",
+          "Nei_Kingella.",
+          "Car_Cardiobacterium.",
+          "SR1_SR1.",
+          "Cor_Atopobium.",
+          "Mor_Moraxella.",
+          "Bur_Lautropia.",
+          "Pas_Haemophilus.",
+          "Act_Actinomyces."
+         ],
+         "metabolome": [
+          "Hydrocinnamic.acid_neg",
+          "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+          "X4.Coumaryl.alcohol_neg",
+          "X3.Methylphenylacetic.acid_neg",
+          "L.Carnitine_pos",
+          "Ala.Ala_neg",
+          "X2.Phenylpropionate_neg",
+          "L.Isoleucine_neg",
+          "L.Norleucine_neg",
+          "L.Leucine_neg"
+         ]
+        },
+        "Factor4": {
+         "microbiome": [
+          "Vei_Selenomonas.",
+          "Pas_Haemophilus.",
+          "TM7_TM7.",
+          "Mic_Rothia.",
+          "Bur_Lautropia.",
+          "Det_TG5.",
+          "Rum_Ruminococcaceae_Group.",
+          "Vei_Veillonella.",
+          "Lep_Leptotrichia.",
+          "Pre_Prevotella."
+         ],
+         "metabolome": [
+          "Adenine_neg",
+          "cadaverine_TSQ",
+          "Ketoleucine_neg",
+          "Thymine_neg",
+          "D.aspartate_neg",
+          "L.aspartate_neg",
+          "Methylmalonic.acid_neg",
+          "succinate_neg",
+          "Malic.acid_neg",
+          "putrescine_TSQ"
+         ]
+        },
+        "Factor5": {
+         "microbiome": [
+          "Myc_Mycoplasma.",
+          "Vei_Veillonella.",
+          "Pro_Propionibacterium.",
+          "Tis_Parvimonas.",
+          "Spi_Treponema.",
+          "Act_Actinomyces.",
+          "Rs__Rs_045_Group.",
+          "Rum_Ruminococcaceae_Group.",
+          "Str_Streptococcaceae_Group.",
+          "Unclassified"
+         ],
+         "metabolome": [
+          "METHACHOLINE.like_pos",
+          "L.Alanine_pos",
+          "beta.Alanine_pos",
+          "L.Lysine_pos",
+          "L.Leucine_pos",
+          "X2.Hydroxyadenine_pos",
+          "Guanine_pos",
+          "Pantothenic.Acid_pos",
+          "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
+          "Cadaverine_pos"
+         ]
+        }
+       },
+       "factor_table": [
+        {
+         "index": 0,
+         "factor": "Factor1",
+         "variance_explained_microbiome": 0.154,
+         "variance_explained_metabolome": 0.1528,
+         "active": true
+        },
+        {
+         "index": 1,
+         "factor": "Factor2",
+         "variance_explained_microbiome": 0.05833,
+         "variance_explained_metabolome": 0.08299,
+         "active": true
+        },
+        {
+         "index": 2,
+         "factor": "Factor3",
+         "variance_explained_microbiome": 0.05758,
+         "variance_explained_metabolome": 0.07422,
+         "active": true
+        },
+        {
+         "index": 3,
+         "factor": "Factor4",
+         "variance_explained_microbiome": 0.02769,
+         "variance_explained_metabolome": 0.08055,
+         "active": true
+        },
+        {
+         "index": 4,
+         "factor": "Factor5",
+         "variance_explained_microbiome": 0.005152,
+         "variance_explained_metabolome": 0.05519,
+         "active": true
+        }
+       ],
+       "factor_group_association": [
+        {
+         "index": 0,
+         "factor": "Factor1",
+         "kruskal_H": 10.05,
+         "p": 0.001523,
+         "q": 0.007616
+        },
+        {
+         "index": 1,
+         "factor": "Factor2",
+         "kruskal_H": 4.023,
+         "p": 0.04488,
+         "q": 0.0748
+        },
+        {
+         "index": 2,
+         "factor": "Factor3",
+         "kruskal_H": 0.05272,
+         "p": 0.8184,
+         "q": 0.8184
+        },
+        {
+         "index": 3,
+         "factor": "Factor4",
+         "kruskal_H": 0.2754,
+         "p": 0.5997,
+         "q": 0.7496
+        },
+        {
+         "index": 4,
+         "factor": "Factor5",
+         "kruskal_H": 8.266,
+         "p": 0.00404,
+         "q": 0.0101
+        }
+       ],
+       "top_group_factor": {
+        "factor": "Factor1",
+        "kruskal_H": 10.050323042245623,
+        "p": 0.0015232122911523905,
+        "q": 0.007616061455761953,
+        "group_column": "Group"
+       },
+       "max_abs_factor_correlation": 0.40604761626555724
+      },
+      "elapsed_s": 2.29,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1150,16 +1549,25 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
+      "alignment",
+      "engine",
+      "factor_scores",
+      "method",
       "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "n_samples",
+      "n_significant",
+      "parameters",
+      "plot_data",
+      "provenance",
+      "report_table",
+      "report_text",
+      "significant_features",
+      "statistics"
      ],
      "as_written": {
       "outcome": "error",
       "error": "ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group, Age, Gender, Smoking, Delta_R30, Delta_R70, Delta_R120, sps",
-      "elapsed_s": 2.03
+      "elapsed_s": 2.33
      }
     },
     {
@@ -1175,10 +1583,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "1b6f0167-bd9c-44ef-8c96-88c2658db9e8",
+   "session_id": "8283dc14-14e5-4df9-ac3a-f22adc6e5531",
    "plan": "zhou2019_prediabetes",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 18:43:22",
+   "date": "2026-12-28 20:39:58",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -1207,20 +1615,35 @@
      "params_as_written": {},
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.1,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
+      "elapsed_s": 0.11,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "errors",
+      "report",
+      "statistics",
+      "valid",
+      "validated",
+      "warnings"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.03
      },
      "result_identical": true,
@@ -1236,20 +1659,18 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1264,7 +1685,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": [
        {
         "parameter": "df",
@@ -1275,16 +1696,14 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1300,20 +1719,20 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.04,
+      "elapsed_s": 0.01,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "coordinates",
+      "eigenvalues",
+      "metric",
+      "plot_data",
+      "variance_explained"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.02
+      "elapsed_s": 0.01
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1335,11 +1754,8 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "sample_diversity"
      ],
      "as_written": {
       "outcome": "complete",
@@ -1359,32 +1775,16 @@
       "subject_column": "participant"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.0,
-      "param_corrections": [
-       {
-        "parameter": "subject_column",
-        "from": "participant",
-        "to": "Host_ID",
-        "kind": "column_synonym"
-       }
-      ]
-     },
-     "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
-     ],
-     "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
       "elapsed_s": 0.0
      },
-     "result_identical": true,
-     "result_keys_differing": []
+     "result_keys": null,
+     "as_written": {
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step7_met_pca",
@@ -1396,20 +1796,22 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.07,
+      "elapsed_s": 0.06,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "cumulative_variance",
+      "explained_variance_ratio",
+      "loadings",
+      "n_components",
+      "pca_df",
+      "plot_data",
+      "transformation"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.08
+      "elapsed_s": 0.14
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1464,20 +1866,38 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.16,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
+      "elapsed_s": 0.17,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "correlation",
+      "data",
+      "plot_data",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
       "elapsed_s": 0.08
      },
      "result_identical": true,
@@ -1489,21 +1909,75 @@
      "params_as_written": {},
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 2.7,
+      "statistics": {
+       "n_features": 45,
+       "n_samples": 261,
+       "n_modules": 0,
+       "n_features_assigned": 0,
+       "n_features_unassigned": 45,
+       "power": 6,
+       "power_source": "fallback",
+       "scale_free_r2_at_power": 0.21370494282295155,
+       "mean_connectivity": 0.060108806341667986,
+       "min_module_size": 10,
+       "merge_cut_height": 0.25,
+       "network_type": "unsigned",
+       "correlation": "pearson",
+       "module_sizes": {},
+       "module_table": [],
+       "wgcna_version": "1.74",
+       "engine_notes": [
+        "no soft-threshold power reaches the scale-free fit cut-off (R2 >= 0.8); using power 6 instead",
+        "No co-expression module was found: every feature stays unassigned (grey). Lower min_module_size or check that the layer carries enough samples and signal."
+       ],
+       "module_membership": {},
+       "top_features_by_module": {}
+      },
+      "elapsed_s": 2.84,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
+      "engine",
+      "method",
       "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "n_features",
+      "n_samples",
+      "n_significant",
+      "parameters",
+      "plot_data",
+      "provenance",
+      "report_table",
+      "report_text",
+      "significant_features",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 2.42
+      "statistics": {
+       "n_features": 45,
+       "n_samples": 261,
+       "n_modules": 0,
+       "n_features_assigned": 0,
+       "n_features_unassigned": 45,
+       "power": 6,
+       "power_source": "fallback",
+       "scale_free_r2_at_power": 0.21370494282295155,
+       "mean_connectivity": 0.060108806341667986,
+       "min_module_size": 10,
+       "merge_cut_height": 0.25,
+       "network_type": "unsigned",
+       "correlation": "pearson",
+       "module_sizes": {},
+       "module_table": [],
+       "wgcna_version": "1.74",
+       "engine_notes": [
+        "no soft-threshold power reaches the scale-free fit cut-off (R2 >= 0.8); using power 6 instead",
+        "No co-expression module was found: every feature stays unassigned (grey). Lower min_module_size or check that the layer carries enough samples and signal."
+       ],
+       "module_membership": {},
+       "top_features_by_module": {}
+      },
+      "elapsed_s": 2.46
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1519,7 +1993,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.63,
+      "elapsed_s": 0.57,
       "param_corrections": [
        {
         "parameter": "subject_column",
@@ -1536,11 +2010,13 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "icc_values",
+      "plot_data",
+      "stability_grade",
+      "subject_column",
+      "summary",
+      "time_column",
+      "time_series_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -1561,10 +2037,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "a1ea2748-0cfc-48cd-8520-69c467f4428d",
+   "session_id": "ab0c538c-b226-49a4-8f3b-b585b395f64d",
    "plan": "shibl2025_oral_obesity",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 18:43:35",
+   "date": "2026-12-28 20:40:11",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -1593,20 +2069,35 @@
      "params_as_written": {},
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.1,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "errors",
+      "report",
+      "statistics",
+      "valid",
+      "validated",
+      "warnings"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 261,
+       "metabolome_samples": 261,
+       "cross_omics_common_samples": 261,
+       "microbiome_shape": "45 features x 261 samples",
+       "metabolome_shape": "1125 features x 261 samples",
+       "metadata_samples": 261
+      },
       "elapsed_s": 0.02
      },
      "result_identical": true,
@@ -1624,21 +2115,54 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 3.69,
+      "statistics": {
+       "max_depth": 8932,
+       "n_steps": 19,
+       "n_iterations": 100,
+       "n_samples": 261,
+       "metrics": [
+        "observed",
+        "shannon"
+       ],
+       "saturation_ratio": {
+        "observed": 1.9238910262015099,
+        "shannon": 1.0585116497841605
+       },
+       "saturated": {
+        "observed": true,
+        "shannon": true
+       },
+       "input_scale": "counts as uploaded"
+      },
+      "elapsed_s": 3.96,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "plot_data",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 3.69
+      "statistics": {
+       "max_depth": 8932,
+       "n_steps": 19,
+       "n_iterations": 100,
+       "n_samples": 261,
+       "metrics": [
+        "observed",
+        "shannon"
+       ],
+       "saturation_ratio": {
+        "observed": 1.9238910262015099,
+        "shannon": 1.0585116497841605
+       },
+       "saturated": {
+        "observed": true,
+        "shannon": true
+       },
+       "input_scale": "counts as uploaded"
+      },
+      "elapsed_s": 3.88
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1660,11 +2184,8 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "sample_diversity"
      ],
      "as_written": {
       "outcome": "complete",
@@ -1682,25 +2203,16 @@
       "n_estimators": 500
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.0,
-      "param_corrections": []
-     },
-     "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
-     ],
-     "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
       "elapsed_s": 0.0
      },
-     "result_identical": true,
-     "result_keys_differing": []
+     "result_keys": null,
+     "as_written": {
+      "outcome": "error",
+      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step5_microbiome_pcoa_unifrac_uw",
@@ -1753,20 +2265,20 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.02,
+      "elapsed_s": 0.01,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "coordinates",
+      "eigenvalues",
+      "metric",
+      "plot_data",
+      "variance_explained"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.02
+      "elapsed_s": 0.01
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1801,25 +2313,16 @@
       "data_type": "microbiome"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.0,
-      "param_corrections": []
-     },
-     "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
-     ],
-     "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
       "elapsed_s": 0.0
      },
-     "result_identical": true,
-     "result_keys_differing": []
+     "result_keys": null,
+     "as_written": {
+      "outcome": "error",
+      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step10_maaslin3",
@@ -1837,11 +2340,10 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "fixed_effects",
+      "n_significant",
+      "plot_data"
      ],
      "as_written": {
       "outcome": "complete",
@@ -1883,7 +2385,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": [
        {
         "parameter": "df",
@@ -1894,16 +2396,14 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1918,7 +2418,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": [
        {
         "parameter": "df",
@@ -1929,16 +2429,14 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1953,20 +2451,22 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.08,
+      "elapsed_s": 0.06,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "cumulative_variance",
+      "explained_variance_ratio",
+      "loadings",
+      "n_components",
+      "pca_df",
+      "plot_data",
+      "transformation"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.07
+      "elapsed_s": 0.13
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1983,21 +2483,33 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "m2": 0.6914176355874471,
+       "procrustes_r": 0.5555019031583537,
+       "pvalue": 0.000999000999000999,
+       "n_permutations": 1000,
+       "n_common_samples": 261
+      },
       "elapsed_s": 0.2,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "plot_data",
+      "plots",
+      "procrustes",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.09
+      "statistics": {
+       "m2": 0.6914176355874471,
+       "procrustes_r": 0.5555019031583537,
+       "pvalue": 0.000999000999000999,
+       "n_permutations": 1000,
+       "n_common_samples": 261
+      },
+      "elapsed_s": 0.15
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2010,21 +2522,39 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.1,
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
+      "elapsed_s": 0.09,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "analysis_type",
+      "correlation",
+      "data",
+      "plot_data",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.14
+      "statistics": {
+       "method": "spearman",
+       "n_samples": 261,
+       "n_genera": 45,
+       "n_metabolites": 1125,
+       "n_pairs_tested": 50625,
+       "n_significant_fdr": 20920,
+       "n_significant_p_nominal": 24575,
+       "fdr_threshold": 0.05
+      },
+      "elapsed_s": 0.16
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2042,10 +2572,10 @@
    "fixture_note": null
   },
   {
-   "session_id": "dec87a03-bb97-48c8-954a-cfbcac7f912f",
+   "session_id": "cb7a89ab-f273-4f12-af2f-803b0d404e68",
    "plan": "lloydprice2019_ibd",
    "dataset": "hmp2_ibdmdb",
-   "date": "2026-12-28 18:43:51",
+   "date": "2026-12-28 20:40:28",
    "metadata_columns": [
     "Participant ID",
     "data_type",
@@ -2070,20 +2600,35 @@
      "params_as_written": {},
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 1638,
+       "metabolome_samples": 546,
+       "cross_omics_common_samples": 0,
+       "microbiome_shape": "932 features x 1638 samples",
+       "metabolome_shape": "2000 features x 546 samples",
+       "metadata_samples": 2184
+      },
       "elapsed_s": 0.25,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "errors",
+      "report",
+      "statistics",
+      "valid",
+      "validated",
+      "warnings"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
+      "statistics": {
+       "microbiome_samples": 1638,
+       "metabolome_samples": 546,
+       "cross_omics_common_samples": 0,
+       "microbiome_shape": "932 features x 1638 samples",
+       "metabolome_shape": "2000 features x 546 samples",
+       "metadata_samples": 2184
+      },
       "elapsed_s": 0.13
      },
      "result_identical": true,
@@ -2099,20 +2644,18 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01,
+      "elapsed_s": 0.0,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.01
+      "elapsed_s": 0.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2138,11 +2681,9 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "normalized_matrix",
+      "plot_data",
+      "scaling_factors"
      ],
      "as_written": {
       "outcome": "complete",
@@ -2166,11 +2707,9 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "outlier_flags",
+      "plot_data",
+      "report"
      ],
      "as_written": {
       "outcome": "complete",
@@ -2191,20 +2730,21 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.97,
+      "elapsed_s": 0.72,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "coordinates",
+      "eigenvalues",
+      "group_metadata",
+      "metric",
+      "plot_data",
+      "variance_explained"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.95
+      "elapsed_s": 0.67
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2217,21 +2757,31 @@
      },
      "reconciled": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.06,
+      "statistics": {
+       "test_method": "Kruskal-Wallis test",
+       "shannon_pvalue": 1.1878792501571782e-09,
+       "simpson_pvalue": 2.217111195476875e-07
+      },
+      "elapsed_s": 0.05,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "group_statistics",
+      "method_recommendation",
+      "plot_data",
+      "recommended_test_results",
+      "sample_diversity",
+      "statistics"
      ],
      "as_written": {
       "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.05
+      "statistics": {
+       "test_method": "Kruskal-Wallis test",
+       "shannon_pvalue": 1.1878792501571782e-09,
+       "simpson_pvalue": 2.217111195476875e-07
+      },
+      "elapsed_s": 0.04
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2248,7 +2798,7 @@
      "reconciled": {
       "outcome": "error",
       "error": "ValueError: subject column 'subject' not found in metadata",
-      "elapsed_s": 0.45
+      "elapsed_s": 0.43
      },
      "result_keys": null,
      "as_written": {
@@ -2271,16 +2821,18 @@
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "cumulative_variance",
+      "explained_variance_ratio",
+      "loadings",
+      "n_components",
+      "pca_df",
+      "plot_data",
+      "transformation"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.19
+      "elapsed_s": 0.18
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2294,20 +2846,19 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.11,
+      "elapsed_s": 0.12,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "alpha_diversity",
+      "metrics",
+      "plot_data",
+      "summary"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.1
+      "elapsed_s": 0.11
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2345,20 +2896,22 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.84,
+      "elapsed_s": 2.83,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "data",
+      "fixed_effects",
+      "model_split_note",
+      "n_significant",
+      "n_significant_abundance",
+      "n_significant_prevalence",
+      "plot_data"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.53
+      "elapsed_s": 2.6
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2374,7 +2927,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 1.78,
+      "elapsed_s": 1.8,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -2385,11 +2938,17 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
@@ -2406,20 +2965,27 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 3.96,
+      "elapsed_s": 3.92,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "accuracy",
+      "class_labels",
+      "confusion_matrix",
+      "confusion_matrix_plot",
+      "cv_folds",
+      "cv_mean_accuracy",
+      "cv_std_accuracy",
+      "feature_importance",
+      "n_estimators",
+      "n_features",
+      "n_samples",
+      "plot_data"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 3.9
+      "elapsed_s": 3.93
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2431,20 +2997,22 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 1.01,
+      "elapsed_s": 1.0,
       "param_corrections": []
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "correlation_edges",
+      "feature_count",
+      "method",
+      "network",
+      "plot_data",
+      "pvalue_threshold",
+      "threshold"
      ],
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 1.21
+      "elapsed_s": 0.99
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2484,7 +3052,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 1.08,
+      "elapsed_s": 0.84,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -2495,16 +3063,23 @@
       ]
      },
      "result_keys": [
-      "elapsed_time",
-      "module",
-      "param_corrections",
-      "result",
-      "step_id"
+      "clr_zero_handling",
+      "comparisons",
+      "fc_threshold",
+      "group_column",
+      "n_samples_without_signal",
+      "plot_data",
+      "pvalue_threshold",
+      "reference_group",
+      "summary",
+      "test_method",
+      "transformation",
+      "volcano_plot"
      ],
      "as_written": {
       "outcome": "error",
       "error": "ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD']",
-      "elapsed_s": 0.03
+      "elapsed_s": 0.02
      }
     },
     {
@@ -2516,13 +3091,13 @@
      "reconciled": {
       "outcome": "error",
       "error": "ValueError: only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction",
-      "elapsed_s": 1.29
+      "elapsed_s": 1.04
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
       "error": "ValueError: only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction",
-      "elapsed_s": 1.24
+      "elapsed_s": 1.07
      }
     },
     {

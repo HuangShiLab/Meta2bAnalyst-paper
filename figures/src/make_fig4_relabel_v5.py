@@ -1,4 +1,7 @@
-"""Figure 4. Reference answers labelled again under one written rule.
+"""The relabelling figure: reference answers labelled again under one written rule.
+
+The v8 Figure 4; since v9 Supplementary Figure 5, drawn by make_suppfig5_relabel_v9.py.
+Planner versions are named as the text names them (Revision 1 to 4; see v5_common.VERSION_LABEL).
 
 a  Requests to plan and to refuse per set under the first labels and under the
    labels agreed by two independent sessions (version 2).
@@ -17,7 +20,7 @@ from matplotlib.patches import Patch
 from v5_common import (BLUE, GRAY, GRAY_TINT, GREEN, INK, MM, PB, RED, VERSIONS, W_DOUBLE, load, panel_label, save)
 
 RA = PB / "reference_adjudication"
-LABEL = {"base": "Baseline", "it1": "Iteration 1", "it2": "Iteration 2", "it3": "Iteration 3", "it4": "Iteration 4",
+LABEL = {"base": "Baseline", "it1": "Revision 1", "it2": "Revision 2", "it3": "Revision 3", "it4": "Revision 4",
          "llmv0": "Language\nmodel, v0", "llmv1": "Language\nmodel, v1"}
 ROWS = [("first", "all", "First labels"), ("v2", "all", "Labels agreed by\nboth sessions"),
         ("first", "not_debatable", "First labels, without\nthe debatable requests"), ("v2", "not_debatable", "Agreed labels, without\nthe debatable requests")]
@@ -140,8 +143,8 @@ def main(output: str = "Fig4_relabel") -> None:
     ax.set_ylim(-1.0, len(ROWS))
     ax.set_yticks([len(ROWS) - 1 - r + 0.5 for r in range(len(ROWS))])
     ax.set_xticks([x for x, _ in ticks])
-    short = {"Baseline": "Baseline", "Iteration 1": "Iteration\n1", "Iteration 2": "Iteration\n2", "Iteration 3": "Iteration\n3",
-             "Iteration 4": "Iteration\n4", "Language model, v0": "Language\nmodel, v0", "Language model, v1": "Language\nmodel, v1"}
+    short = {"Baseline": "Baseline", "Revision 1": "Revision\n1", "Revision 2": "Revision\n2", "Revision 3": "Revision\n3",
+             "Revision 4": "Revision\n4", "Language model, v0": "Language\nmodel, v0", "Language model, v1": "Language\nmodel, v1"}
     ax.set_xticklabels([short.get(l, l) for _, l in ticks], fontsize=FS, linespacing=1.15)
     ax.xaxis.tick_top()
     ax.tick_params(axis="x", pad=4)

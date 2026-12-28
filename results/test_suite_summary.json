@@ -1,13 +1,13 @@
 {
- "_meta": "Full backend pytest run of 2026-12-29 on software commit 2d91b4e747172c9fcfc07e5fa084442e561a100c (the shipped platform), inside a container created from the deployment image (meta2banalyst-backend:local) with the commit's backend/app, backend/tests and backend/examples trees mounted read-only from a git archive of the commit (R available in the image). No failure. History: the 2026-12-14 run on the planner-evaluation commit d9a2199 had 993 passed, 1 skipped; the hosted continuous-integration runner, which has no R, reports the R-dependent tests as skipped on the same commit.",
+ "_meta": "Full backend pytest run of 2026-12-29 on software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046 (the shipped platform), inside a container created from the deployment image (meta2banalyst-backend:local) with the commit's backend/app, backend/tests and backend/examples trees mounted read-only from a git archive of the commit (R available in the image). No failure. History: the 2026-12-14 run on the planner-evaluation commit d9a2199 had 993 passed, 1 skipped; the hosted continuous-integration runner, which has no R, reports the R-dependent tests as skipped on the same commit.",
  "date": "2026-12-29",
- "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
+ "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
  "command": "python -m pytest tests -q -p no:cacheprovider -rs",
- "total": 1847,
- "passed": 1845,
+ "total": 1849,
+ "passed": 1847,
  "failed": 0,
  "skipped": 2,
- "duration_s": 490.46,
+ "duration_s": 510.55,
  "skip_reasons": [
   "covers the path taken where R mixOmics is absent",
   "R is available; the refusal path is not exercised"

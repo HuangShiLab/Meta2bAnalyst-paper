@@ -31,6 +31,17 @@ def load(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def sci_str(x):
+    """A float as a signed-power string: 2.5e-3 -> "2.5 × 10⁻³" (None stays None)."""
+    if x is None:
+        return None
+    if x == 0:
+        return "0"
+    m, e = f"{float(x):.1e}".split("e")
+    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+    return f"{float(m):.1f} × 10{str(int(e)).translate(sup)}"
+
+
 def frac(k: int, n: int) -> float:
     return round(100 * k / n, 1) if n else 0.0
 
@@ -149,6 +160,8 @@ def main() -> None:
         ef = [s for s in ("E", "F", "G", "H") if s in sets]
         N["ship"] = {"commit": ship_meta["_meta"]["commit"], "planner_sha": ship_meta["_meta"]["planner_py_sha256"][:8], "run_date": ship_meta["_meta"]["run_date"],
                      "per_set": {s: ship_pooled([s]) for s in sets}, "all": ship_pooled(sets), "GH": ship_pooled(gh), "EFGH": ship_pooled(ef),
+                     # the same totals without set A, whose source texts were not kept and which was authored without a fixed rule (round-5 review, R2-m9)
+                     "without_set_A": ship_pooled([s for s in sets if s != "A"]),
                      "production_differs": [(s, i) for s in sets for i in lookup[s]
                                             if bool(rows_ship[s].get(i, {}).get("ok")) != bool(rows_prod[s].get(i, {}).get("ok"))]}
     p_all = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt", {}).get("versions", {})
@@ -286,6 +299,8 @@ def main() -> None:
                     "per_set": {s: {"kappa": x["agreement"]["kappa_decision_r1_r2"], "kappa_first": x["agreement"]["kappa_decision_r1_first"], "changed": x["n_changed_from_first"]} for s, x in S.items()}}
     _v2 = Counter(a["v2"]["decision"] for d in attrs.values() for a in d.values() if a.get("v2"))
     N["relabel"].update({"v2_refusals": _v2.get("refusal", 0), "v2_plans": _v2.get("plan", 0),
+                         # the requests the two labelling sessions agreed on (every request less the unresolved)
+                         "v2_resolved": _v2.get("plan", 0) + _v2.get("refusal", 0),
                          "v2_unlabelled": sum(1 for d in attrs.values() for a in d.values() if not a.get("v2"))})
     runs = ra["runs"]
 
@@ -297,6 +312,9 @@ def main() -> None:
     N["relabel"]["v2_every"] = {v: {k: rsum(every, v, k) for k in ("first", "v2", "first_minus_disputed")} for v in planners}
     N["relabel"]["v2_every_lm"] = {v: {k: rsum(every_lm, v, k) for k in ("first", "v2")} for v in planners}
     N["relabel"]["v2_all"] = {v: rsum(sets, v, "v2") for v in planners}
+    # the absolute counts of the last revision under the second labels on every set: the release planner's label sensitivity is read
+    # from it, the two files differing on one request of the 490 (round-5 review, R2-M2: a label-sensitivity bound beside the absolute counts)
+    N["relabel"]["first_all"] = {v: rsum(sets, v, "first") for v in planners}
 
     # ── debatable flags ──────────────────────────────────────────────────
     deb = t.get("debatable", {})
@@ -547,7 +565,59 @@ def main() -> None:
                          "written_completes_only": cats["written_completes_only"], "changed": cats["written_different"] + cats["written_refused"] + cats["written_completes_only"],
                          "corrected_identical": cats["corrected"] - cats["written_different"] - cats["written_refused"] - cats["written_completes_only"],
                          "uncorrected_identical": cats["uncorrected"] - cats["refused_both"] - cats["written_completes_only"],
+                         "replay_steps": N["replay"]["all_runs_steps"] - N["replay"]["corrected_steps"],
                          "rows": rows, "software_commit": abl["_meta"]["software_commit"], "date": abl["_meta"]["date"]}
+        # the bridge between the two records (round-5 review, B1): the same steps joined by plan, dataset and step id, the outcome the
+        # live replay recorded against the outcome of the reconciled run. The replay keeps a step's outcome only when the step was
+        # reached, applies the executor's retry and runs on the stack of the evidence commit; the ablation runs every step alone,
+        # without the retry, at the release commit.
+        live = {}
+        for f in bundled + ([own_run] if own_run.exists() else []):
+            rec = load(f)
+            for st in rec["steps"]:
+                live[(rec["plan"], rec["dataset"], st["id"])] = st
+        br = Counter()
+        for run in abl["runs"]:
+            for st in run["steps"]:
+                if st.get("skipped"):
+                    continue
+                ls = live.get((run["plan"], run["dataset"], st["id"]))
+                if ls is None:
+                    br["not in the replay"] += 1
+                    continue
+                key = {"step_complete": "complete", "step_error": "refused", "not reached": "not reached"}.get(ls["outcome"], ls["outcome"])
+                br[f"replay {key} | ablation {st['reconciled']['outcome']}"] += 1
+                if key == "complete" and ls.get("repair_attempted"):
+                    br["replay complete after a retry"] += 1
+                if key == "complete" and st["reconciled"]["outcome"] == "complete":
+                    cat = ("identical" if st.get("result_identical") else "different") if st["as_written"]["outcome"] == "complete" else "refused as written"
+                    br[f"both complete | as written {cat}"] += 1
+        g = br.get
+        N["ablation"]["bridge"] = {"n_joined": sum(v for k, v in br.items() if k.startswith("replay ")), "cells": dict(sorted(br.items())),
+                                  # replay complete / refused / not reached, crossed with complete / error in the ablation's reconciled run
+                                  "replay_complete": g("replay complete | ablation complete", 0) + g("replay complete | ablation error", 0),
+                                  "rc_ablation_complete": g("replay complete | ablation complete", 0), "rc_ablation_refused": g("replay complete | ablation error", 0),
+                                  "replay_refused": g("replay refused | ablation complete", 0) + g("replay refused | ablation error", 0),
+                                  "rr_ablation_refused": g("replay refused | ablation error", 0), "rr_ablation_complete": g("replay refused | ablation complete", 0),
+                                  "replay_not_reached": g("replay not reached | ablation complete", 0) + g("replay not reached | ablation error", 0),
+                                  "rn_ablation_complete": g("replay not reached | ablation complete", 0), "rn_ablation_refused": g("replay not reached | ablation error", 0),
+                                  "replay_complete_after_retry": g("replay complete after a retry", 0),
+                                  "both_complete_as_written_identical": g("both complete | as written identical", 0),
+                                  "both_complete_as_written_different": g("both complete | as written different", 0),
+                                  "both_complete_as_written_refused": g("both complete | as written refused as written", 0)}
+        # the sentence the Results print: the same steps joined, phrased from the cells so that it cannot drift from them
+        _w = lambda n: {0: "no", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}.get(n, str(n))  # noqa: E731
+        b = N["ablation"]["bridge"]
+        agree = b["rc_ablation_refused"] == 0 and b["rr_ablation_complete"] == 0 and b["rn_ablation_refused"] == 0
+        N["ablation"]["bridge"]["sentence"] = (
+            f"Joined on plan, dataset and step, the two records {'agree' if agree else 'read'}: of the {b['replay_complete']} steps the live replay completed, "
+            f"{b['rc_ablation_complete']} complete here too" + (f" and {_w(b['rc_ablation_refused'])} {'is' if b['rc_ablation_refused'] == 1 else 'are'} refused here (run alone, without the retry)" if b["rc_ablation_refused"] else "")
+            + f"; of the {b['replay_refused']} it refused, {b['rr_ablation_refused']} are refused alike" + (f" and {b['rr_ablation_complete']} complete here" if b["rr_ablation_complete"] else "")
+            + f"; of the {_w(b['replay_not_reached'])} it never reached, because a dependency had failed, {_w(b['rn_ablation_complete'])} {'completes' if b['rn_ablation_complete'] == 1 else 'complete'} when run alone"
+            + (f" and {_w(b['rn_ablation_refused'])} {'is' if b['rn_ablation_refused'] == 1 else 'are'} refused" if b["rn_ablation_refused"] else "") + ".")
+        for r in rows:   # what the live replay recorded for each listed step
+            ls = live.get((r["plan"], r["dataset"], r["step"]))
+            r["replay"] = {"step_complete": "completed", "step_error": "refused", "not reached": "not reached"}.get(ls["outcome"], ls["outcome"]) if ls else "not in the replay"
     pr = load(RES / "entity_cross_study_probes.json")
     probes = pr["probes"]
     emp = [x for x in probes if x["source"] == "emp_release1"]
@@ -625,17 +695,28 @@ def main() -> None:
         N["lm_side"][s_] = {"rule_exact": r_["exact"], "rule_n_plan": r_["n_plan"], "rule_refusals": r_["refusals"], "rule_n_refusal": r_["n_refusal"],
                             "lm_exact": l_["exact"], "lm_n_plan": l_["n_plan"], "lm_refusals": l_["refusals"], "lm_n_refusal": l_["n_refusal"],
                             "lm_runs_exact": list(N["repeats"][f"{s_}_llmv0"]["exact"]), "lm_runs_refusals": list(N["repeats"][f"{s_}_llmv0"]["refusals"])}
-    # the second, blind coverage audit of two papers and its agreement with the first
+    # the second, blind coverage audit of every paper (two papers on 2026-12-28, two on 2026-12-29) and its agreement with the first
     agr = load(PP / "coverage_second" / "agreement.json") if (PP / "coverage_second" / "agreement.json").exists() else {}
     N["coverage_second"] = {**{k: v for k, v in (agr.get("total") or {}).items()},
+                            "n_papers": len(agr.get("papers") or {}),
                             "per_paper": {k_: {kk: vv for kk, vv in v.items() if kk not in ("rows", "discordant")} for k_, v in (agr.get("papers") or {}).items()},
                             "per_paper_discordant": {k_: v["discordant"] for k_, v in (agr.get("papers") or {}).items()},
                             "per_paper_rows": {k_: v["rows"] for k_, v in (agr.get("papers") or {}).items()}}
-    # the same ratio with the two re-audited papers taken from the second session's enumeration and verdicts (round-4 review, R1-M2, R2-M3)
-    N["coverage"]["alt_n"] = N["coverage"]["n"] - sum(v["first_n"] for v in N["coverage_second"]["per_paper"].values()) + sum(v["second_n"] for v in N["coverage_second"]["per_paper"].values())
-    N["coverage"]["alt_same"] = (N["coverage"]["same"] - sum(v["first_counts"]["planned, same"] for v in N["coverage_second"]["per_paper"].values())
-                                + sum(v["second_counts"]["planned, same"] for v in N["coverage_second"]["per_paper"].values()))
-    N["coverage"]["pct_all_alt"] = frac(N["coverage"]["alt_same"], N["coverage"]["alt_n"])
+    # the same ratio under each enumeration as a whole: the four first sessions' lists and the four second sessions' lists
+    # (round-4 review, R1-M2 and R2-M3; round-5 review, R1-M4, R2-M1 and R3-M3, which asked for the second enumeration of every paper)
+    en = agr.get("enumerations") or {}
+    N["coverage"]["alt_n"] = (en.get("second") or {}).get("n")
+    N["coverage"]["alt_same"] = ((en.get("second") or {}).get("counts") or {}).get("planned, same")
+    N["coverage"]["pct_all_alt"] = frac(N["coverage"]["alt_same"], N["coverage"]["alt_n"]) if N["coverage"]["alt_n"] else None
+    N["coverage"]["bounds"] = {k: v for k, v in (en.get("bounds") or {}).items() if k != "note"}
+    N["coverage"]["second_per_paper"] = (en.get("second") or {}).get("per_paper")
+    # the agreement on a grid of the two matching constants: the smallest and the largest matched-pair count and parameters-call agreement
+    rows_g = (agr.get("grid") or {}).get("rows") or []
+    N["coverage"]["grid"] = ({"thresholds": sorted({r["threshold"] for r in rows_g}), "fragments": sorted({r["min_fragment"] for r in rows_g}),
+                              "matched_min": min(r["total"]["matched"] for r in rows_g), "matched_max": max(r["total"]["matched"] for r in rows_g),
+                              "wp_min": min(r["total"]["wp"] for r in rows_g), "wp_max": max(r["total"]["wp"] for r in rows_g),
+                              "both_wp_min": min(r["total"]["both_wp"] for r in rows_g), "both_wp_max": max(r["total"]["both_wp"] for r in rows_g),
+                              "n_cells": len(rows_g)} if rows_g else None)
     N["null"] = load(RES / "null_calibration.json")
     # where the two calibrated modules depart: shares below cuts, deciles and point masses of the null values
     # (scripts/null_calibration_shape.py; round-4 review, R2-M5: both departures are conservative, the text had said "opposite")
@@ -687,6 +768,27 @@ def main() -> None:
     mx = load(V9 / "sample_data_matrix.json") if (V9 / "sample_data_matrix.json").exists() else {}
     det = load(V9 / "determinism_before_after.json") if (V9 / "determinism_before_after.json").exists() else {}
     planted = load(V9 / "planted_tests.json") if (V9 / "planted_tests.json").exists() else {}
+    # which modules state in their result what computed it (round-5 review, R2-m6): every module run once more in the backend
+    # image of the release commit through the matrix driver, its whole result searched for an engine statement
+    eng = load(V9 / "engine_statement.json") if (V9 / "engine_statement.json").exists() else None
+    engine = None
+    if eng:
+        _mods = eng["modules"]
+        _ran = {k: v for k, v in _mods.items() if v.get("ran")}
+        _done = {k: v for k, v in _ran.items() if v.get("status") == "complete"}
+        _fid = lambda k: reg9["modules"].get(k, {}).get("fidelity") or "unknown"  # noqa: E731
+        _per = Counter((_fid(k), bool(v.get("states_engine"))) for k, v in _done.items())
+        engine = {"n_modules": len(_mods), "n_ran": len(_ran), "n_complete": len(_done), "n_states": sum(1 for v in _done.values() if v.get("states_engine")),
+                  "n_silent": sum(1 for v in _done.values() if not v.get("states_engine")),
+                  "not_complete": {k: v.get("status") for k, v in _ran.items() if v.get("status") != "complete"},
+                  "by_fidelity": {f"{a}|{'states' if b else 'silent'}": c for (a, b), c in sorted(_per.items())},
+                  "classes": {ab: {"states": _per[(a, True)], "n": _per[(a, True)] + _per[(a, False)]}
+                              for ab, a in (("ps", "published software"), ("ri", "reimplementation"), ("is", "in the style of"), ("ap", "approximation"), ("ns", "not stated"))},
+                  "not_run": sorted(k for k, v in _mods.items() if not v.get("ran")),
+                  "rows": [{"module": k, "fidelity": _fid(k), "dataset": v["dataset"], "states": bool(v.get("states_engine")),
+                            "where": "; ".join(sorted({x["path"] for x in v.get("statements", [])})[:3]) or "—",
+                            "value": "; ".join(sorted({x["value"] for x in v.get("statements", [])})[:2]) or "—"} for k, v in sorted(_done.items())],
+                  "software_commit": (eng.get("_meta") or {}).get("software_commit"), "date": (eng.get("_meta") or {}).get("date")}
     snake = lambda k: k.replace(" ", "_")  # noqa: E731  (placeholder paths are dot-separated)
     fid = {snake(k): v for k, v in reg9["fidelity"].items()}
     stated = sum(v for k, v in fid.items() if k != "not_stated")
@@ -743,6 +845,7 @@ def main() -> None:
                     "reimplementation_planted_modules": sorted(planted.get("modules", {})),
                     "integration": reg9["categories"].get("integration", 0),
                     "multiomics_share": round(100 * reg9["categories"].get("integration", 0) / reg9["n_modules"])},
+        "engine": engine,
         "plan_sources": {"n": len(eq.get("plan_sources", [])) or 4},
         "playbooks": {"n": pbs["n_playbooks"], "n_protocol": pbs["n_protocol"], "protocol_ids": pbs["protocol_ids"]},
         "builder": dict(eq.get("summary", {}), refusals_ok=[sum(1 for r in eq.get("refusals", []) if r.get("ok")), len(eq.get("refusals", []))],
@@ -770,6 +873,14 @@ def main() -> None:
                    "cells_offline_reference_server": dict(mx.get("all_reasons", [])).get("needs a reference server (offline in this run)", 0),
                    "reasons": dict(mx.get("all_reasons", []))},
         "matrix_by_dataset": mx.get("by_dataset", {}),
+        # two blind readings of every refusal text and the fault-signature screen (round-5 review, R2-M3; scripts/matrix_refusal_reading.py)
+        "refusal_reading": ((lambda rd: {"n": rd["n_texts"], "same_class": rd["agreement"]["same_class"], "kappa": rd["agreement"]["cohen_kappa"],
+                                         "names_missing_input": rd["class_counts"]["reader1"].get("A", 0), "names_condition": rd["class_counts"]["reader1"].get("B", 0),
+                                         "environment": rd["class_counts"]["reader1"].get("C", 0), "fault": rd["class_counts"]["reader1"].get("D", 0) + rd["class_counts"]["reader2"].get("D", 0),
+                                         "unclear": rd["class_counts"]["reader1"].get("E", 0) + rd["class_counts"]["reader2"].get("E", 0),
+                                         "fault_signatures": rd["fault_signature_screen"]["texts_with_a_signature"],
+                                         "read_texts_identical_to_release_matrix": (rd["_meta"].get("read_texts_of_the_release_matrix") or {}).get("identical_module_dataset_text")})
+                               (load(V9 / "matrix_refusal_reading.json")) if (V9 / "matrix_refusal_reading.json").exists() else None),
         "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],
                   "public": {d["id"]: {"n_participants": d["n_participants"], "group_column": d["group_column"], "groups": d["groups"],
                                        "tables": {t["file_type"]: t["shape"] for t in d["tables"] if t["file_type"] != "metadata"}}
@@ -780,9 +891,29 @@ def main() -> None:
                            # inputs; the plan had named that layer, so the record changes nothing (round-4 ablation)
                            "layer_records": _kinds.get("data_layer", 0), "parameter_changes": sum(_kinds.values()) - _kinds.get("data_layer", 0),
                            "steps_with_corrections": _with_corr, "repairs": sum(_repairs.values()), "repair_kinds": dict(_repairs)},
+        # the same round trip once on a hosted x86 runner (round-5 review, R2-M4; the hosted workflow's job round-trip-x86; scripts/round_trip_x86.py)
+        "x86": ((lambda x: {"summary_identical_to_arm64": x["across_hosts"]["summary_identical"], "playbooks_tried": x["summary"]["playbooks_tried"],
+                           "plans_identical": x["summary"]["plans_identical_after_round_trip"], "layouts_identical": x["summary"]["layouts_identical_after_round_trip"],
+                           "runs_identical_between_repeats": x["summary"]["runs_identical_between_engine_repeats"], "runs_identical_after_round_trip": x["summary"]["runs_identical_after_round_trip"],
+                           "steps_per_run": x["summary"]["steps_executed_per_run"], "statistics_compared": x["summary"]["statistics_compared_steps"],
+                           "within_host_max_relative_difference": x["summary"]["max_relative_difference"],
+                           "across_hosts_steps_compared": x["across_hosts"]["steps_with_statistics_compared"], "across_hosts_identical": x["across_hosts"]["statistics_identical_bit_for_bit"],
+                           "across_hosts_differing": len(x["across_hosts"]["statistics_differing"]),
+                           "across_hosts_max_relative_difference": max((r["max_relative_difference"] for r in x["across_hosts"]["statistics_differing"] if r["max_relative_difference"] is not None), default=None),
+                           "across_hosts_max_relative_difference_sci": sci_str(max((r["max_relative_difference"] for r in x["across_hosts"]["statistics_differing"] if r["max_relative_difference"] is not None), default=None)),
+                           "across_hosts_largest_module": next((r["module"] for r in sorted(x["across_hosts"]["statistics_differing"], key=lambda r: -(r["max_relative_difference"] or 0)) if r["max_relative_difference"] is not None), None),
+                           "across_hosts_modules_differing": sorted({r["module"] for r in x["across_hosts"]["statistics_differing"]}),
+                           "github_run": x["_meta"]["github_run"]})
+                     (load(V9 / "workflow_builder_equivalence_x86.json")) if (V9 / "workflow_builder_equivalence_x86.json").exists() else None),
         "fixture_tests": {**_ft.get("playbooks", {}), "playbooks_n": len(_ft.get("playbooks", {}).get("playbooks_named", []))},
         "paper_plan_tests": _ft.get("paper_plans", {}),
     }
+    # the within-study adversarial evaluation of the resolver (SM14), its rates quoted in the Supplementary Methods
+    N["adversarial"] = load(RES / "entity_resolution_eval.json") if (RES / "entity_resolution_eval.json").exists() else None
+    # the registry's size at the commits the text names: the capture dates of the paper plans and the planner's freeze (scripts/registry_count_at.py)
+    _rc = load(V9 / "registry_counts.json") if (V9 / "registry_counts.json").exists() else {}
+    N["v9"]["registry_at_capture"] = _rc.get("paper_plans_captured")
+    N["v9"]["registry_at_freeze"] = _rc.get("planner_frozen")
     # the planner file of the shipped commit against the last evaluated iteration's frozen source: the
     # evaluation describes the planner as of that commit; the shipped file descends from it and was not run
     try:
@@ -794,6 +925,17 @@ def main() -> None:
     except Exception as exc:  # the software tree is not beside the paper repository
         N["planner_drift"] = {"error": str(exc)[:120]}
         print("planner drift not computed:", exc)
+    # every commit of the main line from a4de855 to the release commit at which the planner file is byte-identical to a4de855's
+    try:
+        import subprocess as _sp
+        _shas = _sp.run(["git", "-C", str(ROOT.parent), "rev-list", "--reverse", f"a4de855..{N['v9']['software_commit']}"], capture_output=True, text=True, check=True).stdout.split()
+        _same = ["a4de855"]
+        for _c in _shas:
+            if not _sp.run(["git", "-C", str(ROOT.parent), "diff", "a4de855", _c, "--", "backend/app/agent/planner.py"], capture_output=True, text=True, check=True).stdout:
+                _same.append(_c[:7])
+        N["planner_identical_at"] = _same
+    except Exception as exc:
+        N["planner_identical_at"] = {"error": str(exc)[:120]}
     (RES / "paper_numbers.json").write_text(json.dumps(N, ensure_ascii=False, indent=1) + "\n")
     print("wrote results/paper_numbers.json with", len(N), "top-level keys")
 

@@ -1,0 +1,1960 @@
+{
+ "_meta": {
+  "what": "which modules state in their result what computed it: every module run once more through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result searched for an engine statement",
+  "rule": "a key named engine, r_engine_used, is_approximation or fidelity at any depth of the result, a provenance record carrying engine or fidelity, or a string value in the form of an engine identifier; plot data excluded",
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "how": "scripts/engine_statement_check.py run in the backend image (meta2banalyst-backend:local, network none) with the backend/app, examples and scripts of a git-archive snapshot of the commit mounted read-only and the sample_data of the software repository; the dataset chosen per module is the multi-omics demo where it completed there, else the first of microbiome, metabolome, multi-site-multi-omics, hmp2-ibd-multi-omics, metacardis-cardiometabolic, crc-shotgun, 2brad-m-example, humann3-page-example on which it did; modules that complete on no dataset of the matrix were not run",
+  "date": "2026-12-29",
+  "log": "the run's log is kept with the evidence of the round (engine_statement_1bb3a27.log)"
+ },
+ "modules": {
+  "adjusted_association": {
+   "module": "adjusted_association",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.6,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "adjusted-association-python"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "adjusted-association-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controll"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "adjusted-association-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "aldex2": {
+   "module": "aldex2",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "statistics.engine",
+     "value": "python::aldex2-style"
+    },
+    {
+     "path": "statistics.engine",
+     "value": "python::aldex2-style"
+    },
+    {
+     "path": "statistics.is_approximation",
+     "value": "True"
+    },
+    {
+     "path": "engine",
+     "value": "python::aldex2-style"
+    },
+    {
+     "path": "engine",
+     "value": "python::aldex2-style"
+    },
+    {
+     "path": "is_approximation",
+     "value": "True"
+    }
+   ]
+  },
+  "ancom_bc": {
+   "module": "ancom_bc",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 3.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "statistics.engine",
+     "value": "R::ANCOMBC"
+    },
+    {
+     "path": "statistics.engine",
+     "value": "R::ANCOMBC"
+    }
+   ]
+  },
+  "anosim": {
+   "module": "anosim",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "batch_correction": {
+   "module": "batch_correction",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "combat_params.engine",
+     "value": "R::sva::ComBat_seq"
+    },
+    {
+     "path": "combat_params.engine",
+     "value": "R::sva::ComBat_seq"
+    }
+   ]
+  },
+  "bidirectional_mediation": {
+   "module": "bidirectional_mediation",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 10.4,
+   "states_engine": false,
+   "statements": []
+  },
+  "causal_effect": {
+   "module": "causal_effect",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "cross_correlation": {
+   "module": "cross_correlation",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "cross_omics_gbdt": {
+   "module": "cross_omics_gbdt",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 214.4,
+   "states_engine": false,
+   "statements": []
+  },
+  "cross_site_concordance": {
+   "module": "cross_site_concordance",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "cross_site_network": {
+   "module": "cross_site_network",
+   "datasets_complete_in_matrix": [
+    "hmp2-ibd-multi-omics",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 16.6,
+   "states_engine": false,
+   "statements": []
+  },
+  "cross_site_permanova": {
+   "module": "cross_site_permanova",
+   "datasets_complete_in_matrix": [
+    "hmp2-ibd-multi-omics",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "data_validator": {
+   "module": "data_validator",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "diablo": {
+   "module": "diablo",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 3.3,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "R::mixOmics::block.splsda"
+    },
+    {
+     "path": "engine",
+     "value": "R::mixOmics::block.splsda"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::block.splsda"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-o"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::block.splsda"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::block.splsda"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    }
+   ]
+  },
+  "differential_prevalence": {
+   "module": "differential_prevalence",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "dmi": {
+   "module": "dmi",
+   "datasets_complete_in_matrix": [
+    "microbiome",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 23.9,
+   "states_engine": false,
+   "statements": []
+  },
+  "dysbiosis_index": {
+   "module": "dysbiosis_index",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "enterotype": {
+   "module": "enterotype",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "envfit": {
+   "module": "envfit",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "functional_prediction": {
+   "module": "functional_prediction",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "gbdt_interaction": {
+   "module": "gbdt_interaction",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.3,
+   "states_engine": false,
+   "statements": []
+  },
+  "halla": {
+   "module": "halla",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "halla-python"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "halla-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioi"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "halla-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "heatmap": {
+   "module": "heatmap",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "icc_stability": {
+   "module": "icc_stability",
+   "datasets_complete_in_matrix": [
+    "microbiome",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "icluster": {
+   "module": "icluster",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.6,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "icluster-numpy"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "icluster-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Shen, Olshen & Ladanyi 2009, Integrative clustering of multiple genomic data types using a joint latent variable model w"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "icluster-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "imputation": {
+   "module": "imputation",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "imputation_summary.engine",
+     "value": "python::sklearn.KNNImputer"
+    },
+    {
+     "path": "imputation_summary.engine",
+     "value": "python::sklearn.KNNImputer"
+    }
+   ]
+  },
+  "integration_strategy": {
+   "module": "integration_strategy",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.6,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "LogisticRegression (scikit-learn)"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "LogisticRegression (scikit-learn)"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026) (doi:10.1038/s41564-026-02328-0) -- early/late integ"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "LogisticRegression (scikit-learn)"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "knowledge_linked_association": {
+   "module": "knowledge_linked_association",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "layer_association": {
+   "module": "layer_association",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "layer-association-python"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "layer-association-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with "
+    },
+    {
+     "path": "provenance.engine",
+     "value": "layer-association-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    }
+   ]
+  },
+  "maaslin3": {
+   "module": "maaslin3",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "mantel_test": {
+   "module": "mantel_test",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "mantel.engine",
+     "value": "python::skbio.stats.distance.mantel"
+    },
+    {
+     "path": "mantel.engine",
+     "value": "python::skbio.stats.distance.mantel"
+    }
+   ]
+  },
+  "mefisto": {
+   "module": "mefisto",
+   "datasets_complete_in_matrix": [
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "Python::PCA+GAM"
+    }
+   ]
+  },
+  "melonnpan": {
+   "module": "melonnpan",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 8.7,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "ElasticNetCV (scikit-learn), MelonnPan-style"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "ElasticNetCV (scikit-learn), MelonnPan-style"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Mallick H, Franzosa EA, McIver LJ, et al. 2019, Nat. Commun. 10:3136, doi:10.1038/s41467-019-10927-1 [MelonnPan]"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "ElasticNetCV (scikit-learn), MelonnPan-style"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "metabolic_contribution": {
+   "module": "metabolic_contribution",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "metabolite_class_enrichment": {
+   "module": "metabolite_class_enrichment",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.6,
+   "states_engine": false,
+   "statements": []
+  },
+  "metabolome_alpha": {
+   "module": "metabolome_alpha",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "metabolome_marker": {
+   "module": "metabolome_marker",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "metabolome_pca": {
+   "module": "metabolome_pca",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "microbiome_alpha": {
+   "module": "microbiome_alpha",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "microbiome_marker": {
+   "module": "microbiome_marker",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "microbiome_nmds": {
+   "module": "microbiome_nmds",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.4,
+   "states_engine": false,
+   "statements": []
+  },
+  "microbiome_pcoa": {
+   "module": "microbiome_pcoa",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "mimenet": {
+   "module": "mimenet",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "MLPRegressor (scikit-learn), MiMeNet-style"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "MLPRegressor (scikit-learn), MiMeNet-style"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Reiman D, Layden BT, Dai Y, et al. 2021, MiMeNet, PLoS Comput. Biol. 17:e1009021, doi:10.1371/journal.pcbi.1009021 [MiMe"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "MLPRegressor (scikit-learn), MiMeNet-style"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "mmvec": {
+   "module": "mmvec",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 2.3,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "mmvec-numpy"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "mmvec-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "mmvec-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "mofa": {
+   "module": "mofa",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 1.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "mofapy2::MOFA+"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "mofapy2::MOFA+"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal s"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "mofapy2::MOFA+"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "parameters.engine",
+     "value": "auto"
+    }
+   ]
+  },
+  "network_sparcc": {
+   "module": "network_sparcc",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "normalization": {
+   "module": "normalization",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "o2pls": {
+   "module": "o2pls",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "omics_qc": {
+   "module": "omics_qc",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "omics-qc"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "omics-qc"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "omics-qc"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "opls_da": {
+   "module": "opls_da",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 3.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "outlier_detection": {
+   "module": "outlier_detection",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "paired_differential_test": {
+   "module": "paired_differential_test",
+   "datasets_complete_in_matrix": [
+    "microbiome",
+    "multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "statistics.engine",
+     "value": "python::scipy.stats.wilcoxon"
+    },
+    {
+     "path": "statistics.engine",
+     "value": "python::scipy.stats.wilcoxon"
+    }
+   ]
+  },
+  "partial_mantel": {
+   "module": "partial_mantel",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "partial-mantel-python"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "partial-mantel-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "partial-mantel-python"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "pathway_kegg": {
+   "module": "pathway_kegg",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "permanova": {
+   "module": "permanova",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "permanova_strata": {
+   "module": "permanova_strata",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 2.4,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "statistics.engine",
+     "value": "R::vegan::adonis2"
+    },
+    {
+     "path": "statistics.engine",
+     "value": "R::vegan::adonis2"
+    }
+   ]
+  },
+  "power_analysis": {
+   "module": "power_analysis",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "procrustes": {
+   "module": "procrustes",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "procrustes.engine",
+     "value": "python::scipy.spatial.procrustes"
+    },
+    {
+     "path": "procrustes.engine",
+     "value": "python::scipy.spatial.procrustes"
+    }
+   ]
+  },
+  "random_forest": {
+   "module": "random_forest",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 2.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "rarefaction": {
+   "module": "rarefaction",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": false,
+   "statements": []
+  },
+  "rda": {
+   "module": "rda",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "report_generator": {
+   "module": "report_generator",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "rgcca": {
+   "module": "rgcca",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "r_engine_used",
+     "value": "False"
+    }
+   ]
+  },
+  "sample_linkage": {
+   "module": "sample_linkage",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.5,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "sample-linkage"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "sample-linkage"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose cross-layer sample-correspondence "
+    },
+    {
+     "path": "provenance.engine",
+     "value": "sample-linkage"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "snf": {
+   "module": "snf",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.7,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "snf-numpy"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "snf-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Wang et al. 2014, Similarity network fusion for aggregating data types on a genomic scale, Nat. Methods 11:333-337 (2014"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "snf-numpy"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "reimplementation"
+    }
+   ]
+  },
+  "songbird": {
+   "module": "songbird",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "source_tracking": {
+   "module": "source_tracking",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "sparse_cca": {
+   "module": "sparse_cca",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 14.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "spatial_gradient": {
+   "module": "spatial_gradient",
+   "datasets_complete_in_matrix": [
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.2,
+   "states_engine": false,
+   "statements": []
+  },
+  "spiec_easi": {
+   "module": "spiec_easi",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 21.2,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "r_engine_used",
+     "value": "False"
+    },
+    {
+     "path": "engine",
+     "value": "python::spiec-easi"
+    },
+    {
+     "path": "engine",
+     "value": "python::spiec-easi"
+    }
+   ]
+  },
+  "spls": {
+   "module": "spls",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 15.8,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "R::mixOmics::spls"
+    },
+    {
+     "path": "engine",
+     "value": "R::mixOmics::spls"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::spls"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Le Cao KA, Martin PGA, Robert-Granie C, Besse P. Sparse canonical methods for biological data integration: application t"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::spls"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::mixOmics::spls"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    }
+   ]
+  },
+  "strain_analyzer": {
+   "module": "strain_analyzer",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "taxonomy_bar": {
+   "module": "taxonomy_bar",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "tsne": {
+   "module": "tsne",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.3,
+   "states_engine": false,
+   "statements": []
+  },
+  "umap": {
+   "module": "umap",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "unifrac": {
+   "module": "unifrac",
+   "datasets_complete_in_matrix": [],
+   "ran": false,
+   "note": "no completed cell in the matrix"
+  },
+  "upset": {
+   "module": "upset",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": false,
+   "statements": []
+  },
+  "validation_plan": {
+   "module": "validation_plan",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.0,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "validation-plan-rules"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "validation-plan-rules"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153 (the review behind Meta2bAnalyst's eight-step protocol; the"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "validation-plan-rules"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "in the style of"
+    }
+   ]
+  },
+  "volcano": {
+   "module": "volcano",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 0.1,
+   "states_engine": false,
+   "statements": []
+  },
+  "wgcna": {
+   "module": "wgcna",
+   "datasets_complete_in_matrix": [
+    "2brad-m-example",
+    "crc-shotgun",
+    "hmp2-ibd-multi-omics",
+    "humann3-page-example",
+    "metabolome",
+    "metacardis-cardiometabolic",
+    "microbiome",
+    "multi-omics",
+    "multi-site-multi-omics"
+   ],
+   "ran": true,
+   "dataset": "multi-omics",
+   "status": "complete",
+   "error": "",
+   "elapsed_s": 3.2,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "R::WGCNA::blockwiseModules"
+    },
+    {
+     "path": "engine",
+     "value": "R::WGCNA::blockwiseModules"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::WGCNA::blockwiseModules"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    },
+    {
+     "path": "provenance.reference",
+     "value": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::WGCNA::blockwiseModules"
+    },
+    {
+     "path": "provenance.engine",
+     "value": "R::WGCNA::blockwiseModules"
+    },
+    {
+     "path": "provenance.fidelity",
+     "value": "published software"
+    }
+   ]
+  }
+ }
+}

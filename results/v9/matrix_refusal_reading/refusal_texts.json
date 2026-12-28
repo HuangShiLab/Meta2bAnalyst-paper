@@ -1,0 +1,1562 @@
+[
+ {
+  "id": "001",
+  "module": "cross_site_network",
+  "dataset": "2brad-m-example",
+  "text": "cross_site_network compares body sites, and nothing in this session's metadata names the body site (looked for a column called Site, body_site, location, cohort, region, or ending in 'site'): one layer was found. Pass site_column with the column that names the sites. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "002",
+  "module": "cross_site_permanova",
+  "dataset": "2brad-m-example",
+  "text": "cross_site_permanova compares body sites, and nothing in this session's metadata names the body site (looked for a column called Site, body_site, location, cohort, region, or ending in 'site'): one layer was found. Pass site_column with the column that names the sites. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "003",
+  "module": "dmi",
+  "dataset": "2brad-m-example",
+  "text": "dmi needs a metadata column naming the individual each sample comes from, so that within- and between-subject distances can be compared (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "004",
+  "module": "functional_prediction",
+  "dataset": "2brad-m-example",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "005",
+  "module": "icc_stability",
+  "dataset": "2brad-m-example",
+  "text": "icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "006",
+  "module": "knowledge_linked_association",
+  "dataset": "2brad-m-example",
+  "text": "no prior-knowledge links were supplied. This platform ships no biochemical database, so nothing can be matched without them: pass `links` as a list of microbe-metabolite pairs -- links must be a list of prior-knowledge microbe-metabolite pairs, each item either a two-element [microbe, metabolite] list/tuple or a dict with a microbe key (microbe/taxon/taxa/bug) and a metabolite key (metabolite/compound/feature), e.g. [['Bacteroides uniformis', 'cholic acid'], {'microbe': 'Escherichia coli', 'metabolite': 'indole'}] -- an Anansi/AMON export or copied from literature"
+ },
+ {
+  "id": "007",
+  "module": "mefisto",
+  "dataset": "2brad-m-example",
+  "text": "mefisto needs a metadata column with the timepoint of each sample, so that a temporal factor can be fitted (pass time_column); no time_column was given (pass it as 'time_column'). Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "008",
+  "module": "paired_differential_test",
+  "dataset": "2brad-m-example",
+  "text": "paired_differential_test needs a metadata column naming the individual each sample comes from, so that samples can be paired across the two conditions (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "009",
+  "module": "pathway_kegg",
+  "dataset": "2brad-m-example",
+  "text": "KEGG REST request failed (https://rest.kegg.jp/link/pathway/ko): <urlopen error [Errno -3] Temporary failure in name resolution>. Pathway enrichment needs the KO -> pathway map; retry when the server can reach rest.kegg.jp, or pre-populate /tmp/meta2banalyst_kegg_cache/ko_pathway_map.json."
+ },
+ {
+  "id": "010",
+  "module": "source_tracking",
+  "dataset": "2brad-m-example",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: group, age, sex, bmi"
+ },
+ {
+  "id": "011",
+  "module": "spatial_gradient",
+  "dataset": "2brad-m-example",
+  "text": "spatial_gradient needs a metadata column naming the body site each sample comes from, so that community differences can be related to the distances between sites (pass site_column); no site_column was given (pass it as 'site_column'). Metadata columns: group, age, sex, bmi."
+ },
+ {
+  "id": "012",
+  "module": "strain_analyzer",
+  "dataset": "2brad-m-example",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (100 features x 30 samples) and holds no strain records."
+ },
+ {
+  "id": "013",
+  "module": "unifrac",
+  "dataset": "2brad-m-example",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "014",
+  "module": "adjusted_association",
+  "dataset": "crc-shotgun",
+  "text": "adjusted_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "015",
+  "module": "batch_correction",
+  "dataset": "crc-shotgun",
+  "text": "batch_column 'Gender' not found in metadata"
+ },
+ {
+  "id": "016",
+  "module": "bidirectional_mediation",
+  "dataset": "crc-shotgun",
+  "text": "bidirectional_mediation needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "017",
+  "module": "causal_effect",
+  "dataset": "crc-shotgun",
+  "text": "treatment_column 'Gender' not found in metadata"
+ },
+ {
+  "id": "018",
+  "module": "cross_correlation",
+  "dataset": "crc-shotgun",
+  "text": "cross_correlation needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "019",
+  "module": "cross_omics_gbdt",
+  "dataset": "crc-shotgun",
+  "text": "cross_omics_gbdt needs a target omics (metabolome) table"
+ },
+ {
+  "id": "020",
+  "module": "cross_site_concordance",
+  "dataset": "crc-shotgun",
+  "text": "cross_site_concordance compares layers (body sites, or the microbiome and the metabolome) and this session has 1 (microbiome). Name the body-site column (site_column), or add a second omics table."
+ },
+ {
+  "id": "021",
+  "module": "cross_site_network",
+  "dataset": "crc-shotgun",
+  "text": "cross_site_network needs a target omics (metabolome) table"
+ },
+ {
+  "id": "022",
+  "module": "cross_site_permanova",
+  "dataset": "crc-shotgun",
+  "text": "cross_site_permanova needs a target omics (metabolome) table"
+ },
+ {
+  "id": "023",
+  "module": "diablo",
+  "dataset": "crc-shotgun",
+  "text": "diablo needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "024",
+  "module": "dmi",
+  "dataset": "crc-shotgun",
+  "text": "dmi needs a metadata column naming the individual each sample comes from, so that within- and between-subject distances can be compared (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group."
+ },
+ {
+  "id": "025",
+  "module": "functional_prediction",
+  "dataset": "crc-shotgun",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "026",
+  "module": "gbdt_interaction",
+  "dataset": "crc-shotgun",
+  "text": "gbdt_interaction needs a target omics (metabolome) table, or params.target_column for a metadata target"
+ },
+ {
+  "id": "027",
+  "module": "halla",
+  "dataset": "crc-shotgun",
+  "text": "halla needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "028",
+  "module": "icc_stability",
+  "dataset": "crc-shotgun",
+  "text": "icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group."
+ },
+ {
+  "id": "029",
+  "module": "icluster",
+  "dataset": "crc-shotgun",
+  "text": "icluster needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "030",
+  "module": "integration_strategy",
+  "dataset": "crc-shotgun",
+  "text": "integration_strategy needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "031",
+  "module": "knowledge_linked_association",
+  "dataset": "crc-shotgun",
+  "text": "knowledge_linked_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "032",
+  "module": "layer_association",
+  "dataset": "crc-shotgun",
+  "text": "layer_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "033",
+  "module": "mantel_test",
+  "dataset": "crc-shotgun",
+  "text": "mantel_test needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "034",
+  "module": "mefisto",
+  "dataset": "crc-shotgun",
+  "text": "mefisto needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "035",
+  "module": "melonnpan",
+  "dataset": "crc-shotgun",
+  "text": "melonnpan needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "036",
+  "module": "metabolite_class_enrichment",
+  "dataset": "crc-shotgun",
+  "text": "metabolite_class_enrichment needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "037",
+  "module": "metabolome_alpha",
+  "dataset": "crc-shotgun",
+  "text": "metabolome_alpha needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "038",
+  "module": "metabolome_marker",
+  "dataset": "crc-shotgun",
+  "text": "metabolome_marker needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "039",
+  "module": "metabolome_pca",
+  "dataset": "crc-shotgun",
+  "text": "metabolome_pca needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "040",
+  "module": "mimenet",
+  "dataset": "crc-shotgun",
+  "text": "mimenet needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "041",
+  "module": "mmvec",
+  "dataset": "crc-shotgun",
+  "text": "mmvec needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "042",
+  "module": "mofa",
+  "dataset": "crc-shotgun",
+  "text": "mofa needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "043",
+  "module": "o2pls",
+  "dataset": "crc-shotgun",
+  "text": "o2pls needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "044",
+  "module": "opls_da",
+  "dataset": "crc-shotgun",
+  "text": "opls_da needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "045",
+  "module": "paired_differential_test",
+  "dataset": "crc-shotgun",
+  "text": "paired_differential_test needs a metadata column naming the individual each sample comes from, so that samples can be paired across the two conditions (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group."
+ },
+ {
+  "id": "046",
+  "module": "partial_mantel",
+  "dataset": "crc-shotgun",
+  "text": "partial_mantel needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "047",
+  "module": "pathway_kegg",
+  "dataset": "crc-shotgun",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 241 features look like KOs (K#####); e.g. s__Absiella_dolichum, s__Acidaminococcus_intestini, s__Actinomyces_graevenitzii, s__Actinomyces_odontolyticus, s__Actinomyces_sp_HMSC035G02. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "048",
+  "module": "power_analysis",
+  "dataset": "crc-shotgun",
+  "text": "power_analysis: pilot target column 'Age' not found (available: ['Group'])"
+ },
+ {
+  "id": "049",
+  "module": "procrustes",
+  "dataset": "crc-shotgun",
+  "text": "procrustes needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "050",
+  "module": "rarefaction",
+  "dataset": "crc-shotgun",
+  "text": "rarefaction needs count data, but this table holds relative abundances (non-integer values; sample totals between 5.2 and 100.0). Upload the count table, or skip rarefaction: subsampling proportions has no count interpretation."
+ },
+ {
+  "id": "051",
+  "module": "rda",
+  "dataset": "crc-shotgun",
+  "text": "rda needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "052",
+  "module": "rgcca",
+  "dataset": "crc-shotgun",
+  "text": "rgcca needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "053",
+  "module": "snf",
+  "dataset": "crc-shotgun",
+  "text": "snf needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "054",
+  "module": "source_tracking",
+  "dataset": "crc-shotgun",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: Group"
+ },
+ {
+  "id": "055",
+  "module": "sparse_cca",
+  "dataset": "crc-shotgun",
+  "text": "sparse_cca needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "056",
+  "module": "spatial_gradient",
+  "dataset": "crc-shotgun",
+  "text": "spatial_gradient needs a metadata column naming the body site each sample comes from, so that community differences can be related to the distances between sites (pass site_column); no site_column was given (pass it as 'site_column'). Metadata columns: Group."
+ },
+ {
+  "id": "057",
+  "module": "spls",
+  "dataset": "crc-shotgun",
+  "text": "spls needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "058",
+  "module": "strain_analyzer",
+  "dataset": "crc-shotgun",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (241 features x 193 samples) and holds no strain records."
+ },
+ {
+  "id": "059",
+  "module": "unifrac",
+  "dataset": "crc-shotgun",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "060",
+  "module": "causal_effect",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "This solver needs samples of at least 2 classes in the data, but the data contains only one class: 1"
+ },
+ {
+  "id": "061",
+  "module": "dmi",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "dmi needs a metadata column naming the individual each sample comes from, so that within- and between-subject distances can be compared (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis."
+ },
+ {
+  "id": "062",
+  "module": "dysbiosis_index",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "screen found increased=0, depleted=18 features at p<0.05; MD-index needs both sets — loosen pvalue_threshold or check group separation"
+ },
+ {
+  "id": "063",
+  "module": "functional_prediction",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "064",
+  "module": "gbdt_interaction",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "gbdt_interaction crosses site 'Cedars-Sinai' with site 'Cincinnati' at subject level, but only 0 subject(s) have samples from both sites and the target table: each subject was sampled at one site only, so there is no within-subject site pair to model. Pass params.target_column (a numeric metadata variable) to model microbiome x metabolome interactions on it instead, or use a study in which subjects are sampled at both sites."
+ },
+ {
+  "id": "065",
+  "module": "icc_stability",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis."
+ },
+ {
+  "id": "066",
+  "module": "knowledge_linked_association",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "no prior-knowledge links were supplied. This platform ships no biochemical database, so nothing can be matched without them: pass `links` as a list of microbe-metabolite pairs -- links must be a list of prior-knowledge microbe-metabolite pairs, each item either a two-element [microbe, metabolite] list/tuple or a dict with a microbe key (microbe/taxon/taxa/bug) and a metabolite key (metabolite/compound/feature), e.g. [['Bacteroides uniformis', 'cholic acid'], {'microbe': 'Escherichia coli', 'metabolite': 'indole'}] -- an Anansi/AMON export or copied from literature"
+ },
+ {
+  "id": "067",
+  "module": "mefisto",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "mefisto needs a metadata column with the timepoint of each sample, so that a temporal factor can be fitted (pass time_column); no time_column was given (pass it as 'time_column'). Metadata columns: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis."
+ },
+ {
+  "id": "068",
+  "module": "metabolite_class_enrichment",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "too few classifiable metabolites for enrichment (0 significant / 0 background mapped); provide an annotation mapping or use HMDB-style identifiers"
+ },
+ {
+  "id": "069",
+  "module": "paired_differential_test",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "paired_differential_test needs a metadata column naming the individual each sample comes from, so that samples can be paired across the two conditions (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis."
+ },
+ {
+  "id": "070",
+  "module": "pathway_kegg",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 578 features look like KOs (K#####); e.g. k__Archaea|p__Euryarchaeota|c__Methanobacteria|o__Methanobacteriales|f__Methanobacteriaceae|g__Methanobrevibacter|s__Methanobrevibacter_smithii, k__Archaea|p__Euryarchaeota|c__Thermoplasmata|o__Methanomassiliicoccales|f__Methanomassiliicoccaceae|g__Methanomassiliicoccus|s__Candidatus_Methanomassiliicoccus_intestinalis, k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinobaculum|s__Actinobaculum_sp_oral_taxon_183, k__Bacteria|p__Actinobacteria|c__"
+ },
+ {
+  "id": "071",
+  "module": "rarefaction",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "rarefaction needs count data, but this table holds relative abundances (non-integer values; sample totals between 100.0 and 100.0). Upload the count table, or skip rarefaction: subsampling proportions has no count interpretation."
+ },
+ {
+  "id": "072",
+  "module": "source_tracking",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis"
+ },
+ {
+  "id": "073",
+  "module": "spatial_gradient",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "spatial_gradient needs a metadata column naming the body site each sample comes from, so that community differences can be related to the distances between sites (pass site_column); no site_column was given (pass it as 'site_column'). Metadata columns: diagnosis, week_num, site, age, sex, race, antibiotics, age_at_diagnosis."
+ },
+ {
+  "id": "074",
+  "module": "strain_analyzer",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (578 features x 106 samples) and holds no strain records."
+ },
+ {
+  "id": "075",
+  "module": "unifrac",
+  "dataset": "hmp2-ibd-multi-omics",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "076",
+  "module": "adjusted_association",
+  "dataset": "humann3-page-example",
+  "text": "adjusted_association needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "077",
+  "module": "aldex2",
+  "dataset": "humann3-page-example",
+  "text": "aldex2 needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "078",
+  "module": "ancom_bc",
+  "dataset": "humann3-page-example",
+  "text": "ancom_bc needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "079",
+  "module": "anosim",
+  "dataset": "humann3-page-example",
+  "text": "anosim needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "080",
+  "module": "bidirectional_mediation",
+  "dataset": "humann3-page-example",
+  "text": "bidirectional_mediation needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "081",
+  "module": "causal_effect",
+  "dataset": "humann3-page-example",
+  "text": "outcome_column 'Bleeding' is not numeric (values such as Yes, No): the causal effect is a difference in the mean of a numeric outcome between treatment groups. Pass a numeric outcome_column (numeric metadata columns: none)."
+ },
+ {
+  "id": "082",
+  "module": "cross_correlation",
+  "dataset": "humann3-page-example",
+  "text": "cross_correlation needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "083",
+  "module": "cross_omics_gbdt",
+  "dataset": "humann3-page-example",
+  "text": "cross_omics_gbdt needs a target omics (metabolome) table"
+ },
+ {
+  "id": "084",
+  "module": "cross_site_concordance",
+  "dataset": "humann3-page-example",
+  "text": "cross_site_concordance compares groups of participants, and 'Bleeding' takes different values within 2 of 10 participants (e.g. Subject P04: No, Yes): collapsed to one row per participant, each of them would be filed under whichever visit comes first. Name a column that is fixed for a participant, or restrict the session to one visit per participant."
+ },
+ {
+  "id": "085",
+  "module": "cross_site_network",
+  "dataset": "humann3-page-example",
+  "text": "cross_site_network needs a target omics (metabolome) table"
+ },
+ {
+  "id": "086",
+  "module": "cross_site_permanova",
+  "dataset": "humann3-page-example",
+  "text": "cross_site_permanova needs a target omics (metabolome) table"
+ },
+ {
+  "id": "087",
+  "module": "diablo",
+  "dataset": "humann3-page-example",
+  "text": "diablo needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "088",
+  "module": "dmi",
+  "dataset": "humann3-page-example",
+  "text": "dmi needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "089",
+  "module": "dysbiosis_index",
+  "dataset": "humann3-page-example",
+  "text": "dysbiosis_index needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "090",
+  "module": "enterotype",
+  "dataset": "humann3-page-example",
+  "text": "enterotype needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "091",
+  "module": "functional_prediction",
+  "dataset": "humann3-page-example",
+  "text": "functional_prediction needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "092",
+  "module": "gbdt_interaction",
+  "dataset": "humann3-page-example",
+  "text": "gbdt_interaction needs a target omics (metabolome) table, or params.target_column for a metadata target"
+ },
+ {
+  "id": "093",
+  "module": "halla",
+  "dataset": "humann3-page-example",
+  "text": "halla needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "094",
+  "module": "heatmap",
+  "dataset": "humann3-page-example",
+  "text": "heatmap needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "095",
+  "module": "icc_stability",
+  "dataset": "humann3-page-example",
+  "text": "icc_stability needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "096",
+  "module": "icluster",
+  "dataset": "humann3-page-example",
+  "text": "icluster needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "097",
+  "module": "integration_strategy",
+  "dataset": "humann3-page-example",
+  "text": "integration_strategy needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "098",
+  "module": "knowledge_linked_association",
+  "dataset": "humann3-page-example",
+  "text": "knowledge_linked_association needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "099",
+  "module": "layer_association",
+  "dataset": "humann3-page-example",
+  "text": "layer_association needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "100",
+  "module": "maaslin3",
+  "dataset": "humann3-page-example",
+  "text": "maaslin3 needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "101",
+  "module": "mantel_test",
+  "dataset": "humann3-page-example",
+  "text": "mantel_test needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "102",
+  "module": "mefisto",
+  "dataset": "humann3-page-example",
+  "text": "mefisto needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "103",
+  "module": "melonnpan",
+  "dataset": "humann3-page-example",
+  "text": "melonnpan needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "104",
+  "module": "metabolic_contribution",
+  "dataset": "humann3-page-example",
+  "text": "metabolic_contribution needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "105",
+  "module": "microbiome_alpha",
+  "dataset": "humann3-page-example",
+  "text": "microbiome_alpha needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "106",
+  "module": "microbiome_marker",
+  "dataset": "humann3-page-example",
+  "text": "microbiome_marker needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "107",
+  "module": "microbiome_nmds",
+  "dataset": "humann3-page-example",
+  "text": "microbiome_nmds needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "108",
+  "module": "microbiome_pcoa",
+  "dataset": "humann3-page-example",
+  "text": "microbiome_pcoa needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "109",
+  "module": "mimenet",
+  "dataset": "humann3-page-example",
+  "text": "mimenet needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "110",
+  "module": "mmvec",
+  "dataset": "humann3-page-example",
+  "text": "mmvec needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "111",
+  "module": "mofa",
+  "dataset": "humann3-page-example",
+  "text": "mofa needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "112",
+  "module": "network_sparcc",
+  "dataset": "humann3-page-example",
+  "text": "network_sparcc needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "113",
+  "module": "o2pls",
+  "dataset": "humann3-page-example",
+  "text": "o2pls needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "114",
+  "module": "paired_differential_test",
+  "dataset": "humann3-page-example",
+  "text": "paired_differential_test needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "115",
+  "module": "partial_mantel",
+  "dataset": "humann3-page-example",
+  "text": "partial_mantel needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "116",
+  "module": "pathway_kegg",
+  "dataset": "humann3-page-example",
+  "text": "pathway_kegg needs a KO-indexed functional table, but this table's rows are pathway ids (MetaCyc), e.g. UNMAPPED, UNINTEGRATED, GLYCOLYSIS, PENTOSE_PHOSPHATE_PATHWAY, TCA_CYCLE: pathway abundance is already the outcome of pathway mapping and cannot be mapped to KEGG pathways. For a KEGG enrichment upload a KO gene-families table (HUMAnN3: humann_regroup_table -g kology on the genefamilies table) as a functional gene table, or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "117",
+  "module": "power_analysis",
+  "dataset": "humann3-page-example",
+  "text": "power_analysis: pilot target column 'Bleeding' is not numeric (values such as Yes, No); the pilot effect size is a difference in means. Pass a numeric pilot_target_column (numeric metadata columns: none)."
+ },
+ {
+  "id": "118",
+  "module": "procrustes",
+  "dataset": "humann3-page-example",
+  "text": "procrustes needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "119",
+  "module": "random_forest",
+  "dataset": "humann3-page-example",
+  "text": "random_forest needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "120",
+  "module": "rarefaction",
+  "dataset": "humann3-page-example",
+  "text": "rarefaction needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "121",
+  "module": "rda",
+  "dataset": "humann3-page-example",
+  "text": "rda needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "122",
+  "module": "rgcca",
+  "dataset": "humann3-page-example",
+  "text": "rgcca needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "123",
+  "module": "snf",
+  "dataset": "humann3-page-example",
+  "text": "snf needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "124",
+  "module": "songbird",
+  "dataset": "humann3-page-example",
+  "text": "songbird needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "125",
+  "module": "source_tracking",
+  "dataset": "humann3-page-example",
+  "text": "source_tracking needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "126",
+  "module": "sparse_cca",
+  "dataset": "humann3-page-example",
+  "text": "sparse_cca needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "127",
+  "module": "spatial_gradient",
+  "dataset": "humann3-page-example",
+  "text": "spatial_gradient needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "128",
+  "module": "spiec_easi",
+  "dataset": "humann3-page-example",
+  "text": "spiec_easi needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "129",
+  "module": "spls",
+  "dataset": "humann3-page-example",
+  "text": "spls needs both omics layers; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "130",
+  "module": "strain_analyzer",
+  "dataset": "humann3-page-example",
+  "text": "strain_analyzer needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "131",
+  "module": "taxonomy_bar",
+  "dataset": "humann3-page-example",
+  "text": "taxonomy_bar needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "132",
+  "module": "unifrac",
+  "dataset": "humann3-page-example",
+  "text": "unifrac needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "133",
+  "module": "upset",
+  "dataset": "humann3-page-example",
+  "text": "upset needs a microbiome table; this session has only a functional (pathway) table"
+ },
+ {
+  "id": "134",
+  "module": "adjusted_association",
+  "dataset": "metabolome",
+  "text": "adjusted_association needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "135",
+  "module": "aldex2",
+  "dataset": "metabolome",
+  "text": "aldex2 needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "136",
+  "module": "ancom_bc",
+  "dataset": "metabolome",
+  "text": "ancom_bc needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "137",
+  "module": "anosim",
+  "dataset": "metabolome",
+  "text": "anosim needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "138",
+  "module": "bidirectional_mediation",
+  "dataset": "metabolome",
+  "text": "bidirectional_mediation needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "139",
+  "module": "cross_correlation",
+  "dataset": "metabolome",
+  "text": "cross_correlation needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "140",
+  "module": "cross_omics_gbdt",
+  "dataset": "metabolome",
+  "text": "cross_omics_gbdt needs a target omics (metabolome) table"
+ },
+ {
+  "id": "141",
+  "module": "cross_site_concordance",
+  "dataset": "metabolome",
+  "text": "cross_site_concordance compares layers (body sites, or the microbiome and the metabolome) and this session has 1 (metabolome). Name the body-site column (site_column), or add a second omics table."
+ },
+ {
+  "id": "142",
+  "module": "cross_site_network",
+  "dataset": "metabolome",
+  "text": "cross_site_network needs a target omics (metabolome) table"
+ },
+ {
+  "id": "143",
+  "module": "cross_site_permanova",
+  "dataset": "metabolome",
+  "text": "cross_site_permanova needs a target omics (metabolome) table"
+ },
+ {
+  "id": "144",
+  "module": "diablo",
+  "dataset": "metabolome",
+  "text": "diablo needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "145",
+  "module": "dmi",
+  "dataset": "metabolome",
+  "text": "dmi needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "146",
+  "module": "dysbiosis_index",
+  "dataset": "metabolome",
+  "text": "dysbiosis_index needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "147",
+  "module": "enterotype",
+  "dataset": "metabolome",
+  "text": "enterotype needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "148",
+  "module": "functional_prediction",
+  "dataset": "metabolome",
+  "text": "functional_prediction needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "149",
+  "module": "gbdt_interaction",
+  "dataset": "metabolome",
+  "text": "gbdt_interaction with target_column needs a second feature layer (metabolome table)"
+ },
+ {
+  "id": "150",
+  "module": "halla",
+  "dataset": "metabolome",
+  "text": "halla needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "151",
+  "module": "heatmap",
+  "dataset": "metabolome",
+  "text": "heatmap needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "152",
+  "module": "icc_stability",
+  "dataset": "metabolome",
+  "text": "icc_stability needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "153",
+  "module": "icluster",
+  "dataset": "metabolome",
+  "text": "icluster needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "154",
+  "module": "integration_strategy",
+  "dataset": "metabolome",
+  "text": "integration_strategy needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "155",
+  "module": "knowledge_linked_association",
+  "dataset": "metabolome",
+  "text": "knowledge_linked_association needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "156",
+  "module": "layer_association",
+  "dataset": "metabolome",
+  "text": "layer_association needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "157",
+  "module": "maaslin3",
+  "dataset": "metabolome",
+  "text": "maaslin3 needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "158",
+  "module": "mantel_test",
+  "dataset": "metabolome",
+  "text": "mantel_test needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "159",
+  "module": "mefisto",
+  "dataset": "metabolome",
+  "text": "mefisto needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "160",
+  "module": "melonnpan",
+  "dataset": "metabolome",
+  "text": "melonnpan needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "161",
+  "module": "metabolic_contribution",
+  "dataset": "metabolome",
+  "text": "metabolic_contribution needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "162",
+  "module": "microbiome_alpha",
+  "dataset": "metabolome",
+  "text": "microbiome_alpha needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "163",
+  "module": "microbiome_marker",
+  "dataset": "metabolome",
+  "text": "microbiome_marker needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "164",
+  "module": "microbiome_nmds",
+  "dataset": "metabolome",
+  "text": "microbiome_nmds needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "165",
+  "module": "microbiome_pcoa",
+  "dataset": "metabolome",
+  "text": "microbiome_pcoa needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "166",
+  "module": "mimenet",
+  "dataset": "metabolome",
+  "text": "mimenet needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "167",
+  "module": "mmvec",
+  "dataset": "metabolome",
+  "text": "mmvec needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "168",
+  "module": "mofa",
+  "dataset": "metabolome",
+  "text": "mofa needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "169",
+  "module": "network_sparcc",
+  "dataset": "metabolome",
+  "text": "network_sparcc needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "170",
+  "module": "o2pls",
+  "dataset": "metabolome",
+  "text": "o2pls needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "171",
+  "module": "paired_differential_test",
+  "dataset": "metabolome",
+  "text": "paired_differential_test needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "172",
+  "module": "partial_mantel",
+  "dataset": "metabolome",
+  "text": "partial_mantel needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "173",
+  "module": "pathway_kegg",
+  "dataset": "metabolome",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 1125 features look like KOs (K#####); e.g. Pantothenic.Acid_TSQ, Xanthine_neg, X2.keto.valeric.acid_neg, X3.methyl.2.oxobutyrate_neg, Acetylphosphate._neg. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "174",
+  "module": "procrustes",
+  "dataset": "metabolome",
+  "text": "procrustes needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "175",
+  "module": "random_forest",
+  "dataset": "metabolome",
+  "text": "random_forest needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "176",
+  "module": "rarefaction",
+  "dataset": "metabolome",
+  "text": "rarefaction needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "177",
+  "module": "rda",
+  "dataset": "metabolome",
+  "text": "rda needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "178",
+  "module": "rgcca",
+  "dataset": "metabolome",
+  "text": "rgcca needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "179",
+  "module": "snf",
+  "dataset": "metabolome",
+  "text": "snf needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "180",
+  "module": "songbird",
+  "dataset": "metabolome",
+  "text": "songbird needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "181",
+  "module": "source_tracking",
+  "dataset": "metabolome",
+  "text": "source_tracking needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "182",
+  "module": "sparse_cca",
+  "dataset": "metabolome",
+  "text": "sparse_cca needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "183",
+  "module": "spatial_gradient",
+  "dataset": "metabolome",
+  "text": "spatial_gradient needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "184",
+  "module": "spiec_easi",
+  "dataset": "metabolome",
+  "text": "spiec_easi needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "185",
+  "module": "spls",
+  "dataset": "metabolome",
+  "text": "spls needs both omics layers; this session has only a metabolome table"
+ },
+ {
+  "id": "186",
+  "module": "strain_analyzer",
+  "dataset": "metabolome",
+  "text": "strain_analyzer needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "187",
+  "module": "taxonomy_bar",
+  "dataset": "metabolome",
+  "text": "taxonomy_bar needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "188",
+  "module": "unifrac",
+  "dataset": "metabolome",
+  "text": "unifrac needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "189",
+  "module": "upset",
+  "dataset": "metabolome",
+  "text": "upset needs a microbiome table; this session has only a metabolome table"
+ },
+ {
+  "id": "190",
+  "module": "cross_site_network",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "cross_site_network compares body sites, and nothing in this session's metadata names the body site (looked for a column called Site, body_site, location, cohort, region, or ending in 'site'): one layer was found. Pass site_column with the column that names the sites. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "191",
+  "module": "cross_site_permanova",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "cross_site_permanova compares body sites, and nothing in this session's metadata names the body site (looked for a column called Site, body_site, location, cohort, region, or ending in 'site'): one layer was found. Pass site_column with the column that names the sites. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity"
+ },
+ {
+  "id": "192",
+  "module": "dmi",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "dmi needs a metadata column naming the individual each sample comes from, so that within- and between-subject distances can be compared (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "193",
+  "module": "functional_prediction",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "194",
+  "module": "gbdt_interaction",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "gbdt_interaction needs >= 2 body sites to cross, found ['all'] in site_column None; or pass params.target_column. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples."
+ },
+ {
+  "id": "195",
+  "module": "icc_stability",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "196",
+  "module": "knowledge_linked_association",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "no prior-knowledge links were supplied. This platform ships no biochemical database, so nothing can be matched without them: pass `links` as a list of microbe-metabolite pairs -- links must be a list of prior-knowledge microbe-metabolite pairs, each item either a two-element [microbe, metabolite] list/tuple or a dict with a microbe key (microbe/taxon/taxa/bug) and a metabolite key (metabolite/compound/feature), e.g. [['Bacteroides uniformis', 'cholic acid'], {'microbe': 'Escherichia coli', 'metabolite': 'indole'}] -- an Anansi/AMON export or copied from literature"
+ },
+ {
+  "id": "197",
+  "module": "mefisto",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "mefisto needs a metadata column with the timepoint of each sample, so that a temporal factor can be fitted (pass time_column); no time_column was given (pass it as 'time_column'). Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "198",
+  "module": "paired_differential_test",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "paired_differential_test needs a metadata column naming the individual each sample comes from, so that samples can be paired across the two conditions (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "199",
+  "module": "pathway_kegg",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 729 features look like KOs (K#####); e.g. Blastocystis.sp..subtype.3_CAG00002, Clostridium.bolteae_CAG00008, Escherichia.coli_CAG00011, Klebsiella.pneumoniae_CAG00012, unclassified.Clostridiales_CAG00013. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "200",
+  "module": "rarefaction",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "rarefaction needs count data, but this table holds relative abundances (non-integer values; sample totals between 100.0 and 100.0). Upload the count table, or skip rarefaction: subsampling proportions has no count interpretation."
+ },
+ {
+  "id": "201",
+  "module": "source_tracking",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp"
+ },
+ {
+  "id": "202",
+  "module": "spatial_gradient",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "spatial_gradient needs a metadata column naming the body site each sample comes from, so that community differences can be related to the distances between sites (pass site_column); no site_column was given (pass it as 'site_column'). Metadata columns: status, age, sex, country, bmi, diabetes, hba1c, crp, triglycerides, adiponectin, systolic_bp, diastolic_bp, physical_activity."
+ },
+ {
+  "id": "203",
+  "module": "strain_analyzer",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (729 features x 843 samples) and holds no strain records."
+ },
+ {
+  "id": "204",
+  "module": "unifrac",
+  "dataset": "metacardis-cardiometabolic",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "205",
+  "module": "adjusted_association",
+  "dataset": "microbiome",
+  "text": "adjusted_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "206",
+  "module": "bidirectional_mediation",
+  "dataset": "microbiome",
+  "text": "bidirectional_mediation needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "207",
+  "module": "cross_correlation",
+  "dataset": "microbiome",
+  "text": "cross_correlation needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "208",
+  "module": "cross_omics_gbdt",
+  "dataset": "microbiome",
+  "text": "cross_omics_gbdt needs a target omics (metabolome) table"
+ },
+ {
+  "id": "209",
+  "module": "cross_site_network",
+  "dataset": "microbiome",
+  "text": "cross_site_network needs a target omics (metabolome) table"
+ },
+ {
+  "id": "210",
+  "module": "cross_site_permanova",
+  "dataset": "microbiome",
+  "text": "cross_site_permanova needs a target omics (metabolome) table"
+ },
+ {
+  "id": "211",
+  "module": "diablo",
+  "dataset": "microbiome",
+  "text": "diablo needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "212",
+  "module": "functional_prediction",
+  "dataset": "microbiome",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "213",
+  "module": "gbdt_interaction",
+  "dataset": "microbiome",
+  "text": "gbdt_interaction with target_column needs a second feature layer (metabolome table)"
+ },
+ {
+  "id": "214",
+  "module": "halla",
+  "dataset": "microbiome",
+  "text": "halla needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "215",
+  "module": "icluster",
+  "dataset": "microbiome",
+  "text": "icluster needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "216",
+  "module": "integration_strategy",
+  "dataset": "microbiome",
+  "text": "integration_strategy needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "217",
+  "module": "knowledge_linked_association",
+  "dataset": "microbiome",
+  "text": "knowledge_linked_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "218",
+  "module": "layer_association",
+  "dataset": "microbiome",
+  "text": "layer_association needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "219",
+  "module": "mantel_test",
+  "dataset": "microbiome",
+  "text": "mantel_test needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "220",
+  "module": "mefisto",
+  "dataset": "microbiome",
+  "text": "mefisto needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "221",
+  "module": "melonnpan",
+  "dataset": "microbiome",
+  "text": "melonnpan needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "222",
+  "module": "metabolite_class_enrichment",
+  "dataset": "microbiome",
+  "text": "metabolite_class_enrichment needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "223",
+  "module": "metabolome_alpha",
+  "dataset": "microbiome",
+  "text": "metabolome_alpha needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "224",
+  "module": "metabolome_marker",
+  "dataset": "microbiome",
+  "text": "metabolome_marker needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "225",
+  "module": "metabolome_pca",
+  "dataset": "microbiome",
+  "text": "metabolome_pca needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "226",
+  "module": "mimenet",
+  "dataset": "microbiome",
+  "text": "mimenet needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "227",
+  "module": "mmvec",
+  "dataset": "microbiome",
+  "text": "mmvec needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "228",
+  "module": "mofa",
+  "dataset": "microbiome",
+  "text": "mofa needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "229",
+  "module": "o2pls",
+  "dataset": "microbiome",
+  "text": "o2pls needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "230",
+  "module": "opls_da",
+  "dataset": "microbiome",
+  "text": "opls_da needs a metabolome table; this session has only a microbiome table"
+ },
+ {
+  "id": "231",
+  "module": "partial_mantel",
+  "dataset": "microbiome",
+  "text": "partial_mantel needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "232",
+  "module": "pathway_kegg",
+  "dataset": "microbiome",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "233",
+  "module": "procrustes",
+  "dataset": "microbiome",
+  "text": "procrustes needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "234",
+  "module": "rda",
+  "dataset": "microbiome",
+  "text": "rda needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "235",
+  "module": "rgcca",
+  "dataset": "microbiome",
+  "text": "rgcca needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "236",
+  "module": "snf",
+  "dataset": "microbiome",
+  "text": "snf needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "237",
+  "module": "source_tracking",
+  "dataset": "microbiome",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group"
+ },
+ {
+  "id": "238",
+  "module": "sparse_cca",
+  "dataset": "microbiome",
+  "text": "sparse_cca needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "239",
+  "module": "spls",
+  "dataset": "microbiome",
+  "text": "spls needs both omics layers; this session has only a microbiome table"
+ },
+ {
+  "id": "240",
+  "module": "strain_analyzer",
+  "dataset": "microbiome",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (45 features x 261 samples) and holds no strain records."
+ },
+ {
+  "id": "241",
+  "module": "unifrac",
+  "dataset": "microbiome",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "242",
+  "module": "functional_prediction",
+  "dataset": "multi-omics",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "243",
+  "module": "knowledge_linked_association",
+  "dataset": "multi-omics",
+  "text": "no prior-knowledge links were supplied. This platform ships no biochemical database, so nothing can be matched without them: pass `links` as a list of microbe-metabolite pairs -- links must be a list of prior-knowledge microbe-metabolite pairs, each item either a two-element [microbe, metabolite] list/tuple or a dict with a microbe key (microbe/taxon/taxa/bug) and a metabolite key (metabolite/compound/feature), e.g. [['Bacteroides uniformis', 'cholic acid'], {'microbe': 'Escherichia coli', 'metabolite': 'indole'}] -- an Anansi/AMON export or copied from literature"
+ },
+ {
+  "id": "244",
+  "module": "pathway_kegg",
+  "dataset": "multi-omics",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "245",
+  "module": "source_tracking",
+  "dataset": "multi-omics",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group"
+ },
+ {
+  "id": "246",
+  "module": "strain_analyzer",
+  "dataset": "multi-omics",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (45 features x 261 samples) and holds no strain records."
+ },
+ {
+  "id": "247",
+  "module": "unifrac",
+  "dataset": "multi-omics",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ },
+ {
+  "id": "248",
+  "module": "cross_site_network",
+  "dataset": "multi-site-multi-omics",
+  "text": "cross_site_network compares body sites, but the site column 'Position' holds a single level for these samples (S); it needs >= 2. A session uploaded as one table per site reaches the agent as its most recent table and metadata only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "249",
+  "module": "cross_site_permanova",
+  "dataset": "multi-site-multi-omics",
+  "text": "cross_site_permanova compares body sites, but the site column 'Position' holds a single level for these samples (S); it needs >= 2. A session uploaded as one table per site reaches the agent as its most recent table and metadata only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples. Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "250",
+  "module": "dmi",
+  "dataset": "multi-site-multi-omics",
+  "text": "dmi needs a metadata column naming the individual each sample comes from, so that within- and between-subject distances can be compared (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "251",
+  "module": "functional_prediction",
+  "dataset": "multi-site-multi-omics",
+  "text": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference."
+ },
+ {
+  "id": "252",
+  "module": "gbdt_interaction",
+  "dataset": "multi-site-multi-omics",
+  "text": "gbdt_interaction needs >= 2 body sites to cross, found ['S'] in site_column 'Position'; or pass params.target_column. A session uploaded as one table per site reaches the agent as its most recent table only -- the Multi-site page merges per-site tables, or upload one table holding every site's samples."
+ },
+ {
+  "id": "253",
+  "module": "icc_stability",
+  "dataset": "multi-site-multi-omics",
+  "text": "icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "254",
+  "module": "knowledge_linked_association",
+  "dataset": "multi-site-multi-omics",
+  "text": "no prior-knowledge links were supplied. This platform ships no biochemical database, so nothing can be matched without them: pass `links` as a list of microbe-metabolite pairs -- links must be a list of prior-knowledge microbe-metabolite pairs, each item either a two-element [microbe, metabolite] list/tuple or a dict with a microbe key (microbe/taxon/taxa/bug) and a metabolite key (metabolite/compound/feature), e.g. [['Bacteroides uniformis', 'cholic acid'], {'microbe': 'Escherichia coli', 'metabolite': 'indole'}] -- an Anansi/AMON export or copied from literature"
+ },
+ {
+  "id": "255",
+  "module": "mefisto",
+  "dataset": "multi-site-multi-omics",
+  "text": "mefisto needs a metadata column with the timepoint of each sample, so that a temporal factor can be fitted (pass time_column); no time_column was given (pass it as 'time_column'). Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "256",
+  "module": "paired_differential_test",
+  "dataset": "multi-site-multi-omics",
+  "text": "paired_differential_test needs a metadata column naming the individual each sample comes from, so that samples can be paired across the two conditions (pass subject_column); no subject_column was given (pass it as 'subject_column'). Metadata columns: Group, Gender, Age, Position."
+ },
+ {
+  "id": "257",
+  "module": "pathway_kegg",
+  "dataset": "multi-site-multi-omics",
+  "text": "pathway_kegg needs a KO-indexed functional table, but only 0 of 5186 features look like KOs (K#####); e.g. 13_2_20CM_66_19_sp021817875, 14_2_sp910577785, 14_2_sp910580195, 14_2_sp910587895, 14_2_sp910588845. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only."
+ },
+ {
+  "id": "258",
+  "module": "source_tracking",
+  "dataset": "multi-site-multi-omics",
+  "text": "source_tracking returned an error: source tracking needs to know which samples are sources and which are sinks: the metadata has no column 'source_type'. Give a metadata column named by source_column (default 'source_type') whose values are 'source' and 'sink', or pass sink_samples and source_samples lists. Metadata columns available: Group, Gender, Age, Position"
+ },
+ {
+  "id": "259",
+  "module": "strain_analyzer",
+  "dataset": "multi-site-multi-omics",
+  "text": "strain_analyzer needs a Strain2bScan strain table (one row per strain x sample with species, ANI and coverage columns; upload it with file type 'strain'). This session's microbiome table is a taxon abundance table (5186 features x 101 samples) and holds no strain records."
+ },
+ {
+  "id": "260",
+  "module": "unifrac",
+  "dataset": "multi-site-multi-omics",
+  "text": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline."
+ }
+]

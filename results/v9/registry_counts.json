@@ -1,0 +1,22 @@
+{
+ "_meta": {
+  "how": "for each date, the last commit of backend/app/agent/module_registry.py at or before it; its backend/app tree is imported in the deployment image and MODULE_REGISTRY counted"
+ },
+ "paper_plans_captured": 56,
+ "commits": {
+  "paper_plans_captured": {
+   "commit": "fa14ef9",
+   "registry_file_last_changed": "2026-11-06"
+  },
+  "planner_frozen": {
+   "commit": "33ca322",
+   "registry_file_last_changed": "2026-12-05"
+  },
+  "release": {
+   "commit": "1bb3a27",
+   "registry_file_last_changed": "2026-12-28"
+  }
+ },
+ "planner_frozen": 66,
+ "release": 80
+}

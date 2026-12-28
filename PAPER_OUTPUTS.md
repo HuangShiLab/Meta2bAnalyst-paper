@@ -5,7 +5,7 @@
 > `results/`; nothing in the manuscript packet is typed by hand except the
 > text itself, and `scripts/check_claims.py` verifies the text's numbers.
 
-## Active manuscript — v9 (2026-12-28)
+## Active manuscript — v9 (2026-12-29)
 
 Title: *Meta2bAnalyst: executable microbiome–metabolome workflows from
 sentences, papers, protocols and a visual builder, through one reliability
@@ -13,7 +13,7 @@ layer.* Format: Nature Methods Article (abstract ≤150 words unreferenced;
 main text 3,000 words as a guideline, 5,000 with editorial discretion; up to
 six display items; Introduction without a heading; detailed protocols of the
 planner evaluation in Supplementary Methods 1–9 and 12–13, and of the platform's tests in Supplementary Method 17). Software commit
-the evidence was taken from: `2d91b4e` (every file under `results/v9/`
+the evidence was taken from: `1bb3a27` (every file under `results/v9/`
 records it in `_meta.software_commit`).
 
 | Step | Script | Output |
@@ -21,18 +21,23 @@ records it in `_meta.software_commit`).
 | 0 registry at the commit | `scripts/dump_registry_v9.py` (in the backend image, tree of the commit mounted read-only) | `results/v9/module_registry_dump.json` |
 | 0 software facts | `scripts/v9_software_facts.py --software <tree of the commit> --commit <sha>` | `results/v9/demos.json`, `playbooks.json`, `access_control.json`, `planted_tests.json`, `fixture_tests.json` |
 | 0 round trip | `scripts/workflow_builder_equivalence.py` (software repository) against a stack built from the commit, no model key | `results/v9/workflow_builder_equivalence.json` (copied with `_meta`) |
+| 0 round trip on x86 | the workflow's `round-trip-x86` job (GitHub Actions) runs the same script; `scripts/round_trip_x86.py --x86 <downloaded artifact> --run <id> --job <id>` compares it with the arm64 record | `results/v9/workflow_builder_equivalence_x86.json` |
+| 0 registry at named commits | `scripts/registry_count_at.py` (in the backend image; imports the registry file of each named commit) | `results/v9/registry_counts.json` |
+| 0 refusal texts read again | `scripts/matrix_refusal_reading.py` (two isolated sessions read every refusal text under one written rule; the script scores their readings and screens the texts for fault signatures) | `results/v9/matrix_refusal_reading.json` (readings in `results/v9/matrix_refusal_reading/`) |
+| 0 engine statement | `scripts/engine_statement_check.py` (in the backend image with the commit mounted read-only: every module run once more through the matrix driver; its result searched for an engine statement) | `results/v9/engine_statement.json` |
 | 0 determinism, before and after | `scripts/v9_determinism_before_after.py --software <software repo> --before 37bf4ad --after <sha>` | `results/v9/determinism_before_after.json` |
 | 0 acceptance matrix | `scripts/sample_data_module_matrix.py report` (software repo) → `docs/validation/sample_data_modules/matrix.json`; then `scripts/v9_matrix_record.py --software <software repo> --commit <sha>` | `results/v9/sample_data_matrix.json` |
 | 1 cells, transfer matrix, pools | `scripts/heldout_transfer_analysis.py` | `results/planner_benchmark/transfer_analysis.json`, `results/heldout_transfer_tables.md` |
 | 2 blinding timeline | `scripts/heldout_timeline.py` | `results/planner_benchmark/blinding_timeline.json`, `BLINDING_TIMELINE.md` (exit 1 if a cell's status fails its check) |
 | 3 Table 1 | `scripts/make_table_plan_sources.py` (the planner-versions table of the previous version is Supplementary Table `versions_x_sets`) | `results/table1_plan_sources.md` |
 | 3b null shape | `scripts/null_calibration_shape.py` (designs A and B of the null calibration with the same seeds; the shares below 0.01, 0.05, 0.10, 0.25 and 0.50, the deciles and the point masses of the two null distributions that depart) | `results/null_calibration_shape.json` |
-| 3c ablation of the reconciling layer | `scripts/paper_plan_ablation.py` (every analysis step of the five replays of the paper plans run twice in the backend container: reconciled, and as written with the executor's normalisation skipped) | `results/paper_plan_ablation.json` |
+| 3c ablation of the reconciling layer (its join to the live replay is `ablation.bridge`) | `scripts/paper_plan_ablation.py` (every analysis step of the five replays of the paper plans run twice in the backend container: reconciled, and as written with the executor's normalisation skipped; the outcome of a run read as the live execution path reads a step) | `results/paper_plan_ablation.json`; the join of its steps to the live replay's outcomes is `ablation.bridge` in `paper_numbers.json` |
+| 3d second audit of every paper | `scripts/coverage_second_audit.py` (matches the two audits' analyses by quote and compares verdicts; the threshold-and-fragment grid and the bounds of both enumerations) | `results/paper_plan_provenance/coverage_second/agreement.json` |
 | 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` (the `v9` block reads the files under `results/v9/`; `planner_drift` is `git diff --numstat` of the planner file between the last evaluated iteration's commit and the shipped commit) |
 | 5 Supplementary Information | `scripts/build_supplementary.py` (Supplementary Methods 2–9, 12 and 13 take their text from `manuscript/planner_evaluation_methods.md`) | `results/supplementary_tables.md`, `results/si_table_numbers.json`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
 | 6 manuscript | `scripts/build_manuscript.py` (fills the number placeholders of the manuscript and then those of the Supplementary Information; drops the Introduction heading) | `manuscript/meta2banalyst_manuscript_numbered.md`, `results/number_placeholders.json`, `results/si_number_placeholders.json` |
-| 7 claims | `scripts/check_claims.py` | `results/claim_checks.json` (38 checks: placeholders and their freshness, the journal limits with the abstract counted two ways, every figure, table and panel cited, the planner's iterations named revisions in the Results and Table 1, the cover letter's numbers and scopes C1–C2, every embedded figure among those the package builder ships C4, the two null departures not said to go in opposite directions C5, no sentence giving the MCP tool the executor's corrections C6, every mention of an iteration saying it is a revision C7, typed numerals against an allow-list with reasons; exit 1 on a mismatch) |
-| 8 figures | `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py`, `make_fig5_blind_evaluation_v9.py`, `make_suppfig2_development_v1.py`, `make_suppfig3_timeline_v9.py`, `make_suppfig4_language_model_v9.py`, `make_suppfig5_relabel_v9.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset; Supplementary Figure 6 is a Playwright capture of the Agent page on the no-key stack, `figures/src/suppfig6_capture.spec.ts`, cropped to the card) | `figures/submission/` (pdf, svg, png, tiff) |
+| 7 claims | `scripts/check_claims.py` | `results/claim_checks.json` (44 checks: placeholders and their freshness, the journal limits with the abstract counted two ways, every figure, table and panel cited, the planner's iterations named revisions in the Results and Table 1, the cover letter's numbers and scopes C1–C2, every embedded figure among those the package builder ships C4, the two null departures not said to go in opposite directions C5, no sentence giving the MCP tool the executor's corrections C6, every mention of an iteration saying it is a revision C7, the numerals printed in the shipped figures read back from the SVG against the records C8, the abstract naming the interface C9, both enumerations wherever the first is quoted C10, the Discussion carrying the second labels C11, the shipped figures saying retry and Revision, not repair and Iteration C12, typed numerals against an allow-list with reasons; exit 1 on a mismatch) |
+| 8 figures | `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py`, `make_fig5_blind_evaluation_v9.py`, `make_suppfig2_development_v1.py`, `make_suppfig3_timeline_v9.py`, `make_suppfig4_language_model_v9.py`, `make_suppfig5_relabel_v9.py` (which draws through `make_fig4_relabel_v5.py`; shared `v5_common.py`; Supplementary Figure 1 is a static asset; Supplementary Figure 6 is a Playwright capture of the Agent page on the no-key stack, `figures/src/suppfig6_capture.spec.ts`, cropped to the card by `figures/src/crop_suppfig6.py`) | `figures/submission/` (pdf, svg, png, tiff) |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
 | 10 package | `scripts/build_submission_package.py` (runs steps 1–9 first; assembles the vector figures as PDF and 600-dpi TIFF, the interface capture as PNG and TIFF at the capture's resolution; reads the package back and stops if a figure is missing) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
 
@@ -74,23 +79,24 @@ identical in all five.
 
 | File | Written by |
 |---|---|
-| `{plan}@{dataset}.json`, `ibd_own_data_independent.json` | `scripts/paper_plan_provenance.py` (also in the software repo), `scripts/ibd_own_data_comparison.py`, `scripts/ibd_corrected_permanova.py` |
+| `{plan}@{dataset}.json`, `ibd_own_data_independent.json` | `scripts/paper_plan_provenance.py` (also in the software repo; run on 2026-12-29 against a stack built from the release commit), `scripts/ibd_corrected_permanova.py` (software repo), `scripts/ibd_own_data_comparison.py`; `scripts/replay_provenance.py` writes `REPLAY_PROVENANCE.json` (the container's code against the commit) |
+| `own_data_comparison.json` | the papers' words, the independent computations and the readings as first written; the platform's outputs are copied from the replay records by `scripts/ibd_own_data_platform.py` |
 | `entities_table.{json,md}` | `scripts/paper_plan_entities.py` |
 | `coverage/{paper}.jsonl`, `coverage_summary.json`, `COVERAGE_TABLE.md` | four isolated audits under `COVERAGE_AUDIT_RULE.md`; `scripts/paper_plan_coverage_summary.py` |
-| `coverage_second/{paper}.jsonl`, `BRIEF_*.md`, `agreement.json` | two isolated sessions on 2026-12-28, blind to the first audit, under the same rule and inputs; `scripts/coverage_second_audit.py` matches the lists by quote and compares verdicts |
+| `coverage_second/{paper}.jsonl`, `BRIEF_*.md`, `agreement.json` | four isolated sessions blind to the first audit, under the same rule and inputs (Lloyd-Price 2019 and Shibl 2025 on 2026-12-28; Huang 2021 and Zhou 2019 on 2026-12-29); `scripts/coverage_second_audit.py` matches the lists by quote and compares verdicts |
 | `own_data_comparison.json`, `OWN_DATA_COMPARISON.md`, `PRESPECIFIED_COMPARISON.md` | as above |
 | `../entity_cross_study_probes.json` | `scripts/entity_cross_study_probes.py` (software repo) under `ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md` |
 
 ## Other frozen evidence (`results/`)
 
 - `module_registry_dump.json` — the 66-module registry of the planner-evaluation commits (categories 6/23/10/20/7); the v9 text reads the registry of the shipped commit from `v9/module_registry_dump.json` (80 modules).
-- `v9/` — the platform as shipped: `module_registry_dump.json`, `demos.json`, `playbooks.json`, `access_control.json`, `workflow_builder_equivalence.json`, `determinism_before_after.json`, `sample_data_matrix.json` (each with `_meta.software_commit`).
+- `v9/` — the platform as shipped: `module_registry_dump.json`, `demos.json`, `playbooks.json`, `access_control.json`, `workflow_builder_equivalence.json`, `workflow_builder_equivalence_x86.json`, `determinism_before_after.json`, `sample_data_matrix.json`, `registry_counts.json`, `matrix_refusal_reading.json`, `engine_statement.json` (each with `_meta` naming the commit or the rule).
 - `table1_modules.md` — Supplementary Table S1 (`scripts/export_table1.py`).
 - `planner_benchmark/items.json`, `rule_final.json`, `production_final.json`, `llm_only_glm47.json`, `heldout_DEV_llmv0_rule.json`, `aggregate.json`, `cost.json` — the 50-request development benchmark in four configurations.
 - `null_calibration.json` — null simulations against the real service functions (`scripts/null_calibration.py`, in the backend container).
 - `entity_resolution_eval.json` — perturbation probes within a study (`scripts/entity_resolution_eval.py`).
 - `llm_usage_summary.json`, `llm_usage_plan_from_paper_records.json` — the platform's metering log.
-- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit `2d91487` (2026-12-28).
+- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit `1bb3a27` (2026-12-29).
 - `zhang2026_mediation/` — Supplementary Figure 1; `fig3_validation_data.json` — earlier playbook and four-paper outcomes (Table S44).
 - `items_for_authors.json` — what still needs the authors (`submission_package/ITEMS_FOR_AUTHORS.md`).
 

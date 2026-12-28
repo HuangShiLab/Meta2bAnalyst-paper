@@ -15,7 +15,15 @@ backend container, with the session's data loaded by the platform's own loader:
 
 Steps that summarise other steps (the report, the validation plan) and steps that read other steps'
 results (the KEGG pathway step) are left out: run alone they have nothing to summarise. Each step runs
-alone, so a step the recorded replay did not reach is run here too.
+alone, so a step the recorded replay did not reach is run here too, on the session's uploaded tables and
+not on an upstream step's output.
+
+The outcome of a run is read as the live execution path reads it (``WorkflowExecutor._execute_step_with_events``):
+an exception, an error the module returned in its result, or a validation report that finds the data
+unusable is a refusal, recorded as its text; anything else is complete. The retry after a failure is not
+applied in either run (no replay step triggered it). The record of round 4 read the executor's outer
+object for "error" instead of the module's result and counted such steps as complete (round-5 review,
+R2-M6).
 
 Two modes, one file. On the host:
 
@@ -116,15 +124,25 @@ def in_container(job_path: str, out_path: str) -> None:
             ex._normalize_step_params = lambda _step, _kwargs: []
         t0 = time.time()
         try:
-            res = await ex._execute_step(step)
-        except Exception as e:  # the module's own refusal, or an exception: both are recorded as the text
+            outer = await ex._execute_step(step)
+        except Exception as e:  # the executor's own refusal (a missing column or table, raised before the module runs): recorded as the text
             return {"outcome": "error", "error": f"{type(e).__name__}: {e}"[:600], "elapsed_s": round(time.time() - t0, 2)}
+        # ``_execute_step`` returns the module's result under "result" with the corrections beside it. The outcome is
+        # read as the live execution path reads it (``_execute_step_with_events``; the retry, which no replay step
+        # triggered, is not applied in either run): an error the module returned in its result, or a validation
+        # report that finds the data unusable, is a failure. (The record of round 4 read the outer object for
+        # "error" and counted such steps as complete: round-5 review, R2-M6.)
+        res = outer.get("result")
+        corrections = outer.get("param_corrections") or []
+        elapsed = round(time.time() - t0, 2)
         if isinstance(res, dict) and res.get("error"):
-            return {"outcome": "error", "error": str(res["error"])[:600], "elapsed_s": round(time.time() - t0, 2)}
-        fp = fingerprint(res) if isinstance(res, dict) else fingerprint(res)
+            return {"outcome": "error", "error": f"{step.module} returned an error: {res['error']}"[:600], "elapsed_s": elapsed}
+        blocking = ex._blocking_failure(step, res)
+        if blocking:
+            return {"outcome": "error", "error": str(blocking)[:600], "elapsed_s": elapsed}
         return {"outcome": "complete", "statistics": res.get("statistics") if isinstance(res, dict) else None,
-                "result_keys": sorted(res.keys()) if isinstance(res, dict) else [], "elapsed_s": round(time.time() - t0, 2),
-                "param_corrections": (res.get("param_corrections") or []) if isinstance(res, dict) else [], "fingerprint": fp}
+                "result_keys": sorted(res.keys()) if isinstance(res, dict) else [], "elapsed_s": elapsed,
+                "param_corrections": corrections, "fingerprint": fingerprint(res)}
 
     async def main_async():
         rows = []
@@ -153,18 +171,18 @@ def in_container(job_path: str, out_path: str) -> None:
     print(f"{job['plan']}@{job['dataset']}: {len(out['steps'])} steps")
 
 
-def container_code() -> dict:
-    """Which code the container ran: its backend/app against a snapshot of the evidence commit, file by file."""
-    snap = Path("/tmp/m2b_dev/snap_2d91b4e/backend/app")
+def container_code(commit: str) -> dict:
+    """Which code the container ran: its backend/app against a snapshot of the release commit, file by file."""
+    snap = Path(f"/tmp/m2b_dev/snap_{commit[:7]}/backend/app")
     if not snap.exists():
-        return {"commit": "2d91b4e", "files_compared": 0, "files_differing": None, "note": "snapshot not available on this host"}
+        return {"commit": commit, "files_compared": 0, "files_differing": None, "note": "snapshot of the release commit not available on this host"}
     listed = subprocess.run(["docker", "exec", CONTAINER, "sh", "-c", "cd /app/app && find . -name '*.py' -not -path '*/__pycache__/*' | sort | xargs md5sum"],
                             capture_output=True, text=True).stdout
     inside = {line.split()[1]: line.split()[0] for line in listed.splitlines() if line.strip()}
     outside = {"./" + str(f.relative_to(snap)): subprocess.run(["md5", "-q", str(f)], capture_output=True, text=True).stdout.strip()
                for f in sorted(snap.rglob("*.py")) if "__pycache__" not in str(f)}
     diffs = sorted(k for k in set(inside) | set(outside) if inside.get(k) != outside.get(k))
-    return {"commit": "2d91b4e", "files_compared": len(set(inside) | set(outside)), "files_differing": diffs}
+    return {"commit": commit, "files_compared": len(set(inside) | set(outside)), "files_differing": diffs}
 
 
 def on_host() -> None:
@@ -174,7 +192,11 @@ def on_host() -> None:
     from paper_plan_provenance import DATASETS, SAMPLE
 
     runs = []
-    code = container_code()       # before any upload: the comparison must not depend on the stack's quota
+    commit = subprocess.run(["git", "-C", str(SOFTWARE), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", str(SOFTWARE), "status", "--porcelain", "--", "backend/app"], capture_output=True, text=True).stdout.strip()
+    if dirty:
+        sys.exit("the software repository's backend/app has uncommitted changes; the record names a commit, so commit first")
+    code = container_code(commit)       # before any upload: the comparison must not depend on the stack's quota
     # the acceptance harness's own login: the documented classroom account
     _s, _r = acc.call("POST", "/auth/login", {"username": "student01", "password": "Meta2b-2026"})
     acc.TOKEN = _r.get("token")
@@ -184,26 +206,32 @@ def on_host() -> None:
         status, sess = acc.call("POST", "/sessions", {"name": f"ablation-{plan_name}@{dataset}"})
         sid = (sess or {}).get("id")
         assert sid, (status, sess)
-        for rel, ftype in DATASETS[dataset]:
-            path = SAMPLE / rel
-            acc.upload(sid, path.name, path.read_bytes(), ftype)
-        job = {"session_id": sid, "plan": plan_name, "dataset": dataset, "steps": fixture["steps"]}
-        subprocess.run(["docker", "cp", str(Path(__file__).resolve()), f"{CONTAINER}:/tmp/paper_plan_ablation.py"], check=True)
-        (Path("/tmp") / "m2b_ablation_job.json").write_text(json.dumps(job))
-        subprocess.run(["docker", "cp", "/tmp/m2b_ablation_job.json", f"{CONTAINER}:/tmp/ablation_job.json"], check=True)
-        subprocess.run(["docker", "exec", "-e", "PYTHONDONTWRITEBYTECODE=1", CONTAINER, "python", "/tmp/paper_plan_ablation.py",
-                        "--in-container", "/tmp/ablation_job.json", "/tmp/ablation_out.json"], check=True)
-        subprocess.run(["docker", "cp", f"{CONTAINER}:/tmp/ablation_out.json", "/tmp/m2b_ablation_out.json"], check=True)
-        rec = json.loads(Path("/tmp/m2b_ablation_out.json").read_text())
-        rec["fixture_note"] = fixture.get("note")
-        runs.append(rec)
-        Path("/tmp/m2b_ablation_out.json").unlink()
+        try:
+            for rel, ftype in DATASETS[dataset]:
+                path = SAMPLE / rel
+                acc.upload(sid, path.name, path.read_bytes(), ftype)
+            job = {"session_id": sid, "plan": plan_name, "dataset": dataset, "steps": fixture["steps"]}
+            subprocess.run(["docker", "cp", str(Path(__file__).resolve()), f"{CONTAINER}:/tmp/paper_plan_ablation.py"], check=True)
+            (Path("/tmp") / "m2b_ablation_job.json").write_text(json.dumps(job))
+            subprocess.run(["docker", "cp", "/tmp/m2b_ablation_job.json", f"{CONTAINER}:/tmp/ablation_job.json"], check=True)
+            subprocess.run(["docker", "exec", "-e", "PYTHONDONTWRITEBYTECODE=1", CONTAINER, "python", "/tmp/paper_plan_ablation.py",
+                            "--in-container", "/tmp/ablation_job.json", "/tmp/ablation_out.json"], check=True)
+            subprocess.run(["docker", "cp", f"{CONTAINER}:/tmp/ablation_out.json", "/tmp/m2b_ablation_out.json"], check=True)
+            rec = json.loads(Path("/tmp/m2b_ablation_out.json").read_text())
+            rec["fixture_note"] = fixture.get("note")
+            runs.append(rec)
+            Path("/tmp/m2b_ablation_out.json").unlink()
+        finally:
+            # the account's storage quota is finite: the session and its uploads are removed once the record is held
+            acc.call("DELETE", f"/sessions/{sid}")
     OUT.write_text(json.dumps({"_meta": {
         "what": "every analysis step of the five replays run twice inside the backend container: reconciled (as the executor runs it) and as written "
                 "(the executor's parameter normalisation replaced by a no-op for that run; tables wired by the module's declared inputs as in the reconciled run)",
-        "container": CONTAINER, "software_commit": subprocess.run(["git", "-C", str(SOFTWARE), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+        "container": CONTAINER, "software_commit": commit,
         "container_code": "the backend/app tree of the no-key backend container, compared file by file (md5) with the snapshot of the commit the "
                           "evidence of the paper was taken at; the comparison is recorded in container_code_identical_to",
+        "outcome_rule": "read as the live execution path reads a step (_execute_step_with_events, without the retry): an exception, an error the module "
+                        "returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete",
         "container_code_identical_to": code, "left_out": list(SUMMARY_OR_UPSTREAM), "date": time.strftime("%Y-%m-%d %H:%M:%S")}, "runs": runs}, ensure_ascii=False, indent=1, default=str))
     print("wrote", OUT)
 

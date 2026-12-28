@@ -1,7 +1,7 @@
 {
  "plan": "shibl2025_oral_obesity",
  "dataset": "huang2021_261",
- "date": "2026-12-14 14:10:14",
+ "date": "2026-12-29 04:46:37",
  "fixture_note": null,
  "n_steps": 17,
  "uploads": [
@@ -65,42 +65,36 @@
  },
  "final": {
   "total_steps": 17,
-  "completed": 10,
-  "failed": 3,
+  "completed": 7,
+  "failed": 6,
   "skipped": 4,
   "results": {
-   "step6_microbiome_pcoa_unifrac_w": "completed",
-   "step7_microbiome_pcoa_bray": "completed",
-   "step5_microbiome_pcoa_unifrac_uw": "completed",
    "step2_rarefaction": "completed",
-   "step17_report": "completed",
-   "step3_microbiome_alpha": "completed",
-   "step10_maaslin3": "completed",
-   "step8_unifrac": "completed",
    "step16_cross_correlation": "completed",
-   "step1_validate": "completed"
+   "step3_microbiome_alpha": "completed",
+   "step1_validate": "completed",
+   "step17_report": "completed",
+   "step7_microbiome_pcoa_bray": "completed",
+   "step10_maaslin3": "completed"
   },
   "final_state_keys": [
    "step1_validate",
    "step9_permanova",
    "step4_random_forest",
    "step10_maaslin3",
-   "step6_microbiome_pcoa_unifrac_w",
    "step7_microbiome_pcoa_bray",
-   "step5_microbiome_pcoa_unifrac_uw",
    "step16_cross_correlation",
    "step2_rarefaction",
-   "step8_unifrac",
    "step3_microbiome_alpha",
    "step17_report"
   ]
  },
- "elapsed_s": 173.3,
+ "elapsed_s": 6.3,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
-  "step_complete": 10,
-  "step_error": 3,
+  "step_complete": 7,
+  "step_error": 6,
   "step_skipped": 4,
   "step_start": 13
  },
@@ -118,7 +112,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.0311431884765625,
+    "elapsed_time": 0.03052353858947754,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -154,7 +148,7 @@
    "error": null,
    "payload": {
     "module": "rarefaction",
-    "elapsed_time": 152.93433022499084,
+    "elapsed_time": 3.9937515258789062,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -174,7 +168,8 @@
       "saturated": {
        "observed": true,
        "shannon": true
-      }
+      },
+      "input_scale": "counts as uploaded"
      }
     },
     "plot": "<dropped>"
@@ -201,7 +196,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.004091024398803711,
+    "elapsed_time": 0.0018532276153564453,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -227,7 +222,7 @@
    "payload": {
     "module": "random_forest",
     "error": "random_forest returned an error: Metadata with group column required for Random Forest",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1889, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: random_forest returned an error: Metadata with group column required for Random Forest\n",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2992, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: random_forest returned an error: Metadata with group column required for Random Forest\n",
     "repair_attempted": false
    }
   },
@@ -242,23 +237,17 @@
    "depends_on": [
     "step1_validate"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.110565185546875,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "metric": "unweighted_unifrac"
-     }
-    },
-    "plot": "<dropped>"
+    "error": "distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1702 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -272,23 +261,17 @@
    "depends_on": [
     "step1_validate"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.08890748023986816,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "metric": "weighted_unifrac"
-     }
-    },
-    "plot": "<dropped>"
+    "error": "distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1700 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -310,7 +293,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.1096951961517334,
+    "elapsed_time": 0.03538012504577637,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -332,24 +315,17 @@
    "depends_on": [
     "step1_validate"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
    "payload": {
     "module": "unifrac",
-    "elapsed_time": 166.49407744407654,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "method": "weighted_unifrac"
-     },
-     "method": "weighted_unifrac"
-    },
-    "plot": "<dropped>"
+    "error": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1357 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -373,7 +349,7 @@
    "payload": {
     "module": "permanova",
     "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1889, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: permanova returned an error: Metadata with group column required for PERMANOVA\n",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2992, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: permanova returned an error: Metadata with group column required for PERMANOVA\n",
     "repair_attempted": false
    }
   },
@@ -397,7 +373,7 @@
    "error": null,
    "payload": {
     "module": "maaslin3",
-    "elapsed_time": 0.08500289916992188,
+    "elapsed_time": 0.03107929229736328,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -430,7 +406,7 @@
    "payload": {
     "module": "batch_correction",
     "error": "batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has no batch column",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 1877, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 1739, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1283 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1283 chars>",
     "repair_attempted": false
    }
   },
@@ -527,7 +503,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 1.7881128787994385,
+    "elapsed_time": 0.24329924583435059,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -573,7 +549,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 6.5967676639556885,
+    "elapsed_time": 2.135828733444214,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

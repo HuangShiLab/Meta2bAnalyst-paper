@@ -64,12 +64,12 @@ STATUS_STYLE = {
     "blind": {"face": BLUE_TINT, "edge": BLUE, "hatch": None, "label": "blind"},
     "blind, freeze recorded with the items": {"face": BLUE_TINT, "edge": BLUE, "hatch": "////", "label": "qualified: freeze recorded\nwith the set's items"},
     "in-distribution": {"face": AMBER_TINT, "edge": AMBER, "hatch": None, "label": "in-distribution"},
-    "repair source": {"face": AMBER_MID, "edge": AMBER, "hatch": None, "label": "repair\nsource"},
+    "repair source": {"face": AMBER_MID, "edge": AMBER, "hatch": None, "label": "revision\nsource"},
 }
 VERSIONS = ["base", "it1", "it2", "it3", "it4"]
 PLANNERS = VERSIONS + ["llmv0", "llmv1"]
-VERSION_LABEL = {"base": "Baseline", "it1": "Iteration 1", "it2": "Iteration 2", "it3": "Iteration 3",
-                 "it4": "Iteration 4", "llmv0": "Language\nmodel, v0", "llmv1": "Language\nmodel, v1"}
+VERSION_LABEL = {"base": "Baseline", "it1": "Revision 1", "it2": "Revision 2", "it3": "Revision 3",
+                 "it4": "Revision 4", "llmv0": "Language\nmodel, v0", "llmv1": "Language\nmodel, v1"}
 
 
 def load(path: Path):

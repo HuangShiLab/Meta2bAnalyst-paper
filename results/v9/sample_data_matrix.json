@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
   "title_note": "",
   "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
   "rule": "complete: module returned a result; refused: the driver caught an error, whatever its text (whether the text names the missing input or the condition is a separate reading, described in the Methods); crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
@@ -660,11 +660,11 @@
    5
   ],
   [
-   "the data lack the structure the method needs",
+   "needs counts, not relative abundances",
    3
   ],
   [
-   "needs counts, not relative abundances",
+   "the data lack the structure the method needs",
    3
   ],
   [

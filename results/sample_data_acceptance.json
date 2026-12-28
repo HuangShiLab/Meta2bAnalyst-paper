@@ -1,7 +1,7 @@
 {
- "_meta": "Sample-data acceptance harness (scripts/sample_data_acceptance.py of the software repository at commit 2d91b4e747172c9fcfc07e5fa084442e561a100c), run 2026-12-29 against a throwaway stack built from the same commit without a language-model key (http://localhost:8180): every dataset under sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). An honest clarification counts as a pass by design (moving-pictures ships metadata only). The 2026-12-14 run (10 of 10) is kept in the git history of this file.",
+ "_meta": "Sample-data acceptance harness (scripts/sample_data_acceptance.py of the software repository at commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046), run 2026-12-29 against a throwaway stack built from the same commit without a language-model key (http://localhost:8180): every dataset under sample_data/ replayed through the real API path (chunked upload -> validator -> agent analyze). An honest clarification counts as a pass by design (moving-pictures ships metadata only). The 2026-12-14 run (10 of 10) is kept in the git history of this file.",
  "date": "2026-12-29",
- "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
+ "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
  "n_datasets": 13,
  "n_passed": 13,
  "datasets": [

@@ -20,6 +20,7 @@ Writes results/claim_checks.json; exit status 1 when a check fails.
 """
 from __future__ import annotations
 
+import html
 import importlib.util
 import json
 import re
@@ -113,9 +114,23 @@ def main() -> int:
         # round 4: the abstract says "error text recorded" (the cause text is one session's reading), names the auditor of the coverage
         # count and keeps the one-session scope and the retried-parameter classes
         ok("C3 abstract scopes the round trip, the matrix reading and the retry",
-           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "error text recorded", "a reference level or a covariate list", "a model session enumerated"))
+           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "error text recorded", "a reference level or a covariate list", "a model session"))
            and "shipped planner" not in abstract_text and "cause recorded" not in abstract_text,
            "the abstract lacks the API path, the one-session scope, the error-text wording, the retried-parameter classes or the named auditor of the coverage count")
+        # round 5: the show-before-run claim is the web interface's (R1-M3, R2-m2); the coverage count is given under both enumerations (R1-M4, R2-M1, R3-M3)
+        ok("C9 abstract: the sentence that shows corrections before anything runs names the interface",
+           all(re.search(r"interface", sent) for sent in re.split(r"(?<=[.;])\s+", abstract_text) if "before anything runs" in sent),
+           "the abstract shows corrections before anything runs without naming the interface")
+        _letter = (M / "COVER_LETTER.md").read_text() if (M / "COVER_LETTER.md").exists() else ""
+        ok("C10 both enumerations of the coverage count wherever the first is quoted",
+           all(f"{N['coverage']['alt_same']} of {N['coverage']['alt_n']}" in part for part in
+               (abstract_text, re.sub(r"\s+", " ", main.group(1)), re.sub(r"\s+", " ", _letter)) if f"{N['coverage']['same']} of {N['coverage']['n']}" in part),
+           "a text quotes the coverage count under the first enumeration without the second")
+        discussion = re.search(r"#\s*Discussion(.*?)#\s*Methods", built, re.S)
+        d_sent = [x for x in re.split(r"(?<=[.;])\s+", re.sub(r"\s+", " ", discussion.group(1))) if "more often right in its refusals" in x] if discussion else []
+        ok("C11 the Discussion's language-model comparison carries the second-label qualifier the Results give",
+           bool(d_sent) and all("second labels" in x for x in d_sent),
+           "the Discussion says the language model is more often right in its refusals without the second labels")
     n_refs = len(re.findall(r"^\s*(?:\d+\.|-)\s+\w", built.split("# References")[-1], re.M)) if "# References" in built else 0
     ok("L3 references within 50", n_refs <= 50, f"{n_refs} references")
     figures = sorted(set(re.findall(r"figures/submission/(Fig\d+)[^.)\s]*\.(?:png|pdf)", built)))
@@ -227,6 +242,38 @@ def main() -> int:
     ok("C6 no sentence has the MCP tool recording the executor's corrections", not mcp_sentences, "; ".join(mcp_sentences)[:300])
     stray_iteration = [x for x in re.split(r"(?<=[.;])\s+", plain) if re.search(r"\b[Ii]teration", x) and "revision" not in x.lower()]
     ok("C7 every mention of an iteration says it is a revision", not stray_iteration, "; ".join(stray_iteration)[:300])
+
+    # 3d. the numerals printed in the display items, read back from the vector files (the SVG keeps its text as text): the figure
+    # scripts format their titles and labels from the records, and this check closes the loop at the shipped artifact, so that a
+    # figure rebuilt from a stale record, or a label typed by hand, is caught (round-5 review, R1-M2, R3-M1)
+    def svg_text(path: Path) -> str:
+        return "\n".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) for m in re.finditer(r"<text\b[^>]*>(.*?)</text>", path.read_text(encoding="utf-8"), re.S))
+
+    import html
+    figure_texts = {
+        "Fig4_plans_entities": [f"{N['probes']['false_hits']} false hits in {N['probes']['no_counterpart']} probes without a counterpart ({N['probes']['rate']:.1f}%);",
+                                f"cumulative {N['probes']['baseline']['name']['false_hits']} by exact name alone, {N['probes']['baseline']['name_synonym']['false_hits']} with role synonyms,",
+                                f"{N['probes']['baseline']['full']['false_hits']} with normalized forms;",
+                                f"{N['probes']['with_counterpart']} probes with a counterpart: {N['probes']['right']} right hits, {N['probes']['misses']} misses;"],
+        "Fig2_library_matrix": [f"({N['v9']['matrix']['refused']} of {N['v9']['matrix']['cells']} cells; {N['v9']['matrix']['complete']} completed, {N['v9']['matrix']['crash']} crashed)"]
+                               + [f"{v['complete']} / {v['refused']}" for v in N["v9"]["matrix_by_dataset"].values()],
+    }
+    for fig, wanted in figure_texts.items():
+        path = ROOT / "figures" / "submission" / f"{fig}.svg"
+        text = svg_text(path) if path.exists() else ""
+        missing = [x for x in wanted if x not in text]
+        ok(f"C8 {fig}: the numerals printed in its titles and labels are those of the records", path.exists() and not missing,
+           "; ".join(missing)[:300] or "figure file missing")
+    stray_fig = []
+    shipped_stems = {Path(k).stem for k in pkg_builder.VECTOR_FIGURES} | set(pkg_builder.CAPTURES)   # the figures the package ships; older versions stay on disk
+    for path in sorted(ROOT.glob("figures/submission/*.svg")):
+        if path.stem not in shipped_stems:
+            continue
+        text = svg_text(path)
+        for word in ("repair", "Iteration"):
+            if re.search(rf"\b{word}", text):
+                stray_fig.append(f"{path.stem}: {word}")
+    ok("C12 the figures say retry and Revision, not repair and Iteration", not stray_fig, "; ".join(stray_fig)[:300])
 
     # 4. typed numerals
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_literal_numbers.py")], capture_output=True, text=True)

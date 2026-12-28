@@ -56,9 +56,10 @@ KINDS = [("planner repair (language-model prompt)", r"repair"),
          ("search queries (blind)", r"search queries"),
          ("language-model planning", r"LM planner|LLM planner|planning component"),
          ("reference labelling", r"labelling"),
-         ("coverage audit", r"coverage audit"),
+         ("coverage audit", r"coverage audit|[Aa]uditing how completely a frozen plan covers"),
          ("coverage classification", r"[Cc]lassif"),
-         ("review", r"reviewer")]
+         ("refusal-text reading", r"refusal text"),
+         ("review", r"reviewer|review round")]
 SECRET = re.compile(r"(sk-[A-Za-z0-9]{12,}|(API_KEY|TOKEN|SECRET)\s*[=:]\s*\S{8,})")
 
 

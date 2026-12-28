@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 38,
+ "n_checks": 44,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -25,22 +25,37 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "148 words"
+   "detail": "150 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4941 words"
+   "detail": "4948 words"
   },
   {
    "id": "L1b abstract within 150 words with dash-joined pairs split",
    "ok": true,
-   "detail": "148 words"
+   "detail": "150 words"
   },
   {
    "id": "C3 abstract scopes the round trip, the matrix reading and the retry",
    "ok": true,
    "detail": "the abstract lacks the API path, the one-session scope, the error-text wording, the retried-parameter classes or the named auditor of the coverage count"
+  },
+  {
+   "id": "C9 abstract: the sentence that shows corrections before anything runs names the interface",
+   "ok": true,
+   "detail": "the abstract shows corrections before anything runs without naming the interface"
+  },
+  {
+   "id": "C10 both enumerations of the coverage count wherever the first is quoted",
+   "ok": true,
+   "detail": "a text quotes the coverage count under the first enumeration without the second"
+  },
+  {
+   "id": "C11 the Discussion's language-model comparison carries the second-label qualifier the Results give",
+   "ok": true,
+   "detail": "the Discussion says the language model is more often right in its refusals without the second labels"
   },
   {
    "id": "L3 references within 50",
@@ -188,9 +203,24 @@
    "detail": ""
   },
   {
+   "id": "C8 Fig4_plans_entities: the numerals printed in its titles and labels are those of the records",
+   "ok": true,
+   "detail": "figure file missing"
+  },
+  {
+   "id": "C8 Fig2_library_matrix: the numerals printed in its titles and labels are those of the records",
+   "ok": true,
+   "detail": "figure file missing"
+  },
+  {
+   "id": "C12 the figures say retry and Revision, not repair and Iteration",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "135 typed numerals in the manuscript source: 75 data-like (each allow-listed with a reason), 60 years, labels, identifiers or digests."
+   "detail": "126 typed numerals in the manuscript source: 69 data-like (each allow-listed with a reason), 57 years, labels, identifiers or digests."
   }
  ]
 }

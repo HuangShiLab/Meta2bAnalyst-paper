@@ -1,9 +1,9 @@
 {
  "base_url": "http://localhost:8180",
- "started": "2026-12-29T02:03:26+0800",
+ "started": "2026-12-29T04:31:14+0800",
  "sessions": {
   "multi-omics": {
-   "id": "ce6f5413-43dc-4e22-ae39-d2f5c4faf0af",
+   "id": "0c672e4b-83f3-4c49-9384-111c8a338a04",
    "files": [
     "Matched_microbes_abd_261.tsv",
     "Matched_metabolites_abd_261.txt",
@@ -47,9 +47,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 10.1,
+   "direct_a_seconds": 10.2,
    "direct_b_seconds": 10.1,
-   "reloaded_seconds": 10.1,
+   "reloaded_seconds": 10.5,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -62,25 +62,6 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
-     }
-    },
-    "step7_marker": {
-     "module": "microbiome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
-     }
-    },
-    "step4_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
      }
     },
     "step2_rarefaction": {
@@ -107,31 +88,6 @@
       "input_scale": "counts as uploaded"
      }
     },
-    "step11_random_forest": {
-     "module": "random_forest",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_features": 45
-     }
-    },
-    "step10_heatmap": {
-     "module": "heatmap",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
-    "step3_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
-     }
-    },
     "step12_upset": {
      "module": "upset",
      "outcome": "step_complete",
@@ -140,6 +96,31 @@
       "n_sets": 2,
       "n_intersections": 2,
       "largest_intersection": 44
+     }
+    },
+    "step4_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step10_heatmap": {
+     "module": "heatmap",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
+    },
+    "step7_marker": {
+     "module": "microbiome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
      }
     },
     "step9_taxonomy_bar": {
@@ -208,15 +189,23 @@
       "mean_dominant_taxon": 20.91116684706084
      }
     },
-    "step8_volcano": {
-     "module": "volcano",
+    "step3_alpha": {
+     "module": "microbiome_alpha",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
+     }
+    },
+    "step11_random_forest": {
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
      }
     },
     "step6_anosim": {
@@ -228,6 +217,17 @@
       "significant": true,
       "n_samples": 261,
       "n_permutations": 999
+     }
+    },
+    "step8_volcano": {
+     "module": "volcano",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
      }
     },
     "step5_permanova": {
@@ -266,25 +266,6 @@
       "metadata_samples": 261
      }
     },
-    "step7_marker": {
-     "module": "microbiome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
-     }
-    },
-    "step4_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
-     }
-    },
     "step2_rarefaction": {
      "module": "rarefaction",
      "outcome": "step_complete",
@@ -309,31 +290,6 @@
       "input_scale": "counts as uploaded"
      }
     },
-    "step11_random_forest": {
-     "module": "random_forest",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_features": 45
-     }
-    },
-    "step10_heatmap": {
-     "module": "heatmap",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
-    "step3_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
-     }
-    },
     "step12_upset": {
      "module": "upset",
      "outcome": "step_complete",
@@ -342,6 +298,31 @@
       "n_sets": 2,
       "n_intersections": 2,
       "largest_intersection": 44
+     }
+    },
+    "step4_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step10_heatmap": {
+     "module": "heatmap",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
+    },
+    "step7_marker": {
+     "module": "microbiome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
      }
     },
     "step9_taxonomy_bar": {
@@ -410,15 +391,23 @@
       "mean_dominant_taxon": 20.91116684706084
      }
     },
-    "step8_volcano": {
-     "module": "volcano",
+    "step3_alpha": {
+     "module": "microbiome_alpha",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
+     }
+    },
+    "step11_random_forest": {
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
      }
     },
     "step6_anosim": {
@@ -430,6 +419,17 @@
       "significant": true,
       "n_samples": 261,
       "n_permutations": 999
+     }
+    },
+    "step8_volcano": {
+     "module": "volcano",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
      }
     },
     "step5_permanova": {
@@ -474,16 +474,16 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step7_marker": "step_complete",
-    "step4_pcoa": "step_complete",
     "step2_rarefaction": "step_complete",
-    "step11_random_forest": "step_complete",
-    "step10_heatmap": "step_complete",
-    "step3_alpha": "step_complete",
     "step12_upset": "step_complete",
+    "step4_pcoa": "step_complete",
+    "step10_heatmap": "step_complete",
+    "step7_marker": "step_complete",
     "step9_taxonomy_bar": "step_complete",
-    "step8_volcano": "step_complete",
+    "step3_alpha": "step_complete",
+    "step11_random_forest": "step_complete",
     "step6_anosim": "step_complete",
+    "step8_volcano": "step_complete",
     "step5_permanova": "step_complete",
     "step13_report": "step_complete"
    },
@@ -524,9 +524,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 10.8,
+   "direct_a_seconds": 11.2,
    "direct_b_seconds": 10.0,
-   "reloaded_seconds": 9.9,
+   "reloaded_seconds": 11.0,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -539,24 +539,6 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
-     }
-    },
-    "step2_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
-     }
-    },
-    "step3_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
      }
     },
     "step7_ancombc": {
@@ -574,32 +556,6 @@
       "random_effects": []
      }
     },
-    "step11_random_forest": {
-     "module": "random_forest",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_features": 45
-     }
-    },
-    "step6_marker": {
-     "module": "microbiome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
-     }
-    },
-    "step10_heatmap": {
-     "module": "heatmap",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
     "step12_upset": {
      "module": "upset",
      "outcome": "step_complete",
@@ -608,6 +564,30 @@
       "n_sets": 2,
       "n_intersections": 2,
       "largest_intersection": 44
+     }
+    },
+    "step3_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step10_heatmap": {
+     "module": "heatmap",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
+    },
+    "step2_alpha": {
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
      }
     },
     "step9_taxonomy_bar": {
@@ -676,6 +656,37 @@
       "mean_dominant_taxon": 20.91116684706084
      }
     },
+    "step11_random_forest": {
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
+     }
+    },
+    "step6_marker": {
+     "module": "microbiome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
+     }
+    },
+    "step5_anosim": {
+     "module": "anosim",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "pvalue": 0.002,
+      "significant": true,
+      "n_samples": 261,
+      "n_permutations": 999
+     }
+    },
     "step8_volcano": {
      "module": "volcano",
      "outcome": "step_complete",
@@ -695,17 +706,6 @@
       "pseudo_f": 3.9035864958435607,
       "r_squared": 0.01484797734360796,
       "pvalue": 0.003,
-      "significant": true,
-      "n_samples": 261,
-      "n_permutations": 999
-     }
-    },
-    "step5_anosim": {
-     "module": "anosim",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "pvalue": 0.002,
       "significant": true,
       "n_samples": 261,
       "n_permutations": 999
@@ -734,24 +734,6 @@
       "metadata_samples": 261
      }
     },
-    "step2_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
-     }
-    },
-    "step3_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
-     }
-    },
     "step7_ancombc": {
      "module": "ancom_bc",
      "outcome": "step_complete",
@@ -767,32 +749,6 @@
       "random_effects": []
      }
     },
-    "step11_random_forest": {
-     "module": "random_forest",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_features": 45
-     }
-    },
-    "step6_marker": {
-     "module": "microbiome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "mannwhitney",
-      "transformation": "clr",
-      "Low_bleeder significant": 7,
-      "n_significant_total": 7
-     }
-    },
-    "step10_heatmap": {
-     "module": "heatmap",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
     "step12_upset": {
      "module": "upset",
      "outcome": "step_complete",
@@ -801,6 +757,30 @@
       "n_sets": 2,
       "n_intersections": 2,
       "largest_intersection": 44
+     }
+    },
+    "step3_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step10_heatmap": {
+     "module": "heatmap",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
+    },
+    "step2_alpha": {
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
      }
     },
     "step9_taxonomy_bar": {
@@ -869,6 +849,37 @@
       "mean_dominant_taxon": 20.91116684706084
      }
     },
+    "step11_random_forest": {
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_features": 45
+     }
+    },
+    "step6_marker": {
+     "module": "microbiome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "mannwhitney",
+      "transformation": "clr",
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
+     }
+    },
+    "step5_anosim": {
+     "module": "anosim",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "pvalue": 0.002,
+      "significant": true,
+      "n_samples": 261,
+      "n_permutations": 999
+     }
+    },
     "step8_volcano": {
      "module": "volcano",
      "outcome": "step_complete",
@@ -888,17 +899,6 @@
       "pseudo_f": 3.9035864958435607,
       "r_squared": 0.01484797734360796,
       "pvalue": 0.003,
-      "significant": true,
-      "n_samples": 261,
-      "n_permutations": 999
-     }
-    },
-    "step5_anosim": {
-     "module": "anosim",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "pvalue": 0.002,
       "significant": true,
       "n_samples": 261,
       "n_permutations": 999
@@ -933,17 +933,17 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step2_alpha": "step_complete",
-    "step3_pcoa": "step_complete",
     "step7_ancombc": "step_complete",
+    "step12_upset": "step_complete",
+    "step3_pcoa": "step_complete",
+    "step10_heatmap": "step_complete",
+    "step2_alpha": "step_complete",
+    "step9_taxonomy_bar": "step_complete",
     "step11_random_forest": "step_complete",
     "step6_marker": "step_complete",
-    "step10_heatmap": "step_complete",
-    "step12_upset": "step_complete",
-    "step9_taxonomy_bar": "step_complete",
+    "step5_anosim": "step_complete",
     "step8_volcano": "step_complete",
     "step4_permanova": "step_complete",
-    "step5_anosim": "step_complete",
     "step13_report": "step_complete"
    },
    "outcome": "identical"
@@ -975,9 +975,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 3.0,
-   "direct_b_seconds": 2.9,
-   "reloaded_seconds": 2.8,
+   "direct_a_seconds": 3.1,
+   "direct_b_seconds": 3.3,
+   "reloaded_seconds": 3.2,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -990,6 +990,15 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
+     }
+    },
+    "step3_pca": {
+     "module": "metabolome_pca",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_components": 5,
+      "transformation": "log"
      }
     },
     "step2_alpha": {
@@ -1007,15 +1016,6 @@
       "transformation": "log1p",
       "Low_bleeder significant": 28,
       "n_significant_total": 28
-     }
-    },
-    "step3_pca": {
-     "module": "metabolome_pca",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_components": 5,
-      "transformation": "log"
      }
     },
     "step5_report": {
@@ -1041,6 +1041,15 @@
       "metadata_samples": 261
      }
     },
+    "step3_pca": {
+     "module": "metabolome_pca",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_components": 5,
+      "transformation": "log"
+     }
+    },
     "step2_alpha": {
      "module": "metabolome_alpha",
      "outcome": "step_complete",
@@ -1056,15 +1065,6 @@
       "transformation": "log1p",
       "Low_bleeder significant": 28,
       "n_significant_total": 28
-     }
-    },
-    "step3_pca": {
-     "module": "metabolome_pca",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_components": 5,
-      "transformation": "log"
      }
     },
     "step5_report": {
@@ -1096,9 +1096,9 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
+    "step3_pca": "step_complete",
     "step2_alpha": "step_complete",
     "step4_marker": "step_complete",
-    "step3_pca": "step_complete",
     "step5_report": "step_complete"
    },
    "outcome": "identical"
@@ -1143,9 +1143,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 20.2,
-   "direct_b_seconds": 19.8,
-   "reloaded_seconds": 19.8,
+   "direct_a_seconds": 20.8,
+   "direct_b_seconds": 20.4,
+   "reloaded_seconds": 20.3,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -1158,25 +1158,6 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
-     }
-    },
-    "step4_met_pca": {
-     "module": "metabolome_pca",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_components": 10,
-      "transformation": "zscore"
-     }
-    },
-    "step2_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Kruskal-Wallis test",
-      "shannon_pvalue": 1.6348535506766907e-06,
-      "simpson_pvalue": 5.462168519082611e-07
      }
     },
     "step8_met_marker": {
@@ -1195,16 +1176,38 @@
       "n_significant_total": 729
      }
     },
-    "step10_mantel": {
-     "module": "mantel_test",
+    "step4_met_pca": {
+     "module": "metabolome_pca",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "correlation": 0.39970478361279727,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 261
+      "n_components": 10,
+      "transformation": "zscore"
      }
+    },
+    "step3_mb_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step2_alpha": {
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "Kruskal-Wallis test",
+      "shannon_pvalue": 1.6348535506766907e-06,
+      "simpson_pvalue": 5.462168519082611e-07
+     }
+    },
+    "step12_icc": {
+     "module": "icc_stability",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
     },
     "step7_mb_marker": {
      "module": "microbiome_marker",
@@ -1222,43 +1225,15 @@
       "n_significant_total": 110
      }
     },
-    "step3_mb_pcoa": {
-     "module": "microbiome_pcoa",
+    "step10_mantel": {
+     "module": "mantel_test",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "metric": "braycurtis"
-     }
-    },
-    "step12_icc": {
-     "module": "icc_stability",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
-    "step9_procrustes": {
-     "module": "procrustes",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "m2": 0.9096061968329525,
-      "procrustes_r": 0.30065562221094,
+      "correlation": 0.39970478361279727,
       "pvalue": 0.001,
       "n_permutations": 999,
       "n_common_samples": 261
-     }
-    },
-    "step5_permanova_mb": {
-     "module": "permanova",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "pseudo_f": 12.334199925870061,
-      "r_squared": 0.2256220317713635,
-      "pvalue": 0.001,
-      "significant": true,
-      "n_samples": 261,
-      "n_permutations": 999
      }
     },
     "step6_permanova_met": {
@@ -1287,6 +1262,31 @@
       "n_significant_fdr": 20920,
       "n_significant_p_nominal": 24575,
       "fdr_threshold": 0.05
+     }
+    },
+    "step9_procrustes": {
+     "module": "procrustes",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "m2": 0.9096061968329525,
+      "procrustes_r": 0.30065562221094,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 261
+     }
+    },
+    "step5_permanova_mb": {
+     "module": "permanova",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "pseudo_f": 12.334199925870061,
+      "r_squared": 0.2256220317713635,
+      "pvalue": 0.001,
+      "significant": true,
+      "n_samples": 261,
+      "n_permutations": 999
      }
     },
     "step13_report": {
@@ -1312,25 +1312,6 @@
       "metadata_samples": 261
      }
     },
-    "step4_met_pca": {
-     "module": "metabolome_pca",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_components": 10,
-      "transformation": "zscore"
-     }
-    },
-    "step2_alpha": {
-     "module": "microbiome_alpha",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "Kruskal-Wallis test",
-      "shannon_pvalue": 1.6348535506766907e-06,
-      "simpson_pvalue": 5.462168519082611e-07
-     }
-    },
     "step8_met_marker": {
      "module": "metabolome_marker",
      "outcome": "step_complete",
@@ -1347,16 +1328,38 @@
       "n_significant_total": 729
      }
     },
-    "step10_mantel": {
-     "module": "mantel_test",
+    "step4_met_pca": {
+     "module": "metabolome_pca",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "correlation": 0.39970478361279727,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 261
+      "n_components": 10,
+      "transformation": "zscore"
      }
+    },
+    "step3_mb_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step2_alpha": {
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "Kruskal-Wallis test",
+      "shannon_pvalue": 1.6348535506766907e-06,
+      "simpson_pvalue": 5.462168519082611e-07
+     }
+    },
+    "step12_icc": {
+     "module": "icc_stability",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": null
     },
     "step7_mb_marker": {
      "module": "microbiome_marker",
@@ -1374,43 +1377,15 @@
       "n_significant_total": 110
      }
     },
-    "step3_mb_pcoa": {
-     "module": "microbiome_pcoa",
+    "step10_mantel": {
+     "module": "mantel_test",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "metric": "braycurtis"
-     }
-    },
-    "step12_icc": {
-     "module": "icc_stability",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": null
-    },
-    "step9_procrustes": {
-     "module": "procrustes",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "m2": 0.9096061968329525,
-      "procrustes_r": 0.30065562221094,
+      "correlation": 0.39970478361279727,
       "pvalue": 0.001,
       "n_permutations": 999,
       "n_common_samples": 261
-     }
-    },
-    "step5_permanova_mb": {
-     "module": "permanova",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "pseudo_f": 12.334199925870061,
-      "r_squared": 0.2256220317713635,
-      "pvalue": 0.001,
-      "significant": true,
-      "n_samples": 261,
-      "n_permutations": 999
      }
     },
     "step6_permanova_met": {
@@ -1439,6 +1414,31 @@
       "n_significant_fdr": 20920,
       "n_significant_p_nominal": 24575,
       "fdr_threshold": 0.05
+     }
+    },
+    "step9_procrustes": {
+     "module": "procrustes",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "m2": 0.9096061968329525,
+      "procrustes_r": 0.30065562221094,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 261
+     }
+    },
+    "step5_permanova_mb": {
+     "module": "permanova",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "pseudo_f": 12.334199925870061,
+      "r_squared": 0.2256220317713635,
+      "pvalue": 0.001,
+      "significant": true,
+      "n_samples": 261,
+      "n_permutations": 999
      }
     },
     "step13_report": {
@@ -1470,17 +1470,17 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step4_met_pca": "step_complete",
-    "step2_alpha": "step_complete",
     "step8_met_marker": "step_complete",
-    "step10_mantel": "step_complete",
-    "step7_mb_marker": "step_complete",
+    "step4_met_pca": "step_complete",
     "step3_mb_pcoa": "step_complete",
+    "step2_alpha": "step_complete",
     "step12_icc": "step_complete",
-    "step9_procrustes": "step_complete",
-    "step5_permanova_mb": "step_complete",
+    "step7_mb_marker": "step_complete",
+    "step10_mantel": "step_complete",
     "step6_permanova_met": "step_complete",
     "step11_crosscorr": "step_complete",
+    "step9_procrustes": "step_complete",
+    "step5_permanova_mb": "step_complete",
     "step13_report": "step_complete"
    },
    "outcome": "identical"
@@ -1553,9 +1553,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 43.3,
-   "direct_b_seconds": 42.7,
-   "reloaded_seconds": 43.0,
+   "direct_a_seconds": 43.9,
+   "direct_b_seconds": 41.9,
+   "reloaded_seconds": 41.8,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -1570,14 +1570,13 @@
       "metadata_samples": 261
      }
     },
-    "step4_mb_alpha": {
-     "module": "microbiome_alpha",
+    "step6_met_pca": {
+     "module": "metabolome_pca",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
+      "n_components": 10,
+      "transformation": "zscore"
      }
     },
     "step5_mb_pcoa": {
@@ -1588,13 +1587,14 @@
       "metric": "braycurtis"
      }
     },
-    "step6_met_pca": {
-     "module": "metabolome_pca",
+    "step4_mb_alpha": {
+     "module": "microbiome_alpha",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "n_components": 10,
-      "transformation": "zscore"
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
      }
     },
     "step2_linkage": {
@@ -1656,17 +1656,332 @@
       "n_significant_total": 28
      }
     },
-    "step8_permanova_met": {
+    "step15_mofa": {
+     "module": "mofa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_factors": 5,
+      "n_samples": 38,
+      "n_microbiome_features": 45,
+      "n_metabolome_features": 1125,
+      "variance_explained_ratio": [
+       0.1702774670495208,
+       0.08402363607533603,
+       0.052729787860724686,
+       0.03835324619754332,
+       0.03648315051471768
+      ],
+      "variance_explained_microbiome": [
+       0.1930087951280024,
+       0.031109081481743628,
+       0.0024227257803077773,
+       0.0014010265352947249,
+       0.006437624828468103
+      ],
+      "variance_explained_metabolome": [
+       0.1475461389710392,
+       0.13693819066892843,
+       0.1030368499411416,
+       0.07530546585979192,
+       0.06652867620096725
+      ],
+      "total_variance_explained": {
+       "metabolome": 0.5159879062163322,
+       "microbiome": 0.2324544988767595
+      },
+      "n_active_factors": 5,
+      "top_features_per_factor": {
+       "Factor1": {
+        "microbiome": [
+         "Det_TG5.",
+         "Spi_Treponema.",
+         "Mic_Rothia.",
+         "Rs__Rs_045_Group.",
+         "Myc_Mycoplasma.",
+         "Tis_Parvimonas.",
+         "Car_Granulicatella.",
+         "Sta_Staphylococcus.",
+         "Cor_Atopobium.",
+         "Cor_Corynebacterium."
+        ],
+        "metabolome": [
+         "X3.Methylphenylacetic.acid_neg",
+         "X2.Phenylpropionate_neg",
+         "X4.Coumaryl.alcohol_neg",
+         "Hydrocinnamic.acid_neg",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "Phenylacetic.acid_neg",
+         "betaine_TSQ",
+         "Hypoxanthine_neg",
+         "Uracil_neg",
+         "X.S..2.Methylbutanoic.acid_neg"
+        ]
+       },
+       "Factor2": {
+        "microbiome": [
+         "Spi_Treponema.",
+         "Tis_Parvimonas.",
+         "Myc_Mycoplasma.",
+         "Pep_Peptoclostridium.",
+         "Fla_Bergeyella.",
+         "Pas_Haemophilus.",
+         "Nei_Neisseria.",
+         "Por_Tannerella.",
+         "Pre_Prevotella.",
+         "Det_TG5."
+        ],
+        "metabolome": [
+         "Asymmetric.dimethylarginine_pos",
+         "L.Lysine_pos",
+         "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
+         "X2.keto.valeric.acid_neg",
+         "Ketoleucine_neg",
+         "beta.Alanine_pos",
+         "L.Alanine_pos",
+         "X3.methyl.2.oxobutyrate_neg",
+         "Adenosine.diphosphate.ribose_TSQ",
+         "X6.Hydroxyhexanoic.acid_neg"
+        ]
+       },
+       "Factor3": {
+        "microbiome": [
+         "Car_Granulicatella.",
+         "Pas_Haemophilus.",
+         "Spi_Treponema.",
+         "Lac_Johnsonella.",
+         "Fla_Bergeyella.",
+         "Det_TG5.",
+         "Cam_Campylobacter.",
+         "Vei_Veillonella.",
+         "Tis_Parvimonas.",
+         "Sta_Staphylococcus."
+        ],
+        "metabolome": [
+         "X..2S.4R.5S..Muscarine_pos.",
+         "X2.Hydroxy.3.methylbutyric.acid_neg",
+         "X.15.Deoxy.d.12.14.PGJ2_pos.",
+         "X4.Hydroxyretinoic.acid_pos",
+         "Phenylacetic.acid_neg",
+         "Uracil_neg",
+         "Estradiol_pos",
+         "Thymine_neg",
+         "N.Methylhydantoin_pos",
+         "Picolinic.acid_pos"
+        ]
+       },
+       "Factor4": {
+        "microbiome": [
+         "Gem_Gemella.",
+         "Act_Actinomyces.",
+         "Lac_Johnsonella.",
+         "Vei_Veillonella.",
+         "Pre_Prevotella.",
+         "Nei_Kingella.",
+         "Nei_Neisseria.",
+         "Car_Cardiobacterium.",
+         "Cor_Corynebacterium.",
+         "Lac_Catonella."
+        ],
+        "metabolome": [
+         "Adenine_neg",
+         "L.glutamic.acid_neg",
+         "D.Glutamic.acid_neg",
+         "cadaverine_TSQ",
+         "D.aspartate_neg",
+         "L.aspartate_neg",
+         "Ala.Ala_neg",
+         "putrescine_TSQ",
+         "L.Carnitine_pos",
+         "N.Acetylglutamic.acid_neg"
+        ]
+       },
+       "Factor5": {
+        "microbiome": [
+         "Lep_Leptotrichia.",
+         "Vei_Selenomonas.",
+         "Por_Tannerella.",
+         "Pre_Prevotella.",
+         "Par_Prevotella.",
+         "Car_Cardiobacterium.",
+         "Act_Actinomyces.",
+         "Mic_Rothia.",
+         "Nei_Kingella.",
+         "Act_Actinomycetaceae_Group."
+        ],
+        "metabolome": [
+         "Glucose.6.phosphate_TSQ",
+         "lactate_neg",
+         "L.Lactic.acid.2_TSQ",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "Hydrocinnamic.acid_neg",
+         "X2.Phenylpropionate_neg",
+         "X4.Coumaryl.alcohol_neg",
+         "X3.Methylphenylacetic.acid_neg",
+         "Fructose.6.phosphate_TSQ",
+         "Pyruvic.acid_neg"
+        ]
+       }
+      },
+      "factor_table": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "variance_explained_microbiome": 0.193,
+        "variance_explained_metabolome": 0.1475,
+        "active": true
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "variance_explained_microbiome": 0.03111,
+        "variance_explained_metabolome": 0.1369,
+        "active": true
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "variance_explained_microbiome": 0.002423,
+        "variance_explained_metabolome": 0.103,
+        "active": true
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "variance_explained_microbiome": 0.001401,
+        "variance_explained_metabolome": 0.07531,
+        "active": true
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "variance_explained_microbiome": 0.006438,
+        "variance_explained_metabolome": 0.06653,
+        "active": true
+       }
+      ],
+      "factor_group_association": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "kruskal_H": 2.174,
+        "p": 0.1404,
+        "q": 0.5367
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "kruskal_H": 1.54,
+        "p": 0.2147,
+        "q": 0.5367
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "kruskal_H": 0.1792,
+        "p": 0.6721,
+        "q": 0.7371
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "kruskal_H": 0.1127,
+        "p": 0.7371,
+        "q": 0.7371
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "kruskal_H": 0.5986,
+        "p": 0.4391,
+        "q": 0.7319
+       }
+      ],
+      "top_group_factor": {
+       "factor": "Factor1",
+       "kruskal_H": 2.1736629021947635,
+       "p": 0.14039148808441784,
+       "q": 0.536720576712554,
+       "group_column": "Group"
+      },
+      "max_abs_factor_correlation": 0.3692654787573625,
+      "n_significant": 50,
+      "method": "mofa",
+      "engine": "mofapy2::MOFA+",
+      "fidelity": "published software",
+      "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biology 21:111 (2020), doi:10.1186/s13059-020-02015-1; mofapy2"
+     }
+    },
+    "step12_mantel": {
+     "module": "mantel_test",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "correlation": 0.468331899103302,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 38
+     }
+    },
+    "step7_permanova_mb": {
      "module": "permanova",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "pseudo_f": 3.865501290086672,
-      "r_squared": 0.0147052438266552,
-      "pvalue": 0.234,
+      "pseudo_f": 3.9035864958435607,
+      "r_squared": 0.01484797734360796,
+      "pvalue": 0.146,
       "significant": false,
       "n_samples": 261,
       "n_permutations": 999
+     }
+    },
+    "step3_qc": {
+     "module": "omics_qc",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "microbiome_n_samples": 261,
+      "microbiome_n_features": 45,
+      "microbiome_library_size_min": 8932.0,
+      "microbiome_library_size_median": 9906.0,
+      "microbiome_library_size_max": 9989.0,
+      "microbiome_constant_total": null,
+      "microbiome_zero_fraction": 0.0945,
+      "microbiome_n_low_prevalence_features": 0,
+      "microbiome_dominance": 0.5752,
+      "microbiome_nan_fraction": 0.0,
+      "microbiome_n_features_high_missing": 0,
+      "microbiome_heteroscedasticity_rho": 0.9604,
+      "microbiome_batch_R2": null,
+      "microbiome_batch_p": null,
+      "metabolome_n_samples": 261,
+      "metabolome_n_features": 1125,
+      "metabolome_library_size_min": 1193.05,
+      "metabolome_library_size_median": 1194.77,
+      "metabolome_library_size_max": 1195.82,
+      "metabolome_constant_total": null,
+      "metabolome_zero_fraction": 0.0066,
+      "metabolome_n_low_prevalence_features": 0,
+      "metabolome_dominance": 0.1995,
+      "metabolome_nan_fraction": 0.0,
+      "metabolome_n_features_high_missing": 0,
+      "metabolome_heteroscedasticity_rho": 0.9715,
+      "metabolome_batch_R2": null,
+      "metabolome_batch_p": null,
+      "n_shared_samples": 261,
+      "cross_layer_batch_confound": 0,
+      "microbiome_n_duplicate_ids_dropped": 0,
+      "metabolome_n_duplicate_ids_dropped": 0,
+      "n_warnings": 3,
+      "n_checks": 22,
+      "n_not_tested": 6,
+      "n_samples": 261,
+      "n_significant": 3,
+      "method": "omics_qc",
+      "engine": "omics-qc",
+      "fidelity": "in the style of",
+      "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question this check serves (its analysis order is not a protocol); doi:10.1038/s41564-026-02328-0. Batch testing: Anderson, 2001, Austral Ecology 26:32-46 (PERMANOVA); doi:10.1111/j.1442-9993.2001.01070.pp.x"
      }
     },
     "step19_wgcna": {
@@ -4270,356 +4585,14 @@
       "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
      }
     },
-    "step20_crosscorr": {
-     "module": "cross_correlation",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "method": "spearman",
-      "n_samples": 38,
-      "n_genera": 45,
-      "n_metabolites": 1125,
-      "n_pairs_tested": 50625,
-      "n_significant_fdr": 2256,
-      "n_significant_p_nominal": 9510,
-      "fdr_threshold": 0.05
-     }
-    },
-    "step3_qc": {
-     "module": "omics_qc",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "microbiome_n_samples": 261,
-      "microbiome_n_features": 45,
-      "microbiome_library_size_min": 8932.0,
-      "microbiome_library_size_median": 9906.0,
-      "microbiome_library_size_max": 9989.0,
-      "microbiome_constant_total": null,
-      "microbiome_zero_fraction": 0.0945,
-      "microbiome_n_low_prevalence_features": 0,
-      "microbiome_dominance": 0.5752,
-      "microbiome_nan_fraction": 0.0,
-      "microbiome_n_features_high_missing": 0,
-      "microbiome_heteroscedasticity_rho": 0.9604,
-      "microbiome_batch_R2": null,
-      "microbiome_batch_p": null,
-      "metabolome_n_samples": 261,
-      "metabolome_n_features": 1125,
-      "metabolome_library_size_min": 1193.05,
-      "metabolome_library_size_median": 1194.77,
-      "metabolome_library_size_max": 1195.82,
-      "metabolome_constant_total": null,
-      "metabolome_zero_fraction": 0.0066,
-      "metabolome_n_low_prevalence_features": 0,
-      "metabolome_dominance": 0.1995,
-      "metabolome_nan_fraction": 0.0,
-      "metabolome_n_features_high_missing": 0,
-      "metabolome_heteroscedasticity_rho": 0.9715,
-      "metabolome_batch_R2": null,
-      "metabolome_batch_p": null,
-      "n_shared_samples": 261,
-      "cross_layer_batch_confound": 0,
-      "microbiome_n_duplicate_ids_dropped": 0,
-      "metabolome_n_duplicate_ids_dropped": 0,
-      "n_warnings": 3,
-      "n_checks": 22,
-      "n_not_tested": 6,
-      "n_samples": 261,
-      "n_significant": 3,
-      "method": "omics_qc",
-      "engine": "omics-qc",
-      "fidelity": "in the style of",
-      "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question this check serves (its analysis order is not a protocol); doi:10.1038/s41564-026-02328-0. Batch testing: Anderson, 2001, Austral Ecology 26:32-46 (PERMANOVA); doi:10.1111/j.1442-9993.2001.01070.pp.x"
-     }
-    },
-    "step13_procrustes": {
-     "module": "procrustes",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "m2": 0.8045965611004537,
-      "procrustes_r": 0.44204461188837746,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 38
-     }
-    },
-    "step15_mofa": {
-     "module": "mofa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_factors": 5,
-      "n_samples": 38,
-      "n_microbiome_features": 45,
-      "n_metabolome_features": 1125,
-      "variance_explained_ratio": [
-       0.1702774670495208,
-       0.08402363607533603,
-       0.052729787860724686,
-       0.03835324619754332,
-       0.03648315051471768
-      ],
-      "variance_explained_microbiome": [
-       0.1930087951280024,
-       0.031109081481743628,
-       0.0024227257803077773,
-       0.0014010265352947249,
-       0.006437624828468103
-      ],
-      "variance_explained_metabolome": [
-       0.1475461389710392,
-       0.13693819066892843,
-       0.1030368499411416,
-       0.07530546585979192,
-       0.06652867620096725
-      ],
-      "total_variance_explained": {
-       "metabolome": 0.5159879062163322,
-       "microbiome": 0.2324544988767595
-      },
-      "n_active_factors": 5,
-      "top_features_per_factor": {
-       "Factor1": {
-        "microbiome": [
-         "Det_TG5.",
-         "Spi_Treponema.",
-         "Mic_Rothia.",
-         "Rs__Rs_045_Group.",
-         "Myc_Mycoplasma.",
-         "Tis_Parvimonas.",
-         "Car_Granulicatella.",
-         "Sta_Staphylococcus.",
-         "Cor_Atopobium.",
-         "Cor_Corynebacterium."
-        ],
-        "metabolome": [
-         "X3.Methylphenylacetic.acid_neg",
-         "X2.Phenylpropionate_neg",
-         "X4.Coumaryl.alcohol_neg",
-         "Hydrocinnamic.acid_neg",
-         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
-         "Phenylacetic.acid_neg",
-         "betaine_TSQ",
-         "Hypoxanthine_neg",
-         "Uracil_neg",
-         "X.S..2.Methylbutanoic.acid_neg"
-        ]
-       },
-       "Factor2": {
-        "microbiome": [
-         "Spi_Treponema.",
-         "Tis_Parvimonas.",
-         "Myc_Mycoplasma.",
-         "Pep_Peptoclostridium.",
-         "Fla_Bergeyella.",
-         "Pas_Haemophilus.",
-         "Nei_Neisseria.",
-         "Por_Tannerella.",
-         "Pre_Prevotella.",
-         "Det_TG5."
-        ],
-        "metabolome": [
-         "Asymmetric.dimethylarginine_pos",
-         "L.Lysine_pos",
-         "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
-         "X2.keto.valeric.acid_neg",
-         "Ketoleucine_neg",
-         "beta.Alanine_pos",
-         "L.Alanine_pos",
-         "X3.methyl.2.oxobutyrate_neg",
-         "Adenosine.diphosphate.ribose_TSQ",
-         "X6.Hydroxyhexanoic.acid_neg"
-        ]
-       },
-       "Factor3": {
-        "microbiome": [
-         "Car_Granulicatella.",
-         "Pas_Haemophilus.",
-         "Spi_Treponema.",
-         "Lac_Johnsonella.",
-         "Fla_Bergeyella.",
-         "Det_TG5.",
-         "Cam_Campylobacter.",
-         "Vei_Veillonella.",
-         "Tis_Parvimonas.",
-         "Sta_Staphylococcus."
-        ],
-        "metabolome": [
-         "X..2S.4R.5S..Muscarine_pos.",
-         "X2.Hydroxy.3.methylbutyric.acid_neg",
-         "X.15.Deoxy.d.12.14.PGJ2_pos.",
-         "X4.Hydroxyretinoic.acid_pos",
-         "Phenylacetic.acid_neg",
-         "Uracil_neg",
-         "Estradiol_pos",
-         "Thymine_neg",
-         "N.Methylhydantoin_pos",
-         "Picolinic.acid_pos"
-        ]
-       },
-       "Factor4": {
-        "microbiome": [
-         "Gem_Gemella.",
-         "Act_Actinomyces.",
-         "Lac_Johnsonella.",
-         "Vei_Veillonella.",
-         "Pre_Prevotella.",
-         "Nei_Kingella.",
-         "Nei_Neisseria.",
-         "Car_Cardiobacterium.",
-         "Cor_Corynebacterium.",
-         "Lac_Catonella."
-        ],
-        "metabolome": [
-         "Adenine_neg",
-         "L.glutamic.acid_neg",
-         "D.Glutamic.acid_neg",
-         "cadaverine_TSQ",
-         "D.aspartate_neg",
-         "L.aspartate_neg",
-         "Ala.Ala_neg",
-         "putrescine_TSQ",
-         "L.Carnitine_pos",
-         "N.Acetylglutamic.acid_neg"
-        ]
-       },
-       "Factor5": {
-        "microbiome": [
-         "Lep_Leptotrichia.",
-         "Vei_Selenomonas.",
-         "Por_Tannerella.",
-         "Pre_Prevotella.",
-         "Par_Prevotella.",
-         "Car_Cardiobacterium.",
-         "Act_Actinomyces.",
-         "Mic_Rothia.",
-         "Nei_Kingella.",
-         "Act_Actinomycetaceae_Group."
-        ],
-        "metabolome": [
-         "Glucose.6.phosphate_TSQ",
-         "lactate_neg",
-         "L.Lactic.acid.2_TSQ",
-         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
-         "Hydrocinnamic.acid_neg",
-         "X2.Phenylpropionate_neg",
-         "X4.Coumaryl.alcohol_neg",
-         "X3.Methylphenylacetic.acid_neg",
-         "Fructose.6.phosphate_TSQ",
-         "Pyruvic.acid_neg"
-        ]
-       }
-      },
-      "factor_table": [
-       {
-        "index": 0,
-        "factor": "Factor1",
-        "variance_explained_microbiome": 0.193,
-        "variance_explained_metabolome": 0.1475,
-        "active": true
-       },
-       {
-        "index": 1,
-        "factor": "Factor2",
-        "variance_explained_microbiome": 0.03111,
-        "variance_explained_metabolome": 0.1369,
-        "active": true
-       },
-       {
-        "index": 2,
-        "factor": "Factor3",
-        "variance_explained_microbiome": 0.002423,
-        "variance_explained_metabolome": 0.103,
-        "active": true
-       },
-       {
-        "index": 3,
-        "factor": "Factor4",
-        "variance_explained_microbiome": 0.001401,
-        "variance_explained_metabolome": 0.07531,
-        "active": true
-       },
-       {
-        "index": 4,
-        "factor": "Factor5",
-        "variance_explained_microbiome": 0.006438,
-        "variance_explained_metabolome": 0.06653,
-        "active": true
-       }
-      ],
-      "factor_group_association": [
-       {
-        "index": 0,
-        "factor": "Factor1",
-        "kruskal_H": 2.174,
-        "p": 0.1404,
-        "q": 0.5367
-       },
-       {
-        "index": 1,
-        "factor": "Factor2",
-        "kruskal_H": 1.54,
-        "p": 0.2147,
-        "q": 0.5367
-       },
-       {
-        "index": 2,
-        "factor": "Factor3",
-        "kruskal_H": 0.1792,
-        "p": 0.6721,
-        "q": 0.7371
-       },
-       {
-        "index": 3,
-        "factor": "Factor4",
-        "kruskal_H": 0.1127,
-        "p": 0.7371,
-        "q": 0.7371
-       },
-       {
-        "index": 4,
-        "factor": "Factor5",
-        "kruskal_H": 0.5986,
-        "p": 0.4391,
-        "q": 0.7319
-       }
-      ],
-      "top_group_factor": {
-       "factor": "Factor1",
-       "kruskal_H": 2.1736629021947635,
-       "p": 0.14039148808441784,
-       "q": 0.536720576712554,
-       "group_column": "Group"
-      },
-      "max_abs_factor_correlation": 0.3692654787573625,
-      "n_significant": 50,
-      "method": "mofa",
-      "engine": "mofapy2::MOFA+",
-      "fidelity": "published software",
-      "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biology 21:111 (2020), doi:10.1186/s13059-020-02015-1; mofapy2"
-     }
-    },
-    "step12_mantel": {
-     "module": "mantel_test",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "correlation": 0.468331899103302,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 38
-     }
-    },
-    "step7_permanova_mb": {
+    "step8_permanova_met": {
      "module": "permanova",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "pseudo_f": 3.9035864958435607,
-      "r_squared": 0.01484797734360796,
-      "pvalue": 0.146,
+      "pseudo_f": 3.865501290086672,
+      "r_squared": 0.0147052438266552,
+      "pvalue": 0.234,
       "significant": false,
       "n_samples": 261,
       "n_permutations": 999
@@ -4664,34 +4637,31 @@
       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
      }
     },
-    "step17_halla": {
-     "module": "halla",
+    "step13_procrustes": {
+     "module": "procrustes",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "method": "halla",
+      "m2": 0.8045965611004537,
+      "procrustes_r": 0.44204461188837746,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 38
+     }
+    },
+    "step20_crosscorr": {
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "method": "spearman",
       "n_samples": 38,
-      "n_microbes": 45,
-      "n_metabolites": 500,
-      "n_all_pairs": 22500,
-      "n_permutations": 100,
-      "pvalue_floor": 0.009900990099009901,
-      "min_cluster_size": 3,
-      "correlation": "spearman",
-      "max_representatives": 12,
-      "n_tests_performed": 11,
-      "fraction_of_all_pairs_tested": 0.0004888888888888889,
-      "n_leaf_pairs_reached": 0,
-      "n_significant_pairs": 0,
-      "n_significant_clusters": 2,
-      "n_imputed_microbiome": 0,
-      "n_imputed_metabolome": 0,
-      "n_features_dropped_microbiome": 0,
-      "n_features_dropped_metabolome": 625,
-      "n_significant": 0,
-      "engine": "halla-python",
-      "fidelity": "reimplementation",
-      "reference": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioinformatics 38(Suppl. 1):i378-i385, 2022, doi:10.1093/bioinformatics/btac232; Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, doi:10.1038/s41564-026-02328-0 (association research question). Per the eight-step protocol, which follows a Chinese reading guide to the review."
+      "n_genera": 45,
+      "n_metabolites": 1125,
+      "n_pairs_tested": 50625,
+      "n_significant_fdr": 2256,
+      "n_significant_p_nominal": 9510,
+      "fdr_threshold": 0.05
      }
     },
     "step16_adjusted_association": {
@@ -4722,6 +4692,36 @@
       "engine": "adjusted-association-python",
       "fidelity": "reimplementation",
       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+     }
+    },
+    "step17_halla": {
+     "module": "halla",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "method": "halla",
+      "n_samples": 38,
+      "n_microbes": 45,
+      "n_metabolites": 500,
+      "n_all_pairs": 22500,
+      "n_permutations": 100,
+      "pvalue_floor": 0.009900990099009901,
+      "min_cluster_size": 3,
+      "correlation": "spearman",
+      "max_representatives": 12,
+      "n_tests_performed": 11,
+      "fraction_of_all_pairs_tested": 0.0004888888888888889,
+      "n_leaf_pairs_reached": 0,
+      "n_significant_pairs": 0,
+      "n_significant_clusters": 2,
+      "n_imputed_microbiome": 0,
+      "n_imputed_metabolome": 0,
+      "n_features_dropped_microbiome": 0,
+      "n_features_dropped_metabolome": 625,
+      "n_significant": 0,
+      "engine": "halla-python",
+      "fidelity": "reimplementation",
+      "reference": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioinformatics 38(Suppl. 1):i378-i385, 2022, doi:10.1093/bioinformatics/btac232; Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, doi:10.1038/s41564-026-02328-0 (association research question). Per the eight-step protocol, which follows a Chinese reading guide to the review."
      }
     },
     "step14_partial_mantel": {
@@ -4770,14 +4770,13 @@
       "metadata_samples": 261
      }
     },
-    "step4_mb_alpha": {
-     "module": "microbiome_alpha",
+    "step6_met_pca": {
+     "module": "metabolome_pca",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
-      "shannon_pvalue": 0.01573609254468023,
-      "simpson_pvalue": 0.03794129476070514
+      "n_components": 10,
+      "transformation": "zscore"
      }
     },
     "step5_mb_pcoa": {
@@ -4788,13 +4787,14 @@
       "metric": "braycurtis"
      }
     },
-    "step6_met_pca": {
-     "module": "metabolome_pca",
+    "step4_mb_alpha": {
+     "module": "microbiome_alpha",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "n_components": 10,
-      "transformation": "zscore"
+      "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+      "shannon_pvalue": 0.01573609254468023,
+      "simpson_pvalue": 0.03794129476070514
      }
     },
     "step2_linkage": {
@@ -4856,17 +4856,332 @@
       "n_significant_total": 28
      }
     },
-    "step8_permanova_met": {
+    "step15_mofa": {
+     "module": "mofa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_factors": 5,
+      "n_samples": 38,
+      "n_microbiome_features": 45,
+      "n_metabolome_features": 1125,
+      "variance_explained_ratio": [
+       0.1702774670495208,
+       0.08402363607533603,
+       0.052729787860724686,
+       0.03835324619754332,
+       0.03648315051471768
+      ],
+      "variance_explained_microbiome": [
+       0.1930087951280024,
+       0.031109081481743628,
+       0.0024227257803077773,
+       0.0014010265352947249,
+       0.006437624828468103
+      ],
+      "variance_explained_metabolome": [
+       0.1475461389710392,
+       0.13693819066892843,
+       0.1030368499411416,
+       0.07530546585979192,
+       0.06652867620096725
+      ],
+      "total_variance_explained": {
+       "metabolome": 0.5159879062163322,
+       "microbiome": 0.2324544988767595
+      },
+      "n_active_factors": 5,
+      "top_features_per_factor": {
+       "Factor1": {
+        "microbiome": [
+         "Det_TG5.",
+         "Spi_Treponema.",
+         "Mic_Rothia.",
+         "Rs__Rs_045_Group.",
+         "Myc_Mycoplasma.",
+         "Tis_Parvimonas.",
+         "Car_Granulicatella.",
+         "Sta_Staphylococcus.",
+         "Cor_Atopobium.",
+         "Cor_Corynebacterium."
+        ],
+        "metabolome": [
+         "X3.Methylphenylacetic.acid_neg",
+         "X2.Phenylpropionate_neg",
+         "X4.Coumaryl.alcohol_neg",
+         "Hydrocinnamic.acid_neg",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "Phenylacetic.acid_neg",
+         "betaine_TSQ",
+         "Hypoxanthine_neg",
+         "Uracil_neg",
+         "X.S..2.Methylbutanoic.acid_neg"
+        ]
+       },
+       "Factor2": {
+        "microbiome": [
+         "Spi_Treponema.",
+         "Tis_Parvimonas.",
+         "Myc_Mycoplasma.",
+         "Pep_Peptoclostridium.",
+         "Fla_Bergeyella.",
+         "Pas_Haemophilus.",
+         "Nei_Neisseria.",
+         "Por_Tannerella.",
+         "Pre_Prevotella.",
+         "Det_TG5."
+        ],
+        "metabolome": [
+         "Asymmetric.dimethylarginine_pos",
+         "L.Lysine_pos",
+         "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
+         "X2.keto.valeric.acid_neg",
+         "Ketoleucine_neg",
+         "beta.Alanine_pos",
+         "L.Alanine_pos",
+         "X3.methyl.2.oxobutyrate_neg",
+         "Adenosine.diphosphate.ribose_TSQ",
+         "X6.Hydroxyhexanoic.acid_neg"
+        ]
+       },
+       "Factor3": {
+        "microbiome": [
+         "Car_Granulicatella.",
+         "Pas_Haemophilus.",
+         "Spi_Treponema.",
+         "Lac_Johnsonella.",
+         "Fla_Bergeyella.",
+         "Det_TG5.",
+         "Cam_Campylobacter.",
+         "Vei_Veillonella.",
+         "Tis_Parvimonas.",
+         "Sta_Staphylococcus."
+        ],
+        "metabolome": [
+         "X..2S.4R.5S..Muscarine_pos.",
+         "X2.Hydroxy.3.methylbutyric.acid_neg",
+         "X.15.Deoxy.d.12.14.PGJ2_pos.",
+         "X4.Hydroxyretinoic.acid_pos",
+         "Phenylacetic.acid_neg",
+         "Uracil_neg",
+         "Estradiol_pos",
+         "Thymine_neg",
+         "N.Methylhydantoin_pos",
+         "Picolinic.acid_pos"
+        ]
+       },
+       "Factor4": {
+        "microbiome": [
+         "Gem_Gemella.",
+         "Act_Actinomyces.",
+         "Lac_Johnsonella.",
+         "Vei_Veillonella.",
+         "Pre_Prevotella.",
+         "Nei_Kingella.",
+         "Nei_Neisseria.",
+         "Car_Cardiobacterium.",
+         "Cor_Corynebacterium.",
+         "Lac_Catonella."
+        ],
+        "metabolome": [
+         "Adenine_neg",
+         "L.glutamic.acid_neg",
+         "D.Glutamic.acid_neg",
+         "cadaverine_TSQ",
+         "D.aspartate_neg",
+         "L.aspartate_neg",
+         "Ala.Ala_neg",
+         "putrescine_TSQ",
+         "L.Carnitine_pos",
+         "N.Acetylglutamic.acid_neg"
+        ]
+       },
+       "Factor5": {
+        "microbiome": [
+         "Lep_Leptotrichia.",
+         "Vei_Selenomonas.",
+         "Por_Tannerella.",
+         "Pre_Prevotella.",
+         "Par_Prevotella.",
+         "Car_Cardiobacterium.",
+         "Act_Actinomyces.",
+         "Mic_Rothia.",
+         "Nei_Kingella.",
+         "Act_Actinomycetaceae_Group."
+        ],
+        "metabolome": [
+         "Glucose.6.phosphate_TSQ",
+         "lactate_neg",
+         "L.Lactic.acid.2_TSQ",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "Hydrocinnamic.acid_neg",
+         "X2.Phenylpropionate_neg",
+         "X4.Coumaryl.alcohol_neg",
+         "X3.Methylphenylacetic.acid_neg",
+         "Fructose.6.phosphate_TSQ",
+         "Pyruvic.acid_neg"
+        ]
+       }
+      },
+      "factor_table": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "variance_explained_microbiome": 0.193,
+        "variance_explained_metabolome": 0.1475,
+        "active": true
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "variance_explained_microbiome": 0.03111,
+        "variance_explained_metabolome": 0.1369,
+        "active": true
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "variance_explained_microbiome": 0.002423,
+        "variance_explained_metabolome": 0.103,
+        "active": true
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "variance_explained_microbiome": 0.001401,
+        "variance_explained_metabolome": 0.07531,
+        "active": true
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "variance_explained_microbiome": 0.006438,
+        "variance_explained_metabolome": 0.06653,
+        "active": true
+       }
+      ],
+      "factor_group_association": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "kruskal_H": 2.174,
+        "p": 0.1404,
+        "q": 0.5367
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "kruskal_H": 1.54,
+        "p": 0.2147,
+        "q": 0.5367
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "kruskal_H": 0.1792,
+        "p": 0.6721,
+        "q": 0.7371
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "kruskal_H": 0.1127,
+        "p": 0.7371,
+        "q": 0.7371
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "kruskal_H": 0.5986,
+        "p": 0.4391,
+        "q": 0.7319
+       }
+      ],
+      "top_group_factor": {
+       "factor": "Factor1",
+       "kruskal_H": 2.1736629021947635,
+       "p": 0.14039148808441784,
+       "q": 0.536720576712554,
+       "group_column": "Group"
+      },
+      "max_abs_factor_correlation": 0.3692654787573625,
+      "n_significant": 50,
+      "method": "mofa",
+      "engine": "mofapy2::MOFA+",
+      "fidelity": "published software",
+      "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biology 21:111 (2020), doi:10.1186/s13059-020-02015-1; mofapy2"
+     }
+    },
+    "step12_mantel": {
+     "module": "mantel_test",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "correlation": 0.468331899103302,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 38
+     }
+    },
+    "step7_permanova_mb": {
      "module": "permanova",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "pseudo_f": 3.865501290086672,
-      "r_squared": 0.0147052438266552,
-      "pvalue": 0.234,
+      "pseudo_f": 3.9035864958435607,
+      "r_squared": 0.01484797734360796,
+      "pvalue": 0.146,
       "significant": false,
       "n_samples": 261,
       "n_permutations": 999
+     }
+    },
+    "step3_qc": {
+     "module": "omics_qc",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "microbiome_n_samples": 261,
+      "microbiome_n_features": 45,
+      "microbiome_library_size_min": 8932.0,
+      "microbiome_library_size_median": 9906.0,
+      "microbiome_library_size_max": 9989.0,
+      "microbiome_constant_total": null,
+      "microbiome_zero_fraction": 0.0945,
+      "microbiome_n_low_prevalence_features": 0,
+      "microbiome_dominance": 0.5752,
+      "microbiome_nan_fraction": 0.0,
+      "microbiome_n_features_high_missing": 0,
+      "microbiome_heteroscedasticity_rho": 0.9604,
+      "microbiome_batch_R2": null,
+      "microbiome_batch_p": null,
+      "metabolome_n_samples": 261,
+      "metabolome_n_features": 1125,
+      "metabolome_library_size_min": 1193.05,
+      "metabolome_library_size_median": 1194.77,
+      "metabolome_library_size_max": 1195.82,
+      "metabolome_constant_total": null,
+      "metabolome_zero_fraction": 0.0066,
+      "metabolome_n_low_prevalence_features": 0,
+      "metabolome_dominance": 0.1995,
+      "metabolome_nan_fraction": 0.0,
+      "metabolome_n_features_high_missing": 0,
+      "metabolome_heteroscedasticity_rho": 0.9715,
+      "metabolome_batch_R2": null,
+      "metabolome_batch_p": null,
+      "n_shared_samples": 261,
+      "cross_layer_batch_confound": 0,
+      "microbiome_n_duplicate_ids_dropped": 0,
+      "metabolome_n_duplicate_ids_dropped": 0,
+      "n_warnings": 3,
+      "n_checks": 22,
+      "n_not_tested": 6,
+      "n_samples": 261,
+      "n_significant": 3,
+      "method": "omics_qc",
+      "engine": "omics-qc",
+      "fidelity": "in the style of",
+      "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question this check serves (its analysis order is not a protocol); doi:10.1038/s41564-026-02328-0. Batch testing: Anderson, 2001, Austral Ecology 26:32-46 (PERMANOVA); doi:10.1111/j.1442-9993.2001.01070.pp.x"
      }
     },
     "step19_wgcna": {
@@ -7470,356 +7785,14 @@
       "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
      }
     },
-    "step20_crosscorr": {
-     "module": "cross_correlation",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "method": "spearman",
-      "n_samples": 38,
-      "n_genera": 45,
-      "n_metabolites": 1125,
-      "n_pairs_tested": 50625,
-      "n_significant_fdr": 2256,
-      "n_significant_p_nominal": 9510,
-      "fdr_threshold": 0.05
-     }
-    },
-    "step3_qc": {
-     "module": "omics_qc",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "microbiome_n_samples": 261,
-      "microbiome_n_features": 45,
-      "microbiome_library_size_min": 8932.0,
-      "microbiome_library_size_median": 9906.0,
-      "microbiome_library_size_max": 9989.0,
-      "microbiome_constant_total": null,
-      "microbiome_zero_fraction": 0.0945,
-      "microbiome_n_low_prevalence_features": 0,
-      "microbiome_dominance": 0.5752,
-      "microbiome_nan_fraction": 0.0,
-      "microbiome_n_features_high_missing": 0,
-      "microbiome_heteroscedasticity_rho": 0.9604,
-      "microbiome_batch_R2": null,
-      "microbiome_batch_p": null,
-      "metabolome_n_samples": 261,
-      "metabolome_n_features": 1125,
-      "metabolome_library_size_min": 1193.05,
-      "metabolome_library_size_median": 1194.77,
-      "metabolome_library_size_max": 1195.82,
-      "metabolome_constant_total": null,
-      "metabolome_zero_fraction": 0.0066,
-      "metabolome_n_low_prevalence_features": 0,
-      "metabolome_dominance": 0.1995,
-      "metabolome_nan_fraction": 0.0,
-      "metabolome_n_features_high_missing": 0,
-      "metabolome_heteroscedasticity_rho": 0.9715,
-      "metabolome_batch_R2": null,
-      "metabolome_batch_p": null,
-      "n_shared_samples": 261,
-      "cross_layer_batch_confound": 0,
-      "microbiome_n_duplicate_ids_dropped": 0,
-      "metabolome_n_duplicate_ids_dropped": 0,
-      "n_warnings": 3,
-      "n_checks": 22,
-      "n_not_tested": 6,
-      "n_samples": 261,
-      "n_significant": 3,
-      "method": "omics_qc",
-      "engine": "omics-qc",
-      "fidelity": "in the style of",
-      "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question this check serves (its analysis order is not a protocol); doi:10.1038/s41564-026-02328-0. Batch testing: Anderson, 2001, Austral Ecology 26:32-46 (PERMANOVA); doi:10.1111/j.1442-9993.2001.01070.pp.x"
-     }
-    },
-    "step13_procrustes": {
-     "module": "procrustes",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "m2": 0.8045965611004537,
-      "procrustes_r": 0.44204461188837746,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 38
-     }
-    },
-    "step15_mofa": {
-     "module": "mofa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_factors": 5,
-      "n_samples": 38,
-      "n_microbiome_features": 45,
-      "n_metabolome_features": 1125,
-      "variance_explained_ratio": [
-       0.1702774670495208,
-       0.08402363607533603,
-       0.052729787860724686,
-       0.03835324619754332,
-       0.03648315051471768
-      ],
-      "variance_explained_microbiome": [
-       0.1930087951280024,
-       0.031109081481743628,
-       0.0024227257803077773,
-       0.0014010265352947249,
-       0.006437624828468103
-      ],
-      "variance_explained_metabolome": [
-       0.1475461389710392,
-       0.13693819066892843,
-       0.1030368499411416,
-       0.07530546585979192,
-       0.06652867620096725
-      ],
-      "total_variance_explained": {
-       "metabolome": 0.5159879062163322,
-       "microbiome": 0.2324544988767595
-      },
-      "n_active_factors": 5,
-      "top_features_per_factor": {
-       "Factor1": {
-        "microbiome": [
-         "Det_TG5.",
-         "Spi_Treponema.",
-         "Mic_Rothia.",
-         "Rs__Rs_045_Group.",
-         "Myc_Mycoplasma.",
-         "Tis_Parvimonas.",
-         "Car_Granulicatella.",
-         "Sta_Staphylococcus.",
-         "Cor_Atopobium.",
-         "Cor_Corynebacterium."
-        ],
-        "metabolome": [
-         "X3.Methylphenylacetic.acid_neg",
-         "X2.Phenylpropionate_neg",
-         "X4.Coumaryl.alcohol_neg",
-         "Hydrocinnamic.acid_neg",
-         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
-         "Phenylacetic.acid_neg",
-         "betaine_TSQ",
-         "Hypoxanthine_neg",
-         "Uracil_neg",
-         "X.S..2.Methylbutanoic.acid_neg"
-        ]
-       },
-       "Factor2": {
-        "microbiome": [
-         "Spi_Treponema.",
-         "Tis_Parvimonas.",
-         "Myc_Mycoplasma.",
-         "Pep_Peptoclostridium.",
-         "Fla_Bergeyella.",
-         "Pas_Haemophilus.",
-         "Nei_Neisseria.",
-         "Por_Tannerella.",
-         "Pre_Prevotella.",
-         "Det_TG5."
-        ],
-        "metabolome": [
-         "Asymmetric.dimethylarginine_pos",
-         "L.Lysine_pos",
-         "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
-         "X2.keto.valeric.acid_neg",
-         "Ketoleucine_neg",
-         "beta.Alanine_pos",
-         "L.Alanine_pos",
-         "X3.methyl.2.oxobutyrate_neg",
-         "Adenosine.diphosphate.ribose_TSQ",
-         "X6.Hydroxyhexanoic.acid_neg"
-        ]
-       },
-       "Factor3": {
-        "microbiome": [
-         "Car_Granulicatella.",
-         "Pas_Haemophilus.",
-         "Spi_Treponema.",
-         "Lac_Johnsonella.",
-         "Fla_Bergeyella.",
-         "Det_TG5.",
-         "Cam_Campylobacter.",
-         "Vei_Veillonella.",
-         "Tis_Parvimonas.",
-         "Sta_Staphylococcus."
-        ],
-        "metabolome": [
-         "X..2S.4R.5S..Muscarine_pos.",
-         "X2.Hydroxy.3.methylbutyric.acid_neg",
-         "X.15.Deoxy.d.12.14.PGJ2_pos.",
-         "X4.Hydroxyretinoic.acid_pos",
-         "Phenylacetic.acid_neg",
-         "Uracil_neg",
-         "Estradiol_pos",
-         "Thymine_neg",
-         "N.Methylhydantoin_pos",
-         "Picolinic.acid_pos"
-        ]
-       },
-       "Factor4": {
-        "microbiome": [
-         "Gem_Gemella.",
-         "Act_Actinomyces.",
-         "Lac_Johnsonella.",
-         "Vei_Veillonella.",
-         "Pre_Prevotella.",
-         "Nei_Kingella.",
-         "Nei_Neisseria.",
-         "Car_Cardiobacterium.",
-         "Cor_Corynebacterium.",
-         "Lac_Catonella."
-        ],
-        "metabolome": [
-         "Adenine_neg",
-         "L.glutamic.acid_neg",
-         "D.Glutamic.acid_neg",
-         "cadaverine_TSQ",
-         "D.aspartate_neg",
-         "L.aspartate_neg",
-         "Ala.Ala_neg",
-         "putrescine_TSQ",
-         "L.Carnitine_pos",
-         "N.Acetylglutamic.acid_neg"
-        ]
-       },
-       "Factor5": {
-        "microbiome": [
-         "Lep_Leptotrichia.",
-         "Vei_Selenomonas.",
-         "Por_Tannerella.",
-         "Pre_Prevotella.",
-         "Par_Prevotella.",
-         "Car_Cardiobacterium.",
-         "Act_Actinomyces.",
-         "Mic_Rothia.",
-         "Nei_Kingella.",
-         "Act_Actinomycetaceae_Group."
-        ],
-        "metabolome": [
-         "Glucose.6.phosphate_TSQ",
-         "lactate_neg",
-         "L.Lactic.acid.2_TSQ",
-         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
-         "Hydrocinnamic.acid_neg",
-         "X2.Phenylpropionate_neg",
-         "X4.Coumaryl.alcohol_neg",
-         "X3.Methylphenylacetic.acid_neg",
-         "Fructose.6.phosphate_TSQ",
-         "Pyruvic.acid_neg"
-        ]
-       }
-      },
-      "factor_table": [
-       {
-        "index": 0,
-        "factor": "Factor1",
-        "variance_explained_microbiome": 0.193,
-        "variance_explained_metabolome": 0.1475,
-        "active": true
-       },
-       {
-        "index": 1,
-        "factor": "Factor2",
-        "variance_explained_microbiome": 0.03111,
-        "variance_explained_metabolome": 0.1369,
-        "active": true
-       },
-       {
-        "index": 2,
-        "factor": "Factor3",
-        "variance_explained_microbiome": 0.002423,
-        "variance_explained_metabolome": 0.103,
-        "active": true
-       },
-       {
-        "index": 3,
-        "factor": "Factor4",
-        "variance_explained_microbiome": 0.001401,
-        "variance_explained_metabolome": 0.07531,
-        "active": true
-       },
-       {
-        "index": 4,
-        "factor": "Factor5",
-        "variance_explained_microbiome": 0.006438,
-        "variance_explained_metabolome": 0.06653,
-        "active": true
-       }
-      ],
-      "factor_group_association": [
-       {
-        "index": 0,
-        "factor": "Factor1",
-        "kruskal_H": 2.174,
-        "p": 0.1404,
-        "q": 0.5367
-       },
-       {
-        "index": 1,
-        "factor": "Factor2",
-        "kruskal_H": 1.54,
-        "p": 0.2147,
-        "q": 0.5367
-       },
-       {
-        "index": 2,
-        "factor": "Factor3",
-        "kruskal_H": 0.1792,
-        "p": 0.6721,
-        "q": 0.7371
-       },
-       {
-        "index": 3,
-        "factor": "Factor4",
-        "kruskal_H": 0.1127,
-        "p": 0.7371,
-        "q": 0.7371
-       },
-       {
-        "index": 4,
-        "factor": "Factor5",
-        "kruskal_H": 0.5986,
-        "p": 0.4391,
-        "q": 0.7319
-       }
-      ],
-      "top_group_factor": {
-       "factor": "Factor1",
-       "kruskal_H": 2.1736629021947635,
-       "p": 0.14039148808441784,
-       "q": 0.536720576712554,
-       "group_column": "Group"
-      },
-      "max_abs_factor_correlation": 0.3692654787573625,
-      "n_significant": 50,
-      "method": "mofa",
-      "engine": "mofapy2::MOFA+",
-      "fidelity": "published software",
-      "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biology 21:111 (2020), doi:10.1186/s13059-020-02015-1; mofapy2"
-     }
-    },
-    "step12_mantel": {
-     "module": "mantel_test",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "correlation": 0.468331899103302,
-      "pvalue": 0.001,
-      "n_permutations": 999,
-      "n_common_samples": 38
-     }
-    },
-    "step7_permanova_mb": {
+    "step8_permanova_met": {
      "module": "permanova",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "pseudo_f": 3.9035864958435607,
-      "r_squared": 0.01484797734360796,
-      "pvalue": 0.146,
+      "pseudo_f": 3.865501290086672,
+      "r_squared": 0.0147052438266552,
+      "pvalue": 0.234,
       "significant": false,
       "n_samples": 261,
       "n_permutations": 999
@@ -7864,34 +7837,31 @@
       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
      }
     },
-    "step17_halla": {
-     "module": "halla",
+    "step13_procrustes": {
+     "module": "procrustes",
      "outcome": "step_complete",
      "error": null,
      "statistics": {
-      "method": "halla",
+      "m2": 0.8045965611004537,
+      "procrustes_r": 0.44204461188837746,
+      "pvalue": 0.001,
+      "n_permutations": 999,
+      "n_common_samples": 38
+     }
+    },
+    "step20_crosscorr": {
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "method": "spearman",
       "n_samples": 38,
-      "n_microbes": 45,
-      "n_metabolites": 500,
-      "n_all_pairs": 22500,
-      "n_permutations": 100,
-      "pvalue_floor": 0.009900990099009901,
-      "min_cluster_size": 3,
-      "correlation": "spearman",
-      "max_representatives": 12,
-      "n_tests_performed": 11,
-      "fraction_of_all_pairs_tested": 0.0004888888888888889,
-      "n_leaf_pairs_reached": 0,
-      "n_significant_pairs": 0,
-      "n_significant_clusters": 2,
-      "n_imputed_microbiome": 0,
-      "n_imputed_metabolome": 0,
-      "n_features_dropped_microbiome": 0,
-      "n_features_dropped_metabolome": 625,
-      "n_significant": 0,
-      "engine": "halla-python",
-      "fidelity": "reimplementation",
-      "reference": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioinformatics 38(Suppl. 1):i378-i385, 2022, doi:10.1093/bioinformatics/btac232; Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, doi:10.1038/s41564-026-02328-0 (association research question). Per the eight-step protocol, which follows a Chinese reading guide to the review."
+      "n_genera": 45,
+      "n_metabolites": 1125,
+      "n_pairs_tested": 50625,
+      "n_significant_fdr": 2256,
+      "n_significant_p_nominal": 9510,
+      "fdr_threshold": 0.05
      }
     },
     "step16_adjusted_association": {
@@ -7922,6 +7892,36 @@
       "engine": "adjusted-association-python",
       "fidelity": "reimplementation",
       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+     }
+    },
+    "step17_halla": {
+     "module": "halla",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "method": "halla",
+      "n_samples": 38,
+      "n_microbes": 45,
+      "n_metabolites": 500,
+      "n_all_pairs": 22500,
+      "n_permutations": 100,
+      "pvalue_floor": 0.009900990099009901,
+      "min_cluster_size": 3,
+      "correlation": "spearman",
+      "max_representatives": 12,
+      "n_tests_performed": 11,
+      "fraction_of_all_pairs_tested": 0.0004888888888888889,
+      "n_leaf_pairs_reached": 0,
+      "n_significant_pairs": 0,
+      "n_significant_clusters": 2,
+      "n_imputed_microbiome": 0,
+      "n_imputed_metabolome": 0,
+      "n_features_dropped_microbiome": 0,
+      "n_features_dropped_metabolome": 625,
+      "n_significant": 0,
+      "engine": "halla-python",
+      "fidelity": "reimplementation",
+      "reference": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioinformatics 38(Suppl. 1):i378-i385, 2022, doi:10.1093/bioinformatics/btac232; Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, doi:10.1038/s41564-026-02328-0 (association research question). Per the eight-step protocol, which follows a Chinese reading guide to the review."
      }
     },
     "step14_partial_mantel": {
@@ -7976,24 +7976,24 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step4_mb_alpha": "step_complete",
-    "step5_mb_pcoa": "step_complete",
     "step6_met_pca": "step_complete",
+    "step5_mb_pcoa": "step_complete",
+    "step4_mb_alpha": "step_complete",
     "step2_linkage": "step_complete",
     "step10_mb_marker": "step_complete",
     "step11_met_marker": "step_complete",
-    "step8_permanova_met": "step_complete",
-    "step19_wgcna": "step_complete",
-    "step18_mmvec": "step_complete",
-    "step20_crosscorr": "step_complete",
-    "step3_qc": "step_complete",
-    "step13_procrustes": "step_complete",
     "step15_mofa": "step_complete",
     "step12_mantel": "step_complete",
     "step7_permanova_mb": "step_complete",
+    "step3_qc": "step_complete",
+    "step19_wgcna": "step_complete",
+    "step18_mmvec": "step_complete",
+    "step8_permanova_met": "step_complete",
     "step9_layer_assoc": "step_complete",
-    "step17_halla": "step_complete",
+    "step13_procrustes": "step_complete",
+    "step20_crosscorr": "step_complete",
     "step16_adjusted_association": "step_complete",
+    "step17_halla": "step_complete",
     "step14_partial_mantel": "step_complete",
     "step21_report": "step_complete"
    },
@@ -8047,9 +8047,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 10.1,
-   "direct_b_seconds": 8.9,
-   "reloaded_seconds": 9.0,
+   "direct_a_seconds": 8.8,
+   "direct_b_seconds": 8.3,
+   "reloaded_seconds": 8.9,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -8062,6 +8062,45 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
+     }
+    },
+    "step2_layer_assoc": {
+     "module": "layer_association",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_samples_used_model": 38,
+      "n_groups": 2,
+      "group_column": "Group",
+      "most_informative_layer": "microbiome",
+      "most_informative_permanova_r2": 0.01484797734360796,
+      "most_informative_permanova_p": 0.146,
+      "best_single_omic_layer": "metabolome",
+      "best_single_omic_cv_score": 0.5675,
+      "best_single_omic_ci_low": 0.45375000000000004,
+      "best_single_omic_ci_high": 0.6445833333333334,
+      "cv_metric": "roc_auc",
+      "signal_detected": false,
+      "n_significant_layers": 0,
+      "n_subjects": 38,
+      "subjects_repeated": true,
+      "permanova_permutation": "subject-restricted",
+      "factor_scope": "between_subject",
+      "model_cv": "first sample per subject",
+      "microbiome_permanova_r2": 0.01484797734360796,
+      "microbiome_permanova_p": 0.146,
+      "microbiome_cv_score_mean": 0.5225000000000001,
+      "metabolome_permanova_r2": 0.012316905386570291,
+      "metabolome_permanova_p": 0.267,
+      "metabolome_cv_score_mean": 0.5675,
+      "n_differential_microbiome": 0,
+      "n_differential_metabolome": 0,
+      "n_significant": 0,
+      "method": "layer_association",
+      "engine": "layer-association-python",
+      "fidelity": "published software",
+      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
      }
     },
     "step5_mofa": {
@@ -10960,45 +10999,6 @@
       "engine": "R::mixOmics::block.splsda",
       "fidelity": "published software",
       "reference": "Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-omics assays. Bioinformatics 35:3055-3062 (2019), doi:10.1093/bioinformatics/bty1054; Rohart F, Gautier B, Singh A, Le Cao KA. mixOmics. PLoS Comput. Biol. 13:e1005752 (2017), doi:10.1371/journal.pcbi.1005752"
-     }
-    },
-    "step2_layer_assoc": {
-     "module": "layer_association",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_samples_used_model": 38,
-      "n_groups": 2,
-      "group_column": "Group",
-      "most_informative_layer": "microbiome",
-      "most_informative_permanova_r2": 0.01484797734360796,
-      "most_informative_permanova_p": 0.146,
-      "best_single_omic_layer": "metabolome",
-      "best_single_omic_cv_score": 0.5675,
-      "best_single_omic_ci_low": 0.45375000000000004,
-      "best_single_omic_ci_high": 0.6445833333333334,
-      "cv_metric": "roc_auc",
-      "signal_detected": false,
-      "n_significant_layers": 0,
-      "n_subjects": 38,
-      "subjects_repeated": true,
-      "permanova_permutation": "subject-restricted",
-      "factor_scope": "between_subject",
-      "model_cv": "first sample per subject",
-      "microbiome_permanova_r2": 0.01484797734360796,
-      "microbiome_permanova_p": 0.146,
-      "microbiome_cv_score_mean": 0.5225000000000001,
-      "metabolome_permanova_r2": 0.012316905386570291,
-      "metabolome_permanova_p": 0.267,
-      "metabolome_cv_score_mean": 0.5675,
-      "n_differential_microbiome": 0,
-      "n_differential_metabolome": 0,
-      "n_significant": 0,
-      "method": "layer_association",
-      "engine": "layer-association-python",
-      "fidelity": "published software",
-      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
      }
     },
     "step3_integration": {
@@ -11058,6 +11058,45 @@
       "metadata_samples": 261
      }
     },
+    "step2_layer_assoc": {
+     "module": "layer_association",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "n_samples": 261,
+      "n_samples_used_model": 38,
+      "n_groups": 2,
+      "group_column": "Group",
+      "most_informative_layer": "microbiome",
+      "most_informative_permanova_r2": 0.01484797734360796,
+      "most_informative_permanova_p": 0.146,
+      "best_single_omic_layer": "metabolome",
+      "best_single_omic_cv_score": 0.5675,
+      "best_single_omic_ci_low": 0.45375000000000004,
+      "best_single_omic_ci_high": 0.6445833333333334,
+      "cv_metric": "roc_auc",
+      "signal_detected": false,
+      "n_significant_layers": 0,
+      "n_subjects": 38,
+      "subjects_repeated": true,
+      "permanova_permutation": "subject-restricted",
+      "factor_scope": "between_subject",
+      "model_cv": "first sample per subject",
+      "microbiome_permanova_r2": 0.01484797734360796,
+      "microbiome_permanova_p": 0.146,
+      "microbiome_cv_score_mean": 0.5225000000000001,
+      "metabolome_permanova_r2": 0.012316905386570291,
+      "metabolome_permanova_p": 0.267,
+      "metabolome_cv_score_mean": 0.5675,
+      "n_differential_microbiome": 0,
+      "n_differential_metabolome": 0,
+      "n_significant": 0,
+      "method": "layer_association",
+      "engine": "layer-association-python",
+      "fidelity": "published software",
+      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
+     }
+    },
     "step5_mofa": {
      "module": "mofa",
      "outcome": "step_complete",
@@ -13954,45 +13993,6 @@
       "engine": "R::mixOmics::block.splsda",
       "fidelity": "published software",
       "reference": "Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-omics assays. Bioinformatics 35:3055-3062 (2019), doi:10.1093/bioinformatics/bty1054; Rohart F, Gautier B, Singh A, Le Cao KA. mixOmics. PLoS Comput. Biol. 13:e1005752 (2017), doi:10.1371/journal.pcbi.1005752"
-     }
-    },
-    "step2_layer_assoc": {
-     "module": "layer_association",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "n_samples": 261,
-      "n_samples_used_model": 38,
-      "n_groups": 2,
-      "group_column": "Group",
-      "most_informative_layer": "microbiome",
-      "most_informative_permanova_r2": 0.01484797734360796,
-      "most_informative_permanova_p": 0.146,
-      "best_single_omic_layer": "metabolome",
-      "best_single_omic_cv_score": 0.5675,
-      "best_single_omic_ci_low": 0.45375000000000004,
-      "best_single_omic_ci_high": 0.6445833333333334,
-      "cv_metric": "roc_auc",
-      "signal_detected": false,
-      "n_significant_layers": 0,
-      "n_subjects": 38,
-      "subjects_repeated": true,
-      "permanova_permutation": "subject-restricted",
-      "factor_scope": "between_subject",
-      "model_cv": "first sample per subject",
-      "microbiome_permanova_r2": 0.01484797734360796,
-      "microbiome_permanova_p": 0.146,
-      "microbiome_cv_score_mean": 0.5225000000000001,
-      "metabolome_permanova_r2": 0.012316905386570291,
-      "metabolome_permanova_p": 0.267,
-      "metabolome_cv_score_mean": 0.5675,
-      "n_differential_microbiome": 0,
-      "n_differential_metabolome": 0,
-      "n_significant": 0,
-      "method": "layer_association",
-      "engine": "layer-association-python",
-      "fidelity": "published software",
-      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
      }
     },
     "step3_integration": {
@@ -14058,9 +14058,9 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
+    "step2_layer_assoc": "step_complete",
     "step5_mofa": "step_complete",
     "step4_diablo": "step_complete",
-    "step2_layer_assoc": "step_complete",
     "step3_integration": "step_complete",
     "step6_report": "step_complete"
    },
@@ -14103,9 +14103,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 7.3,
-   "direct_b_seconds": 7.2,
-   "reloaded_seconds": 7.0,
+   "direct_a_seconds": 7.2,
+   "direct_b_seconds": 7.8,
+   "reloaded_seconds": 7.4,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -14388,9 +14388,9 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 10.3,
-   "direct_b_seconds": 10.1,
-   "reloaded_seconds": 10.1,
+   "direct_a_seconds": 10.1,
+   "direct_b_seconds": 9.9,
+   "reloaded_seconds": 9.8,
    "direct_steps": {
     "step1_validate": {
      "module": "data_validator",
@@ -14405,6 +14405,30 @@
       "metadata_samples": 261
      }
     },
+    "step5_mmvec": {
+     "module": "mmvec",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "cv_mae": 1616.8372456345992,
+      "baseline_mae": 355.72835017796723,
+      "q2": -3.545145881191961,
+      "best_cv_mae_along_run": 1616.8372456345992,
+      "iterations_run": 2900,
+      "iterations_planned": 2900,
+      "stopped_by": "iterations",
+      "converged": true,
+      "final_train_loss": 5.861457832948813,
+      "mean_spearman_vs_empirical": 0.9797377459929568,
+      "n_training_pairs": 1450,
+      "n_samples": 38,
+      "n_significant": 50,
+      "method": "mmvec",
+      "engine": "mmvec-numpy",
+      "fidelity": "reimplementation",
+      "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
+     }
+    },
     "step6_metabolic_contribution": {
      "module": "metabolic_contribution",
      "outcome": "step_complete",
@@ -14413,6 +14437,17 @@
       "n_capacity_classes": 12,
       "n_with_measurement": 0,
       "n_microbially_explained": 0
+     }
+    },
+    "step2_met_marker": {
+     "module": "metabolome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "Low_bleeder significant": 28,
+      "n_significant_total": 28
      }
     },
     "step4_wgcna": {
@@ -16990,41 +17025,6 @@
       "engine": "R::WGCNA::blockwiseModules",
       "fidelity": "published software",
       "reference": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008), doi:10.1186/1471-2105-9-559"
-     }
-    },
-    "step2_met_marker": {
-     "module": "metabolome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "welch",
-      "transformation": "log1p",
-      "Low_bleeder significant": 28,
-      "n_significant_total": 28
-     }
-    },
-    "step5_mmvec": {
-     "module": "mmvec",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "cv_mae": 1616.8372456345992,
-      "baseline_mae": 355.72835017796723,
-      "q2": -3.545145881191961,
-      "best_cv_mae_along_run": 1616.8372456345992,
-      "iterations_run": 2900,
-      "iterations_planned": 2900,
-      "stopped_by": "iterations",
-      "converged": true,
-      "final_train_loss": 5.861457832948813,
-      "mean_spearman_vs_empirical": 0.9797377459929568,
-      "n_training_pairs": 1450,
-      "n_samples": 38,
-      "n_significant": 50,
-      "method": "mmvec",
-      "engine": "mmvec-numpy",
-      "fidelity": "reimplementation",
-      "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
      }
     },
     "step3_class_enrichment": {
@@ -17084,6 +17084,30 @@
       "metadata_samples": 261
      }
     },
+    "step5_mmvec": {
+     "module": "mmvec",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "cv_mae": 1616.8372456345992,
+      "baseline_mae": 355.72835017796723,
+      "q2": -3.545145881191961,
+      "best_cv_mae_along_run": 1616.8372456345992,
+      "iterations_run": 2900,
+      "iterations_planned": 2900,
+      "stopped_by": "iterations",
+      "converged": true,
+      "final_train_loss": 5.861457832948813,
+      "mean_spearman_vs_empirical": 0.9797377459929568,
+      "n_training_pairs": 1450,
+      "n_samples": 38,
+      "n_significant": 50,
+      "method": "mmvec",
+      "engine": "mmvec-numpy",
+      "fidelity": "reimplementation",
+      "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
+     }
+    },
     "step6_metabolic_contribution": {
      "module": "metabolic_contribution",
      "outcome": "step_complete",
@@ -17092,6 +17116,17 @@
       "n_capacity_classes": 12,
       "n_with_measurement": 0,
       "n_microbially_explained": 0
+     }
+    },
+    "step2_met_marker": {
+     "module": "metabolome_marker",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "Low_bleeder significant": 28,
+      "n_significant_total": 28
      }
     },
     "step4_wgcna": {
@@ -19669,41 +19704,6 @@
       "engine": "R::WGCNA::blockwiseModules",
       "fidelity": "published software",
       "reference": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008), doi:10.1186/1471-2105-9-559"
-     }
-    },
-    "step2_met_marker": {
-     "module": "metabolome_marker",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "test_method": "welch",
-      "transformation": "log1p",
-      "Low_bleeder significant": 28,
-      "n_significant_total": 28
-     }
-    },
-    "step5_mmvec": {
-     "module": "mmvec",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "cv_mae": 1616.8372456345992,
-      "baseline_mae": 355.72835017796723,
-      "q2": -3.545145881191961,
-      "best_cv_mae_along_run": 1616.8372456345992,
-      "iterations_run": 2900,
-      "iterations_planned": 2900,
-      "stopped_by": "iterations",
-      "converged": true,
-      "final_train_loss": 5.861457832948813,
-      "mean_spearman_vs_empirical": 0.9797377459929568,
-      "n_training_pairs": 1450,
-      "n_samples": 38,
-      "n_significant": 50,
-      "method": "mmvec",
-      "engine": "mmvec-numpy",
-      "fidelity": "reimplementation",
-      "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1306-1314 (2019); doi:10.1038/s41592-019-0616-3"
      }
     },
     "step3_class_enrichment": {
@@ -19769,10 +19769,10 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step6_metabolic_contribution": "step_complete",
-    "step4_wgcna": "step_complete",
-    "step2_met_marker": "step_complete",
     "step5_mmvec": "step_complete",
+    "step6_metabolic_contribution": "step_complete",
+    "step2_met_marker": "step_complete",
+    "step4_wgcna": "step_complete",
     "step3_class_enrichment": "step_complete",
     "step7_validation_plan": "step_complete",
     "step8_report": "step_complete"
@@ -19820,8 +19820,8 @@
    "save_status": 200,
    "plan_identical_after_round_trip": true,
    "layout_identical_after_round_trip": true,
-   "direct_a_seconds": 4.9,
-   "direct_b_seconds": 5.0,
+   "direct_a_seconds": 5.0,
+   "direct_b_seconds": 4.9,
    "reloaded_seconds": 4.9,
    "direct_steps": {
     "step1_validate": {
@@ -19835,14 +19835,6 @@
       "microbiome_shape": "45 features x 261 samples",
       "metabolome_shape": "1125 features x 261 samples",
       "metadata_samples": 261
-     }
-    },
-    "step4_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
      }
     },
     "step2_rarefaction": {
@@ -19868,6 +19860,20 @@
       },
       "input_scale": "counts as uploaded"
      }
+    },
+    "step4_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step6_paired_marker": {
+     "module": "paired_differential_test",
+     "outcome": "step_error",
+     "error": "Some subjects have more than one sample at the same level (e.g. [('H3003', 'High_bleeder'), ('H3007', 'High_bleeder'), ('H3008', 'High_bleeder'), ('H3012', 'High_bleeder'), ('H3015', 'High_bleeder')]); pairing is ambiguous. Aggregate or remove replicates first. This table merges body sites: its samp",
+     "statistics": null
     },
     "step7_taxonomy_bar": {
      "module": "taxonomy_bar",
@@ -19950,12 +19956,6 @@
       "shannon_pvalue": 0.01573609254468023,
       "simpson_pvalue": 0.03794129476070514
      }
-    },
-    "step6_paired_marker": {
-     "module": "paired_differential_test",
-     "outcome": "step_error",
-     "error": "Some subjects have more than one sample at the same level (e.g. [('H3003', 'High_bleeder'), ('H3007', 'High_bleeder'), ('H3008', 'High_bleeder'), ('H3012', 'High_bleeder'), ('H3015', 'High_bleeder')]); pairing is ambiguous. Aggregate or remove replicates first. This table merges body sites: its samp",
-     "statistics": null
     },
     "step5_permanova_strata": {
      "module": "permanova_strata",
@@ -20024,14 +20024,6 @@
       "metadata_samples": 261
      }
     },
-    "step4_pcoa": {
-     "module": "microbiome_pcoa",
-     "outcome": "step_complete",
-     "error": null,
-     "statistics": {
-      "metric": "braycurtis"
-     }
-    },
     "step2_rarefaction": {
      "module": "rarefaction",
      "outcome": "step_complete",
@@ -20055,6 +20047,20 @@
       },
       "input_scale": "counts as uploaded"
      }
+    },
+    "step4_pcoa": {
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "error": null,
+     "statistics": {
+      "metric": "braycurtis"
+     }
+    },
+    "step6_paired_marker": {
+     "module": "paired_differential_test",
+     "outcome": "step_error",
+     "error": "Some subjects have more than one sample at the same level (e.g. [('H3003', 'High_bleeder'), ('H3007', 'High_bleeder'), ('H3008', 'High_bleeder'), ('H3012', 'High_bleeder'), ('H3015', 'High_bleeder')]); pairing is ambiguous. Aggregate or remove replicates first. This table merges body sites: its samp",
+     "statistics": null
     },
     "step7_taxonomy_bar": {
      "module": "taxonomy_bar",
@@ -20137,12 +20143,6 @@
       "shannon_pvalue": 0.01573609254468023,
       "simpson_pvalue": 0.03794129476070514
      }
-    },
-    "step6_paired_marker": {
-     "module": "paired_differential_test",
-     "outcome": "step_error",
-     "error": "Some subjects have more than one sample at the same level (e.g. [('H3003', 'High_bleeder'), ('H3007', 'High_bleeder'), ('H3008', 'High_bleeder'), ('H3012', 'High_bleeder'), ('H3015', 'High_bleeder')]); pairing is ambiguous. Aggregate or remove replicates first. This table merges body sites: its samp",
-     "statistics": null
     },
     "step5_permanova_strata": {
      "module": "permanova_strata",
@@ -20217,12 +20217,12 @@
    "statistics_max_relative_difference": 0.0,
    "outcomes": {
     "step1_validate": "step_complete",
-    "step4_pcoa": "step_complete",
     "step2_rarefaction": "step_complete",
+    "step4_pcoa": "step_complete",
+    "step6_paired_marker": "step_error",
     "step7_taxonomy_bar": "step_complete",
     "step8_heatmap": "step_complete",
     "step3_alpha": "step_complete",
-    "step6_paired_marker": "step_error",
     "step5_permanova_strata": "step_complete",
     "step9_report": "step_complete"
    },
@@ -20268,11 +20268,11 @@
   "refusals_all_as_expected": true,
   "sse_frames_the_browser_cannot_parse": 0
  },
- "finished": "2026-12-29T02:09:20+0800",
+ "finished": "2026-12-29T04:37:09+0800",
  "_meta": {
-  "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
   "script": "scripts/workflow_builder_equivalence.py of the software repository",
-  "stack": "docker compose stack (project meta2banalyst-nokey) with the commit's backend/app copied into its backend and worker containers and both restarted; AUTH_REQUIRED=false, no language-model key; the frontend image rebuilt from the commit's sources; sessions carry the bundled multi-omics cohort (261 samples)",
+  "stack": "docker compose stack (project meta2banalyst-nokey) with the commit's backend/app copied into its backend and worker containers and both restarted; AUTH_REQUIRED=false, no language-model key; the frontend image built from the commit's sources (the frontend sources are unchanged since 2d91b4e, so the image built from them at that commit is reused); sessions carry the bundled multi-omics cohort (261 samples)",
   "comparison": "plans and layouts compared exactly after save and load; per step, module, outcome and summary.statistics compared bit for bit (NaN equal to NaN); every SSE frame parsed as strict JSON"
  }
 }

@@ -1075,6 +1075,37 @@
     "refusal_lost": 1
    }
   },
+  "without_set_A": {
+   "sets": [
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "n_plan": 153,
+   "n_refusal": 314,
+   "base": {
+    "exact": 72,
+    "refusals": 186
+   },
+   "it4": {
+    "exact": 113,
+    "refusals": 261
+   },
+   "ship": {
+    "exact": 113,
+    "refusals": 260
+   },
+   "ship_vs_it4": {
+    "exact_gained": 0,
+    "exact_lost": 0,
+    "refusal_gained": 0,
+    "refusal_lost": 1
+   }
+  },
   "production_differs": []
  },
  "lm_blind_all": {
@@ -3282,6 +3313,7 @@
   },
   "v2_refusals": 352,
   "v2_plans": 119,
+  "v2_resolved": 471,
   "v2_unlabelled": 19,
   "v2_every": {
    "base": {
@@ -3567,6 +3599,50 @@
     "n_plan": 119,
     "refusals": 320,
     "n_refusal": 352
+   }
+  },
+  "first_all": {
+   "base": {
+    "exact": 83,
+    "n_plan": 171,
+    "refusals": 189,
+    "n_refusal": 319
+   },
+   "it1": {
+    "exact": 86,
+    "n_plan": 171,
+    "refusals": 211,
+    "n_refusal": 319
+   },
+   "it2": {
+    "exact": 108,
+    "n_plan": 171,
+    "refusals": 243,
+    "n_refusal": 319
+   },
+   "it3": {
+    "exact": 116,
+    "n_plan": 171,
+    "refusals": 253,
+    "n_refusal": 319
+   },
+   "it4": {
+    "exact": 127,
+    "n_plan": 171,
+    "refusals": 266,
+    "n_refusal": 319
+   },
+   "llmv0": {
+    "exact": 140,
+    "n_plan": 171,
+    "refusals": 297,
+    "n_refusal": 319
+   },
+   "llmv1": {
+    "exact": 135,
+    "n_plan": 171,
+    "refusals": 303,
+    "n_refusal": 319
    }
   }
  },
@@ -4914,7 +4990,7 @@
   "n_plan": 113,
   "n_ref": 268
  },
- "si_last": 63,
+ "si_last": 65,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -5243,7 +5319,7 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-28 19:11 UTC",
+   "fetched_local": "2026-12-28 20:51 UTC",
    "until_local": "2026-12-28 15:35 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
@@ -5364,9 +5440,52 @@
   },
   "pct_all": 8.7,
   "pct_mb": 17.3,
-  "alt_n": 150,
-  "alt_same": 15,
-  "pct_all_alt": 10.0
+  "alt_n": 133,
+  "alt_same": 14,
+  "pct_all_alt": 10.5,
+  "bounds": {
+   "both_matched_and_marked": 9,
+   "marked_by_either_session": 17,
+   "union_n": 175
+  },
+  "second_per_paper": {
+   "lloydprice2019_ibd": {
+    "n": 39,
+    "planned_same": 2
+   },
+   "shibl2025_oral_obesity": {
+    "n": 52,
+    "planned_same": 11
+   },
+   "huang2021_mbio": {
+    "n": 10,
+    "planned_same": 1
+   },
+   "zhou2019_prediabetes": {
+    "n": 32,
+    "planned_same": 0
+   }
+  },
+  "grid": {
+   "thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+   ],
+   "fragments": [
+    30,
+    40,
+    60
+   ],
+   "matched_min": 109,
+   "matched_max": 125,
+   "wp_min": 106,
+   "wp_max": 121,
+   "both_wp_min": 8,
+   "both_wp_max": 11,
+   "n_cells": 12
+  }
  },
  "own": {
   "data": {
@@ -5395,7 +5514,11 @@
      "nonIBD": 2.9582
     },
     "CD_vs_nonIBD_p": 3.317295207585015e-08,
-    "UC_vs_nonIBD_p": 0.06138484345879167
+    "UC_vs_nonIBD_p": 0.06138484345879167,
+    "gini_simpson_kruskal_H": 30.64,
+    "gini_simpson_kruskal_p": 2.217111195476875e-07,
+    "shannon_kruskal_H": 41.1,
+    "shannon_kruskal_p": 1.1878792501571782e-09
    },
    "platform_plan_as_generated": {
     "module": "microbiome_alpha",
@@ -5442,9 +5565,9 @@
    "platform_volcano_step": {
     "test_method": "mannwhitney",
     "transformation": "clr",
-    "UC significant": 0,
-    "nonIBD significant": 0,
-    "n_significant_total": 0
+    "UC significant": 64,
+    "nonIBD significant": 766,
+    "n_significant_total": 830
    },
    "reading": "differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper"
   },
@@ -5456,28 +5579,33 @@
      "UC": 3.1071,
      "nonIBD": 2.5146
     },
-    "kruskal_p": 9.226742496306486e-06
+    "kruskal_p": 9.226742496306486e-06,
+    "kruskal_H": 23.19
    },
    "platform_plan_as_generated": {
     "module": "metabolome_alpha",
-    "statistics_returned": {
-     "type": "analysis_result"
-    }
+    "statistics_returned": null
    },
    "reading": "differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic"
+  },
+  "_note_kruskal_H": "Kruskal-Wallis statistics and P values copied by script from ibd_own_data_independent.json on 2026-12-29 (the script was re-run after it was extended to record H; every other value is unchanged)",
+  "_platform": {
+   "what": "the platform's outputs copied by scripts/ibd_own_data_platform.py from the replay records; the papers' words, the independent computations and the readings are not touched",
+   "replay_date": "2026-12-29 04:47:02",
+   "corrected_run_date": null
   }
  },
  "replay": {
   "runs": 4,
   "steps": 60,
-  "complete": 50,
-  "error": 6,
+  "complete": 45,
+  "error": 11,
   "not_reached": 4,
   "repairs": 0,
   "corrections": 42,
   "own_steps": 19,
-  "own_complete": 15,
-  "own_error": 4,
+  "own_complete": 14,
+  "own_error": 5,
   "all_steps": 79,
   "corrected_steps": 2,
   "all_runs_steps": 81
@@ -5486,16 +5614,17 @@
   "runs": 5,
   "left_out": 7,
   "n": 72,
-  "uncorrected": 44,
-  "corrected": 28,
-  "written_identical": 40,
-  "written_different": 13,
-  "written_refused": 8,
-  "refused_both": 11,
+  "uncorrected": 45,
+  "corrected": 27,
+  "written_identical": 37,
+  "written_different": 8,
+  "written_refused": 13,
+  "refused_both": 14,
   "written_completes_only": 0,
   "changed": 21,
-  "corrected_identical": 7,
-  "uncorrected_identical": 33,
+  "corrected_identical": 6,
+  "uncorrected_identical": 31,
+  "replay_steps": 79,
   "rows": [
    {
     "plan": "huang2021_mbio",
@@ -5504,7 +5633,8 @@
     "module": "microbiome_pcoa",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized)"
+    "corrections": "distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "huang2021_mbio",
@@ -5513,25 +5643,28 @@
     "module": "metabolome_pca",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized)"
+    "corrections": "group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "huang2021_mbio",
     "dataset": "huang2021_261",
     "step": "step4_permanova",
     "module": "permanova",
-    "as_written": "written_different",
-    "error_as_written": "",
-    "corrections": "distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling)"
+    "as_written": "written_refused",
+    "error_as_written": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "corrections": "distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling)",
+    "replay": "completed"
    },
    {
     "plan": "huang2021_mbio",
     "dataset": "huang2021_261",
     "step": "step5_random_forest",
     "module": "random_forest",
-    "as_written": "written_different",
-    "error_as_written": "",
-    "corrections": "reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)"
+    "as_written": "written_refused",
+    "error_as_written": "random_forest returned an error: Metadata with group column required for Random Forest",
+    "corrections": "reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "huang2021_mbio",
@@ -5540,7 +5673,8 @@
     "module": "microbiome_marker",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
-    "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)"
+    "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "huang2021_mbio",
@@ -5549,7 +5683,8 @@
     "module": "metabolome_marker",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
-    "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)"
+    "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5558,7 +5693,8 @@
     "module": "outlier_detection",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5567,7 +5703,8 @@
     "module": "microbiome_pcoa",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5576,16 +5713,18 @@
     "module": "microbiome_alpha",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
     "dataset": "huang2021_261",
     "step": "step7_permanova_mb",
     "module": "permanova",
-    "as_written": "written_different",
-    "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym)"
+    "as_written": "written_refused",
+    "error_as_written": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5594,7 +5733,8 @@
     "module": "metabolome_pca",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5603,16 +5743,18 @@
     "module": "metabolome_alpha",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
     "dataset": "huang2021_261",
     "step": "step10_permanova_mbx",
     "module": "permanova",
-    "as_written": "written_different",
-    "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer)"
+    "as_written": "written_refused",
+    "error_as_written": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5621,7 +5763,8 @@
     "module": "maaslin3",
     "as_written": "written_different",
     "error_as_written": "",
-    "corrections": "fixed_effects: diagnosis -> Group (column_snap)"
+    "corrections": "fixed_effects: diagnosis -> Group (column_snap)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5630,16 +5773,18 @@
     "module": "metabolome_marker",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
-    "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
     "dataset": "huang2021_261",
     "step": "step13_rf",
     "module": "random_forest",
-    "as_written": "written_different",
-    "error_as_written": "",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "as_written": "written_refused",
+    "error_as_written": "random_forest returned an error: Metadata with group column required for Random Forest",
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5648,7 +5793,8 @@
     "module": "volcano",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
-    "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5657,7 +5803,8 @@
     "module": "mofa",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding",
-    "corrections": "group_column: diagnosis -> Group (column_synonym)"
+    "corrections": "group_column: diagnosis -> Group (column_synonym)",
+    "replay": "completed"
    },
    {
     "plan": "zhou2019_prediabetes",
@@ -5666,7 +5813,8 @@
     "module": "icc_stability",
     "as_written": "written_refused",
     "error_as_written": "ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass ",
-    "corrections": "subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized)"
+    "corrections": "subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5675,7 +5823,8 @@
     "module": "metabolome_marker",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD']",
-    "corrections": "reference_group: (module default) -> CD (default_reference)"
+    "corrections": "reference_group: (module default) -> CD (default_reference)",
+    "replay": "completed"
    },
    {
     "plan": "lloydprice2019_ibd",
@@ -5684,11 +5833,37 @@
     "module": "volcano",
     "as_written": "written_refused",
     "error_as_written": "ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD']",
-    "corrections": "reference_group: (module default) -> CD (default_reference)"
+    "corrections": "reference_group: (module default) -> CD (default_reference)",
+    "replay": "completed"
    }
   ],
-  "software_commit": "2de7487f4438117c65e4841d28f989aa2aae7746",
-  "date": "2026-12-29 02:44:17"
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "date": "2026-12-29 04:40:53",
+  "bridge": {
+   "n_joined": 72,
+   "cells": {
+    "both complete | as written different": 8,
+    "both complete | as written identical": 33,
+    "both complete | as written refused as written": 13,
+    "replay complete | ablation complete": 54,
+    "replay not reached | ablation complete": 4,
+    "replay refused | ablation error": 14
+   },
+   "replay_complete": 54,
+   "rc_ablation_complete": 54,
+   "rc_ablation_refused": 0,
+   "replay_refused": 14,
+   "rr_ablation_refused": 14,
+   "rr_ablation_complete": 0,
+   "replay_not_reached": 4,
+   "rn_ablation_complete": 4,
+   "rn_ablation_refused": 0,
+   "replay_complete_after_retry": 0,
+   "both_complete_as_written_identical": 33,
+   "both_complete_as_written_different": 8,
+   "both_complete_as_written_refused": 13,
+   "sentence": "Joined on plan, dataset and step, the two records agree: of the 54 steps the live replay completed, 54 complete here too; of the 14 it refused, 14 are refused alike; of the four it never reached, because a dependency had failed, four complete when run alone."
+  }
  },
  "probes": {
   "n": 455,
@@ -6187,17 +6362,19 @@
   }
  },
  "coverage_second": {
-  "first": 102,
-  "second": 91,
-  "matched": 82,
-  "v4": 76,
-  "v3": 78,
-  "wp": 81,
-  "first_wp": 9,
-  "second_wp": 10,
+  "first": 161,
+  "second": 133,
+  "matched": 119,
+  "v4": 101,
+  "v3": 104,
+  "wp": 116,
+  "first_wp": 10,
+  "second_wp": 11,
   "both_wp": 9,
+  "n_papers": 4,
   "per_paper": {
    "lloydprice2019_ibd": {
+    "second_date": "2026-12-28",
     "first_n": 49,
     "second_n": 39,
     "first_counts": {
@@ -6332,6 +6509,7 @@
     "both_with_parameters": 2
    },
    "shibl2025_oral_obesity": {
+    "second_date": "2026-12-28",
     "first_n": 53,
     "second_n": 52,
     "first_counts": {
@@ -6414,6 +6592,216 @@
     "first_with_parameters_among_matched": 7,
     "second_with_parameters_among_matched": 8,
     "both_with_parameters": 7
+   },
+   "huang2021_mbio": {
+    "second_date": "2026-12-29",
+    "first_n": 19,
+    "second_n": 10,
+    "first_counts": {
+     "planned, same": 2,
+     "planned, different": 3,
+     "planned, partial": 2,
+     "not planned": 12
+    },
+    "second_counts": {
+     "planned, same": 1,
+     "planned, different": 2,
+     "planned, partial": 1,
+     "not planned": 6
+    },
+    "only_first": [
+     {
+      "n": 3,
+      "verdict": "not planned",
+      "analysis": "Genus-level agglomeration of taxonomically assigned sequences"
+     },
+     {
+      "n": 5,
+      "verdict": "not planned",
+      "analysis": "Pooled QC samples for system stability (targeted and untargeted batches)"
+     },
+     {
+      "n": 7,
+      "verdict": "not planned",
+      "analysis": "Missing-value imputation (half of minimum value)"
+     },
+     {
+      "n": 10,
+      "verdict": "planned, partial",
+      "analysis": "PCoA of plaque microbiome"
+     },
+     {
+      "n": 12,
+      "verdict": "planned, different",
+      "analysis": "PERMANOVA variance explained, plaque microbiome (each variable fitted independently)"
+     },
+     {
+      "n": 13,
+      "verdict": "not planned",
+      "analysis": "PERMANOVA variance explained, plaque metabolome (each variable fitted independently)"
+     },
+     {
+      "n": 16,
+      "verdict": "planned, same",
+      "analysis": "Differential abundance of microbial taxa between time points or groups"
+     },
+     {
+      "n": 17,
+      "verdict": "planned, different",
+      "analysis": "Differential abundance of plaque metabolites between time points or groups"
+     },
+     {
+      "n": 18,
+      "verdict": "not planned",
+      "analysis": "Differential abundance of salivary cytokines between time points or groups"
+     }
+    ],
+    "only_second": [],
+    "unmatched_steps_first": [
+     "step5_random_forest",
+     "step8_procrustes",
+     "step10_functional_prediction"
+    ],
+    "unmatched_steps_second": [
+     "step5_random_forest",
+     "step8_procrustes",
+     "step10_functional_prediction"
+    ],
+    "matched": 10,
+    "verdict4_agree": 7,
+    "verdict3_agree": 7,
+    "with_parameters_agree": 8,
+    "first_with_parameters_among_matched": 1,
+    "second_with_parameters_among_matched": 1,
+    "both_with_parameters": 0
+   },
+   "zhou2019_prediabetes": {
+    "second_date": "2026-12-29",
+    "first_n": 40,
+    "second_n": 32,
+    "first_counts": {
+     "planned, same": 0,
+     "planned, different": 13,
+     "planned, partial": 0,
+     "not planned": 27
+    },
+    "second_counts": {
+     "planned, same": 0,
+     "planned, different": 6,
+     "planned, partial": 1,
+     "not planned": 25
+    },
+    "only_first": [
+     {
+      "n": 3,
+      "verdict": "not planned",
+      "analysis": "16S read processing and quality control"
+     },
+     {
+      "n": 5,
+      "verdict": "not planned",
+      "analysis": "mWGS read processing"
+     },
+     {
+      "n": 8,
+      "verdict": "not planned",
+      "analysis": "LC–MS feature processing and filtering"
+     },
+     {
+      "n": 15,
+      "verdict": "planned, different",
+      "analysis": "Log transformation of metabolite and protein intensities"
+     },
+     {
+      "n": 17,
+      "verdict": "not planned",
+      "analysis": "Microbial taxa and gene prevalence filtering"
+     },
+     {
+      "n": 19,
+      "verdict": "not planned",
+      "analysis": "Cohort and individual interquartile range"
+     },
+     {
+      "n": 21,
+      "verdict": "not planned",
+      "analysis": "Variance explained by fixed factors (ANOVA)"
+     },
+     {
+      "n": 23,
+      "verdict": "not planned",
+      "analysis": "Individuality score"
+     },
+     {
+      "n": 30,
+      "verdict": "not planned",
+      "analysis": "Transcriptome size-factor normalisation and log(x + 0.5)"
+     },
+     {
+      "n": 34,
+      "verdict": "not planned",
+      "analysis": "Classifier data preparation (VST, size factor, z-transformation)"
+     },
+     {
+      "n": 36,
+      "verdict": "planned, different",
+      "analysis": "Within-individual correlation network (rmcorr)"
+     },
+     {
+      "n": 38,
+      "verdict": "planned, different",
+      "analysis": "Microbiome–host network (CLR + rmcorr)"
+     },
+     {
+      "n": 40,
+      "verdict": "not planned",
+      "analysis": "Personal outlier analysis"
+     }
+    ],
+    "only_second": [
+     {
+      "n": 6,
+      "verdict": "not planned",
+      "analysis": "Metagenomic shotgun read processing"
+     },
+     {
+      "n": 15,
+      "verdict": "not planned",
+      "analysis": "Cohort and individual interquartile-range dispersion analysis"
+     },
+     {
+      "n": 18,
+      "verdict": "not planned",
+      "analysis": "Longitudinal associations with time (rmcorr/LME, FDR)"
+     },
+     {
+      "n": 21,
+      "verdict": "planned, different",
+      "analysis": "Metabolite differences between insulin-resistant and insulin-sensitive baselines"
+     },
+     {
+      "n": 32,
+      "verdict": "not planned",
+      "analysis": "Outlier analysis via per-subject Z-scores"
+     }
+    ],
+    "unmatched_steps_first": [
+     "step5_mb_alpha",
+     "step6_mb_permanova"
+    ],
+    "unmatched_steps_second": [
+     "step5_mb_alpha",
+     "step6_mb_permanova",
+     "step7_met_pca",
+     "step11_wgcna"
+    ],
+    "matched": 27,
+    "verdict4_agree": 18,
+    "verdict3_agree": 19,
+    "with_parameters_agree": 27,
+    "first_with_parameters_among_matched": 0,
+    "second_with_parameters_among_matched": 0,
+    "both_with_parameters": 0
    }
   },
   "per_paper_discordant": {
@@ -6476,6 +6864,175 @@
      "first_plan": "step3_microbiome_alpha",
      "second_plan": null,
      "quote": "Kruskal–Wallis test was used to assess the differences in species richness between groups, with Dunn’s post-hoc applied for pairwise comparisons.",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ],
+   "huang2021_mbio": [
+    {
+     "first_n": 19,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, same",
+     "first_analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+     "second_analysis": "Spearman co-occurrence network of multi-omics features (|rho|>0.6, FDR p<0.05, Cytoscape)",
+     "first_plan": "step9_cross_correlation",
+     "second_plan": "step9_cross_correlation",
+     "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05).",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 15,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, partial",
+     "first_analysis": "CLR transformation of microbial taxonomic profiles",
+     "second_analysis": "Differential abundance analysis of all measurement types (CLR for taxa, custom R functions)",
+     "first_plan": "step6_microbiome_marker",
+     "second_plan": "step6_microbiome_marker",
+     "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 14,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+     "second_analysis": "PERMANOVA variance quantification per variable (adonis)",
+     "first_plan": null,
+     "second_plan": "step4_permanova",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
+   ],
+   "zhou2019_prediabetes": [
+    {
+     "first_n": 39,
+     "second_n": 31,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "SparCC microbial–microbial network",
+     "second_analysis": "SparCC microbial co-occurrence networks with bootstrapping",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 33,
+     "second_n": 27,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Fuzzy c-means clustering of temporal patterns",
+     "second_analysis": "Fuzzy c-means clustering of temporal response patterns",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Paired t-test per event category",
+     "second_analysis": "Paired t-tests per event stage versus personal baseline",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 22,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "AUC test for differential 'omics during stress events",
+     "second_analysis": "AUC test for stress-event differential signatures",
+     "first_plan": "step8_mb_marker",
+     "second_plan": null,
+     "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) te",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Association with SSPG (partial Pearson correlation)",
+     "second_analysis": "Between-individual associations with SSPG (partial correlation)",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "log2(n + 1) transformation of transcript counts",
+     "second_analysis": "Log transformation of MS intensities and transcript counts",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "while transcripts read counts were log2(n + 1) transformed",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 29,
+     "quote_similarity": 0.93,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Association with time (rmcorr)",
+     "second_analysis": "Within-individual cross-omics correlations (rmcorr; CLR+rmcorr)",
+     "first_plan": null,
+     "second_plan": "step10_cross_corr",
+     "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 37,
+     "second_n": 30,
+     "quote_similarity": 0.7,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Between-individual correlation network (partial correlation)",
+     "second_analysis": "Between-individual cohort-level correlation networks (pcor)",
+     "first_plan": "step10_cross_corr",
+     "second_plan": null,
+     "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression p",
      "verdict4": false,
      "verdict3": false,
      "with_parameters": true
@@ -7716,6 +8273,565 @@
      "verdict3": true,
      "with_parameters": true
     }
+   ],
+   "huang2021_mbio": [
+    {
+     "first_n": 19,
+     "second_n": 10,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, partial",
+     "second_verdict": "planned, same",
+     "first_analysis": "Spearman correlation co-occurrence network of multi-omics features (Cytoscape)",
+     "second_analysis": "Spearman co-occurrence network of multi-omics features (|rho|>0.6, FDR p<0.05, Cytoscape)",
+     "first_plan": "step9_cross_correlation",
+     "second_plan": "step9_cross_correlation",
+     "quote": "molecular features from the multi-omics datasets, we identified significant associations between them using the Spearman correlation (|rho|>0.6; FDR p<0.05).",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 15,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, same",
+     "second_verdict": "planned, partial",
+     "first_analysis": "CLR transformation of microbial taxonomic profiles",
+     "second_analysis": "Differential abundance analysis of all measurement types (CLR for taxa, custom R functions)",
+     "first_plan": "step6_microbiome_marker",
+     "second_plan": "step6_microbiome_marker",
+     "quote": "central-log-ratio (CLR) transformation for microbial taxonomic profiles",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": false
+    },
+    {
+     "first_n": 14,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "PERMANOVA variance explained, salivary cytokines (each variable fitted independently)",
+     "second_analysis": "PERMANOVA variance quantification per variable (adonis)",
+     "first_plan": null,
+     "second_plan": "step4_permanova",
+     "quote": "variance explained in plaque microbiome, metabolome and salivary cytokines profiles were calculated using PERMANOVA",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 7,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "PCoA of plaque metabolome",
+     "second_analysis": "PCoA ordination on a range of distance metrics (vegan, ape)",
+     "first_plan": "step3_metabolome_pca",
+     "second_plan": "step2_microbiome_pcoa",
+     "quote": "PCoA analysis on a range of distance metrics was performed in R using the vegan and ape package.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 9,
+     "second_n": 6,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Cytokine concentration from five-parameter standard-curve fit (xPONENT)",
+     "second_analysis": "Cytokine concentration calculation: five-parameter fit with cubic-spline interpolation beyond LOD",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Cytokine concentrations were calculated by xPONENT build 4.2.1441.0 (Luminex Corp.) using a five-parameter fit algorithm.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 8,
+     "second_n": 5,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Peak-area normalization relative to mean total area per sample",
+     "second_analysis": "Metabolome normalization: half-minimum missing-value replacement and total-area peak normalization",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Peak areas were normalized relative to the mean of the total area of a sample.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 4,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM)",
+     "second_analysis": "Targeted metabolite identification and peak integration (Tracefinder, MRM)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Tracefinder (Thermo, USA) was applied for metabolite identification and peak integration. The peaks were manually checked for the analysis.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "OTU clustering at 97% similarity against OralCore database",
+     "second_analysis": "OTU clustering at 97% with OralCore database and genus-level agglomeration (Parallel-Meta 3)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Clustering of OTUs was conducted at the 97% similarity level using the OralCore database (38)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 0.9,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "16S raw-read preprocessing (QIIME 1.9.1 pipeline)",
+     "second_analysis": "16S raw-read pre-processing (QIIME v1.9.1 pipeline)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "raw sequences were pre-processed following the standard QIIME (v.1.9.1) pipeline (37)",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 4,
+     "quote_similarity": 0.66,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence",
+     "second_analysis": "Untargeted metabolite identification via in-house MS/MS library with LS score >30 confidence",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Tracefinder (Thermo, USA) was used for metabolite identification based on MS/MS fragment matching. LS score was applied to confirm the confidence of metabolite ",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    }
+   ],
+   "zhou2019_prediabetes": [
+    {
+     "first_n": 39,
+     "second_n": 31,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "SparCC microbial–microbial network",
+     "second_analysis": "SparCC microbial co-occurrence networks with bootstrapping",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "In the second approach, we used SparCC72 to construct a microbial–microbial network over repeated measurements73 (Fig. 5a, b)",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 35,
+     "second_n": 28,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "L1-regularised logistic regression and SVM classification",
+     "second_analysis": "Stress-event classification with L1-regularized LR and SVM",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We executed LR and SVM for our prediction models, as implemented in python package sklearn. For both methods, l1 regularization is used to encourage the sparsit",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 33,
+     "second_n": 27,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Fuzzy c-means clustering of temporal patterns",
+     "second_analysis": "Fuzzy c-means clustering of temporal response patterns",
+     "first_plan": "step11_wgcna",
+     "second_plan": null,
+     "quote": "we used longitudinal pattern recognition using fuzzy c-means68 clustering across all the data. We first used the elbow method",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 32,
+     "second_n": 26,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Ingenuity pathway analysis",
+     "second_analysis": "IPA integrated canonical pathway enrichment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We applied ingenuity pathway analysis (IPA)67 to search for enriched pathways in our list of differentially expressed ’omics molecules",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 31,
+     "second_n": 25,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "DESeq2 comparison for stage-wise transcript tests",
+     "second_analysis": "DESeq2 differential expression comparison for transcripts",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we compared the performance of the paired t-test with the DESeq2 method for differential analyses of transcriptome data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 29,
+     "second_n": 24,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Paired t-test per event category",
+     "second_analysis": "Paired t-tests per event stage versus personal baseline",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "In order to assess differential changes per each event category (that is, only EE versus personal baseline), we used the paired t-test",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 28,
+     "second_n": 23,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Linear regression with time covariate (benchmark for AUC test)",
+     "second_analysis": "Linear regression with time covariate (comparison to AUC test)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "we compared the AUC performance with one of the standard methods for longitudinal analysis, that is, linear regression (LR) analysis with the time covariate",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 27,
+     "second_n": 22,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "AUC test for differential 'omics during stress events",
+     "second_analysis": "AUC test for stress-event differential signatures",
+     "first_plan": "step8_mb_marker",
+     "second_plan": null,
+     "quote": "temporal changes in ’omics molecules that deviated from the personal baseline over the course of stress events, we implemented the area under the curve (AUC) te",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 26,
+     "second_n": 20,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Insulin-resistant versus insulin-sensitive association in healthy baseline",
+     "second_analysis": "Gut taxon differences between insulin-resistant and insulin-sensitive baselines",
+     "first_plan": "step8_mb_marker",
+     "second_plan": "step8_mb_marker",
+     "quote": "insulin-resistant/insulin-sensitive classification was first applied as dummy variables (insulin-sensitive as 0, insulin-resistant as 1) before further analyses",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 25,
+     "second_n": 19,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Association with SSPG (partial Pearson correlation)",
+     "second_analysis": "Between-individual associations with SSPG (partial correlation)",
+     "first_plan": "step9_met_marker",
+     "second_plan": null,
+     "quote": "Pearson correlation was used after linear transformation, normalization and correction for BMI, age and sex using the R ppcor package",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 22,
+     "second_n": 17,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "NMDS of healthy visits",
+     "second_analysis": "MDS ordination of healthy visits with individuality score",
+     "first_plan": "step4_mb_pcoa",
+     "second_plan": "step4_mb_pcoa",
+     "quote": "The distance among healthy visits were calculated using Manhattan method in metaMDSdist() function from R vegan package and the MDS analysis using metaMDS() wit",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 20,
+     "second_n": 16,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, partial",
+     "first_analysis": "Healthy baseline variance decomposition (LME, ICC)",
+     "second_analysis": "ICC variance decomposition via LME models",
+     "first_plan": "step12_icc_stability",
+     "second_plan": "step12_icc_stability",
+     "quote": "lmer(Exp ~ 1 + Days + A1C + SSPG + FPG + (1|SubjectID), data = data set, REML = FALSE)",
+     "verdict4": false,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 18,
+     "second_n": 14,
+     "quote_similarity": 1.0,
+     "first_verdict": "planned, different",
+     "second_verdict": "planned, different",
+     "first_analysis": "Arcsine transformation of microbial taxa and genes",
+     "second_analysis": "Arcsine transformation of microbial taxa and genes",
+     "first_plan": "step2_norm_microbiome",
+     "second_plan": "step2_norm_microbiome",
+     "quote": "Microbial taxa and genes were arcsine transformed for downstream linear analyses62,63",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 16,
+     "second_n": 13,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "log2(n + 1) transformation of transcript counts",
+     "second_analysis": "Log transformation of MS intensities and transcript counts",
+     "first_plan": null,
+     "second_plan": "step3_norm_metabolome",
+     "quote": "while transcripts read counts were log2(n + 1) transformed",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 14,
+     "second_n": 12,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Luminex cross-batch correction",
+     "second_analysis": "Cytokine inter-batch correction with shared controls",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Results from different batches were further corrected using controls and replicates shared between batches",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 13,
+     "second_n": 11,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Proteomics batch correction by PC subtraction",
+     "second_analysis": "Proteomics batch-effect removal by principal component subtraction",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "To reduce batch effects, we performed subtraction of the principal components showing a major batch bias using Perseus61 1.4.2.40",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 11,
+     "second_n": 9,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Metabolite annotation",
+     "second_analysis": "Metabolite annotation by retention time and MS/MS matching",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "among which 431 were identified by matching retention time and fragmentation spectra to authentic standards or by comparing fragmentation spectra to public repo",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 10,
+     "second_n": 8,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "LOESS normalisation of MS signal drift",
+     "second_analysis": "LOESS normalization of MS signal drift",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Each metabolic feature signal drift with time was independently corrected by fitting a LOESS curve to the MS signal measured in QCs",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 9,
+     "second_n": 7,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "KNN imputation of metabolomics missing values",
+     "second_analysis": "Metabolomics feature filtering and KNN imputation",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "missing values were imputed using the k-nearest neighbours method",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 7,
+     "second_n": 4,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "xCell PBMC cell-type deconvolution",
+     "second_analysis": "xCell PBMC cell-type deconvolution",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "We also used the xCell algorithm56 to deconvolute PBMC cell types based on RNA-seq data",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 6,
+     "second_n": 3,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Transcriptome low-count gene filtering",
+     "second_analysis": "RNA-seq gene and sample filtering",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "For data preprocessing, we first removed genes with average read counts over all samples smaller than 0.5.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 4,
+     "second_n": 5,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "16S OTU picking and taxonomic assignment",
+     "second_analysis": "16S amplicon QC, OTU picking and taxonomy assignment",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "amplicon sequences were clustered and operational taxonomic units (OTU) picked by Usearch against GreenGenes database",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 2,
+     "second_n": 2,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "RNA-seq alignment and quantification",
+     "second_analysis": "RNA-seq read alignment and transcript quantification",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "The TopHat package53 was used to align the reads to the hg19 reference genome",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 1,
+     "second_n": 1,
+     "quote_similarity": 1.0,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "Exome variant calling",
+     "second_analysis": "Exome variant calling (in-house automated pipeline)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Variant calling was performed using an in-house developed automated pipeline52.",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 24,
+     "second_n": 29,
+     "quote_similarity": 0.93,
+     "first_verdict": "not planned",
+     "second_verdict": "planned, different",
+     "first_analysis": "Association with time (rmcorr)",
+     "second_analysis": "Within-individual cross-omics correlations (rmcorr; CLR+rmcorr)",
+     "first_plan": null,
+     "second_plan": "step10_cross_corr",
+     "quote": "We used rmcorr64, a method that is close to a null multilevel model of varying intercept and a common slope for each individual",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    },
+    {
+     "first_n": 12,
+     "second_n": 10,
+     "quote_similarity": 0.75,
+     "first_verdict": "not planned",
+     "second_verdict": "not planned",
+     "first_analysis": "SWATH proteomics processing and quantification",
+     "second_analysis": "SWATH-MS proteomics processing (pyProphet, TRIC, top3)",
+     "first_plan": null,
+     "second_plan": null,
+     "quote": "Peak groups from individual runs were statistically scored with pyProphet59 and all runs were aligned using TRIC60 to produce a final data matrix with 1% FDR at",
+     "verdict4": true,
+     "verdict3": true,
+     "with_parameters": true
+    },
+    {
+     "first_n": 37,
+     "second_n": 30,
+     "quote_similarity": 0.7,
+     "first_verdict": "planned, different",
+     "second_verdict": "not planned",
+     "first_analysis": "Between-individual correlation network (partial correlation)",
+     "second_analysis": "Between-individual cohort-level correlation networks (pcor)",
+     "first_plan": "step10_cross_corr",
+     "second_plan": null,
+     "quote": "This first takes the median value of all healthy visits per subject, linearly transforms and then corrects for sex, age and BMI before applying the regression p",
+     "verdict4": false,
+     "verdict3": false,
+     "with_parameters": true
+    }
    ]
   }
  },
@@ -7997,10 +9113,10 @@
   }
  },
  "tests": {
-  "passed": 1845,
+  "passed": 1847,
   "failed": 0,
   "skipped": 2,
-  "total": 1847,
+  "total": 1849,
   "planner": 399
  },
  "acceptance": {
@@ -8055,9 +9171,9 @@
   }
  },
  "ledger": {
-  "n": 132,
-  "tokens_m": 505.9,
-  "out_k": 7981,
+  "n": 139,
+  "tokens_m": 509.9,
+  "out_k": 8269,
   "planning_min": 86677,
   "planning_max": 360218
  },
@@ -8126,7 +9242,7 @@
   "lm_exact": 14
  },
  "v9": {
-  "software_commit": "2d91b4e",
+  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
   "modules": {
    "n": 80,
    "categories": {
@@ -8162,6 +9278,651 @@
    ],
    "integration": 31,
    "multiomics_share": 39
+  },
+  "engine": {
+   "n_modules": 80,
+   "n_ran": 74,
+   "n_complete": 74,
+   "n_states": 28,
+   "n_silent": 46,
+   "not_complete": {},
+   "by_fidelity": {
+    "approximation|silent": 2,
+    "approximation|states": 2,
+    "in the style of|states": 7,
+    "not stated|silent": 38,
+    "not stated|states": 6,
+    "published software|silent": 2,
+    "published software|states": 5,
+    "reimplementation|silent": 4,
+    "reimplementation|states": 8
+   },
+   "classes": {
+    "ps": {
+     "states": 5,
+     "n": 7
+    },
+    "ri": {
+     "states": 8,
+     "n": 12
+    },
+    "is": {
+     "states": 7,
+     "n": 7
+    },
+    "ap": {
+     "states": 2,
+     "n": 4
+    },
+    "ns": {
+     "states": 6,
+     "n": 44
+    }
+   },
+   "not_run": [
+    "functional_prediction",
+    "knowledge_linked_association",
+    "pathway_kegg",
+    "source_tracking",
+    "strain_analyzer",
+    "unifrac"
+   ],
+   "rows": [
+    {
+     "module": "adjusted_association",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controll; adjusted-association-python"
+    },
+    {
+     "module": "aldex2",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; is_approximation; statistics.engine",
+     "value": "True; python::aldex2-style"
+    },
+    {
+     "module": "ancom_bc",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "statistics.engine",
+     "value": "R::ANCOMBC"
+    },
+    {
+     "module": "anosim",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "batch_correction",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "combat_params.engine",
+     "value": "R::sva::ComBat_seq"
+    },
+    {
+     "module": "bidirectional_mediation",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "causal_effect",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "cross_correlation",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "cross_omics_gbdt",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "cross_site_concordance",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "cross_site_network",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "cross_site_permanova",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "data_validator",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "diablo",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "R::mixOmics::block.splsda; Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-o"
+    },
+    {
+     "module": "differential_prevalence",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "dmi",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "dysbiosis_index",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "enterotype",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "envfit",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "gbdt_interaction",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "halla",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioi; halla-python"
+    },
+    {
+     "module": "heatmap",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "icc_stability",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "icluster",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Shen, Olshen & Ladanyi 2009, Integrative clustering of multiple genomic data types using a joint latent variable model w; icluster-numpy"
+    },
+    {
+     "module": "imputation",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "imputation_summary.engine",
+     "value": "python::sklearn.KNNImputer"
+    },
+    {
+     "module": "integration_strategy",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "LogisticRegression (scikit-learn); Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026) (doi:10.1038/s41564-026-02328-0) -- early/late integ"
+    },
+    {
+     "module": "layer_association",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with ; layer-association-python"
+    },
+    {
+     "module": "maaslin3",
+     "fidelity": "approximation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "mantel_test",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "mantel.engine",
+     "value": "python::skbio.stats.distance.mantel"
+    },
+    {
+     "module": "mefisto",
+     "fidelity": "approximation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine",
+     "value": "Python::PCA+GAM"
+    },
+    {
+     "module": "melonnpan",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "ElasticNetCV (scikit-learn), MelonnPan-style; Mallick H, Franzosa EA, McIver LJ, et al. 2019, Nat. Commun. 10:3136, doi:10.1038/s41467-019-10927-1 [MelonnPan]"
+    },
+    {
+     "module": "metabolic_contribution",
+     "fidelity": "approximation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "metabolite_class_enrichment",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "metabolome_alpha",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "metabolome_marker",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "metabolome_pca",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "microbiome_alpha",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "microbiome_marker",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "microbiome_nmds",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "microbiome_pcoa",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "mimenet",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "MLPRegressor (scikit-learn), MiMeNet-style; Reiman D, Layden BT, Dai Y, et al. 2021, MiMeNet, PLoS Comput. Biol. 17:e1009021, doi:10.1371/journal.pcbi.1009021 [MiMe"
+    },
+    {
+     "module": "mmvec",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1; mmvec-numpy"
+    },
+    {
+     "module": "mofa",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; parameters.engine; provenance.engine",
+     "value": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal s; auto"
+    },
+    {
+     "module": "network_sparcc",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "normalization",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "o2pls",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "omics_qc",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question; in the style of"
+    },
+    {
+     "module": "opls_da",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "outlier_detection",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "paired_differential_test",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "statistics.engine",
+     "value": "python::scipy.stats.wilcoxon"
+    },
+    {
+     "module": "partial_mantel",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput; partial-mantel-python"
+    },
+    {
+     "module": "permanova",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "permanova_strata",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "statistics.engine",
+     "value": "R::vegan::adonis2"
+    },
+    {
+     "module": "power_analysis",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "procrustes",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "procrustes.engine",
+     "value": "python::scipy.spatial.procrustes"
+    },
+    {
+     "module": "random_forest",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "rarefaction",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "rda",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "report_generator",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "rgcca",
+     "fidelity": "approximation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "r_engine_used",
+     "value": "False"
+    },
+    {
+     "module": "sample_linkage",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose cross-layer sample-correspondence ; in the style of"
+    },
+    {
+     "module": "snf",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Wang et al. 2014, Similarity network fusion for aggregating data types on a genomic scale, Nat. Methods 11:333-337 (2014; reimplementation"
+    },
+    {
+     "module": "songbird",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "sparse_cca",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "spatial_gradient",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "spiec_easi",
+     "fidelity": "reimplementation",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; r_engine_used",
+     "value": "False; python::spiec-easi"
+    },
+    {
+     "module": "spls",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Le Cao KA, Martin PGA, Robert-Granie C, Besse P. Sparse canonical methods for biological data integration: application t; R::mixOmics::spls"
+    },
+    {
+     "module": "taxonomy_bar",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "tsne",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "umap",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "upset",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "validation_plan",
+     "fidelity": "in the style of",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153 (the review behind Meta2bAnalyst's eight-step protocol; the; in the style of"
+    },
+    {
+     "module": "volcano",
+     "fidelity": "not stated",
+     "dataset": "multi-omics",
+     "states": false,
+     "where": "—",
+     "value": "—"
+    },
+    {
+     "module": "wgcna",
+     "fidelity": "published software",
+     "dataset": "multi-omics",
+     "states": true,
+     "where": "engine; provenance.engine; provenance.fidelity",
+     "value": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules"
+    }
+   ],
+   "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+   "date": "2026-12-29"
   },
   "plan_sources": {
    "n": 4
@@ -8241,7 +10002,7 @@
   "builder_playbooks_where_it_refused_alike": 1,
   "determinism": {
    "procrustes_fits": 5,
-   "procrustes_spread_before": "3.7 × 10⁻⁸",
+   "procrustes_spread_before": "3.3 × 10⁻⁸",
    "procrustes_m2": "0.9096",
    "procrustes_identical_before": false,
    "procrustes_identical_after": true,
@@ -8277,8 +10038,8 @@
     "needs a table type not uploaded": 22,
     "not available: reference input not shipped": 7,
     "needs user-supplied knowledge": 5,
-    "the data lack the structure the method needs": 3,
     "needs counts, not relative abundances": 3,
+    "the data lack the structure the method needs": 3,
     "needs more samples or features": 2,
     "needs a reference server (offline in this run)": 1
    }
@@ -8531,6 +10292,18 @@
     ]
    }
   },
+  "refusal_reading": {
+   "n": 260,
+   "same_class": 260,
+   "kappa": 1.0,
+   "names_missing_input": 238,
+   "names_condition": 14,
+   "environment": 8,
+   "fault": 0,
+   "unclear": 0,
+   "fault_signatures": 0,
+   "read_texts_identical_to_release_matrix": true
+  },
   "demos": {
    "n": 7,
    "n_public": 3,
@@ -8624,6 +10397,37 @@
    "repairs": 0,
    "repair_kinds": {}
   },
+  "x86": {
+   "summary_identical_to_arm64": true,
+   "playbooks_tried": 9,
+   "plans_identical": 9,
+   "layouts_identical": 9,
+   "runs_identical_between_repeats": 9,
+   "runs_identical_after_round_trip": 9,
+   "steps_per_run": 93,
+   "statistics_compared": 92,
+   "within_host_max_relative_difference": 0.0,
+   "across_hosts_steps_compared": 87,
+   "across_hosts_identical": 68,
+   "across_hosts_differing": 19,
+   "across_hosts_max_relative_difference": 0.0025392926493294325,
+   "across_hosts_max_relative_difference_sci": "2.5 × 10⁻³",
+   "across_hosts_largest_module": "integration_strategy",
+   "across_hosts_modules_differing": [
+    "diablo",
+    "icluster",
+    "integration_strategy",
+    "mantel_test",
+    "microbiome_alpha",
+    "mmvec",
+    "mofa",
+    "permanova_strata",
+    "procrustes",
+    "snf",
+    "wgcna"
+   ],
+   "github_run": "52370171545"
+  },
   "fixture_tests": {
    "file": "test_playbooks.py",
    "tests": 41,
@@ -8648,13 +10452,290 @@
     "zhang2026_multisite",
     "zhou2019_prediabetes"
    ]
+  },
+  "registry_at_capture": 56,
+  "registry_at_freeze": 66
+ },
+ "adversarial": {
+  "_meta": "Adversarial entity-resolution evaluation over real metadata schemas of the six curated collections. Perturbations of each dataset's design column (case, separator, decoration, truncation/deletion typos) must resolve back to the target; mis-resolution = resolving to a different real column; decoy test adds a near-duplicate column (refusal or either hit is acceptable); guard test checks fuzzy-tier hits on outcome-typed (numeric) lookups.",
+  "synonym_table_loaded": true,
+  "n_probes": 32,
+  "correct": 31,
+  "mis_resolution": 0,
+  "unresolved": 1,
+  "accuracy": 0.9688,
+  "mis_resolution_rate": 0.0,
+  "decoy_acceptable_rate": 1.0,
+  "outcome_guard_ok_rate": 1.0,
+  "per_dataset": {
+   "hmp2_ibdmdb_2019": {
+    "n_columns": 16,
+    "target": "diagnosis",
+    "rows": [
+     {
+      "kind": "upper",
+      "value": "DIAGNOSIS",
+      "resolved": "diagnosis",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic",
+      "value": "diagnosis_group",
+      "resolved": "diagnosis",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic2",
+      "value": "diagnosis_grp",
+      "resolved": "diagnosis",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "typo_trunc",
+      "value": "diagnosi",
+      "resolved": "diagnosis",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "typo_del",
+      "value": "dagnosis",
+      "resolved": "diagnosis",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "exact",
+      "value": "diagnosis",
+      "resolved": "diagnosis",
+      "method": "exact",
+      "ok": true
+     }
+    ]
+   },
+   "agp_2018": {
+    "n_columns": 18,
+    "target": "bmi_cat",
+    "rows": [
+     {
+      "kind": "upper",
+      "value": "BMI_CAT",
+      "resolved": "bmi_cat",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "sep",
+      "value": "bmi-cat",
+      "resolved": "bmi_cat",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic",
+      "value": "bmi_cat_group",
+      "resolved": "bmi_cat",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic2",
+      "value": "bmi_cat_grp",
+      "resolved": "bmi_cat",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "typo_trunc",
+      "value": "bmi_ca",
+      "resolved": "bmi_cat",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "typo_del",
+      "value": "bi_cat",
+      "resolved": "bmi_cat",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "exact",
+      "value": "bmi_cat",
+      "resolved": "bmi_cat",
+      "method": "exact",
+      "ok": true
+     }
+    ]
+   },
+   "emp_release1_2017": {
+    "n_columns": 76,
+    "target": "empo_3",
+    "rows": [
+     {
+      "kind": "upper",
+      "value": "EMPO_3",
+      "resolved": "empo_3",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "sep",
+      "value": "empo-3",
+      "resolved": "empo_3",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic",
+      "value": "empo_3_group",
+      "resolved": "empo_3",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic2",
+      "value": "empo_3_grp",
+      "resolved": "empo_3",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "typo_trunc",
+      "value": "empo_",
+      "resolved": null,
+      "method": null,
+      "ok": false
+     },
+     {
+      "kind": "typo_del",
+      "value": "epo_3",
+      "resolved": "empo_3",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "exact",
+      "value": "empo_3",
+      "resolved": "empo_3",
+      "method": "exact",
+      "ok": true
+     }
+    ]
+   },
+   "thomas2019_crc_shotgun": {
+    "n_columns": 2,
+    "target": "Group",
+    "rows": [
+     {
+      "kind": "upper",
+      "value": "GROUP",
+      "resolved": "Group",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic",
+      "value": "Group_group",
+      "resolved": "Group",
+      "method": "synonym",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic2",
+      "value": "Group_grp",
+      "resolved": "Group",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "typo_trunc",
+      "value": "Grou",
+      "resolved": "Group",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "exact",
+      "value": "Group",
+      "resolved": "Group",
+      "method": "exact",
+      "ok": true
+     }
+    ]
+   },
+   "moving_pictures_2011": {
+    "n_columns": 9,
+    "target": "body-site",
+    "rows": [
+     {
+      "kind": "upper",
+      "value": "BODY-SITE",
+      "resolved": "body-site",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "sep",
+      "value": "body_site",
+      "resolved": "body-site",
+      "method": "normalized",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic",
+      "value": "body-site_group",
+      "resolved": "body-site",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "decorated_generic2",
+      "value": "body-site_grp",
+      "resolved": "body-site",
+      "method": "subset",
+      "ok": true
+     },
+     {
+      "kind": "typo_trunc",
+      "value": "body-sit",
+      "resolved": "body-site",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "typo_del",
+      "value": "bdy-site",
+      "resolved": "body-site",
+      "method": "fuzzy",
+      "ok": true
+     },
+     {
+      "kind": "exact",
+      "value": "body-site",
+      "resolved": "body-site",
+      "method": "exact",
+      "ok": true
+     }
+    ]
+   }
   }
  },
  "planner_drift": {
   "evaluated_commit": "d9a2199",
   "evaluated_sha": "60646d33",
-  "shipped_commit": "2d91b4e",
+  "shipped_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
   "added": 288,
   "removed": 8
- }
+ },
+ "planner_identical_at": [
+  "a4de855",
+  "2936e75",
+  "2d91b4e",
+  "2de7487",
+  "1bb3a27"
+ ]
 }

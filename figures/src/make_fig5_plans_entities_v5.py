@@ -161,7 +161,9 @@ def main(output: str = "Fig5_plans_entities") -> None:
     rows = [
         ("S1", "α diversity lower in Crohn's disease than in non-IBD (Wald P = 0.014); ulcerative colitis not lower",
          f"Kruskal–Wallis on Shannon and Simpson by diagnosis group (P = {sci(s1['platform_plan_as_generated']['shannon_p'])}, {sci(s1['platform_plan_as_generated']['simpson_p'])})",
-         f"Gini–Simpson means: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Mann–Whitney P = {sci(s1['independent']['CD_vs_nonIBD_p'])} (CD against non-IBD), {s1['independent']['UC_vs_nonIBD_p']:.2f} (UC)",
+         # each number is tied to its test (round-5 review, R2-m5): the omnibus Kruskal-Wallis across the three groups with its statistic, then the two pairwise tests
+         f"Gini–Simpson means: CD {g['CD']:.3f}, UC {g['UC']:.3f}, non-IBD {g['nonIBD']:.3f}; Kruskal–Wallis across the three groups H = {s1['independent']['gini_simpson_kruskal_H']}, "
+         f"P = {sci(s1['independent']['gini_simpson_kruskal_p'])}; Mann–Whitney against non-IBD P = {sci(s1['independent']['CD_vs_nonIBD_p'])} (CD), {s1['independent']['UC_vs_nonIBD_p']:.2f} (UC)",
          "agrees in direction; samples, not subjects, are treated as independent", GREEN),
         ("S2", "inter-individual variation is largest; IBD phenotype captures little variation",
          "the plan's PERMANOVA step failed (subject column not found); run again with the column named and one parameter set chosen by hand: "

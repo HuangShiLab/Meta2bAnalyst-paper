@@ -73,7 +73,7 @@ def main() -> None:
         "One executor normalization for every plan\n"
         "name normalization · entity resolution (exact,\n"
         "normalized, subset, role synonym, fuzzy)\n"
-        "one-shot repair · refusal finality · cascade on failure",
+        "one retry of a failing step · refusal finality · cascade on failure",
         AMBER_TINT, edge=AMBER, fs=FS)
     ax.text(30.5, 2.5, "one reliability layer", fontsize=FS, color=AMBER, ha="center", style="italic")
     arrow(ax, 60, 24.5, 64, 24.5)
@@ -110,7 +110,7 @@ def timeline(ax, tl, t, sets, versions, label: str | None = "a") -> None:
         e, y = tl["versions"][v], y_ver[v]
         frozen = T(tl["frozen_at"][v])
         off = mark(y, frozen, "D", INK, 5)
-        name = "Baseline rule planner" if v == "base" else (f"Iteration {v[2:]}" if v.startswith("it") else ("Language-model prompt v0" if v == "llmv0" else "Language-model prompt v1"))
+        name = "Baseline rule planner" if v == "base" else (f"Revision {v[2:]}" if v.startswith("it") else ("Language-model prompt v0" if v == "llmv0" else "Language-model prompt v1"))
         note = ""
         if e.get("kind") == "rule planner":
             sw = T(e["software_commit_time"])
@@ -122,7 +122,7 @@ def timeline(ax, tl, t, sets, versions, label: str | None = "a") -> None:
             if off:
                 note = f"frozen {frozen:%d %b %H:%M}"
         if v in SOURCE:
-            note = (note + " · " if note else "") + f"repaired from set {SOURCE[v]}"
+            note = (note + " · " if note else "") + f"revised on set {SOURCE[v]}"
         if note:
             # the note sits clear of the row's markers, which cluster at the left edge
             ax.annotate(note, (x0 + timedelta(hours=5, minutes=45), y), xytext=(0, 0), textcoords="offset points", fontsize=FS, color=GRAY, style="italic", va="center", ha="left")

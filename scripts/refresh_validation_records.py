@@ -33,6 +33,7 @@ def main() -> int:
     ap.add_argument("--e2e-github-run", required=True)
     ap.add_argument("--acceptance-log", required=True)
     ap.add_argument("--date", required=True)
+    ap.add_argument("--github-x86-job", default=None, help="conclusion of the same workflow run's round-trip-x86 job (the Workflow Builder round trip on the x86 runner), if the workflow has it")
     a = ap.parse_args()
 
     # ── backend test suite ──
@@ -99,11 +100,12 @@ def main() -> int:
                   f"throwaway stack without a language-model key (http://localhost:8180) for paper2agent ({nokey_flows} flows; the full chain needs a key and is "
                   "skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. "
                   "The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit "
-                  "had finished."),
+                  "had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of the paper on the x86 runner; "
+                  "its record is results/v9/workflow_builder_equivalence_x86.json."),
         "date": a.date, "software_commit": a.commit,
         "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
         "total": total, "passed": local["passed"], "failed": 0, "skipped": local["skipped"], "local": local,
-        "github": {"run": a.e2e_github_run, **github},
+        "github": {"run": a.e2e_github_run, **github, **({"round_trip_x86_job": a.github_x86_job} if a.github_x86_job else {})},
         "skipped_flows": ["e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"],
         "sentence": sentence,
     }

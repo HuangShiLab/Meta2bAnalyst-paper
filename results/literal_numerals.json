@@ -7,22 +7,22 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "s integration and visualization modules (Fig. ⟦2⟧a; Methods). Four plan sources produce plans ov"
+  "context": "s integration and visualization modules (Fig. ⟦2⟧a; Methods). Terms used throughout. A *plan* is"
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "sources produce plans over that registry (Table ⟦1⟧): the natural-language planner, which routes a"
+  "context": "sources produce plans over that registry (Table ⟦1⟧). The natural-language planner routes a request"
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "layer, the reliability layer of the title (Fig. ⟦1⟧b): it validates the plan against the registry,"
+  "context": "source, then passes through the executor (Fig. ⟦1⟧b). The executor validates the plan against the"
  },
  {
   "token": "6",
   "class": "display-item label",
-  "context": "utor before any module runs (Supplementary Fig. ⟦6⟧); the one-call endpoint and this paper's replay"
+  "context": "utor before any module runs (Supplementary Fig. ⟦6⟧). The one-call endpoint and this paper's replay"
  },
  {
   "token": "1",
@@ -32,7 +32,7 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "et compared with their reference software (Fig. ⟦2⟧a and Table S ). Every result states its engine,"
+  "context": "et compared with their reference software (Fig. ⟦2⟧a and Table S ). Not every result names its engi"
  },
  {
   "token": "2",
@@ -42,105 +42,42 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "their wording they fall into nine groups (Fig. ⟦2⟧c), the two largest a second omics layer the dat"
+  "context": "r wording the texts fall into nine groups (Fig. ⟦2⟧c); the two largest name a second omics layer th"
  },
  {
   "token": "1",
   "class": "typed",
   "context": "them a site's explained variance understated by ⟦1⟧/n and a network module whose stability selectio",
   "accounted": true,
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data"
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "17",
   "class": "typed",
-  "context": "ss that module by module (Supplementary Methods ⟦17⟧). Separately, all sample-data sets pass the a",
+  "context": "ss that module by module (Supplementary Methods ⟦17⟧). Separately, all sample-data sets pass the",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (17 steps of the obesity plan, the fixture's file); Supplementary Methods section number (a cross-reference, not a measurement)"
+  "reason": "the number of Supplementary Methods 17 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "13",
   "class": "typed",
-  "context": "t for modules (Methods; Supplementary Methods ⟦13⟧). Environmental-vector fitting (envfit) gave un",
+  "context": "s for modules (Methods; Supplementary Methods ⟦13⟧; Table S ). Environmental-vector fitting (envfi",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)"
+  "reason": "the number of Supplementary Methods 13 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "95%",
   "class": "typed",
-  "context": "mirnov D , P ) and the causal-effect module's ⟦95%⟧ intervals covered the planted effect in % and",
+  "context": "irnov D , P ), and the causal-effect module's ⟦95%⟧ intervals covered the planted effect in % and",
   "accounted": true,
-  "reason": "the confidence level of the Wilson intervals for the four repair percentages (paper_numbers repair_strict_wilson)"
- },
- {
-  "token": "0.01",
-  "class": "typed",
-  "context": "ked ( %, %, % and % of its null values below ⟦0.01⟧, 0.05, 0.10 and 0.25) but its null distribution",
-  "accounted": true,
-  "reason": "significance thresholds at which the share of null values below is reported (results/null_calibration_shape.json share_below); not measured values"
+  "reason": "the confidence level of the causal-effect module's intervals, as designed in scripts/null_calibration.py"
  },
  {
   "token": "0.05",
   "class": "typed",
-  "context": "%, %, % and % of its null values below 0.01, ⟦0.05⟧, 0.10 and 0.25) but its null distribution is a",
+  "context": "distinct P values in the design, % fell below ⟦0.05⟧ (D ), and its q values inherit the conservatis",
   "accounted": true,
-  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct); a threshold of the null-shape sentence (null_calibration_shape.json)"
- },
- {
-  "token": "0.10",
-  "class": "typed",
-  "context": "% and % of its null values below 0.01, 0.05, ⟦0.10⟧ and 0.25) but its null distribution is a spike",
-  "accounted": true,
-  "reason": "significance thresholds at which the share of null values below is reported (results/null_calibration_shape.json share_below); not measured values"
- },
- {
-  "token": "0.25",
-  "class": "typed",
-  "context": "% of its null values below 0.01, 0.05, 0.10 and ⟦0.25⟧) but its null distribution is a spike train, be",
-  "accounted": true,
-  "reason": "a threshold of the null-shape sentence (null_calibration_shape.json share_below); NAME_SUPPORT of scripts/coverage_second_audit.py, quoted from the script"
- },
- {
-  "token": "0.05",
-  "class": "typed",
-  "context": "in the design, the smallest , so % fell below ⟦0.05⟧, % below 0.10 and % below 0.25 (nominal 5, 10",
-  "accounted": true,
-  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct); a threshold of the null-shape sentence (null_calibration_shape.json)"
- },
- {
-  "token": "0.10",
-  "class": "typed",
-  "context": "the smallest , so % fell below 0.05, % below ⟦0.10⟧ and % below 0.25 (nominal 5, 10 and 25; D ov",
-  "accounted": true,
-  "reason": "significance thresholds at which the share of null values below is reported (results/null_calibration_shape.json share_below); not measured values"
- },
- {
-  "token": "0.25",
-  "class": "typed",
-  "context": "% fell below 0.05, % below 0.10 and % below ⟦0.25⟧ (nominal 5, 10 and 25; D over ), and its q v",
-  "accounted": true,
-  "reason": "a threshold of the null-shape sentence (null_calibration_shape.json share_below); NAME_SUPPORT of scripts/coverage_second_audit.py, quoted from the script"
- },
- {
-  "token": "5,",
-  "class": "typed",
-  "context": "0.05, % below 0.10 and % below 0.25 (nominal ⟦5,⟧ 10 and 25; D over ), and its q values inheri",
-  "accounted": true,
-  "reason": "nominal percentages (5, 10 and 25) beside the null-shape shares; not measured values"
- },
- {
-  "token": "10",
-  "class": "typed",
-  "context": "05, % below 0.10 and % below 0.25 (nominal 5, ⟦10⟧ and 25; D over ), and its q values inherit t",
-  "accounted": true,
-  "reason": "of 15 supported requests on set E the rule planner planned the reference module; also ten newest modules; nominal percentage in the null-shape sentence"
- },
- {
-  "token": "25",
-  "class": "typed",
-  "context": "below 0.10 and % below 0.25 (nominal 5, 10 and ⟦25⟧; D over ), and its q values inherit the cons",
-  "accounted": true,
-  "reason": "in-distribution refusal counts of the transfer sentences (recorded rows, transfer_analysis.json); nominal percentage in the null-shape sentence"
+  "reason": "a nominal significance level of the null calibration, as designed in scripts/null_calibration.py"
  },
  {
   "token": "3",
@@ -150,24 +87,12 @@
  {
   "token": "3",
   "class": "display-item label",
-  "context": "after the round trip in of playbooks (Fig. ⟦3⟧b); the executor reproduced its own statistics b"
- },
- {
-  "token": "3",
-  "class": "display-item label",
-  "context": "test in CODE beside the Procrustes one (Fig. ⟦3⟧c; Table S ; Methods). What the builder buys fo"
- },
- {
-  "token": "66",
-  "class": "typed",
-  "context": "ing model not recorded, all under a registry of ⟦66⟧ modules (Methods)—were frozen and replayed thro",
-  "accounted": true,
-  "reason": "registry size at the planner-evaluation commit 5d5039b and of the four frozen paper plans (Table S1 holds 66 modules; the saved-plan records)"
+  "context": "after the round trip in of playbooks (Fig. ⟦3⟧b), the executor reproduced its own statistics b"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "self; no step was retried after a failure (Fig. ⟦4⟧a,b; Tables S and S ). The plans were not regen"
+  "context": "hing. No step was retried after a failure (Fig. ⟦4⟧a,b; Tables S and S ). The plans were not regen"
  },
  {
   "token": "4",
@@ -177,7 +102,7 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "iable or distance), and are not planned (Fig. ⟦4⟧a; Table S ). The verdicts are one session's, wr"
+  "context": "iable or distance), and are not planned (Fig. ⟦4⟧a; Table S ). A second isolated session per pape"
  },
  {
   "token": "4",
@@ -187,12 +112,12 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "counterpart under another name in of (Fig. ⟦4⟧d,e; every false hit listed in Table S ). The ti"
+  "context": "true counterpart under another name in (Fig. ⟦4⟧d,e; every false hit listed in Table S ). The ti"
  },
  {
   "token": "6",
   "class": "display-item label",
-  "context": "roles before anything runs (Supplementary Fig. ⟦6⟧); the route reports, per step, which tier resol"
+  "context": "roles before anything runs (Supplementary Fig. ⟦6⟧). A plan is a faithful reconstruction when its"
  },
  {
   "token": "50",
@@ -204,24 +129,17 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "enchmark and four revisions (Supplementary Fig. ⟦2⟧)—reading the registry as of the freeze (66 modu"
- },
- {
-  "token": "66",
-  "class": "typed",
-  "context": "Fig. 2)—reading the registry as of the freeze (⟦66⟧ modules; the release registry has ), and ran e",
-  "accounted": true,
-  "reason": "registry size at the planner-evaluation commit 5d5039b and of the four frozen paper plans (Table S1 holds 66 modules; the saved-plan records)"
+  "context": "enchmark and four revisions (Supplementary Fig. ⟦2⟧)—reading the registry as of the freeze ( modul"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧; the design in one table, Table S ). The terms"
+  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧; the design in one table, Table S ). of the"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "e that the earlier version did not refuse; Fig. ⟦5⟧a, b). The first revision, written on set A, was"
+  "context": "l failures open when they were written, (Fig. ⟦5⟧a, b). The first revision, written on set A, was"
  },
  {
   "token": "5",
@@ -236,22 +154,12 @@
  {
   "token": "5",
   "class": "display-item label",
-  "context": "n partial or missing the reference module (Fig. ⟦5⟧e). The release planner (its file unchanged sinc"
+  "context": "n partial or missing the reference module (Fig. ⟦5⟧e). The release planner (its file unchanged sin"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "both label sets in Table S ; Supplementary Fig. ⟦4⟧a–c shows the first). Paired over the papers o"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "le S ; per-set counts in the Supplementary Fig. ⟦4⟧ legend). Exact planning is therefore not distin"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "quests of each set's to (Supplementary Fig. ⟦4⟧d). A prompt written from set F alone under the"
+  "context": "nd S ; per-set counts in the Supplementary Fig. ⟦4⟧ legend). Exact planning is therefore not distin"
  },
  {
   "token": "4",
@@ -273,7 +181,7 @@
   "class": "typed",
   "context": "d planned on (Table S ; Supplementary Methods ⟦6⟧). ## Deployment and demo datasets The stack r",
   "accounted": true,
-  "reason": "six studies behind set A; six sets"
+  "reason": "six studies behind set A; six sets; section numbers (Supplementary Methods 6, Supplementary Figure 6)"
  },
  {
   "token": "2",
@@ -404,7 +312,7 @@
   "class": "typed",
   "context": "are seeded, are given in Supplementary Methods ⟦1⟧–9 and 12–13; every record is distributed with t",
   "accounted": true,
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data"
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "9",
@@ -425,49 +333,42 @@
   "class": "typed",
   "context": ", are given in Supplementary Methods 1–9 and 12–⟦13⟧; every record is distributed with the evidence.",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)"
+  "reason": "the number of Supplementary Methods 13 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "11,",
   "class": "typed",
-  "context": "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps) were made under the catalo",
+  "context": "and own-data comparison The four frozen plans (⟦11,⟧ 19, 13 and 17 steps) were made under a registry",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)"
+  "reason": "the step counts of the four frozen plans, read from the fixture files"
  },
  {
   "token": "19,",
   "class": "typed",
-  "context": "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps) were made under the catalogue",
+  "context": "own-data comparison The four frozen plans (11, ⟦19,⟧ 13 and 17 steps) were made under a registry of",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)"
+  "reason": "the step counts of the four frozen plans, read from the fixture files"
  },
  {
   "token": "13",
   "class": "typed",
-  "context": "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps) were made under the catalogue of",
+  "context": "data comparison The four frozen plans (11, 19, ⟦13⟧ and 17 steps) were made under a registry of m",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (Methods; the fixture files: 11, 19, 13 and 17 steps)"
+  "reason": "the number of Supplementary Methods 13 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "17",
   "class": "typed",
-  "context": "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps) were made under the catalogue of a 66-mo",
+  "context": "mparison The four frozen plans (11, 19, 13 and ⟦17⟧ steps) were made under a registry of modules,",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (17 steps of the obesity plan, the fixture's file); Supplementary Methods section number (a cross-reference, not a measurement)"
- },
- {
-  "token": "66",
-  "class": "typed",
-  "context": "nd 17 steps) were made under the catalogue of a ⟦66⟧-module registry: three were captured on DATE",
-  "accounted": true,
-  "reason": "registry size at the planner-evaluation commit 5d5039b and of the four frozen paper plans (Table S1 holds 66 modules; the saved-plan records)"
+  "reason": "the number of Supplementary Methods 17 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "17",
   "class": "typed",
   "context": "el the platform no longer uses, and the fourth (⟦17⟧ steps) was frozen on DATE with its generating",
   "accounted": true,
-  "reason": "step counts of the four frozen plans (17 steps of the obesity plan, the fixture's file); Supplementary Methods section number (a cross-reference, not a measurement)"
+  "reason": "the number of Supplementary Methods 17 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "932",
@@ -533,6 +434,34 @@
   "reason": "score weights of scripts/coverage_second_audit.py (0.4 of the quote similarity and 0.6 of the name similarity), quoted from the script"
  },
  {
+  "token": "0.5",
+  "class": "typed",
+  "context": "rid of the two constants (a quote similarity of ⟦0.5⟧ to 0.8 and a contained fragment of 30 to 60 cha",
+  "accounted": true,
+  "reason": "the lower end of the grid of matching thresholds of scripts/coverage_second_audit.py"
+ },
+ {
+  "token": "0.8",
+  "class": "typed",
+  "context": "the two constants (a quote similarity of 0.5 to ⟦0.8⟧ and a contained fragment of 30 to 60 characters",
+  "accounted": true,
+  "reason": "the upper end of the grid of matching thresholds of scripts/coverage_second_audit.py"
+ },
+ {
+  "token": "30",
+  "class": "typed",
+  "context": "arity of 0.5 to 0.8 and a contained fragment of ⟦30⟧ to 60 characters) is reported beside them, with",
+  "accounted": true,
+  "reason": "the shortest contained fragment of the grid of scripts/coverage_second_audit.py"
+ },
+ {
+  "token": "60",
+  "class": "typed",
+  "context": "of 0.5 to 0.8 and a contained fragment of 30 to ⟦60⟧ characters) is reported beside them, with the r",
+  "accounted": true,
+  "reason": "the longest contained fragment of the grid of scripts/coverage_second_audit.py"
+ },
+ {
   "token": "800",
   "class": "typed",
   "context": "y–Curtis distances of a seeded random subset of ⟦800⟧ of the 1,638 metagenomic samples (seed 20261214",
@@ -589,16 +518,23 @@
  {
   "token": "2",
   "class": "typed",
-  "context": "es of the datasets bundled with the platform (⟦2⟧ to 76 columns). For every ordered pair of disti",
+  "context": "are the metadata tables of bundled datasets (⟦2⟧ to 76 columns): American Gut ( CODE ), the Eart",
   "accounted": true,
-  "reason": "disclosed approximations"
+  "reason": "the fewest columns among the probed schemas (2 to 76), from results/entity_cross_study_probes.json"
  },
  {
   "token": "76",
   "class": "typed",
-  "context": "the datasets bundled with the platform (2 to ⟦76⟧ columns). For every ordered pair of distinct sc",
+  "context": "the metadata tables of bundled datasets (2 to ⟦76⟧ columns): American Gut ( CODE ), the Earth Micr",
   "accounted": true,
-  "reason": "set D items"
+  "reason": "the most columns among the probed schemas, from results/entity_cross_study_probes.json"
+ },
+ {
+  "token": "1",
+  "class": "typed",
+  "context": "( CODE ), the Earth Microbiome Project release ⟦1⟧ ( CODE ), the authors' gingival cohort ( CODE )",
+  "accounted": true,
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "12",
@@ -665,9 +601,16 @@
  {
   "token": "6",
   "class": "typed",
-  "context": "ting session on that day; Supplementary Methods ⟦6⟧). Development of the platform's code and tests,",
+  "context": "ting session on that day; Supplementary Methods ⟦6⟧). The later models have no publication to cite;",
   "accounted": true,
-  "reason": "six studies behind set A; six sets"
+  "reason": "six studies behind set A; six sets; section numbers (Supplementary Methods 6, Supplementary Figure 6)"
+ },
+ {
+  "token": "15",
+  "class": "typed",
+  "context": "each session by its date (Supplementary Methods ⟦15⟧). Development of the platform's code and tests,",
+  "accounted": true,
+  "reason": "section number (Supplementary Methods 15, the session ledger)"
  },
  {
   "token": "2019",
@@ -697,7 +640,7 @@
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "e while independent branches continue. {width=⟦6.5⟧in} **Figure 2. The module library and the acce"
+  "context": "t while independent branches continue. {width=⟦6.5⟧in} **Figure 2. The module library and the acce"
  },
  {
   "token": "2",
@@ -719,7 +662,7 @@
   "class": "typed",
   "context": "step expanding into one or more modules (steps ⟦1⟧–5: module steps; step 6a: ; step 6b: ; step",
   "accounted": true,
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data"
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "5",
@@ -789,19 +732,19 @@
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "upported requests over the four sets). {width=⟦6.5⟧in} **Table 1. The four plan sources.** # S"
+  "context": "upported requests over the four sets). {width=⟦6.5⟧in} # Tables **Table 1. The four plan sources."
  },
  {
   "token": "1",
   "class": "display-item label",
-  "context": "s over the four sets). {width=6.5in} **Table ⟦1⟧. The four plan sources.** # Supplementary i"
+  "context": "four sets). {width=6.5in} # Tables **Table ⟦1⟧. The four plan sources.** # Supplementary i"
  },
  {
   "token": "1",
   "class": "typed",
   "context": "Information file contains Supplementary Methods ⟦1⟧–17, Supplementary Tables S1–S and Supplementar",
   "accounted": true,
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data"
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "17,",
@@ -815,13 +758,13 @@
   "class": "typed",
   "context": "ementary Tables S1–S and Supplementary Figures ⟦1⟧–6.",
   "accounted": true,
-  "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods); step labels of the eight-step protocol in the Fig. 3 legend (1–5), not data"
+  "reason": "a name: the Earth Microbiome Project release 1 (agp_2018's data release), and the ordinal of a revision"
  },
  {
   "token": "6",
   "class": "typed",
   "context": "entary Tables S1–S and Supplementary Figures 1–⟦6⟧.",
   "accounted": true,
-  "reason": "six studies behind set A; six sets"
+  "reason": "six studies behind set A; six sets; section numbers (Supplementary Methods 6, Supplementary Figure 6)"
  }
 ]

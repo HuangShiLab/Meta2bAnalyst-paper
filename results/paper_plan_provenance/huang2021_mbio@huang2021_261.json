@@ -1,7 +1,7 @@
 {
  "plan": "huang2021_mbio",
  "dataset": "huang2021_261",
- "date": "2026-12-14 14:07:00",
+ "date": "2026-12-29 04:46:05",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 11,
  "uploads": [
@@ -65,25 +65,23 @@
  },
  "final": {
   "total_steps": 11,
-  "completed": 11,
-  "failed": 0,
+  "completed": 10,
+  "failed": 1,
   "skipped": 0,
   "results": {
-   "step2_microbiome_pcoa": "completed",
-   "step9_cross_correlation": "completed",
-   "step11_report": "completed",
-   "step6_microbiome_marker": "completed",
    "step8_procrustes": "completed",
-   "step5_random_forest": "completed",
    "step7_metabolome_marker": "completed",
-   "step3_metabolome_pca": "completed",
-   "step10_functional_prediction": "completed",
+   "step5_random_forest": "completed",
+   "step11_report": "completed",
+   "step9_cross_correlation": "completed",
    "step1_validate": "completed",
-   "step4_permanova": "completed"
+   "step6_microbiome_marker": "completed",
+   "step3_metabolome_pca": "completed",
+   "step4_permanova": "completed",
+   "step2_microbiome_pcoa": "completed"
   },
   "final_state_keys": [
    "step1_validate",
-   "step10_functional_prediction",
    "step3_metabolome_pca",
    "step2_microbiome_pcoa",
    "step6_microbiome_marker",
@@ -95,11 +93,12 @@
    "step11_report"
   ]
  },
- "elapsed_s": 13.3,
+ "elapsed_s": 11.2,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
-  "step_complete": 11,
+  "step_complete": 10,
+  "step_error": 1,
   "step_start": 11
  },
  "steps": [
@@ -121,7 +120,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.027529001235961914,
+    "elapsed_time": 0.027681827545166016,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -181,7 +180,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.6666445732116699,
+    "elapsed_time": 0.43204283714294434,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -251,7 +250,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.24896717071533203,
+    "elapsed_time": 0.44395875930786133,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -322,7 +321,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 0.42924928665161133,
+    "elapsed_time": 0.3997533321380615,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -415,7 +414,7 @@
    "error": null,
    "payload": {
     "module": "random_forest",
-    "elapsed_time": 4.356391191482544,
+    "elapsed_time": 3.749116897583008,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -500,20 +499,20 @@
    "error": null,
    "payload": {
     "module": "microbiome_marker",
-    "elapsed_time": 1.0306568145751953,
+    "elapsed_time": 1.2905292510986328,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
      "statistics": {
       "test_method": "mannwhitney",
       "transformation": "clr",
-      "DAY01 significant": 0,
-      "DAY14 significant": 0,
-      "DAY_21 significant": 0,
-      "DAY28 significant": 0,
-      "DAY03 significant": 0,
-      "DAY07 significant": 0,
-      "n_significant_total": 0
+      "DAY01 significant": 8,
+      "DAY14 significant": 20,
+      "DAY_21 significant": 22,
+      "DAY28 significant": 24,
+      "DAY03 significant": 17,
+      "DAY07 significant": 19,
+      "n_significant_total": 110
      }
     },
     "plot": "<dropped>",
@@ -583,7 +582,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_marker",
-    "elapsed_time": 5.901584148406982,
+    "elapsed_time": 5.9803078174591064,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -651,13 +650,13 @@
    "error": null,
    "payload": {
     "module": "procrustes",
-    "elapsed_time": 0.36881136894226074,
+    "elapsed_time": 0.29190754890441895,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
      "statistics": {
-      "m2": 0.909606205359162,
-      "procrustes_r": 0.30065560803157815,
+      "m2": 0.9096061968329524,
+      "procrustes_r": 0.30065562221094017,
       "pvalue": 0.001,
       "n_permutations": 999,
       "n_common_samples": 261
@@ -701,7 +700,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 0.22451376914978027,
+    "elapsed_time": 0.169020414352417,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -737,24 +736,17 @@
    "depends_on": [
     "step1_validate"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference.",
    "payload": {
     "module": "functional_prediction",
-    "elapsed_time": 0.2061929702758789,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "method": "picrust2"
-     },
-     "method": "picrust2"
-    },
-    "plot": "<dropped>"
+    "error": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1346 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -791,7 +783,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 6.837319374084473,
+    "elapsed_time": 4.554749965667725,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

@@ -225,7 +225,7 @@ The language-model planner with the session context is added below the table as 
 
 ## Table S5. The request sets: composition
 
-Sessions are file-name presets. Second labels are the labels agreed by two independent sessions (25).
+A session file is a file-name preset of the platform session (the uploaded files) a request assumes; elsewhere a platform session is a user's uploaded data and an agent session an isolated language-model session under a written brief. Second labels are the labels agreed by two independent sessions (25).
 
 | Set | Requests | Sources | To plan (first labels) | To refuse (first labels) | To plan / to refuse (second labels) | English | Chinese | Microbiome-only | Metabolome-only | Two-omics | No data | Modules referenced |
 |------|------|------|------|------|------|------|------|------|------|------|------|------------------------------------------------------------|
@@ -243,15 +243,15 @@ Sessions are file-name presets. Second labels are the labels agreed by two indep
 | Set | Author | Papers chosen by | Record of the item file |
 |------|------|---------------------|------------------------------------------------------------|
 | A | working session | development working session; source texts not kept | Held-out planning-accuracy benchmark (round 15, 2026-12-13). Items are derived from the Methods sections of published studies that were NOT used to author or tune the 50-request development benchmark: Moving Pictures (Caporaso et al. 2011, Genome Biol), EMP release 1 (Thompson et al. 2017, Nature), American Gut Project (McDonald et al. 2018, mSystems), Thomas et al. 2019 (Nat Med, CRC shotgun), Li et al. 2025 (Front Microbiol, osteosarcoma microbiome-metabolome), Cosma et al. 2025/2026 (PLoS ONE, cross-omics prediction), plus two method-name-anchored cross-omics requests whose method provenance is a 2025 field review (PMC12010094). Each item records the verbatim source sentence (or its faithful translation into the query language). Reference module sets contain exactly the modules the query names; refusal items name analyses that are genuinely outside the platform (absent module or absen |
-| B | isolated session | prescribed searches given in the session's brief (50) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
-| C | isolated session | prescribed searches given in the session's brief (50) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
-| D | isolated session | prescribed searches given in the session's brief (50) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
-| E | isolated session | prescribed searches given in the session's brief (50) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
+| B | isolated session | prescribed searches given in the session's brief (53) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
+| C | isolated session | prescribed searches given in the session's brief (53) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
+| D | isolated session | prescribed searches given in the session's brief (53) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
+| E | isolated session | prescribed searches given in the session's brief (53) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
 | F | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-14 by an isolated session that received only the module catalogue, the reference rule and the four prescribed searches. Each search was run once through the Europe PMC REST API (sorted by publication date, most recent first) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 2 (1 result skipped: review); search 2 qualified at rank 11 (10 skipped: 1 already taken as P1 and carrying a microbiome layer, 3 further papers carrying a microbiome layer, 5 judged not to be metabolomics studies because metabolomics was only an auxiliary assay in a study of another kind, 1 with no Methods section in the JATS full text); search 3 qualified at rank 2 (1 skipped: the paper already taken as P1); search 4 qualified at rank 7 (6 skipped: 5 reviews, 1 whose JATS Methods contain no analysis steps because they are delegated to supporting infor |
 | G | isolated session | prescribed searches, fixed in a committed brief | Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); sea |
 | H | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-16 by an isolated session that was given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches; no planner output, no item of any earlier set and no project code was consulted. Each search was run exactly once against the Europe PMC REST API (open access, full text, FIRST_PDATE 2024-07-01 to 2026-11-30, sorted P_PDATE_D desc) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 8 (seven candidates skipped: three reviews, one paper whose Methods contained fewer than five statistical or bioinformatic analysis steps, three papers failing the layer requirement); search 2 qualified at rank 7 (six skipped: one paper on the exclusion list, two reviews, three failing the layer requirement); search 3 qualified at rank 5 (four skipped: two papers on the exclusion list, one review, one failing the laye |
 
-The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (50).
+The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (53).
 
 ## Table S7. Every source of every request set
 
@@ -483,59 +483,59 @@ Status is derived from the commit histories (11). Decomposition of the plan item
 | Set | Planner | Status | Exact | Wilson 95% | Refusals | Wilson 95% | Exact | Extra only | Part | Refused | Without | Macro P | Macro R |
 |------|--------|------|------|------|------|------|------|------|------|------|------|------|------|
 | A | Baseline | blind | 11/18 | [0.386, 0.797] | 3/5 | [0.231, 0.882] | 11 | 1 | 1 | 1 | 4 | 0.704 | 0.694 |
-| A | Iteration 1 | repair source | 15/18 | [0.608, 0.942] | 5/5 | [0.566, 1.0] | 15 | 2 | 1 | 0 | 0 | 0.944 | 0.972 |
-| A | Iteration 2 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
-| A | Iteration 3 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
-| A | Iteration 4 (rule mode) | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Revision 1 | repair source | 15/18 | [0.608, 0.942] | 5/5 | [0.566, 1.0] | 15 | 2 | 1 | 0 | 0 | 0.944 | 0.972 |
+| A | Revision 2 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Revision 3 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
+| A | Revision 4 (rule mode; the last revision) | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 2 | 2 | 0 | 0 | 0.944 | 0.944 |
 | A | Language model, prompt v0 | in-distribution | 14/18 | [0.548, 0.91] | 5/5 | [0.566, 1.0] | 14 | 1 | 2 | 0 | 1 | 0.917 | 0.889 |
 | A | Language model, prompt v1 | in-distribution | 8/18 | [0.246, 0.663] | 5/5 | [0.566, 1.0] | 8 | 0 | 3 | 6 | 1 | 0.611 | 0.528 |
 | B | Baseline | blind | 20/40 | [0.352, 0.648] | 24/46 | [0.381, 0.659] | 20 | 12 | 1 | 3 | 4 | 0.658 | 0.812 |
-| B | Iteration 1 | in-distribution | 20/40 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 20 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
-| B | Iteration 2 | repair source | 31/40 | [0.625, 0.877] | 41/46 | [0.77, 0.953] | 31 | 5 | 1 | 2 | 1 | 0.863 | 0.912 |
-| B | Iteration 3 | in-distribution | 32/40 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 32 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
-| B | Iteration 4 (rule mode) | in-distribution | 33/40 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 33 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
+| B | Revision 1 | in-distribution | 20/40 | [0.352, 0.648] | 25/46 | [0.402, 0.678] | 20 | 12 | 0 | 6 | 2 | 0.633 | 0.8 |
+| B | Revision 2 | repair source | 31/40 | [0.625, 0.877] | 41/46 | [0.77, 0.953] | 31 | 5 | 1 | 2 | 1 | 0.863 | 0.912 |
+| B | Revision 3 | in-distribution | 32/40 | [0.652, 0.895] | 42/46 | [0.797, 0.966] | 32 | 4 | 1 | 2 | 1 | 0.875 | 0.912 |
+| B | Revision 4 (rule mode; the last revision) | in-distribution | 33/40 | [0.681, 0.913] | 42/46 | [0.797, 0.966] | 33 | 4 | 1 | 1 | 1 | 0.9 | 0.938 |
 | B | Language model, prompt v0 | in-distribution | 23/40 | [0.422, 0.715] | 46/46 | [0.923, 1.0] | 23 | 2 | 0 | 15 | 0 | 0.6 | 0.625 |
 | B | Language model, prompt v1 | in-distribution | 27/40 | [0.52, 0.799] | 45/46 | [0.887, 0.996] | 27 | 1 | 1 | 10 | 1 | 0.713 | 0.713 |
 | C | Baseline | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
-| C | Iteration 1 | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
-| C | Iteration 2 | blind, freeze recorded with the items | 7/12 | [0.32, 0.807] | 16/23 | [0.491, 0.844] | 7 | 2 | 0 | 2 | 1 | 0.653 | 0.75 |
-| C | Iteration 3 | repair source | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
-| C | Iteration 4 (rule mode) | in-distribution | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 1 | 1 | 0.833 | 0.833 |
+| C | Revision 1 | blind | 7/12 | [0.32, 0.807] | 15/23 | [0.449, 0.812] | 7 | 1 | 0 | 2 | 2 | 0.625 | 0.667 |
+| C | Revision 2 | blind, freeze recorded with the items | 7/12 | [0.32, 0.807] | 16/23 | [0.491, 0.844] | 7 | 2 | 0 | 2 | 1 | 0.653 | 0.75 |
+| C | Revision 3 | repair source | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
+| C | Revision 4 (rule mode; the last revision) | in-distribution | 10/12 | [0.552, 0.953] | 23/23 | [0.857, 1.0] | 10 | 0 | 0 | 1 | 1 | 0.833 | 0.833 |
 | C | Language model, prompt v0 | in-distribution | 10/12 | [0.552, 0.953] | 22/23 | [0.79, 0.992] | 10 | 0 | 0 | 2 | 0 | 0.833 | 0.833 |
 | C | Language model, prompt v1 | in-distribution | 8/12 | [0.391, 0.862] | 23/23 | [0.857, 1.0] | 8 | 0 | 0 | 4 | 0 | 0.667 | 0.667 |
 | D | Baseline | blind | 5/18 | [0.125, 0.509] | 30/58 | [0.392, 0.641] | 5 | 4 | 1 | 7 | 1 | 0.454 | 0.528 |
-| D | Iteration 1 | blind | 6/18 | [0.163, 0.563] | 32/58 | [0.425, 0.673] | 6 | 4 | 0 | 6 | 2 | 0.454 | 0.556 |
-| D | Iteration 2 | blind | 9/18 | [0.29, 0.71] | 34/58 | [0.458, 0.704] | 9 | 2 | 0 | 6 | 1 | 0.556 | 0.611 |
-| D | Iteration 3 | blind, freeze recorded with the items | 9/18 | [0.29, 0.71] | 35/58 | [0.475, 0.719] | 9 | 1 | 0 | 7 | 1 | 0.528 | 0.556 |
-| D | Iteration 4 (rule mode) | repair source | 18/18 | [0.824, 1.0] | 47/58 | [0.691, 0.891] | 18 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
+| D | Revision 1 | blind | 6/18 | [0.163, 0.563] | 32/58 | [0.425, 0.673] | 6 | 4 | 0 | 6 | 2 | 0.454 | 0.556 |
+| D | Revision 2 | blind | 9/18 | [0.29, 0.71] | 34/58 | [0.458, 0.704] | 9 | 2 | 0 | 6 | 1 | 0.556 | 0.611 |
+| D | Revision 3 | blind, freeze recorded with the items | 9/18 | [0.29, 0.71] | 35/58 | [0.475, 0.719] | 9 | 1 | 0 | 7 | 1 | 0.528 | 0.556 |
+| D | Revision 4 (rule mode; the last revision) | repair source | 18/18 | [0.824, 1.0] | 47/58 | [0.691, 0.891] | 18 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
 | D | Language model, prompt v0 | in-distribution | 16/18 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 1 | 0 | 1 | 0 | 0.917 | 0.944 |
 | D | Language model, prompt v1 | in-distribution | 16/18 | [0.672, 0.969] | 53/58 | [0.814, 0.963] | 16 | 0 | 0 | 2 | 0 | 0.889 | 0.889 |
 | E | Baseline | blind | 4/15 | [0.109, 0.52] | 34/55 | [0.486, 0.735] | 4 | 5 | 0 | 4 | 2 | 0.38 | 0.6 |
-| E | Iteration 1 | blind | 2/15 | [0.037, 0.379] | 40/55 | [0.598, 0.827] | 2 | 7 | 0 | 4 | 2 | 0.313 | 0.6 |
-| E | Iteration 2 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
-| E | Iteration 3 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
-| E | Iteration 4 (rule mode) | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Revision 1 | blind | 2/15 | [0.037, 0.379] | 40/55 | [0.598, 0.827] | 2 | 7 | 0 | 4 | 2 | 0.313 | 0.6 |
+| E | Revision 2 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Revision 3 | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
+| E | Revision 4 (rule mode; the last revision) | blind | 5/15 | [0.152, 0.583] | 46/55 | [0.717, 0.911] | 5 | 5 | 0 | 4 | 1 | 0.446 | 0.667 |
 | E | Language model, prompt v0 | in-distribution | 14/15 | [0.702, 0.988] | 52/55 | [0.851, 0.981] | 14 | 1 | 0 | 0 | 0 | 0.967 | 1.0 |
 | E | Language model, prompt v1 | in-distribution | 13/15 | [0.621, 0.963] | 51/55 | [0.827, 0.971] | 13 | 0 | 0 | 2 | 0 | 0.867 | 0.867 |
 | F | Baseline | blind | 16/36 | [0.295, 0.604] | 30/55 | [0.415, 0.67] | 16 | 11 | 2 | 2 | 5 | 0.622 | 0.778 |
-| F | Iteration 1 | blind | 17/36 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 17 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
-| F | Iteration 2 | blind | 20/36 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 20 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
-| F | Iteration 3 | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
-| F | Iteration 4 (rule mode) | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
+| F | Revision 1 | blind | 17/36 | [0.32, 0.63] | 35/55 | [0.504, 0.751] | 17 | 10 | 2 | 4 | 3 | 0.653 | 0.778 |
+| F | Revision 2 | blind | 20/36 | [0.396, 0.705] | 36/55 | [0.523, 0.766] | 20 | 8 | 1 | 5 | 2 | 0.679 | 0.792 |
+| F | Revision 3 | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.725 | 0.792 |
+| F | Revision 4 (rule mode; the last revision) | blind | 23/36 | [0.476, 0.775] | 37/55 | [0.541, 0.782] | 23 | 5 | 1 | 5 | 2 | 0.741 | 0.792 |
 | F | Language model, prompt v0 | blind | 34/36 | [0.819, 0.985] | 46/55 | [0.717, 0.911] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
 | F | Language model, prompt v1 | repair source | 34/36 | [0.819, 0.985] | 51/55 | [0.827, 0.971] | 34 | 0 | 2 | 0 | 0 | 1.0 | 0.972 |
 | G | Baseline | blind | 11/15 | [0.48, 0.891] | 16/27 | [0.407, 0.755] | 11 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
-| G | Iteration 1 | blind | 11/15 | [0.48, 0.891] | 22/27 | [0.633, 0.918] | 11 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
-| G | Iteration 2 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
-| G | Iteration 3 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
-| G | Iteration 4 (rule mode) | blind | 13/15 | [0.621, 0.963] | 24/27 | [0.719, 0.961] | 13 | 1 | 0 | 0 | 1 | 0.9 | 0.933 |
+| G | Revision 1 | blind | 11/15 | [0.48, 0.891] | 22/27 | [0.633, 0.918] | 11 | 2 | 0 | 1 | 1 | 0.778 | 0.867 |
+| G | Revision 2 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | Revision 3 | blind | 12/15 | [0.548, 0.93] | 23/27 | [0.675, 0.941] | 12 | 1 | 0 | 1 | 1 | 0.833 | 0.867 |
+| G | Revision 4 (rule mode; the last revision) | blind | 13/15 | [0.621, 0.963] | 24/27 | [0.719, 0.961] | 13 | 1 | 0 | 0 | 1 | 0.9 | 0.933 |
 | G | Language model, prompt v0 | blind | 13/15 | [0.621, 0.963] | 25/27 | [0.766, 0.979] | 13 | 2 | 0 | 0 | 0 | 0.933 | 1.0 |
 | G | Language model, prompt v1 | blind | 13/15 | [0.621, 0.963] | 27/27 | [0.875, 1.0] | 13 | 0 | 0 | 1 | 1 | 0.867 | 0.867 |
 | H | Baseline | blind | 9/17 | [0.31, 0.738] | 37/50 | [0.604, 0.841] | 9 | 6 | 1 | 0 | 1 | 0.725 | 0.912 |
-| H | Iteration 1 | blind | 8/17 | [0.262, 0.69] | 37/50 | [0.604, 0.841] | 8 | 7 | 1 | 0 | 1 | 0.696 | 0.912 |
-| H | Iteration 2 | blind | 10/17 | [0.36, 0.784] | 42/50 | [0.715, 0.917] | 10 | 5 | 0 | 1 | 1 | 0.735 | 0.882 |
-| H | Iteration 3 | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
-| H | Iteration 4 (rule mode) | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | Revision 1 | blind | 8/17 | [0.262, 0.69] | 37/50 | [0.604, 0.841] | 8 | 7 | 1 | 0 | 1 | 0.696 | 0.912 |
+| H | Revision 2 | blind | 10/17 | [0.36, 0.784] | 42/50 | [0.715, 0.917] | 10 | 5 | 0 | 1 | 1 | 0.735 | 0.882 |
+| H | Revision 3 | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
+| H | Revision 4 (rule mode; the last revision) | blind | 11/17 | [0.413, 0.827] | 42/50 | [0.715, 0.917] | 11 | 4 | 0 | 1 | 1 | 0.765 | 0.882 |
 | H | Language model, prompt v0 | blind | 16/17 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
 | H | Language model, prompt v1 | blind | 16/17 | [0.73, 0.99] | 48/50 | [0.865, 0.989] | 16 | 0 | 0 | 1 | 0 | 0.941 | 0.941 |
 
@@ -546,59 +546,59 @@ Each cell: requests planned exactly; requests correctly refused. Every run was r
 | Set | Planner | First labels | Labels agreed by both sessions | First labels, without disputed | Agreed labels, without disputed | First labels, without debatable | Agreed labels, without debatable |
 |------|--------|------|------|------|------|------|------|
 | A | Baseline | 11/18; 3/5 | 6/9; 4/11 | 6/8; 3/5 | 6/8; 3/5 | 4/5; 3/5 | 4/5; 3/5 |
-| A | Iteration 1 | 15/18; 5/5 | 8/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 5/5; 5/5 | 5/5; 5/5 |
-| A | Iteration 2 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
-| A | Iteration 3 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
-| A | Iteration 4 (rule mode) | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
+| A | Revision 1 | 15/18; 5/5 | 8/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 5/5; 5/5 | 5/5; 5/5 |
+| A | Revision 2 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
+| A | Revision 3 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
+| A | Revision 4 (rule mode; the last revision) | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | A | Language model, prompt v0 | 14/18; 5/5 | 9/9; 5/11 | 8/8; 5/5 | 8/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | A | Language model, prompt v1 | 8/18; 5/5 | 8/9; 10/11 | 7/8; 5/5 | 7/8; 5/5 | 4/5; 5/5 | 4/5; 5/5 |
 | B | Baseline | 20/40; 24/46 | 4/14; 25/68 | 3/12; 24/46 | 3/12; 24/46 | 4/6; 22/41 | 0/2; 26/45 |
-| B | Iteration 1 | 20/40; 25/46 | 5/14; 27/68 | 4/12; 25/46 | 4/12; 25/46 | 3/6; 23/41 | 0/2; 26/45 |
-| B | Iteration 2 | 31/40; 41/46 | 10/14; 42/68 | 9/12; 41/46 | 9/12; 41/46 | 5/6; 38/41 | 2/2; 41/45 |
-| B | Iteration 3 | 32/40; 42/46 | 10/14; 43/68 | 9/12; 42/46 | 9/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
-| B | Iteration 4 (rule mode) | 33/40; 42/46 | 11/14; 43/68 | 10/12; 42/46 | 10/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
+| B | Revision 1 | 20/40; 25/46 | 5/14; 27/68 | 4/12; 25/46 | 4/12; 25/46 | 3/6; 23/41 | 0/2; 26/45 |
+| B | Revision 2 | 31/40; 41/46 | 10/14; 42/68 | 9/12; 41/46 | 9/12; 41/46 | 5/6; 38/41 | 2/2; 41/45 |
+| B | Revision 3 | 32/40; 42/46 | 10/14; 43/68 | 9/12; 42/46 | 9/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
+| B | Revision 4 (rule mode; the last revision) | 33/40; 42/46 | 11/14; 43/68 | 10/12; 42/46 | 10/12; 42/46 | 5/6; 38/41 | 2/2; 41/45 |
 | B | Language model, prompt v0 | 23/40; 46/46 | 10/14; 55/68 | 9/12; 46/46 | 9/12; 46/46 | 3/6; 41/41 | 2/2; 42/45 |
 | B | Language model, prompt v1 | 27/40; 45/46 | 12/14; 55/68 | 11/12; 45/46 | 11/12; 45/46 | 2/6; 40/41 | 2/2; 40/45 |
 | C | Baseline | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 | 4/5; 13/20 | 4/4; 13/21 |
-| C | Iteration 1 | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 | 4/5; 13/20 | 4/4; 13/21 |
-| C | Iteration 2 | 7/12; 16/23 | 5/7; 18/26 | 5/7; 16/23 | 5/7; 16/23 | 4/5; 14/20 | 4/4; 14/21 |
-| C | Iteration 3 | 10/12; 23/23 | 7/7; 25/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
-| C | Iteration 4 (rule mode) | 10/12; 23/23 | 7/7; 24/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
+| C | Revision 1 | 7/12; 15/23 | 5/7; 17/26 | 5/7; 15/23 | 5/7; 15/23 | 4/5; 13/20 | 4/4; 13/21 |
+| C | Revision 2 | 7/12; 16/23 | 5/7; 18/26 | 5/7; 16/23 | 5/7; 16/23 | 4/5; 14/20 | 4/4; 14/21 |
+| C | Revision 3 | 10/12; 23/23 | 7/7; 25/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
+| C | Revision 4 (rule mode; the last revision) | 10/12; 23/23 | 7/7; 24/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
 | C | Language model, prompt v0 | 10/12; 22/23 | 7/7; 24/26 | 7/7; 22/23 | 7/7; 22/23 | 4/5; 20/20 | 4/4; 20/21 |
 | C | Language model, prompt v1 | 8/12; 23/23 | 7/7; 26/26 | 7/7; 23/23 | 7/7; 23/23 | 4/5; 20/20 | 4/4; 20/21 |
 | D | Baseline | 5/18; 30/58 | 4/15; 30/58 | 3/14; 30/57 | 3/14; 30/57 | 2/6; 27/48 | 2/6; 27/48 |
-| D | Iteration 1 | 6/18; 32/58 | 4/15; 32/58 | 3/14; 32/57 | 3/14; 32/57 | 2/6; 27/48 | 2/6; 27/48 |
-| D | Iteration 2 | 9/18; 34/58 | 7/15; 34/58 | 6/14; 34/57 | 6/14; 34/57 | 4/6; 28/48 | 4/6; 28/48 |
-| D | Iteration 3 | 9/18; 35/58 | 6/15; 35/58 | 6/14; 35/57 | 6/14; 35/57 | 4/6; 29/48 | 4/6; 29/48 |
-| D | Iteration 4 (rule mode) | 18/18; 47/58 | 14/15; 47/58 | 14/14; 47/57 | 14/14; 47/57 | 6/6; 41/48 | 6/6; 41/48 |
+| D | Revision 1 | 6/18; 32/58 | 4/15; 32/58 | 3/14; 32/57 | 3/14; 32/57 | 2/6; 27/48 | 2/6; 27/48 |
+| D | Revision 2 | 9/18; 34/58 | 7/15; 34/58 | 6/14; 34/57 | 6/14; 34/57 | 4/6; 28/48 | 4/6; 28/48 |
+| D | Revision 3 | 9/18; 35/58 | 6/15; 35/58 | 6/14; 35/57 | 6/14; 35/57 | 4/6; 29/48 | 4/6; 29/48 |
+| D | Revision 4 (rule mode; the last revision) | 18/18; 47/58 | 14/15; 47/58 | 14/14; 47/57 | 14/14; 47/57 | 6/6; 41/48 | 6/6; 41/48 |
 | D | Language model, prompt v0 | 16/18; 53/58 | 14/15; 53/58 | 13/14; 53/57 | 13/14; 53/57 | 6/6; 46/48 | 6/6; 46/48 |
 | D | Language model, prompt v1 | 16/18; 53/58 | 14/15; 54/58 | 14/14; 53/57 | 14/14; 53/57 | 6/6; 47/48 | 6/6; 47/48 |
 | E | Baseline | 4/15; 34/55 | 1/11; 34/57 | 1/10; 33/53 | 1/10; 33/53 | 0/4; 31/51 | 0/4; 31/51 |
-| E | Iteration 1 | 2/15; 40/55 | 1/11; 40/57 | 1/10; 39/53 | 1/10; 39/53 | 0/4; 37/51 | 0/4; 37/51 |
-| E | Iteration 2 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
-| E | Iteration 3 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
-| E | Iteration 4 (rule mode) | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
+| E | Revision 1 | 2/15; 40/55 | 1/11; 40/57 | 1/10; 39/53 | 1/10; 39/53 | 0/4; 37/51 | 0/4; 37/51 |
+| E | Revision 2 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
+| E | Revision 3 | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
+| E | Revision 4 (rule mode; the last revision) | 5/15; 46/55 | 3/11; 46/57 | 3/10; 45/53 | 3/10; 45/53 | 0/4; 43/51 | 0/4; 43/51 |
 | E | Language model, prompt v0 | 14/15; 52/55 | 10/11; 51/57 | 9/10; 51/53 | 9/10; 51/53 | 4/4; 50/51 | 4/4; 50/51 |
 | E | Language model, prompt v1 | 13/15; 51/55 | 11/11; 51/57 | 10/10; 50/53 | 10/10; 50/53 | 4/4; 49/51 | 4/4; 49/51 |
 | F | Baseline | 16/36; 30/55 | 17/36; 29/51 | 14/32; 29/51 | 14/32; 29/51 | 9/16; 25/41 | 9/16; 25/41 |
-| F | Iteration 1 | 17/36; 35/55 | 17/36; 34/51 | 15/32; 34/51 | 15/32; 34/51 | 10/16; 28/41 | 10/16; 28/41 |
-| F | Iteration 2 | 20/36; 36/55 | 20/36; 35/51 | 18/32; 35/51 | 18/32; 35/51 | 12/16; 30/41 | 12/16; 30/41 |
-| F | Iteration 3 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
-| F | Iteration 4 (rule mode) | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
+| F | Revision 1 | 17/36; 35/55 | 17/36; 34/51 | 15/32; 34/51 | 15/32; 34/51 | 10/16; 28/41 | 10/16; 28/41 |
+| F | Revision 2 | 20/36; 36/55 | 20/36; 35/51 | 18/32; 35/51 | 18/32; 35/51 | 12/16; 30/41 | 12/16; 30/41 |
+| F | Revision 3 | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
+| F | Revision 4 (rule mode; the last revision) | 23/36; 37/55 | 23/36; 36/51 | 21/32; 36/51 | 21/32; 36/51 | 14/16; 31/41 | 14/16; 31/41 |
 | F | Language model, prompt v0 | 34/36; 46/55 | 36/36; 46/51 | 32/32; 46/51 | 32/32; 46/51 | 16/16; 40/41 | 16/16; 40/41 |
 | F | Language model, prompt v1 | 34/36; 51/55 | 36/36; 51/51 | 32/32; 51/51 | 32/32; 51/51 | 16/16; 41/41 | 16/16; 41/41 |
 | G | Baseline | 11/15; 16/27 | 9/13; 16/29 | 9/11; 15/26 | 9/11; 15/26 | 5/6; 15/25 | 5/6; 15/25 |
-| G | Iteration 1 | 11/15; 22/27 | 9/13; 22/29 | 9/11; 21/26 | 9/11; 21/26 | 5/6; 20/25 | 5/6; 20/25 |
-| G | Iteration 2 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
-| G | Iteration 3 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
-| G | Iteration 4 (rule mode) | 13/15; 24/27 | 10/13; 23/29 | 10/11; 23/26 | 10/11; 23/26 | 6/6; 22/25 | 6/6; 22/25 |
+| G | Revision 1 | 11/15; 22/27 | 9/13; 22/29 | 9/11; 21/26 | 9/11; 21/26 | 5/6; 20/25 | 5/6; 20/25 |
+| G | Revision 2 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
+| G | Revision 3 | 12/15; 23/27 | 10/13; 23/29 | 10/11; 22/26 | 10/11; 22/26 | 6/6; 21/25 | 6/6; 21/25 |
+| G | Revision 4 (rule mode; the last revision) | 13/15; 24/27 | 10/13; 23/29 | 10/11; 23/26 | 10/11; 23/26 | 6/6; 22/25 | 6/6; 22/25 |
 | G | Language model, prompt v0 | 13/15; 25/27 | 11/13; 25/29 | 10/11; 25/26 | 10/11; 25/26 | 6/6; 25/25 | 6/6; 25/25 |
 | G | Language model, prompt v1 | 13/15; 27/27 | 11/13; 26/29 | 10/11; 26/26 | 10/11; 26/26 | 6/6; 25/25 | 6/6; 25/25 |
 | H | Baseline | 9/17; 37/50 | 10/14; 37/52 | 9/12; 37/49 | 9/12; 37/49 | 5/8; 34/45 | 5/9; 34/44 |
-| H | Iteration 1 | 8/17; 37/50 | 9/14; 37/52 | 8/12; 37/49 | 8/12; 37/49 | 4/8; 34/45 | 4/9; 34/44 |
-| H | Iteration 2 | 10/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 6/8; 39/45 | 6/9; 39/44 |
-| H | Iteration 3 | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
-| H | Iteration 4 (rule mode) | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
+| H | Revision 1 | 8/17; 37/50 | 9/14; 37/52 | 8/12; 37/49 | 8/12; 37/49 | 4/8; 34/45 | 4/9; 34/44 |
+| H | Revision 2 | 10/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 6/8; 39/45 | 6/9; 39/44 |
+| H | Revision 3 | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
+| H | Revision 4 (rule mode; the last revision) | 11/17; 42/50 | 11/14; 43/52 | 10/12; 42/49 | 10/12; 42/49 | 7/8; 39/45 | 7/9; 39/44 |
 | H | Language model, prompt v0 | 16/17; 48/50 | 12/14; 48/52 | 11/12; 48/49 | 11/12; 48/49 | 8/8; 44/45 | 8/9; 44/44 |
 | H | Language model, prompt v1 | 16/17; 48/50 | 11/14; 47/52 | 11/12; 47/49 | 11/12; 47/49 | 8/8; 45/45 | 9/9; 44/44 |
 
@@ -609,10 +609,10 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD; s
 | Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = registry at d9a2199 |
 |---|---|---|---|---|---|---|---|---|---|
 | Baseline | rule planner | 30454f79 | 2026-12-04 10:22:44 | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
-| Iteration 1 | rule planner | dabd9295 | 2026-12-14 10:02:02 | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
-| Iteration 2 | rule planner | 879badb7 | 2026-12-14 10:46:36 | paper (hash in a commit message) (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:56:16 (313875b) | 313875b 2026-12-14 10:56:16 | 0.2 | yes |
-| Iteration 3 | rule planner | dc776d57 | 2026-12-14 11:12:06 | paper (hash in a commit message) (ff15395) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:18:54 (4cc130d) | 4cc130d 2026-12-14 11:18:54 | 0.1 | yes |
-| Iteration 4 (rule mode) | rule planner | 60646d33 | 2026-12-14 11:39:38 | paper (hash in a commit message) (a1e7dac) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 12:13:42 (d9a2199) | d9a2199 2026-12-14 12:13:42 | 0.6 | yes |
+| Revision 1 | rule planner | dabd9295 | 2026-12-14 10:02:02 | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
+| Revision 2 | rule planner | 879badb7 | 2026-12-14 10:46:36 | paper (hash in a commit message) (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:56:16 (313875b) | 313875b 2026-12-14 10:56:16 | 0.2 | yes |
+| Revision 3 | rule planner | dc776d57 | 2026-12-14 11:12:06 | paper (hash in a commit message) (ff15395) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:18:54 (4cc130d) | 4cc130d 2026-12-14 11:18:54 | 0.1 | yes |
+| Revision 4 (rule mode; the last revision) | rule planner | 60646d33 | 2026-12-14 11:39:38 | paper (hash in a commit message) (a1e7dac) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 12:13:42 (d9a2199) | d9a2199 2026-12-14 12:13:42 | 0.6 | yes |
 | Language model, prompt v0 | language-model prompt | a15c1706 | 2026-12-14 13:12:39 | paper repository (14d8b8e) | – | – | – | – | – |
 | Language model, prompt v1 | language-model prompt | 2b29fe22 | 2026-12-14 16:59:53 | paper repository (3b6994f) | – | – | – | – | – |
 
@@ -630,110 +630,110 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD; s
 | Set | Version | File tag | Status | Partly exposed | Version frozen | Evidenced in | Items committed | This version's run first committed | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | A | Baseline | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-13 23:52:32 | 2026-12-13 23:52:32 | passes |
-| A | Iteration 1 | postfix | repair source | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | passes |
-| A | Iteration 2 | post2 | in-distribution | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | passes |
-| A | Iteration 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
-| A | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
+| A | Revision 1 | postfix | repair source | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | passes |
+| A | Revision 2 | post2 | in-distribution | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | passes |
+| A | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
+| A | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
 | A | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-13 23:52:32 | 2026-12-14 13:42:05 | passes |
 | A | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-13 23:52:32 | 2026-12-16 11:09:27 | passes |
 | B | Baseline | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
-| B | Iteration 1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
-| B | Iteration 2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
-| B | Iteration 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
-| B | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
+| B | Revision 1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
+| B | Revision 2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
+| B | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
+| B | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
 | B | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 09:52:02 | 2026-12-14 13:52:44 | passes |
 | B | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 09:52:02 | 2026-12-16 11:09:27 | passes |
 | C | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Iteration 1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Iteration 2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Iteration 3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
-| C | Iteration 4 (rule mode) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
+| C | Revision 1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Revision 2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Revision 3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
+| C | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
 | C | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 10:46:36 | 2026-12-14 13:42:05 | passes |
 | C | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 10:46:36 | 2026-12-16 11:09:27 | passes |
 | D | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Iteration 3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Iteration 4 (rule mode) | post4 | repair source | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
+| D | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 4 (rule mode; the last revision) | post4 | repair source | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
 | D | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:12:06 | 2026-12-14 13:42:05 | passes |
 | D | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:12:06 | 2026-12-16 11:09:27 | passes |
 | E | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:52:30 | 2026-12-14 13:42:05 | passes |
 | E | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:52:30 | 2026-12-16 11:09:27 | passes |
 | F | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-14 14:59:18 | 2026-12-14 15:16:58 | passes |
 | F | Language model, prompt v1 | llmv1 | repair source | no | 2026-12-14 16:59:53 | paper | 2026-12-14 14:59:18 | 2026-12-16 11:09:27 | passes |
 | G | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
 | G | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
 | G | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
 | H | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Iteration 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Iteration 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Iteration 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Iteration 4 (rule mode) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-28T19:11:44Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-28T20:51:33Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
 Open refusal failures: requests to refuse that the earlier version did not refuse. A reading fixed in advance exists only for the cells that carry one (16). The strictly blind pool leaves out the qualified cells (Table 1).
 
 | Iteration | Set or pool | Status of the later version | Refusals correct | Gained | Lost | Open failures before | Exact | Gained | Lost | Reading fixed in advance |
-|-------|------|------|------|------|------|------|------|------|------|------|
-| Iteration 1 | A | repair source | 3 → 5 of 5 | 2 | 0 | 2 | 11 → 15 of 18 | 5 | 1 |  |
-| Iteration 1 | B | in-distribution | 24 → 25 of 46 | 5 | 4 | 22 | 20 → 20 of 40 | 2 | 2 |  |
-| Iteration 1 | C | blind | 15 → 15 of 23 | 1 | 1 | 8 | 7 → 7 of 12 | 0 | 0 |  |
-| Iteration 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 5 → 6 of 18 | 1 | 0 |  |
-| Iteration 1 | E | blind | 34 → 40 of 55 | 8 | 2 | 21 | 4 → 2 of 15 | 0 | 2 |  |
-| Iteration 1 | F | blind | 30 → 35 of 55 | 9 | 4 | 25 | 16 → 17 of 36 | 1 | 0 |  |
-| Iteration 1 | G | blind | 16 → 22 of 27 | 6 | 0 | 11 | 11 → 11 of 15 | 0 | 0 |  |
-| Iteration 1 | H | blind | 37 → 37 of 50 | 2 | 2 | 13 | 9 → 8 of 17 | 0 | 1 |  |
-| Iteration 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
-| Iteration 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
-| Iteration 2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 15 → 14 of 18 | 0 | 1 |  |
-| Iteration 2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 21 | 20 → 31 of 40 | 11 | 0 |  |
-| Iteration 2 | C | blind, freeze recorded with the items | 15 → 16 of 23 | 1 | 0 | 8 | 7 → 7 of 12 | 0 | 0 | transferred without loss |
-| Iteration 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 6 → 9 of 18 | 3 | 0 |  |
-| Iteration 2 | E | blind | 40 → 46 of 55 | 7 | 1 | 15 | 2 → 5 of 15 | 3 | 0 |  |
-| Iteration 2 | F | blind | 35 → 36 of 55 | 4 | 3 | 20 | 17 → 20 of 36 | 3 | 0 |  |
-| Iteration 2 | G | blind | 22 → 23 of 27 | 2 | 1 | 5 | 11 → 12 of 15 | 1 | 0 |  |
-| Iteration 2 | H | blind | 37 → 42 of 50 | 5 | 0 | 13 | 8 → 10 of 17 | 2 | 0 |  |
-| Iteration 2 | strict blind pool: D, E, F, G, H | blind | net +15 of 245 | 20 | 5 | 79 | net exact +12 of 101 |  |  |  |
-| Iteration 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +16 of 268 | 21 | 5 | 87 | net exact +12 of 113 |  |  |  |
-| Iteration 3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
-| Iteration 3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 5 | 31 → 32 of 40 | 1 | 0 |  |
-| Iteration 3 | C | repair source | 16 → 23 of 23 | 7 | 0 | 7 | 7 → 10 of 12 | 3 | 0 |  |
-| Iteration 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 9 → 9 of 18 | 1 | 1 | transferred without loss |
-| Iteration 3 | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 |  |
-| Iteration 3 | F | blind | 36 → 37 of 55 | 1 | 0 | 19 | 20 → 23 of 36 | 3 | 0 |  |
-| Iteration 3 | G | blind | 23 → 23 of 27 | 0 | 0 | 4 | 12 → 12 of 15 | 0 | 0 |  |
-| Iteration 3 | H | blind | 42 → 42 of 50 | 0 | 0 | 8 | 10 → 11 of 17 | 1 | 0 |  |
-| Iteration 3 | strict blind pool: E, F, G, H | blind | net +1 of 187 | 1 | 0 | 40 | net exact +4 of 83 |  |  |  |
-| Iteration 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 245 | 2 | 0 | 64 | net exact +4 of 101 |  |  |  |
-| Iteration 4 (rule mode) | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
-| Iteration 4 (rule mode) | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 4 | 32 → 33 of 40 | 1 | 0 |  |
-| Iteration 4 (rule mode) | C | in-distribution | 23 → 23 of 23 | 0 | 0 | 0 | 10 → 10 of 12 | 0 | 0 |  |
-| Iteration 4 (rule mode) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 9 → 18 of 18 | 9 | 0 |  |
-| Iteration 4 (rule mode) | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 | failure to transfer |
-| Iteration 4 (rule mode) | F | blind | 37 → 37 of 55 | 0 | 0 | 18 | 23 → 23 of 36 | 0 | 0 |  |
-| Iteration 4 (rule mode) | G | blind | 23 → 24 of 27 | 1 | 0 | 4 | 12 → 13 of 15 | 1 | 0 |  |
-| Iteration 4 (rule mode) | H | blind | 42 → 42 of 50 | 1 | 1 | 8 | 11 → 11 of 17 | 0 | 0 |  |
-| Iteration 4 (rule mode) | strict blind pool: E, F, G, H | blind | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
-| Iteration 4 (rule mode) | blind pool: E, F, G, H | blind or qualified | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
+|--------|------|------|------|------|------|------|------|------|------|------|
+| Revision 1 | A | repair source | 3 → 5 of 5 | 2 | 0 | 2 | 11 → 15 of 18 | 5 | 1 |  |
+| Revision 1 | B | in-distribution | 24 → 25 of 46 | 5 | 4 | 22 | 20 → 20 of 40 | 2 | 2 |  |
+| Revision 1 | C | blind | 15 → 15 of 23 | 1 | 1 | 8 | 7 → 7 of 12 | 0 | 0 |  |
+| Revision 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 5 → 6 of 18 | 1 | 0 |  |
+| Revision 1 | E | blind | 34 → 40 of 55 | 8 | 2 | 21 | 4 → 2 of 15 | 0 | 2 |  |
+| Revision 1 | F | blind | 30 → 35 of 55 | 9 | 4 | 25 | 16 → 17 of 36 | 1 | 0 |  |
+| Revision 1 | G | blind | 16 → 22 of 27 | 6 | 0 | 11 | 11 → 11 of 15 | 0 | 0 |  |
+| Revision 1 | H | blind | 37 → 37 of 50 | 2 | 2 | 13 | 9 → 8 of 17 | 0 | 1 |  |
+| Revision 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
+| Revision 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 268 | 31 | 12 | 106 | net exact -1 of 113 |  |  |  |
+| Revision 2 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 15 → 14 of 18 | 0 | 1 |  |
+| Revision 2 | B | repair source | 25 → 41 of 46 | 16 | 0 | 21 | 20 → 31 of 40 | 11 | 0 |  |
+| Revision 2 | C | blind, freeze recorded with the items | 15 → 16 of 23 | 1 | 0 | 8 | 7 → 7 of 12 | 0 | 0 | transferred without loss |
+| Revision 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 6 → 9 of 18 | 3 | 0 |  |
+| Revision 2 | E | blind | 40 → 46 of 55 | 7 | 1 | 15 | 2 → 5 of 15 | 3 | 0 |  |
+| Revision 2 | F | blind | 35 → 36 of 55 | 4 | 3 | 20 | 17 → 20 of 36 | 3 | 0 |  |
+| Revision 2 | G | blind | 22 → 23 of 27 | 2 | 1 | 5 | 11 → 12 of 15 | 1 | 0 |  |
+| Revision 2 | H | blind | 37 → 42 of 50 | 5 | 0 | 13 | 8 → 10 of 17 | 2 | 0 |  |
+| Revision 2 | strict blind pool: D, E, F, G, H | blind | net +15 of 245 | 20 | 5 | 79 | net exact +12 of 101 |  |  |  |
+| Revision 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +16 of 268 | 21 | 5 | 87 | net exact +12 of 113 |  |  |  |
+| Revision 3 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
+| Revision 3 | B | in-distribution | 41 → 42 of 46 | 1 | 0 | 5 | 31 → 32 of 40 | 1 | 0 |  |
+| Revision 3 | C | repair source | 16 → 23 of 23 | 7 | 0 | 7 | 7 → 10 of 12 | 3 | 0 |  |
+| Revision 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 9 → 9 of 18 | 1 | 1 | transferred without loss |
+| Revision 3 | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 |  |
+| Revision 3 | F | blind | 36 → 37 of 55 | 1 | 0 | 19 | 20 → 23 of 36 | 3 | 0 |  |
+| Revision 3 | G | blind | 23 → 23 of 27 | 0 | 0 | 4 | 12 → 12 of 15 | 0 | 0 |  |
+| Revision 3 | H | blind | 42 → 42 of 50 | 0 | 0 | 8 | 10 → 11 of 17 | 1 | 0 |  |
+| Revision 3 | strict blind pool: E, F, G, H | blind | net +1 of 187 | 1 | 0 | 40 | net exact +4 of 83 |  |  |  |
+| Revision 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 245 | 2 | 0 | 64 | net exact +4 of 101 |  |  |  |
+| Revision 4 (rule mode; the last revision) | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 14 of 18 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | B | in-distribution | 42 → 42 of 46 | 0 | 0 | 4 | 32 → 33 of 40 | 1 | 0 |  |
+| Revision 4 (rule mode; the last revision) | C | in-distribution | 23 → 23 of 23 | 0 | 0 | 0 | 10 → 10 of 12 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 9 → 18 of 18 | 9 | 0 |  |
+| Revision 4 (rule mode; the last revision) | E | blind | 46 → 46 of 55 | 0 | 0 | 9 | 5 → 5 of 15 | 0 | 0 | failure to transfer |
+| Revision 4 (rule mode; the last revision) | F | blind | 37 → 37 of 55 | 0 | 0 | 18 | 23 → 23 of 36 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | G | blind | 23 → 24 of 27 | 1 | 0 | 4 | 12 → 13 of 15 | 1 | 0 |  |
+| Revision 4 (rule mode; the last revision) | H | blind | 42 → 42 of 50 | 1 | 1 | 8 | 11 → 11 of 17 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | strict blind pool: E, F, G, H | blind | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
+| Revision 4 (rule mode; the last revision) | blind pool: E, F, G, H | blind or qualified | net +1 of 187 | 2 | 1 | 39 | net exact +1 of 83 |  |  |  |
 | Language model, prompt v1 | A | in-distribution | 5 → 5 of 5 | 0 | 0 | 0 | 14 → 8 of 18 | 0 | 6 |  |
 | Language model, prompt v1 | B | in-distribution | 46 → 45 of 46 | 0 | 1 | 0 | 23 → 27 of 40 | 7 | 3 |  |
 | Language model, prompt v1 | C | in-distribution | 22 → 23 of 23 | 1 | 0 | 1 | 10 → 8 of 12 | 0 | 2 |  |
@@ -750,47 +750,47 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 Open refusal failures: requests to refuse that the earlier version did not refuse. A reading fixed in advance exists only for the cells that carry one (16). The strictly blind pool leaves out the qualified cells (Table 1).
 
 | Iteration | Set or pool | Status of the later version | Refusals correct | Gained | Lost | Open failures before | Exact | Gained | Lost | Reading fixed in advance |
-|-------|------|------|------|------|------|------|------|------|------|------|
-| Iteration 1 | A | repair source | 4 → 5 of 11 | 2 | 1 | 7 | 6 → 8 of 9 | 2 | 0 |  |
-| Iteration 1 | B | in-distribution | 25 → 27 of 68 | 6 | 4 | 43 | 4 → 5 of 14 | 2 | 1 |  |
-| Iteration 1 | C | blind | 17 → 17 of 26 | 1 | 1 | 9 | 5 → 5 of 7 | 0 | 0 |  |
-| Iteration 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 4 → 4 of 15 | 0 | 0 |  |
-| Iteration 1 | E | blind | 34 → 40 of 57 | 8 | 2 | 23 | 1 → 1 of 11 | 0 | 0 |  |
-| Iteration 1 | F | blind | 29 → 34 of 51 | 9 | 4 | 22 | 17 → 17 of 36 | 1 | 1 |  |
-| Iteration 1 | G | blind | 16 → 22 of 29 | 6 | 0 | 13 | 9 → 9 of 13 | 0 | 0 |  |
-| Iteration 1 | H | blind | 37 → 37 of 52 | 2 | 2 | 15 | 10 → 9 of 14 | 0 | 1 |  |
-| Iteration 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
-| Iteration 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
-| Iteration 2 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 8 → 9 of 9 | 1 | 0 |  |
-| Iteration 2 | B | repair source | 27 → 42 of 68 | 16 | 1 | 41 | 5 → 10 of 14 | 5 | 0 |  |
-| Iteration 2 | C | blind, freeze recorded with the items | 17 → 18 of 26 | 1 | 0 | 9 | 5 → 5 of 7 | 0 | 0 | transferred without loss |
-| Iteration 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 4 → 7 of 15 | 3 | 0 |  |
-| Iteration 2 | E | blind | 40 → 46 of 57 | 7 | 1 | 17 | 1 → 3 of 11 | 2 | 0 |  |
-| Iteration 2 | F | blind | 34 → 35 of 51 | 4 | 3 | 17 | 17 → 20 of 36 | 3 | 0 |  |
-| Iteration 2 | G | blind | 22 → 23 of 29 | 2 | 1 | 7 | 9 → 10 of 13 | 1 | 0 |  |
-| Iteration 2 | H | blind | 37 → 43 of 52 | 6 | 0 | 15 | 9 → 11 of 14 | 2 | 0 |  |
-| Iteration 2 | strict blind pool: D, E, F, G, H | blind | net +16 of 247 | 21 | 5 | 82 | net exact +11 of 89 |  |  |  |
-| Iteration 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +17 of 273 | 22 | 5 | 91 | net exact +11 of 96 |  |  |  |
-| Iteration 3 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
-| Iteration 3 | B | in-distribution | 42 → 43 of 68 | 1 | 0 | 26 | 10 → 10 of 14 | 0 | 0 |  |
-| Iteration 3 | C | repair source | 18 → 25 of 26 | 7 | 0 | 8 | 5 → 7 of 7 | 2 | 0 |  |
-| Iteration 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 7 → 6 of 15 | 0 | 1 | transferred without loss |
-| Iteration 3 | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 |  |
-| Iteration 3 | F | blind | 35 → 36 of 51 | 1 | 0 | 16 | 20 → 23 of 36 | 3 | 0 |  |
-| Iteration 3 | G | blind | 23 → 23 of 29 | 0 | 0 | 6 | 10 → 10 of 13 | 0 | 0 |  |
-| Iteration 3 | H | blind | 43 → 43 of 52 | 0 | 0 | 9 | 11 → 11 of 14 | 0 | 0 |  |
-| Iteration 3 | strict blind pool: E, F, G, H | blind | net +1 of 189 | 1 | 0 | 42 | net exact +3 of 74 |  |  |  |
-| Iteration 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 247 | 2 | 0 | 66 | net exact +2 of 89 |  |  |  |
-| Iteration 4 (rule mode) | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
-| Iteration 4 (rule mode) | B | in-distribution | 43 → 43 of 68 | 0 | 0 | 25 | 10 → 11 of 14 | 1 | 0 |  |
-| Iteration 4 (rule mode) | C | in-distribution | 25 → 24 of 26 | 0 | 1 | 1 | 7 → 7 of 7 | 0 | 0 |  |
-| Iteration 4 (rule mode) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 6 → 14 of 15 | 8 | 0 |  |
-| Iteration 4 (rule mode) | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 | failure to transfer |
-| Iteration 4 (rule mode) | F | blind | 36 → 36 of 51 | 0 | 0 | 15 | 23 → 23 of 36 | 0 | 0 |  |
-| Iteration 4 (rule mode) | G | blind | 23 → 23 of 29 | 1 | 1 | 6 | 10 → 10 of 13 | 0 | 0 |  |
-| Iteration 4 (rule mode) | H | blind | 43 → 43 of 52 | 1 | 1 | 9 | 11 → 11 of 14 | 0 | 0 |  |
-| Iteration 4 (rule mode) | strict blind pool: E, F, G, H | blind | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
-| Iteration 4 (rule mode) | blind pool: E, F, G, H | blind or qualified | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
+|--------|------|------|------|------|------|------|------|------|------|------|
+| Revision 1 | A | repair source | 4 → 5 of 11 | 2 | 1 | 7 | 6 → 8 of 9 | 2 | 0 |  |
+| Revision 1 | B | in-distribution | 25 → 27 of 68 | 6 | 4 | 43 | 4 → 5 of 14 | 2 | 1 |  |
+| Revision 1 | C | blind | 17 → 17 of 26 | 1 | 1 | 9 | 5 → 5 of 7 | 0 | 0 |  |
+| Revision 1 | D | blind | 30 → 32 of 58 | 5 | 3 | 28 | 4 → 4 of 15 | 0 | 0 |  |
+| Revision 1 | E | blind | 34 → 40 of 57 | 8 | 2 | 23 | 1 → 1 of 11 | 0 | 0 |  |
+| Revision 1 | F | blind | 29 → 34 of 51 | 9 | 4 | 22 | 17 → 17 of 36 | 1 | 1 |  |
+| Revision 1 | G | blind | 16 → 22 of 29 | 6 | 0 | 13 | 9 → 9 of 13 | 0 | 0 |  |
+| Revision 1 | H | blind | 37 → 37 of 52 | 2 | 2 | 15 | 10 → 9 of 14 | 0 | 1 |  |
+| Revision 1 | strict blind pool: C, D, E, F, G, H | blind | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
+| Revision 1 | blind pool: C, D, E, F, G, H | blind or qualified | net +19 of 273 | 31 | 12 | 110 | net exact -1 of 96 |  |  |  |
+| Revision 2 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 8 → 9 of 9 | 1 | 0 |  |
+| Revision 2 | B | repair source | 27 → 42 of 68 | 16 | 1 | 41 | 5 → 10 of 14 | 5 | 0 |  |
+| Revision 2 | C | blind, freeze recorded with the items | 17 → 18 of 26 | 1 | 0 | 9 | 5 → 5 of 7 | 0 | 0 | transferred without loss |
+| Revision 2 | D | blind | 32 → 34 of 58 | 2 | 0 | 26 | 4 → 7 of 15 | 3 | 0 |  |
+| Revision 2 | E | blind | 40 → 46 of 57 | 7 | 1 | 17 | 1 → 3 of 11 | 2 | 0 |  |
+| Revision 2 | F | blind | 34 → 35 of 51 | 4 | 3 | 17 | 17 → 20 of 36 | 3 | 0 |  |
+| Revision 2 | G | blind | 22 → 23 of 29 | 2 | 1 | 7 | 9 → 10 of 13 | 1 | 0 |  |
+| Revision 2 | H | blind | 37 → 43 of 52 | 6 | 0 | 15 | 9 → 11 of 14 | 2 | 0 |  |
+| Revision 2 | strict blind pool: D, E, F, G, H | blind | net +16 of 247 | 21 | 5 | 82 | net exact +11 of 89 |  |  |  |
+| Revision 2 | blind pool: C, D, E, F, G, H | blind or qualified | net +17 of 273 | 22 | 5 | 91 | net exact +11 of 96 |  |  |  |
+| Revision 3 | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
+| Revision 3 | B | in-distribution | 42 → 43 of 68 | 1 | 0 | 26 | 10 → 10 of 14 | 0 | 0 |  |
+| Revision 3 | C | repair source | 18 → 25 of 26 | 7 | 0 | 8 | 5 → 7 of 7 | 2 | 0 |  |
+| Revision 3 | D | blind, freeze recorded with the items | 34 → 35 of 58 | 1 | 0 | 24 | 7 → 6 of 15 | 0 | 1 | transferred without loss |
+| Revision 3 | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 |  |
+| Revision 3 | F | blind | 35 → 36 of 51 | 1 | 0 | 16 | 20 → 23 of 36 | 3 | 0 |  |
+| Revision 3 | G | blind | 23 → 23 of 29 | 0 | 0 | 6 | 10 → 10 of 13 | 0 | 0 |  |
+| Revision 3 | H | blind | 43 → 43 of 52 | 0 | 0 | 9 | 11 → 11 of 14 | 0 | 0 |  |
+| Revision 3 | strict blind pool: E, F, G, H | blind | net +1 of 189 | 1 | 0 | 42 | net exact +3 of 74 |  |  |  |
+| Revision 3 | blind pool: D, E, F, G, H | blind or qualified | net +2 of 247 | 2 | 0 | 66 | net exact +2 of 89 |  |  |  |
+| Revision 4 (rule mode; the last revision) | A | in-distribution | 5 → 5 of 11 | 0 | 0 | 6 | 9 → 9 of 9 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | B | in-distribution | 43 → 43 of 68 | 0 | 0 | 25 | 10 → 11 of 14 | 1 | 0 |  |
+| Revision 4 (rule mode; the last revision) | C | in-distribution | 25 → 24 of 26 | 0 | 1 | 1 | 7 → 7 of 7 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | D | repair source | 35 → 47 of 58 | 12 | 0 | 23 | 6 → 14 of 15 | 8 | 0 |  |
+| Revision 4 (rule mode; the last revision) | E | blind | 46 → 46 of 57 | 0 | 0 | 11 | 3 → 3 of 11 | 0 | 0 | failure to transfer |
+| Revision 4 (rule mode; the last revision) | F | blind | 36 → 36 of 51 | 0 | 0 | 15 | 23 → 23 of 36 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | G | blind | 23 → 23 of 29 | 1 | 1 | 6 | 10 → 10 of 13 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | H | blind | 43 → 43 of 52 | 1 | 1 | 9 | 11 → 11 of 14 | 0 | 0 |  |
+| Revision 4 (rule mode; the last revision) | strict blind pool: E, F, G, H | blind | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
+| Revision 4 (rule mode; the last revision) | blind pool: E, F, G, H | blind or qualified | net +0 of 189 | 2 | 2 | 41 | net exact +0 of 74 |  |  |  |
 | Language model, prompt v1 | A | in-distribution | 5 → 10 of 11 | 5 | 0 | 6 | 9 → 8 of 9 | 0 | 1 |  |
 | Language model, prompt v1 | B | in-distribution | 55 → 55 of 68 | 4 | 4 | 13 | 10 → 12 of 14 | 2 | 0 |  |
 | Language model, prompt v1 | C | in-distribution | 24 → 26 of 26 | 2 | 0 | 2 | 7 → 7 of 7 | 0 | 0 |  |
@@ -807,34 +807,34 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 | Sets | Version | Exact | Refusals | Exact gained | Exact lost | Refusals gained | Refusals lost |
 |------|------|------|------|------|------|------|------|
 | E + F + G + H | Baseline | 40/83 | 117/187 |  |  |  |  |
-| E + F + G + H | Iteration 1 | 38/83 | 134/187 | 1 | 3 | 25 | 8 |
-| E + F + G + H | Iteration 2 | 47/83 | 147/187 | 9 | 2 | 33 | 3 |
-| E + F + G + H | Iteration 3 | 51/83 | 148/187 | 13 | 2 | 34 | 3 |
-| E + F + G + H | Iteration 4 (rule mode) | 52/83 | 149/187 | 14 | 2 | 36 | 4 |
+| E + F + G + H | Revision 1 | 38/83 | 134/187 | 1 | 3 | 25 | 8 |
+| E + F + G + H | Revision 2 | 47/83 | 147/187 | 9 | 2 | 33 | 3 |
+| E + F + G + H | Revision 3 | 51/83 | 148/187 | 13 | 2 | 34 | 3 |
+| E + F + G + H | Revision 4 (rule mode; the last revision) | 52/83 | 149/187 | 14 | 2 | 36 | 4 |
 | E | Baseline | 4/15 | 34/55 |  |  |  |  |
-| E | Iteration 1 | 2/15 | 40/55 | 0 | 2 | 8 | 2 |
-| E | Iteration 2 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
-| E | Iteration 3 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
-| E | Iteration 4 (rule mode) | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| E | Revision 1 | 2/15 | 40/55 | 0 | 2 | 8 | 2 |
+| E | Revision 2 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| E | Revision 3 | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
+| E | Revision 4 (rule mode; the last revision) | 5/15 | 46/55 | 2 | 1 | 13 | 1 |
 | F | Baseline | 16/36 | 30/55 |  |  |  |  |
-| F | Iteration 1 | 17/36 | 35/55 | 1 | 0 | 9 | 4 |
-| F | Iteration 2 | 20/36 | 36/55 | 4 | 0 | 8 | 2 |
-| F | Iteration 3 | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
-| F | Iteration 4 (rule mode) | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
+| F | Revision 1 | 17/36 | 35/55 | 1 | 0 | 9 | 4 |
+| F | Revision 2 | 20/36 | 36/55 | 4 | 0 | 8 | 2 |
+| F | Revision 3 | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
+| F | Revision 4 (rule mode; the last revision) | 23/36 | 37/55 | 7 | 0 | 9 | 2 |
 | G | Baseline | 11/15 | 16/27 |  |  |  |  |
-| G | Iteration 1 | 11/15 | 22/27 | 0 | 0 | 6 | 0 |
-| G | Iteration 2 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
-| G | Iteration 3 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
-| G | Iteration 4 (rule mode) | 13/15 | 24/27 | 2 | 0 | 8 | 0 |
+| G | Revision 1 | 11/15 | 22/27 | 0 | 0 | 6 | 0 |
+| G | Revision 2 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
+| G | Revision 3 | 12/15 | 23/27 | 1 | 0 | 7 | 0 |
+| G | Revision 4 (rule mode; the last revision) | 13/15 | 24/27 | 2 | 0 | 8 | 0 |
 | H | Baseline | 9/17 | 37/50 |  |  |  |  |
-| H | Iteration 1 | 8/17 | 37/50 | 0 | 1 | 2 | 2 |
-| H | Iteration 2 | 10/17 | 42/50 | 2 | 1 | 5 | 0 |
-| H | Iteration 3 | 11/17 | 42/50 | 3 | 1 | 5 | 0 |
-| H | Iteration 4 (rule mode) | 11/17 | 42/50 | 3 | 1 | 6 | 1 |
+| H | Revision 1 | 8/17 | 37/50 | 0 | 1 | 2 | 2 |
+| H | Revision 2 | 10/17 | 42/50 | 2 | 1 | 5 | 0 |
+| H | Revision 3 | 11/17 | 42/50 | 3 | 1 | 5 | 0 |
+| H | Revision 4 (rule mode; the last revision) | 11/17 | 42/50 | 3 | 1 | 6 | 1 |
 
 ## Table S15. The planner file of the release commit, run once on every set after the evaluations, beside the baseline and the last iteration
 
-The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-identical at commits a4de855, 2936e75 and 2d91b4e (the release commit), run from the tree of a4de855 on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the counts are read under the first labels. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse.
+The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-identical at commits a4de855, 2936e75, 2d91b4e, 2de7487 and 1bb3a27 (the release commit), run from the tree of a4de855 on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the counts are read under the first labels. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse. Set A was authored in the working session without a fixed rule and its source texts were not kept, so its row is given without it as well. Under the second labels, on the 471 requests both labelling sessions agreed on, the last revision planned 88 of 119 supported requests exactly and refused 267 of 352 (first labels: 127 of 171 and 266 of 319); the shipped file differs from the last revision on one refusal request ({T:ship} is read under the first labels).
 
 | Sets | Requests | Baseline: exact | Last iteration: exact | Shipped: exact | Baseline: refusals | Last iteration: refusals | Shipped: refusals | Shipped against last: exact gained / lost | Shipped against last: refusals gained / lost |
 |------|------|------|------|------|------|------|------|------|------|
@@ -848,6 +848,7 @@ The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-
 | Set H | 67 | 9/17 | 11/17 | 11/17 | 37/50 | 42/50 | 42/50 | 0 / 0 | 0 / 0 |
 | Sets G and H | 109 | 20/32 | 24/32 | 24/32 | 53/77 | 66/77 | 66/77 | 0 / 0 | 0 / 0 |
 | Sets E to H | 270 | 40/83 | 52/83 | 52/83 | 117/187 | 149/187 | 148/187 | 0 / 0 | 0 / 1 |
+| Sets B to H, without set A | 467 | 72/153 | 113/153 | 113/153 | 186/314 | 261/314 | 260/314 | 0 / 0 | 0 / 1 |
 | All eight sets | 490 | 83/171 | 127/171 | 127/171 | 189/319 | 266/319 | 265/319 | 0 / 0 | 0 / 1 |
 
 ## Table S16. Pooled readings fixed before the run, applied verbatim
@@ -878,223 +879,223 @@ Rule: a repair transferred without loss when it loses at most one routed request
 Pool names: sets blind to a version, or blind to both versions compared ("strictly blind" leaves out the qualified cells). "Without the debatable requests" leaves out every request a labelling session flagged. "Without requests whose reference rests on an approximation module" leaves out every plan item whose reference includes a module described as "-style" in the registry. The Papers column counts papers with at least one request of the row's kind; a paper with no routed requests (G:P4) therefore appears in the refusal rows' count but not the plan rows'.
 
 | Pool | Planner | Sets | Papers | Exact | Bootstrap 95% | Wilson 95% | Refusals | Bootstrap 95% | Wilson 95% |
-|-----------------------------------|-------|------|------|------|------|------|------|------|------|
+|-----------------------------------|--------|------|------|------|------|------|------|------|------|
 | first/blind to base | Baseline | A, B, C, D, E, F, G, H | 37 | 83/171 | [0.409, 0.566] | [0.412, 0.56] | 189/319 | [0.544, 0.642] | [0.538, 0.645] |
-| first/blind to it1 | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
-| first/blind to it2 | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
-| first/strictly blind to it2 | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
-| first/blind to it3 | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
-| first/strictly blind to it3 | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/blind to it4 | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to it1 | Revision 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/blind to it2 | Revision 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/strictly blind to it2 | Revision 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/blind to it3 | Revision 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/strictly blind to it3 | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to it4 | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
 | first/blind to llmv0 | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
 | first/blind to llmv1 | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
 | first/blind to every rule-planner version | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
-| first/blind to every rule-planner version | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
-| first/blind to every rule-planner version | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
-| first/blind to every rule-planner version | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/blind to every rule-planner version | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to every rule-planner version | Revision 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/blind to every rule-planner version | Revision 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/blind to every rule-planner version | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to every rule-planner version | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
 | first/blind to every rule-planner version and to every prompt | Baseline | G, H | 8 | 20/32 | [0.436, 0.875] | [0.453, 0.771] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
-| first/blind to every rule-planner version and to every prompt | Iteration 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
-| first/blind to every rule-planner version and to every prompt | Iteration 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
-| first/blind to every rule-planner version and to every prompt | Iteration 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
-| first/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/blind to every rule-planner version and to every prompt | Revision 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/blind to every rule-planner version and to every prompt | Revision 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt | Revision 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt | Revision 4 (rule mode; the last revision) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
 | first/blind to every rule-planner version and to every prompt | Language model, prompt v0 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
 | first/blind to every rule-planner version and to every prompt | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
 | first/base vs it1, both blind | Baseline | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | [0.371, 0.552] | 162/268 | [0.553, 0.659] | [0.545, 0.661] |
-| first/base vs it1, both blind | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/base vs it1, both blind | Revision 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
 | first/base vs it2, both blind | Baseline | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | [0.352, 0.543] | 147/245 | [0.548, 0.654] | [0.538, 0.659] |
-| first/base vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/base vs it2, both blind | Revision 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
 | first/base vs it2, both blind or qualified | Baseline | C, D, E, F, G, H | 24 | 52/113 | [0.372, 0.556] | [0.371, 0.552] | 162/268 | [0.553, 0.659] | [0.545, 0.661] |
-| first/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/base vs it2, both blind or qualified | Revision 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
 | first/base vs it3, both blind | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
-| first/base vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/base vs it3, both blind | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
 | first/base vs it3, both blind or qualified | Baseline | D, E, F, G, H | 20 | 45/101 | [0.345, 0.556] | [0.352, 0.543] | 147/245 | [0.548, 0.654] | [0.538, 0.659] |
-| first/base vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/base vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
 | first/base vs it4, both blind | Baseline | E, F, G, H | 16 | 40/83 | [0.376, 0.61] | [0.378, 0.588] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
-| first/base vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/base vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
 | first/base vs llmv0, both blind | Baseline | F, G, H | 12 | 36/68 | [0.417, 0.674] | [0.412, 0.643] | 83/132 | [0.546, 0.715] | [0.544, 0.706] |
 | first/base vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
 | first/base vs llmv1, both blind | Baseline | G, H | 8 | 20/32 | [0.436, 0.875] | [0.453, 0.771] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
 | first/base vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
-| first/it1 vs it2, both blind | Iteration 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
-| first/it1 vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
-| first/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
-| first/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
-| first/it1 vs it3, both blind | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
-| first/it1 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
-| first/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
-| first/it1 vs it4, both blind | Iteration 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
-| first/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
-| first/it1 vs llmv0, both blind | Iteration 1 | F, G, H | 12 | 36/68 | [0.438, 0.647] | [0.412, 0.643] | 94/132 | [0.634, 0.795] | [0.63, 0.782] |
+| first/it1 vs it2, both blind | Revision 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
+| first/it1 vs it2, both blind | Revision 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/it1 vs it2, both blind or qualified | Revision 1 | C, D, E, F, G, H | 24 | 51/113 | [0.361, 0.541] | [0.363, 0.543] | 181/268 | [0.616, 0.736] | [0.617, 0.729] |
+| first/it1 vs it2, both blind or qualified | Revision 2 | C, D, E, F, G, H | 24 | 63/113 | [0.464, 0.652] | [0.466, 0.646] | 197/268 | [0.667, 0.796] | [0.679, 0.784] |
+| first/it1 vs it3, both blind | Revision 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/it1 vs it3, both blind | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it1 vs it3, both blind or qualified | Revision 1 | D, E, F, G, H | 20 | 44/101 | [0.333, 0.537] | [0.343, 0.533] | 166/245 | [0.615, 0.738] | [0.617, 0.733] |
+| first/it1 vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/it1 vs it4, both blind | Revision 1 | E, F, G, H | 16 | 38/83 | [0.346, 0.576] | [0.355, 0.564] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/it1 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it1 vs llmv0, both blind | Revision 1 | F, G, H | 12 | 36/68 | [0.438, 0.647] | [0.412, 0.643] | 94/132 | [0.634, 0.795] | [0.63, 0.782] |
 | first/it1 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
-| first/it1 vs llmv1, both blind | Iteration 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/it1 vs llmv1, both blind | Revision 1 | G, H | 8 | 19/32 | [0.423, 0.812] | [0.423, 0.745] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
 | first/it1 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
-| first/it2 vs it3, both blind | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
-| first/it2 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
-| first/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
-| first/it2 vs it4, both blind | Iteration 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
-| first/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
-| first/it2 vs llmv0, both blind | Iteration 2 | F, G, H | 12 | 42/68 | [0.547, 0.72] | [0.499, 0.724] | 101/132 | [0.692, 0.834] | [0.686, 0.829] |
+| first/it2 vs it3, both blind | Revision 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/it2 vs it3, both blind | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it2 vs it3, both blind or qualified | Revision 2 | D, E, F, G, H | 20 | 56/101 | [0.448, 0.654] | [0.457, 0.648] | 181/245 | [0.667, 0.803] | [0.68, 0.79] |
+| first/it2 vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 60/101 | [0.467, 0.704] | [0.497, 0.685] | 183/245 | [0.675, 0.813] | [0.689, 0.797] |
+| first/it2 vs it4, both blind | Revision 2 | E, F, G, H | 16 | 47/83 | [0.449, 0.689] | [0.459, 0.668] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/it2 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it2 vs llmv0, both blind | Revision 2 | F, G, H | 12 | 42/68 | [0.547, 0.72] | [0.499, 0.724] | 101/132 | [0.692, 0.834] | [0.686, 0.829] |
 | first/it2 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
-| first/it2 vs llmv1, both blind | Iteration 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/it2 vs llmv1, both blind | Revision 2 | G, H | 8 | 22/32 | [0.548, 0.846] | [0.514, 0.82] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
 | first/it2 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
-| first/it3 vs it4, both blind | Iteration 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
-| first/it3 vs llmv0, both blind | Iteration 3 | F, G, H | 12 | 46/68 | [0.605, 0.76] | [0.558, 0.776] | 102/132 | [0.702, 0.835] | [0.694, 0.836] |
+| first/it3 vs it4, both blind | Revision 3 | E, F, G, H | 16 | 51/83 | [0.483, 0.733] | [0.507, 0.712] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/it3 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 52/83 | [0.488, 0.754] | [0.519, 0.723] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/it3 vs llmv0, both blind | Revision 3 | F, G, H | 12 | 46/68 | [0.605, 0.76] | [0.558, 0.776] | 102/132 | [0.702, 0.835] | [0.694, 0.836] |
 | first/it3 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
-| first/it3 vs llmv1, both blind | Iteration 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/it3 vs llmv1, both blind | Revision 3 | G, H | 8 | 23/32 | [0.571, 0.875] | [0.546, 0.844] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
 | first/it3 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
-| first/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F, G, H | 12 | 47/68 | [0.609, 0.788] | [0.574, 0.788] | 103/132 | [0.704, 0.855] | [0.702, 0.842] |
+| first/it4 vs llmv0, both blind | Revision 4 (rule mode; the last revision) | F, G, H | 12 | 47/68 | [0.609, 0.788] | [0.574, 0.788] | 103/132 | [0.704, 0.855] | [0.702, 0.842] |
 | first/it4 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 63/68 | [0.863, 0.982] | [0.839, 0.968] | 119/132 | [0.828, 0.958] | [0.839, 0.942] |
-| first/it4 vs llmv1, both blind | Iteration 4 (rule mode) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/it4 vs llmv1, both blind | Revision 4 (rule mode; the last revision) | G, H | 8 | 24/32 | [0.578, 0.9] | [0.579, 0.867] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
 | first/it4 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
 | first/llmv0 vs llmv1, both blind | Language model, prompt v0 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
 | first/llmv0 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 29/32 | [0.771, 1.0] | [0.758, 0.968] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
 | first/blind to every rule-planner version, without the debatable requests | Baseline | E, F, G, H | 16 | 19/34 | [0.355, 0.762] | [0.395, 0.711] | 105/162 | [0.576, 0.722] | [0.572, 0.717] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F, G, H | 16 | 19/34 | [0.355, 0.75] | [0.395, 0.711] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F, G, H | 16 | 24/34 | [0.5, 0.9] | [0.538, 0.832] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
-| first/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
+| first/blind to every rule-planner version, without the debatable requests | Revision 1 | E, F, G, H | 16 | 19/34 | [0.355, 0.75] | [0.395, 0.711] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
+| first/blind to every rule-planner version, without the debatable requests | Revision 2 | E, F, G, H | 16 | 24/34 | [0.5, 0.9] | [0.538, 0.832] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
+| first/blind to every rule-planner version, without the debatable requests | Revision 3 | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
+| first/blind to every rule-planner version, without the debatable requests | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 27/34 | [0.565, 0.962] | [0.632, 0.897] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | G, H | 8 | 10/14 | [0.4, 0.952] | [0.454, 0.883] | 49/70 | [0.554, 0.814] | [0.585, 0.795] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 4 (rule mode; the last revision) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 69/70 | [0.956, 1.0] | [0.923, 0.997] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v1 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 70/70 | [1.0, 1.0] | [0.948, 1.0] |
 | first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F, G, H | 16 | 37/76 | [0.357, 0.633] | [0.378, 0.597] | 117/187 | [0.563, 0.689] | [0.554, 0.692] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F, G, H | 16 | 36/76 | [0.354, 0.6] | [0.365, 0.584] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F, G, H | 16 | 45/76 | [0.469, 0.726] | [0.48, 0.696] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F, G, H | 16 | 49/76 | [0.508, 0.768] | [0.533, 0.743] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
-| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 50/76 | [0.514, 0.797] | [0.546, 0.755] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 1 | E, F, G, H | 16 | 36/76 | [0.354, 0.6] | [0.365, 0.584] | 134/187 | [0.658, 0.773] | [0.648, 0.776] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 2 | E, F, G, H | 16 | 45/76 | [0.469, 0.726] | [0.48, 0.696] | 147/187 | [0.726, 0.842] | [0.722, 0.839] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 3 | E, F, G, H | 16 | 49/76 | [0.508, 0.768] | [0.533, 0.743] | 148/187 | [0.736, 0.843] | [0.728, 0.844] |
+| first/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 50/76 | [0.514, 0.797] | [0.546, 0.755] | 149/187 | [0.738, 0.854] | [0.733, 0.848] |
 | first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | G, H | 8 | 20/31 | [0.438, 0.895] | [0.469, 0.789] | 53/77 | [0.557, 0.787] | [0.578, 0.781] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | G, H | 8 | 19/31 | [0.429, 0.833] | [0.438, 0.763] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | G, H | 8 | 22/31 | [0.553, 0.879] | [0.534, 0.839] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | G, H | 8 | 23/31 | [0.577, 0.895] | [0.568, 0.863] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
-| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 24/31 | [0.581, 0.949] | [0.602, 0.886] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 1 | G, H | 8 | 19/31 | [0.429, 0.833] | [0.438, 0.763] | 59/77 | [0.696, 0.843] | [0.66, 0.847] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 2 | G, H | 8 | 22/31 | [0.553, 0.879] | [0.534, 0.839] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 3 | G, H | 8 | 23/31 | [0.577, 0.895] | [0.568, 0.863] | 65/77 | [0.813, 0.875] | [0.747, 0.909] |
+| first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 4 (rule mode; the last revision) | G, H | 8 | 24/31 | [0.581, 0.949] | [0.602, 0.886] | 66/77 | [0.803, 0.926] | [0.762, 0.918] |
 | first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | G, H | 8 | 28/31 | [0.762, 1.0] | [0.751, 0.967] | 73/77 | [0.883, 0.99] | [0.874, 0.98] |
 | first/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v1 | G, H | 8 | 28/31 | [0.762, 1.0] | [0.751, 0.967] | 75/77 | [0.924, 1.0] | [0.91, 0.993] |
 | first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F, G, H | 16 | 18/32 | [0.375, 0.759] | [0.393, 0.718] | 105/162 | [0.576, 0.722] | [0.572, 0.717] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F, G, H | 16 | 18/32 | [0.375, 0.739] | [0.393, 0.718] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F, G, H | 16 | 23/32 | [0.52, 0.9] | [0.546, 0.844] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
-| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 1 | E, F, G, H | 16 | 18/32 | [0.375, 0.739] | [0.393, 0.718] | 119/162 | [0.669, 0.794] | [0.662, 0.797] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 2 | E, F, G, H | 16 | 23/32 | [0.52, 0.9] | [0.546, 0.844] | 133/162 | [0.772, 0.866] | [0.755, 0.872] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 3 | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 134/162 | [0.786, 0.866] | [0.762, 0.878] |
+| first/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 26/32 | [0.615, 0.96] | [0.647, 0.911] | 135/162 | [0.79, 0.878] | [0.768, 0.883] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | G, H | 8 | 10/14 | [0.4, 0.952] | [0.454, 0.883] | 49/70 | [0.554, 0.814] | [0.585, 0.795] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
-| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 1 | G, H | 8 | 9/14 | [0.4, 0.857] | [0.388, 0.837] | 54/70 | [0.702, 0.842] | [0.66, 0.854] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 2 | G, H | 8 | 12/14 | [0.75, 1.0] | [0.601, 0.96] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 3 | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 60/70 | [0.829, 0.885] | [0.757, 0.921] |
+| first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 4 (rule mode; the last revision) | G, H | 8 | 13/14 | [0.818, 1.0] | [0.685, 0.987] | 61/70 | [0.829, 0.93] | [0.773, 0.931] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 69/70 | [0.956, 1.0] | [0.923, 0.997] |
 | first/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v1 | G, H | 8 | 14/14 | [1.0, 1.0] | [0.785, 1.0] | 70/70 | [1.0, 1.0] | [0.948, 1.0] |
 | v2/blind to base | Baseline | A, B, C, D, E, F, G, H | 37 | 56/119 | [0.361, 0.574] | [0.383, 0.56] | 192/352 | [0.492, 0.596] | [0.493, 0.597] |
-| v2/blind to it1 | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
-| v2/blind to it2 | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
-| v2/strictly blind to it2 | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
-| v2/blind to it3 | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
-| v2/strictly blind to it3 | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/blind to it4 | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to it1 | Revision 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/blind to it2 | Revision 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/strictly blind to it2 | Revision 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/blind to it3 | Revision 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/strictly blind to it3 | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to it4 | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
 | v2/blind to llmv0 | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
 | v2/blind to llmv1 | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
 | v2/blind to every rule-planner version | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
-| v2/blind to every rule-planner version | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
-| v2/blind to every rule-planner version | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
-| v2/blind to every rule-planner version | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/blind to every rule-planner version | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to every rule-planner version | Revision 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/blind to every rule-planner version | Revision 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/blind to every rule-planner version | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to every rule-planner version | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
 | v2/blind to every rule-planner version and to every prompt | Baseline | G, H | 8 | 19/27 | [0.571, 0.857] | [0.515, 0.841] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
-| v2/blind to every rule-planner version and to every prompt | Iteration 4 (rule mode) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Revision 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/blind to every rule-planner version and to every prompt | Revision 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Revision 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt | Revision 4 (rule mode; the last revision) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
 | v2/blind to every rule-planner version and to every prompt | Language model, prompt v0 | G, H | 8 | 23/27 | [0.708, 0.955] | [0.675, 0.941] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
 | v2/blind to every rule-planner version and to every prompt | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
 | v2/base vs it1, both blind | Baseline | C, D, E, F, G, H | 24 | 46/96 | [0.354, 0.594] | [0.382, 0.578] | 163/273 | [0.554, 0.646] | [0.538, 0.654] |
-| v2/base vs it1, both blind | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/base vs it1, both blind | Revision 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
 | v2/base vs it2, both blind | Baseline | D, E, F, G, H | 20 | 41/89 | [0.326, 0.586] | [0.361, 0.564] | 146/247 | [0.549, 0.639] | [0.529, 0.651] |
-| v2/base vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/base vs it2, both blind | Revision 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
 | v2/base vs it2, both blind or qualified | Baseline | C, D, E, F, G, H | 24 | 46/96 | [0.354, 0.594] | [0.382, 0.578] | 163/273 | [0.554, 0.646] | [0.538, 0.654] |
-| v2/base vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/base vs it2, both blind or qualified | Revision 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
 | v2/base vs it3, both blind | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
-| v2/base vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/base vs it3, both blind | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
 | v2/base vs it3, both blind or qualified | Baseline | D, E, F, G, H | 20 | 41/89 | [0.326, 0.586] | [0.361, 0.564] | 146/247 | [0.549, 0.639] | [0.529, 0.651] |
-| v2/base vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/base vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
 | v2/base vs it4, both blind | Baseline | E, F, G, H | 16 | 37/74 | [0.347, 0.643] | [0.389, 0.611] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
-| v2/base vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/base vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
 | v2/base vs llmv0, both blind | Baseline | F, G, H | 12 | 36/63 | [0.439, 0.714] | [0.449, 0.686] | 82/132 | [0.551, 0.699] | [0.536, 0.699] |
 | v2/base vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
 | v2/base vs llmv1, both blind | Baseline | G, H | 8 | 19/27 | [0.571, 0.857] | [0.515, 0.841] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
 | v2/base vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
-| v2/it1 vs it2, both blind | Iteration 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
-| v2/it1 vs it2, both blind | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
-| v2/it1 vs it2, both blind or qualified | Iteration 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
-| v2/it1 vs it2, both blind or qualified | Iteration 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
-| v2/it1 vs it3, both blind | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
-| v2/it1 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/it1 vs it3, both blind or qualified | Iteration 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
-| v2/it1 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
-| v2/it1 vs it4, both blind | Iteration 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
-| v2/it1 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
-| v2/it1 vs llmv0, both blind | Iteration 1 | F, G, H | 12 | 35/63 | [0.463, 0.667] | [0.433, 0.672] | 93/132 | [0.624, 0.783] | [0.622, 0.776] |
+| v2/it1 vs it2, both blind | Revision 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
+| v2/it1 vs it2, both blind | Revision 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/it1 vs it2, both blind or qualified | Revision 1 | C, D, E, F, G, H | 24 | 45/96 | [0.359, 0.565] | [0.372, 0.568] | 182/273 | [0.612, 0.723] | [0.609, 0.72] |
+| v2/it1 vs it2, both blind or qualified | Revision 2 | C, D, E, F, G, H | 24 | 56/96 | [0.472, 0.69] | [0.483, 0.677] | 199/273 | [0.669, 0.786] | [0.673, 0.778] |
+| v2/it1 vs it3, both blind | Revision 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/it1 vs it3, both blind | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it1 vs it3, both blind or qualified | Revision 1 | D, E, F, G, H | 20 | 40/89 | [0.333, 0.552] | [0.35, 0.553] | 165/247 | [0.611, 0.724] | [0.607, 0.724] |
+| v2/it1 vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/it1 vs it4, both blind | Revision 1 | E, F, G, H | 16 | 36/74 | [0.364, 0.603] | [0.376, 0.598] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/it1 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it1 vs llmv0, both blind | Revision 1 | F, G, H | 12 | 35/63 | [0.463, 0.667] | [0.433, 0.672] | 93/132 | [0.624, 0.783] | [0.622, 0.776] |
 | v2/it1 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
-| v2/it1 vs llmv1, both blind | Iteration 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/it1 vs llmv1, both blind | Revision 1 | G, H | 8 | 18/27 | [0.56, 0.773] | [0.478, 0.814] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
 | v2/it1 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
-| v2/it2 vs it3, both blind | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
-| v2/it2 vs it3, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/it2 vs it3, both blind or qualified | Iteration 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
-| v2/it2 vs it3, both blind or qualified | Iteration 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
-| v2/it2 vs it4, both blind | Iteration 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
-| v2/it2 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
-| v2/it2 vs llmv0, both blind | Iteration 2 | F, G, H | 12 | 41/63 | [0.575, 0.759] | [0.528, 0.757] | 101/132 | [0.697, 0.827] | [0.686, 0.829] |
+| v2/it2 vs it3, both blind | Revision 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/it2 vs it3, both blind | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it2 vs it3, both blind or qualified | Revision 2 | D, E, F, G, H | 20 | 51/89 | [0.451, 0.686] | [0.469, 0.671] | 181/247 | [0.669, 0.792] | [0.674, 0.784] |
+| v2/it2 vs it3, both blind or qualified | Revision 3 | D, E, F, G, H | 20 | 53/89 | [0.462, 0.7] | [0.492, 0.691] | 183/247 | [0.677, 0.8] | [0.683, 0.792] |
+| v2/it2 vs it4, both blind | Revision 2 | E, F, G, H | 16 | 44/74 | [0.467, 0.721] | [0.481, 0.699] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/it2 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it2 vs llmv0, both blind | Revision 2 | F, G, H | 12 | 41/63 | [0.575, 0.759] | [0.528, 0.757] | 101/132 | [0.697, 0.827] | [0.686, 0.829] |
 | v2/it2 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
-| v2/it2 vs llmv1, both blind | Iteration 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/it2 vs llmv1, both blind | Revision 2 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
 | v2/it2 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
-| v2/it3 vs it4, both blind | Iteration 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/it3 vs it4, both blind | Iteration 4 (rule mode) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
-| v2/it3 vs llmv0, both blind | Iteration 3 | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.708, 0.827] | [0.694, 0.836] |
+| v2/it3 vs it4, both blind | Revision 3 | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/it3 vs it4, both blind | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 47/74 | [0.493, 0.747] | [0.521, 0.736] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/it3 vs llmv0, both blind | Revision 3 | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.708, 0.827] | [0.694, 0.836] |
 | v2/it3 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
-| v2/it3 vs llmv1, both blind | Iteration 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/it3 vs llmv1, both blind | Revision 3 | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
 | v2/it3 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
-| v2/it4 vs llmv0, both blind | Iteration 4 (rule mode) | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.712, 0.825] | [0.694, 0.836] |
+| v2/it4 vs llmv0, both blind | Revision 4 (rule mode; the last revision) | F, G, H | 12 | 44/63 | [0.625, 0.778] | [0.576, 0.798] | 102/132 | [0.712, 0.825] | [0.694, 0.836] |
 | v2/it4 vs llmv0, both blind | Language model, prompt v0 | F, G, H | 12 | 59/63 | [0.85, 0.987] | [0.848, 0.975] | 119/132 | [0.827, 0.956] | [0.839, 0.942] |
-| v2/it4 vs llmv1, both blind | Iteration 4 (rule mode) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/it4 vs llmv1, both blind | Revision 4 (rule mode; the last revision) | G, H | 8 | 21/27 | [0.667, 0.854] | [0.592, 0.894] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
 | v2/it4 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
 | v2/llmv0 vs llmv1, both blind | Language model, prompt v0 | G, H | 8 | 23/27 | [0.708, 0.955] | [0.675, 0.941] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
 | v2/llmv0 vs llmv1, both blind | Language model, prompt v1 | G, H | 8 | 22/27 | [0.647, 0.92] | [0.633, 0.918] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
 | v2/blind to every rule-planner version, without the debatable requests | Baseline | E, F, G, H | 16 | 20/35 | [0.375, 0.767] | [0.409, 0.72] | 105/161 | [0.578, 0.729] | [0.576, 0.721] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 1 | E, F, G, H | 16 | 20/35 | [0.378, 0.756] | [0.409, 0.72] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 2 | E, F, G, H | 16 | 25/35 | [0.5, 0.906] | [0.549, 0.837] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 3 | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
-| v2/blind to every rule-planner version, without the debatable requests | Iteration 4 (rule mode) | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
+| v2/blind to every rule-planner version, without the debatable requests | Revision 1 | E, F, G, H | 16 | 20/35 | [0.378, 0.756] | [0.409, 0.72] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
+| v2/blind to every rule-planner version, without the debatable requests | Revision 2 | E, F, G, H | 16 | 25/35 | [0.5, 0.906] | [0.549, 0.837] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
+| v2/blind to every rule-planner version, without the debatable requests | Revision 3 | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
+| v2/blind to every rule-planner version, without the debatable requests | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 27/35 | [0.552, 0.935] | [0.61, 0.879] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests | Baseline | G, H | 8 | 11/15 | [0.5, 0.952] | [0.48, 0.891] | 49/69 | [0.558, 0.833] | [0.594, 0.804] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Iteration 4 (rule mode) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests | Revision 4 (rule mode; the last revision) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v0 | G, H | 8 | 14/15 | [0.8, 1.0] | [0.702, 0.988] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests | Language model, prompt v1 | G, H | 8 | 13/15 | [0.688, 1.0] | [0.621, 0.963] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
 | v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Baseline | E, F, G, H | 16 | 36/69 | [0.369, 0.674] | [0.406, 0.635] | 116/189 | [0.561, 0.67] | [0.543, 0.68] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 1 | E, F, G, H | 16 | 35/69 | [0.386, 0.635] | [0.392, 0.622] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 2 | E, F, G, H | 16 | 43/69 | [0.493, 0.767] | [0.505, 0.728] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 3 | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
-| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 1 | E, F, G, H | 16 | 35/69 | [0.386, 0.635] | [0.392, 0.622] | 133/189 | [0.645, 0.76] | [0.635, 0.764] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 2 | E, F, G, H | 16 | 43/69 | [0.493, 0.767] | [0.505, 0.728] | 147/189 | [0.724, 0.829] | [0.713, 0.831] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 3 | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.734, 0.831] | [0.719, 0.836] |
+| v2/blind to every rule-planner version, without requests whose reference rests on an approximation module | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 46/69 | [0.527, 0.794] | [0.549, 0.766] | 148/189 | [0.736, 0.829] | [0.719, 0.836] |
 | v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Baseline | G, H | 8 | 19/26 | [0.577, 0.88] | [0.539, 0.863] | 53/81 | [0.545, 0.753] | [0.546, 0.749] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 1 | G, H | 8 | 18/26 | [0.562, 0.812] | [0.5, 0.835] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 2 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 3 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
-| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 1 | G, H | 8 | 18/26 | [0.562, 0.812] | [0.5, 0.835] | 59/81 | [0.667, 0.788] | [0.623, 0.813] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 2 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 3 | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.757, 0.859] | [0.717, 0.884] |
+| v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Revision 4 (rule mode; the last revision) | G, H | 8 | 21/26 | [0.667, 0.92] | [0.621, 0.915] | 66/81 | [0.775, 0.859] | [0.717, 0.884] |
 | v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v0 | G, H | 8 | 22/26 | [0.7, 0.955] | [0.665, 0.938] | 73/81 | [0.809, 0.967] | [0.817, 0.949] |
 | v2/blind to every rule-planner version and to every prompt, without requests whose reference rests on an approximation module | Language model, prompt v1 | G, H | 8 | 21/26 | [0.643, 0.917] | [0.621, 0.915] | 73/81 | [0.839, 0.961] | [0.817, 0.949] |
 | v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Baseline | E, F, G, H | 16 | 19/33 | [0.395, 0.765] | [0.408, 0.728] | 105/161 | [0.578, 0.729] | [0.576, 0.721] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 1 | E, F, G, H | 16 | 19/33 | [0.4, 0.75] | [0.408, 0.728] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 2 | E, F, G, H | 16 | 24/33 | [0.531, 0.906] | [0.558, 0.849] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 3 | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
-| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 1 | E, F, G, H | 16 | 19/33 | [0.4, 0.75] | [0.408, 0.728] | 119/161 | [0.673, 0.8] | [0.666, 0.801] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 2 | E, F, G, H | 16 | 24/33 | [0.531, 0.906] | [0.558, 0.849] | 133/161 | [0.774, 0.876] | [0.76, 0.877] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 3 | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 134/161 | [0.789, 0.877] | [0.767, 0.882] |
+| v2/blind to every rule-planner version, without the debatable requests and without requests on an approximation module | Revision 4 (rule mode; the last revision) | E, F, G, H | 16 | 26/33 | [0.595, 0.933] | [0.622, 0.893] | 135/161 | [0.793, 0.884] | [0.774, 0.887] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Baseline | G, H | 8 | 11/15 | [0.5, 0.952] | [0.48, 0.891] | 49/69 | [0.558, 0.833] | [0.594, 0.804] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
-| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Iteration 4 (rule mode) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 1 | G, H | 8 | 10/15 | [0.5, 0.857] | [0.417, 0.848] | 54/69 | [0.712, 0.849] | [0.672, 0.864] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 2 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 3 | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 60/69 | [0.829, 0.921] | [0.77, 0.93] |
+| v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Revision 4 (rule mode; the last revision) | G, H | 8 | 13/15 | [0.75, 1.0] | [0.621, 0.963] | 61/69 | [0.841, 0.94] | [0.788, 0.94] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v0 | G, H | 8 | 14/15 | [0.8, 1.0] | [0.702, 0.988] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
 | v2/blind to every rule-planner version and to every prompt, without the debatable requests and without requests on an approximation module | Language model, prompt v1 | G, H | 8 | 13/15 | [0.688, 1.0] | [0.621, 0.963] | 69/69 | [1.0, 1.0] | [0.947, 1.0] |
 
@@ -1156,34 +1157,34 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | A | Baseline | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
 | A | Baseline | A:Thomas et al. 2019 Nat Med | 2/4 | 1/2 |
 | A | Baseline | A:Thompson et al. 2017 Nature (EMP) | 2/2 | 0/0 |
-| A | Iteration 1 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
-| A | Iteration 1 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 1/1 | 1/1 |
-| A | Iteration 1 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
-| A | Iteration 1 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
-| A | Iteration 1 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
-| A | Iteration 1 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
-| A | Iteration 1 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
-| A | Iteration 2 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
-| A | Iteration 2 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
-| A | Iteration 2 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
-| A | Iteration 2 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
-| A | Iteration 2 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
-| A | Iteration 2 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
-| A | Iteration 2 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
-| A | Iteration 3 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
-| A | Iteration 3 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
-| A | Iteration 3 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
-| A | Iteration 3 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
-| A | Iteration 3 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
-| A | Iteration 3 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
-| A | Iteration 3 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
-| A | Iteration 4 (rule mode) | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
-| A | Iteration 4 (rule mode) | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
-| A | Iteration 4 (rule mode) | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
-| A | Iteration 4 (rule mode) | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
-| A | Iteration 4 (rule mode) | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
-| A | Iteration 4 (rule mode) | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
-| A | Iteration 4 (rule mode) | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Revision 1 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Revision 1 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 1/1 | 1/1 |
+| A | Revision 1 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Revision 1 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Revision 1 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Revision 1 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Revision 1 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Revision 2 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Revision 2 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Revision 2 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Revision 2 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Revision 2 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Revision 2 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Revision 2 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Revision 3 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Revision 3 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Revision 3 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Revision 3 | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Revision 3 | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Revision 3 | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Revision 3 | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
+| A | Revision 4 (rule mode; the last revision) | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
+| A | Revision 4 (rule mode; the last revision) | A:Li et al. 2025 Front Microbiol | 5/7 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | A:McDonald et al. 2018 mSystems (AGP) | 2/2 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | A:Thomas et al. 2019 Nat Med | 4/4 | 2/2 |
+| A | Revision 4 (rule mode; the last revision) | A:Thompson et al. 2017 Nature (EMP) | 1/2 | 0/0 |
 | A | Language model, prompt v0 | A:2025 field review (PMC12010094) citing the method | 2/2 | 0/0 |
 | A | Language model, prompt v0 | A:Caporaso et al. 2011 Genome Biol (Moving Pictures) | 0/1 | 1/1 |
 | A | Language model, prompt v0 | A:Cosma et al. 2025 PLOS ONE | 0/0 | 2/2 |
@@ -1204,30 +1205,30 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | B | Baseline | B:P4 | 2/3 | 6/12 |
 | B | Baseline | B:P5 | 2/3 | 3/6 |
 | B | Baseline | B:P6 | 8/11 | 3/6 |
-| B | Iteration 1 | B:P1 | 3/10 | 4/7 |
-| B | Iteration 1 | B:P2 | 3/8 | 3/8 |
-| B | Iteration 1 | B:P3 | 2/5 | 6/7 |
-| B | Iteration 1 | B:P4 | 2/3 | 6/12 |
-| B | Iteration 1 | B:P5 | 2/3 | 4/6 |
-| B | Iteration 1 | B:P6 | 8/11 | 2/6 |
-| B | Iteration 2 | B:P1 | 7/10 | 6/7 |
-| B | Iteration 2 | B:P2 | 7/8 | 8/8 |
-| B | Iteration 2 | B:P3 | 3/5 | 6/7 |
-| B | Iteration 2 | B:P4 | 3/3 | 9/12 |
-| B | Iteration 2 | B:P5 | 2/3 | 6/6 |
-| B | Iteration 2 | B:P6 | 9/11 | 6/6 |
-| B | Iteration 3 | B:P1 | 7/10 | 6/7 |
-| B | Iteration 3 | B:P2 | 7/8 | 8/8 |
-| B | Iteration 3 | B:P3 | 3/5 | 7/7 |
-| B | Iteration 3 | B:P4 | 3/3 | 9/12 |
-| B | Iteration 3 | B:P5 | 2/3 | 6/6 |
-| B | Iteration 3 | B:P6 | 10/11 | 6/6 |
-| B | Iteration 4 (rule mode) | B:P1 | 7/10 | 6/7 |
-| B | Iteration 4 (rule mode) | B:P2 | 7/8 | 8/8 |
-| B | Iteration 4 (rule mode) | B:P3 | 3/5 | 7/7 |
-| B | Iteration 4 (rule mode) | B:P4 | 3/3 | 9/12 |
-| B | Iteration 4 (rule mode) | B:P5 | 3/3 | 6/6 |
-| B | Iteration 4 (rule mode) | B:P6 | 10/11 | 6/6 |
+| B | Revision 1 | B:P1 | 3/10 | 4/7 |
+| B | Revision 1 | B:P2 | 3/8 | 3/8 |
+| B | Revision 1 | B:P3 | 2/5 | 6/7 |
+| B | Revision 1 | B:P4 | 2/3 | 6/12 |
+| B | Revision 1 | B:P5 | 2/3 | 4/6 |
+| B | Revision 1 | B:P6 | 8/11 | 2/6 |
+| B | Revision 2 | B:P1 | 7/10 | 6/7 |
+| B | Revision 2 | B:P2 | 7/8 | 8/8 |
+| B | Revision 2 | B:P3 | 3/5 | 6/7 |
+| B | Revision 2 | B:P4 | 3/3 | 9/12 |
+| B | Revision 2 | B:P5 | 2/3 | 6/6 |
+| B | Revision 2 | B:P6 | 9/11 | 6/6 |
+| B | Revision 3 | B:P1 | 7/10 | 6/7 |
+| B | Revision 3 | B:P2 | 7/8 | 8/8 |
+| B | Revision 3 | B:P3 | 3/5 | 7/7 |
+| B | Revision 3 | B:P4 | 3/3 | 9/12 |
+| B | Revision 3 | B:P5 | 2/3 | 6/6 |
+| B | Revision 3 | B:P6 | 10/11 | 6/6 |
+| B | Revision 4 (rule mode; the last revision) | B:P1 | 7/10 | 6/7 |
+| B | Revision 4 (rule mode; the last revision) | B:P2 | 7/8 | 8/8 |
+| B | Revision 4 (rule mode; the last revision) | B:P3 | 3/5 | 7/7 |
+| B | Revision 4 (rule mode; the last revision) | B:P4 | 3/3 | 9/12 |
+| B | Revision 4 (rule mode; the last revision) | B:P5 | 3/3 | 6/6 |
+| B | Revision 4 (rule mode; the last revision) | B:P6 | 10/11 | 6/6 |
 | B | Language model, prompt v0 | B:P1 | 6/10 | 7/7 |
 | B | Language model, prompt v0 | B:P2 | 2/8 | 8/8 |
 | B | Language model, prompt v0 | B:P3 | 2/5 | 7/7 |
@@ -1244,22 +1245,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | C | Baseline | C:P2 | 4/8 | 2/6 |
 | C | Baseline | C:P3 | 1/2 | 4/4 |
 | C | Baseline | C:P4 | 2/2 | 4/7 |
-| C | Iteration 1 | C:P1 | 0/0 | 5/6 |
-| C | Iteration 1 | C:P2 | 4/8 | 3/6 |
-| C | Iteration 1 | C:P3 | 1/2 | 4/4 |
-| C | Iteration 1 | C:P4 | 2/2 | 3/7 |
-| C | Iteration 2 | C:P1 | 0/0 | 5/6 |
-| C | Iteration 2 | C:P2 | 4/8 | 3/6 |
-| C | Iteration 2 | C:P3 | 1/2 | 4/4 |
-| C | Iteration 2 | C:P4 | 2/2 | 4/7 |
-| C | Iteration 3 | C:P1 | 0/0 | 6/6 |
-| C | Iteration 3 | C:P2 | 6/8 | 6/6 |
-| C | Iteration 3 | C:P3 | 2/2 | 4/4 |
-| C | Iteration 3 | C:P4 | 2/2 | 7/7 |
-| C | Iteration 4 (rule mode) | C:P1 | 0/0 | 6/6 |
-| C | Iteration 4 (rule mode) | C:P2 | 6/8 | 6/6 |
-| C | Iteration 4 (rule mode) | C:P3 | 2/2 | 4/4 |
-| C | Iteration 4 (rule mode) | C:P4 | 2/2 | 7/7 |
+| C | Revision 1 | C:P1 | 0/0 | 5/6 |
+| C | Revision 1 | C:P2 | 4/8 | 3/6 |
+| C | Revision 1 | C:P3 | 1/2 | 4/4 |
+| C | Revision 1 | C:P4 | 2/2 | 3/7 |
+| C | Revision 2 | C:P1 | 0/0 | 5/6 |
+| C | Revision 2 | C:P2 | 4/8 | 3/6 |
+| C | Revision 2 | C:P3 | 1/2 | 4/4 |
+| C | Revision 2 | C:P4 | 2/2 | 4/7 |
+| C | Revision 3 | C:P1 | 0/0 | 6/6 |
+| C | Revision 3 | C:P2 | 6/8 | 6/6 |
+| C | Revision 3 | C:P3 | 2/2 | 4/4 |
+| C | Revision 3 | C:P4 | 2/2 | 7/7 |
+| C | Revision 4 (rule mode; the last revision) | C:P1 | 0/0 | 6/6 |
+| C | Revision 4 (rule mode; the last revision) | C:P2 | 6/8 | 6/6 |
+| C | Revision 4 (rule mode; the last revision) | C:P3 | 2/2 | 4/4 |
+| C | Revision 4 (rule mode; the last revision) | C:P4 | 2/2 | 7/7 |
 | C | Language model, prompt v0 | C:P1 | 0/0 | 6/6 |
 | C | Language model, prompt v0 | C:P2 | 6/8 | 5/6 |
 | C | Language model, prompt v0 | C:P3 | 2/2 | 4/4 |
@@ -1272,22 +1273,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | D | Baseline | D:P2 | 0/4 | 7/12 |
 | D | Baseline | D:P3 | 1/4 | 6/14 |
 | D | Baseline | D:P4 | 1/3 | 9/17 |
-| D | Iteration 1 | D:P1 | 3/7 | 8/15 |
-| D | Iteration 1 | D:P2 | 1/4 | 9/12 |
-| D | Iteration 1 | D:P3 | 1/4 | 5/14 |
-| D | Iteration 1 | D:P4 | 1/3 | 10/17 |
-| D | Iteration 2 | D:P1 | 3/7 | 8/15 |
-| D | Iteration 2 | D:P2 | 3/4 | 10/12 |
-| D | Iteration 2 | D:P3 | 2/4 | 5/14 |
-| D | Iteration 2 | D:P4 | 1/3 | 11/17 |
-| D | Iteration 3 | D:P1 | 2/7 | 8/15 |
-| D | Iteration 3 | D:P2 | 4/4 | 11/12 |
-| D | Iteration 3 | D:P3 | 2/4 | 5/14 |
-| D | Iteration 3 | D:P4 | 1/3 | 11/17 |
-| D | Iteration 4 (rule mode) | D:P1 | 7/7 | 12/15 |
-| D | Iteration 4 (rule mode) | D:P2 | 4/4 | 12/12 |
-| D | Iteration 4 (rule mode) | D:P3 | 4/4 | 9/14 |
-| D | Iteration 4 (rule mode) | D:P4 | 3/3 | 14/17 |
+| D | Revision 1 | D:P1 | 3/7 | 8/15 |
+| D | Revision 1 | D:P2 | 1/4 | 9/12 |
+| D | Revision 1 | D:P3 | 1/4 | 5/14 |
+| D | Revision 1 | D:P4 | 1/3 | 10/17 |
+| D | Revision 2 | D:P1 | 3/7 | 8/15 |
+| D | Revision 2 | D:P2 | 3/4 | 10/12 |
+| D | Revision 2 | D:P3 | 2/4 | 5/14 |
+| D | Revision 2 | D:P4 | 1/3 | 11/17 |
+| D | Revision 3 | D:P1 | 2/7 | 8/15 |
+| D | Revision 3 | D:P2 | 4/4 | 11/12 |
+| D | Revision 3 | D:P3 | 2/4 | 5/14 |
+| D | Revision 3 | D:P4 | 1/3 | 11/17 |
+| D | Revision 4 (rule mode; the last revision) | D:P1 | 7/7 | 12/15 |
+| D | Revision 4 (rule mode; the last revision) | D:P2 | 4/4 | 12/12 |
+| D | Revision 4 (rule mode; the last revision) | D:P3 | 4/4 | 9/14 |
+| D | Revision 4 (rule mode; the last revision) | D:P4 | 3/3 | 14/17 |
 | D | Language model, prompt v0 | D:P1 | 7/7 | 15/15 |
 | D | Language model, prompt v0 | D:P2 | 3/4 | 8/12 |
 | D | Language model, prompt v0 | D:P3 | 3/4 | 13/14 |
@@ -1300,22 +1301,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | E | Baseline | E:P2 | 0/1 | 7/11 |
 | E | Baseline | E:P3 | 2/9 | 14/21 |
 | E | Baseline | E:P4 | 1/2 | 5/10 |
-| E | Iteration 1 | E:P1 | 0/3 | 9/13 |
-| E | Iteration 1 | E:P2 | 0/1 | 8/11 |
-| E | Iteration 1 | E:P3 | 1/9 | 15/21 |
-| E | Iteration 1 | E:P4 | 1/2 | 8/10 |
-| E | Iteration 2 | E:P1 | 2/3 | 11/13 |
-| E | Iteration 2 | E:P2 | 0/1 | 10/11 |
-| E | Iteration 2 | E:P3 | 1/9 | 16/21 |
-| E | Iteration 2 | E:P4 | 2/2 | 9/10 |
-| E | Iteration 3 | E:P1 | 2/3 | 11/13 |
-| E | Iteration 3 | E:P2 | 0/1 | 10/11 |
-| E | Iteration 3 | E:P3 | 1/9 | 16/21 |
-| E | Iteration 3 | E:P4 | 2/2 | 9/10 |
-| E | Iteration 4 (rule mode) | E:P1 | 2/3 | 11/13 |
-| E | Iteration 4 (rule mode) | E:P2 | 0/1 | 10/11 |
-| E | Iteration 4 (rule mode) | E:P3 | 1/9 | 16/21 |
-| E | Iteration 4 (rule mode) | E:P4 | 2/2 | 9/10 |
+| E | Revision 1 | E:P1 | 0/3 | 9/13 |
+| E | Revision 1 | E:P2 | 0/1 | 8/11 |
+| E | Revision 1 | E:P3 | 1/9 | 15/21 |
+| E | Revision 1 | E:P4 | 1/2 | 8/10 |
+| E | Revision 2 | E:P1 | 2/3 | 11/13 |
+| E | Revision 2 | E:P2 | 0/1 | 10/11 |
+| E | Revision 2 | E:P3 | 1/9 | 16/21 |
+| E | Revision 2 | E:P4 | 2/2 | 9/10 |
+| E | Revision 3 | E:P1 | 2/3 | 11/13 |
+| E | Revision 3 | E:P2 | 0/1 | 10/11 |
+| E | Revision 3 | E:P3 | 1/9 | 16/21 |
+| E | Revision 3 | E:P4 | 2/2 | 9/10 |
+| E | Revision 4 (rule mode; the last revision) | E:P1 | 2/3 | 11/13 |
+| E | Revision 4 (rule mode; the last revision) | E:P2 | 0/1 | 10/11 |
+| E | Revision 4 (rule mode; the last revision) | E:P3 | 1/9 | 16/21 |
+| E | Revision 4 (rule mode; the last revision) | E:P4 | 2/2 | 9/10 |
 | E | Language model, prompt v0 | E:P1 | 3/3 | 13/13 |
 | E | Language model, prompt v0 | E:P2 | 1/1 | 10/11 |
 | E | Language model, prompt v0 | E:P3 | 8/9 | 19/21 |
@@ -1328,22 +1329,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | F | Baseline | F:P2 | 2/3 | 5/11 |
 | F | Baseline | F:P3 | 3/10 | 6/10 |
 | F | Baseline | F:P4 | 3/8 | 7/13 |
-| F | Iteration 1 | F:P1 | 8/15 | 11/21 |
-| F | Iteration 1 | F:P2 | 2/3 | 6/11 |
-| F | Iteration 1 | F:P3 | 4/10 | 8/10 |
-| F | Iteration 1 | F:P4 | 3/8 | 10/13 |
-| F | Iteration 2 | F:P1 | 8/15 | 14/21 |
-| F | Iteration 2 | F:P2 | 2/3 | 5/11 |
-| F | Iteration 2 | F:P3 | 6/10 | 7/10 |
-| F | Iteration 2 | F:P4 | 4/8 | 10/13 |
-| F | Iteration 3 | F:P1 | 10/15 | 15/21 |
-| F | Iteration 3 | F:P2 | 2/3 | 5/11 |
-| F | Iteration 3 | F:P3 | 6/10 | 7/10 |
-| F | Iteration 3 | F:P4 | 5/8 | 10/13 |
-| F | Iteration 4 (rule mode) | F:P1 | 10/15 | 15/21 |
-| F | Iteration 4 (rule mode) | F:P2 | 2/3 | 5/11 |
-| F | Iteration 4 (rule mode) | F:P3 | 6/10 | 7/10 |
-| F | Iteration 4 (rule mode) | F:P4 | 5/8 | 10/13 |
+| F | Revision 1 | F:P1 | 8/15 | 11/21 |
+| F | Revision 1 | F:P2 | 2/3 | 6/11 |
+| F | Revision 1 | F:P3 | 4/10 | 8/10 |
+| F | Revision 1 | F:P4 | 3/8 | 10/13 |
+| F | Revision 2 | F:P1 | 8/15 | 14/21 |
+| F | Revision 2 | F:P2 | 2/3 | 5/11 |
+| F | Revision 2 | F:P3 | 6/10 | 7/10 |
+| F | Revision 2 | F:P4 | 4/8 | 10/13 |
+| F | Revision 3 | F:P1 | 10/15 | 15/21 |
+| F | Revision 3 | F:P2 | 2/3 | 5/11 |
+| F | Revision 3 | F:P3 | 6/10 | 7/10 |
+| F | Revision 3 | F:P4 | 5/8 | 10/13 |
+| F | Revision 4 (rule mode; the last revision) | F:P1 | 10/15 | 15/21 |
+| F | Revision 4 (rule mode; the last revision) | F:P2 | 2/3 | 5/11 |
+| F | Revision 4 (rule mode; the last revision) | F:P3 | 6/10 | 7/10 |
+| F | Revision 4 (rule mode; the last revision) | F:P4 | 5/8 | 10/13 |
 | F | Language model, prompt v0 | F:P1 | 13/15 | 20/21 |
 | F | Language model, prompt v0 | F:P2 | 3/3 | 7/11 |
 | F | Language model, prompt v0 | F:P3 | 10/10 | 8/10 |
@@ -1356,22 +1357,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | G | Baseline | G:P2 | 4/4 | 5/6 |
 | G | Baseline | G:P3 | 2/3 | 1/2 |
 | G | Baseline | G:P4 | 0/0 | 8/12 |
-| G | Iteration 1 | G:P1 | 5/8 | 4/7 |
-| G | Iteration 1 | G:P2 | 4/4 | 6/6 |
-| G | Iteration 1 | G:P3 | 2/3 | 2/2 |
-| G | Iteration 1 | G:P4 | 0/0 | 10/12 |
-| G | Iteration 2 | G:P1 | 6/8 | 6/7 |
-| G | Iteration 2 | G:P2 | 4/4 | 5/6 |
-| G | Iteration 2 | G:P3 | 2/3 | 2/2 |
-| G | Iteration 2 | G:P4 | 0/0 | 10/12 |
-| G | Iteration 3 | G:P1 | 6/8 | 6/7 |
-| G | Iteration 3 | G:P2 | 4/4 | 5/6 |
-| G | Iteration 3 | G:P3 | 2/3 | 2/2 |
-| G | Iteration 3 | G:P4 | 0/0 | 10/12 |
-| G | Iteration 4 (rule mode) | G:P1 | 7/8 | 6/7 |
-| G | Iteration 4 (rule mode) | G:P2 | 4/4 | 6/6 |
-| G | Iteration 4 (rule mode) | G:P3 | 2/3 | 2/2 |
-| G | Iteration 4 (rule mode) | G:P4 | 0/0 | 10/12 |
+| G | Revision 1 | G:P1 | 5/8 | 4/7 |
+| G | Revision 1 | G:P2 | 4/4 | 6/6 |
+| G | Revision 1 | G:P3 | 2/3 | 2/2 |
+| G | Revision 1 | G:P4 | 0/0 | 10/12 |
+| G | Revision 2 | G:P1 | 6/8 | 6/7 |
+| G | Revision 2 | G:P2 | 4/4 | 5/6 |
+| G | Revision 2 | G:P3 | 2/3 | 2/2 |
+| G | Revision 2 | G:P4 | 0/0 | 10/12 |
+| G | Revision 3 | G:P1 | 6/8 | 6/7 |
+| G | Revision 3 | G:P2 | 4/4 | 5/6 |
+| G | Revision 3 | G:P3 | 2/3 | 2/2 |
+| G | Revision 3 | G:P4 | 0/0 | 10/12 |
+| G | Revision 4 (rule mode; the last revision) | G:P1 | 7/8 | 6/7 |
+| G | Revision 4 (rule mode; the last revision) | G:P2 | 4/4 | 6/6 |
+| G | Revision 4 (rule mode; the last revision) | G:P3 | 2/3 | 2/2 |
+| G | Revision 4 (rule mode; the last revision) | G:P4 | 0/0 | 10/12 |
 | G | Language model, prompt v0 | G:P1 | 7/8 | 7/7 |
 | G | Language model, prompt v0 | G:P2 | 4/4 | 6/6 |
 | G | Language model, prompt v0 | G:P3 | 2/3 | 1/2 |
@@ -1384,22 +1385,22 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | H | Baseline | H:P2 | 2/7 | 9/12 |
 | H | Baseline | H:P3 | 2/5 | 6/9 |
 | H | Baseline | H:P4 | 1/1 | 14/16 |
-| H | Iteration 1 | H:P1 | 3/4 | 9/13 |
-| H | Iteration 1 | H:P2 | 2/7 | 8/12 |
-| H | Iteration 1 | H:P3 | 2/5 | 7/9 |
-| H | Iteration 1 | H:P4 | 1/1 | 13/16 |
-| H | Iteration 2 | H:P1 | 3/4 | 10/13 |
-| H | Iteration 2 | H:P2 | 3/7 | 10/12 |
-| H | Iteration 2 | H:P3 | 3/5 | 8/9 |
-| H | Iteration 2 | H:P4 | 1/1 | 14/16 |
-| H | Iteration 3 | H:P1 | 3/4 | 10/13 |
-| H | Iteration 3 | H:P2 | 3/7 | 10/12 |
-| H | Iteration 3 | H:P3 | 4/5 | 8/9 |
-| H | Iteration 3 | H:P4 | 1/1 | 14/16 |
-| H | Iteration 4 (rule mode) | H:P1 | 3/4 | 10/13 |
-| H | Iteration 4 (rule mode) | H:P2 | 3/7 | 9/12 |
-| H | Iteration 4 (rule mode) | H:P3 | 4/5 | 9/9 |
-| H | Iteration 4 (rule mode) | H:P4 | 1/1 | 14/16 |
+| H | Revision 1 | H:P1 | 3/4 | 9/13 |
+| H | Revision 1 | H:P2 | 2/7 | 8/12 |
+| H | Revision 1 | H:P3 | 2/5 | 7/9 |
+| H | Revision 1 | H:P4 | 1/1 | 13/16 |
+| H | Revision 2 | H:P1 | 3/4 | 10/13 |
+| H | Revision 2 | H:P2 | 3/7 | 10/12 |
+| H | Revision 2 | H:P3 | 3/5 | 8/9 |
+| H | Revision 2 | H:P4 | 1/1 | 14/16 |
+| H | Revision 3 | H:P1 | 3/4 | 10/13 |
+| H | Revision 3 | H:P2 | 3/7 | 10/12 |
+| H | Revision 3 | H:P3 | 4/5 | 8/9 |
+| H | Revision 3 | H:P4 | 1/1 | 14/16 |
+| H | Revision 4 (rule mode; the last revision) | H:P1 | 3/4 | 10/13 |
+| H | Revision 4 (rule mode; the last revision) | H:P2 | 3/7 | 9/12 |
+| H | Revision 4 (rule mode; the last revision) | H:P3 | 4/5 | 9/9 |
+| H | Revision 4 (rule mode; the last revision) | H:P4 | 1/1 | 14/16 |
 | H | Language model, prompt v0 | H:P1 | 4/4 | 13/13 |
 | H | Language model, prompt v0 | H:P2 | 7/7 | 10/12 |
 | H | Language model, prompt v0 | H:P3 | 5/5 | 9/9 |
@@ -1423,38 +1424,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | A | Baseline | not flagged debatable | 4/5 | 3/5 |
 | A | Baseline | reference on an approximation module | 3/4 | 0/0 |
 | A | Baseline | reference on no approximation module (plan items) | 8/14 | 0/0 |
-| A | Iteration 1 | upstream | 0/0 | 0/0 |
-| A | Iteration 1 | analysis-level | 15/18 | 5/5 |
-| A | Iteration 1 | en | 10/12 | 4/4 |
-| A | Iteration 1 | zh | 5/6 | 1/1 |
-| A | Iteration 1 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
-| A | Iteration 1 | not flagged debatable | 5/5 | 5/5 |
-| A | Iteration 1 | reference on an approximation module | 4/4 | 0/0 |
-| A | Iteration 1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
-| A | Iteration 2 | upstream | 0/0 | 0/0 |
-| A | Iteration 2 | analysis-level | 14/18 | 5/5 |
-| A | Iteration 2 | en | 9/12 | 4/4 |
-| A | Iteration 2 | zh | 5/6 | 1/1 |
-| A | Iteration 2 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
-| A | Iteration 2 | not flagged debatable | 4/5 | 5/5 |
-| A | Iteration 2 | reference on an approximation module | 4/4 | 0/0 |
-| A | Iteration 2 | reference on no approximation module (plan items) | 10/14 | 0/0 |
-| A | Iteration 3 | upstream | 0/0 | 0/0 |
-| A | Iteration 3 | analysis-level | 14/18 | 5/5 |
-| A | Iteration 3 | en | 9/12 | 4/4 |
-| A | Iteration 3 | zh | 5/6 | 1/1 |
-| A | Iteration 3 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
-| A | Iteration 3 | not flagged debatable | 4/5 | 5/5 |
-| A | Iteration 3 | reference on an approximation module | 4/4 | 0/0 |
-| A | Iteration 3 | reference on no approximation module (plan items) | 10/14 | 0/0 |
-| A | Iteration 4 (rule mode) | upstream | 0/0 | 0/0 |
-| A | Iteration 4 (rule mode) | analysis-level | 14/18 | 5/5 |
-| A | Iteration 4 (rule mode) | en | 9/12 | 4/4 |
-| A | Iteration 4 (rule mode) | zh | 5/6 | 1/1 |
-| A | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 10/13 | 0/0 |
-| A | Iteration 4 (rule mode) | not flagged debatable | 4/5 | 5/5 |
-| A | Iteration 4 (rule mode) | reference on an approximation module | 4/4 | 0/0 |
-| A | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 10/14 | 0/0 |
+| A | Revision 1 | upstream | 0/0 | 0/0 |
+| A | Revision 1 | analysis-level | 15/18 | 5/5 |
+| A | Revision 1 | en | 10/12 | 4/4 |
+| A | Revision 1 | zh | 5/6 | 1/1 |
+| A | Revision 1 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
+| A | Revision 1 | not flagged debatable | 5/5 | 5/5 |
+| A | Revision 1 | reference on an approximation module | 4/4 | 0/0 |
+| A | Revision 1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| A | Revision 2 | upstream | 0/0 | 0/0 |
+| A | Revision 2 | analysis-level | 14/18 | 5/5 |
+| A | Revision 2 | en | 9/12 | 4/4 |
+| A | Revision 2 | zh | 5/6 | 1/1 |
+| A | Revision 2 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
+| A | Revision 2 | not flagged debatable | 4/5 | 5/5 |
+| A | Revision 2 | reference on an approximation module | 4/4 | 0/0 |
+| A | Revision 2 | reference on no approximation module (plan items) | 10/14 | 0/0 |
+| A | Revision 3 | upstream | 0/0 | 0/0 |
+| A | Revision 3 | analysis-level | 14/18 | 5/5 |
+| A | Revision 3 | en | 9/12 | 4/4 |
+| A | Revision 3 | zh | 5/6 | 1/1 |
+| A | Revision 3 | debatable (flagged by a labelling session) | 10/13 | 0/0 |
+| A | Revision 3 | not flagged debatable | 4/5 | 5/5 |
+| A | Revision 3 | reference on an approximation module | 4/4 | 0/0 |
+| A | Revision 3 | reference on no approximation module (plan items) | 10/14 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | analysis-level | 14/18 | 5/5 |
+| A | Revision 4 (rule mode; the last revision) | en | 9/12 | 4/4 |
+| A | Revision 4 (rule mode; the last revision) | zh | 5/6 | 1/1 |
+| A | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 10/13 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | not flagged debatable | 4/5 | 5/5 |
+| A | Revision 4 (rule mode; the last revision) | reference on an approximation module | 4/4 | 0/0 |
+| A | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 10/14 | 0/0 |
 | A | Language model, prompt v0 | upstream | 0/0 | 0/0 |
 | A | Language model, prompt v0 | analysis-level | 14/18 | 5/5 |
 | A | Language model, prompt v0 | en | 9/12 | 4/4 |
@@ -1479,38 +1480,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | B | Baseline | not flagged debatable | 4/6 | 22/41 |
 | B | Baseline | reference on an approximation module | 4/10 | 0/0 |
 | B | Baseline | reference on no approximation module (plan items) | 16/30 | 0/0 |
-| B | Iteration 1 | upstream | 0/0 | 16/24 |
-| B | Iteration 1 | analysis-level | 20/40 | 9/22 |
-| B | Iteration 1 | en | 10/24 | 13/19 |
-| B | Iteration 1 | zh | 10/16 | 12/27 |
-| B | Iteration 1 | debatable (flagged by a labelling session) | 17/34 | 2/5 |
-| B | Iteration 1 | not flagged debatable | 3/6 | 23/41 |
-| B | Iteration 1 | reference on an approximation module | 5/10 | 0/0 |
-| B | Iteration 1 | reference on no approximation module (plan items) | 15/30 | 0/0 |
-| B | Iteration 2 | upstream | 0/0 | 24/24 |
-| B | Iteration 2 | analysis-level | 31/40 | 17/22 |
-| B | Iteration 2 | en | 16/24 | 17/19 |
-| B | Iteration 2 | zh | 15/16 | 24/27 |
-| B | Iteration 2 | debatable (flagged by a labelling session) | 26/34 | 3/5 |
-| B | Iteration 2 | not flagged debatable | 5/6 | 38/41 |
-| B | Iteration 2 | reference on an approximation module | 7/10 | 0/0 |
-| B | Iteration 2 | reference on no approximation module (plan items) | 24/30 | 0/0 |
-| B | Iteration 3 | upstream | 0/0 | 24/24 |
-| B | Iteration 3 | analysis-level | 32/40 | 18/22 |
-| B | Iteration 3 | en | 17/24 | 17/19 |
-| B | Iteration 3 | zh | 15/16 | 25/27 |
-| B | Iteration 3 | debatable (flagged by a labelling session) | 27/34 | 4/5 |
-| B | Iteration 3 | not flagged debatable | 5/6 | 38/41 |
-| B | Iteration 3 | reference on an approximation module | 8/10 | 0/0 |
-| B | Iteration 3 | reference on no approximation module (plan items) | 24/30 | 0/0 |
-| B | Iteration 4 (rule mode) | upstream | 0/0 | 24/24 |
-| B | Iteration 4 (rule mode) | analysis-level | 33/40 | 18/22 |
-| B | Iteration 4 (rule mode) | en | 18/24 | 17/19 |
-| B | Iteration 4 (rule mode) | zh | 15/16 | 25/27 |
-| B | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 28/34 | 4/5 |
-| B | Iteration 4 (rule mode) | not flagged debatable | 5/6 | 38/41 |
-| B | Iteration 4 (rule mode) | reference on an approximation module | 8/10 | 0/0 |
-| B | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 25/30 | 0/0 |
+| B | Revision 1 | upstream | 0/0 | 16/24 |
+| B | Revision 1 | analysis-level | 20/40 | 9/22 |
+| B | Revision 1 | en | 10/24 | 13/19 |
+| B | Revision 1 | zh | 10/16 | 12/27 |
+| B | Revision 1 | debatable (flagged by a labelling session) | 17/34 | 2/5 |
+| B | Revision 1 | not flagged debatable | 3/6 | 23/41 |
+| B | Revision 1 | reference on an approximation module | 5/10 | 0/0 |
+| B | Revision 1 | reference on no approximation module (plan items) | 15/30 | 0/0 |
+| B | Revision 2 | upstream | 0/0 | 24/24 |
+| B | Revision 2 | analysis-level | 31/40 | 17/22 |
+| B | Revision 2 | en | 16/24 | 17/19 |
+| B | Revision 2 | zh | 15/16 | 24/27 |
+| B | Revision 2 | debatable (flagged by a labelling session) | 26/34 | 3/5 |
+| B | Revision 2 | not flagged debatable | 5/6 | 38/41 |
+| B | Revision 2 | reference on an approximation module | 7/10 | 0/0 |
+| B | Revision 2 | reference on no approximation module (plan items) | 24/30 | 0/0 |
+| B | Revision 3 | upstream | 0/0 | 24/24 |
+| B | Revision 3 | analysis-level | 32/40 | 18/22 |
+| B | Revision 3 | en | 17/24 | 17/19 |
+| B | Revision 3 | zh | 15/16 | 25/27 |
+| B | Revision 3 | debatable (flagged by a labelling session) | 27/34 | 4/5 |
+| B | Revision 3 | not flagged debatable | 5/6 | 38/41 |
+| B | Revision 3 | reference on an approximation module | 8/10 | 0/0 |
+| B | Revision 3 | reference on no approximation module (plan items) | 24/30 | 0/0 |
+| B | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 24/24 |
+| B | Revision 4 (rule mode; the last revision) | analysis-level | 33/40 | 18/22 |
+| B | Revision 4 (rule mode; the last revision) | en | 18/24 | 17/19 |
+| B | Revision 4 (rule mode; the last revision) | zh | 15/16 | 25/27 |
+| B | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 28/34 | 4/5 |
+| B | Revision 4 (rule mode; the last revision) | not flagged debatable | 5/6 | 38/41 |
+| B | Revision 4 (rule mode; the last revision) | reference on an approximation module | 8/10 | 0/0 |
+| B | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 25/30 | 0/0 |
 | B | Language model, prompt v0 | upstream | 0/0 | 24/24 |
 | B | Language model, prompt v0 | analysis-level | 23/40 | 22/22 |
 | B | Language model, prompt v0 | en | 11/24 | 19/19 |
@@ -1535,38 +1536,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | C | Baseline | not flagged debatable | 4/5 | 13/20 |
 | C | Baseline | reference on an approximation module | 0/1 | 0/0 |
 | C | Baseline | reference on no approximation module (plan items) | 7/11 | 0/0 |
-| C | Iteration 1 | upstream | 0/0 | 12/16 |
-| C | Iteration 1 | analysis-level | 7/12 | 3/7 |
-| C | Iteration 1 | en | 5/7 | 8/10 |
-| C | Iteration 1 | zh | 2/5 | 7/13 |
-| C | Iteration 1 | debatable (flagged by a labelling session) | 3/7 | 2/3 |
-| C | Iteration 1 | not flagged debatable | 4/5 | 13/20 |
-| C | Iteration 1 | reference on an approximation module | 0/1 | 0/0 |
-| C | Iteration 1 | reference on no approximation module (plan items) | 7/11 | 0/0 |
-| C | Iteration 2 | upstream | 0/0 | 13/16 |
-| C | Iteration 2 | analysis-level | 7/12 | 3/7 |
-| C | Iteration 2 | en | 5/7 | 8/10 |
-| C | Iteration 2 | zh | 2/5 | 8/13 |
-| C | Iteration 2 | debatable (flagged by a labelling session) | 3/7 | 2/3 |
-| C | Iteration 2 | not flagged debatable | 4/5 | 14/20 |
-| C | Iteration 2 | reference on an approximation module | 0/1 | 0/0 |
-| C | Iteration 2 | reference on no approximation module (plan items) | 7/11 | 0/0 |
-| C | Iteration 3 | upstream | 0/0 | 16/16 |
-| C | Iteration 3 | analysis-level | 10/12 | 7/7 |
-| C | Iteration 3 | en | 6/7 | 10/10 |
-| C | Iteration 3 | zh | 4/5 | 13/13 |
-| C | Iteration 3 | debatable (flagged by a labelling session) | 6/7 | 3/3 |
-| C | Iteration 3 | not flagged debatable | 4/5 | 20/20 |
-| C | Iteration 3 | reference on an approximation module | 0/1 | 0/0 |
-| C | Iteration 3 | reference on no approximation module (plan items) | 10/11 | 0/0 |
-| C | Iteration 4 (rule mode) | upstream | 0/0 | 16/16 |
-| C | Iteration 4 (rule mode) | analysis-level | 10/12 | 7/7 |
-| C | Iteration 4 (rule mode) | en | 6/7 | 10/10 |
-| C | Iteration 4 (rule mode) | zh | 4/5 | 13/13 |
-| C | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 6/7 | 3/3 |
-| C | Iteration 4 (rule mode) | not flagged debatable | 4/5 | 20/20 |
-| C | Iteration 4 (rule mode) | reference on an approximation module | 0/1 | 0/0 |
-| C | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 10/11 | 0/0 |
+| C | Revision 1 | upstream | 0/0 | 12/16 |
+| C | Revision 1 | analysis-level | 7/12 | 3/7 |
+| C | Revision 1 | en | 5/7 | 8/10 |
+| C | Revision 1 | zh | 2/5 | 7/13 |
+| C | Revision 1 | debatable (flagged by a labelling session) | 3/7 | 2/3 |
+| C | Revision 1 | not flagged debatable | 4/5 | 13/20 |
+| C | Revision 1 | reference on an approximation module | 0/1 | 0/0 |
+| C | Revision 1 | reference on no approximation module (plan items) | 7/11 | 0/0 |
+| C | Revision 2 | upstream | 0/0 | 13/16 |
+| C | Revision 2 | analysis-level | 7/12 | 3/7 |
+| C | Revision 2 | en | 5/7 | 8/10 |
+| C | Revision 2 | zh | 2/5 | 8/13 |
+| C | Revision 2 | debatable (flagged by a labelling session) | 3/7 | 2/3 |
+| C | Revision 2 | not flagged debatable | 4/5 | 14/20 |
+| C | Revision 2 | reference on an approximation module | 0/1 | 0/0 |
+| C | Revision 2 | reference on no approximation module (plan items) | 7/11 | 0/0 |
+| C | Revision 3 | upstream | 0/0 | 16/16 |
+| C | Revision 3 | analysis-level | 10/12 | 7/7 |
+| C | Revision 3 | en | 6/7 | 10/10 |
+| C | Revision 3 | zh | 4/5 | 13/13 |
+| C | Revision 3 | debatable (flagged by a labelling session) | 6/7 | 3/3 |
+| C | Revision 3 | not flagged debatable | 4/5 | 20/20 |
+| C | Revision 3 | reference on an approximation module | 0/1 | 0/0 |
+| C | Revision 3 | reference on no approximation module (plan items) | 10/11 | 0/0 |
+| C | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 16/16 |
+| C | Revision 4 (rule mode; the last revision) | analysis-level | 10/12 | 7/7 |
+| C | Revision 4 (rule mode; the last revision) | en | 6/7 | 10/10 |
+| C | Revision 4 (rule mode; the last revision) | zh | 4/5 | 13/13 |
+| C | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 6/7 | 3/3 |
+| C | Revision 4 (rule mode; the last revision) | not flagged debatable | 4/5 | 20/20 |
+| C | Revision 4 (rule mode; the last revision) | reference on an approximation module | 0/1 | 0/0 |
+| C | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 10/11 | 0/0 |
 | C | Language model, prompt v0 | upstream | 0/0 | 16/16 |
 | C | Language model, prompt v0 | analysis-level | 10/12 | 6/7 |
 | C | Language model, prompt v0 | en | 6/7 | 10/10 |
@@ -1591,38 +1592,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | D | Baseline | not flagged debatable | 2/6 | 27/48 |
 | D | Baseline | reference on an approximation module | 0/3 | 0/0 |
 | D | Baseline | reference on no approximation module (plan items) | 5/15 | 0/0 |
-| D | Iteration 1 | upstream | 0/0 | 13/19 |
-| D | Iteration 1 | analysis-level | 6/18 | 19/39 |
-| D | Iteration 1 | en | 3/8 | 13/30 |
-| D | Iteration 1 | zh | 3/10 | 19/28 |
-| D | Iteration 1 | debatable (flagged by a labelling session) | 4/12 | 5/10 |
-| D | Iteration 1 | not flagged debatable | 2/6 | 27/48 |
-| D | Iteration 1 | reference on an approximation module | 1/3 | 0/0 |
-| D | Iteration 1 | reference on no approximation module (plan items) | 5/15 | 0/0 |
-| D | Iteration 2 | upstream | 0/0 | 14/19 |
-| D | Iteration 2 | analysis-level | 9/18 | 20/39 |
-| D | Iteration 2 | en | 6/8 | 15/30 |
-| D | Iteration 2 | zh | 3/10 | 19/28 |
-| D | Iteration 2 | debatable (flagged by a labelling session) | 5/12 | 6/10 |
-| D | Iteration 2 | not flagged debatable | 4/6 | 28/48 |
-| D | Iteration 2 | reference on an approximation module | 2/3 | 0/0 |
-| D | Iteration 2 | reference on no approximation module (plan items) | 7/15 | 0/0 |
-| D | Iteration 3 | upstream | 0/0 | 15/19 |
-| D | Iteration 3 | analysis-level | 9/18 | 20/39 |
-| D | Iteration 3 | en | 6/8 | 16/30 |
-| D | Iteration 3 | zh | 3/10 | 19/28 |
-| D | Iteration 3 | debatable (flagged by a labelling session) | 5/12 | 6/10 |
-| D | Iteration 3 | not flagged debatable | 4/6 | 29/48 |
-| D | Iteration 3 | reference on an approximation module | 3/3 | 0/0 |
-| D | Iteration 3 | reference on no approximation module (plan items) | 6/15 | 0/0 |
-| D | Iteration 4 (rule mode) | upstream | 0/0 | 19/19 |
-| D | Iteration 4 (rule mode) | analysis-level | 18/18 | 28/39 |
-| D | Iteration 4 (rule mode) | en | 8/8 | 24/30 |
-| D | Iteration 4 (rule mode) | zh | 10/10 | 23/28 |
-| D | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 12/12 | 6/10 |
-| D | Iteration 4 (rule mode) | not flagged debatable | 6/6 | 41/48 |
-| D | Iteration 4 (rule mode) | reference on an approximation module | 3/3 | 0/0 |
-| D | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 15/15 | 0/0 |
+| D | Revision 1 | upstream | 0/0 | 13/19 |
+| D | Revision 1 | analysis-level | 6/18 | 19/39 |
+| D | Revision 1 | en | 3/8 | 13/30 |
+| D | Revision 1 | zh | 3/10 | 19/28 |
+| D | Revision 1 | debatable (flagged by a labelling session) | 4/12 | 5/10 |
+| D | Revision 1 | not flagged debatable | 2/6 | 27/48 |
+| D | Revision 1 | reference on an approximation module | 1/3 | 0/0 |
+| D | Revision 1 | reference on no approximation module (plan items) | 5/15 | 0/0 |
+| D | Revision 2 | upstream | 0/0 | 14/19 |
+| D | Revision 2 | analysis-level | 9/18 | 20/39 |
+| D | Revision 2 | en | 6/8 | 15/30 |
+| D | Revision 2 | zh | 3/10 | 19/28 |
+| D | Revision 2 | debatable (flagged by a labelling session) | 5/12 | 6/10 |
+| D | Revision 2 | not flagged debatable | 4/6 | 28/48 |
+| D | Revision 2 | reference on an approximation module | 2/3 | 0/0 |
+| D | Revision 2 | reference on no approximation module (plan items) | 7/15 | 0/0 |
+| D | Revision 3 | upstream | 0/0 | 15/19 |
+| D | Revision 3 | analysis-level | 9/18 | 20/39 |
+| D | Revision 3 | en | 6/8 | 16/30 |
+| D | Revision 3 | zh | 3/10 | 19/28 |
+| D | Revision 3 | debatable (flagged by a labelling session) | 5/12 | 6/10 |
+| D | Revision 3 | not flagged debatable | 4/6 | 29/48 |
+| D | Revision 3 | reference on an approximation module | 3/3 | 0/0 |
+| D | Revision 3 | reference on no approximation module (plan items) | 6/15 | 0/0 |
+| D | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 19/19 |
+| D | Revision 4 (rule mode; the last revision) | analysis-level | 18/18 | 28/39 |
+| D | Revision 4 (rule mode; the last revision) | en | 8/8 | 24/30 |
+| D | Revision 4 (rule mode; the last revision) | zh | 10/10 | 23/28 |
+| D | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 12/12 | 6/10 |
+| D | Revision 4 (rule mode; the last revision) | not flagged debatable | 6/6 | 41/48 |
+| D | Revision 4 (rule mode; the last revision) | reference on an approximation module | 3/3 | 0/0 |
+| D | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 15/15 | 0/0 |
 | D | Language model, prompt v0 | upstream | 0/0 | 19/19 |
 | D | Language model, prompt v0 | analysis-level | 16/18 | 34/39 |
 | D | Language model, prompt v0 | en | 8/8 | 27/30 |
@@ -1647,38 +1648,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | E | Baseline | not flagged debatable | 0/4 | 31/51 |
 | E | Baseline | reference on an approximation module | 2/4 | 0/0 |
 | E | Baseline | reference on no approximation module (plan items) | 2/11 | 0/0 |
-| E | Iteration 1 | upstream | 0/0 | 22/29 |
-| E | Iteration 1 | analysis-level | 2/15 | 18/26 |
-| E | Iteration 1 | en | 1/8 | 22/27 |
-| E | Iteration 1 | zh | 1/7 | 18/28 |
-| E | Iteration 1 | debatable (flagged by a labelling session) | 2/11 | 3/4 |
-| E | Iteration 1 | not flagged debatable | 0/4 | 37/51 |
-| E | Iteration 1 | reference on an approximation module | 1/4 | 0/0 |
-| E | Iteration 1 | reference on no approximation module (plan items) | 1/11 | 0/0 |
-| E | Iteration 2 | upstream | 0/0 | 27/29 |
-| E | Iteration 2 | analysis-level | 5/15 | 19/26 |
-| E | Iteration 2 | en | 2/8 | 26/27 |
-| E | Iteration 2 | zh | 3/7 | 20/28 |
-| E | Iteration 2 | debatable (flagged by a labelling session) | 5/11 | 3/4 |
-| E | Iteration 2 | not flagged debatable | 0/4 | 43/51 |
-| E | Iteration 2 | reference on an approximation module | 1/4 | 0/0 |
-| E | Iteration 2 | reference on no approximation module (plan items) | 4/11 | 0/0 |
-| E | Iteration 3 | upstream | 0/0 | 27/29 |
-| E | Iteration 3 | analysis-level | 5/15 | 19/26 |
-| E | Iteration 3 | en | 2/8 | 26/27 |
-| E | Iteration 3 | zh | 3/7 | 20/28 |
-| E | Iteration 3 | debatable (flagged by a labelling session) | 5/11 | 3/4 |
-| E | Iteration 3 | not flagged debatable | 0/4 | 43/51 |
-| E | Iteration 3 | reference on an approximation module | 1/4 | 0/0 |
-| E | Iteration 3 | reference on no approximation module (plan items) | 4/11 | 0/0 |
-| E | Iteration 4 (rule mode) | upstream | 0/0 | 27/29 |
-| E | Iteration 4 (rule mode) | analysis-level | 5/15 | 19/26 |
-| E | Iteration 4 (rule mode) | en | 2/8 | 26/27 |
-| E | Iteration 4 (rule mode) | zh | 3/7 | 20/28 |
-| E | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 5/11 | 3/4 |
-| E | Iteration 4 (rule mode) | not flagged debatable | 0/4 | 43/51 |
-| E | Iteration 4 (rule mode) | reference on an approximation module | 1/4 | 0/0 |
-| E | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 4/11 | 0/0 |
+| E | Revision 1 | upstream | 0/0 | 22/29 |
+| E | Revision 1 | analysis-level | 2/15 | 18/26 |
+| E | Revision 1 | en | 1/8 | 22/27 |
+| E | Revision 1 | zh | 1/7 | 18/28 |
+| E | Revision 1 | debatable (flagged by a labelling session) | 2/11 | 3/4 |
+| E | Revision 1 | not flagged debatable | 0/4 | 37/51 |
+| E | Revision 1 | reference on an approximation module | 1/4 | 0/0 |
+| E | Revision 1 | reference on no approximation module (plan items) | 1/11 | 0/0 |
+| E | Revision 2 | upstream | 0/0 | 27/29 |
+| E | Revision 2 | analysis-level | 5/15 | 19/26 |
+| E | Revision 2 | en | 2/8 | 26/27 |
+| E | Revision 2 | zh | 3/7 | 20/28 |
+| E | Revision 2 | debatable (flagged by a labelling session) | 5/11 | 3/4 |
+| E | Revision 2 | not flagged debatable | 0/4 | 43/51 |
+| E | Revision 2 | reference on an approximation module | 1/4 | 0/0 |
+| E | Revision 2 | reference on no approximation module (plan items) | 4/11 | 0/0 |
+| E | Revision 3 | upstream | 0/0 | 27/29 |
+| E | Revision 3 | analysis-level | 5/15 | 19/26 |
+| E | Revision 3 | en | 2/8 | 26/27 |
+| E | Revision 3 | zh | 3/7 | 20/28 |
+| E | Revision 3 | debatable (flagged by a labelling session) | 5/11 | 3/4 |
+| E | Revision 3 | not flagged debatable | 0/4 | 43/51 |
+| E | Revision 3 | reference on an approximation module | 1/4 | 0/0 |
+| E | Revision 3 | reference on no approximation module (plan items) | 4/11 | 0/0 |
+| E | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 27/29 |
+| E | Revision 4 (rule mode; the last revision) | analysis-level | 5/15 | 19/26 |
+| E | Revision 4 (rule mode; the last revision) | en | 2/8 | 26/27 |
+| E | Revision 4 (rule mode; the last revision) | zh | 3/7 | 20/28 |
+| E | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 5/11 | 3/4 |
+| E | Revision 4 (rule mode; the last revision) | not flagged debatable | 0/4 | 43/51 |
+| E | Revision 4 (rule mode; the last revision) | reference on an approximation module | 1/4 | 0/0 |
+| E | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 4/11 | 0/0 |
 | E | Language model, prompt v0 | upstream | 0/0 | 29/29 |
 | E | Language model, prompt v0 | analysis-level | 14/15 | 23/26 |
 | E | Language model, prompt v0 | en | 8/8 | 25/27 |
@@ -1703,38 +1704,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | F | Baseline | not flagged debatable | 9/16 | 25/41 |
 | F | Baseline | reference on an approximation module | 1/2 | 0/0 |
 | F | Baseline | reference on no approximation module (plan items) | 15/34 | 0/0 |
-| F | Iteration 1 | upstream | 0/0 | 13/18 |
-| F | Iteration 1 | analysis-level | 17/36 | 22/37 |
-| F | Iteration 1 | en | 8/17 | 15/28 |
-| F | Iteration 1 | zh | 9/19 | 20/27 |
-| F | Iteration 1 | debatable (flagged by a labelling session) | 7/20 | 7/14 |
-| F | Iteration 1 | not flagged debatable | 10/16 | 28/41 |
-| F | Iteration 1 | reference on an approximation module | 1/2 | 0/0 |
-| F | Iteration 1 | reference on no approximation module (plan items) | 16/34 | 0/0 |
-| F | Iteration 2 | upstream | 0/0 | 16/18 |
-| F | Iteration 2 | analysis-level | 20/36 | 20/37 |
-| F | Iteration 2 | en | 10/17 | 18/28 |
-| F | Iteration 2 | zh | 10/19 | 18/27 |
-| F | Iteration 2 | debatable (flagged by a labelling session) | 8/20 | 6/14 |
-| F | Iteration 2 | not flagged debatable | 12/16 | 30/41 |
-| F | Iteration 2 | reference on an approximation module | 1/2 | 0/0 |
-| F | Iteration 2 | reference on no approximation module (plan items) | 19/34 | 0/0 |
-| F | Iteration 3 | upstream | 0/0 | 17/18 |
-| F | Iteration 3 | analysis-level | 23/36 | 20/37 |
-| F | Iteration 3 | en | 12/17 | 18/28 |
-| F | Iteration 3 | zh | 11/19 | 19/27 |
-| F | Iteration 3 | debatable (flagged by a labelling session) | 9/20 | 6/14 |
-| F | Iteration 3 | not flagged debatable | 14/16 | 31/41 |
-| F | Iteration 3 | reference on an approximation module | 1/2 | 0/0 |
-| F | Iteration 3 | reference on no approximation module (plan items) | 22/34 | 0/0 |
-| F | Iteration 4 (rule mode) | upstream | 0/0 | 17/18 |
-| F | Iteration 4 (rule mode) | analysis-level | 23/36 | 20/37 |
-| F | Iteration 4 (rule mode) | en | 12/17 | 18/28 |
-| F | Iteration 4 (rule mode) | zh | 11/19 | 19/27 |
-| F | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 9/20 | 6/14 |
-| F | Iteration 4 (rule mode) | not flagged debatable | 14/16 | 31/41 |
-| F | Iteration 4 (rule mode) | reference on an approximation module | 1/2 | 0/0 |
-| F | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 22/34 | 0/0 |
+| F | Revision 1 | upstream | 0/0 | 13/18 |
+| F | Revision 1 | analysis-level | 17/36 | 22/37 |
+| F | Revision 1 | en | 8/17 | 15/28 |
+| F | Revision 1 | zh | 9/19 | 20/27 |
+| F | Revision 1 | debatable (flagged by a labelling session) | 7/20 | 7/14 |
+| F | Revision 1 | not flagged debatable | 10/16 | 28/41 |
+| F | Revision 1 | reference on an approximation module | 1/2 | 0/0 |
+| F | Revision 1 | reference on no approximation module (plan items) | 16/34 | 0/0 |
+| F | Revision 2 | upstream | 0/0 | 16/18 |
+| F | Revision 2 | analysis-level | 20/36 | 20/37 |
+| F | Revision 2 | en | 10/17 | 18/28 |
+| F | Revision 2 | zh | 10/19 | 18/27 |
+| F | Revision 2 | debatable (flagged by a labelling session) | 8/20 | 6/14 |
+| F | Revision 2 | not flagged debatable | 12/16 | 30/41 |
+| F | Revision 2 | reference on an approximation module | 1/2 | 0/0 |
+| F | Revision 2 | reference on no approximation module (plan items) | 19/34 | 0/0 |
+| F | Revision 3 | upstream | 0/0 | 17/18 |
+| F | Revision 3 | analysis-level | 23/36 | 20/37 |
+| F | Revision 3 | en | 12/17 | 18/28 |
+| F | Revision 3 | zh | 11/19 | 19/27 |
+| F | Revision 3 | debatable (flagged by a labelling session) | 9/20 | 6/14 |
+| F | Revision 3 | not flagged debatable | 14/16 | 31/41 |
+| F | Revision 3 | reference on an approximation module | 1/2 | 0/0 |
+| F | Revision 3 | reference on no approximation module (plan items) | 22/34 | 0/0 |
+| F | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 17/18 |
+| F | Revision 4 (rule mode; the last revision) | analysis-level | 23/36 | 20/37 |
+| F | Revision 4 (rule mode; the last revision) | en | 12/17 | 18/28 |
+| F | Revision 4 (rule mode; the last revision) | zh | 11/19 | 19/27 |
+| F | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 9/20 | 6/14 |
+| F | Revision 4 (rule mode; the last revision) | not flagged debatable | 14/16 | 31/41 |
+| F | Revision 4 (rule mode; the last revision) | reference on an approximation module | 1/2 | 0/0 |
+| F | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 22/34 | 0/0 |
 | F | Language model, prompt v0 | upstream | 0/0 | 18/18 |
 | F | Language model, prompt v0 | analysis-level | 34/36 | 28/37 |
 | F | Language model, prompt v0 | en | 16/17 | 22/28 |
@@ -1759,38 +1760,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | G | Baseline | not flagged debatable | 5/6 | 15/25 |
 | G | Baseline | reference on an approximation module | 0/1 | 0/0 |
 | G | Baseline | reference on no approximation module (plan items) | 11/14 | 0/0 |
-| G | Iteration 1 | upstream | 0/0 | 10/12 |
-| G | Iteration 1 | analysis-level | 11/15 | 12/15 |
-| G | Iteration 1 | en | 6/8 | 11/14 |
-| G | Iteration 1 | zh | 5/7 | 11/13 |
-| G | Iteration 1 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
-| G | Iteration 1 | not flagged debatable | 5/6 | 20/25 |
-| G | Iteration 1 | reference on an approximation module | 0/1 | 0/0 |
-| G | Iteration 1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
-| G | Iteration 2 | upstream | 0/0 | 12/12 |
-| G | Iteration 2 | analysis-level | 12/15 | 11/15 |
-| G | Iteration 2 | en | 7/8 | 11/14 |
-| G | Iteration 2 | zh | 5/7 | 12/13 |
-| G | Iteration 2 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
-| G | Iteration 2 | not flagged debatable | 6/6 | 21/25 |
-| G | Iteration 2 | reference on an approximation module | 0/1 | 0/0 |
-| G | Iteration 2 | reference on no approximation module (plan items) | 12/14 | 0/0 |
-| G | Iteration 3 | upstream | 0/0 | 12/12 |
-| G | Iteration 3 | analysis-level | 12/15 | 11/15 |
-| G | Iteration 3 | en | 7/8 | 11/14 |
-| G | Iteration 3 | zh | 5/7 | 12/13 |
-| G | Iteration 3 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
-| G | Iteration 3 | not flagged debatable | 6/6 | 21/25 |
-| G | Iteration 3 | reference on an approximation module | 0/1 | 0/0 |
-| G | Iteration 3 | reference on no approximation module (plan items) | 12/14 | 0/0 |
-| G | Iteration 4 (rule mode) | upstream | 0/0 | 12/12 |
-| G | Iteration 4 (rule mode) | analysis-level | 13/15 | 12/15 |
-| G | Iteration 4 (rule mode) | en | 7/8 | 12/14 |
-| G | Iteration 4 (rule mode) | zh | 6/7 | 12/13 |
-| G | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 7/9 | 2/2 |
-| G | Iteration 4 (rule mode) | not flagged debatable | 6/6 | 22/25 |
-| G | Iteration 4 (rule mode) | reference on an approximation module | 0/1 | 0/0 |
-| G | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 13/14 | 0/0 |
+| G | Revision 1 | upstream | 0/0 | 10/12 |
+| G | Revision 1 | analysis-level | 11/15 | 12/15 |
+| G | Revision 1 | en | 6/8 | 11/14 |
+| G | Revision 1 | zh | 5/7 | 11/13 |
+| G | Revision 1 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Revision 1 | not flagged debatable | 5/6 | 20/25 |
+| G | Revision 1 | reference on an approximation module | 0/1 | 0/0 |
+| G | Revision 1 | reference on no approximation module (plan items) | 11/14 | 0/0 |
+| G | Revision 2 | upstream | 0/0 | 12/12 |
+| G | Revision 2 | analysis-level | 12/15 | 11/15 |
+| G | Revision 2 | en | 7/8 | 11/14 |
+| G | Revision 2 | zh | 5/7 | 12/13 |
+| G | Revision 2 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Revision 2 | not flagged debatable | 6/6 | 21/25 |
+| G | Revision 2 | reference on an approximation module | 0/1 | 0/0 |
+| G | Revision 2 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | Revision 3 | upstream | 0/0 | 12/12 |
+| G | Revision 3 | analysis-level | 12/15 | 11/15 |
+| G | Revision 3 | en | 7/8 | 11/14 |
+| G | Revision 3 | zh | 5/7 | 12/13 |
+| G | Revision 3 | debatable (flagged by a labelling session) | 6/9 | 2/2 |
+| G | Revision 3 | not flagged debatable | 6/6 | 21/25 |
+| G | Revision 3 | reference on an approximation module | 0/1 | 0/0 |
+| G | Revision 3 | reference on no approximation module (plan items) | 12/14 | 0/0 |
+| G | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 12/12 |
+| G | Revision 4 (rule mode; the last revision) | analysis-level | 13/15 | 12/15 |
+| G | Revision 4 (rule mode; the last revision) | en | 7/8 | 12/14 |
+| G | Revision 4 (rule mode; the last revision) | zh | 6/7 | 12/13 |
+| G | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 7/9 | 2/2 |
+| G | Revision 4 (rule mode; the last revision) | not flagged debatable | 6/6 | 22/25 |
+| G | Revision 4 (rule mode; the last revision) | reference on an approximation module | 0/1 | 0/0 |
+| G | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 13/14 | 0/0 |
 | G | Language model, prompt v0 | upstream | 0/0 | 11/12 |
 | G | Language model, prompt v0 | analysis-level | 13/15 | 14/15 |
 | G | Language model, prompt v0 | en | 6/8 | 13/14 |
@@ -1815,38 +1816,38 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | H | Baseline | not flagged debatable | 5/8 | 34/45 |
 | H | Baseline | reference on an approximation module | 0/0 | 0/0 |
 | H | Baseline | reference on no approximation module (plan items) | 9/17 | 0/0 |
-| H | Iteration 1 | upstream | 0/0 | 18/22 |
-| H | Iteration 1 | analysis-level | 8/17 | 19/28 |
-| H | Iteration 1 | en | 3/6 | 22/27 |
-| H | Iteration 1 | zh | 5/11 | 15/23 |
-| H | Iteration 1 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
-| H | Iteration 1 | not flagged debatable | 4/8 | 34/45 |
-| H | Iteration 1 | reference on an approximation module | 0/0 | 0/0 |
-| H | Iteration 1 | reference on no approximation module (plan items) | 8/17 | 0/0 |
-| H | Iteration 2 | upstream | 0/0 | 22/22 |
-| H | Iteration 2 | analysis-level | 10/17 | 20/28 |
-| H | Iteration 2 | en | 3/6 | 23/27 |
-| H | Iteration 2 | zh | 7/11 | 19/23 |
-| H | Iteration 2 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
-| H | Iteration 2 | not flagged debatable | 6/8 | 39/45 |
-| H | Iteration 2 | reference on an approximation module | 0/0 | 0/0 |
-| H | Iteration 2 | reference on no approximation module (plan items) | 10/17 | 0/0 |
-| H | Iteration 3 | upstream | 0/0 | 22/22 |
-| H | Iteration 3 | analysis-level | 11/17 | 20/28 |
-| H | Iteration 3 | en | 3/6 | 23/27 |
-| H | Iteration 3 | zh | 8/11 | 19/23 |
-| H | Iteration 3 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
-| H | Iteration 3 | not flagged debatable | 7/8 | 39/45 |
-| H | Iteration 3 | reference on an approximation module | 0/0 | 0/0 |
-| H | Iteration 3 | reference on no approximation module (plan items) | 11/17 | 0/0 |
-| H | Iteration 4 (rule mode) | upstream | 0/0 | 22/22 |
-| H | Iteration 4 (rule mode) | analysis-level | 11/17 | 20/28 |
-| H | Iteration 4 (rule mode) | en | 3/6 | 22/27 |
-| H | Iteration 4 (rule mode) | zh | 8/11 | 20/23 |
-| H | Iteration 4 (rule mode) | debatable (flagged by a labelling session) | 4/9 | 3/5 |
-| H | Iteration 4 (rule mode) | not flagged debatable | 7/8 | 39/45 |
-| H | Iteration 4 (rule mode) | reference on an approximation module | 0/0 | 0/0 |
-| H | Iteration 4 (rule mode) | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | Revision 1 | upstream | 0/0 | 18/22 |
+| H | Revision 1 | analysis-level | 8/17 | 19/28 |
+| H | Revision 1 | en | 3/6 | 22/27 |
+| H | Revision 1 | zh | 5/11 | 15/23 |
+| H | Revision 1 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Revision 1 | not flagged debatable | 4/8 | 34/45 |
+| H | Revision 1 | reference on an approximation module | 0/0 | 0/0 |
+| H | Revision 1 | reference on no approximation module (plan items) | 8/17 | 0/0 |
+| H | Revision 2 | upstream | 0/0 | 22/22 |
+| H | Revision 2 | analysis-level | 10/17 | 20/28 |
+| H | Revision 2 | en | 3/6 | 23/27 |
+| H | Revision 2 | zh | 7/11 | 19/23 |
+| H | Revision 2 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Revision 2 | not flagged debatable | 6/8 | 39/45 |
+| H | Revision 2 | reference on an approximation module | 0/0 | 0/0 |
+| H | Revision 2 | reference on no approximation module (plan items) | 10/17 | 0/0 |
+| H | Revision 3 | upstream | 0/0 | 22/22 |
+| H | Revision 3 | analysis-level | 11/17 | 20/28 |
+| H | Revision 3 | en | 3/6 | 23/27 |
+| H | Revision 3 | zh | 8/11 | 19/23 |
+| H | Revision 3 | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Revision 3 | not flagged debatable | 7/8 | 39/45 |
+| H | Revision 3 | reference on an approximation module | 0/0 | 0/0 |
+| H | Revision 3 | reference on no approximation module (plan items) | 11/17 | 0/0 |
+| H | Revision 4 (rule mode; the last revision) | upstream | 0/0 | 22/22 |
+| H | Revision 4 (rule mode; the last revision) | analysis-level | 11/17 | 20/28 |
+| H | Revision 4 (rule mode; the last revision) | en | 3/6 | 22/27 |
+| H | Revision 4 (rule mode; the last revision) | zh | 8/11 | 20/23 |
+| H | Revision 4 (rule mode; the last revision) | debatable (flagged by a labelling session) | 4/9 | 3/5 |
+| H | Revision 4 (rule mode; the last revision) | not flagged debatable | 7/8 | 39/45 |
+| H | Revision 4 (rule mode; the last revision) | reference on an approximation module | 0/0 | 0/0 |
+| H | Revision 4 (rule mode; the last revision) | reference on no approximation module (plan items) | 11/17 | 0/0 |
 | H | Language model, prompt v0 | upstream | 0/0 | 22/22 |
 | H | Language model, prompt v0 | analysis-level | 16/17 | 26/28 |
 | H | Language model, prompt v0 | en | 6/6 | 25/27 |
@@ -1885,35 +1886,35 @@ A simulation, not a measurement: the platform's fallback has its own prompt, whi
 | Set | Version | Requests handed to the model | Exact | Refusals | Plan items whose score the model changed | Refusal items whose score the model changed |
 |------|------|------|------|------|------|------|
 | A | Baseline | 0 | 11/18 | 3/5 | 0 | 0 |
-| A | Iteration 1 | 2 | 15/18 | 5/5 | 0 | 2 |
-| A | Iteration 2 | 2 | 14/18 | 5/5 | 0 | 2 |
-| A | Iteration 3 | 2 | 14/18 | 5/5 | 0 | 2 |
-| A | Iteration 4 (rule mode) | 2 | 14/18 | 5/5 | 0 | 2 |
+| A | Revision 1 | 2 | 15/18 | 5/5 | 0 | 2 |
+| A | Revision 2 | 2 | 14/18 | 5/5 | 0 | 2 |
+| A | Revision 3 | 2 | 14/18 | 5/5 | 0 | 2 |
+| A | Revision 4 (rule mode; the last revision) | 2 | 14/18 | 5/5 | 0 | 2 |
 | B | Baseline | 11 | 21/40 | 24/46 | 1 | 10 |
-| B | Iteration 1 | 7 | 21/40 | 25/46 | 2 | 5 |
-| B | Iteration 2 | 8 | 31/40 | 41/46 | 2 | 6 |
-| B | Iteration 3 | 7 | 32/40 | 42/46 | 2 | 5 |
-| B | Iteration 4 (rule mode) | 4 | 33/40 | 42/46 | 1 | 3 |
+| B | Revision 1 | 7 | 21/40 | 25/46 | 2 | 5 |
+| B | Revision 2 | 8 | 31/40 | 41/46 | 2 | 6 |
+| B | Revision 3 | 7 | 32/40 | 42/46 | 2 | 5 |
+| B | Revision 4 (rule mode; the last revision) | 4 | 33/40 | 42/46 | 1 | 3 |
 | C | Baseline | 1 | 7/12 | 15/23 | 0 | 1 |
-| C | Iteration 1 | 3 | 7/12 | 15/23 | 0 | 3 |
-| C | Iteration 2 | 2 | 7/12 | 16/23 | 0 | 2 |
-| C | Iteration 3 | 1 | 10/12 | 23/23 | 0 | 1 |
-| C | Iteration 4 (rule mode) | 2 | 10/12 | 23/23 | 0 | 2 |
+| C | Revision 1 | 3 | 7/12 | 15/23 | 0 | 3 |
+| C | Revision 2 | 2 | 7/12 | 16/23 | 0 | 2 |
+| C | Revision 3 | 1 | 10/12 | 23/23 | 0 | 1 |
+| C | Revision 4 (rule mode; the last revision) | 2 | 10/12 | 23/23 | 0 | 2 |
 | D | Baseline | 11 | 8/18 | 30/58 | 3 | 8 |
-| D | Iteration 1 | 13 | 8/18 | 31/58 | 2 | 11 |
-| D | Iteration 2 | 11 | 11/18 | 33/58 | 2 | 9 |
-| D | Iteration 3 | 12 | 12/18 | 34/58 | 3 | 9 |
-| D | Iteration 4 (rule mode) | 9 | 18/18 | 46/58 | 0 | 9 |
+| D | Revision 1 | 13 | 8/18 | 31/58 | 2 | 11 |
+| D | Revision 2 | 11 | 11/18 | 33/58 | 2 | 9 |
+| D | Revision 3 | 12 | 12/18 | 34/58 | 3 | 9 |
+| D | Revision 4 (rule mode; the last revision) | 9 | 18/18 | 46/58 | 0 | 9 |
 | E | Baseline | 14 | 6/15 | 33/55 | 2 | 12 |
-| E | Iteration 1 | 13 | 4/15 | 39/55 | 2 | 11 |
-| E | Iteration 2 | 11 | 7/15 | 45/55 | 2 | 9 |
-| E | Iteration 3 | 11 | 7/15 | 45/55 | 2 | 9 |
-| E | Iteration 4 (rule mode) | 10 | 7/15 | 45/55 | 2 | 8 |
+| E | Revision 1 | 13 | 4/15 | 39/55 | 2 | 11 |
+| E | Revision 2 | 11 | 7/15 | 45/55 | 2 | 9 |
+| E | Revision 3 | 11 | 7/15 | 45/55 | 2 | 9 |
+| E | Revision 4 (rule mode; the last revision) | 10 | 7/15 | 45/55 | 2 | 8 |
 | F | Baseline | 24 | 17/36 | 29/55 | 1 | 23 |
-| F | Iteration 1 | 11 | 18/36 | 33/55 | 1 | 10 |
-| F | Iteration 2 | 11 | 22/36 | 34/55 | 2 | 9 |
-| F | Iteration 3 | 10 | 25/36 | 35/55 | 2 | 8 |
-| F | Iteration 4 (rule mode) | 10 | 25/36 | 35/55 | 2 | 8 |
+| F | Revision 1 | 11 | 18/36 | 33/55 | 1 | 10 |
+| F | Revision 2 | 11 | 22/36 | 34/55 | 2 | 9 |
+| F | Revision 3 | 10 | 25/36 | 35/55 | 2 | 8 |
+| F | Revision 4 (rule mode; the last revision) | 10 | 25/36 | 35/55 | 2 | 8 |
 
 ## Table S23. Failure classes of rule-planner iteration 4 on every set, assigned by a fixed rule from the recorded output
 
@@ -2609,7 +2610,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | huang2021_mbio@huang2021_261 | step7_metabolome_marker | metabolome_marker | step_complete | None | reference_group: "reference" → "Day0" (alias); group_column: "timepoint" → "Timepoint" (column_normalized); reference_group: "Day0" → "DAY0" (level_normalized) |  |
 | huang2021_mbio@huang2021_261 | step8_procrustes | procrustes | step_complete | None | n_permutations: "permutations" → "999" (alias) |  |
 | huang2021_mbio@huang2021_261 | step9_cross_correlation | cross_correlation | step_complete | None | none |  |
-| huang2021_mbio@huang2021_261 | step10_functional_prediction | functional_prediction | step_complete | None | none |  |
+| huang2021_mbio@huang2021_261 | step10_functional_prediction | functional_prediction | step_error | False | none | functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so |
 | huang2021_mbio@huang2021_261 | step11_report | report_generator | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step1_validate | data_validator | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step2_norm_microbiome | normalization | step_complete | None | none |  |
@@ -2625,10 +2626,10 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | lloydprice2019_ibd@hmp2_ibdmdb | step12_mbx_marker | metabolome_marker | step_complete | None | reference_group: "(module default)" → "CD" (default_reference) |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step13_rf | random_forest | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step14_sparcc | network_sparcc | step_complete | None | none |  |
-| lloydprice2019_ibd@hmp2_ibdmdb | step15_kegg | pathway_kegg | step_complete | None | none |  |
-| lloydprice2019_ibd@hmp2_ibdmdb | step16_crosscorr | cross_correlation | step_error | False | none | cross_correlation returned an error: Only 0 samples are shared between the two omics tables (need >= 5). Check that sample IDs match across both files. |
+| lloydprice2019_ibd@hmp2_ibdmdb | step15_kegg | pathway_kegg | step_error | False | none | pathway_kegg needs a KO-indexed functional table, but only 0 of 932 features look like KOs (K#####); e.g. UNKNOWN, k__Archaea, k__Archaea/p__Euryarchaeota, k__A |
+| lloydprice2019_ibd@hmp2_ibdmdb | step16_crosscorr | cross_correlation | step_error | False | none | The two layers share no sample ID. The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step17_volcano | volcano | step_complete | None | reference_group: "(module default)" → "CD" (default_reference) |  |
-| lloydprice2019_ibd@hmp2_ibdmdb | step18_mofa | mofa | step_error | False | none | No common samples between microbiome and metabolome data. |
+| lloydprice2019_ibd@hmp2_ibdmdb | step18_mofa | mofa | step_error | False | none | only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step19_report | report_generator | step_complete | None | none |  |
 | lloydprice2019_ibd@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
 | lloydprice2019_ibd@huang2021_261 | step2_norm_microbiome | normalization | step_complete | None | none |  |
@@ -2644,7 +2645,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | lloydprice2019_ibd@huang2021_261 | step12_mbx_marker | metabolome_marker | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); reference_group: "(module default)" → "High_bleeder" (default_reference) |  |
 | lloydprice2019_ibd@huang2021_261 | step13_rf | random_forest | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
 | lloydprice2019_ibd@huang2021_261 | step14_sparcc | network_sparcc | step_complete | None | none |  |
-| lloydprice2019_ibd@huang2021_261 | step15_kegg | pathway_kegg | step_complete | None | none |  |
+| lloydprice2019_ibd@huang2021_261 | step15_kegg | pathway_kegg | step_error | False | none | pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., A |
 | lloydprice2019_ibd@huang2021_261 | step16_crosscorr | cross_correlation | step_complete | None | none |  |
 | lloydprice2019_ibd@huang2021_261 | step17_volcano | volcano | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym); reference_group: "(module default)" → "High_bleeder" (default_reference) |  |
 | lloydprice2019_ibd@huang2021_261 | step18_mofa | mofa | step_complete | None | group_column: "diagnosis" → "Group" (column_synonym) |  |
@@ -2653,10 +2654,10 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | shibl2025_oral_obesity@huang2021_261 | step2_rarefaction | rarefaction | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | step_error | False | none | random_forest returned an error: Metadata with group column required for Random Forest |
-| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | step_complete | None | none |  |
-| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | step_error | False | none | distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this s |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | step_error | False | none | distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this ses |
 | shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | step_complete | None | none |  |
-| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | step_complete | None | none |  |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | step_error | False | none | unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-n |
 | shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | step_error | False | none | permanova returned an error: Metadata with group column required for PERMANOVA |
 | shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | maaslin3 | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | batch_correction | step_error | False | none | batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has  |
@@ -2728,10 +2729,10 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | lloydprice2019_ibd@huang2021_261 | step18_mofa | mofa | group_column | "diagnosis" | "Group" | synonym | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | group_column | "obesity" | "obesity" | unresolved | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | group_column | "obesity" | "obesity" | unresolved | step_error |
-| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
-| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_error |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | group_column | "obesity" | "obesity" | unresolved | step_complete |
-| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | group_column | "obesity" | "obesity" | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | group_column | "obesity" | "obesity" | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | group_column | "obesity" | "obesity" | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | maaslin3 | fixed_effects | ["obesity"] | ["obesity"] | unresolved | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | batch_correction | biological_covariates | ["obesity"] | ["obesity"] | unresolved | step_error |
@@ -2922,29 +2923,42 @@ Level and data type were classed by an isolated session under a rule committed b
 | lloydprice2019_ibd |  |  |  | no counterpart | step17_volcano |  | Neither the Methods nor any figure legend of the paper describes a volcano plot; differentially abundant features are displayed only as density ridgeline plots  |
 | zhou2019_prediabetes |  |  |  | planned, different | step7_met_pca | Multidimensional scaling of healthy-visit profiles for each ome (metabolome included) showing separation between participants, Extended Data Fig. 2d | The Methods were obtained from PMC (author manuscript PMC6666404) and cross-checked on the publisher's page; no PCA of the metabolome and no ordination grouped  |
 
-## Table S37. Second, blind coverage audit of two papers against the first: analyses matched one to one by quote, and verdict agreement
+## Table S37. Second, blind coverage audits of every paper against the first: analyses matched one to one by quote, and verdict agreement
 
-Two isolated sessions, one per paper, blind to the first audit, listed the analyses of the same Methods sections again on 2026-12-28 under the same rule and inputs (`coverage_second/BRIEF_*.md`). Matches: normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score. Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.
+Two isolated sessions per paper, blind to the first audit, listed the analyses of the four Methods sections again (two papers on 2026-12-28, two on 2026-12-29) under the same rule and inputs (`coverage_second/BRIEF_*.md`). Matches: normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score. Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.
 
-| Paper | Analyses, first audit | Analyses, second audit | Matched one to one | Same verdict (of matched) | Same group (same / different or partial / not planned) | Same call on the paper's parameters | With the paper's parameters, first (of matched) | With the paper's parameters, second (of matched) | Both |
-|------|------|------|------|------|------|------|------|------|------|
-| Shibl 2025 | 53 | 52 | 47 | 44 | 44 | 46 | 7 | 8 | 7 |
-| Lloyd-Price 2019 | 49 | 39 | 35 | 32 | 34 | 35 | 2 | 2 | 2 |
-| both papers | 102 | 91 | 82 | 76 | 78 | 81 | 9 | 10 | 9 |
+| Paper | Second audit | Analyses, first audit | Analyses, second audit | Matched one to one | Same verdict (of matched) | Same group (same / different or partial / not planned) | Same call on the paper's parameters | With the paper's parameters, first (of matched) | With the paper's parameters, second (of matched) | Both |
+|------|------|------|------|------|------|------|------|------|------|------|
+| Zhou 2019 | 2026-12-29 | 40 | 32 | 27 | 18 | 19 | 27 | 0 | 0 | 0 |
+| Huang 2021 | 2026-12-29 | 19 | 10 | 10 | 7 | 7 | 8 | 1 | 1 | 0 |
+| Shibl 2025 | 2026-12-28 | 53 | 52 | 47 | 44 | 44 | 46 | 7 | 8 | 7 |
+| Lloyd-Price 2019 | 2026-12-28 | 49 | 39 | 35 | 32 | 34 | 35 | 2 | 2 | 2 |
+| all four papers |  | 161 | 133 | 119 | 101 | 104 | 116 | 10 | 11 | 9 |
 
 Matched analyses whose group differs
 
 | Paper | n, first | n, second | First verdict | Second verdict | Analysis, first audit | Analysis, second audit | Quote similarity |
-|------|------|------|------|------|-----------------------|---------------|------|
+|------|------|------|------|------|-----------------------|---------------------|------|
 | Lloyd-Price 2019 | 7 | 6 | not planned | planned, different | Metabolite temporal drift normalisation with pooled reference samples | Metabolite drift correction with pooled references | 1.00 |
 | Shibl 2025 | 34 | 34 | not planned | planned, same | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Metagenomic species PCoA (Bray-Curtis) | 1.00 |
 | Shibl 2025 | 29 | 29 | planned, different | not planned | Generalised linear mixed model of Shannon diversity on covariates | GLMM for Shannon diversity covariates | 1.00 |
 | Shibl 2025 | 28 | 28 | planned, different | not planned | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Kruskal-Wallis with Dunn post-hoc on richness | 1.00 |
+| Huang 2021 | 19 | 10 | planned, partial | planned, same | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Spearman co-occurrence network of multi-omics features (/rho/>0.6, FDR p<0.05, C | 1.00 |
+| Huang 2021 | 15 | 9 | planned, same | planned, partial | CLR transformation of microbial taxonomic profiles | Differential abundance analysis of all measurement types (CLR for taxa, custom R | 1.00 |
+| Huang 2021 | 14 | 8 | not planned | planned, different | PERMANOVA variance explained, salivary cytokines (each variable fitted independe | PERMANOVA variance quantification per variable (adonis) | 1.00 |
+| Zhou 2019 | 39 | 31 | planned, different | not planned | SparCC microbial–microbial network | SparCC microbial co-occurrence networks with bootstrapping | 1.00 |
+| Zhou 2019 | 33 | 27 | planned, different | not planned | Fuzzy c-means clustering of temporal patterns | Fuzzy c-means clustering of temporal response patterns | 1.00 |
+| Zhou 2019 | 29 | 24 | planned, different | not planned | Paired t-test per event category | Paired t-tests per event stage versus personal baseline | 1.00 |
+| Zhou 2019 | 27 | 22 | planned, different | not planned | AUC test for differential 'omics during stress events | AUC test for stress-event differential signatures | 1.00 |
+| Zhou 2019 | 25 | 19 | planned, different | not planned | Association with SSPG (partial Pearson correlation) | Between-individual associations with SSPG (partial correlation) | 1.00 |
+| Zhou 2019 | 16 | 13 | not planned | planned, different | log2(n + 1) transformation of transcript counts | Log transformation of MS intensities and transcript counts | 1.00 |
+| Zhou 2019 | 24 | 29 | not planned | planned, different | Association with time (rmcorr) | Within-individual cross-omics correlations (rmcorr; CLR+rmcorr) | 0.93 |
+| Zhou 2019 | 37 | 30 | planned, different | not planned | Between-individual correlation network (partial correlation) | Between-individual cohort-level correlation networks (pcor) | 0.70 |
 
 Analyses listed by one audit only
 
 | Paper | Listed by | n | Verdict | Analysis |
-|------|------|------|------|----------------------|
+|------|------|------|------|-----------------------|
 | Lloyd-Price 2019 | first audit only | 4 | not planned | Viral taxonomy assignment |
 | Lloyd-Price 2019 | first audit only | 8 | not planned | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) |
 | Lloyd-Price 2019 | first audit only | 9 | not planned | 16S read demultiplexing and pair merging (USEARCH) |
@@ -2965,6 +2979,28 @@ Analyses listed by one audit only
 | Shibl 2025 | first audit only | 41 | planned, same | Batch-to-batch correction of LC-MS peaks |
 | Shibl 2025 | first audit only | 45 | not planned | PLS-DA of metabolites (obese vs control) |
 | Shibl 2025 | first audit only | 49 | planned, same | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutati |
+| Huang 2021 | first audit only | 3 | not planned | Genus-level agglomeration of taxonomically assigned sequences |
+| Huang 2021 | first audit only | 5 | not planned | Pooled QC samples for system stability (targeted and untargeted batches) |
+| Huang 2021 | first audit only | 7 | not planned | Missing-value imputation (half of minimum value) |
+| Huang 2021 | first audit only | 10 | planned, partial | PCoA of plaque microbiome |
+| Huang 2021 | first audit only | 12 | planned, different | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) |
+| Huang 2021 | first audit only | 13 | not planned | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) |
+| Huang 2021 | first audit only | 16 | planned, same | Differential abundance of microbial taxa between time points or groups |
+| Huang 2021 | first audit only | 17 | planned, different | Differential abundance of plaque metabolites between time points or groups |
+| Huang 2021 | first audit only | 18 | not planned | Differential abundance of salivary cytokines between time points or groups |
+| Zhou 2019 | first audit only | 3 | not planned | 16S read processing and quality control |
+| Zhou 2019 | first audit only | 5 | not planned | mWGS read processing |
+| Zhou 2019 | first audit only | 8 | not planned | LC–MS feature processing and filtering |
+| Zhou 2019 | first audit only | 15 | planned, different | Log transformation of metabolite and protein intensities |
+| Zhou 2019 | first audit only | 17 | not planned | Microbial taxa and gene prevalence filtering |
+| Zhou 2019 | first audit only | 19 | not planned | Cohort and individual interquartile range |
+| Zhou 2019 | first audit only | 21 | not planned | Variance explained by fixed factors (ANOVA) |
+| Zhou 2019 | first audit only | 23 | not planned | Individuality score |
+| Zhou 2019 | first audit only | 30 | not planned | Transcriptome size-factor normalisation and log(x + 0.5) |
+| Zhou 2019 | first audit only | 34 | not planned | Classifier data preparation (VST, size factor, z-transformation) |
+| Zhou 2019 | first audit only | 36 | planned, different | Within-individual correlation network (rmcorr) |
+| Zhou 2019 | first audit only | 38 | planned, different | Microbiome–host network (CLR + rmcorr) |
+| Zhou 2019 | first audit only | 40 | not planned | Personal outlier analysis |
 | Lloyd-Price 2019 | second audit only | 7 | not planned | MSGF+ peptide identification with decoy FDR |
 | Lloyd-Price 2019 | second audit only | 27 | not planned | LD pruning, IBD estimation and genetic PCs |
 | Lloyd-Price 2019 | second audit only | 38 | not planned | Lenient cross-omic temporal matching |
@@ -2974,8 +3010,311 @@ Analyses listed by one audit only
 | Shibl 2025 | second audit only | 39 | not planned | EnvFit on weighted UniFrac PCo axes |
 | Shibl 2025 | second audit only | 42 | planned, same | Total sum normalization of metabolites |
 | Shibl 2025 | second audit only | 48 | planned, same | Procrustes analysis of microbiome-metabolite ordinations |
+| Zhou 2019 | second audit only | 6 | not planned | Metagenomic shotgun read processing |
+| Zhou 2019 | second audit only | 15 | not planned | Cohort and individual interquartile-range dispersion analysis |
+| Zhou 2019 | second audit only | 18 | not planned | Longitudinal associations with time (rmcorr/LME, FDR) |
+| Zhou 2019 | second audit only | 21 | planned, different | Metabolite differences between insulin-resistant and insulin-sensitive baselines |
+| Zhou 2019 | second audit only | 32 | not planned | Outlier analysis via per-subject Z-scores |
 
-## Table S38. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
+The two enumerations as wholes
+
+| Enumeration | Analyses | With the paper's parameters | Differently or in part | Not planned |
+|----------|------|------|------|------|
+| first (the four sessions of 2026-12-14) | 161 | 14 | 30 | 117 |
+| second (the four blind sessions) | 133 | 14 | 21 | 98 |
+
+Bounds between the enumerations: analyses carried with the paper's parameters
+
+| Matched and marked by both sessions | Marked by either session | Analyses in the union of the two enumerations |
+|------|------|------|
+| 9 | 17 | 175 |
+
+## Table S38. The agreement of the two coverage audits on a grid of the two matching constants
+
+Each cell: matched pairs over the four papers; the same verdict; the same group; the same call on the paper's parameters; matched and marked with the paper's parameters by both sessions. The constants of the record are a quote similarity of 0.6 and a contained fragment of 40 characters.
+
+| Quote similarity at least | Contained fragment (characters) | Matched | Same verdict | Same group | Same call on the paper's parameters | Both marked |
+|------|------|------|------|------|------|------|
+| 0.5 | 30 | 125 | 106 | 109 | 121 | 11 |
+| 0.5 | 40 | 125 | 106 | 109 | 121 | 11 |
+| 0.5 | 60 | 125 | 107 | 110 | 121 | 11 |
+| 0.6 | 30 | 119 | 101 | 104 | 116 | 9 |
+| 0.6 | 40 | 119 | 101 | 104 | 116 | 9 |
+| 0.6 | 60 | 119 | 102 | 105 | 116 | 9 |
+| 0.7 | 30 | 115 | 97 | 100 | 112 | 8 |
+| 0.7 | 40 | 115 | 97 | 100 | 112 | 8 |
+| 0.7 | 60 | 115 | 97 | 100 | 112 | 8 |
+| 0.8 | 30 | 110 | 93 | 96 | 107 | 8 |
+| 0.8 | 40 | 110 | 93 | 96 | 107 | 8 |
+| 0.8 | 60 | 109 | 93 | 96 | 106 | 8 |
+
+## Table S39. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
+
+Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.
+
+| Paper | n | Level | Data | Verdict | Plan step | Analysis | Note |
+|-------|------|------|------|------|------|------------------------|--------------------------------------|
+| huang2021_mbio | 1 | before a table | microbiome | not planned |  | 16S raw-read preprocessing (QIIME 1.9.1 pipeline) | Plan starts from processed tables; no read-level processing step or module. |
+| huang2021_mbio | 2 | before a table | microbiome | not planned |  | OTU clustering at 97% similarity against OralCore database | No clustering or reference-database assignment step in plan. |
+| huang2021_mbio | 3 | on a table | microbiome | not planned |  | Genus-level agglomeration of taxonomically assigned sequences | Steps 6 and 10 request genus level as a parameter, but no step performs the agglomeration. |
+| huang2021_mbio | 4 | before a table | metabolome | not planned |  | Targeted metabolomics peak integration and metabolite identification (Tracefinder, MRM) | Vendor peak processing and annotation; no spectra-processing step in plan. |
+| huang2021_mbio | 5 | before a table | metabolome | not planned |  | Pooled QC samples for system stability (targeted and untargeted batches) | Stated twice, for targeted and untargeted batches; plan has no analytical QC step. |
+| huang2021_mbio | 6 | before a table | metabolome | not planned |  | Untargeted metabolite identification by MS/MS fragment matching with LS-score confidence | In-house MS/MS database, LS score above 30 for confident annotation; not in plan. |
+| huang2021_mbio | 7 | on a table | metabolome | not planned |  | Missing-value imputation (half of minimum value) | Step 1 only detects missing values; imputation module is unused. |
+| huang2021_mbio | 8 | on a table | metabolome | not planned |  | Peak-area normalization relative to mean total area per sample | Steps 3 and 7 apply log/Pareto/log1p only; no total-area normalization step. |
+| huang2021_mbio | 9 | before a table | other | not planned |  | Cytokine concentration from five-parameter standard-curve fit (xPONENT) | Assay readout processing (also cubic spline beyond LOD); outside plan scope. |
+| huang2021_mbio | 10 | on a table | microbiome | planned, partial | step2_microbiome_pcoa | PCoA of plaque microbiome | Bray-Curtis only, one metric of the stated range; grouped by timepoint, colored by bleeding. |
+| huang2021_mbio | 11 | on a table | metabolome | planned, different | step3_metabolome_pca | PCoA of plaque metabolome | PCA with log transformation and Pareto scaling instead of distance-based PCoA. |
+| huang2021_mbio | 12 | on a table | microbiome | planned, different | step4_permanova | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) | One joint four-term Bray-Curtis model with subject-stratified permutations, not independent single-variable R2. |
+| huang2021_mbio | 13 | on a table | metabolome | not planned |  | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) | Step 4 is a single Bray-Curtis PERMANOVA wired to the microbiome ordination; no metabolome run. |
+| huang2021_mbio | 14 | on a table | other | not planned |  | PERMANOVA variance explained, salivary cytokines (each variable fitted independently) | No cytokine PERMANOVA; cytokines appear only as random-forest block in step 5. |
+| huang2021_mbio | 15 | on a table | microbiome | planned, same | step6_microbiome_marker | CLR transformation of microbial taxonomic profiles | Step 6 applies CLR before differential abundance testing. |
+| huang2021_mbio | 16 | on a table | microbiome | planned, same | step6_microbiome_marker | Differential abundance of microbial taxa between time points or groups | Genus-level CLR abundances, Mann-Whitney versus Day 0, Bonferroni, as in Results. |
+| huang2021_mbio | 17 | on a table | metabolome | planned, different | step7_metabolome_marker | Differential abundance of plaque metabolites between time points or groups | Welch t-test with FDR and log1p; paper reports Bonferroni-corrected significance for metabolites. |
+| huang2021_mbio | 18 | on a table | other | not planned |  | Differential abundance of salivary cytokines between time points or groups | Cytokines versus Day 0 (Fig. 2d) have no marker step in plan. |
+| huang2021_mbio | 19 | on a table | both | planned, partial | step9_cross_correlation | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Method and thresholds match; only genus-metabolite edges, no metabolite-metabolite or cytokine edges. |
+| lloydprice2019_ibd | 1 | before a table | microbiome | not planned |  | Metagenome read demultiplexing and BAM/FASTQ generation (Picard) | Raw-read processing with Picard; no demultiplexing step in plan. |
+| lloydprice2019_ibd | 2 | before a table | other | not planned |  | Viromic read demultiplexing and barcode/primer/adapter trimming (custom demultiplexer, BBDuk) | Raw-read processing of virome data; no virome or read-processing step in plan. |
+| lloydprice2019_ibd | 3 | before a table | other | not planned |  | Putative viral genome assembly (clustering/mapping assembly) | Mapping assembly with nucleotide and translated alignments; no virome analysis in plan. |
+| lloydprice2019_ibd | 4 | before a table | other | not planned |  | Viral taxonomy assignment | Taxonomy assignment with per-base alignment scoring; no virome analysis in plan. |
+| lloydprice2019_ibd | 5 | before a table | metabolome | not planned |  | LC–MS peak processing (Progenesis QI) | Raw-spectra processing: peak detection, de-isotoping, alignment, integration; no such step in plan. |
+| lloydprice2019_ibd | 6 | before a table | metabolome | not planned |  | Metabolite identification by retention time and mass matching | Annotation against reference mixtures and an internal database; no annotation step in plan. |
+| lloydprice2019_ibd | 7 | on a table | metabolome | not planned |  | Metabolite temporal drift normalisation with pooled reference samples | Pooled-reference drift correction; step3 z-scores metabolite features, which is not drift correction. |
+| lloydprice2019_ibd | 8 | before a table | other | not planned |  | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) | Search against HMP reference genomes, protein FDR 1%, one unique peptide; no proteomics in plan. |
+| lloydprice2019_ibd | 9 | before a table | microbiome | not planned |  | 16S read demultiplexing and pair merging (USEARCH) | Raw-read processing with USEARCH; no 16S data in plan. |
+| lloydprice2019_ibd | 10 | before a table | microbiome | not planned |  | 16S OTU clustering at 97% similarity (UPARSE) | OTU clustering; no 16S or OTU step in plan. |
+| lloydprice2019_ibd | 11 | before a table | microbiome | not planned |  | OTU taxonomy assignment (SILVA V4 subset) | Taxonomic assignment to SILVA V4; no 16S annotation step in plan. |
+| lloydprice2019_ibd | 12 | before a table | microbiome | not planned |  | Taxonomic profiles by mapping reads to OTUs | Abundance recovery by read mapping; no 16S profiling step in plan. |
+| lloydprice2019_ibd | 13 | before a table | microbiome | not planned |  | 16S sample QC filter (at least 1,000 mapped reads) | Read-depth filter; plan's validation step is scaffolding (format, dimensions, missing values). |
+| lloydprice2019_ibd | 14 | before a table | other | not planned |  | Host RNA-seq demultiplexing and lane aggregation (Picard pipeline) | Raw-read processing; no host transcriptome in plan. |
+| lloydprice2019_ibd | 15 | before a table | other | not planned |  | Exome read alignment and pre-processing (Picard/GATK pipeline) | Read mapping, alignment and cleanup; no genetic data in plan. |
+| lloydprice2019_ibd | 16 | before a table | other | not planned |  | Per-sample variant calling and joint genotyping (GATK) | Variant discovery; no genetic data in plan. |
+| lloydprice2019_ibd | 17 | before a table | other | not planned |  | Variant filtering to callset (GATK) | Variant filtering; no genetic data in plan. |
+| lloydprice2019_ibd | 18 | before a table | other | not planned |  | RRBS alignment and QC metrics (Picard) | Alignment to hg19 plus CpG coverage and bisulfite conversion QC; no methylation data in plan. |
+| lloydprice2019_ibd | 19 | before a table | microbiome | not planned |  | MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts) | Raw-read processing, up to one barcode mismatch, terminal-G trimming; no demultiplexing step in plan. |
+| lloydprice2019_ibd | 20 | before a table | microbiome | not planned |  | Human-read filtering (KneadData) | Removal of human reads; no such filtering step in plan. |
+| lloydprice2019_ibd | 21 | before a table | microbiome | not planned |  | Taxonomic profiling (MetaPhlAn2) | Taxonomic profiling upstream of the plan; plan has no profiling step. |
+| lloydprice2019_ibd | 22 | before a table | microbiome | not planned |  | Functional profiling (HUMAnN2) | Gene-family profiles stratified by species, summarised to EC/KO; no functional profiling step in plan. |
+| lloydprice2019_ibd | 23 | before a table | microbiome | not planned |  | MGX/MTX sample QC filter (at least 1 million reads, non-zero microbial abundance) | Read-depth and detection filter; plan's validation step is scaffolding (format, dimensions, missing values). |
+| lloydprice2019_ibd | 24 | on a table | both | planned, same | step5_pcoa | Principal coordinates analysis (cmdscale) | Distance and grouping not stated in Methods; plan uses Bray–Curtis PCoA, consistent with the paper's dissimilarity. |
+| lloydprice2019_ibd | 25 | on a table | microbiome | not planned |  | Species-level functional summaries and transcription ratios | Sum-normalised per-species abundances and MTX/MGX expression ratios; not in plan. |
+| lloydprice2019_ibd | 26 | before a table | other | not planned |  | Metaproteomic gene family profiles (peptides to UniRef90 via Diamond) | Peptides mapped to UniRef90 at minimum 90% identity; no proteomics in plan. |
+| lloydprice2019_ibd | 27 | on a table | both | planned, same | step2_norm_microbiome | Normalisation of profiles before dissimilarity calculation | Method not stated in Methods; plan applies TSS to microbiome before dissimilarity-based steps. |
+| lloydprice2019_ibd | 28 | on a table | other | not planned |  | Dietary distance matrix (ordinal intake frequencies, Manhattan distance) | Distance matrix from questionnaire metadata; not in plan. |
+| lloydprice2019_ibd | 29 | on a table | both | not planned |  | Mantel tests of covariation between measurement types (inter-individual and within-subject) | Subject-averaged or within-subject distances with restricted permutations; catalogue has mantel_test but plan omits it. |
+| lloydprice2019_ibd | 30 | on a table | both | planned, partial | step7_permanova_mb | PERMANOVA variance explained on Bray–Curtis dissimilarities (adonis) | Bray–Curtis matches; plan tests diagnosis only, no KO-level profiles, other covariates, Subject/All rows or permutation schemes; step10 uses Euclidean. |
+| lloydprice2019_ibd | 31 | on a table | both | planned, different | step11_maaslin | Differential abundance by per-feature linear mixed-effects model | MaAsLin3 with CLR and diagnosis only; no nested dysbiosis, antibiotic, age or site effects, FDR 0.25; step12 uses Welch t-test for metabolites. |
+| lloydprice2019_ibd | 32 | before a table | other | planned, different | step11_maaslin | Viral presence/absence differential testing (logistic random-effects model) | MaAsLin3 prevalence family is a logistic presence/absence model, but with diagnosis only; no dysbiosis, antibiotic or age terms. |
+| lloydprice2019_ibd | 33 | before a table | other | not planned |  | Differential host gene expression (edgeR glmQLFit) | Negative-binomial quasi-likelihood model per intestinal section, FDR 0.05, 1.5 log-fold; no host transcriptome in plan. |
+| lloydprice2019_ibd | 34 | before a table | other | planned, different | step15_kegg | KEGG enrichment of differentially expressed host genes (hypergeometric test) | Plan enriches microbial features from MaAsLin against KEGG, not differentially expressed host genes; hypergeometric test not specified. |
+| lloydprice2019_ibd | 35 | before a table | other | not planned |  | Partial Spearman association of host gene expression with biopsy taxa | Adjusted for BMI, age, sex, diagnosis per biopsy location; step16 is unadjusted genera–metabolites Spearman without host genes. |
+| lloydprice2019_ibd | 36 | before a table | other | not planned |  | Linkage-disequilibrium pruning of SNPs (PLINK) | indep-pairwise 1500 150 0.1 pruning; no genetic data in plan. |
+| lloydprice2019_ibd | 37 | before a table | other | not planned |  | Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK) | MDS plot of two PCs; 20 PCs used as association covariates; not in plan. |
+| lloydprice2019_ibd | 38 | before a table | other | not planned |  | SNP–taxon association linear mixed-effects model | Additive SNP effect with covariates and subject random effect; step11 models diagnosis, not genotypes. |
+| lloydprice2019_ibd | 39 | before a table | other | not planned |  | LCT SNP association with dairy intake (mixed-effects model) | Same mixed model with coded dairy intake; not in plan. |
+| lloydprice2019_ibd | 40 | on a table | both | not planned |  | Weighted kernel density ridgeline plots of differentially abundant features | Sheather–Jones bandwidth, inverse per-subject sample weighting; step17 volcano plot is a different display, not density estimation. |
+| lloydprice2019_ibd | 41 | on a table | microbiome | planned, different | step4_outlier | Dysbiosis score and classification (median Bray–Curtis to non-IBD reference) | Plan: Aitchison-distance outlier detection by diagnosis; no median Bray–Curtis score, non-IBD week-20 reference or 90th-percentile threshold. |
+| lloydprice2019_ibd | 42 | on a table | both | not planned |  | Metabolomic dysbiosis score and concordance with metagenomic dysbiosis | Fisher's exact test on temporally matched samples; not in plan. |
+| lloydprice2019_ibd | 43 | on a table | microbiome | not planned |  | Sensitivity of dysbiosis classification to reference set (HMP1-II) | Spearman and Fisher's exact concordance with HMP1-II reference; not in plan. |
+| lloydprice2019_ibd | 44 | on a table | microbiome | not planned |  | Censored maximum-likelihood estimates of dysbiosis durations and intervals | Exponential mean estimated with censoring; not in plan. |
+| lloydprice2019_ibd | 45 | on a table | microbiome | not planned |  | Dysbiosis versus disease location in CD (logistic random-effects regression) | Kenward–Roger F-test, glmer, CD only; step11 models features by diagnosis, not dysbiosis by disease location. |
+| lloydprice2019_ibd | 46 | on a table | both | not planned |  | Power-law fits of Bray–Curtis dissimilarity versus time lag | Least-squares fit with nloptr, F-tests against flat line and between disease groups; not in plan. |
+| lloydprice2019_ibd | 47 | on a table | both | not planned |  | Microbiome and metabolome shift detection by kernel density thresholds | Time-dependent (microbiome) and single (metabolome) Bray–Curtis thresholds from non-IBD distributions; not in plan. |
+| lloydprice2019_ibd | 48 | on a table | both | not planned |  | Lenient cross-measurement temporal sample matching | Window-based greedy matching with two- or four-week leniency; not in plan. |
+| lloydprice2019_ibd | 49 | on a table | both | planned, partial | step16_crosscorr | Cross-measurement association testing (covariate residualisation, HAllA Spearman) | Genera–metabolite Spearman only; no covariate residualisation, HAllA, adjusted/unadjusted models or other data types. |
+| zhou2019_prediabetes | 1 | before a table | other | not planned |  | Exome variant calling | Personalis ACE exome; in-house pipeline; variants used to personalise RNA-seq alignment. |
+| zhou2019_prediabetes | 2 | before a table | other | not planned |  | RNA-seq alignment and quantification | TopHat to hg19 and personal exome, HTSeq and DESeq2 for transcript assembly and expression quantification. |
+| zhou2019_prediabetes | 3 | before a table | microbiome | not planned |  | 16S read processing and quality control | One primer mismatch, zero barcode mismatches for read assignment; primers and barcodes removed; UChime chimera removal in QIIME. |
+| zhou2019_prediabetes | 4 | before a table | microbiome | not planned |  | 16S OTU picking and taxonomic assignment | Usearch OTU clustering against GreenGenes (May 2013), RDP-classifier taxonomy, all in QIIME with custom scripts. |
+| zhou2019_prediabetes | 5 | before a table | microbiome | not planned |  | mWGS read processing | BMTagger human-read masking, duplicate removal, quality trimming, PRINSEQ low-complexity screening; reads under 60 bp removed. |
+| zhou2019_prediabetes | 6 | before a table | other | not planned |  | Transcriptome low-count gene filtering | Genes below 0.5 mean reads and samples below 0.5 removed; genes below 1 dropped for variance and correlation analyses. |
+| zhou2019_prediabetes | 7 | before a table | other | not planned |  | xCell PBMC cell-type deconvolution | xCell abundance scores (rnaseq = TRUE, N = 64); no deconvolution step in plan or catalogue. |
+| zhou2019_prediabetes | 8 | before a table | metabolome | not planned |  | LC–MS feature processing and filtering | Progenesis QI; blank and non-linear features discarded; features kept if present in more than 33% of samples. |
+| zhou2019_prediabetes | 9 | on a table | metabolome | not planned |  | KNN imputation of metabolomics missing values | Catalogue has an imputation module; plan has no imputation step. |
+| zhou2019_prediabetes | 10 | on a table | metabolome | not planned |  | LOESS normalisation of MS signal drift | Per-feature LOESS fitted to pooled QC samples injected every 10 samples; no drift-correction step in plan. |
+| zhou2019_prediabetes | 11 | before a table | metabolome | not planned |  | Metabolite annotation | Identification by retention time and fragmentation spectra against authentic standards or public repositories; no annotation step in plan. |
+| zhou2019_prediabetes | 12 | before a table | other | not planned |  | SWATH proteomics processing and quantification | pyProphet scoring, TRIC alignment (1% peptide, 10% protein FDR), top3 peptide-sum protein abundances. |
+| zhou2019_prediabetes | 13 | before a table | other | not planned |  | Proteomics batch correction by PC subtraction | Catalogue has batch_correction; plan has no batch-effect removal step. |
+| zhou2019_prediabetes | 14 | on a table | other | not planned |  | Luminex cross-batch correction | Cytokine batches corrected with shared control and replicate samples; no plan step. |
+| zhou2019_prediabetes | 15 | on a table | metabolome | planned, different | step3_norm_metabolome | Log transformation of metabolite and protein intensities | Step3 z-scores the metabolome instead of log transform; plan has no proteome step. |
+| zhou2019_prediabetes | 16 | before a table | other | not planned |  | log2(n + 1) transformation of transcript counts | Plan has no transcriptome step. |
+| zhou2019_prediabetes | 17 | on a table | microbiome | not planned |  | Microbial taxa and gene prevalence filtering | Features kept only if prevalent in more than half of samples; plan has no prevalence filter. |
+| zhou2019_prediabetes | 18 | on a table | microbiome | planned, different | step2_norm_microbiome | Arcsine transformation of microbial taxa and genes | Step2 applies TSS instead of arcsine transformation. |
+| zhou2019_prediabetes | 19 | on a table | both | not planned |  | Cohort and individual interquartile range | IQR (type = 8) of standardised analytes over all healthy visits (cohort) and per subject; no plan step. |
+| zhou2019_prediabetes | 20 | on a table | both | planned, different | step12_icc_stability | Healthy baseline variance decomposition (LME, ICC) | Step12 computes ICC on CLR microbiome only, without fixed factors Days, A1C, SSPG, FPG; Methods covers every 'ome. |
+| zhou2019_prediabetes | 21 | on a table | both | not planned |  | Variance explained by fixed factors (ANOVA) | Fixed-effect variance from anova() on the LME fit; absent from step12. |
+| zhou2019_prediabetes | 22 | on a table | both | planned, different | step4_mb_pcoa | NMDS of healthy visits | Step4 is Bray-Curtis PCoA coloured by insulin resistance, not Manhattan NMDS by participant; step7 metabolome PCA likewise. |
+| zhou2019_prediabetes | 23 | on a table | both | not planned |  | Individuality score | Average pairwise distance between participants' median healthy baselines across selected molecules; no plan step. |
+| zhou2019_prediabetes | 24 | on a table | both | not planned |  | Association with time (rmcorr) | Repeated-measures correlation of delta expression with delta days per analyte; sensitivity set of 27 subjects; FDR. |
+| zhou2019_prediabetes | 25 | on a table | both | planned, different | step9_met_marker | Association with SSPG (partial Pearson correlation) | Steps 9 and 8 compare SSPG-defined groups by unadjusted group tests; no continuous SSPG, ppcor or BMI, age, sex adjustment. |
+| zhou2019_prediabetes | 26 | on a table | both | planned, different | step8_mb_marker | Insulin-resistant versus insulin-sensitive association in healthy baseline | Steps 8 and 9 use unadjusted CLR Mann-Whitney and log1p Welch tests; Methods uses covariate-adjusted partial correlation on every 'ome. |
+| zhou2019_prediabetes | 27 | on a table | both | planned, different | step8_mb_marker | AUC test for differential 'omics during stress events | Steps 8 and 9 compare insulin-resistant with insulin-sensitive, unpaired; no event stages, personal-baseline correction or AUC statistic. |
+| zhou2019_prediabetes | 28 | on a table | both | not planned |  | Linear regression with time covariate (benchmark for AUC test) | statsmodel OLS per feature with time and individual ID as covariates; benchmark against AUC test only. |
+| zhou2019_prediabetes | 29 | on a table | both | planned, different | step9_met_marker | Paired t-test per event category | Steps 9 and 8 are unpaired two-group tests on another grouping variable; no paired stage-versus-baseline design. |
+| zhou2019_prediabetes | 30 | before a table | other | not planned |  | Transcriptome size-factor normalisation and log(x + 0.5) | DESeq2 median-of-ratios size factors plus log(x + 0.5); plan has no transcriptome step. |
+| zhou2019_prediabetes | 31 | before a table | other | not planned |  | DESeq2 comparison for stage-wise transcript tests | DESeq2 Wald test as benchmark for stage-wise transcript tests; no plan step. |
+| zhou2019_prediabetes | 32 | on a table | metabolome | not planned |  | Ingenuity pathway analysis | Fisher exact enrichment and activation z-scores, integrated canonical pathways across four 'omes; no enrichment step in plan. |
+| zhou2019_prediabetes | 33 | on a table | both | planned, different | step11_wgcna | Fuzzy c-means clustering of temporal patterns | Step11 detects WGCNA-style co-occurrence modules instead of fuzzy c-means time-course clusters with elbow-selected k. |
+| zhou2019_prediabetes | 34 | on a table | both | not planned |  | Classifier data preparation (VST, size factor, z-transformation) | VST, size-factor correction, feature and HS-CRP sample filtering, z-transformation of all features; plan has no classifier. |
+| zhou2019_prediabetes | 35 | on a table | both | not planned |  | L1-regularised logistic regression and SVM classification | ROC/AUC per 'ome, combined and pairwise; 100 repeated subject-separated 70/30 splits; C tuned within training set. |
+| zhou2019_prediabetes | 36 | on a table | both | planned, different | step10_cross_corr | Within-individual correlation network (rmcorr) | Step10 is pooled Spearman for genera versus metabolites; no repeated-measures model, insulin-resistance stratification or intra-'ome pairs. |
+| zhou2019_prediabetes | 37 | on a table | both | planned, different | step10_cross_corr | Between-individual correlation network (partial correlation) | Step10 Spearman lacks sex, age, BMI correction and per-subject medians; only genus-metabolite pairs. |
+| zhou2019_prediabetes | 38 | on a table | both | planned, different | step10_cross_corr | Microbiome–host network (CLR + rmcorr) | Step10 uses Spearman on TSS-normalised microbiome, not per-level CLR plus rmcorr; host side limited to metabolites. |
+| zhou2019_prediabetes | 39 | on a table | microbiome | planned, different | step11_wgcna | SparCC microbial–microbial network | Step11 builds WGCNA-style co-occurrence modules; no SparCC parameters, 100 bootstrap P values, per-rank or group-specific networks. |
+| zhou2019_prediabetes | 40 | on a table | both | not planned |  | Personal outlier analysis | Per-subject log2 Z-scores against healthy-visit median; 95th-percentile outliers; outlier proportion per 'ome; no plan step. |
+| shibl2025_oral_obesity | 1 | before a table | microbiome | not planned |  | Read quality assessment of 16S reads (FastQC) | Plan starts from a feature table; it has no read-level quality-control step. |
+| shibl2025_oral_obesity | 2 | before a table | microbiome | not planned |  | ASV inference with DADA2 (trimming, error learning, dereplication, chimera removal) | No amplicon denoising or ASV inference step in plan; ASV table is assumed as input. |
+| shibl2025_oral_obesity | 3 | before a table | microbiome | not planned |  | Taxonomic assignment of ASVs (RDP classifier, SILVA v138) | No taxonomic assignment step in plan. |
+| shibl2025_oral_obesity | 4 | before a table | microbiome | not planned |  | Sequence alignment (DECIPHER) and phylogenetic tree (phangorn) | No alignment or tree-building step in plan, although UniFrac steps need a phylogeny. |
+| shibl2025_oral_obesity | 5 | on a table | microbiome | not planned |  | Low-prevalence ASV filtering and removal of eukaryotic/unresolved ASVs | No prevalence filtering or removal of eukaryotic and unresolved ASVs in plan. |
+| shibl2025_oral_obesity | 6 | on a table | other | not planned |  | Linear regression with VIF screening for BMI-associated variables | No covariate-selection regression or VIF screening in plan. |
+| shibl2025_oral_obesity | 7 | on a table | other | not planned |  | Cohort matching (MatchIt) | No cohort matching step in plan; obesity grouping is used as given. |
+| shibl2025_oral_obesity | 8 | on a table | other | not planned |  | PCA of blood and urine biomarkers (prcomp) | Plan PCA (step14) is on metabolite intensities, not blood and urine clinical markers. |
+| shibl2025_oral_obesity | 9 | on a table | other | not planned |  | Removal of sex effect from biomarkers (limma) | No sex-effect removal; plan's ComBat step (step11) targets metabolome batch effects. |
+| shibl2025_oral_obesity | 10 | on a table | other | not planned |  | EnvFit of metadata on biomarker composition | Catalogue has an envfit module but the plan contains no EnvFit step. |
+| shibl2025_oral_obesity | 11 | on a table | other | not planned |  | Random forest classifier on blood and urine biomarkers (AUC) | Plan's only random forest (step4) is the ASV classifier; no clinical-marker classifier planned. |
+| shibl2025_oral_obesity | 12 | before a table | microbiome | not planned |  | Demultiplexing of metagenomic reads (bcl2fastq2) | No raw-read demultiplexing in plan. |
+| shibl2025_oral_obesity | 13 | before a table | microbiome | not planned |  | Read trimming and quality control (Trimmomatic, fastp, FastQC, MultiQC) | No read trimming or quality reporting (FastQC, MultiQC) in plan. |
+| shibl2025_oral_obesity | 14 | before a table | microbiome | not planned |  | Host read removal (metaWRAP, hg38) | No host-read filtering in plan. |
+| shibl2025_oral_obesity | 15 | before a table | microbiome | not planned |  | Taxonomic profiling (MetaPhlAn v4) | No metagenomic taxonomic profiling step in plan. |
+| shibl2025_oral_obesity | 16 | before a table | microbiome | not planned |  | Functional profiling (HUMAnN 3.5, CPM-normalised gene families) | No functional profiling in plan; catalogue's functional_prediction module is PICRUSt2-based and unused. |
+| shibl2025_oral_obesity | 17 | before a table | microbiome | not planned |  | De novo assembly (MEGAHIT) and assembly quality check (QUAST) | No metagenomic assembly or assembly quality assessment in plan. |
+| shibl2025_oral_obesity | 18 | before a table | microbiome | not planned |  | Genome binning (CONCOCT, MaxBin2, metaBAT2) and MAG refinement (metaWRAP) | No genome binning or MAG refinement in plan. |
+| shibl2025_oral_obesity | 19 | before a table | microbiome | not planned |  | MAG quality assessment (CheckM, MIMAG criteria) | No MAG quality assessment in plan. |
+| shibl2025_oral_obesity | 20 | before a table | microbiome | not planned |  | MAG taxonomic classification (GTDB-Tk) | No MAG taxonomic classification in plan. |
+| shibl2025_oral_obesity | 21 | before a table | microbiome | not planned |  | Gene prediction and functional annotation of MAGs (Bakta) | No gene prediction or annotation of MAGs in plan. |
+| shibl2025_oral_obesity | 22 | before a table | microbiome | not planned |  | MAG dereplication (FastANI, 95% ANI) and novel-species designation | No MAG dereplication or novelty assessment in plan. |
+| shibl2025_oral_obesity | 23 | before a table | microbiome | not planned |  | Phylogenomic tree of MAGs (GToTree, FastTree) | No phylogenomic tree inference in plan. |
+| shibl2025_oral_obesity | 24 | before a table | microbiome | not planned |  | MAG annotation curation and functional categories (DRAM) | No DRAM annotation curation or metabolic category inference in plan. |
+| shibl2025_oral_obesity | 25 | before a table | microbiome | not planned |  | Pangenomics and functional enrichment of MAGs (Anvi'o, COG/KEGG) | No pangenomics or COG/KEGG enrichment of MAGs in plan; pathway_kegg module unused. |
+| shibl2025_oral_obesity | 26 | before a table | metabolome | not planned |  | LC-MS peak picking, alignment, deconvolution and annotation (Compound Discoverer; MSI levels) | Plan assumes a processed metabolite table; no peak picking, alignment, deconvolution or annotation. |
+| shibl2025_oral_obesity | 27 | on a table | microbiome | planned, same | step2_rarefaction | Rarefaction curves and rarefied alpha diversity (richness, Shannon) | Observed and Shannon metrics with 100 iterations match; 4,000-read depth threshold and sample exclusion not set. |
+| shibl2025_oral_obesity | 28 | on a table | microbiome | planned, different | step3_microbiome_alpha | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Plan compares richness by obesity group only; Kruskal-Wallis with Dunn post-hoc at 4,000 reads not specified. |
+| shibl2025_oral_obesity | 29 | on a table | microbiome | planned, different | step3_microbiome_alpha | Generalised linear mixed model of Shannon diversity on covariates | Plan compares Shannon between obesity groups; no mixed model with covariates and sample random effect. |
+| shibl2025_oral_obesity | 30 | on a table | microbiome | planned, same | step4_random_forest | Random forest classifier on ASVs, obese vs control (AUC, varImp) | Obesity grouping and 500 trees match; 80/20 split and repeated ten-fold CV not stated in plan. |
+| shibl2025_oral_obesity | 31 | on a table | microbiome | planned, same | step5_microbiome_pcoa_unifrac_uw | Beta diversity PCoA, unweighted UniFrac (ASV level) | Distance and ordination match; ASV-level input and the reference tree are not specified in plan. |
+| shibl2025_oral_obesity | 32 | on a table | microbiome | planned, same | step6_microbiome_pcoa_unifrac_w | Beta diversity PCoA, weighted UniFrac (ASV level) | Weighted UniFrac PCoA matches; the phylogenetic tree it needs is not built by any plan step. |
+| shibl2025_oral_obesity | 33 | on a table | microbiome | planned, same | step7_microbiome_pcoa_bray | Beta diversity PCoA, Bray-Curtis (ASV level, log+1 non-rarefied counts) | Distance and ordination match; log+1 transform of non-rarefied counts not specified in plan. |
+| shibl2025_oral_obesity | 34 | on a table | microbiome | not planned |  | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Plan's single Bray-Curtis PCoA (step7) serves the ASV analysis; no species-level metagenomic step. |
+| shibl2025_oral_obesity | 35 | on a table | microbiome | planned, different | step9_permanova | PERMANOVA of oral microbial composition on covariates (10,000 randomizations) | 10,000 permutations match; plan tests obesity only with Bray-Curtis, Methods tests multiple covariates. |
+| shibl2025_oral_obesity | 36 | on a table | microbiome | not planned |  | EnvFit of covariates on ordination axes (10,000 randomizations) | Catalogue has an envfit module but the plan contains no EnvFit step. |
+| shibl2025_oral_obesity | 37 | on a table | microbiome | not planned |  | Generalised linear mixed model of top 3 PCo axes on covariates | No mixed model of ordination axes on covariates in plan. |
+| shibl2025_oral_obesity | 38 | on a table | microbiome | planned, different | step8_unifrac | Full-model association analysis on weighted UniFrac (PERMANOVA, EnvFit; 27 variables, n=312) | Weighted UniFrac and 10,000 permutations match; plan tests obesity only, not 27 covariates, and omits EnvFit. |
+| shibl2025_oral_obesity | 39 | on a table | microbiome | not planned |  | Reduced-model association analysis repeated in 618 individuals | No reduced-model sensitivity analysis on the larger 618-individual cohort in plan. |
+| shibl2025_oral_obesity | 40 | on a table | microbiome | planned, different | step10_maaslin3 | Differential abundance with MaAsLin2 (ASVs, species, pathways, enzymes; BH FDR) | Plan uses MaAsLin3 with TSS normalisation; Methods uses MaAsLin2 on ASVs, species, pathways and enzymes. |
+| shibl2025_oral_obesity | 41 | on a table | metabolome | planned, same | step11_batch_correction | Batch-to-batch correction of LC-MS peaks | Methods names no correction method; plan uses ComBat on the metabolome preserving obesity. |
+| shibl2025_oral_obesity | 42 | on a table | metabolome | planned, same | step12_normalization_tss | Total sum normalisation of metabolites | Sum normalisation of the metabolome matches. |
+| shibl2025_oral_obesity | 43 | on a table | metabolome | planned, same | step13_normalization_log | Log transformation of metabolite abundances | log1p transformation of the metabolome matches the stated log transformation. |
+| shibl2025_oral_obesity | 44 | on a table | metabolome | planned, same | step14_metabolome_pca | PCA of metabolites (mean-centred, unit-variance scaled; Simca P16) | z-Score transformation equals mean-centering with unit-variance scaling; obesity grouping matches. |
+| shibl2025_oral_obesity | 45 | on a table | metabolome | not planned |  | PLS-DA of metabolites (obese vs control) | No PLS-DA in plan; catalogue has no PLS-DA module. |
+| shibl2025_oral_obesity | 46 | on a table | metabolome | not planned |  | OPLS-DA of metabolites (obese vs control) | Catalogue has an opls_da module but the plan does not include it. |
+| shibl2025_oral_obesity | 47 | on a table | metabolome | not planned |  | Differential metabolite selection (OPLS-DA VIP>1, p(corr)>0.4, t-test with BH FDR) | No OPLS-DA VIP, p(corr) or t-test with FDR metabolite selection in plan; metabolome_marker module unused. |
+| shibl2025_oral_obesity | 48 | on a table | metabolome | not planned |  | Metabolite enrichment for structural classes, tissues, dietary factors (MetaboAnalyst) | Catalogue has metabolite_class_enrichment module but the plan omits metabolite enrichment. |
+| shibl2025_oral_obesity | 49 | on a table | both | planned, same | step15_procrustes | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutations) | Bray-Curtis, PCoA and 1,000 permutations match; the single step serves pathway and enzyme comparisons. |
+| shibl2025_oral_obesity | 50 | on a table | both | planned, partial | step16_cross_correlation | Pairwise Spearman correlations among species, pathways, metabolites and clinical markers (BH FDR) | Plan covers genus-metabolite Spearman only; species-level taxa, pathways and clinical markers are not covered. |
+| shibl2025_oral_obesity | 51 | on a table | both | not planned |  | Hierarchical clustering of the correlation matrix | No clustering of the correlation matrix in plan. |
+| shibl2025_oral_obesity | 52 | on a table | microbiome | not planned |  | Hypergeometric enrichment of obesity-related features in clusters | No hypergeometric enrichment test in plan. |
+| shibl2025_oral_obesity | 53 | on a table | both | not planned |  | Correlation network metrics (igraph: degree, betweenness, edge density, transitivity) | No correlation network or centrality metrics in plan. |
+| lloydprice2019_ibd |  |  |  | planned, different | step3_norm_metabolome | Transformation/normalisation of metabolite profiles before differential abundance testing | The Methods transform metabolite profiles by log with pseudo count 1 for zeros (and correct LC-MS drift with pooled reference samples); no z-score scaling of th |
+| lloydprice2019_ibd |  |  |  | planned, different | step10_permanova_mbx | PERMANOVA (adonis) of variance explained by diagnosis in metabolite profiles, Fig. 1F | Diagnosis as sole variable and the metabolome as data type match the Methods (metabolite profiles are among the Fig. 1F datasets), but the Methods computes Bray |
+| lloydprice2019_ibd |  |  |  | planned, different | step12_mbx_marker | Differential abundance of metabolite profiles by diagnosis with a linear mixed-effects model, Fig. 2A | The log1p transformation is close to the Methods' log transform with pseudocount 1, but the test and the covariates differ: the Methods fits a per-feature linea |
+| lloydprice2019_ibd |  |  |  | no counterpart | step17_volcano |  | Neither the Methods nor any figure legend of the paper describes a volcano plot; differentially abundant features are displayed only as density ridgeline plots  |
+| zhou2019_prediabetes |  |  |  | planned, different | step7_met_pca | Multidimensional scaling of healthy-visit profiles for each ome (metabolome included) showing separation between participants, Extended Data Fig. 2d | The Methods were obtained from PMC (author manuscript PMC6666404) and cross-checked on the publisher's page; no PCA of the metabolome and no ordination grouped  |
+
+## Table S40. Second, blind coverage audit of two papers against the first: analyses matched one to one by quote, and verdict agreement
+
+Two isolated sessions, one per paper, blind to the first audit, listed the analyses of the same Methods sections again on 2026-12-28 under the same rule and inputs (`coverage_second/BRIEF_*.md`). Matches: normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score. Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.
+
+| Paper | Analyses, first audit | Analyses, second audit | Matched one to one | Same verdict (of matched) | Same group (same / different or partial / not planned) | Same call on the paper's parameters | With the paper's parameters, first (of matched) | With the paper's parameters, second (of matched) | Both |
+|------|------|------|------|------|------|------|------|------|------|
+| zhou2019_prediabetes | 40 | 32 | 27 | 18 | 19 | 27 | 0 | 0 | 0 |
+| huang2021_mbio | 19 | 10 | 10 | 7 | 7 | 8 | 1 | 1 | 0 |
+| Shibl 2025 | 53 | 52 | 47 | 44 | 44 | 46 | 7 | 8 | 7 |
+| Lloyd-Price 2019 | 49 | 39 | 35 | 32 | 34 | 35 | 2 | 2 | 2 |
+| both papers | 161 | 133 | 119 | 101 | 104 | 116 | 10 | 11 | 9 |
+
+Matched analyses whose group differs
+
+| Paper | n, first | n, second | First verdict | Second verdict | Analysis, first audit | Analysis, second audit | Quote similarity |
+|------|------|------|------|------|-----------------------|---------------------|------|
+| Lloyd-Price 2019 | 7 | 6 | not planned | planned, different | Metabolite temporal drift normalisation with pooled reference samples | Metabolite drift correction with pooled references | 1.00 |
+| Shibl 2025 | 34 | 34 | not planned | planned, same | PCoA of metagenomic species-level profiles (Bray-Curtis, MetaPhlAn) | Metagenomic species PCoA (Bray-Curtis) | 1.00 |
+| Shibl 2025 | 29 | 29 | planned, different | not planned | Generalised linear mixed model of Shannon diversity on covariates | GLMM for Shannon diversity covariates | 1.00 |
+| Shibl 2025 | 28 | 28 | planned, different | not planned | Kruskal-Wallis test on species richness across groups with Dunn post-hoc | Kruskal-Wallis with Dunn post-hoc on richness | 1.00 |
+| huang2021_mbio | 19 | 10 | planned, partial | planned, same | Spearman correlation co-occurrence network of multi-omics features (Cytoscape) | Spearman co-occurrence network of multi-omics features (/rho/>0.6, FDR p<0.05, C | 1.00 |
+| huang2021_mbio | 15 | 9 | planned, same | planned, partial | CLR transformation of microbial taxonomic profiles | Differential abundance analysis of all measurement types (CLR for taxa, custom R | 1.00 |
+| huang2021_mbio | 14 | 8 | not planned | planned, different | PERMANOVA variance explained, salivary cytokines (each variable fitted independe | PERMANOVA variance quantification per variable (adonis) | 1.00 |
+| zhou2019_prediabetes | 39 | 31 | planned, different | not planned | SparCC microbial–microbial network | SparCC microbial co-occurrence networks with bootstrapping | 1.00 |
+| zhou2019_prediabetes | 33 | 27 | planned, different | not planned | Fuzzy c-means clustering of temporal patterns | Fuzzy c-means clustering of temporal response patterns | 1.00 |
+| zhou2019_prediabetes | 29 | 24 | planned, different | not planned | Paired t-test per event category | Paired t-tests per event stage versus personal baseline | 1.00 |
+| zhou2019_prediabetes | 27 | 22 | planned, different | not planned | AUC test for differential 'omics during stress events | AUC test for stress-event differential signatures | 1.00 |
+| zhou2019_prediabetes | 25 | 19 | planned, different | not planned | Association with SSPG (partial Pearson correlation) | Between-individual associations with SSPG (partial correlation) | 1.00 |
+| zhou2019_prediabetes | 16 | 13 | not planned | planned, different | log2(n + 1) transformation of transcript counts | Log transformation of MS intensities and transcript counts | 1.00 |
+| zhou2019_prediabetes | 24 | 29 | not planned | planned, different | Association with time (rmcorr) | Within-individual cross-omics correlations (rmcorr; CLR+rmcorr) | 0.93 |
+| zhou2019_prediabetes | 37 | 30 | planned, different | not planned | Between-individual correlation network (partial correlation) | Between-individual cohort-level correlation networks (pcor) | 0.70 |
+
+Analyses listed by one audit only
+
+| Paper | Listed by | n | Verdict | Analysis |
+|------|------|------|------|-----------------------|
+| Lloyd-Price 2019 | first audit only | 4 | not planned | Viral taxonomy assignment |
+| Lloyd-Price 2019 | first audit only | 8 | not planned | Peptide identification and protein roll-up (MSGF+, target–decoy FDR) |
+| Lloyd-Price 2019 | first audit only | 9 | not planned | 16S read demultiplexing and pair merging (USEARCH) |
+| Lloyd-Price 2019 | first audit only | 12 | not planned | Taxonomic profiles by mapping reads to OTUs |
+| Lloyd-Price 2019 | first audit only | 13 | not planned | 16S sample QC filter (at least 1,000 mapped reads) |
+| Lloyd-Price 2019 | first audit only | 14 | not planned | Host RNA-seq demultiplexing and lane aggregation (Picard pipeline) |
+| Lloyd-Price 2019 | first audit only | 15 | not planned | Exome read alignment and pre-processing (Picard/GATK pipeline) |
+| Lloyd-Price 2019 | first audit only | 17 | not planned | Variant filtering to callset (GATK) |
+| Lloyd-Price 2019 | first audit only | 19 | not planned | MGX/MTX demultiplexing and barcode/terminal-G trimming (custom scripts) |
+| Lloyd-Price 2019 | first audit only | 32 | planned, different | Viral presence/absence differential testing (logistic random-effects model) |
+| Lloyd-Price 2019 | first audit only | 36 | not planned | Linkage-disequilibrium pruning of SNPs (PLINK) |
+| Lloyd-Price 2019 | first audit only | 37 | not planned | Identity-by-descent estimation and genetic PCs with 1000 Genomes (PLINK) |
+| Lloyd-Price 2019 | first audit only | 48 | not planned | Lenient cross-measurement temporal sample matching |
+| Lloyd-Price 2019 | first audit only | 49 | planned, partial | Cross-measurement association testing (covariate residualisation, HAllA Spearman) |
+| Shibl 2025 | first audit only | 12 | not planned | Demultiplexing of metagenomic reads (bcl2fastq2) |
+| Shibl 2025 | first audit only | 30 | planned, same | Random forest classifier on ASVs, obese vs control (AUC, varImp) |
+| Shibl 2025 | first audit only | 39 | not planned | Reduced-model association analysis repeated in 618 individuals |
+| Shibl 2025 | first audit only | 41 | planned, same | Batch-to-batch correction of LC-MS peaks |
+| Shibl 2025 | first audit only | 45 | not planned | PLS-DA of metabolites (obese vs control) |
+| Shibl 2025 | first audit only | 49 | planned, same | Procrustes analysis of microbial pathways/enzymes vs metabolites (Bray-Curtis, PCoA, 1,000 permutati |
+| huang2021_mbio | first audit only | 3 | not planned | Genus-level agglomeration of taxonomically assigned sequences |
+| huang2021_mbio | first audit only | 5 | not planned | Pooled QC samples for system stability (targeted and untargeted batches) |
+| huang2021_mbio | first audit only | 7 | not planned | Missing-value imputation (half of minimum value) |
+| huang2021_mbio | first audit only | 10 | planned, partial | PCoA of plaque microbiome |
+| huang2021_mbio | first audit only | 12 | planned, different | PERMANOVA variance explained, plaque microbiome (each variable fitted independently) |
+| huang2021_mbio | first audit only | 13 | not planned | PERMANOVA variance explained, plaque metabolome (each variable fitted independently) |
+| huang2021_mbio | first audit only | 16 | planned, same | Differential abundance of microbial taxa between time points or groups |
+| huang2021_mbio | first audit only | 17 | planned, different | Differential abundance of plaque metabolites between time points or groups |
+| huang2021_mbio | first audit only | 18 | not planned | Differential abundance of salivary cytokines between time points or groups |
+| zhou2019_prediabetes | first audit only | 3 | not planned | 16S read processing and quality control |
+| zhou2019_prediabetes | first audit only | 5 | not planned | mWGS read processing |
+| zhou2019_prediabetes | first audit only | 8 | not planned | LC–MS feature processing and filtering |
+| zhou2019_prediabetes | first audit only | 15 | planned, different | Log transformation of metabolite and protein intensities |
+| zhou2019_prediabetes | first audit only | 17 | not planned | Microbial taxa and gene prevalence filtering |
+| zhou2019_prediabetes | first audit only | 19 | not planned | Cohort and individual interquartile range |
+| zhou2019_prediabetes | first audit only | 21 | not planned | Variance explained by fixed factors (ANOVA) |
+| zhou2019_prediabetes | first audit only | 23 | not planned | Individuality score |
+| zhou2019_prediabetes | first audit only | 30 | not planned | Transcriptome size-factor normalisation and log(x + 0.5) |
+| zhou2019_prediabetes | first audit only | 34 | not planned | Classifier data preparation (VST, size factor, z-transformation) |
+| zhou2019_prediabetes | first audit only | 36 | planned, different | Within-individual correlation network (rmcorr) |
+| zhou2019_prediabetes | first audit only | 38 | planned, different | Microbiome–host network (CLR + rmcorr) |
+| zhou2019_prediabetes | first audit only | 40 | not planned | Personal outlier analysis |
+| Lloyd-Price 2019 | second audit only | 7 | not planned | MSGF+ peptide identification with decoy FDR |
+| Lloyd-Price 2019 | second audit only | 27 | not planned | LD pruning, IBD estimation and genetic PCs |
+| Lloyd-Price 2019 | second audit only | 38 | not planned | Lenient cross-omic temporal matching |
+| Lloyd-Price 2019 | second audit only | 39 | planned, partial | Residualized HAllA cross-omic associations |
+| Shibl 2025 | second audit only | 27 | planned, same | Alpha diversity comparison between obesity groups |
+| Shibl 2025 | second audit only | 30 | planned, partial | Random forest classifier on ASVs |
+| Shibl 2025 | second audit only | 39 | not planned | EnvFit on weighted UniFrac PCo axes |
+| Shibl 2025 | second audit only | 42 | planned, same | Total sum normalization of metabolites |
+| Shibl 2025 | second audit only | 48 | planned, same | Procrustes analysis of microbiome-metabolite ordinations |
+| zhou2019_prediabetes | second audit only | 6 | not planned | Metagenomic shotgun read processing |
+| zhou2019_prediabetes | second audit only | 15 | not planned | Cohort and individual interquartile-range dispersion analysis |
+| zhou2019_prediabetes | second audit only | 18 | not planned | Longitudinal associations with time (rmcorr/LME, FDR) |
+| zhou2019_prediabetes | second audit only | 21 | planned, different | Metabolite differences between insulin-resistant and insulin-sensitive baselines |
+| zhou2019_prediabetes | second audit only | 32 | not planned | Outlier analysis via per-subject Z-scores |
+
+## Table S41. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
 
 | Paper | Level | Data | Analyses | Planned, same | Planned, different | Planned, partial | Not planned | Planned, same (%) |
 |-------|------|---------|------|------|------|------|------|------|
@@ -3000,18 +3339,18 @@ Analyses listed by one audit only
 | shibl2025_oral_obesity | on a table | microbiome or metabolome data | 28 | 10 | 5 | 1 | 12 | 35.7 |
 | shibl2025_oral_obesity | not classified | all data | 0 | 0 | 0 | 0 | 0 |  |
 
-Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 36; they are not counted in this table unless the completion audit linked them.
+Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 39; they are not counted in this table unless the completion audit linked them.
 
-## Table S39. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
+## Table S42. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
 
 | Statement | In the paper | Platform and independent computation | Reading |
 |------|-----------------------------|------------------------------------------------------------|-------------------------------------------------------|
-| S1 | CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26) | {"independent": {"gini_simpson_mean": {"CD": 0.9117, "UC": 0.9042, "nonIBD": 0.9157}, "shannon_mean": {"CD": 2.8474, "UC": 2.8754, "nonIBD": 2.9582}, "CD_vs_nonIBD_p": 3.317295207585015e-08, "UC_vs_nonIBD_p": 0.06138484345879167}, "platform_plan_as_generated": {"module": "microbiome_alpha", "test": "Kruskal-Wallis test", "shannon_p": 1.1878792501571782e-09, "simpson_p": 2.217111195476875e-07}} | agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent |
+| S1 | CD weakly lower Gini-Simpson diversity than non-IBD (Wald P = 0.014); UC not (P = 0.26) | {"independent": {"gini_simpson_mean": {"CD": 0.9117, "UC": 0.9042, "nonIBD": 0.9157}, "shannon_mean": {"CD": 2.8474, "UC": 2.8754, "nonIBD": 2.9582}, "CD_vs_nonIBD_p": 3.317295207585015e-08, "UC_vs_nonIBD_p": 0.06138484345879167, "gini_simpson_kruskal_H": 30.64, "gini_simpson_kruskal_p": 2.217111195476875e-07, "shannon_kruskal_H": 41.1, "shannon_kruskal_p": 1.1878792501571782e-09}, "platform_plan_as_generated": {"module": "microbiome_alpha", "test": "Kruskal-Wallis test", "shannon_p": 1.1878792501571782e-09, "simpson_p": 2.217111195476875e-07}} | agrees in direction (CD below non-IBD, UC weakly below); the p-values are far smaller than the paper's because samples, not subjects, are treated as independent |
 | S2 | inter-individual variation is largest; IBD phenotype captures little variation | {"independent_unstratified": {"pseudo_F": 4.76, "R2": 0.0118, "p": 0.001, "n_samples": 800, "note": "computed on a random subset of 800 samples for speed"}, "platform_plan_as_generated": {"outcome": "step_error", "error": "subject column 'subject' not found in metadata"}, "platform_one_parameter_set_by_hand": {"pseudo_f": 9.575382085760808, "r_squared": 0.011577399464620892, "pvalue": 0.419, "significant": false, "n_samples": 1638, "n_permutations": 999}} | agrees on the size of the effect (R2 about 0.01); the plan's step failed; with the subject column named, the participant-stratified test is not significant (P = 0.42) |
-| S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 0, "nonIBD significant": 0, "n_significant_total": 0}} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
-| S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": {"type": "analysis_result"}}} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
+| S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 64, "nonIBD significant": 766, "n_significant_total": 830}} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
+| S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06, "kruskal_H": 23.19}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": null}} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
 
-## Table S40. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
+## Table S43. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
 
 Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Right hits: 8.
 
@@ -3083,7 +3422,7 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | miss | urine_multisite | Gender | sex | agp_2018 | None |  |
 | false hit | urine_multisite | Position |  | saliva_multisite | Position | exact |
 
-## Table S41. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
+## Table S44. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
 
 Built and run after every pre-registered measurement (SM6); none enters a headline number. Rule planner: 8 as expected, 17 planned when it should not have, 5 asked instead of planning. Language model (prompt v1): 14 as expected, 1 planned when it should not have, 15 asked. Verdicts: exact, the expected answer; wrong-plan, a plan where a clarification or refusal was expected or a different plan than the base item's; wrong-clarified, a clarification where the base item's plan was expected; clarified, the expected clarification.
 
@@ -3120,7 +3459,7 @@ Built and run after every pre-registered measurement (SM6); none enters a headli
 | UE29 | vague | clarification | wrong-plan | clarified |
 | UE30 | vague | clarification | wrong-plan | clarified |
 
-## Table S42. Null-calibration simulations
+## Table S45. Null-calibration simulations
 
 Four modules were simulated against their real service functions (SM13), read from `results/null_calibration.json`: differential prevalence, 4.9% of features below 0.05 under the null (nominal 5%), with a distribution of probabilities that departs from uniform (KS D = 0.1036, n = 5996); metabolite class enrichment, 2.0% of class P values below 0.05, conservative, KS D = 0.2765 (n = 895); environmental-vector fitting, 4.3% below 0.05 and uniform (KS D = 0.0483, p = 0.1173); causal-effect estimation, 95% intervals covering the planted effect of 1.5 in 95.5% of 400 cross-sectional replicates (mean bias 0.1006) and 95.8% of 400 longitudinal-clustered replicates (mean bias 0.0937). Since software commit a4de855 the two departing modules carry a calibration note in their statistics, a registry constraint and a method-database caution.
 
@@ -3132,7 +3471,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 | causal_effect (cross-sectional WLS/HC1) | 400 reps, planted ATE = 1.5, confounded exposure, correct PS | coverage 0.955 | bias 0.1006 |
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
-## Table S43. Adversarial entity-resolution evaluation within a study
+## Table S46. Adversarial entity-resolution evaluation within a study
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
 |------|------|------|------|------|
@@ -3144,7 +3483,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 
 Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1.0, outcome-guard 1.0.
 
-## Table S44. Module registry: category by implementation class
+## Table S47. Module registry: category by implementation class
 
 | Category | R bridge | Python | Native | Approximation | total |
 |------|------|------|------|------|------|
@@ -3155,7 +3494,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | visualization | 0 | 4 | 3 | 0 | 7 |
 | total | 8 | 45 | 11 | 2 | 66 |
 
-## Table S45. Measured language-model usage by scenario (platform log)
+## Table S48. Measured language-model usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
 |------|------|------|------|------|------|
@@ -3166,7 +3505,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | probe_b4 | 1 | 3060 | 3060.0 | 0 | glm-4.7 |
 | write_paper_polish | 107 | 49237 | 460.2 | 0 | glm-4.7 |
 
-## Table S46. Planted-chain mediation: ground truth versus recovery
+## Table S49. Planted-chain mediation: ground truth versus recovery
 
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
 |------|------|------|------|
@@ -3174,7 +3513,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | b | 1.2 | 1.1288 | — |
 | indirect a×b | 1.44 | 1.6488 | 0.946–2.401 |
 
-## Table S47. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
+## Table S50. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
 
 The first report of the four replays, made before the recorded replay of the same plans (34); where the two differ the recorded replay is the evidence the text uses.
 
@@ -3193,9 +3532,9 @@ The first report of the four replays, made before the recorded replay of the sam
 | Case-control metabolomics | Huang 2021 | 5/5 |
 | Paired intervention 16S | Huang 2021 | 9/9 |
 
-## Table S48. Tests, sample-data acceptance and browser-level runs
+## Table S51. Tests, sample-data acceptance and browser-level runs
 
-Backend test suite at the shipped commit (2d91b4e747172c9fcfc07e5fa084442e561a100c): 1845 passed, 0 failed, 2 skipped of 1847; 399 in planner test files.
+Backend test suite at the shipped commit (1bb3a27c8cc3066f65561a188d3cf865c20ed046): 1847 passed, 0 failed, 2 skipped of 1849; 399 in planner test files.
 Sample-data acceptance: 13 of 13 datasets pass. A dataset passes when no step fails or when the plan returns a clarification; a clarification counts as a pass whether or not it is right.
 Browser-level suite: 73 of 74 pass; failing: none; recorded cause: none.
 
@@ -3215,7 +3554,7 @@ Browser-level suite: 73 of 74 pass; failing: none; recorded cause: none.
 | collections/moving-pictures | True | honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a |
 | collections/agp-2018 | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
 
-## Table S49. Correction of the measurement environment: the record as written before the corrected runs
+## Table S52. Correction of the measurement environment: the record as written before the corrected runs
 
 # Measurement-environment correction (written before the corrected runs)
 
@@ -3317,7 +3656,7 @@ were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
 Consequence for the record: from here on a frozen version is run only in a
 container that holds its commit's whole application tree.
 
-## Table S50. Session ledger: every agent session of this study since 13 December 2026
+## Table S53. Session ledger: every agent session of this study since 13 December 2026
 
 From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
 
@@ -3452,28 +3791,35 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-28 23:37:04 | 23:49:21 | 12.3 | 720,505 (573,440) / 72,411 | 14 | review | 718 |
 | 12-28 23:37:04 | 23:48:40 | 11.6 | 742,519 (635,008) / 41,485 | 15 | review | 702 |
 | 12-28 23:37:04 | 23:49:18 | 12.2 | 846,831 (703,872) / 72,766 | 13 | review | 674 |
-| 12-29 02:19:53 | 02:26:37 | 6.7 | 610,945 (511,744) / 40,799 | 15 | other | 120 |
-| 12-29 02:19:53 | 02:29:34 | 9.7 | 936,636 (824,064) / 54,984 | 15 | other | 120 |
-| 12-29 02:19:53 | 02:32:58 | 13.1 | 932,231 (821,504) / 53,494 | 15 | other | 120 |
+| 12-29 02:19:53 | 02:26:37 | 6.7 | 610,945 (511,744) / 40,799 | 15 | review | 120 |
+| 12-29 02:19:53 | 02:29:34 | 9.7 | 936,636 (824,064) / 54,984 | 15 | review | 120 |
+| 12-29 02:19:53 | 02:32:58 | 13.1 | 932,231 (821,504) / 53,494 | 15 | review | 120 |
+| 12-29 03:13:19 | 03:22:44 | 9.4 | 1,200,999 (1,079,680) / 60,149 | 20 | review | 125 |
+| 12-29 03:13:19 | 03:22:52 | 9.5 | 832,010 (732,928) / 39,518 | 17 | review | 125 |
+| 12-29 03:13:19 | 03:29:05 | 15.8 | 532,845 (408,704) / 67,405 | 13 | review | 125 |
+| 12-29 03:34:12 | 03:39:33 | 5.3 | 198,555 (138,496) / 25,425 | 4 | refusal-text reading | 203 |
+| 12-29 03:34:19 | 03:44:35 | 10.3 | 180,491 (150,592) / 24,511 | 4 | refusal-text reading | 203 |
+| 12-29 03:35:03 | 03:37:17 | 2.2 | 332,357 (282,240) / 15,138 | 11 | coverage audit | 33 |
+| 12-29 03:35:08 | 03:42:36 | 7.5 | 471,539 (370,496) / 56,008 | 13 | coverage audit | 33 |
 
-## Table S51. Platform comparison (architectural)
+## Table S54. Platform comparison (architectural)
 
 | Capability | MicrobiomeAnalyst [[dhariwal2017,lu2023]] | QIIME 2 [[bolyen2019]] | Galaxy (with nf-core) [[afgan2018,ewels2020]] | MetaboT [[bekbergenova2026]] | Meta2bAnalyst |
-|----------|------|------|------|------------|----------------------|
+|----------|------|------|------|------------|--------------------------|
 | Microbiome and metabolome in one session | Separate modules | Microbiome-centred (plugins) | Any (per pipeline) | Metabolomics knowledge graph | Native |
 | Routes can be recomposed | No (fixed routes) | Plugin composition, command line | Workflow editor | Not applicable | Registry-constrained recomposition |
 | Published paper as input | No | No | No | No | Paper to plan (Methods to a confirmed plan) |
 | Study-type templates | No | No | Shared workflows and nf-core pipelines (file-level parameters) | No | Playbooks (design roles resolved against user metadata, with disclosure and refusal) |
 | Language-model planning | No | No | No | Specialised agents (5–8 model calls per question) | Rules first, model fallback behind guards |
-| Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one-shot repair, refusal finality, on every plan |
+| Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one retry of a failing step, refusal finality, on every plan |
 | Planning-accuracy evaluation | None reported | None reported | None reported | 49-question expert-authored benchmark | 50-request development benchmark; request sets blind to frozen planner versions (9 to 17) |
 | Regression testing of plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
-| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (45) |
+| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (48) |
 | Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |
 
 The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.
 
-## Table S52. The shipped module library (80 modules at commit 2d91b4e): category, required inputs and fidelity record
+## Table S55. The shipped module library (80 modules at commit 1bb3a27): category, required inputs and fidelity record
 
 | Module | Category | Required inputs | Fidelity record | Reference implementation | What running it needs |
 |------|------|-------|------|-------------|------|
@@ -3560,7 +3906,7 @@ The comparison is architectural. The figures quoted for other systems are theirs
 
 Fidelity records are the registry's own words, read as the executor reads them: published software (the original R package through the embedded bridge, or a published Python implementation); reimplementation of a published method; in the style of a published approach; disclosed approximation; or no record (standard procedures, utilities, and Python implementations of named methods not compared with reference software).
 
-## Table S53. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells at commit 2d91b4e)
+## Table S56. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells at commit 1bb3a27)
 
 | Dataset | Cells | Complete | Refused (error caught) | Crashed or timed out | Condition named in the text (most frequent) |
 |------|------|------|------|------|-------------------------------------------------------|
@@ -3574,9 +3920,9 @@ Fidelity records are the registry's own words, read as the executor reads them: 
 | multi-omics | 80 | 74 | 6 | 0 | needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1); needs a metadata column the dataset lacks (1) |
 | multi-site-multi-omics | 80 | 67 | 13 | 0 | needs a metadata column the dataset lacks (8); needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1) |
 
-A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S54).
+A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S57).
 
-## Table S54. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
+## Table S57. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
 
 Read from the per-cell records of the distributed matrix (`params` of every record in `docs/validation/sample_data_modules/matrix.json` of the software repository): for each dataset, the distinct values its cells hold for the columns a user of that dataset would name. One parameterization per cell was run; a module's own parameters vary by module and stay in the per-cell record.
 
@@ -3592,20 +3938,20 @@ Read from the per-cell records of the distributed matrix (`params` of every reco
 | multi-omics | Group; Timepoint | Low_bleeder | High_bleeder | Host_ID | Timepoint; Day | Plaque | Bleeding | Age, Gender, Smoking |
 | multi-site-multi-omics | Group | S_PD | S_N | — | — | Position | Age | Gender |
 
-## Table S55. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
+## Table S58. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
 
-Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit.
+Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit. The last column says whether a planted-structure test (Supplementary Methods 17) existed for the module when the defect was present and whether it would have caught it.
 
-| Module or component | What the matrix recorded | What was wrong | Fixed in | Test |
-|-------|--------------------|------------------------------------------------------------|------|--------------------------------------------------------|
-| `cross_site_permanova` | complete on every two-layer dataset | every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2 | 6affa33 | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` |
-| `diablo`, `spls` (R engine) | refused on the two public datasets | the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report | 6affa33 | `test_diablo_removes_near_zero_variance_features_before_the_fit` |
-| `rarefaction` | refused with 'Max depth too small' on the three public datasets | a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason | 6affa33 | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` |
-| `sparse_cca`, `rda` | two cells timed out on the 843-sample dataset | the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once | 595620f | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` |
-| data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` |
-| `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` |
+| Module or component | What the matrix recorded | What was wrong | Fixed in | Test | Planted-structure test at the time |
+|-------|--------------------|------------------------------------------------------------|------|--------------------------------------------------------|------------------------------------------------------------|
+| `cross_site_permanova` | complete on every two-layer dataset | every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2 | 6affa33 | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` | held to a planted test since 2026-08-16 (a signal site recovered above a noise site). The test passed with the defect present: it checks that the planted site effect is found, not the magnitude of the explained variance. The equality test with vegan's adonis2, which requires identical R2, was written with the fix and would have caught it. |
+| `diablo`, `spls` (R engine) | refused on the two public datasets | the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report | 6affa33 | `test_diablo_removes_near_zero_variance_features_before_the_fit` | none: the module runs the published R package, so no planted test applies; the near-zero-variance input is a precondition of the fit |
+| `rarefaction` | refused with 'Max depth too small' on the three public datasets | a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason | 6affa33 | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` | none: a utility without a fidelity record |
+| `sparse_cca`, `rda` | two cells timed out on the 843-sample dataset | the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once | 595620f | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` | none applies: a resource limit of the run (thread oversubscription), not of the methods; sparse CCA is held to behaviour tests only |
+| data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` | none: a utility without a fidelity record |
+| `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` | none at the time: the planted test was written with the fix (2026-12-28) and asserts both that the planted edges are recovered and that the network is far from complete; a recovery-only check would have passed on the complete network |
 
-## Table S56. Abbreviations
+## Table S59. Abbreviations
 
 Expanded at first use in the main text where the text allows; listed here once for reference.
 
@@ -3633,19 +3979,19 @@ Expanded at first use in the main text where the text allows; listed here once f
 | StARS | stability approach to regularization selection |
 | VIP | variable importance in projection |
 
-## Table S57. Workflow Builder round trip: every playbook, three runs each
+## Table S60. Workflow Builder round trip: every playbook, three runs each
 
 | Playbook | Steps | Plan identical after save and load | Layout identical | Same steps and outcomes | Statistics identical (engine repeat) | Statistics identical (round trip) | Steps with statistics compared | Largest relative difference | Seconds (run 1 + run 2 + reloaded) |
 |---------|------|------|------|------|------|------|------|------|------|
-| case_control_16s | 13 | True | True | True | True | True | 13 | 0.0 | 10.1 + 10.1 + 10.1 |
-| case_control_shotgun | 13 | True | True | True | True | True | 13 | 0.0 | 10.8 + 10.0 + 9.9 |
-| metabolome_case_control | 5 | True | True | True | True | True | 5 | 0.0 | 3.0 + 2.9 + 2.8 |
-| longitudinal_multiomics | 13 | True | True | True | True | True | 13 | 0.0 | 20.2 + 19.8 + 19.8 |
-| multiomics_protocol_core | 21 | True | True | True | True | True | 21 | 0.0 | 43.3 + 42.7 + 43.0 |
-| multiomics_protocol_prediction | 6 | True | True | True | True | True | 6 | 0.0 | 10.1 + 8.9 + 9.0 |
-| multiomics_protocol_subtyping | 5 | True | True | True | True | True | 5 | 0.0 | 7.3 + 7.2 + 7.0 |
-| multiomics_protocol_knowledge | 8 | True | True | True | True | True | 8 | 0.0 | 10.3 + 10.1 + 10.1 |
-| paired_intervention_16s | 9 | True | True | True | True | True | 8 | 0.0 | 4.9 + 5.0 + 4.9 |
+| case_control_16s | 13 | True | True | True | True | True | 13 | 0.0 | 10.2 + 10.1 + 10.5 |
+| case_control_shotgun | 13 | True | True | True | True | True | 13 | 0.0 | 11.2 + 10.0 + 11.0 |
+| metabolome_case_control | 5 | True | True | True | True | True | 5 | 0.0 | 3.1 + 3.3 + 3.2 |
+| longitudinal_multiomics | 13 | True | True | True | True | True | 13 | 0.0 | 20.8 + 20.4 + 20.3 |
+| multiomics_protocol_core | 21 | True | True | True | True | True | 21 | 0.0 | 43.9 + 41.9 + 41.8 |
+| multiomics_protocol_prediction | 6 | True | True | True | True | True | 6 | 0.0 | 8.8 + 8.3 + 8.9 |
+| multiomics_protocol_subtyping | 5 | True | True | True | True | True | 5 | 0.0 | 7.2 + 7.8 + 7.4 |
+| multiomics_protocol_knowledge | 8 | True | True | True | True | True | 8 | 0.0 | 10.1 + 9.9 + 9.8 |
+| paired_intervention_16s | 9 | True | True | True | True | True | 8 | 0.0 | 5.0 + 4.9 + 4.9 |
 
 What the save endpoint refuses
 
@@ -3655,9 +4001,9 @@ What the save endpoint refuses
 | dangling dependency | 422 | 422 | dangling depends_on references: [('s1', 'ghost')] |
 | empty workflow | 422 | 422 | plan.steps must be a non-empty list |
 
-Run at software commit 2d91b4e747172c9fcfc07e5fa084442e561a100c; frames of the event stream the browser could not parse: 0.
+Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the event stream the browser could not parse: 0.
 
-## Table S58. Tests of account isolation, of the execution stream and of determinism
+## Table S61. Tests of account isolation, of the execution stream and of determinism
 
 | Test file (class) | Tests | What it pins |
 |--------------|------|------------------------------------------------------------|
@@ -3670,7 +4016,7 @@ Run at software commit 2d91b4e747172c9fcfc07e5fa084442e561a100c; frames of the e
 
 End-to-end specifications of the software repository (`frontend/e2e/`): `analysis.spec.ts`, `footer.spec.ts`, `home.spec.ts`, `mcp_access.spec.ts`, `modules.spec.ts`, `paper2agent.spec.ts`, `paper_saved_plan.spec.ts`, `playbooks.spec.ts`, `upload.spec.ts`, `workflow_builder.spec.ts`; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.
 
-## Table S59. Planner versions against request sets (the first table of the previous version of this manuscript)
+## Table S62. Planner versions against request sets (the first table of the previous version of this manuscript)
 
 | Planner | Set A | Set B | Set C | Set D | Set E | Set F | Set G | Set H |
 |---|---|---|---|---|---|---|---|---|
@@ -3686,7 +4032,7 @@ End-to-end specifications of the software repository (`frontend/e2e/`): `analysi
 
 Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the same commit as the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
 
-## Table S60. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
+## Table S63. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
 
 One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
 
@@ -3701,7 +4047,7 @@ One row per request set. Requests are given as all (supported / refusal); source
 | Set G | 42 (15 / 27) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 | Set H | 67 (17 / 50) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 
-## Table S61. What was measured against what ships: the three gaps between the evaluated and the released configurations
+## Table S64. What was measured against what ships: the three gaps between the evaluated and the released configurations
 
 Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed.
 
@@ -3711,35 +4057,116 @@ Each gap is disclosed where its numbers appear (Results; Discussion). The first 
 | Production configuration of the planner | simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7) | the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification | running the fallback prompt on eight sets needs the paid model endpoint | Results (planner); SM7; Table 1 |
 | The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
 
-## Table S62. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
+## Table S65. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
 
-Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 44 carried no record and 40 gave the same result in both runs; of the 28 with a record, 13 completed as written with a different result and no error, 8 were refused as written and completed reconciled, 7 gave the same result; 11 steps refused in both runs. The 21 steps the layer changed are listed. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 02:44:17 by `scripts/paper_plan_ablation.py`.
+Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 45 carried no record and 37 gave the same result in both runs; of the 27 with a record, 8 completed as written with a different result and no error, 13 were refused as written and completed reconciled, 6 gave the same result; 14 steps refused in both runs. The 21 steps the layer changed are listed with what the live replay recorded for each. The outcome of a run is read as the live execution path reads a step: an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete. This table counts runs of a step alone, without the retry; the replay of the same plans through the execution endpoint (Results; SM10) counts a step only when it was reached and keeps its record only when it completed. The two records joined on plan, dataset and step: of the 54 steps the replay completed, 54 complete here and 0 are refused here (run alone, without the retry); of the 14 the replay refused, 14 are refused here and 0 complete here; of the 4 the replay did not reach (a dependency had failed), 4 complete and 0 are refused here; among the steps complete in both, run as written 33 give the same result, 8 a different result and 13 are refused. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 04:40:53 by `scripts/paper_plan_ablation.py`.
 
-| Plan and dataset | Step | Module | Records before execution (parameter: from -> to, kind) | Run as written | Error as written |
-|-----------|------|------|--------------------------------------------------|-----------|-----------------------------------------------------|
-| huang2021_mbio on huang2021_261 | step2_microbiome_pcoa | `microbiome_pcoa` | distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — |
-| huang2021_mbio on huang2021_261 | step3_metabolome_pca | `metabolome_pca` | group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — |
-| huang2021_mbio on huang2021_261 | step4_permanova | `permanova` | distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling) | completed with a different result | — |
-| huang2021_mbio on huang2021_261 | step5_random_forest | `random_forest` | reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | completed with a different result | — |
-| huang2021_mbio on huang2021_261 | step6_microbiome_marker | `microbiome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
-| huang2021_mbio on huang2021_261 | step7_metabolome_marker | `metabolome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
-| lloydprice2019_ibd on huang2021_261 | step4_outlier | `outlier_detection` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step5_pcoa | `microbiome_pcoa` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step6_alpha | `microbiome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step7_permanova_mb | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step8_mbx_pca | `metabolome_pca` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step9_mbx_alpha | `metabolome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step10_permanova_mbx | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step11_maaslin | `maaslin3` | fixed_effects: diagnosis -> Group (column_snap) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step12_mbx_marker | `metabolome_marker` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
-| lloydprice2019_ibd on huang2021_261 | step13_rf | `random_forest` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — |
-| lloydprice2019_ibd on huang2021_261 | step17_volcano | `volcano` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight |
-| lloydprice2019_ibd on huang2021_261 | step18_mofa | `mofa` | group_column: diagnosis -> Group (column_synonym) | refused | ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding |
-| zhou2019_prediabetes on huang2021_261 | step12_icc_stability | `icc_stability` | subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized) | refused | ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass  |
-| lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] |
-| lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] |
+| Plan and dataset | Step | Module | Records before execution (parameter: from -> to, kind) | Run as written | Error as written | Live replay |
+|-----------|------|------|--------------------------------------------------|-----------|-----------------------------------------------------|------|
+| huang2021_mbio on huang2021_261 | step2_microbiome_pcoa | `microbiome_pcoa` | distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — | completed |
+| huang2021_mbio on huang2021_261 | step3_metabolome_pca | `metabolome_pca` | group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — | completed |
+| huang2021_mbio on huang2021_261 | step4_permanova | `permanova` | distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
+| huang2021_mbio on huang2021_261 | step5_random_forest | `random_forest` | reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | random_forest returned an error: Metadata with group column required for Random Forest | completed |
+| huang2021_mbio on huang2021_261 | step6_microbiome_marker | `microbiome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
+| huang2021_mbio on huang2021_261 | step7_metabolome_marker | `metabolome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
+| lloydprice2019_ibd on huang2021_261 | step4_outlier | `outlier_detection` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step5_pcoa | `microbiome_pcoa` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step6_alpha | `microbiome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step7_permanova_mb | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
+| lloydprice2019_ibd on huang2021_261 | step8_mbx_pca | `metabolome_pca` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step9_mbx_alpha | `metabolome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step10_permanova_mbx | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
+| lloydprice2019_ibd on huang2021_261 | step11_maaslin | `maaslin3` | fixed_effects: diagnosis -> Group (column_snap) | completed with a different result | — | completed |
+| lloydprice2019_ibd on huang2021_261 | step12_mbx_marker | `metabolome_marker` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
+| lloydprice2019_ibd on huang2021_261 | step13_rf | `random_forest` | group_column: diagnosis -> Group (column_synonym) | refused | random_forest returned an error: Metadata with group column required for Random Forest | completed |
+| lloydprice2019_ibd on huang2021_261 | step17_volcano | `volcano` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
+| lloydprice2019_ibd on huang2021_261 | step18_mofa | `mofa` | group_column: diagnosis -> Group (column_synonym) | refused | ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding | completed |
+| zhou2019_prediabetes on huang2021_261 | step12_icc_stability | `icc_stability` | subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized) | refused | ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass  | completed |
+| lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
+| lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 
-## Table S63. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
+## Table S66. Which modules state in their result what computed it
+
+Every module was run once more inside the backend image of the release commit, through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result was searched for an engine statement: a key named `engine`, `r_engine_used`, `is_approximation` or `fidelity` at any depth, a provenance record carrying one of them, or a string value in the form of an engine identifier; a figure's plot data was excluded. Of 80 modules, 74 ran and 74 completed on the dataset chosen; 28 state an engine and 46 do not. By the fidelity class of the registry: 5 of 7 published software; 8 of 12 reimplementation; 7 of 7 in the style of; 2 of 4 approximation; 6 of 44 not stated. The 6 modules that complete on no dataset of the matrix were not run: `functional_prediction`, `knowledge_linked_association`, `pathway_kegg`, `source_tracking`, `strain_analyzer`, `unifrac`. The statement is the convention of the modules built for the eight-step protocol (a `provenance` record naming the engine and the reference), of the modules with an R bridge (which name the engine that ran, or say whether the R engine ran) and of six modules without a fidelity record, which keep it beside their statistics or parameters. A module with one Python implementation and no such convention carries none: among the 46 are the two that run a published Python library (the cross-omics correlation and PERMANOVA), four reimplementations and the two approximations MaAsLin3 and the metabolic contribution, which the registry names as approximations and their results do not. Run by `scripts/engine_statement_check.py` (`results/v9/engine_statement.json`).
+
+| Module | Fidelity class (registry) | Dataset run on | States an engine | Where in the result | Value |
+|------|------|------|------|---------------|--------------------------------------------|
+| `adjusted_association` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controll; adjusted-association-python |
+| `aldex2` | not stated | multi-omics | yes | engine; is_approximation; statistics.engine | True; python::aldex2-style |
+| `ancom_bc` | not stated | multi-omics | yes | statistics.engine | R::ANCOMBC |
+| `anosim` | not stated | multi-omics | no | — | — |
+| `batch_correction` | not stated | multi-omics | yes | combat_params.engine | R::sva::ComBat_seq |
+| `bidirectional_mediation` | reimplementation | multi-omics | no | — | — |
+| `causal_effect` | not stated | multi-omics | no | — | — |
+| `cross_correlation` | published software | multi-omics | no | — | — |
+| `cross_omics_gbdt` | not stated | multi-omics | no | — | — |
+| `cross_site_concordance` | not stated | multi-omics | no | — | — |
+| `cross_site_network` | not stated | multi-omics | no | — | — |
+| `cross_site_permanova` | reimplementation | multi-omics | no | — | — |
+| `data_validator` | not stated | multi-omics | no | — | — |
+| `diablo` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | R::mixOmics::block.splsda; Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-o |
+| `differential_prevalence` | not stated | multi-omics | no | — | — |
+| `dmi` | not stated | multi-omics | no | — | — |
+| `dysbiosis_index` | not stated | multi-omics | no | — | — |
+| `enterotype` | not stated | multi-omics | no | — | — |
+| `envfit` | not stated | multi-omics | no | — | — |
+| `gbdt_interaction` | not stated | multi-omics | no | — | — |
+| `halla` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioi; halla-python |
+| `heatmap` | not stated | multi-omics | no | — | — |
+| `icc_stability` | not stated | multi-omics | no | — | — |
+| `icluster` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Shen, Olshen & Ladanyi 2009, Integrative clustering of multiple genomic data types using a joint latent variable model w; icluster-numpy |
+| `imputation` | not stated | multi-omics | yes | imputation_summary.engine | python::sklearn.KNNImputer |
+| `integration_strategy` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | LogisticRegression (scikit-learn); Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026) (doi:10.1038/s41564-026-02328-0) -- early/late integ |
+| `layer_association` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with ; layer-association-python |
+| `maaslin3` | approximation | multi-omics | no | — | — |
+| `mantel_test` | published software | multi-omics | yes | mantel.engine | python::skbio.stats.distance.mantel |
+| `mefisto` | approximation | multi-omics | yes | engine | Python::PCA+GAM |
+| `melonnpan` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | ElasticNetCV (scikit-learn), MelonnPan-style; Mallick H, Franzosa EA, McIver LJ, et al. 2019, Nat. Commun. 10:3136, doi:10.1038/s41467-019-10927-1 [MelonnPan] |
+| `metabolic_contribution` | approximation | multi-omics | no | — | — |
+| `metabolite_class_enrichment` | not stated | multi-omics | no | — | — |
+| `metabolome_alpha` | not stated | multi-omics | no | — | — |
+| `metabolome_marker` | not stated | multi-omics | no | — | — |
+| `metabolome_pca` | not stated | multi-omics | no | — | — |
+| `microbiome_alpha` | not stated | multi-omics | no | — | — |
+| `microbiome_marker` | not stated | multi-omics | no | — | — |
+| `microbiome_nmds` | not stated | multi-omics | no | — | — |
+| `microbiome_pcoa` | not stated | multi-omics | no | — | — |
+| `mimenet` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | MLPRegressor (scikit-learn), MiMeNet-style; Reiman D, Layden BT, Dai Y, et al. 2021, MiMeNet, PLoS Comput. Biol. 17:e1009021, doi:10.1371/journal.pcbi.1009021 [MiMe |
+| `mmvec` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1; mmvec-numpy |
+| `mofa` | published software | multi-omics | yes | engine; parameters.engine; provenance.engine | Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal s; auto |
+| `network_sparcc` | not stated | multi-omics | no | — | — |
+| `normalization` | not stated | multi-omics | no | — | — |
+| `o2pls` | not stated | multi-omics | no | — | — |
+| `omics_qc` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question; in the style of |
+| `opls_da` | reimplementation | multi-omics | no | — | — |
+| `outlier_detection` | not stated | multi-omics | no | — | — |
+| `paired_differential_test` | not stated | multi-omics | yes | statistics.engine | python::scipy.stats.wilcoxon |
+| `partial_mantel` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput; partial-mantel-python |
+| `permanova` | published software | multi-omics | no | — | — |
+| `permanova_strata` | not stated | multi-omics | yes | statistics.engine | R::vegan::adonis2 |
+| `power_analysis` | not stated | multi-omics | no | — | — |
+| `procrustes` | reimplementation | multi-omics | yes | procrustes.engine | python::scipy.spatial.procrustes |
+| `random_forest` | not stated | multi-omics | no | — | — |
+| `rarefaction` | not stated | multi-omics | no | — | — |
+| `rda` | not stated | multi-omics | no | — | — |
+| `report_generator` | not stated | multi-omics | no | — | — |
+| `rgcca` | approximation | multi-omics | yes | r_engine_used | False |
+| `sample_linkage` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose cross-layer sample-correspondence ; in the style of |
+| `snf` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Wang et al. 2014, Similarity network fusion for aggregating data types on a genomic scale, Nat. Methods 11:333-337 (2014; reimplementation |
+| `songbird` | not stated | multi-omics | no | — | — |
+| `sparse_cca` | reimplementation | multi-omics | no | — | — |
+| `spatial_gradient` | not stated | multi-omics | no | — | — |
+| `spiec_easi` | reimplementation | multi-omics | yes | engine; r_engine_used | False; python::spiec-easi |
+| `spls` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Le Cao KA, Martin PGA, Robert-Granie C, Besse P. Sparse canonical methods for biological data integration: application t; R::mixOmics::spls |
+| `taxonomy_bar` | not stated | multi-omics | no | — | — |
+| `tsne` | not stated | multi-omics | no | — | — |
+| `umap` | not stated | multi-omics | no | — | — |
+| `upset` | not stated | multi-omics | no | — | — |
+| `validation_plan` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153 (the review behind Meta2bAnalyst's eight-step protocol; the; in the style of |
+| `volcano` | not stated | multi-omics | no | — | — |
+| `wgcna` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules |
+
+## Table S67. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
 
 A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.
 

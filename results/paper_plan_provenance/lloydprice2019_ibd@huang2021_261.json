@@ -1,7 +1,7 @@
 {
  "plan": "lloydprice2019_ibd",
  "dataset": "huang2021_261",
- "date": "2026-12-14 14:07:15",
+ "date": "2026-12-29 04:46:24",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 19,
  "uploads": [
@@ -65,29 +65,28 @@
  },
  "final": {
   "total_steps": 19,
-  "completed": 19,
-  "failed": 0,
+  "completed": 18,
+  "failed": 1,
   "skipped": 0,
   "results": {
-   "step17_volcano": "completed",
-   "step10_permanova_mbx": "completed",
-   "step8_mbx_pca": "completed",
-   "step16_crosscorr": "completed",
-   "step7_permanova_mb": "completed",
-   "step6_alpha": "completed",
-   "step14_sparcc": "completed",
-   "step11_maaslin": "completed",
-   "step9_mbx_alpha": "completed",
-   "step3_norm_metabolome": "completed",
-   "step1_validate": "completed",
-   "step4_outlier": "completed",
-   "step18_mofa": "completed",
-   "step13_rf": "completed",
-   "step19_report": "completed",
    "step2_norm_microbiome": "completed",
-   "step5_pcoa": "completed",
+   "step16_crosscorr": "completed",
+   "step10_permanova_mbx": "completed",
+   "step17_volcano": "completed",
+   "step11_maaslin": "completed",
+   "step13_rf": "completed",
+   "step7_permanova_mb": "completed",
+   "step1_validate": "completed",
+   "step3_norm_metabolome": "completed",
+   "step8_mbx_pca": "completed",
+   "step6_alpha": "completed",
+   "step9_mbx_alpha": "completed",
    "step12_mbx_marker": "completed",
-   "step15_kegg": "completed"
+   "step5_pcoa": "completed",
+   "step18_mofa": "completed",
+   "step19_report": "completed",
+   "step14_sparcc": "completed",
+   "step4_outlier": "completed"
   },
   "final_state_keys": [
    "step1_validate",
@@ -97,25 +96,25 @@
    "step4_outlier",
    "step8_mbx_pca",
    "step6_alpha",
-   "step18_mofa",
    "step16_crosscorr",
-   "step11_maaslin",
    "step9_mbx_alpha",
    "step14_sparcc",
    "step13_rf",
+   "step11_maaslin",
    "step12_mbx_marker",
-   "step7_permanova_mb",
    "step10_permanova_mbx",
-   "step15_kegg",
+   "step7_permanova_mb",
+   "step18_mofa",
    "step17_volcano",
    "step19_report"
   ]
  },
- "elapsed_s": 14.6,
+ "elapsed_s": 18.5,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
-  "step_complete": 19,
+  "step_complete": 18,
+  "step_error": 1,
   "step_start": 19
  },
  "steps": [
@@ -132,7 +131,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.02526378631591797,
+    "elapsed_time": 0.025987863540649414,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -165,7 +164,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.0009839534759521484,
+    "elapsed_time": 0.0014107227325439453,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -198,7 +197,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.004148244857788086,
+    "elapsed_time": 0.003821134567260742,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -239,7 +238,7 @@
    "error": null,
    "payload": {
     "module": "outlier_detection",
-    "elapsed_time": 0.30844807624816895,
+    "elapsed_time": 0.3734879493713379,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -281,7 +280,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.2613680362701416,
+    "elapsed_time": 0.24819231033325195,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -324,7 +323,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.34625887870788574,
+    "elapsed_time": 0.6318621635437012,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -378,7 +377,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 5.77570652961731,
+    "elapsed_time": 8.750412702560425,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -433,7 +432,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.34581732749938965,
+    "elapsed_time": 0.34098172187805176,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -477,7 +476,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_alpha",
-    "elapsed_time": 2.0528013706207275,
+    "elapsed_time": 1.8676881790161133,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -532,7 +531,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 5.915707111358643,
+    "elapsed_time": 8.678042650222778,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -595,7 +594,7 @@
    "error": null,
    "payload": {
     "module": "maaslin3",
-    "elapsed_time": 1.9081363677978516,
+    "elapsed_time": 4.135338068008423,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -647,7 +646,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_marker",
-    "elapsed_time": 4.204909801483154,
+    "elapsed_time": 4.821873903274536,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -699,7 +698,7 @@
    "error": null,
    "payload": {
     "module": "random_forest",
-    "elapsed_time": 3.461791515350342,
+    "elapsed_time": 3.494752883911133,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -736,7 +735,7 @@
    "error": null,
    "payload": {
     "module": "network_sparcc",
-    "elapsed_time": 2.905062198638916,
+    "elapsed_time": 3.066321611404419,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -757,22 +756,17 @@
    "depends_on": [
     "step11_maaslin"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
    "payload": {
     "module": "pathway_kegg",
-    "elapsed_time": 0.002102375030517578,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "test_method": "hypergeometric"
-     }
-    }
+    "error": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1633 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -793,7 +787,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 1.2267780303955078,
+    "elapsed_time": 0.9279260635375977,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -841,15 +835,15 @@
    "error": null,
    "payload": {
     "module": "volcano",
-    "elapsed_time": 0.019765377044677734,
+    "elapsed_time": 0.02165389060974121,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
      "statistics": {
       "test_method": "mannwhitney",
       "transformation": "clr",
-      "Low_bleeder significant": 0,
-      "n_significant_total": 0
+      "Low_bleeder significant": 7,
+      "n_significant_total": 7
      }
     },
     "plot": "<dropped>",
@@ -894,7 +888,7 @@
    "error": null,
    "payload": {
     "module": "mofa",
-    "elapsed_time": 0.820946455001831,
+    "elapsed_time": 9.739717721939087,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -904,145 +898,254 @@
       "n_microbiome_features": 45,
       "n_metabolome_features": 1125,
       "variance_explained_ratio": [
-       0.1906255835768926,
-       0.09082720004368595,
-       0.057070406448376874,
-       0.05354032990125393,
-       0.05074948557862028
+       0.15341164074894897,
+       0.0706607738965771,
+       0.06589999483787301,
+       0.05411937884914836,
+       0.030170759448239715
       ],
+      "variance_explained_microbiome": [
+       0.15400289489180352,
+       0.0583320530173177,
+       0.057584349153017356,
+       0.027688110809071742,
+       0.005152494397360097
+      ],
+      "variance_explained_metabolome": [
+       0.15282038660609443,
+       0.0829894947758365,
+       0.07421564052272867,
+       0.08055064688922497,
+       0.05518902449911933
+      ],
+      "total_variance_explained": {
+       "metabolome": 0.4456221593470472,
+       "microbiome": 0.2782700923277237
+      },
+      "n_active_factors": 5,
       "top_features_per_factor": {
        "Factor1": {
         "microbiome": [
-         "Myc_Mycoplasma.",
-         "Act_Actinomyces.",
-         "Vei_Veillonella.",
-         "Det_TG5.",
-         "Fla_Capnocytophaga.",
-         "Nei_Neisseria.",
-         "Pas_Haemophilus.",
-         "Cor_Corynebacterium.",
+         "Mic_Rothia.",
+         "Spi_Treponema.",
          "Bur_Lautropia.",
-         "Fla_Bergeyella."
+         "Rum_Ruminococcaceae_Group.",
+         "Rs__Rs_045_Group.",
+         "Str_Streptococcaceae_Group.",
+         "Pas_Haemophilus.",
+         "Cor_Atopobium.",
+         "Det_TG5.",
+         "Por_Paludibacter."
         ],
         "metabolome": [
-         "Glu.Pro_pos",
-         "Pro.Glu_pos",
-         "Ala.Thr_pos",
-         "Pro.Thr_pos",
-         "Thr.Pro_pos",
-         "Gamma.glutamyl.Valine_pos",
-         "Val.Gln_pos",
-         "Thr.Ser_pos",
-         "Ser.Thr_pos",
-         "His.Val_pos"
+         "X3.Methylphenylacetic.acid_neg",
+         "X4.Coumaryl.alcohol_neg",
+         "Hydrocinnamic.acid_neg",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "Phenylacetic.acid_neg",
+         "X2.Phenylpropionate_neg",
+         "X..2S.4R.5S..Muscarine_pos.",
+         "Ketoleucine_neg",
+         "X6.Hydroxyhexanoic.acid_neg",
+         "Leucinic.acid..Hydroxyisocaproic.acid_neg"
         ]
        },
        "Factor2": {
         "microbiome": [
-         "Par_Prevotella.",
-         "Rum_Ruminococcaceae_Group.",
-         "Pro_Propionibacterium.",
-         "Mic_Rothia.",
+         "Pas_Haemophilus.",
          "Det_TG5.",
-         "Unclassified",
-         "Pas_Aggregatibacter.",
-         "Por_Paludibacter.",
-         "TM7_TM7.",
-         "Cor_Corynebacterium."
+         "Rs__Rs_045_Group.",
+         "Str_Streptococcaceae_Group.",
+         "Spi_Treponema.",
+         "Tis_Parvimonas.",
+         "Vei_Selenomonas.",
+         "Fla_Bergeyella.",
+         "Bur_Lautropia.",
+         "Nei_Neisseria."
         ],
         "metabolome": [
-         "X....a.Pinene_pos",
-         "Oenanthic.ether_pos",
-         "Aldosterone_pos",
-         "Cortisone_pos",
-         "Pelargonic.acid_pos",
-         "X6.Hydroxyhexanoic.acid.Butoxyacetic.acid_pos",
-         "X2.hydroxyestradiol_pos",
-         "S.Adenosylmethioninamine_pos",
-         "Tyrosol_pos",
-         "Pregnanediol_pos"
+         "X..2S.4R.5S..Muscarine_pos.",
+         "L.Lactic.acid.2_TSQ",
+         "lactate_neg",
+         "Pyruvic.acid_neg",
+         "Glucose.6.phosphate_TSQ",
+         "Thymine_neg",
+         "Uracil_neg",
+         "X4.Hydroxyretinoic.acid_pos",
+         "X5..Methylthioadenosine_pos",
+         "X.15.Deoxy.d.12.14.PGJ2_pos."
         ]
        },
        "Factor3": {
         "microbiome": [
-         "Fla_Capnocytophaga.",
-         "Car_Granulicatella.",
-         "Nei_Neisseria.",
-         "Pas_Haemophilus.",
-         "Fla_Bergeyella.",
-         "Str_Streptococcus.",
-         "Spi_Treponema.",
-         "Rs__Rs_045_Group.",
          "Mic_Rothia.",
-         "Det_TG5."
+         "Rum_Ruminococcaceae_Group.",
+         "Nei_Kingella.",
+         "Car_Cardiobacterium.",
+         "SR1_SR1.",
+         "Cor_Atopobium.",
+         "Mor_Moraxella.",
+         "Bur_Lautropia.",
+         "Pas_Haemophilus.",
+         "Act_Actinomyces."
         ],
         "metabolome": [
-         "deoxycarnitine_pos",
-         "Acetylcholine_pos",
-         "Spermidine_pos",
-         "Pyroglutamic.acid..5.oxoproline._pos",
-         "Pyrrolidonecarboxylic.acid_pos",
-         "X5.oxo.proline_pos",
-         "L.Glutamic.acid_pos",
-         "Citraconic.acid_pos",
-         "Itaconic.acid_pos",
-         "L.Serine_pos"
+         "Hydrocinnamic.acid_neg",
+         "X3.phenylpropionate..Hydrocinnamic.acid._neg",
+         "X4.Coumaryl.alcohol_neg",
+         "X3.Methylphenylacetic.acid_neg",
+         "L.Carnitine_pos",
+         "Ala.Ala_neg",
+         "X2.Phenylpropionate_neg",
+         "L.Isoleucine_neg",
+         "L.Norleucine_neg",
+         "L.Leucine_neg"
         ]
        },
        "Factor4": {
         "microbiome": [
-         "Pas_Haemophilus.",
-         "Fla_Bergeyella.",
-         "Bur_Lautropia.",
-         "Nei_Neisseria.",
-         "Mic_Rothia.",
-         "Fla_Capnocytophaga.",
-         "Str_Streptococcus.",
-         "Rum_Ruminococcaceae_Group.",
          "Vei_Selenomonas.",
-         "TM7_TM7."
+         "Pas_Haemophilus.",
+         "TM7_TM7.",
+         "Mic_Rothia.",
+         "Bur_Lautropia.",
+         "Det_TG5.",
+         "Rum_Ruminococcaceae_Group.",
+         "Vei_Veillonella.",
+         "Lep_Leptotrichia.",
+         "Pre_Prevotella."
         ],
         "metabolome": [
-         "L.valine_neg",
-         "L.norvaline_neg",
-         "L.Phenylalanine_neg",
+         "Adenine_neg",
+         "cadaverine_TSQ",
+         "Ketoleucine_neg",
          "Thymine_neg",
-         "L.Isoleucine_neg",
-         "L.Norleucine_neg",
-         "L.Leucine_neg",
-         "L.methionine_neg",
-         "N.Acetyl.L.phenylalanine_neg",
-         "N.acetylleucine_neg"
+         "D.aspartate_neg",
+         "L.aspartate_neg",
+         "Methylmalonic.acid_neg",
+         "succinate_neg",
+         "Malic.acid_neg",
+         "putrescine_TSQ"
         ]
        },
        "Factor5": {
         "microbiome": [
-         "Car_Cardiobacterium.",
-         "Act_Actinomyces.",
-         "Act_Actinomycetaceae_Group.",
-         "Nei_Kingella.",
-         "Cor_Corynebacterium.",
-         "Mic_Rothia.",
-         "Mor_Moraxella.",
-         "Por_Tannerella.",
+         "Myc_Mycoplasma.",
          "Vei_Veillonella.",
-         "Rum_Ruminococcaceae_Group."
+         "Pro_Propionibacterium.",
+         "Tis_Parvimonas.",
+         "Spi_Treponema.",
+         "Act_Actinomyces.",
+         "Rs__Rs_045_Group.",
+         "Rum_Ruminococcaceae_Group.",
+         "Str_Streptococcaceae_Group.",
+         "Unclassified"
         ],
         "metabolome": [
-         "glycerol.2.phosphate_neg",
-         "Glycerol.3.phosphate_neg",
-         "Gln.Glu_neg",
-         "X5.oxo.D.proline_neg",
-         "Pyrrolidonecarboxylic.acid_neg",
-         "Pyroglutamic.acid_neg",
-         "Glu.Val_neg",
-         "Val.Glu_neg",
-         "N.Acetylglutamine_neg",
-         "Glu.Thr_neg"
+         "METHACHOLINE.like_pos",
+         "L.Alanine_pos",
+         "beta.Alanine_pos",
+         "L.Lysine_pos",
+         "L.Leucine_pos",
+         "X2.Hydroxyadenine_pos",
+         "Guanine_pos",
+         "Pantothenic.Acid_pos",
+         "X.N6.N6.N6.Trimethyl.L.lysine_pos.",
+         "Cadaverine_pos"
         ]
        }
-      }
-     }
+      },
+      "factor_table": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "variance_explained_microbiome": 0.154,
+        "variance_explained_metabolome": 0.1528,
+        "active": true
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "variance_explained_microbiome": 0.05833,
+        "variance_explained_metabolome": 0.08299,
+        "active": true
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "variance_explained_microbiome": 0.05758,
+        "variance_explained_metabolome": 0.07422,
+        "active": true
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "variance_explained_microbiome": 0.02769,
+        "variance_explained_metabolome": 0.08055,
+        "active": true
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "variance_explained_microbiome": 0.005152,
+        "variance_explained_metabolome": 0.05519,
+        "active": true
+       }
+      ],
+      "factor_group_association": [
+       {
+        "index": 0,
+        "factor": "Factor1",
+        "kruskal_H": 10.05,
+        "p": 0.001523,
+        "q": 0.007616
+       },
+       {
+        "index": 1,
+        "factor": "Factor2",
+        "kruskal_H": 4.023,
+        "p": 0.04488,
+        "q": 0.0748
+       },
+       {
+        "index": 2,
+        "factor": "Factor3",
+        "kruskal_H": 0.05272,
+        "p": 0.8184,
+        "q": 0.8184
+       },
+       {
+        "index": 3,
+        "factor": "Factor4",
+        "kruskal_H": 0.2754,
+        "p": 0.5997,
+        "q": 0.7496
+       },
+       {
+        "index": 4,
+        "factor": "Factor5",
+        "kruskal_H": 8.266,
+        "p": 0.00404,
+        "q": 0.0101
+       }
+      ],
+      "top_group_factor": {
+       "factor": "Factor1",
+       "kruskal_H": 10.050323042245623,
+       "p": 0.0015232122911523905,
+       "q": 0.007616061455761953,
+       "group_column": "Group"
+      },
+      "max_abs_factor_correlation": 0.4060476162655578,
+      "n_significant": 50,
+      "method": "mofa",
+      "engine": "mofapy2::MOFA+",
+      "fidelity": "published software",
+      "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biology 21:111 (2020), doi:10.1186/s13059-020-02015-1; mofapy2"
+     },
+     "n_significant": 50,
+     "n_samples": 261,
+     "method": "mofa"
     },
     "param_corrections": [
      {
@@ -1081,7 +1184,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 8.545634746551514,
+    "elapsed_time": 8.51933741569519,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

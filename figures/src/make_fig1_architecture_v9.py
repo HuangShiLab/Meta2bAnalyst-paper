@@ -4,8 +4,8 @@ a  Deployment: browser, backend (accounts gate the API), workers, store, and
    the MCP endpoint with its own token requirement and one execution tool.
 b  The four plan sources produce one object, a plan; the executor layer
    validates it against the registry, reconciles it with the user's data,
-   repairs at most once and, in the web interface, shows every correction
-   before anything runs.
+   retries a failing step at most once and, in the web interface, shows every
+   correction before anything runs.
 
 The module registry by category and fidelity record is Figure 2a.
 
@@ -33,9 +33,9 @@ def main() -> None:
     box(ax, 20, 8, 16, 12, "Backend API\naccounts gate /api/\nowner or admin", BLUE_TINT, fs=FS)
     box(ax, 41, 8, 14, 12, "Workers\nCelery + Redis\nqueue", GRAY_TINT, edge=GRAY, fs=FS)
     box(ax, 60, 8, 14, 12, "Store\nsessions, files,\nworkflows", GRAY_TINT, edge=GRAY, fs=FS)
-    box(ax, 79, 8, 20, 12, "MCP endpoint /mcp\nlogin token or admin token\nruns as that account", AMBER_TINT, edge=AMBER, fs=FS)
+    box(ax, 76, 8, 23, 12, "MCP endpoint /mcp\nlogin token: runs as that caller\nadmin token: runs as administrator", AMBER_TINT, edge=AMBER, fs=FS - 0.4)
     arrow(ax, 15, 14, 20, 14); arrow(ax, 36, 14, 41, 14); arrow(ax, 55, 14, 60, 14)
-    arrow(ax, 36, 17, 79, 17, rad=-0.22)
+    arrow(ax, 36, 17, 76, 17, rad=-0.22)
     ax.text(57.5, 28.2, "sessions, files and one analysis tool for AI clients", ha="center", va="center", fontsize=FS - 0.5, color=GRAY)
     ax.text(37, 3.0, "sessions, saved workflows, agent and MCP endpoints: one ownership rule", ha="center", va="center", fontsize=FS - 0.5, color=INK)
 
@@ -54,10 +54,10 @@ def main() -> None:
     box(ax, 38, 16, 13, 12, "A plan\nsteps, modules,\nparameters", GREEN_TINT, edge=GREEN, fs=FS)
     arrow(ax, 51, 22, 57, 22)
     box(ax, 57, 4, 24, 37,
-        "Executor layer\n\nvalidate against\nthe registry\n\nresolve each parameter\nby name, then by role\n\nrepair at most once:\nreference level or\ncovariate list only\n\nthe interface shows every\ncorrection; runs on\nconfirmation\n\na step that cannot run\nstops with its cause;\nindependent branches\ncontinue",
+        "Executor layer\n\nvalidate against\nthe registry\n\nresolve each parameter\nby name, then by role\n\nretry a failing step\nat most once: reference\nlevel or covariate list\n\nthe interface shows every\ncorrection; runs on\nconfirmation\n\na step that cannot run\nstops with its error text;\nindependent branches\ncontinue",
         AMBER_TINT, edge=AMBER, fs=FS - 0.9)
     arrow(ax, 81, 22, 86, 22)
-    box(ax, 86, 14, 13, 16, "Results\nwith engine\nand provenance\nper step", GRAY_TINT, edge=GRAY, fs=FS - 0.7)
+    box(ax, 86, 14, 13, 16, "Results\nwith each step's\ncorrections\nrecorded", GRAY_TINT, edge=GRAY, fs=FS - 0.7)
     save(fig, "Fig1_architecture")
 
 

@@ -58,10 +58,10 @@ An unresolved entity means the module ran with its own default for that paramete
 | lloydprice2019_ibd@huang2021_261 | step18_mofa | group_column | `"diagnosis"` | `"Group"` | synonym | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | group_column | `"obesity"` | `"obesity"` | unresolved | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step4_random_forest | group_column | `"obesity"` | `"obesity"` | unresolved | step_error |
-| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | group_column | `"obesity"` | `"obesity"` | unresolved | step_complete |
-| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | group_column | `"obesity"` | `"obesity"` | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | group_column | `"obesity"` | `"obesity"` | unresolved | step_error |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | group_column | `"obesity"` | `"obesity"` | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | group_column | `"obesity"` | `"obesity"` | unresolved | step_complete |
-| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | group_column | `"obesity"` | `"obesity"` | unresolved | step_complete |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | group_column | `"obesity"` | `"obesity"` | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step9_permanova | group_column | `"obesity"` | `"obesity"` | unresolved | step_error |
 | shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | fixed_effects | `["obesity"]` | `["obesity"]` | unresolved | step_complete |
 | shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | biological_covariates | `["obesity"]` | `["obesity"]` | unresolved | step_error |
