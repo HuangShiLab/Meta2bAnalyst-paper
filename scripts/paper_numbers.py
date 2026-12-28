@@ -125,6 +125,32 @@ def main() -> None:
 
     N["every"] = pooled(every, RULE)
     N["every_lm"] = pooled(every_lm, RULE + lm_present)
+
+    # ── the planner file the platform ships, run once on every set after the evaluations ──
+    # rule mode makes no model call; the production run of the same file is compared request by request.
+    # The file postdates every set, so these cells are not blind and enter no blinded comparison.
+    ship_meta = load(PB / "heldout_ship_run.json")
+    ship_files = {s: PB / f"heldout_{s}_ship_rule.json" for s in sets}
+    if ship_meta and all(f.exists() for f in ship_files.values()) and all((PB / f"heldout_{s}_ship_production.json").exists() for s in sets):
+        rows_ship = {s: {x["item_id"]: x for x in json.loads(f.read_text())} for s, f in ship_files.items()}
+        rows_prod = {s: {x["item_id"]: x for x in json.loads((PB / f"heldout_{s}_ship_production.json").read_text())} for s in sets}
+        okv = lambda v, si: bool(rows_ship[si[0]].get(si[1], {}).get("ok")) if v == "ship" else bool(rows_of.get((si[0], v), {}).get(si[1], {}).get("ok"))
+
+        def ship_pooled(ss):
+            plan = [(s, i) for s in ss for i in lookup[s] if lookup[s][i].get("ref")]
+            ref = [(s, i) for s in ss for i in lookup[s] if lookup[s][i].get("expect_refusal")]
+            out = {"sets": ss, "n_plan": len(plan), "n_refusal": len(ref)}
+            for v in ("base", "it4", "ship"):
+                out[v] = {"exact": sum(okv(v, x) for x in plan), "refusals": sum(okv(v, x) for x in ref)}
+            out["ship_vs_it4"] = {"exact_gained": sum(okv("ship", x) and not okv("it4", x) for x in plan), "exact_lost": sum(okv("it4", x) and not okv("ship", x) for x in plan),
+                                  "refusal_gained": sum(okv("ship", x) and not okv("it4", x) for x in ref), "refusal_lost": sum(okv("it4", x) and not okv("ship", x) for x in ref)}
+            return out
+        gh = [s for s in ("G", "H") if s in sets]
+        ef = [s for s in ("E", "F", "G", "H") if s in sets]
+        N["ship"] = {"commit": ship_meta["_meta"]["commit"], "planner_sha": ship_meta["_meta"]["planner_py_sha256"][:8], "run_date": ship_meta["_meta"]["run_date"],
+                     "per_set": {s: ship_pooled([s]) for s in sets}, "all": ship_pooled(sets), "GH": ship_pooled(gh), "EFGH": ship_pooled(ef),
+                     "production_differs": [(s, i) for s in sets for i in lookup[s]
+                                            if bool(rows_ship[s].get(i, {}).get("ok")) != bool(rows_prod[s].get(i, {}).get("ok"))]}
     p_all = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt", {}).get("versions", {})
     if "llmv0" in p_all:
         N["lm_blind_all"] = {"llmv0_exact": p_all["llmv0"]["plan"]["k"], "llmv0_refusals": p_all["llmv0"]["refusal"]["k"],
@@ -252,6 +278,9 @@ def main() -> None:
                     "kappa_min": min(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()), "kappa_max": max(x["agreement"]["kappa_decision_r1_r2"] for x in S.values()),
                     "kappa_first_min": min(x["agreement"]["kappa_decision_r1_first"] for x in S.values()), "kappa_first_max": max(x["agreement"]["kappa_decision_r1_first"] for x in S.values()),
                     "per_set": {s: {"kappa": x["agreement"]["kappa_decision_r1_r2"], "kappa_first": x["agreement"]["kappa_decision_r1_first"], "changed": x["n_changed_from_first"]} for s, x in S.items()}}
+    _v2 = Counter(a["v2"]["decision"] for d in attrs.values() for a in d.values() if a.get("v2"))
+    N["relabel"].update({"v2_refusals": _v2.get("refusal", 0), "v2_plans": _v2.get("plan", 0),
+                         "v2_unlabelled": sum(1 for d in attrs.values() for a in d.values() if not a.get("v2"))})
     runs = ra["runs"]
 
     def rsum(ss, v, key):
@@ -312,6 +341,16 @@ def main() -> None:
                 tax[f"{s}_{v}"] = load(f)["class_counts"]
     N["taxonomy"] = tax
     N["prodsim"] = load(PB / "llm_planner" / "production_simulation_summary.json") or {}
+    if N["prodsim"]:
+        # the last iteration's simulated production configuration, pooled over the sets it covers, beside the same
+        # cells in rule mode: the measured size of the difference the simulation stands for
+        _ps = [s for s in sets if f"{s}_it4" in N["prodsim"] and "it4" in N["cells"].get(s, {})]
+        _sum = lambda k: sum(N["prodsim"][f"{s}_it4"][k] for s in _ps)
+        N["prodsim_it4"] = {"sets": _ps, "handed_to_model": _sum("handed_to_model"), "exact": _sum("exact"), "n_plan": _sum("n_plan"),
+                            "refusals": _sum("refusals"), "n_refusal": _sum("n_refusal"),
+                            "plan_changed": _sum("plan_items_changed_by_model"), "refusal_changed": _sum("refusal_items_changed_by_model"),
+                            "rule_exact": sum(N["cells"][s]["it4"]["exact"] for s in _ps), "rule_refusals": sum(N["cells"][s]["it4"]["refusals"] for s in _ps),
+                            "n_items": sum(N["cells"][s]["it4"]["n_items"] for s in _ps)}
     N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
     rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
@@ -410,6 +449,12 @@ def main() -> None:
     ent = load(PP / "entities_table.json")
     N["entities"] = {"totals": ent.get("totals"), "rows": len(ent["rows"]),
                      "own_paper": dict(Counter(r["tier"] for r in ent["rows"] if r["run"].startswith("huang2021_mbio@")))}
+    # the three plans that are not the cohort's own, resolved against the bundled gingival cohort (the sentence's 38)
+    NAME_TIER = {"alias", "normalized", "color_by", "formula_first_term"}
+    _three = Counter("name" if r["tier"] in NAME_TIER else r["tier"] for r in ent["rows"]
+                     if r["run"].endswith("@huang2021_261") and not r["run"].startswith("huang2021_mbio@"))
+    N["entities"]["three_plans"] = {"n": sum(_three.values()), "synonym": _three.get("synonym", 0), "name": _three.get("name", 0),
+                                    "default": _three.get("default_reference", 0), "unresolved": _three.get("unresolved", 0)}
     cov = load(PP / "coverage_summary.json")
     cls = {(x["paper"], x["n"]): x for x in load(PP / "coverage_level_classification.json")} if (PP / "coverage_level_classification.json").exists() else {}
     c = Counter()
@@ -509,6 +554,14 @@ def main() -> None:
                         ("metabolite_class_enrichment", "typeI_alpha0.05", "typeI_at005_pct")):
         if N["null"] and mod in N["null"] and pk in N["null"][mod]:
             N["null"][mod][vk] = round(100 * N["null"][mod][pk], 1)
+    if N["null"]:
+        # the four modules simulated; the causal-effect coverage study as two percentages and the larger bias
+        N["null"]["n_modules"] = len([k for k in N["null"] if not k.startswith("_")])
+        N["null"]["differential_prevalence"]["typeI_at005_pct"] = round(100 * N["null"]["differential_prevalence"]["typeI_alpha0.05"], 1)
+        ce = N["null"]["causal_effect"]
+        ce["coverage_cs"] = round(100 * ce["cross_sectional_WLS_HC1"]["coverage"], 1)
+        ce["coverage_cl"] = round(100 * ce["longitudinal_clustered"]["coverage"], 1)
+        ce["bias"] = round(max(abs(ce["cross_sectional_WLS_HC1"]["bias"]), abs(ce["longitudinal_clustered"]["bias"])), 2)
     ts, ac, e2 = load(RES / "test_suite_summary.json"), load(RES / "sample_data_acceptance.json"), load(RES / "e2e_summary.json")
     N["tests"] = {"passed": ts["passed"], "failed": ts["failed"], "skipped": ts["skipped"], "total": ts["total"], "planner": ts["planner_tests"]["tests_in_files_test_planner_py"]}
     N["acceptance"] = {"passed": ac["n_passed"], "n": ac["n_datasets"]}
@@ -592,7 +645,8 @@ def main() -> None:
                     "multiomics_share": round(100 * reg9["categories"].get("integration", 0) / reg9["n_modules"])},
         "plan_sources": {"n": len(eq.get("plan_sources", [])) or 4},
         "playbooks": {"n": pbs["n_playbooks"], "n_protocol": pbs["n_protocol"], "protocol_ids": pbs["protocol_ids"]},
-        "builder": dict(eq.get("summary", {}), refusals_ok=[sum(1 for r in eq.get("refusals", []) if r.get("ok")), len(eq.get("refusals", []))]),
+        "builder": dict(eq.get("summary", {}), refusals_ok=[sum(1 for r in eq.get("refusals", []) if r.get("ok")), len(eq.get("refusals", []))],
+                        steps_executed_total=eq.get("summary", {}).get("steps_executed_per_run", 0) * 3),   # three runs per playbook: the original twice, the reloaded once
         "builder_refusals": eq.get("refusals", []),
         "builder_refused_steps": refused,
         "builder_playbooks_with_a_refused_step": len(refused),
@@ -607,6 +661,7 @@ def main() -> None:
                         "frames_rejected_after": det.get("verdict", {}).get("frames_rejected_after")},
         "matrix": {**{k: mx.get(k) for k in ("n_datasets", "n_modules", "cells", "complete", "refused", "crash", "datasets")},
                    "second_layer_refusals": dict(mx.get("all_reasons", [])).get("needs a second omics layer", 0),
+                   "reason_metadata": dict(mx.get("all_reasons", [])).get("needs a metadata column the dataset lacks", 0),
                    "reasons": dict(mx.get("all_reasons", []))},
         "matrix_by_dataset": mx.get("by_dataset", {}),
         "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],

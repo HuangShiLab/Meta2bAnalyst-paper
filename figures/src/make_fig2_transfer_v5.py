@@ -53,7 +53,10 @@ def main(output: str = "Fig2_transfer") -> None:
             ax.plot([i + off], [100 * b / n], marker=marker, markersize=4.8, markerfacecolor="white", markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
             ax.plot([i + off], [100 * a / n], marker=marker, markersize=4.8, markerfacecolor=colour, markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
             ax.text(i + off, 100 * a / n + 3.0, f"{a}/{n}", ha="center", va="bottom", fontsize=FS, color=colour)
-            ax.text(i + off, 100 * b / n - 3.0, f"{b}", ha="center", va="top", fontsize=FS, color=colour)
+            # the count before the revision carries its denominator too (a bare count was read on another basis,
+            # round-3 review); the plan count sits one label lower than the refusal count, so that two counts at
+            # nearly the same height never run into one another
+            ax.text(i + off, 100 * b / n - (3.0 if off < 0 else 10.0), f"{b}/{n}", ha="center", va="top", fontsize=FS, color=colour)
     ax.set_xlim(-0.6, len(its) - 0.4)
     ax.set_ylim(-6, 118)
     ax.set_xticks(range(len(its)))

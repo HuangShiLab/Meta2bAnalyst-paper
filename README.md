@@ -19,9 +19,10 @@ software source is in
   acceptance matrix), the complete planner-benchmark package, null-calibration
   and entity-resolution evaluations, the second coverage audit and its
   agreement with the first, generated Table 1 and Supplementary Tables
-  S1–S57, LLM usage extracts, mediation ground truth.
-- `figures/`: publication figures (five main figures and five supplementary
-  figures in pdf/svg/png/tiff, regenerated from the frozen JSONs by
+  S1–S59, LLM usage extracts, mediation ground truth.
+- `figures/`: publication figures (five main figures and six supplementary
+  figures in pdf/svg/png/tiff, the sixth a screen capture of the plan-review
+  interface, regenerated from the frozen JSONs by
   `figures/src/*.py`; `figures/numbered/` keeps the figures of earlier
   versions with their manifest).
 - `scripts/`: regeneration and evaluation scripts (numbers, tables,
@@ -34,7 +35,7 @@ software source is in
 
 ## Platform facts referenced by the manuscript
 
-- 80 Agent modules registered at software commit `2c27487` (registry:
+- 80 Agent modules registered at software commit `2d91b4e` (registry:
   `backend/app/agent/module_registry.py` in the software repo; dump written
   by `scripts/dump_registry_v9.py` inside the backend image:
   `results/v9/module_registry_dump.json`; categories: 8 preprocessing,
@@ -50,6 +51,10 @@ software source is in
   protocol), and the Workflow Builder (a canvas whose saved workflows are
   plans: save, list, load and re-run; `results/v9/workflow_builder_equivalence.json`
   records the round trip, three runs per playbook).
+  Every plan the interface proposes is shown, before confirmation, with what
+  the executor will change in it and which steps it will refuse on the session's
+  data (`POST /agent/preview`; Supplementary Fig. 6); a paper plan also names
+  the model and registry it was built with (`built_with`).
 - Acceptance matrix: every module on each of the nine datasets the platform
   offers from its pages, 720 cells, none crashed or timed out
   (`results/v9/sample_data_matrix.json`; per-cell records in the software
@@ -58,11 +63,13 @@ software source is in
   the software with a test before this record was taken (the registry dump,
   the software facts and the matrix record all carry the same commit; the
   software repository's validation record of it is documentation commit
-  `62ce269`).
+  `2de7487`).
 - Planning-accuracy benchmark of the planner versions: 50 requests × expert
   reference module sets; eight blind request sets, five frozen rule-planner
   versions, two frozen language-model prompts; frozen evidence under
-  `results/planner_benchmark/`.
+  `results/planner_benchmark/`. The planner file of the release commit, run
+  once on every set after the evaluations in rule and production mode
+  (`heldout_*_ship_*.json`, `heldout_ship_run.json`; Table S ship).
 - CI regression pins plan reproductions for five papers (Huang 2021 mBio,
   Lloyd-Price 2019, Zhou 2019, Shibl 2025 — the manuscript's four-paper
   exercise — plus Zhang 2026, whose fixture feeds the bidirectional-mediation

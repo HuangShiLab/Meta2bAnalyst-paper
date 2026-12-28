@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
   "title_note": "",
   "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
-  "rule": "complete: module returned a result; refused: module returned an error naming a missing input or a condition; crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
+  "rule": "complete: module returned a result; refused: the driver caught an error, whatever its text (whether the text names the missing input or the condition is a separate reading, described in the Methods); crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
   "condition_rules": [
    "needs a second omics layer",
    "needs a metadata column the dataset lacks",
@@ -364,6 +364,276 @@
     [
      "needs user-supplied knowledge",
      1
+    ]
+   ]
+  }
+ },
+ "params_by_dataset": {
+  "2brad-m-example": {
+   "group_column": [
+    "group"
+   ],
+   "reference_group": [
+    "Control"
+   ],
+   "case_group": [
+    "Treatment"
+   ],
+   "subject_column": [
+    null
+   ],
+   "time_column": [
+    null
+   ],
+   "site_column": [
+    null
+   ],
+   "outcome_column": [
+    "age"
+   ],
+   "covariates": [
+    [
+     "sex",
+     "bmi"
+    ]
+   ]
+  },
+  "crc-shotgun": {
+   "group_column": [
+    "Group"
+   ],
+   "reference_group": [
+    "control"
+   ],
+   "case_group": [
+    "CRC"
+   ],
+   "subject_column": [
+    null
+   ],
+   "time_column": [
+    null
+   ],
+   "site_column": [
+    null
+   ],
+   "outcome_column": [
+    null,
+    "Age"
+   ],
+   "covariates": [
+    []
+   ]
+  },
+  "hmp2-ibd-multi-omics": {
+   "group_column": [
+    "diagnosis"
+   ],
+   "reference_group": [
+    "nonIBD"
+   ],
+   "case_group": [
+    "CD"
+   ],
+   "subject_column": [
+    null
+   ],
+   "time_column": [
+    null
+   ],
+   "site_column": [
+    null
+   ],
+   "outcome_column": [
+    "age"
+   ],
+   "covariates": [
+    [
+     "sex",
+     "site"
+    ]
+   ]
+  },
+  "humann3-page-example": {
+   "group_column": [
+    "Bleeding"
+   ],
+   "reference_group": [
+    "No"
+   ],
+   "case_group": [
+    "Yes"
+   ],
+   "subject_column": [
+    "Subject",
+    null
+   ],
+   "time_column": [
+    "Visit",
+    null
+   ],
+   "site_column": [
+    "Plaque"
+   ],
+   "outcome_column": [
+    null,
+    "Bleeding"
+   ],
+   "covariates": [
+    []
+   ]
+  },
+  "metabolome": {
+   "group_column": [
+    "Group",
+    "Timepoint"
+   ],
+   "reference_group": [
+    "Low_bleeder"
+   ],
+   "case_group": [
+    "High_bleeder"
+   ],
+   "subject_column": [
+    "Host_ID"
+   ],
+   "time_column": [
+    "Timepoint",
+    "Day"
+   ],
+   "site_column": [
+    null
+   ],
+   "outcome_column": [
+    "Bleeding"
+   ],
+   "covariates": [
+    [
+     "Age",
+     "Gender",
+     "Smoking"
+    ]
+   ]
+  },
+  "metacardis-cardiometabolic": {
+   "group_column": [
+    "status"
+   ],
+   "reference_group": [
+    "HC"
+   ],
+   "case_group": [
+    "IHD"
+   ],
+   "subject_column": [
+    null
+   ],
+   "time_column": [
+    null
+   ],
+   "site_column": [
+    null
+   ],
+   "outcome_column": [
+    "crp"
+   ],
+   "covariates": [
+    [
+     "age",
+     "sex",
+     "bmi"
+    ]
+   ]
+  },
+  "microbiome": {
+   "group_column": [
+    "Group",
+    "Timepoint"
+   ],
+   "reference_group": [
+    "Low_bleeder"
+   ],
+   "case_group": [
+    "High_bleeder"
+   ],
+   "subject_column": [
+    "Host_ID"
+   ],
+   "time_column": [
+    "Timepoint",
+    "Day"
+   ],
+   "site_column": [
+    "Plaque"
+   ],
+   "outcome_column": [
+    "Bleeding"
+   ],
+   "covariates": [
+    [
+     "Age",
+     "Gender",
+     "Smoking"
+    ]
+   ]
+  },
+  "multi-omics": {
+   "group_column": [
+    "Group",
+    "Timepoint"
+   ],
+   "reference_group": [
+    "Low_bleeder"
+   ],
+   "case_group": [
+    "High_bleeder"
+   ],
+   "subject_column": [
+    "Host_ID"
+   ],
+   "time_column": [
+    "Timepoint",
+    "Day"
+   ],
+   "site_column": [
+    "Plaque"
+   ],
+   "outcome_column": [
+    "Bleeding"
+   ],
+   "covariates": [
+    [
+     "Age",
+     "Gender",
+     "Smoking"
+    ]
+   ]
+  },
+  "multi-site-multi-omics": {
+   "group_column": [
+    "Group"
+   ],
+   "reference_group": [
+    "S_PD"
+   ],
+   "case_group": [
+    "S_N"
+   ],
+   "subject_column": [
+    null
+   ],
+   "time_column": [
+    null
+   ],
+   "site_column": [
+    "Position"
+   ],
+   "outcome_column": [
+    "Age"
+   ],
+   "covariates": [
+    [
+     "Gender"
     ]
    ]
   }

@@ -17,7 +17,12 @@
  {
   "token": "1",
   "class": "display-item label",
-  "context": "e, then passes through one executor layer (Fig. ⟦1⟧b). It validates the plan against the registry,"
+  "context": "layer, the reliability layer of the title (Fig. ⟦1⟧b). It validates the plan against the registry,"
+ },
+ {
+  "token": "6",
+  "class": "display-item label",
+  "context": "uns until the user confirms (Supplementary Fig. ⟦6⟧); the one-call endpoint, the tool of the MCP (M"
  },
  {
   "token": "2",
@@ -27,12 +32,12 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "with a reason and crashed or timed out (Fig. ⟦2⟧b; Table S ). The reasons name a condition the u"
+  "context": "ded error text and crashed or timed out (Fig. ⟦2⟧b; Table S ). The texts fall into nine groups (F"
  },
  {
   "token": "2",
   "class": "display-item label",
-  "context": "method the platform refuses to substitute (Fig. ⟦2⟧c). of the refusals name a second omics laye"
+  "context": "able S ). The texts fall into nine groups (Fig. ⟦2⟧c), the two largest being a second omics layer t"
  },
  {
   "token": "1",
@@ -44,9 +49,37 @@
  {
   "token": "17",
   "class": "typed",
-  "context": "ss that module by module (Supplementary Methods ⟦17⟧). Separately, all sample-data sets pass the s",
+  "context": "ss that module by module (Supplementary Methods ⟦17⟧). Null simulations against the real service fun",
   "accounted": true,
   "reason": "11+6: IBD plan steps; also 17 steps of the IBD plan"
+ },
+ {
+  "token": "13",
+  "class": "typed",
+  "context": "t for modules (Methods; Supplementary Methods ⟦13⟧). Environmental-vector fitting (envfit) gave un",
+  "accounted": true,
+  "reason": "prediabetes plan steps"
+ },
+ {
+  "token": "95%",
+  "class": "typed",
+  "context": "mirnov D , P ) and the causal-effect module's ⟦95%⟧ intervals covered the planted effect in % and",
+  "accounted": true,
+  "reason": "the confidence level of the Wilson intervals for the four repair percentages (paper_numbers repair_strict_wilson)"
+ },
+ {
+  "token": "0.05",
+  "class": "typed",
+  "context": "rather than frequentist P values, calibrated at ⟦0.05⟧ ( % below it under the null) but not uniform ov",
+  "accounted": true,
+  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct)"
+ },
+ {
+  "token": "0.05",
+  "class": "typed",
+  "context": "ic test under-calls with few features ( % below ⟦0.05⟧; D over ), and its q values inherit the cons",
+  "accounted": true,
+  "reason": "the alpha of the null-calibration type-I rates quoted beside it (paper_numbers null.*.typeI_at005_pct / per_run_any_pct)"
  },
  {
   "token": "3",
@@ -68,33 +101,17 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "RMANOVA runs), and no post-failure repair (Fig. ⟦4⟧a,b and the Supplementary Information). The cove"
- },
- {
-  "token": "38",
-  "class": "typed",
-  "context": "ping variables the cohort does not hold: of the ⟦38⟧ values they name, 15 were attached by role syno",
-  "accounted": true,
-  "reason": "values named by the three cross-study plans (entities_table.json)"
- },
- {
-  "token": "15",
-  "class": "typed",
-  "context": "hort does not hold: of the 38 values they name, ⟦15⟧ were attached by role synonym, one by name, two",
-  "accounted": true,
-  "reason": "attached by role synonym (entities_table.json)"
- },
- {
-  "token": "20",
-  "class": "typed",
-  "context": ", two empty reference levels took a default and ⟦20⟧ resolved to nothing—the IBD plan's CODE becam",
-  "accounted": true,
-  "reason": "resolved to nothing (entities_table.json)"
+  "context": "RMANOVA runs), and no post-failure repair (Fig. ⟦4⟧a,b and the Supplementary Information). The plan"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "iable or distance), and are not planned (Fig. ⟦4⟧a). The verdicts are one session's: a second iso"
+  "context": "e, and the subject column by role synonym (Fig. ⟦4⟧b). The other three plans name grouping variable"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "iable or distance), and are not planned (Fig. ⟦4⟧a). The verdicts are one session's, written by a"
  },
  {
   "token": "4",
@@ -107,6 +124,11 @@
   "context": "counterpart under another name in of (Fig. ⟦4⟧d,e). Executed is therefore not reconstructed,"
  },
  {
+  "token": "6",
+  "class": "display-item label",
+  "context": "roles before anything runs (Supplementary Fig. ⟦6⟧); the route reports, per step, which tier resol"
+ },
+ {
   "token": "50",
   "class": "typed",
   "context": "ed. We froze five versions—the baseline after a ⟦50⟧-request development benchmark and four revision",
@@ -114,16 +136,28 @@
   "reason": "development benchmark requests (results/planner_benchmark/items.json)"
  },
  {
+  "token": "1",
+  "class": "display-item label",
+  "context": "nchmark and four revisions (Supplementary Figs. ⟦1⟧ and 2)—reading the registry as of the freeze (6"
+ },
+ {
+  "token": "2",
+  "class": "typed",
+  "context": "k and four revisions (Supplementary Figs. 1 and ⟦2⟧)—reading the registry as of the freeze (66 modu",
+  "accounted": true,
+  "reason": "disclosed approximations"
+ },
+ {
   "token": "66",
   "class": "typed",
-  "context": "evisions—reading the registry as of the freeze (⟦66⟧ modules; the shipped registry has ), and ran e",
+  "context": "1 and 2)—reading the registry as of the freeze (⟦66⟧ modules; the shipped registry has ), and ran e",
   "accounted": true,
   "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧). Each revision raised refusal accuracy on the"
+  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧). A request is *supported* when its reference a"
  },
  {
   "token": "5",
@@ -148,12 +182,7 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "both label sets in Table S ; Supplementary Fig. ⟦4⟧c shows the first). A prompt written from set F"
- },
- {
-  "token": "4",
-  "class": "display-item label",
-  "context": "d in refusals correct ( ) (Supplementary Fig. ⟦4⟧a, b). The comparison rests on one run per cell"
+  "context": "both label sets in Table S ; Supplementary Fig. ⟦4⟧a–c shows the first). These differences between"
  },
  {
   "token": "4",
@@ -161,14 +190,26 @@
   "context": "quests of each set's to (Supplementary Fig. ⟦4⟧d), where the rule planner does not differ at al"
  },
  {
+  "token": "9",
+  "class": "typed",
+  "context": "een versions is reported (Supplementary Methods ⟦9⟧). A prompt written from set F alone under the s",
+  "accounted": true,
+  "reason": "extra modules added by the baseline on set F (recorded rows)"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "d in refusals correct ( ) (Supplementary Fig. ⟦4⟧a, b). The reference answers were an instrument"
+ },
+ {
   "token": "5",
   "class": "display-item label",
-  "context": "dering of versions survived (Supplementary Fig. ⟦5⟧). The rule planner is therefore the platform's"
+  "context": "dering of versions survived (Supplementary Fig. ⟦5⟧). The rule planner is therefore the component t"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "ce—is cheap (set A excepted; Supplementary Fig. ⟦3⟧) and distributed with every record. Post hoc p"
+  "context": "source texts were not kept; Supplementary Fig. ⟦3⟧) and distributed with every record. Post hoc p"
  },
  {
   "token": "6",
@@ -180,19 +221,24 @@
  {
   "token": "66",
   "class": "typed",
-  "context": ", with plans made by an earlier model under the ⟦66⟧-module registry. modules carry no fidelity re",
+  "context": ", with plans made by an earlier model under the ⟦66⟧-module registry and not regenerated; what the r",
   "accounted": true,
   "reason": "registry size at the planner-evaluation commit 5d5039b (Table S1 holds 66 modules)"
  },
  {
   "token": "2",
   "class": "name or identifier",
-  "context": ". The platform ingests the output tables of the ⟦2⟧bRAD tool family of the authors' group (2bRAD-M"
+  "context": ". The platform ingests the output tables of the ⟦2⟧bRAD (2b-restriction site-associated DNA) tool f"
  },
  {
   "token": "2",
   "class": "name or identifier",
-  "context": "of the 2bRAD tool family of the authors' group (⟦2⟧bRAD-M for species tables, its Rust implementati"
+  "context": "latform ingests the output tables of the 2bRAD (⟦2⟧b-restriction site-associated DNA) tool family o"
+ },
+ {
+  "token": "2",
+  "class": "name or identifier",
+  "context": "ociated DNA) tool family of the authors' group (⟦2⟧bRAD-M for species tables, its Rust implementati"
  },
  {
   "token": "17,",
@@ -202,9 +248,37 @@
   "reason": "Supplementary Methods range in the end note"
  },
  {
+  "token": "261",
+  "class": "typed",
+  "context": "lding the bundled Multi-omics demo dataset (the ⟦261⟧-sample gingival cohort with its genus and metab",
+  "accounted": true,
+  "reason": "samples of the bundled gingival cohort (the authors' earlier publication)"
+ },
+ {
   "token": "2",
   "class": "display-item label",
-  "context": "nd groups the texts into the conditions of Fig. ⟦2⟧c by patterns over their wording; the agent sess"
+  "context": "ps the caught texts into the conditions of Fig. ⟦2⟧c by patterns over their wording; the agent sess"
+ },
+ {
+  "token": "261",
+  "class": "typed",
+  "context": "ree cuts of a longitudinal gingival study —its ⟦261⟧-sample genus table with the visit metadata (Mic",
+  "accounted": true,
+  "reason": "samples of the bundled gingival cohort (the authors' earlier publication)"
+ },
+ {
+  "token": "261",
+  "class": "typed",
+  "context": "table with the visit metadata (Microbiome), its ⟦261⟧-sample metabolite table with its metadata (Meta",
+  "accounted": true,
+  "reason": "samples of the bundled gingival cohort (the authors' earlier publication)"
+ },
+ {
+  "token": "101",
+  "class": "typed",
+  "context": "he group (saliva and urine microbiome tables of ⟦101⟧ subjects, two saliva metabolome tables and per-",
+  "accounted": true,
+  "reason": "the subject count of the multi-site demo dataset (its README)"
  },
  {
   "token": "9,",
@@ -261,7 +335,7 @@
  {
   "token": "7",
   "class": "typed",
-  "context": "run on the held-out sets (Supplementary Methods ⟦7⟧). \"The shipped planner\" of this paper is the la",
+  "context": "run on the held-out sets (Supplementary Methods ⟦7⟧). In this paper the shipped planner is the plan",
   "accounted": true,
   "reason": "unrelated-module plans of the language-model planner on set F; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
@@ -374,9 +448,56 @@
   "reason": "matching threshold of the second coverage audit, THRESHOLD in scripts/coverage_second_audit.py (stated in the record's _meta.matching)"
  },
  {
+  "token": "800",
+  "class": "typed",
+  "context": "y–Curtis distances of a seeded random subset of ⟦800⟧ of the 1,638 metagenomic samples (seed 20261214",
+  "accounted": true,
+  "reason": "the random subset of the S2 independent computation (scripts/ibd_own_data_comparison.py)"
+ },
+ {
+  "token": "1,638",
+  "class": "typed",
+  "context": "stances of a seeded random subset of 800 of the ⟦1,638⟧ metagenomic samples (seed 20261214, 999 free pe",
+  "accounted": true,
+  "reason": "metagenomic samples (own_data_comparison.json); column count less the index of hmp2_mgx_upload.tsv (1,639 columns with the index), the own-data comparison's input"
+ },
+ {
+  "token": "20261214,",
+  "class": "typed",
+  "context": "t of 800 of the 1,638 metagenomic samples (seed ⟦20261214,⟧ 999 free permutations; drawn for speed); for S3",
+  "accounted": true,
+  "reason": ""
+ },
+ {
+  "token": "999",
+  "class": "typed",
+  "context": "f the 1,638 metagenomic samples (seed 20261214, ⟦999⟧ free permutations; drawn for speed); for S3 a K",
+  "accounted": true,
+  "reason": "the permutation count of the PERMANOVA runs (own_data_comparison.json)"
+ },
+ {
+  "token": "1,638",
+  "class": "typed",
+  "context": "th the participant column named by hand, on all ⟦1,638⟧ samples with 999 permutations stratified by par",
+  "accounted": true,
+  "reason": "metagenomic samples (own_data_comparison.json); column count less the index of hmp2_mgx_upload.tsv (1,639 columns with the index), the own-data comparison's input"
+ },
+ {
+  "token": "999",
+  "class": "typed",
+  "context": "column named by hand, on all 1,638 samples with ⟦999⟧ permutations stratified by participant, and are",
+  "accounted": true,
+  "reason": "the permutation count of the PERMANOVA runs (own_data_comparison.json)"
+ },
+ {
+  "token": "4",
+  "class": "display-item label",
+  "context": "computation's answer different questions (Fig. ⟦4⟧ legend). The bundled 261-sample cohort is from"
+ },
+ {
   "token": "261",
   "class": "typed",
-  "context": "nd are reported as a corrected run. The bundled ⟦261⟧-sample cohort is from an earlier publication of",
+  "context": "ifferent questions (Fig. 4 legend). The bundled ⟦261⟧-sample cohort is from an earlier publication of",
   "accounted": true,
   "reason": "samples of the bundled gingival cohort (the authors' earlier publication)"
  },
@@ -397,7 +518,7 @@
  {
   "token": "12",
   "class": "typed",
-  "context": "urce schema (a text column, or one with at most ⟦12⟧ distinct values; identifier columns excluded) t",
+  "context": "urce schema (a text column, or one with at most ⟦12⟧ distinct values; a column that is the table's f",
   "accounted": true,
   "reason": "steps in which the IBD plan's diagnosis became bleeding groups; Supplementary Methods section number (a cross-reference, not a measurement)"
  },
@@ -432,7 +553,7 @@
  {
   "token": "4.7",
   "class": "name or identifier",
-  "context": "el, scenario, tokens, latency). In that log GLM-⟦4.7⟧ (Zhipu AI) made plan-from-paper calls, 57 f"
+  "context": "io, tokens, latency; Table S ). In that log GLM-⟦4.7⟧ (Zhipu AI) made plan-from-paper calls, 57 f"
  },
  {
   "token": "57",
@@ -455,6 +576,13 @@
   "token": "5.4",
   "class": "name or identifier",
   "context": "DATE , GLM-5.3 from DATE to DATE , and GLM-⟦5.4⟧ again from DATE , the model the runtime named"
+ },
+ {
+  "token": "6",
+  "class": "typed",
+  "context": "ting session on that day; Supplementary Methods ⟦6⟧). Development of the platform's code and tests,",
+  "accounted": true,
+  "reason": "six studies behind set A; six sets"
  },
  {
   "token": "2019",
@@ -494,32 +622,46 @@
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "ence table for functional prediction). {width=⟦6.5⟧in} **Figure 3. The Workflow Builder round trip"
+  "context": "in \"needs a table type not uploaded\". {width=⟦6.5⟧in} **Figure 3. The Workflow Builder round trip"
  },
  {
   "token": "3",
   "class": "display-item label",
-  "context": "nctional prediction). {width=6.5in} **Figure ⟦3⟧. The Workflow Builder round trip and determinis"
+  "context": "e type not uploaded\". {width=6.5in} **Figure ⟦3⟧. The Workflow Builder round trip and determinis"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "cells that a browser's parser rejects. {width=⟦6.5⟧in} **Figure 4. Executed is not reconstructed.*"
+  "context": "one deployment image and on one host. {width=⟦6.5⟧in} **Figure 4. Executed is not reconstructed.*"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "ser's parser rejects. {width=6.5in} **Figure ⟦4⟧. Executed is not reconstructed.** a, Coverage o"
+  "context": "mage and on one host. {width=6.5in} **Figure ⟦4⟧. Executed is not reconstructed.** a, Coverage o"
+ },
+ {
+  "token": "800",
+  "class": "typed",
+  "context": "questions: the independent computation permutes ⟦800⟧ samples freely and returns the smallest attaina",
+  "accounted": true,
+  "reason": "the random subset of the S2 independent computation (scripts/ibd_own_data_comparison.py)"
+ },
+ {
+  "token": "1,638",
+  "class": "typed",
+  "context": "st attainable P; the corrected run permutes all ⟦1,638⟧ samples within participants and is not signific",
+  "accounted": true,
+  "reason": "metagenomic samples (own_data_comparison.json); column count less the index of hmp2_mgx_upload.tsv (1,639 columns with the index), the own-data comparison's input"
  },
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "target schema: right hits and misses. {width=⟦6.5⟧in} **Figure 5. The natural-language planner un"
+  "context": "as; the title gives the pooled counts. {width=⟦6.5⟧in} **Figure 5. The natural-language planner un"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "ight hits and misses. {width=6.5in} **Figure ⟦5⟧. The natural-language planner under blind, run-"
+  "context": "es the pooled counts. {width=6.5in} **Figure ⟦5⟧. The natural-language planner under blind, run-"
  },
  {
   "token": "6.5",
@@ -548,15 +690,15 @@
  {
   "token": "1",
   "class": "typed",
-  "context": "ementary Tables S1–S and Supplementary Figures ⟦1⟧–5.",
+  "context": "ementary Tables S1–S and Supplementary Figures ⟦1⟧–6.",
   "accounted": true,
   "reason": "prompt version number and iteration indices; the 1/n variance bias of the cross-site model (Results and Methods)"
  },
  {
-  "token": "5",
+  "token": "6",
   "class": "typed",
-  "context": "entary Tables S1–S and Supplementary Figures 1–⟦5⟧.",
+  "context": "entary Tables S1–S and Supplementary Figures 1–⟦6⟧.",
   "accounted": true,
-  "reason": "set counts in the failure-class sentences of Results (recorded rows)"
+  "reason": "six studies behind set A; six sets"
  }
 ]

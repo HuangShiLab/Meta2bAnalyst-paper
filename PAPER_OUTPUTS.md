@@ -13,7 +13,7 @@ layer.* Format: Nature Methods Article (abstract ≤150 words unreferenced;
 main text 3,000 words as a guideline, 5,000 with editorial discretion; up to
 six display items; Introduction without a heading; detailed protocols of the
 planner evaluation in Supplementary Methods 1–9 and 12–13, and of the platform's tests in Supplementary Method 17). Software commit
-the evidence was taken from: `2c27487` (every file under `results/v9/`
+the evidence was taken from: `2d91b4e` (every file under `results/v9/`
 records it in `_meta.software_commit`).
 
 | Step | Script | Output |
@@ -29,10 +29,10 @@ records it in `_meta.software_commit`).
 | 4 numbers quoted in the text | `scripts/paper_numbers.py` | `results/paper_numbers.json` (the `v9` block reads the files under `results/v9/`; `planner_drift` is `git diff --numstat` of the planner file between the last evaluated iteration's commit and the shipped commit) |
 | 5 Supplementary Information | `scripts/build_supplementary.py` (Supplementary Methods 2–9, 12 and 13 take their text from `manuscript/planner_evaluation_methods.md`) | `results/supplementary_tables.md`, `results/si_table_numbers.json`, `manuscript/SUPPLEMENTARY_INFORMATION.md` |
 | 6 manuscript | `scripts/build_manuscript.py` (fills the number placeholders of the manuscript and then those of the Supplementary Information; drops the Introduction heading) | `manuscript/meta2banalyst_manuscript_numbered.md`, `results/number_placeholders.json`, `results/si_number_placeholders.json` |
-| 7 claims | `scripts/check_claims.py` | `results/claim_checks.json` (33 checks: placeholders and their freshness, the journal limits with the abstract counted two ways, every figure, table and panel cited, the planner's iterations named revisions in the Results and Table 1, the cover letter's numbers and scopes C1–C3, typed numerals against an allow-list with reasons; exit 1 on a mismatch) |
-| 8 figures | `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py`, `make_fig5_blind_evaluation_v9.py`, `make_suppfig2_development_v1.py`, `make_suppfig3_timeline_v9.py`, `make_suppfig4_language_model_v9.py`, `make_suppfig5_relabel_v9.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset) | `figures/submission/` (pdf, svg, png, tiff) |
+| 7 claims | `scripts/check_claims.py` | `results/claim_checks.json` (35 checks: placeholders and their freshness, the journal limits with the abstract counted two ways, every figure, table and panel cited, the planner's iterations named revisions in the Results and Table 1, the cover letter's numbers and scopes C1–C2, every embedded figure among those the package builder ships C4, typed numerals against an allow-list with reasons; exit 1 on a mismatch) |
+| 8 figures | `figures/src/make_fig1_architecture_v9.py`, `make_fig2_library_matrix_v9.py`, `make_fig3_builder_v9.py`, `make_fig4_plans_entities_v9.py`, `make_fig5_blind_evaluation_v9.py`, `make_suppfig2_development_v1.py`, `make_suppfig3_timeline_v9.py`, `make_suppfig4_language_model_v9.py`, `make_suppfig5_relabel_v9.py` (shared `v5_common.py`; Supplementary Figure 1 is a static asset; Supplementary Figure 6 is a Playwright capture of the Agent page on the no-key stack, `figures/src/suppfig6_capture.spec.ts`, cropped to the card) | `figures/submission/` (pdf, svg, png, tiff) |
 | 9 DOCX | `scripts/build_docx.py` (+ `style_manuscript_docx.py`) | `manuscript/meta2banalyst_manuscript.docx`, `SUPPLEMENTARY_INFORMATION.docx`, `SUPPLEMENTARY_TABLES.docx` |
-| 10 package | `scripts/build_submission_package.py` (runs steps 1–9 first) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
+| 10 package | `scripts/build_submission_package.py` (runs steps 1–9 first; assembles the vector figures as PDF and 600-dpi TIFF, the interface capture as PNG and TIFF at the capture's resolution; reads the package back and stops if a figure is missing) | `submission_package/` (not versioned), `results/source_data/*.csv`, `results/submission_package_manifest.json` |
 
 One command rebuilds and re-checks everything: `python3 scripts/build_submission_package.py`.
 Steps 0 are run by hand when the software changes; their outputs are committed
@@ -88,7 +88,7 @@ identical in all five.
 - `null_calibration.json` — null simulations against the real service functions (`scripts/null_calibration.py`, in the backend container).
 - `entity_resolution_eval.json` — perturbation probes within a study (`scripts/entity_resolution_eval.py`).
 - `llm_usage_summary.json`, `llm_usage_plan_from_paper_records.json` — the platform's metering log.
-- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit `2c27487` (2026-12-28).
+- `test_suite_summary.json`, `sample_data_acceptance.json`, `e2e_summary.json`, `deployment_check/` — tests and acceptance on the shipped commit `2d91487` (2026-12-28).
 - `zhang2026_mediation/` — Supplementary Figure 1; `fig3_validation_data.json` — earlier playbook and four-paper outcomes (Table S44).
 - `items_for_authors.json` — what still needs the authors (`submission_package/ITEMS_FOR_AUTHORS.md`).
 

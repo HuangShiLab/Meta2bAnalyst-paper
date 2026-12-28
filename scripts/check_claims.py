@@ -108,11 +108,12 @@ def main() -> int:
         n_main = bm.words(main.group(1)) - bm.words(re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0])
         ok("L2 main text (Introduction to Discussion) within 5,000 words", n_main <= 5000, f"{n_main} words")
         abstract_text = re.split(r"\n\s*\n", abst[1].lstrip(), maxsplit=1)[0]
-        n_strict = bm.words(re.sub(r"[—–-]+", " ", abstract_text))        # dash-joined pairs counted as two words
+        n_strict = bm.words(re.sub(r"[—–]+", " ", abstract_text))        # em and en dashes split; a hyphenated term stays one word
         ok("L1b abstract within 150 words with dash-joined pairs split", n_strict <= 150, f"{n_strict} words")
-        ok("C3 abstract scopes the round trip and the matrix reading",
-           all(x in abstract_text for x in ("API", "one session, cohort and image", "announced")) and "shipped planner" not in abstract_text,
-           "the abstract lacks the API path, the one-session scope or the announced-failures wording")
+        ok("C3 abstract scopes the round trip, the matrix reading and the repair",
+           all(x in abstract_text for x in ("API", "one session, cohort, image and host", "announced", "cause recorded", "a reference level or a covariate list"))
+           and "shipped planner" not in abstract_text,
+           "the abstract lacks the API path, the one-session scope, the recorded-cause wording or the repaired-parameter classes")
     n_refs = len(re.findall(r"^\s*(?:\d+\.|-)\s+\w", built.split("# References")[-1], re.M)) if "# References" in built else 0
     ok("L3 references within 50", n_refs <= 50, f"{n_refs} references")
     figures = sorted(set(re.findall(r"figures/submission/(Fig\d+)[^.)\s]*\.(?:png|pdf)", built)))
@@ -156,7 +157,7 @@ def main() -> int:
     si_path = M / "SUPPLEMENTARY_INFORMATION.md"
     if si_path.exists():
         si_text = si_path.read_text()
-        for n in (3, 4, 5):
+        for n in (3, 4, 5, 6):
             legend = re.search(rf"\*\*Supplementary Figure {n}\..*?(?=\n!\[|\n\*\*Supplementary Figure|\Z)", si_text, re.S)
             defined = set(re.findall(r"(?:^|[.;] )([a-e]), ", legend.group(0))) if legend else set()
             cited = panels_cited(body + " " + si_text.split("## Supplementary Figures")[0], n, True)
@@ -200,6 +201,19 @@ def main() -> int:
     ok("C2 cover letter scopes the review claim to the interface",
        all(re.search(r"interface", sent) for sent in re.split(r"(?<=[.;])\s+", letter) if "before anything runs" in sent),
        "a sentence shows corrections before anything runs without naming the interface")
+    # the figures the built texts embed must all be figures the package builder ships: read from the builder's own lists (VECTOR_FIGURES,
+    # CAPTURES), not from the package on disk, because the builder runs this check before it assembles the package and then reads
+    # the package back itself. The capture of Supplementary Fig. 6 was absent from the package of 2026-12-29 (only the vector
+    # figures were listed).
+    spec = importlib.util.spec_from_file_location("pkg_builder", ROOT / "scripts" / "build_submission_package.py")
+    pkg_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pkg_builder)
+    shipped = set(pkg_builder.VECTOR_FIGURES.values()) | set(pkg_builder.CAPTURES.values())
+    si_text = (M / "SUPPLEMENTARY_INFORMATION.md").read_text() if (M / "SUPPLEMENTARY_INFORMATION.md").exists() else ""
+    want_figures = ([f"Fig{n}" for n in set(re.findall(r"figures/submission/Fig(\d+)[^.)\s]*\.(?:png|pdf)", built))]
+                    + [f"Supplementary_Figure_{n}" for n in set(re.findall(r"figures/submission/SupplementaryFig(\d+)[^.)\s]*\.(?:png|pdf)", si_text))])
+    unshipped = sorted(f for f in want_figures if f not in shipped)
+    ok("C4 every figure the built texts embed is one the package builder ships", not unshipped, "no shipping rule for " + ", ".join(unshipped))
 
     # 4. typed numerals
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_literal_numbers.py")], capture_output=True, text=True)

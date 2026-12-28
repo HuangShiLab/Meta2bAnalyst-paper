@@ -783,6 +783,300 @@
    "refusal_points": 28.6
   }
  },
+ "ship": {
+  "commit": "a4de855",
+  "planner_sha": "d63b13a9",
+  "run_date": "2026-12-29",
+  "per_set": {
+   "A": {
+    "sets": [
+     "A"
+    ],
+    "n_plan": 18,
+    "n_refusal": 5,
+    "base": {
+     "exact": 11,
+     "refusals": 3
+    },
+    "it4": {
+     "exact": 14,
+     "refusals": 5
+    },
+    "ship": {
+     "exact": 14,
+     "refusals": 5
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "B": {
+    "sets": [
+     "B"
+    ],
+    "n_plan": 40,
+    "n_refusal": 46,
+    "base": {
+     "exact": 20,
+     "refusals": 24
+    },
+    "it4": {
+     "exact": 33,
+     "refusals": 42
+    },
+    "ship": {
+     "exact": 33,
+     "refusals": 42
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "C": {
+    "sets": [
+     "C"
+    ],
+    "n_plan": 12,
+    "n_refusal": 23,
+    "base": {
+     "exact": 7,
+     "refusals": 15
+    },
+    "it4": {
+     "exact": 10,
+     "refusals": 23
+    },
+    "ship": {
+     "exact": 10,
+     "refusals": 23
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "D": {
+    "sets": [
+     "D"
+    ],
+    "n_plan": 18,
+    "n_refusal": 58,
+    "base": {
+     "exact": 5,
+     "refusals": 30
+    },
+    "it4": {
+     "exact": 18,
+     "refusals": 47
+    },
+    "ship": {
+     "exact": 18,
+     "refusals": 47
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "E": {
+    "sets": [
+     "E"
+    ],
+    "n_plan": 15,
+    "n_refusal": 55,
+    "base": {
+     "exact": 4,
+     "refusals": 34
+    },
+    "it4": {
+     "exact": 5,
+     "refusals": 46
+    },
+    "ship": {
+     "exact": 5,
+     "refusals": 46
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "F": {
+    "sets": [
+     "F"
+    ],
+    "n_plan": 36,
+    "n_refusal": 55,
+    "base": {
+     "exact": 16,
+     "refusals": 30
+    },
+    "it4": {
+     "exact": 23,
+     "refusals": 37
+    },
+    "ship": {
+     "exact": 23,
+     "refusals": 36
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 1
+    }
+   },
+   "G": {
+    "sets": [
+     "G"
+    ],
+    "n_plan": 15,
+    "n_refusal": 27,
+    "base": {
+     "exact": 11,
+     "refusals": 16
+    },
+    "it4": {
+     "exact": 13,
+     "refusals": 24
+    },
+    "ship": {
+     "exact": 13,
+     "refusals": 24
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   },
+   "H": {
+    "sets": [
+     "H"
+    ],
+    "n_plan": 17,
+    "n_refusal": 50,
+    "base": {
+     "exact": 9,
+     "refusals": 37
+    },
+    "it4": {
+     "exact": 11,
+     "refusals": 42
+    },
+    "ship": {
+     "exact": 11,
+     "refusals": 42
+    },
+    "ship_vs_it4": {
+     "exact_gained": 0,
+     "exact_lost": 0,
+     "refusal_gained": 0,
+     "refusal_lost": 0
+    }
+   }
+  },
+  "all": {
+   "sets": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "n_plan": 171,
+   "n_refusal": 319,
+   "base": {
+    "exact": 83,
+    "refusals": 189
+   },
+   "it4": {
+    "exact": 127,
+    "refusals": 266
+   },
+   "ship": {
+    "exact": 127,
+    "refusals": 265
+   },
+   "ship_vs_it4": {
+    "exact_gained": 0,
+    "exact_lost": 0,
+    "refusal_gained": 0,
+    "refusal_lost": 1
+   }
+  },
+  "GH": {
+   "sets": [
+    "G",
+    "H"
+   ],
+   "n_plan": 32,
+   "n_refusal": 77,
+   "base": {
+    "exact": 20,
+    "refusals": 53
+   },
+   "it4": {
+    "exact": 24,
+    "refusals": 66
+   },
+   "ship": {
+    "exact": 24,
+    "refusals": 66
+   },
+   "ship_vs_it4": {
+    "exact_gained": 0,
+    "exact_lost": 0,
+    "refusal_gained": 0,
+    "refusal_lost": 0
+   }
+  },
+  "EFGH": {
+   "sets": [
+    "E",
+    "F",
+    "G",
+    "H"
+   ],
+   "n_plan": 83,
+   "n_refusal": 187,
+   "base": {
+    "exact": 40,
+    "refusals": 117
+   },
+   "it4": {
+    "exact": 52,
+    "refusals": 149
+   },
+   "ship": {
+    "exact": 52,
+    "refusals": 148
+   },
+   "ship_vs_it4": {
+    "exact_gained": 0,
+    "exact_lost": 0,
+    "refusal_gained": 0,
+    "refusal_lost": 1
+   }
+  },
+  "production_differs": []
+ },
  "lm_blind_all": {
   "llmv0_exact": 29,
   "llmv0_refusals": 73,
@@ -2900,6 +3194,9 @@
     "changed": 5
    }
   },
+  "v2_refusals": 352,
+  "v2_plans": 119,
+  "v2_unlabelled": 19,
   "v2_every": {
    "base": {
     "first": {
@@ -4358,6 +4655,26 @@
    "refusal_items_changed_by_model": 8
   }
  },
+ "prodsim_it4": {
+  "sets": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "handed_to_model": 37,
+  "exact": 107,
+  "n_plan": 139,
+  "refusals": 196,
+  "n_refusal": 242,
+  "plan_changed": 5,
+  "refusal_changed": 32,
+  "rule_exact": 103,
+  "rule_refusals": 200,
+  "n_items": 381
+ },
  "prompts": {
   "llmv0": {
    "sha": "a15c1706",
@@ -4511,7 +4828,7 @@
   "n_plan": 113,
   "n_ref": 268
  },
- "si_last": 57,
+ "si_last": 59,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -4840,8 +5157,8 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-28 15:33 UTC",
-   "until_local": "2026-12-19 14:25 UTC",
+   "fetched_local": "2026-12-28 18:17 UTC",
+   "until_local": "2026-12-28 15:35 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
    "ghera_legend": "through the carrying push recorded on 2026-12-16 16:29 UTC"
@@ -4907,6 +5224,13 @@
    "synonym": 1,
    "alias": 4,
    "normalized": 2
+  },
+  "three_plans": {
+   "n": 38,
+   "synonym": 15,
+   "name": 1,
+   "default": 2,
+   "unresolved": 20
   }
  },
  "coverage": {
@@ -6698,7 +7022,8 @@
     "D": 0.1036,
     "p": 0.0
    },
-   "per_run_any_pct": 9.5
+   "per_run_any_pct": 9.5,
+   "typeI_at005_pct": 4.9
   },
   "metabolite_class_enrichment": {
    "design": "1000 draws of 12 significant from 60 features, 6 balanced classes (no planted enrichment)",
@@ -6733,14 +7058,18 @@
     "coverage": 0.9575,
     "mean_ate": 1.5937,
     "bias": 0.0937
-   }
-  }
+   },
+   "coverage_cs": 95.5,
+   "coverage_cl": 95.8,
+   "bias": 0.1
+  },
+  "n_modules": 4
  },
  "tests": {
-  "passed": 1832,
+  "passed": 1845,
   "failed": 0,
   "skipped": 2,
-  "total": 1834,
+  "total": 1847,
   "planner": 399
  },
  "acceptance": {
@@ -6748,8 +7077,8 @@
   "n": 13
  },
  "e2e": {
-  "passed": 72,
-  "total": 73
+  "passed": 73,
+  "total": 74
  },
  "usage": {
   "interpret_narrative": 3,
@@ -6795,9 +7124,9 @@
   }
  },
  "ledger": {
-  "n": 126,
-  "tokens_m": 500.7,
-  "out_k": 7645,
+  "n": 129,
+  "tokens_m": 503.2,
+  "out_k": 7832,
   "planning_min": 86677,
   "planning_max": 360218
  },
@@ -6866,7 +7195,7 @@
   "lm_exact": 14
  },
  "v9": {
-  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "software_commit": "2d91b4e",
   "modules": {
    "n": 80,
    "categories": {
@@ -6934,7 +7263,8 @@
    "refusals_ok": [
     3,
     3
-   ]
+   ],
+   "steps_executed_total": 279
   },
   "builder_refusals": [
    {
@@ -6973,7 +7303,7 @@
   "builder_playbooks_where_it_refused_alike": 1,
   "determinism": {
    "procrustes_fits": 5,
-   "procrustes_spread_before": "8.6 × 10⁻⁹",
+   "procrustes_spread_before": "3.7 × 10⁻⁸",
    "procrustes_m2": "0.9096",
    "procrustes_identical_before": false,
    "procrustes_identical_after": true,
@@ -7000,6 +7330,7 @@
     "multi-site-multi-omics"
    ],
    "second_layer_refusals": 173,
+   "reason_metadata": 44,
    "reasons": {
     "needs a second omics layer": 173,
     "needs a metadata column the dataset lacks": 44,
@@ -7380,7 +7711,7 @@
  "planner_drift": {
   "evaluated_commit": "d9a2199",
   "evaluated_sha": "60646d33",
-  "shipped_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+  "shipped_commit": "2d91b4e",
   "added": 288,
   "removed": 8
  }

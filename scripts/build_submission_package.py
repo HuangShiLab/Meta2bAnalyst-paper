@@ -32,6 +32,15 @@ FIG = ROOT / "figures"
 PKG = ROOT / "submission_package"
 SD = R / "source_data"
 PLANNERS = ["base", "it1", "it2", "it3", "it4", "llmv0", "llmv1"]
+# the figures the package ships: vector figures (PDF, rendered to a 600-dpi TIFF) and, apart, screen captures shipped as taken.
+# scripts/check_claims.py reads both lists against the figures the built texts embed (the capture of Supplementary Fig. 6 was
+# absent from the package of 2026-12-29, when only the vector figures were listed).
+VECTOR_FIGURES = {"Fig1_architecture.pdf": "Fig1", "Fig2_library_matrix.pdf": "Fig2", "Fig3_builder.pdf": "Fig3", "Fig4_plans_entities.pdf": "Fig4",
+                  "Fig5_blind_evaluation.pdf": "Fig5",
+                  "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2",
+                  "SupplementaryFig3_timeline.pdf": "Supplementary_Figure_3", "SupplementaryFig4_language_model.pdf": "Supplementary_Figure_4",
+                  "SupplementaryFig5_relabel.pdf": "Supplementary_Figure_5"}
+CAPTURES = {"SupplementaryFig6_plan_card": "Supplementary_Figure_6"}     # stem under figures/submission -> name in the package (png and tiff)
 
 
 def load(p: Path):
@@ -235,11 +244,7 @@ def package() -> None:
                    check=True, capture_output=True)
     raw.unlink()
     sub = FIG / "submission"
-    names = {"Fig1_architecture.pdf": "Fig1", "Fig2_library_matrix.pdf": "Fig2", "Fig3_builder.pdf": "Fig3", "Fig4_plans_entities.pdf": "Fig4",
-             "Fig5_blind_evaluation.pdf": "Fig5",
-             "SupplementaryFig1_mediation.pdf": "Supplementary_Figure_1", "SupplementaryFig2_development_benchmark.pdf": "Supplementary_Figure_2",
-             "SupplementaryFig3_timeline.pdf": "Supplementary_Figure_3", "SupplementaryFig4_language_model.pdf": "Supplementary_Figure_4",
-             "SupplementaryFig5_relabel.pdf": "Supplementary_Figure_5"}
+    names = VECTOR_FIGURES
     with tempfile.TemporaryDirectory() as tmp:
         for src, name in names.items():
             shutil.copy(sub / src, PKG / "figures" / f"{name}.pdf")
@@ -247,6 +252,12 @@ def package() -> None:
             im = Image.open(Path(f"{tmp}/{name}-1.png"))
             im.save(PKG / "figures" / f"{name}.tiff", compression="tiff_lzw", dpi=(600, 600))
             print(f"   {name}: {im.size[0]}x{im.size[1]} px")
+    # the captures are screen captures of the interface, not vector figures: their own PNG and TIFF are shipped as taken
+    # (figures/src/suppfig6_capture.spec.ts; 300 dpi, the browser's device scale)
+    for stem, name in CAPTURES.items():
+        for ext in ("png", "tiff"):
+            shutil.copy(sub / f"{stem}.{ext}", PKG / "figures" / f"{name}.{ext}")
+            print(f"   {name} ({ext}): {Image.open(sub / f'{stem}.{ext}').size}")
     shutil.copy(R / "table1_plan_sources.md", PKG / "tables" / "Table1_plan_sources.md")
     shutil.copy(R / "supplementary_tables.md", PKG / "tables" / "supplementary_tables.md")
     for f in sorted(SD.glob("*.csv")):
@@ -262,12 +273,18 @@ def package() -> None:
         "# Submission package: Meta2bAnalyst (Nature Methods, Article)\n\n"
         "Built " + subprocess.run(["date", "+%Y-%m-%d %H:%M"], capture_output=True, text=True).stdout.strip() + " by scripts/build_submission_package.py.\n\n"
         "- text/manuscript.docx — main text with figures after the legends and tables at the end\n"
-        "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–5\n"
+        "- text/supplementary_information.docx — Supplementary Methods, Figs. 1–6\n"
         f"- text/supplementary_tables.docx — Tables S1–S{len(load(R / 'si_table_numbers.json'))} (landscape)\n"
         "- text/cover_letter.docx\n"
-        "- figures/ — Figs. 1–5 and Supplementary Figs. 1–5 as PDF (vector) and TIFF (600 dpi)\n"
+        "- figures/ — Figs. 1–5 and Supplementary Figs. 1–5 as PDF (vector) and TIFF (600 dpi); "
+        "Supplementary Fig. 6, a screen capture of the interface, as PNG and TIFF at the capture's 300 dpi\n"
         "- source_data/ — one CSV per figure panel\n"
         "- ITEMS_FOR_AUTHORS.md — what still needs the authors\n")
+    # the assembled package is read back: every figure the lists name is present in every form it is shipped in
+    absent = [f"{name}.{ext}" for name in VECTOR_FIGURES.values() for ext in ("pdf", "tiff") if not (PKG / "figures" / f"{name}.{ext}").exists()]
+    absent += [f"{name}.{ext}" for name in CAPTURES.values() for ext in ("png", "tiff") if not (PKG / "figures" / f"{name}.{ext}").exists()]
+    if absent:
+        sys.exit("figures missing from the assembled package: " + ", ".join(absent))
     manifest = {str(p.relative_to(PKG)): {"sha256": sha(p), "bytes": p.stat().st_size}
                 for p in sorted(PKG.rglob("*")) if p.is_file()}
     (R / "submission_package_manifest.json").write_text(json.dumps(manifest, indent=1))

@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "what": "the planner file of the platform's release commit, run once on every frozen request set after the evaluations",
+  "commit": "a4de855",
+  "commit_date": "2026-12-28T23:57:37+08:00",
+  "planner_py_sha256": "d63b13a9f9d2aae5446874a28a382106f8c2ba8b4b268a72bdb28c4a0b790f7f",
+  "planner_file": "backend/app/agent/planner.py",
+  "run_date": "2026-12-29",
+  "modes": [
+   "rule",
+   "production"
+  ],
+  "network": "none",
+  "llm_key": "not configured in the container",
+  "command": "docker run --rm --network none -v <git-archive snapshot>/backend/app:/app/app:ro meta2banalyst-backend:local python /ps/heldout_benchmark.py --mode {rule,production} --tag {S}_ship --items /pb/heldout_{S}_items.json --outdir /pb",
+  "blinding": "the file postdates every set, so no cell is blind to it; the run measures the release, it does not enter the blinded comparisons",
+  "rows": {
+   "heldout_A_ship_rule.json": "rule-mode rows of set A",
+   "heldout_A_ship_production.json": "production-mode rows of set A",
+   "heldout_B_ship_rule.json": "rule-mode rows of set B",
+   "heldout_B_ship_production.json": "production-mode rows of set B",
+   "heldout_C_ship_rule.json": "rule-mode rows of set C",
+   "heldout_C_ship_production.json": "production-mode rows of set C",
+   "heldout_D_ship_rule.json": "rule-mode rows of set D",
+   "heldout_D_ship_production.json": "production-mode rows of set D",
+   "heldout_E_ship_rule.json": "rule-mode rows of set E",
+   "heldout_E_ship_production.json": "production-mode rows of set E",
+   "heldout_F_ship_rule.json": "rule-mode rows of set F",
+   "heldout_F_ship_production.json": "production-mode rows of set F",
+   "heldout_G_ship_rule.json": "rule-mode rows of set G",
+   "heldout_G_ship_production.json": "production-mode rows of set G",
+   "heldout_H_ship_rule.json": "rule-mode rows of set H",
+   "heldout_H_ship_production.json": "production-mode rows of set H"
+  },
+  "log": "the run log is kept with the session evidence (shipped_planner_a4de855.log)",
+  "commit_role": "the tree the run was made from; the planner file is byte-identical at 2936e75 and 2d91b4e, the release commit (verified by git show <commit>:backend/app/agent/planner.py | sha256sum)",
+  "same_file_at": [
+   "a4de855",
+   "2936e75",
+   "2d91b4e"
+  ]
+ }
+}

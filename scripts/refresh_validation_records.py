@@ -36,10 +36,11 @@ def main() -> int:
     a = ap.parse_args()
 
     # ── backend test suite ──
-    last = Path(a.pytest_log).read_text().strip().splitlines()[-1]
-    m = re.search(r"(\d+) passed(?:, (\d+) skipped)?(?:, (\d+) failed)?(?:, (\d+) error)?(?:, (\d+) warnings)? in ([\d.]+)s", last)
+    # the summary line is looked for anywhere in the log: the embedded R prints a few lines after pytest has reported (run of 2026-12-29)
+    summary = re.compile(r"(\d+) passed(?:, (\d+) skipped)?(?:, (\d+) failed)?(?:, (\d+) error)?(?:, (\d+) warnings)? in ([\d.]+)s")
+    m = next((summary.search(line) for line in reversed(Path(a.pytest_log).read_text().strip().splitlines()) if summary.search(line)), None)
     if not m:
-        sys.exit(f"cannot read the pytest summary line: {last!r}")
+        sys.exit("cannot read the pytest summary line")
     passed, skipped, failed, errors, _, secs = m.groups()
     skips = re.findall(r"SKIPPED \[\d+\] [^:]+:\d+: (.+)", Path(a.pytest_log).read_text())
     ts = {
@@ -70,9 +71,9 @@ def main() -> int:
         out["did_not_run"] = int(m3.group(1)) if m3 else 0
         return out
 
+    parts = [read(log) for log in a.e2e_log]
     local = {"passed": 0, "skipped": 0, "failed": 0, "did_not_run": 0, "per_spec": {}}
-    for log in a.e2e_log:
-        part = read(log)
+    for part in parts:
         for k in ("passed", "skipped", "failed", "did_not_run"):
             local[k] += part[k]
         for spec, n in part["per_spec"].items():
@@ -81,15 +82,18 @@ def main() -> int:
     local["total"] = local["passed"] + local["skipped"] + local["failed"]
     github["total"] = github["passed"] + github["skipped"] + github["failed"]
     total = local["passed"] + local["skipped"] + local["failed"]
-    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: {local['passed']} of {total} "
-                f"flows passed and none failed; the one skipped flow, {SKIP_REASON}; the hosted continuous-integration run of the same commit "
-                f"passed {github['passed']} of {github['total']} with the same skip.")
+    dev_flows = sum(parts[0][k] for k in ("passed", "skipped", "failed"))
+    nokey_flows = sum(parts[1][k] for k in ("passed", "skipped", "failed")) if len(parts) > 1 else 0
+    # passed, skipped and failed are counted from the logs; the skip is named with its cause (round-3 review)
+    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: {local['passed']} passed, "
+                f"{local['skipped']} skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) "
+                f"and none failed; the hosted continuous-integration run of the same commit passed {github['passed']} of {github['total']} with the same skip.")
     if local["failed"] or local["did_not_run"] or local["skipped"] != 1 or github["failed"]:
         sys.exit(f"the end-to-end logs are not clean: local {local}, github {github}")
     e2e = {
         "_meta": (f"Playwright browser end-to-end suite of the software repository on {a.date}, software commit {a.commit}. Local: the development "
-                  "stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (71 flows), and a "
-                  "throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is "
+                  f"stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access ({dev_flows} flows), and a "
+                  f"throwaway stack without a language-model key (http://localhost:8180) for paper2agent ({nokey_flows} flows; the full chain needs a key and is "
                   "skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. "
                   "The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit "
                   "had finished."),

@@ -77,15 +77,25 @@ def main() -> int:
     for dname, d in by_dataset.items():
         d["top_reasons"] = reasons[dname].most_common(6)
     modules = sorted({c["module"] for c in cells})
+    # the dataset-level parameters a plan would carry for each dataset: the distinct values the cells' own
+    # records hold for the columns a user of that dataset would name (Table S{matrix_params})
+    DATASET_KEYS = ("group_column", "reference_group", "case_group", "subject_column", "time_column", "site_column", "outcome_column", "covariates")
+    params_by_dataset: dict = {}
+    for c in cells:
+        seen = params_by_dataset.setdefault(c["dataset"], {k: [] for k in DATASET_KEYS})
+        for k in DATASET_KEYS:
+            v = (c.get("params") or {}).get(k)
+            if v not in seen[k]:
+                seen[k].append(v)
     out = {
         "_meta": {"software_commit": a.commit, "title_note": a.title_note,
                   "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
-                  "rule": "complete: module returned a result; refused: module returned an error naming a missing input or a condition; crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
+                  "rule": "complete: module returned a result; refused: the driver caught an error, whatever its text (whether the text names the missing input or the condition is a separate reading, described in the Methods); crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
                   "condition_rules": [name for name, _ in CONDITIONS]},
         "n_datasets": len(by_dataset), "n_modules": len(modules), "cells": len(cells),
         "complete": sum(d["complete"] for d in by_dataset.values()), "refused": sum(d["refused"] for d in by_dataset.values()),
         "crash": sum(d["crash"] for d in by_dataset.values()), "skipped": sum(d["skipped"] for d in by_dataset.values()),
-        "datasets": list(by_dataset), "modules": modules, "by_dataset": by_dataset,
+        "datasets": list(by_dataset), "modules": modules, "by_dataset": by_dataset, "params_by_dataset": params_by_dataset,
         "all_reasons": Counter({k: sum(cnt[k] for cnt in reasons.values()) for k in set().union(*[set(c) for c in reasons.values()])}).most_common() if reasons else [],
     }
     V9.mkdir(parents=True, exist_ok=True)

@@ -1,30 +1,30 @@
 {
- "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-28, software commit 2c2748721052a046c18062e20dbba1f6e32bf2df. Local: the development stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (71 flows), and a throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished.",
- "date": "2026-12-28",
- "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
+ "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-29, software commit 2d91b4e747172c9fcfc07e5fa084442e561a100c. Local: the development stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (72 flows), and a throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished.",
+ "date": "2026-12-29",
+ "software_commit": "2d91b4e747172c9fcfc07e5fa084442e561a100c",
  "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
- "total": 73,
- "passed": 72,
+ "total": 74,
+ "passed": 73,
  "failed": 0,
  "skipped": 1,
  "local": {
-  "passed": 72,
+  "passed": 73,
   "skipped": 1,
   "failed": 0,
   "did_not_run": 0,
   "per_spec": {
    "mcp_access": 1,
    "modules": 56,
-   "paper_saved_plan": 2,
+   "paper_saved_plan": 3,
    "playbooks": 2,
    "upload": 9,
    "workflow_builder": 1,
    "paper2agent": 2
   },
-  "total": 73
+  "total": 74
  },
  "github": {
-  "run": "https://github.com/HuangShiLab/Meta2bAnalyst/actions/runs/52306024719",
+  "run": "52345703802",
   "passed": 59,
   "skipped": 1,
   "failed": 0,
@@ -41,5 +41,5 @@
  "skipped_flows": [
   "e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"
  ],
- "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: 72 of 73 flows passed and none failed; the one skipped flow, the paper2agent full chain, needs a language-model key and is skipped where none is configured (the no-key stack; the hosted runner); the hosted continuous-integration run of the same commit passed 59 of 60 with the same skip."
+ "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the shipped commit: 73 passed, 1 skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) and none failed; the hosted continuous-integration run of the same commit passed 59 of 60 with the same skip."
 }

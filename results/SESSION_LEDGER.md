@@ -6,7 +6,7 @@ Model, derived from the start time (the runtime records no model per session; th
 
 | model | sessions | tokens |
 |---|---|---|
-| GLM-5.4 | 63 | 126.2 M |
+| GLM-5.4 | 66 | 128.7 M |
 | GLM-5.3 | 63 | 374.6 M |
 
 | started | ended | min | model | tokens (input, of which cache read / output) | tool uses | kind | brief (words) |
@@ -137,6 +137,9 @@ Model, derived from the start time (the runtime records no model per session; th
 | 12-28 22:38:17 | 22:54:30 | 16.2 | GLM-5.4 | 591,925 (457,920) / 61,994 | 13 | review | 674 |
 | 12-28 23:06:34 | 23:12:17 | 5.7 | GLM-5.4 | 250,963 (188,736) / 42,730 | 12 | coverage audit | 331 |
 | 12-28 23:06:34 | 23:09:58 | 3.4 | GLM-5.4 | 215,666 (145,856) / 22,686 | 6 | coverage audit | 302 |
+| 12-28 23:37:04 | 23:49:21 | 12.3 | GLM-5.4 | 720,505 (573,440) / 72,411 | 14 | review | 718 |
+| 12-28 23:37:04 | 23:48:40 | 11.6 | GLM-5.4 | 742,519 (635,008) / 41,485 | 15 | review | 702 |
+| 12-28 23:37:04 | 23:49:18 | 12.2 | GLM-5.4 | 846,831 (703,872) / 72,766 | 13 | review | 674 |
 
-126 sessions since 2026-12-13; 500.7 million tokens in total, of which 476.1 million were cache reads and 7645 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
+129 sessions since 2026-12-13; 503.2 million tokens in total, of which 478.0 million were cache reads and 7832 thousand were output. Every session's first message is kept verbatim under `results/session_ledger/briefs/` (file name = start time and session).
 

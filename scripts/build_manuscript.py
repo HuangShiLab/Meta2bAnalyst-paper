@@ -137,6 +137,10 @@ def fmt(val, f: str) -> str:
         return f"{val[0]:+.1f} to {val[1]:+.1f}".replace("-", "−")
     if f == "short":                  # a commit hash -> its first seven characters
         return str(val)[:7]
+    if f == "comm":                   # an integer with its thousands separator -> "5,996"
+        return f"{int(val):,}"
+    if f == "f2":                     # two decimals -> "0.10"
+        return f"{float(val):.2f}"
     if f == "joinint":                # list of ints -> "40, 35, 30 and 21"
         return fmt([str(int(x)) for x in val], "join")
     if f == "pcts":                   # list of percents -> "28%, 21%, 4% and 0%"; floats keep one decimal (29.2%, 25.3%, 2.5% and 5.1%)

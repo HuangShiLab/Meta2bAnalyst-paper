@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "software_commit": "2c2748721052a046c18062e20dbba1f6e32bf2df",
-  "module_registry_py_sha256": "27ed818e406989a4401b8a8b3e38aee7eda90250fb8f4ade9bf12926990f324e",
+  "software_commit": "2d91b4e",
+  "module_registry_py_sha256": "d7d7d96e36b94415a8150a9855358fba9d42df6df3bbce4842df85a64387fc18",
   "fidelity_values": {
    "reimplementation": 12,
    "not stated": 49,
@@ -748,7 +748,8 @@
    },
    "constraints": [
     "Exactly two group levels (a case_group/reference_group pair picks two of a multi-level column)",
-    "No covariate adjustment or random effects (v1) -- NOT the R DiPPER package"
+    "No covariate adjustment or random effects (v1) -- NOT the R DiPPER package",
+    "Per-feature values are posterior tail probabilities under a Jeffreys prior, not frequentist P values (null calibration: 4.9% below 0.05 where 5% are expected; distribution not uniform, KS D = 0.10); the result carries a calibration note"
    ],
    "depends_on": [],
    "fidelity": "not stated",
@@ -1759,7 +1760,8 @@
    },
    "constraints": [
     "Class annotation is rule-based v1 on chemical names (not HMDB-ID lookup)",
-    "Enrichment runs on the classifiable subset; unmapped features are listed, never hidden"
+    "Enrichment runs on the classifiable subset; unmapped features are listed, never hidden",
+    "With few features the hypergeometric P values are conservative (null calibration: 2.0% of class P values below 0.05 where 5% are expected, 12 significant of 60 features); the result carries a calibration note"
    ],
    "depends_on": [],
    "fidelity": "not stated",

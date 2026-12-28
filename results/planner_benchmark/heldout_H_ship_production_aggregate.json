@@ -1,0 +1,295 @@
+{
+ "label": "H_ship",
+ "n_items": 67,
+ "n_module_items": 17,
+ "macro": {
+  "precision": 0.7647,
+  "recall": 0.8824,
+  "f1": 0.804
+ },
+ "micro": {
+  "precision": 0.8,
+  "recall": 0.8889,
+  "f1": 0.8421
+ },
+ "exact_items": 11,
+ "exact_rate_wilson95": [
+  0.413,
+  0.827
+ ],
+ "refusals_correct": 42,
+ "refusals_total": 50,
+ "refusal_rate_wilson95": [
+  0.715,
+  0.917
+ ],
+ "by_tier": {
+  "low": {
+   "n_module_items": 11,
+   "macro": {
+    "precision": 0.7273,
+    "recall": 0.9091,
+    "f1": 0.788
+   },
+   "micro": {
+    "precision": 0.7143,
+    "recall": 0.9091,
+    "f1": 0.8
+   },
+   "exact_items": 6,
+   "exact_rate_wilson95": [
+    0.28,
+    0.787
+   ]
+  },
+  "mid": {
+   "n_module_items": 5,
+   "macro": {
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889
+   },
+   "exact_items": 4,
+   "exact_rate_wilson95": [
+    0.376,
+    0.964
+   ]
+  },
+  "high": {
+   "n_module_items": 1,
+   "macro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "micro": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "exact_items": 1,
+   "exact_rate_wilson95": [
+    0.207,
+    1.0
+   ]
+  }
+ },
+ "by_language": {
+  "en": {
+   "n_module_items": 6,
+   "macro": {
+    "precision": 0.5833,
+    "recall": 0.6667,
+    "f1": 0.6112
+   },
+   "micro": {
+    "precision": 0.8,
+    "recall": 0.6667,
+    "f1": 0.7273
+   },
+   "exact_items": 3,
+   "exact_rate_wilson95": [
+    0.188,
+    0.812
+   ]
+  },
+  "zh": {
+   "n_module_items": 11,
+   "macro": {
+    "precision": 0.8636,
+    "recall": 1.0,
+    "f1": 0.9092
+   },
+   "micro": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889
+   },
+   "exact_items": 8,
+   "exact_rate_wilson95": [
+    0.434,
+    0.903
+   ]
+  }
+ },
+ "non_perfect": [
+  {
+   "item_id": "HH07",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "cross_correlation"
+   ],
+   "planned": [
+    "cross_correlation",
+    "heatmap"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HH09",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HH10",
+   "tier": "high",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_pcoa"
+   ]
+  },
+  {
+   "item_id": "HH12",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "item_id": "HH22",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "metabolome_alpha"
+   ],
+   "planned": [
+    "metabolome_alpha",
+    "microbiome_alpha"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HH23",
+   "tier": "mid",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "microbiome_alpha"
+   ],
+   "extra": [],
+   "planned": [],
+   "got_refusal": true
+  },
+  {
+   "item_id": "HH26",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "pathway_kegg"
+   ],
+   "planned": [
+    "functional_prediction",
+    "pathway_kegg"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HH29",
+   "tier": "high",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": []
+  },
+  {
+   "item_id": "HH31",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "omics_qc"
+   ]
+  },
+  {
+   "item_id": "HH33",
+   "tier": "mid",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "opls_da"
+   ]
+  },
+  {
+   "item_id": "HH34",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 1.0,
+   "precision": 0.5,
+   "f1": 0.667,
+   "missing": [],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolome_marker",
+    "pathway_kegg"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HH45",
+   "tier": "low",
+   "kind": "modules",
+   "recall": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "missing": [
+    "pathway_kegg"
+   ],
+   "extra": [
+    "metabolome_marker"
+   ],
+   "planned": [
+    "metabolome_marker"
+   ],
+   "got_refusal": false
+  },
+  {
+   "item_id": "HH51",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "paired_differential_test"
+   ]
+  },
+  {
+   "item_id": "HH66",
+   "tier": "low",
+   "kind": "refusal",
+   "got_refusal": false,
+   "planned": [
+    "microbiome_alpha",
+    "microbiome_marker",
+    "microbiome_pcoa",
+    "network_sparcc",
+    "permanova"
+   ]
+  }
+ ]
+}

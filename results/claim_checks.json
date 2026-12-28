@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 33,
+ "n_checks": 35,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -25,12 +25,12 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "148 words"
+   "detail": "150 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "3832 words"
+   "detail": "4489 words"
   },
   {
    "id": "L1b abstract within 150 words with dash-joined pairs split",
@@ -38,9 +38,9 @@
    "detail": "150 words"
   },
   {
-   "id": "C3 abstract scopes the round trip and the matrix reading",
+   "id": "C3 abstract scopes the round trip, the matrix reading and the repair",
    "ok": true,
-   "detail": "the abstract lacks the API path, the one-session scope or the announced-failures wording"
+   "detail": "the abstract lacks the API path, the one-session scope, the recorded-cause wording or the repaired-parameter classes"
   },
   {
    "id": "L3 references within 50",
@@ -100,7 +100,7 @@
   {
    "id": "L6 Fig4: every panel its legend defines is cited in the text",
    "ok": true,
-   "detail": "defined [], cited ['a', 'b', 'c', 'd', 'e']"
+   "detail": "defined [], cited as a whole"
   },
   {
    "id": "L6 Fig5: every panel its legend defines is cited in the text",
@@ -121,6 +121,11 @@
    "id": "L6 Supplementary Fig. 5: every panel its legend defines is cited",
    "ok": true,
    "detail": "defined ['b', 'c', 'd'], cited as a whole"
+  },
+  {
+   "id": "L6 Supplementary Fig. 6: every panel its legend defines is cited",
+   "ok": true,
+   "detail": "defined [], cited as a whole"
   },
   {
    "id": "S5 the planner's iterations are called revisions in the Results and Table 1",
@@ -163,9 +168,14 @@
    "detail": "a sentence shows corrections before anything runs without naming the interface"
   },
   {
+   "id": "C4 every figure the built texts embed is one the package builder ships",
+   "ok": true,
+   "detail": "no shipping rule for "
+  },
+  {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "94 typed numerals in the manuscript source: 45 data-like (each allow-listed with a reason), 49 years, labels, identifiers or digests."
+   "detail": "116 typed numerals in the manuscript source: 61 data-like (each allow-listed with a reason), 55 years, labels, identifiers or digests."
   }
  ]
 }

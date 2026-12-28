@@ -47,8 +47,10 @@ RUNS = [(r, label.replace("N steps", f"{_STEPS[r]} steps")) for r, label in (
         ("lloydprice2019_ibd@huang2021_261", "IBD plan\n(gingival cohort), N steps"),
         ("zhou2019_prediabetes@huang2021_261", "Prediabetes plan\n(gingival cohort), N steps"),
         ("shibl2025_oral_obesity@huang2021_261", "Obesity plan\n(gingival cohort), N steps"))]
-PAPERS = [("huang2021_mbio", "Huang 2021"), ("lloydprice2019_ibd", "Lloyd-Price 2019"),
-          ("zhou2019_prediabetes", "Zhou 2019"), ("shibl2025_oral_obesity", "Shibl 2025")]
+# the label is the name the plans go by in b and in the text; four names of the first author and
+# year ran into one another at print size (Lloyd-Price 2019 is wider than one bar's slot)
+PAPERS = [("huang2021_mbio", "Huang 2021"), ("lloydprice2019_ibd", "IBD"),
+          ("zhou2019_prediabetes", "Prediabetes"), ("shibl2025_oral_obesity", "Obesity")]
 CATS = [("planned, same", "planned with the paper's parameters", GREEN), ("planned, different", "planned differently", AMBER),
         ("planned, partial", "planned in part", AMBER_MID), ("not planned", "not planned", LGRAY)]
 METHOD = {"exact": ("identical name", GREEN), "synonym": ("role synonym", BLUE), "normalized": ("name normalized", LAVENDER)}
@@ -73,42 +75,47 @@ def main(output: str = "Fig5_plans_entities") -> None:
     fig = plt.figure(figsize=(W_DOUBLE, 228 * MM))
     gs = fig.add_gridspec(3, 2, height_ratios=[0.78, 1.0, 0.72], width_ratios=[1.22, 1.0], hspace=0.44, wspace=0.56, left=0.075, right=0.985, top=0.905, bottom=0.075)
 
-    # ── a: coverage by level ───────────────────────────────────────
+    # ── a: coverage of each Methods section by its frozen plan ──────
+    # one stacked bar per paper in four verdict classes; the four counts are repeated as text in
+    # the label's last line (the legend's order), because at print size a two-unit green segment
+    # beside a thirteen-unit amber one was read as the wrong class (round-3 review)
     ax = fig.add_subplot(gs[0, 0])
     panel_label(ax, "a", dx=-0.1, dy=0.03)
     verdict = {(p["paper"], it["n"]): it["verdict"] for p in cov["papers"] for it in p["items"]}
-    cnt = Counter((r["paper"], r["level"], verdict[(r["paper"], r["n"])]) for r in lvl)
+    cnt = Counter((r["paper"], verdict[(r["paper"], r["n"])]) for r in lvl)
     steps = {r.split("@")[0]: n for r, n in _STEPS.items()}          # the plan's own steps, from the fixtures
     n_an = {p["paper"]: p["analyses_in_methods"] for p in cov["papers"]}
     for i, (paper, name) in enumerate(PAPERS):
-        for q, level in enumerate(("before a table", "on a table")):
-            x = i * 2.6 + q
-            bottom, total = 0, sum(cnt[(paper, level, k)] for k, _, _ in CATS)
-            for key, _, colour in CATS:
-                v = cnt[(paper, level, key)]
-                if v:
-                    ax.bar(x, v, width=0.82, bottom=bottom, color=colour, edgecolor="white", linewidth=0.6)
-                    if v >= 5:
-                        ax.text(x, bottom + v / 2, str(v), ha="center", va="center", fontsize=FS, color="white" if colour is GREEN else INK)
-                    bottom += v
-            ax.text(x, total + 0.8, str(total), ha="center", va="bottom", fontsize=FS, color=INK)
-    ax.set_xticks([i * 2.6 + 0.5 for i in range(len(PAPERS))])
-    ax.set_xticklabels([f"{name}\n{n_an[p]} analyses\n{steps[p]}-step plan" for p, name in PAPERS], fontsize=FS, linespacing=1.15)
+        bottom = 0
+        for key, _, colour in CATS:
+            v = cnt.get((paper, key), 0)
+            if v:
+                ax.bar(i, v, width=0.62, bottom=bottom, color=colour, edgecolor="white", linewidth=0.8)
+                if v >= 4:
+                    ax.text(i, bottom + v / 2, str(v), ha="center", va="center", fontsize=FS, color="white" if colour is GREEN else INK)
+                bottom += v
+        ax.text(i, bottom + 0.8, str(bottom), ha="center", va="bottom", fontsize=FS, color=INK)
+    ax.set_xticks(range(len(PAPERS)))
+    ax.set_xticklabels([f"{name}\n{n_an[p]} analyses\n{steps[p]}-step plan\n" + "/".join(str(cnt.get((p, k), 0)) for k, _, _ in CATS)
+                        for p, name in PAPERS], fontsize=FS, linespacing=1.15)
     ax.tick_params(axis="x", length=0, pad=3)
-    ax.set_xlim(-0.6, (len(PAPERS) - 1) * 2.6 + 1.6)
+    ax.set_xlim(-0.6, len(PAPERS) - 0.4)
     ax.set_ylabel("Analyses in the paper's Methods section")
     tot = Counter(verdict.values())
-    ax.text(0.99, 0.97, f"All four Methods sections:\n{tot['planned, same']} with the paper's parameters\n{tot['planned, different'] + tot['planned, partial']} differently or in part\n{tot['not planned']} not planned",
+    # the pooled counts sit above the tallest bar, right-aligned: at the left they ran into the
+    # total of the second bar
+    ax.text(0.985, 0.985, f"All four Methods sections: {tot['planned, same']} with the paper's parameters,\n"
+            f"{tot['planned, different'] + tot['planned, partial']} differently or in part, {tot['not planned']} not planned",
             transform=ax.transAxes, ha="right", va="top", fontsize=FS, color=GRAY, linespacing=1.3)
-    ax.set_ylim(0, 66)
+    ax.set_ylim(0, 71)
     ax.legend(handles=[Patch(facecolor=c, label=l) for _, l, c in (("planned, same", "with the paper's parameters", GREEN), ("planned, different", "differently", AMBER),
-                                                                  ("planned, partial", "in part", AMBER_MID), ("not planned", "not planned", LGRAY))],
+                                                                  ("planned, partial", "in part", AMBER_MID), ("planned, not planned" if False else "not planned", "not planned", LGRAY))],
               loc="lower left", bbox_to_anchor=(0.0, 1.0), borderaxespad=0.0, ncol=4, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
-              title="each paper: left bar, analyses before a table; right bar, on a table. Analyses:", title_fontsize=FS)
+              title="bar from the bottom, and the label's last line:\nthe legend's order", title_fontsize=FS)
 
     # ── b: entity tiers per run ───────────────────────────────────
     ax = fig.add_subplot(gs[0, 1])
-    panel_label(ax, "b", dx=-0.12, dy=0.03)
+    panel_label(ax, "b", dx=-0.17, dy=0.03)
     # the row label carries both bases: the plan's steps and the entities its steps name (a step names
     # several entities, a plot step none), so that a step count is never read as a bar length
     totals = {run: sum(1 for r in ent["rows"] if r["run"] == run) for run, _ in RUNS}
@@ -136,8 +143,10 @@ def main(output: str = "Fig5_plans_entities") -> None:
     ax.set_xticks([0, 5, 10, 15])
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
+    # a plain-language title over the tier names, which are the Methods' correction kinds (round-3 review)
     ax.legend(handles=[Patch(facecolor=TIER[k][1], label=TIER[k][0]) for k in ("exact", "name", "synonym", "default_reference", "unresolved")],
-              loc="lower left", bbox_to_anchor=(-0.12, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8)
+              loc="lower left", bbox_to_anchor=(-0.06, 1.0), borderaxespad=0.0, ncol=3, handlelength=1.0, handletextpad=0.3, columnspacing=0.8,
+              title="what became of each named value", title_fontsize=FS)
 
     # ── c: own-data comparison ─────────────────────────────────────
     ax = fig.add_subplot(gs[1, :])
@@ -282,9 +291,12 @@ def main(output: str = "Fig5_plans_entities") -> None:
     ax.set_xlabel("% of the schema's probes whose column has a counterpart\nin the target schema that were resolved to it")
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
+    # the title carries the pooled counts: at print resolution a reader took five rows for six
+    # and could not reconcile them with the text (round-3 review)
+    n_right = sum(1 for x in with_c if x["verdict"] == "right hit")
     ax.legend(handles=[Patch(facecolor=GREEN, label="right hit"), Patch(facecolor=AMBER, label="miss")],
               loc="lower left", bbox_to_anchor=(-0.42, 1.0), borderaxespad=0.0, ncol=2, handlelength=1.0, handletextpad=0.3, columnspacing=1.0,
-              title=f"{sm['probes_with_counterpart']} probes with a counterpart", title_fontsize=FS)
+              title=f"{sm['probes_with_counterpart']} probes with a counterpart: {n_right} right hits, {len(with_c) - n_right} misses", title_fontsize=FS)
     save(fig, output)
 
 
