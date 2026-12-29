@@ -20,7 +20,7 @@ software source is in
   and entity-resolution evaluations, the second coverage audit, the second
   blind audit of every paper's coverage and its agreement with the first
   (`paper_plan_provenance/coverage_second/`), generated Table 1 and
-  Supplementary Tables S1–S66, LLM usage extracts, mediation ground truth.
+  Supplementary Tables S1–S67, LLM usage extracts, mediation ground truth.
 - `figures/`: publication figures (five main figures and six supplementary
   figures in pdf/svg/png/tiff, the sixth a screen capture of the plan-review
   interface, regenerated from the frozen JSONs by
@@ -86,7 +86,11 @@ software source is in
   the whole matrix was then run again under that second derivation, in the
   backend image of the release commit with the same driver
   (`results/v9/matrix_mapping_second/`, the 720 re-run cells under
-  `sensitivity/`; `scripts/matrix_mapping_second.py`).
+  `sensitivity/`; `scripts/matrix_mapping_second.py`). Whether every commit that
+  fixed a defect the matrix exposed is contained in the release commit whose
+  record is distributed is computed by `scripts/fix_ancestry.py`
+  (`results/v9/fix_ancestry.json`; the column "In the release commit" of the
+  defects table).
 - Which modules state in their result what computed it: every module run
   once more through the matrix driver in the backend image at the release
   commit and its whole result searched for an engine statement

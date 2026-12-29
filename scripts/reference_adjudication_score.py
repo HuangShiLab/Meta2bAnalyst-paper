@@ -41,7 +41,11 @@ SETS = {"A": {"base": "prefix", "it1": "postfix", "it2": "post2", "it3": "post3"
 SETS["D"] = {"base": "base", "it1": "it1", "it2": "it2", "it3": "it3", "it4": "post4"}
 for _s in "EFGH":                      # sets measured after all five versions were frozen
     SETS[_s] = dict(_IDENT)
-VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0", "llmv1"]
+# the planner file the platform ships was run once on every set after the evaluations (heldout_ship_run.json); its flags are
+# scored here under both label sets too, so that its absolute level is reported under the second labels (round-7 review, R2-M4)
+for _s in SETS:
+    SETS[_s]["ship"] = "ship"
+VERSIONS = ["base", "it1", "it2", "it3", "it4", "llmv0", "llmv1", "ship"]
 SCAFFOLD = {"data_validator", "normalization", "imputation", "report_generator"}
 REASONS_UPSTREAM = {"before an abundance table"}
 

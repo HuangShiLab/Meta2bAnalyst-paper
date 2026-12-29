@@ -1106,7 +1106,19 @@
     "refusal_lost": 1
    }
   },
-  "production_differs": []
+  "production_differs": [],
+  "without_set_A_v2": {
+   "exact": 79,
+   "n_plan": 110,
+   "refusals": 261,
+   "n_refusal": 341
+  },
+  "without_set_A_v2_it4": {
+   "exact": 79,
+   "n_plan": 110,
+   "refusals": 262,
+   "n_refusal": 341
+  }
  },
  "lm_blind_all": {
   "llmv0_exact": 29,
@@ -3599,6 +3611,12 @@
     "n_plan": 119,
     "refusals": 320,
     "n_refusal": 352
+   },
+   "ship": {
+    "exact": 88,
+    "n_plan": 119,
+    "refusals": 266,
+    "n_refusal": 352
    }
   },
   "first_all": {
@@ -3642,6 +3660,12 @@
     "exact": 135,
     "n_plan": 171,
     "refusals": 303,
+    "n_refusal": 319
+   },
+   "ship": {
+    "exact": 127,
+    "n_plan": 171,
+    "refusals": 265,
     "n_refusal": 319
    }
   }
@@ -4839,6 +4863,25 @@
   "exact_gain": 4,
   "refusal_gain": -4
  },
+ "prodsim_it4_noA": {
+  "sets": [
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "handed_to_model": 35,
+  "exact": 93,
+  "n_plan": 121,
+  "refusals": 191,
+  "n_refusal": 237,
+  "rule_exact": 89,
+  "rule_refusals": 195,
+  "n_items": 358,
+  "exact_gain": 4,
+  "refusal_gain": -4
+ },
  "prompts": {
   "llmv0": {
    "sha": "a15c1706",
@@ -4994,6 +5037,24 @@
   2.5,
   2.6
  ],
+ "repair_strict_sets": [
+  "C, D, E, F, G, H",
+  "D, E, F, G, H",
+  "E, F, G, H",
+  "E, F, G, H"
+ ],
+ "repair_strict_open_list": [
+  "C 8; D 28; E 21; F 25; G 11; H 13",
+  "D 26; E 15; F 20; G 5; H 13",
+  "E 9; F 19; G 4; H 8",
+  "E 9; F 18; G 4; H 8"
+ ],
+ "set_a_commit": {
+  "items": "0bb14be",
+  "items_time": "2026-12-13 23:52:32",
+  "first_run": "0bb14be",
+  "first_run_time": "2026-12-13 23:52:32"
+ },
  "repair_first": {
   "ref_gained": 31,
   "ref_lost": 12,
@@ -5010,7 +5071,7 @@
   "n_plan": 113,
   "n_ref": 268
  },
- "si_last": 66,
+ "si_last": 67,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -5339,7 +5400,7 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-28 23:02 UTC",
+   "fetched_local": "2026-12-28 23:58 UTC",
    "until_local": "2026-12-28 15:35 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
@@ -5413,6 +5474,12 @@
    "name": 1,
    "default": 2,
    "unresolved": 20
+  },
+  "bundled": {
+   "n": 10,
+   "synonym": 1,
+   "name": 9,
+   "unresolved": 0
   }
  },
  "coverage": {
@@ -9242,9 +9309,9 @@
   }
  },
  "ledger": {
-  "n": 143,
-  "tokens_m": 514.0,
-  "out_k": 8454,
+  "n": 147,
+  "tokens_m": 520.5,
+  "out_k": 8680,
   "planning_min": 86677,
   "planning_max": 360218
  },
@@ -9304,6 +9371,10 @@
     "rule_exact": 0,
     "lm_exact": 0
    }
+  },
+  "rule_run": {
+   "mode": "deterministic, in container m2b-c4 (software commit d9a2199, iteration 4)",
+   "model": null
   },
   "rule_silent_plans": 17,
   "lm_clarified": 15,
@@ -10386,6 +10457,17 @@
    "fault_signatures": 0,
    "read_texts_identical_to_release_matrix": true
   },
+  "completed_summary": {
+   "numeric": 241,
+   "no_numeric": 219,
+   "modules_no_numeric": 35
+  },
+  "second_reading": {
+   "n_cells": 74,
+   "n_flagged": 3,
+   "n_unjudgeable": 29,
+   "n_judged": 45
+  },
   "demos": {
    "n": 7,
    "n_public": 3,
@@ -10542,6 +10624,8 @@
    "roles_per_dataset": 8,
    "outcome_disagree": 7,
    "covariate_disagree": 4,
+   "grouping_disagree": 7,
+   "all_disagree": 18,
    "datasets": 9,
    "grouping_differs": 3,
    "grouping_datasets": [
@@ -10920,6 +11004,12 @@
     ]
    }
   }
+ },
+ "fixes": {
+  "all_in_release": true,
+  "n": 4,
+  "release": "1bb3a27",
+  "n_in_release": 4
  },
  "planner_drift": {
   "evaluated_commit": "d9a2199",

@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 44,
+ "n_checks": 45,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -30,7 +30,7 @@
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4999 words"
+   "detail": "4998 words"
   },
   {
    "id": "L1b abstract within 150 words with dash-joined pairs split",
@@ -220,7 +220,12 @@
   {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "137 typed numerals in the manuscript source: 75 data-like (each allow-listed with a reason), 62 years, labels, identifiers or digests."
+   "detail": "140 typed numerals in the manuscript source: 78 data-like (each allow-listed with a reason), 62 years, labels, identifiers or digests."
+  },
+  {
+   "id": "C13 every Supplementary Table is cited outside the list of titles",
+   "ok": true,
+   "detail": "uncited: S"
   }
  ]
 }

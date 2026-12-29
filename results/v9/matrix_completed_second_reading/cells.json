@@ -1,0 +1,7318 @@
+[
+ {
+  "module": "adjusted_association",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "design_matrix",
+    "engine",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "pairs",
+    "parameters",
+    "partial_correlations",
+    "partial_pvalues",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "unadjusted_correlations",
+    "unadjusted_pvalues",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "partial_spearman",
+    "n_samples": 38,
+    "n_microbes": 45,
+    "n_metabolites": 300,
+    "n_pairs_tested": 13500,
+    "n_pairs_total": 13500,
+    "n_covariates": 3,
+    "covariate_columns": "Age, Gender=M, Smoking=Y",
+    "residual_df": 34,
+    "fdr_threshold": 0.05,
+    "n_significant": 569,
+    "n_raw_significant": 635,
+    "n_significant_both": 503,
+    "n_lost_after_adjustment": 132,
+    "n_imputed_microbiome": 0,
+    "n_imputed_metabolome": 0,
+    "n_features_dropped_microbiome": 0,
+    "n_features_dropped_metabolome": 825,
+    "n_microbes_before_cap": 45,
+    "n_metabolites_before_cap": 1125
+   },
+   "provenance": {
+    "engine": "adjusted-association-python",
+    "fidelity": "reimplementation",
+    "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controll",
+    "note": "partial Spearman (ranks residualised on the covariate design), two-stage partial Kendall tau-b and HC1-robust OLS re-imp"
+   },
+   "engine": "adjusted-association-python",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "aldex2",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "approximation_note",
+    "engine",
+    "is_approximation",
+    "plot_data",
+    "plot_spec",
+    "repeated_measures",
+    "reporting_guidance",
+    "results_table",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "n_features": 45,
+    "n_significant": 0,
+    "n_up": 0,
+    "n_down": 0,
+    "median_effect": 0.25591,
+    "max_effect": 0.9692,
+    "min_pvalue": 0.0,
+    "test_method": "welch",
+    "reference_group": "Low_bleeder",
+    "test_group": "High_bleeder",
+    "test_note": null,
+    "groups": [
+     "High_bleeder",
+     "Low_bleeder"
+    ],
+    "n_per_group": {
+     "High_bleeder": 129,
+     "Low_bleeder": 132
+    },
+    "effect_threshold": 1.0,
+    "alpha": 0.05,
+    "p_adjust_method": "fdr_bh",
+    "pseudocount": 0.5,
+    "engine": "python::aldex2-style",
+    "is_approximation": true,
+    "approximation_note": "ALDEx2-style: one CLR transform of the table, then Welch's t-test, Mann-Whitney U or Kruskal-Wallis per feature. The ALD",
+    "reporting_guidance": "Do not describe these results as ALDEx2 output. Report them as an ALDEx2-style CLR test, or run ALDEx2 itself on a count"
+   },
+   "engine": "python::aldex2-style",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "ancom_bc",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "repeated_measures",
+    "sensitivity_plot",
+    "significant_features",
+    "statistics",
+    "volcano_plot",
+    "warnings"
+   ],
+   "statistics": {
+    "engine": "R::ANCOMBC",
+    "n_features_tested": 45,
+    "n_significant": 21,
+    "n_up": 12,
+    "n_down": 9,
+    "pvalue_threshold": 0.05,
+    "covariates": [
+     "Age",
+     "Gender",
+     "Smoking"
+    ],
+    "random_effects": []
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "anosim",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "groups",
+    "mean_rank_between",
+    "mean_rank_within",
+    "n_permutations",
+    "n_samples",
+    "pvalue",
+    "r_between",
+    "r_statistic",
+    "r_within",
+    "random_seed",
+    "repeated_measures",
+    "significant",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "batch_correction",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "batch_column": "Visit"
+  },
+  "result": {
+   "result_keys": [
+    "combat_params",
+    "corrected_matrix",
+    "plot_data",
+    "repeated_measures",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "bidirectional_mediation",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_bootstrap": 100
+  },
+  "result": {
+   "result_keys": [
+    "mediation_table",
+    "repeated_measures",
+    "sankey_plot",
+    "significant_table",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "bidirectional mediation (a*b product, nonparametric bootstrap)",
+    "outcome_column": "Bleeding",
+    "n_samples": 261,
+    "n_triplets_screened": 17126,
+    "n_triplets_tested": 50,
+    "n_significant_forward": 50,
+    "n_significant_reverse": 48,
+    "direction_ratio": 1.04,
+    "n_bootstrap": 100,
+    "fdr_threshold": 0.05,
+    "covariates": [
+     "Age",
+     "Gender",
+     "Smoking"
+    ],
+    "interpretation": "Cross-sectional data: these are associations consistent with a given ordering, not evidence of causal directionality."
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "causal_effect",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "treatment_column": "Group",
+   "reference_level": "Low_bleeder"
+  },
+  "result": {
+   "result_keys": [
+    "assumptions",
+    "balance_table",
+    "estimate",
+    "method",
+    "plot_data",
+    "ps_overlap",
+    "weights"
+   ],
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "cross_correlation",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "analysis_type",
+    "correlation",
+    "data",
+    "plot_data",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "spearman",
+    "n_samples": 38,
+    "n_genera": 45,
+    "n_metabolites": 1125,
+    "n_pairs_tested": 50625,
+    "n_significant_fdr": 2256,
+    "n_significant_p_nominal": 9510,
+    "fdr_threshold": 0.05
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "cross_omics_gbdt",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_bootstrap": 5,
+   "cv_folds": 3
+  },
+  "result": {
+   "result_keys": [
+    "method",
+    "n_targets_modelled",
+    "params",
+    "reference",
+    "results"
+   ],
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "cross_site_concordance",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "concordant_features",
+    "group_column",
+    "groups",
+    "method",
+    "min_sites",
+    "n_features_tested_per_layer",
+    "reference",
+    "repeated_measures",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "cross_site_network",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "edges_per_site",
+    "method",
+    "n_edges",
+    "n_nodes",
+    "params",
+    "reference",
+    "repeated_measures",
+    "shared_targets",
+    "site_hubs",
+    "top_betweenness",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "cross_site_permanova",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_permutations": 99
+  },
+  "result": {
+   "result_keys": [
+    "method",
+    "p_threshold",
+    "reference",
+    "screen",
+    "sites"
+   ],
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "data_validator",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "errors",
+    "report",
+    "statistics",
+    "valid",
+    "validated",
+    "warnings"
+   ],
+   "statistics": {
+    "microbiome_samples": 261,
+    "metabolome_samples": 261,
+    "cross_omics_common_samples": 261,
+    "microbiome_shape": "45 features x 261 samples",
+    "metabolome_shape": "1125 features x 261 samples",
+    "metadata_samples": 261
+   },
+   "warnings": [],
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "diablo",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "engine",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "provenance",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_samples": 38,
+    "n_microbiome_features": 45,
+    "n_metabolome_features": 1125,
+    "n_components": 2,
+    "n_classes": 2,
+    "removed_near_zero_variance": {
+     "microbiome": [],
+     "metabolome": []
+    },
+    "class_labels": [
+     "High_bleeder",
+     "Low_bleeder"
+    ],
+    "balanced_accuracy": 0.57895,
+    "balanced_error_rate": 0.42105,
+    "error_rate": 0.42105,
+    "confusion_matrix": [
+     [
+      12,
+      7
+     ],
+     [
+      8,
+      11
+     ]
+    ],
+    "explained_variance_per_component": [
+     0.19721,
+     0.07595
+    ],
+    "explained_variance_per_block": {
+     "microbiome": [
+      0.27582,
+      0.10658
+     ],
+     "metabolome": [
+      0.11859,
+      0.04533
+     ]
+    },
+    "top_features_per_component": {
+     "Component_1": "<2 keys>",
+     "Component_2": "<2 keys>"
+    },
+    "keep_features_per_component": {
+     "microbiome": [
+      10,
+      10
+     ],
+     "metabolome": [
+      10,
+      10
+     ]
+    },
+    "n_features_selected": {
+     "microbiome": 19,
+     "metabolome": 20
+    },
+    "error_rate_by_block": {
+     "microbiome": "<3 keys>",
+     "metabolome": "<3 keys>"
+    },
+    "error_rate_sd_by_block": {
+     "microbiome": "<3 keys>",
+     "metabolome": "<3 keys>"
+    },
+    "averaged_predict_error_rate": {
+     "High_bleeder": "<2 keys>",
+     "Low_bleeder": "<2 keys>",
+     "Overall.ER": "<2 keys>",
+     "Overall.BER": "<2 keys>"
+    },
+    "weighted_predict_error_rate": {
+     "High_bleeder": "<2 keys>",
+     "Low_bleeder": "<2 keys>",
+     "Overall.ER": "<2 keys>",
+     "Overall.BER": "<2 keys>"
+    },
+    "per_class_error_rate": {
+     "microbiome": "<2 keys>",
+     "metabolome": "<2 keys>"
+    },
+    "component_selection": null,
+    "keepx_tuning": null,
+    "mixomics_version": "6.30.0",
+    "engine_notes": [],
+    "microbiome_loadings": {
+     "comp1": "<45 keys>",
+     "comp2": "<45 keys>"
+    },
+    "metabolome_loadings": {
+     "comp1": "<1125 keys>",
+     "comp2": "<1125 keys>"
+    },
+    "classification": {
+     "balanced_error_rate": 0.42105,
+     "error_rate_by_block_centroids": "<2 keys>",
+     "predicted_class": "<38 keys>",
+     "loadings": "statistics.microbiome_loadings / statistics.metabolome_loadings"
+    }
+   },
+   "provenance": {
+    "engine": "R::mixOmics::block.splsda",
+    "fidelity": "published software",
+    "reference": "Singh A, Shannon CP, Gautier B, et al. DIABLO: an integrative approach to identifying key molecular drivers from multi-o",
+    "note": "mixOmics 6.30.0 block.splsda (scheme horst, design value 1.0); repeated 5-fold cross-validation with 3 repeat(s)"
+   },
+   "engine": "R::mixOmics::block.splsda",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 4
+  }
+ },
+ {
+  "module": "differential_prevalence",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "groups",
+    "method",
+    "n_excluded_absent",
+    "n_features_tested",
+    "n_significant",
+    "plot_data",
+    "presence_threshold",
+    "provenance",
+    "repeated_measures",
+    "statistics",
+    "table",
+    "warnings"
+   ],
+   "statistics": {
+    "n_features_tested": 45,
+    "n_significant": 4,
+    "prevalence_difference_test": "beta-binomial CrI excludes 0 at q<0.05 (BH-FDR)",
+    "calibration_note": "Calibration note: the per-feature values are posterior tail probabilities from a Jeffreys-prior beta-binomial, not frequ"
+   },
+   "provenance": "Differential prevalence v1: conjugate beta-binomial posterior (Jeffreys Beta(0.5, 0.5) prior) per group, Monte-Carlo pos",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "dmi",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "bootstrap_ci",
+    "dmi_values",
+    "n_bootstrap",
+    "plot_data",
+    "repeated_measures",
+    "subject_column",
+    "summary",
+    "time_column",
+    "warnings"
+   ],
+   "summary": {
+    "median_dmi": 0.82069,
+    "mean_dmi": 0.82177,
+    "std_dmi": 0.01333,
+    "min_dmi": 0.77825,
+    "max_dmi": 0.88514,
+    "n_taxa": 45,
+    "n_subjects": 38,
+    "n_samples": 261,
+    "distance_metric": "braycurtis"
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "dysbiosis_index",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "index_table",
+    "plot_data",
+    "repeated_measures",
+    "screen_table",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "MD-index (log ratio of case-enriched to case-depleted abundance)",
+    "case_group": "High_bleeder",
+    "reference_group": "Low_bleeder",
+    "n_case": 129,
+    "n_reference": 132,
+    "n_features_screened": 45,
+    "n_increased": 12,
+    "n_depleted": 8,
+    "increased_features": [
+     "Pre_Prevotella.",
+     "Fus_Fusobacterium.",
+     "Tis_Parvimonas.",
+     "Pep_Peptoclostridium.",
+     "Spi_Treponema.",
+     "Rs__Rs_045_Group.",
+     "Por_Paludibacter.",
+     "Par_Prevotella.",
+     "Nei_Kingella.",
+     "Lac_Catonella.",
+     "Cor_Atopobium.",
+     "Det_TG5."
+    ],
+    "depleted_features": [
+     "Act_Actinomycetaceae_Group.",
+     "Nei_Neisseria.",
+     "Cor_Corynebacterium.",
+     "Pas_Aggregatibacter.",
+     "Car_Granulicatella.",
+     "Str_Streptococcaceae_Group.",
+     "Myc_Mycoplasma.",
+     "Mor_Moraxella."
+    ],
+    "md_index_case_median": 0.77679,
+    "md_index_reference_median": 0.10416,
+    "mannwhitney_pvalue": 0.0,
+    "screen_threshold": 0.05,
+    "note": "Feature sets are derived from this dataset; the index is cohort-relative and not comparable across studies without re-de",
+    "warning": "This table merges body sites: its sample IDs carry a site suffix (_0, _1, _14, _21b, _28, _3), so every row of the other"
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "enterotype",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "k_max": 3
+  },
+  "result": {
+   "result_keys": [
+    "assignment_protocol",
+    "cluster_assignments",
+    "composition",
+    "distance_matrix",
+    "pcoa_coords",
+    "plot_data",
+    "plot_spec",
+    "repeated_measures",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "n_samples": 261,
+    "n_features": 45,
+    "n_clusters": 3,
+    "silhouette_score": 0.19621,
+    "cluster_sizes": {
+     "0": 82,
+     "1": 85,
+     "2": 94
+    },
+    "distance_metric": "jaccard",
+    "clustering_method": "pam",
+    "used_fallback": true,
+    "variance_explained_pct": [
+     73.66038,
+     26.33962
+    ],
+    "eigenvalues": [
+     1.22849,
+     0.43928
+    ]
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "envfit",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "factor_centroids",
+    "n_permutations",
+    "n_vectors_significant",
+    "plot_data",
+    "provenance",
+    "repeated_measures",
+    "statistics",
+    "vectors",
+    "warnings"
+   ],
+   "statistics": {
+    "n_variables_fitted": 11,
+    "n_significant": 9,
+    "permutation_test": "n=999"
+   },
+   "provenance": "envfit-style vector fitting v1 (pure Python): multiple-R² of each numeric variable on the PCoA coordinates with permutat",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "gbdt_interaction",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "target_column": "Bleeding",
+   "top_features_per_site": 5,
+   "max_interactions": 10,
+   "cv_folds": 3,
+   "n_repeats": 2,
+   "n_targets": 3,
+   "n_permutations": 3
+  },
+  "result": {
+   "result_keys": [
+    "layer_a_name",
+    "layer_b_name",
+    "method",
+    "n_samples",
+    "n_targets_modelled",
+    "params",
+    "plot_data",
+    "reference",
+    "repeated_measures",
+    "results",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "halla",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_permutations": 50
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "clusters",
+    "correlations",
+    "engine",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "pairs",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "halla",
+    "n_samples": 38,
+    "n_microbes": 45,
+    "n_metabolites": 500,
+    "n_all_pairs": 22500,
+    "n_permutations": 50,
+    "pvalue_floor": 0.01961,
+    "min_cluster_size": 3,
+    "correlation": "spearman",
+    "max_representatives": 12,
+    "n_tests_performed": 5,
+    "fraction_of_all_pairs_tested": 0.00022,
+    "n_leaf_pairs_reached": 0,
+    "n_significant_pairs": 0,
+    "n_significant_clusters": 1,
+    "n_imputed_microbiome": 0,
+    "n_imputed_metabolome": 0,
+    "n_features_dropped_microbiome": 0,
+    "n_features_dropped_metabolome": 625
+   },
+   "provenance": {
+    "engine": "halla-python",
+    "fidelity": "reimplementation",
+    "reference": "HAllA (Huttenhower lab, biobakery/halla): 'High-sensitivity pattern discovery in large, paired multiomic datasets', Bioi",
+    "note": "NumPy/SciPy reimplementation of HAllA's hierarchical all-against-all testing (average-linkage clustering on 1-|rho|, omn"
+   },
+   "engine": "halla-python",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "heatmap",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "col_order",
+    "group_metadata",
+    "matrix",
+    "normalize",
+    "plot_data",
+    "repeated_measures",
+    "row_order",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "icc_stability",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "icc_values",
+    "plot_data",
+    "stability_grade",
+    "subject_column",
+    "summary",
+    "time_column",
+    "time_series_plot"
+   ],
+   "summary": {
+    "median_icc": 0.32605,
+    "mean_icc": 0.32169,
+    "n_taxa": 45,
+    "n_subjects": 38,
+    "n_samples": 261,
+    "transformation": "clr"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "icluster",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_bootstrap": 20
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "assignments",
+    "cluster_markers",
+    "crosstab",
+    "engine",
+    "factor_scores",
+    "k_selection_table",
+    "method",
+    "module",
+    "n_layers",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "q_selection_table",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "stability_table",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "k_selected": 6,
+    "k_rule": "argmax over k of jaccard_mean * (silhouette + 1) / 2",
+    "latent_dim_selected": 3,
+    "latent_dim_rule": "argmin BIC = SSR + q * (p_microbiome + p_metabolome) * ln(n) (Gaussian RSS analogue; not the published iCluster+ likelih",
+    "lambda_": 0.3,
+    "n_iter": 100,
+    "silhouette": 0.3642,
+    "stability_jaccard_mean": 0.84081,
+    "stability_jaccard_min": 0.6754,
+    "n_clusters_found": 6,
+    "clinical_support_p": 0.61691,
+    "chi_square": 3.54286,
+    "cramers_v": 0.30534,
+    "n_bootstrap": 20,
+    "n_resamples_skipped": 0,
+    "n_layers": 2,
+    "n_features_microbiome": 45,
+    "n_features_metabolome": 200
+   },
+   "provenance": {
+    "engine": "icluster-numpy",
+    "fidelity": "reimplementation",
+    "reference": "Shen, Olshen & Ladanyi 2009, Integrative clustering of multiple genomic data types using a joint latent variable model w",
+    "note": "reimplementation of the iCluster joint latent variable model by an alternating regularised-SVD scheme with soft-threshol"
+   },
+   "engine": "icluster-numpy",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "imputation",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "imputation_summary",
+    "imputed_matrix",
+    "plot_data"
+   ],
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "integration_strategy",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_repeats": 2
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "comparison_table",
+    "engine",
+    "fold_table",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "strategy_table"
+   ],
+   "statistics": {
+    "best_strategy": "single_microbiome",
+    "best_strategy_score": 0.67458,
+    "best_single_omic": "single_microbiome",
+    "best_single_omic_score": 0.67458,
+    "difference_vs_best_single": -0.05761,
+    "difference_p": 0.0005,
+    "difference_ci_low": -0.06746,
+    "difference_ci_high": -0.04777,
+    "integration_improves": false,
+    "metric": "ROC AUC",
+    "chance_level": 0.5,
+    "group_safe_folds": true,
+    "n_samples": 261,
+    "n_microbes": 45,
+    "n_metabolites": 1125,
+    "n_classes": 2,
+    "n_splits": 5,
+    "n_repeats": 2,
+    "n_folds": 10,
+    "n_subjects": 38,
+    "n_features_microbiome": 45,
+    "n_features_metabolome": 50
+   },
+   "provenance": {
+    "engine": "LogisticRegression (scikit-learn)",
+    "fidelity": "in the style of",
+    "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026) (doi:10.1038/s41564-026-02328-0) -- early/late integ",
+    "note": "Repeated CV comparison of fusion strategies with the best single-omics model as the decisive control."
+   },
+   "engine": "LogisticRegression (scikit-learn)",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "layer_association",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_permutations": 99,
+   "n_repeats": 2
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "best_single_omic_cv_score",
+    "best_single_omic_layer",
+    "engine",
+    "layer_table",
+    "method",
+    "module",
+    "most_informative_layer",
+    "most_informative_permanova_p",
+    "most_informative_permanova_r2",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics"
+   ],
+   "statistics": {
+    "n_samples": 261,
+    "n_samples_used_model": 38,
+    "n_groups": 2,
+    "group_column": "Group",
+    "most_informative_layer": "microbiome",
+    "most_informative_permanova_r2": 0.01485,
+    "most_informative_permanova_p": 0.12,
+    "best_single_omic_layer": "metabolome",
+    "best_single_omic_cv_score": 0.61875,
+    "best_single_omic_ci_low": 0.58906,
+    "best_single_omic_ci_high": 0.64844,
+    "cv_metric": "roc_auc",
+    "signal_detected": false,
+    "n_significant_layers": 0,
+    "n_subjects": 38,
+    "subjects_repeated": true,
+    "permanova_permutation": "subject-restricted",
+    "factor_scope": "between_subject",
+    "model_cv": "first sample per subject",
+    "microbiome_permanova_r2": 0.01485,
+    "microbiome_permanova_p": 0.12,
+    "microbiome_cv_score_mean": 0.53958,
+    "metabolome_permanova_r2": 0.01232,
+    "metabolome_permanova_p": 0.25,
+    "metabolome_cv_score_mean": 0.61875,
+    "n_differential_microbiome": 0,
+    "n_differential_metabolome": 0
+   },
+   "provenance": {
+    "engine": "layer-association-python",
+    "fidelity": "published software",
+    "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with ",
+    "note": "PERMANOVA via scikit-bio.stats.distance.permanova (Anderson 2001), differential tests via SciPy (Welch t-test / one-way "
+   },
+   "engine": "layer-association-python",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "maaslin3",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "fixed_effects": [
+    "Visit"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "data",
+    "fixed_effects",
+    "model_split_note",
+    "n_significant",
+    "n_significant_abundance",
+    "n_significant_prevalence",
+    "plot_data"
+   ],
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "mantel_test",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "analysis_type",
+    "mantel",
+    "plot_data",
+    "plots",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "correlation": 0.46833,
+    "pvalue": 0.001,
+    "n_permutations": 999,
+    "n_common_samples": 38
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "mefisto",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Day",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_factors": 2
+  },
+  "result": {
+   "result_keys": [
+    "engine",
+    "factors",
+    "overall_variance_explained",
+    "repeated_measures",
+    "time_trend_individual",
+    "time_trends",
+    "trend_statistics",
+    "variance_explained",
+    "warnings"
+   ],
+   "engine": "Python::PCA+GAM",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "melonnpan",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_repeats": 1,
+   "max_targets": 60
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "best_oof",
+    "engine",
+    "method",
+    "module",
+    "n_microbes",
+    "n_samples",
+    "n_significant",
+    "n_targets",
+    "n_targets_dropped_by_cap",
+    "parameters",
+    "plot_data",
+    "plots",
+    "prediction_table",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_targets": 60,
+    "n_predictable": 24,
+    "fraction_predictable": 0.4,
+    "fraction_predictable_ci_low": 0.28569,
+    "fraction_predictable_ci_high": 0.52634,
+    "median_r": 0.29123,
+    "best_metabolite": "betaine_TSQ",
+    "best_r": 0.61458,
+    "n_samples": 38,
+    "n_microbes": 45,
+    "n_folds": 5,
+    "n_splits": 5,
+    "n_repeats": 1,
+    "n_targets_before_cap": 1125,
+    "targets_capped": true,
+    "n_microbes_before_cap": 45,
+    "n_microbes_dropped_by_cap": 0,
+    "inner_cv": 5,
+    "runtime_seconds": 9.0
+   },
+   "provenance": {
+    "engine": "ElasticNetCV (scikit-learn), MelonnPan-style",
+    "fidelity": "in the style of",
+    "reference": "Mallick H, Franzosa EA, McIver LJ, et al. 2019, Nat. Commun. 10:3136, doi:10.1038/s41467-019-10927-1 [MelonnPan]",
+    "note": "Elastic-net regression under a strictly out-of-fold repeated-CV protocol; scikit-learn supplies the estimator and Melonn"
+   },
+   "engine": "ElasticNetCV (scikit-learn), MelonnPan-style",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "metabolic_contribution",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "contributors",
+    "n_capacity_classes",
+    "n_measured_matched",
+    "plot_data",
+    "provenance",
+    "statistics",
+    "subject_collapse",
+    "table",
+    "warnings"
+   ],
+   "statistics": {
+    "n_capacity_classes": 12,
+    "n_with_measurement": 0,
+    "n_microbially_explained": 0
+   },
+   "provenance": "MIMOSA2-STYLE v1 approximation (round-13 decision): curated, source-documented capacity model (KO entries where annotati",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "metabolite_class_enrichment",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "data_type": "metabolome"
+  },
+  "result": {
+   "result_keys": [
+    "annotation_coverage",
+    "enrichment_table",
+    "method",
+    "n_classes_tested",
+    "n_significant_classes",
+    "n_unmapped_significant",
+    "plot_data",
+    "provenance",
+    "repeated_measures",
+    "statistics",
+    "unmapped_significant_examples",
+    "warnings"
+   ],
+   "statistics": {
+    "n_significant_mapped": 21,
+    "n_background_mapped": 627,
+    "n_classes_tested": 6,
+    "calibration_note": "Calibration note: with few features the hypergeometric P values are conservative. In 1,000 null draws of 12 significant "
+   },
+   "provenance": "Metabolite class enrichment v1: hypergeometric over-representation with BH-FDR against the experiment's detected-metabol",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "metabolome_alpha",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "data_type": "metabolome"
+  },
+  "result": {
+   "result_keys": [
+    "alpha_diversity",
+    "metrics",
+    "plot_data",
+    "repeated_measures",
+    "summary",
+    "warnings"
+   ],
+   "summary": {
+    "richness": {
+     "mean": 1117.5364,
+     "std": 5.7285,
+     "median": 1119.0,
+     "min": 1080.0,
+     "max": 1125.0
+    },
+    "shannon": {
+     "mean": 4.40212,
+     "std": 0.19412,
+     "median": 4.42401,
+     "min": 3.52238,
+     "max": 4.87995
+    }
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "metabolome_marker",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "data_type": "metabolome"
+  },
+  "result": {
+   "result_keys": [
+    "clr_zero_handling",
+    "comparisons",
+    "fc_threshold",
+    "group_column",
+    "n_samples_without_signal",
+    "pvalue_threshold",
+    "reference_group",
+    "repeated_measures",
+    "summary",
+    "test_method",
+    "transformation",
+    "volcano_plot",
+    "warnings"
+   ],
+   "summary": {
+    "High_bleeder": {
+     "n_significant": 28,
+     "n_up": 24,
+     "n_down": 4
+    }
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "metabolome_pca",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "data_type": "metabolome"
+  },
+  "result": {
+   "result_keys": [
+    "cumulative_variance",
+    "explained_variance_ratio",
+    "loadings",
+    "n_components",
+    "pca_df",
+    "plot_data",
+    "repeated_measures",
+    "transformation",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "microbiome_alpha",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "data",
+    "group_statistics",
+    "method_recommendation",
+    "plot_data",
+    "recommended_test_results",
+    "repeated_measures",
+    "sample_diversity",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "test_method": "Wilcoxon rank-sum test (Mann-Whitney U)",
+    "shannon_pvalue": 0.01574,
+    "simpson_pvalue": 0.03794
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "microbiome_marker",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "clr_zero_handling",
+    "comparisons",
+    "fc_threshold",
+    "group_column",
+    "n_samples_without_signal",
+    "pvalue_threshold",
+    "reference_group",
+    "repeated_measures",
+    "summary",
+    "test_method",
+    "transformation",
+    "volcano_plot",
+    "warnings"
+   ],
+   "summary": {
+    "High_bleeder": {
+     "n_significant": 7,
+     "n_up": 5,
+     "n_down": 2
+    }
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "microbiome_nmds",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "coordinates",
+    "group_metadata",
+    "metric",
+    "n_components",
+    "plot_data",
+    "raw_stress",
+    "repeated_measures",
+    "stress",
+    "stress_type",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "microbiome_pcoa",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "coordinates",
+    "eigenvalues",
+    "group_metadata",
+    "metric",
+    "plot_data",
+    "repeated_measures",
+    "variance_explained",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "mimenet",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_repeats": 1,
+   "max_targets": 20
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "best_oof",
+    "engine",
+    "method",
+    "module",
+    "n_microbes",
+    "n_samples",
+    "n_significant",
+    "n_targets",
+    "n_targets_dropped_by_cap",
+    "parameters",
+    "plot_data",
+    "plots",
+    "prediction_table",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_targets": 20,
+    "n_predictable": 6,
+    "fraction_predictable": 0.3,
+    "fraction_predictable_ci_low": 0.14548,
+    "fraction_predictable_ci_high": 0.51897,
+    "median_r": 0.25283,
+    "best_metabolite": "X2.Phenylpropionate_neg",
+    "best_r": 0.70315,
+    "n_samples": 38,
+    "n_microbes": 45,
+    "n_folds": 5,
+    "n_splits": 5,
+    "n_repeats": 1,
+    "n_targets_before_cap": 1125,
+    "targets_capped": true,
+    "n_microbes_before_cap": 45,
+    "n_microbes_dropped_by_cap": 0,
+    "early_stopping_folds": "5/5",
+    "runtime_seconds": 0.1
+   },
+   "provenance": {
+    "engine": "MLPRegressor (scikit-learn), MiMeNet-style",
+    "fidelity": "in the style of",
+    "reference": "Reiman D, Layden BT, Dai Y, et al. 2021, MiMeNet, PLoS Comput. Biol. 17:e1009021, doi:10.1371/journal.pcbi.1009021 [MiMe",
+    "note": "Feed-forward neural network (scikit-learn MLPRegressor, one multi-output network per training fold) under the same stric"
+   },
+   "engine": "MLPRegressor (scikit-learn), MiMeNet-style",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "mmvec",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_epochs": 20
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "conditional_prob",
+    "cv_history",
+    "embeddings_u",
+    "embeddings_v",
+    "engine",
+    "loss_history",
+    "method",
+    "module",
+    "n_metabolites",
+    "n_microbes",
+    "n_microbes_dropped_low_prevalence",
+    "n_samples",
+    "n_significant",
+    "n_test",
+    "n_train",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "ranks",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "top_pairs",
+    "warnings"
+   ],
+   "statistics": {
+    "cv_mae": 1616.83725,
+    "baseline_mae": 355.72835,
+    "q2": -3.54515,
+    "best_cv_mae_along_run": 1616.83725,
+    "iterations_run": 2900,
+    "iterations_planned": 2900,
+    "stopped_by": "iterations",
+    "converged": true,
+    "final_train_loss": 5.86146,
+    "mean_spearman_vs_empirical": 0.97974,
+    "n_training_pairs": 1450
+   },
+   "provenance": {
+    "engine": "mmvec-numpy",
+    "fidelity": "reimplementation",
+    "reference": "Morton JT, Aksenov AA, Nothias LF, et al. Learning representations of microbe-metabolite interactions. Nat. Methods 16:1",
+    "note": "Python reimplementation of the biocore/mmvec model (count-weighted microbe contexts, multinomial likelihood, bias-augmen"
+   },
+   "engine": "mmvec-numpy",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "mofa",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "engine",
+    "factor_scores",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_factors": 5,
+    "n_samples": 38,
+    "n_microbiome_features": 45,
+    "n_metabolome_features": 1125,
+    "variance_explained_ratio": [
+     0.17028,
+     0.08402,
+     0.05273,
+     0.03835,
+     0.03648
+    ],
+    "variance_explained_microbiome": [
+     0.19301,
+     0.03111,
+     0.00242,
+     0.0014,
+     0.00644
+    ],
+    "variance_explained_metabolome": [
+     0.14755,
+     0.13694,
+     0.10304,
+     0.07531,
+     0.06653
+    ],
+    "total_variance_explained": {
+     "metabolome": 0.51599,
+     "microbiome": 0.23245
+    },
+    "n_active_factors": 5,
+    "top_features_per_factor": {
+     "Factor1": "<2 keys>",
+     "Factor2": "<2 keys>",
+     "Factor3": "<2 keys>",
+     "Factor4": "<2 keys>",
+     "Factor5": "<2 keys>"
+    },
+    "factor_table": [
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>"
+    ],
+    "factor_group_association": [
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>",
+     "<5 keys>"
+    ],
+    "top_group_factor": {
+     "factor": "Factor1",
+     "kruskal_H": 2.17366,
+     "p": 0.14039,
+     "q": 0.53672,
+     "group_column": "Group"
+    },
+    "max_abs_factor_correlation": 0.36927
+   },
+   "provenance": {
+    "engine": "mofapy2::MOFA+",
+    "fidelity": "published software",
+    "reference": "Argelaguet R, Arnol D, Bredikhin D, et al. MOFA+: a statistical framework for comprehensive integration of multi-modal s",
+    "note": "mofapy2 0.7.5 (MOFA+: spike-and-slab weights, ARD weights; gaussian likelihoods; convergence 'medium', seed 42)"
+   },
+   "engine": "mofapy2::MOFA+",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 4
+  }
+ },
+ {
+  "module": "network_sparcc",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "correlation_edges",
+    "feature_count",
+    "method",
+    "network",
+    "plot_data",
+    "pvalue_threshold",
+    "threshold"
+   ],
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "normalization",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "method": "clr"
+  },
+  "result": {
+   "result_keys": [
+    "normalized_matrix",
+    "plot_data",
+    "scaling_factors"
+   ],
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "o2pls",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "X_loadings",
+    "Y_loadings",
+    "inner_correlations",
+    "joint_scores_X",
+    "joint_scores_Y",
+    "n_joint_components",
+    "n_metabolites",
+    "n_ortho_x",
+    "n_ortho_y",
+    "n_samples",
+    "n_taxa",
+    "plot_data",
+    "subject_collapse",
+    "top_metabolome_features",
+    "top_microbiome_features",
+    "variance",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "omics_qc",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "batch_column": "Visit",
+   "sample_type_column": "Plaque"
+  },
+  "result": {
+   "result_keys": [
+    "engine",
+    "library_sizes",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "qc_table",
+    "report_table",
+    "report_text",
+    "shared_samples",
+    "significant_features",
+    "statistics"
+   ],
+   "statistics": {
+    "microbiome_n_samples": 261,
+    "microbiome_n_features": 45,
+    "microbiome_library_size_min": 8932.0,
+    "microbiome_library_size_median": 9906.0,
+    "microbiome_library_size_max": 9989.0,
+    "microbiome_constant_total": null,
+    "microbiome_zero_fraction": 0.0945,
+    "microbiome_n_low_prevalence_features": 0,
+    "microbiome_dominance": 0.5752,
+    "microbiome_nan_fraction": 0.0,
+    "microbiome_n_features_high_missing": 0,
+    "microbiome_heteroscedasticity_rho": 0.9604,
+    "microbiome_batch_R2": 0.2256,
+    "microbiome_batch_p": 0.005,
+    "metabolome_n_samples": 261,
+    "metabolome_n_features": 1125,
+    "metabolome_library_size_min": 1193.05,
+    "metabolome_library_size_median": 1194.77,
+    "metabolome_library_size_max": 1195.82,
+    "metabolome_constant_total": null,
+    "metabolome_zero_fraction": 0.0066,
+    "metabolome_n_low_prevalence_features": 0,
+    "metabolome_dominance": 0.1995,
+    "metabolome_nan_fraction": 0.0,
+    "metabolome_n_features_high_missing": 0,
+    "metabolome_heteroscedasticity_rho": 0.9715,
+    "metabolome_batch_R2": 0.0916,
+    "metabolome_batch_p": 0.005,
+    "n_shared_samples": 261,
+    "cross_layer_batch_confound": 0,
+    "microbiome_n_duplicate_ids_dropped": 0,
+    "metabolome_n_duplicate_ids_dropped": 0,
+    "n_warnings": 7,
+    "n_checks": 28,
+    "n_not_tested": 0
+   },
+   "provenance": {
+    "engine": "omics-qc",
+    "fidelity": "in the style of",
+    "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose per-layer quality-control question",
+    "note": "platform QC check: heuristic thresholds (prevalence, missingness, dominance, mean-variance trend) that are not validated"
+   },
+   "engine": "omics-qc",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "opls_da",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "data_type": "metabolome"
+  },
+  "result": {
+   "result_keys": [
+    "plot_data",
+    "repeated_measures",
+    "score_table",
+    "splot_plot",
+    "splot_table",
+    "statistics",
+    "vip_plot",
+    "vip_table",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "OPLS-DA (Trygg & Wold 2002; in-house NIPALS implementation)",
+    "case_group": "High_bleeder",
+    "reference_group": "Low_bleeder",
+    "n_case": 129,
+    "n_reference": 132,
+    "n_features": 1125,
+    "n_zero_variance_dropped": 0,
+    "scaling": "pareto",
+    "n_orthogonal_components": 2,
+    "cv_folds": 7,
+    "r2y": 0.31128,
+    "q2y": 0.07558,
+    "permutation_n": 200,
+    "permutation_p_q2y": 0.00498,
+    "provenance": "In-house NIPALS OPLS-DA (no ropls dependency). Validated on synthetic planted-separation data; cross-check with ropls::o",
+    "interpretation": "Q2Y > 0.5 with permutation p < 0.05 indicates a robust model; high R2Y with low Q2Y indicates overfitting."
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "outlier_detection",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "outlier_flags",
+    "plot_data",
+    "repeated_measures",
+    "report",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "paired_differential_test",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Timepoint",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "groups": [
+    "DAY0",
+    "DAY01"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "results",
+    "significant_features",
+    "statistics",
+    "volcano_plot"
+   ],
+   "statistics": {
+    "method": "paired_wilcoxon",
+    "engine": "python::scipy.stats.wilcoxon",
+    "transformation": "clr",
+    "groups": [
+     "DAY0",
+     "DAY01"
+    ],
+    "effect_direction": "DAY01 minus DAY0",
+    "n_pairs": 38,
+    "n_subjects_dropped_incomplete": 0,
+    "pvalue_threshold": 0.05,
+    "n_features_tested": 45,
+    "n_significant": 26,
+    "n_up": 14,
+    "n_down": 12
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "partial_mantel",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_permutations": 99
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "engine",
+    "method",
+    "module",
+    "mrm_table",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "partial_mantel",
+    "plain_mantel",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "verdict",
+    "warnings"
+   ],
+   "statistics": {
+    "method": "partial_mantel",
+    "n_samples": 38,
+    "n_pairs": 703,
+    "n_permutations": 99,
+    "correlation_method": "spearman",
+    "plain_mantel_r": 0.30173,
+    "plain_mantel_p": 0.01,
+    "partial_r": 0.30116,
+    "partial_p": 0.01,
+    "n_covariates": 3,
+    "covariates": "Age, Gender, Smoking",
+    "verdict": "association survives adjustment for Age, Gender, Smoking"
+   },
+   "provenance": {
+    "engine": "partial-mantel-python",
+    "fidelity": "reimplementation",
+    "reference": "Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput",
+    "note": "reimplementation of the partial Mantel test (Legendre 2000) and of MRM (Legendre, Lapointe & Casgrain 1994) in NumPy/Sci"
+   },
+   "engine": "partial-mantel-python",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "permanova",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "df_between",
+    "df_within",
+    "groups",
+    "n_permutations",
+    "n_samples",
+    "permutation_scheme",
+    "pseudo_f",
+    "pvalue",
+    "r_squared",
+    "random_seed",
+    "significant",
+    "ssb",
+    "sst",
+    "ssw",
+    "subject_column",
+    "warnings"
+   ],
+   "warnings": [],
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "permanova_strata",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "plot_data",
+    "repeated_measures",
+    "significant_variables",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "pseudo_f": 3.72004,
+    "r_squared": 0.0139,
+    "pvalue": 0.007,
+    "df_between": 1,
+    "df_within": 256,
+    "n_permutations": 999,
+    "n_samples": 261,
+    "strata_column": null,
+    "significant": true,
+    "significant_variables": [
+     "Group",
+     "Age",
+     "Gender"
+    ],
+    "aov_table": [
+     "<6 keys>",
+     "<6 keys>",
+     "<6 keys>",
+     "<6 keys>",
+     "<6 keys>",
+     "<6 keys>"
+    ],
+    "engine": "R::vegan::adonis2"
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "power_analysis",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "pilot_target_column": "Bleeding",
+   "pilot_group_column": "Group"
+  },
+  "result": {
+   "result_keys": [
+    "achieved_power_at_required_n",
+    "alpha",
+    "derived_from_pilot",
+    "effect_size_cohens_d",
+    "mode",
+    "pilot",
+    "plot_data",
+    "power_curve",
+    "provenance",
+    "required_n_per_group",
+    "statistics",
+    "target_power"
+   ],
+   "statistics": {
+    "effect_size_cohens_d": 0.6828,
+    "mode": "required_n",
+    "required_n_per_group": 35
+   },
+   "provenance": "Power analysis v1: two-sample t-test (two-sided, equal groups, zt approximation via statsmodels TTestIndPower). Cohen's ",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "procrustes",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "analysis_type",
+    "plot_data",
+    "plots",
+    "procrustes",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "m2": 0.8046,
+    "procrustes_r": 0.44204,
+    "pvalue": 0.001,
+    "n_permutations": 999,
+    "n_common_samples": 38
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 1
+  }
+ },
+ {
+  "module": "random_forest",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "accuracy",
+    "class_labels",
+    "confusion_matrix",
+    "confusion_matrix_plot",
+    "cv_folds",
+    "cv_mean_accuracy",
+    "cv_std_accuracy",
+    "feature_importance",
+    "n_estimators",
+    "n_features",
+    "n_samples",
+    "plot_data",
+    "repeated_measures",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "rarefaction",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "plot_data",
+    "repeated_measures",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "max_depth": 8932,
+    "n_steps": 19,
+    "n_iterations": 10,
+    "n_samples": 261,
+    "metrics": [
+     "richness",
+     "shannon",
+     "simpson"
+    ],
+    "saturation_ratio": {
+     "richness": 1.92055,
+     "shannon": 1.05684,
+     "simpson": 1.00738
+    },
+    "saturated": {
+     "richness": true,
+     "shannon": true,
+     "simpson": true
+    },
+    "input_scale": "counts as uploaded"
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "rda",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "constrained_eigenvalues",
+    "constrained_proportions",
+    "metabolite_loadings",
+    "n_metabolites",
+    "n_samples",
+    "n_taxa",
+    "permutation_pvalue",
+    "plot_data",
+    "proportion_constrained",
+    "proportion_unconstrained",
+    "pseudo_f",
+    "rda_scores",
+    "subject_collapse",
+    "taxa_loadings",
+    "top_metabolites",
+    "top_taxa",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "report_generator",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "format",
+    "modules",
+    "n_analyses",
+    "report_path",
+    "report_url",
+    "requested_format",
+    "size_bytes",
+    "status",
+    "title"
+   ],
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "rgcca",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "block_names",
+    "circos",
+    "components",
+    "loadings",
+    "n_samples",
+    "plot_data",
+    "r_engine_used"
+   ],
+   "r_engine_used": false,
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "sample_linkage",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "ambiguous_samples",
+    "duplicate_subject_time_keys",
+    "engine",
+    "linkage_table",
+    "metadata_coverage",
+    "metadata_coverage_layer2",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "unmatched_layer1_samples",
+    "unmatched_layer2_samples"
+   ],
+   "statistics": {
+    "n_samples_layer1": 261,
+    "n_samples_layer2": 261,
+    "n_duplicate_ids_layer1": 0,
+    "n_duplicate_ids_layer2": 0,
+    "n_duplicate_metadata_ids": 0,
+    "n_exact": 261,
+    "n_by_design": 0,
+    "n_paired": 261,
+    "n_unmatched_layer1": 0,
+    "n_unmatched_layer2": 0,
+    "n_ambiguous": 0,
+    "n_ambiguous_layer1": 0,
+    "n_ambiguous_layer2": 0,
+    "fraction_paired": 1.0,
+    "n_timepoint_mismatch": 0,
+    "n_site_mismatch": 0,
+    "n_missing_metadata": 0,
+    "n_missing_metadata_layer2": 0,
+    "n_duplicate_subject_time": 0,
+    "n_in_metadata": 261,
+    "n_subjects": 38,
+    "n_timepoints": 7,
+    "pairing_method": "exact_id",
+    "recommended_link_by": ""
+   },
+   "provenance": {
+    "engine": "sample-linkage",
+    "fidelity": "in the style of",
+    "reference": "Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose cross-layer sample-correspondence ",
+    "note": "platform QC check: deterministic sample-ID / design-key bookkeeping, no model fitting; the pairing rules are the platfor"
+   },
+   "engine": "sample-linkage",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "snf",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ],
+   "n_bootstrap": 20
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "assignments",
+    "cluster_markers",
+    "crosstab",
+    "engine",
+    "k_selection_table",
+    "method",
+    "module",
+    "n_layers",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "stability_table",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "k_selected": 2,
+    "k_rule": "argmax over k of jaccard_mean * (silhouette + 1) / 2",
+    "silhouette": 0.40602,
+    "stability_jaccard_mean": 0.98986,
+    "stability_jaccard_min": 0.98961,
+    "n_clusters_found": 2,
+    "clinical_support_p": 0.10428,
+    "chi_square": 2.63889,
+    "cramers_v": 0.26352,
+    "n_neighbors": 20,
+    "n_fusion": 20,
+    "n_bootstrap": 20,
+    "n_resamples_skipped": 0,
+    "n_layers": 2,
+    "n_features_microbiome": 45,
+    "n_features_metabolome": 200
+   },
+   "provenance": {
+    "engine": "snf-numpy",
+    "fidelity": "reimplementation",
+    "reference": "Wang et al. 2014, Similarity network fusion for aggregating data types on a genomic scale, Nat. Methods 11:333-337 (2014",
+    "note": "reimplementation of similarity network fusion (locally scaled Gaussian kernels, kNN graphs, iterative status-matrix fusi"
+   },
+   "engine": "snf-numpy",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "songbird",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "model",
+    "plot_data",
+    "plot_spec",
+    "repeated_measures",
+    "results_table",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "n_features": 45,
+    "n_samples": 261,
+    "n_classes": 2,
+    "classes": [
+     "High_bleeder",
+     "Low_bleeder"
+    ],
+    "accuracy": 0.89655,
+    "log_loss": 0.2726,
+    "aic": null,
+    "bic": null,
+    "converged": "<ndarray>",
+    "n_iter": "<ndarray>",
+    "top_positive": [
+     "Myc_Mycoplasma.",
+     "Nei_Kingella.",
+     "Str_Streptococcus.",
+     "Cor_Atopobium.",
+     "Det_TG5.",
+     "Por_Paludibacter.",
+     "Por_Tannerella.",
+     "Vei_Veillonella.",
+     "Sta_Staphylococcus.",
+     "Mor_Moraxella."
+    ],
+    "top_negative": [
+     "Act_Actinomycetaceae_Group.",
+     "Str_Streptococcaceae_Group.",
+     "Spi_Treponema.",
+     "TM7_TM7.",
+     "Car_Granulicatella.",
+     "Bur_Lautropia.",
+     "Gem_Gemella.",
+     "Par_Prevotella.",
+     "Lep_Leptotrichia.",
+     "Car_Cardiobacterium."
+    ],
+    "backend": "statsmodels"
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "sparse_cca",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "canonical_correlations",
+    "canonical_scores",
+    "n_components",
+    "n_metabolome_features",
+    "n_microbiome_features",
+    "n_samples",
+    "plot_data",
+    "pvalues",
+    "sparsity_x",
+    "sparsity_y",
+    "subject_collapse",
+    "top_metabolome_features",
+    "top_microbiome_features",
+    "u_loadings",
+    "v_loadings",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "spatial_gradient",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "correlogram_plot",
+    "decay_data",
+    "decay_plot",
+    "decay_statistics",
+    "gradient_importance",
+    "mean_by_distance",
+    "method",
+    "n_samples",
+    "repeated_measures",
+    "site_column",
+    "warnings"
+   ],
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 0
+  }
+ },
+ {
+  "module": "spiec_easi",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "adjacency_matrix",
+    "best_lambda",
+    "best_lambda_index",
+    "edge_frequencies",
+    "engine",
+    "lambda_path",
+    "method",
+    "n_edges",
+    "n_features",
+    "n_samples",
+    "network_data",
+    "normalization",
+    "partial_correlation",
+    "plot_data",
+    "possible_edges",
+    "r_engine_used",
+    "selection",
+    "selection_rule",
+    "stability_scores",
+    "warnings"
+   ],
+   "engine": "python::spiec-easi",
+   "warnings": [],
+   "r_engine_used": false,
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "spls",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "alignment",
+    "engine",
+    "method",
+    "module",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "plots",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_samples": 38,
+    "n_microbiome_features": 45,
+    "n_metabolome_features": 1125,
+    "n_components": 2,
+    "component_correlation": [
+     [
+      0.88463,
+      0.0
+     ],
+     [
+      -0.14986,
+      0.79233
+     ]
+    ],
+    "correlation_per_component": [
+     0.88463,
+     0.79233
+    ],
+    "q2_total_per_component": [
+     -0.0244,
+     -0.24751
+    ],
+    "keep_features_per_component": {
+     "microbiome": [
+      10,
+      10
+     ],
+     "metabolome": [
+      10,
+      10
+     ]
+    },
+    "n_features_selected": {
+     "microbiome": 18,
+     "metabolite": 20
+    },
+    "variance_explained_microbiome": [
+     0.27455,
+     0.11929
+    ],
+    "variance_explained_metabolome": [
+     0.10756,
+     0.10871
+    ],
+    "folds": 5,
+    "nrepeat": 3,
+    "mixomics_version": "6.30.0",
+    "engine_notes": [],
+    "removed_near_zero_variance": {
+     "microbiome": [],
+     "metabolome": []
+    }
+   },
+   "provenance": {
+    "engine": "R::mixOmics::spls",
+    "fidelity": "published software",
+    "reference": "Le Cao KA, Martin PGA, Robert-Granie C, Besse P. Sparse canonical methods for biological data integration: application t",
+    "note": "mixOmics 6.30.0 spls, mode regression; 5-fold cross-validation x 3"
+   },
+   "engine": "R::mixOmics::spls",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 4
+  }
+ },
+ {
+  "module": "taxonomy_bar",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "plot_data",
+    "repeated_measures",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "tax_level": "genus",
+    "n_taxa_shown": 16,
+    "n_samples": 261,
+    "top_taxa": "<15 items>",
+    "group_averages": {
+     "High_bleeder": "<16 keys>",
+     "Low_bleeder": "<16 keys>"
+    },
+    "mean_dominant_taxon": 20.91117
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "tsne",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "embeddings",
+    "n_components",
+    "perplexity",
+    "plot_data"
+   ],
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "umap",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "embeddings",
+    "min_dist",
+    "n_components",
+    "n_neighbors",
+    "plot_data"
+   ],
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "upset",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "intersections",
+    "n_sets",
+    "plot_data",
+    "prevalence_threshold",
+    "repeated_measures",
+    "set_sizes",
+    "statistics",
+    "warnings"
+   ],
+   "statistics": {
+    "n_sets": 2,
+    "n_intersections": 2,
+    "largest_intersection": 44
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "validation_plan",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "candidates",
+    "engine",
+    "ignored_steps",
+    "method",
+    "module",
+    "n_candidates",
+    "n_significant",
+    "n_steps_considered",
+    "parameters",
+    "plan_markdown",
+    "plot_data",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics"
+   ],
+   "statistics": {
+    "n_candidates": 0,
+    "n_candidates_found": 0,
+    "n_pairs": 0,
+    "n_differential": 0,
+    "n_predictable": 0,
+    "n_subtypes": 0,
+    "n_markers": 0,
+    "n_knowledge_links": 0,
+    "top_candidate": null,
+    "status": "no_candidates"
+   },
+   "provenance": {
+    "engine": "validation-plan-rules",
+    "fidelity": "in the style of",
+    "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153 (the review behind Meta2bAnalyst's eight-step protocol; the",
+    "note": "deterministic rule-based extraction of candidates from completed step results and their mapping to validation experiment"
+   },
+   "engine": "validation-plan-rules",
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "volcano",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "clr_zero_handling",
+    "comparisons",
+    "fc_threshold",
+    "group_column",
+    "n_samples_without_signal",
+    "plot_data",
+    "pvalue_threshold",
+    "reference_group",
+    "repeated_measures",
+    "summary",
+    "test_method",
+    "transformation",
+    "volcano_plot",
+    "warnings"
+   ],
+   "summary": {
+    "High_bleeder": {
+     "n_significant": 7,
+     "n_up": 5,
+     "n_down": 2
+    }
+   },
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). this module treats samples as indepe"
+   ],
+   "repeated_measures": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": false,
+    "reason": "this module treats samples as independent"
+   },
+   "n_plots": 2
+  }
+ },
+ {
+  "module": "wgcna",
+  "data": {
+   "microbiome": [
+    45,
+    261
+   ],
+   "metabolome": [
+    1125,
+    261
+   ],
+   "metadata": [
+    261,
+    19
+   ],
+   "metadata_columns": [
+    "Host_ID",
+    "PNO_identity",
+    "Plaque",
+    "Timepoint",
+    "Day",
+    "Visit",
+    "Plaque_weight",
+    "Bleeding",
+    "Mazza",
+    "Halimeter",
+    "Group_short",
+    "Group",
+    "Age",
+    "Gender",
+    "Smoking",
+    "Delta_R30",
+    "Delta_R70",
+    "Delta_R120",
+    "sps"
+   ]
+  },
+  "params": {
+   "group_column": "Group",
+   "reference_group": "Low_bleeder",
+   "case_group": "High_bleeder",
+   "subject_column": "Host_ID",
+   "time_column": "Timepoint",
+   "site_column": "Plaque",
+   "outcome_column": "Bleeding",
+   "covariates": [
+    "Age",
+    "Gender",
+    "Smoking"
+   ]
+  },
+  "result": {
+   "result_keys": [
+    "engine",
+    "method",
+    "module",
+    "n_features",
+    "n_samples",
+    "n_significant",
+    "parameters",
+    "plot_data",
+    "provenance",
+    "report_table",
+    "report_text",
+    "significant_features",
+    "statistics",
+    "subject_collapse",
+    "warnings"
+   ],
+   "statistics": {
+    "n_features": 45,
+    "n_samples": 38,
+    "n_modules": 1,
+    "n_features_assigned": 10,
+    "n_features_unassigned": 35,
+    "power": 6,
+    "power_source": "fallback",
+    "scale_free_r2_at_power": 0.23965,
+    "mean_connectivity": 0.17631,
+    "min_module_size": 10,
+    "merge_cut_height": 0.25,
+    "network_type": "unsigned",
+    "correlation": "pearson",
+    "module_sizes": {
+     "turquoise": 10
+    },
+    "module_table": [
+     "<8 keys>"
+    ],
+    "wgcna_version": "1.74",
+    "engine_notes": [
+     "no soft-threshold power reaches the scale-free fit cut-off (R2 >= 0.8); using power 6 instead"
+    ],
+    "trait_correlations": {
+     "PNO_identity": "<1 keys>",
+     "Age": "<1 keys>"
+    },
+    "trait_pvalues": {
+     "PNO_identity": "<1 keys>",
+     "Age": "<1 keys>"
+    },
+    "module_membership": {
+     "turquoise": [
+      "Vei_Selenomonas.",
+      "Pre_Prevotella.",
+      "Fus_Fusobacterium.",
+      "Tis_Parvimonas.",
+      "Lac_Johnsonella.",
+      "Fla_Capnocytophaga.",
+      "Pep_Peptoclostridium.",
+      "Spi_Treponema.",
+      "Myc_Mycoplasma.",
+      "Det_TG5."
+     ]
+    },
+    "top_features_by_module": {
+     "turquoise": [
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>",
+      "<2 keys>"
+     ]
+    },
+    "cross_layer": {
+     "n_pairs_tested": 1125,
+     "n_pairs_q_lt_0.05": 402,
+     "top_pair": [
+      "<6 keys>"
+     ]
+    },
+    "cross_layer_top": "<50 items>"
+   },
+   "provenance": {
+    "engine": "R::WGCNA::blockwiseModules",
+    "fidelity": "published software",
+    "reference": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),",
+    "note": "WGCNA 1.74 blockwiseModules (unsigned network, pearson correlation, power 6 chosen by pickSoftThreshold)"
+   },
+   "engine": "R::WGCNA::blockwiseModules",
+   "warnings": [
+    "Repeated measures: the 261 samples come from 38 subjects (5-7 samples per subject). This step ran on one row per subject"
+   ],
+   "subject_collapse": {
+    "subject_column": "Host_ID",
+    "n_samples": 261,
+    "n_subjects": 38,
+    "n_units": 38,
+    "samples_per_subject": {
+     "min": 5,
+     "max": 7,
+     "mean": 6.87
+    },
+    "n_subjects_with_repeats": 38,
+    "collapsed": true,
+    "dropped_metadata_columns": [
+     "Timepoint",
+     "Day",
+     "Visit",
+     "Plaque_weight",
+     "Bleeding",
+     "Mazza",
+     "Halimeter",
+     "Delta_R30",
+     "Delta_R70",
+     "Delta_R120",
+     "sps"
+    ],
+    "covariates_averaged": [],
+    "covariates_dropped": []
+   },
+   "n_plots": 4
+  }
+ }
+]

@@ -281,6 +281,19 @@ def main() -> int:
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "audit_literal_numbers.py")], capture_output=True, text=True)
     print(r.stdout.strip())
     ok("N1 typed numerals accounted", r.returncode == 0, (r.stderr or r.stdout).strip()[-400:])
+    # 14. every Supplementary Table is cited somewhere outside the list of titles (round-7 review, R2-m6): in the manuscript before its
+    # Supplementary-information list, or in the Supplementary Methods and figure legends before the list of tables; ranges count
+    si_nums = json.loads((ROOT / "results" / "si_table_numbers.json").read_text())
+    table_nos = sorted(v for k, v in si_nums.items() if not k.startswith("_"))
+    supp = (ROOT / "manuscript" / "SUPPLEMENTARY_INFORMATION.md").read_text()
+    cited = set()
+    for txt in (built.split("# Supplementary information")[0], supp.split("## Supplementary Tables")[0]):
+        for m in re.finditer(r"\bS(\d+)(?:\s*(?:–|-|to)\s*S?(\d+))?(?!\d)", txt):
+            a_ = int(m.group(1)); b_ = int(m.group(2)) if m.group(2) else a_
+            if a_ <= b_ <= a_ + 70:
+                cited.update(range(a_, b_ + 1))
+    uncited = [n_ for n_ in table_nos if n_ not in cited]
+    ok("C13 every Supplementary Table is cited outside the list of titles", not uncited, f"uncited: S{' S'.join(map(str, uncited))}")
 
     (R / "claim_checks.json").write_text(json.dumps({"failures": failures, "n_checks": len(checks), "checks": checks}, ensure_ascii=False, indent=1) + "\n")
     for c in checks:

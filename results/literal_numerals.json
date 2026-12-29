@@ -7,7 +7,7 @@
  {
   "token": "2",
   "class": "display-item label",
-  "context": "s integration and visualization modules (Fig. ⟦2⟧a; Methods). Terms used throughout. A *plan* is"
+  "context": "s integration and visualization modules (Fig. ⟦2⟧a; Methods). The stack runs from one compose fi"
  },
  {
   "token": "1",
@@ -27,7 +27,7 @@
  {
   "token": "1",
   "class": "display-item label",
-  "context": "n module to a planted chain, Supplementary Fig. ⟦1⟧); the other (sparse CCA) to behaviour tests o"
+  "context": "n module to a planted chain, Supplementary Fig. ⟦1⟧); the other (sparse canonical correlation ana"
  },
  {
   "token": "2",
@@ -52,18 +52,11 @@
   "reason": "the number of Supplementary Methods 17 and the step count of a frozen plan read from the fixture; section number (Supplementary Methods 17)"
  },
  {
-  "token": "95%",
+  "token": "13",
   "class": "typed",
-  "context": "irnov D , P ), and the causal-effect module's ⟦95%⟧ intervals covered the planted effect in % and",
+  "context": "eriting the conservatism (Supplementary Methods ⟦13⟧). ## The Workflow Builder: a saved playbook pl",
   "accounted": true,
-  "reason": "the confidence level of the causal-effect module's intervals, as designed in scripts/null_calibration.py"
- },
- {
-  "token": "0.05",
-  "class": "typed",
-  "context": "distinct P values in the design, % fell below ⟦0.05⟧ (D ), and its q values inherit the conservatis",
-  "accounted": true,
-  "reason": "a nominal significance level of the null calibration, as designed in scripts/null_calibration.py"
+  "reason": "the number of Supplementary Methods 13 and the step count of a frozen plan read from the fixture"
  },
  {
   "token": "3",
@@ -83,12 +76,12 @@
  {
   "token": "4",
   "class": "display-item label",
-  "context": "hing. No step was retried after a failure (Fig. ⟦4⟧a,b; Tables S and S ). The plans were not regen"
+  "context": "eter. No step was retried after a failure (Fig. ⟦4⟧a,b; Tables S and S ). The plans were not regen"
  },
  {
   "token": "4",
   "class": "display-item label",
-  "context": "ose plan's entities all resolved, by name (Fig. ⟦4⟧b). The other three plans name grouping variable"
+  "context": "resolved, by name and by role synonym (Fig. ⟦4⟧b). The other three plans name grouping variable"
  },
  {
   "token": "4",
@@ -125,12 +118,19 @@
  {
   "token": "3",
   "class": "display-item label",
-  "context": "m the third set on (Methods; Supplementary Fig. ⟦3⟧; Table S ). A *revision* is a version of the ru"
+  "context": "committed together (Methods; Supplementary Fig. ⟦3⟧; Tables S and S ). A *revision* is a version w"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "opening new ones, so that the net was (Fig. ⟦5⟧a, b). The first revision, written on set A, was"
+  "context": "opening new ones, so that the net was (Fig. ⟦5⟧a, b; Table S ; the sets in each pool, Supplemen"
+ },
+ {
+  "token": "9",
+  "class": "typed",
+  "context": "; the sets in each pool, Supplementary Methods ⟦9⟧). The first revision, written on set A, was no",
+  "accounted": true,
+  "reason": "extra modules added by the baseline on set F (recorded rows)"
  },
  {
   "token": "5",
@@ -165,7 +165,7 @@
  {
   "token": "6",
   "class": "typed",
-  "context": "d planned on (Table S ; Supplementary Methods ⟦6⟧). ## Deployment and demo datasets The stack r",
+  "context": "eadline number (Table S ; Supplementary Methods ⟦6⟧). The production configuration was simulated fr",
   "accounted": true,
   "reason": "six studies behind set A; six sets; section numbers (Supplementary Methods 6, Supplementary Figure 6)"
  },
@@ -182,14 +182,14 @@
  {
   "token": "3",
   "class": "typed",
-  "context": "dence does not settle it (Supplementary Methods ⟦3⟧ and 4). ## System architecture Meta2bAnalyst",
+  "context": "ind cells strictly blind; Supplementary Methods ⟦3⟧ and 4). Abbreviations are listed in Table S .",
   "accounted": true,
   "reason": "English development requests; section number (Supplementary Methods 3)"
  },
  {
   "token": "4",
   "class": "typed",
-  "context": "does not settle it (Supplementary Methods 3 and ⟦4⟧). ## System architecture Meta2bAnalyst is a w",
+  "context": "lls strictly blind; Supplementary Methods 3 and ⟦4⟧). Abbreviations are listed in Table S . ## Sys",
   "accounted": true,
   "reason": "iteration count; four papers of the plan audits; section number (Supplementary Methods 4)"
  },
@@ -223,7 +223,7 @@
  {
   "token": "16",
   "class": "name or identifier",
-  "context": "cross-correlation and ICC); paired intervention ⟦16⟧S ( steps: a subject-stratified PERMANOVA and a"
+  "context": "relation coefficient (ICC); paired intervention ⟦16⟧S ( steps: a subject-stratified PERMANOVA and a"
  },
  {
   "token": "1",
@@ -707,12 +707,12 @@
  {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "t while independent branches continue. {width=⟦6.5⟧in} **Figure 2. The module library and the acce"
+  "context": "nder a written brief (Methods, Terms). {width=⟦6.5⟧in} **Figure 2. The module library and the acce"
  },
  {
   "token": "2",
   "class": "display-item label",
-  "context": "nt branches continue. {width=6.5in} **Figure ⟦2⟧. The module library and the acceptance matrix.*"
+  "context": "ief (Methods, Terms). {width=6.5in} **Figure ⟦2⟧. The module library and the acceptance matrix.*"
  },
  {
   "token": "6.5",
@@ -773,26 +773,47 @@
   "context": "mage and on one host. {width=6.5in} **Figure ⟦4⟧. Executed is not reconstructed.** a, Coverage o"
  },
  {
+  "token": "800",
+  "class": "typed",
+  "context": "oss different designs and sample sets, a seeded ⟦800⟧-sample subset without stratification against al",
+  "accounted": true,
+  "reason": "the random subset of the S2 independent computation (scripts/ibd_own_data_comparison.py)"
+ },
+ {
+  "token": "1,638",
+  "class": "typed",
+  "context": "ample subset without stratification against all ⟦1,638⟧ samples stratified by participant (Methods). d,",
+  "accounted": true,
+  "reason": "metagenomic samples (own_data_comparison.json); column count less the index of hmp2_mgx_upload.tsv (1,639 columns with the index), the own-data comparison's input"
+ },
+ {
   "token": "6.5",
   "class": "name or identifier",
-  "context": "its and misses are defined in Methods. {width=⟦6.5⟧in} **Figure 5. The natural-language planner un"
+  "context": "s, whatever its own meaning (Methods). {width=⟦6.5⟧in} **Figure 5. The natural-language planner un"
  },
  {
   "token": "5",
   "class": "display-item label",
-  "context": "e defined in Methods. {width=6.5in} **Figure ⟦5⟧. The natural-language planner under blind, run-"
+  "context": "wn meaning (Methods). {width=6.5in} **Figure ⟦5⟧. The natural-language planner under blind, run-"
+ },
+ {
+  "token": "9",
+  "class": "typed",
+  "context": "ns' strictly blind pools; Supplementary Methods ⟦9⟧), as requests gained and lost against the versi",
+  "accounted": true,
+  "reason": "extra modules added by the baseline on set F (recorded rows)"
  },
  {
   "token": "3",
   "class": "typed",
-  "context": "dence does not settle it (Supplementary Methods ⟦3⟧ and 4). c, Every version on one common basis, t",
+  "context": "e same commit as the set (Supplementary Methods ⟦3⟧ and 4). c, Every version on one common basis, t",
   "accounted": true,
   "reason": "English development requests; section number (Supplementary Methods 3)"
  },
  {
   "token": "4",
   "class": "typed",
-  "context": "does not settle it (Supplementary Methods 3 and ⟦4⟧). c, Every version on one common basis, the set",
+  "context": "commit as the set (Supplementary Methods 3 and ⟦4⟧). c, Every version on one common basis, the set",
   "accounted": true,
   "reason": "iteration count; four papers of the plan audits; section number (Supplementary Methods 4)"
  },

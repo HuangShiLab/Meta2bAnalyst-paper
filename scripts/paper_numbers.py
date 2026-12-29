@@ -315,6 +315,12 @@ def main() -> None:
     # the absolute counts of the last revision under the second labels on every set: the release planner's label sensitivity is read
     # from it, the two files differing on one request of the 490 (round-5 review, R2-M2: a label-sensitivity bound beside the absolute counts)
     N["relabel"]["first_all"] = {v: rsum(sets, v, "first") for v in planners}
+    # the release planner scored under the second labels as well (round-7 review, R2-M4): its absolute level under both label sets, with and without set A
+    if all(f"{s}_ship|v2" in runs for s in sets):
+        N["relabel"]["v2_all"]["ship"] = rsum(sets, "ship", "v2")
+        N["relabel"]["first_all"]["ship"] = rsum(sets, "ship", "first")
+        N["ship"]["without_set_A_v2"] = rsum([s for s in sets if s != "A"], "ship", "v2")
+        N["ship"]["without_set_A_v2_it4"] = rsum([s for s in sets if s != "A"], "it4", "v2")
 
     # ── debatable flags ──────────────────────────────────────────────────
     deb = t.get("debatable", {})
@@ -377,6 +383,15 @@ def main() -> None:
                             "n_items": sum(N["cells"][s]["it4"]["n_items"] for s in _ps)}
     N["prodsim_it4"]["exact_gain"] = N["prodsim_it4"]["exact"] - N["prodsim_it4"]["rule_exact"]        # what the simulated production configuration added
     N["prodsim_it4"]["refusal_gain"] = N["prodsim_it4"]["refusals"] - N["prodsim_it4"]["rule_refusals"]
+    # the same pooled simulation without set A, whose authoring had no fixed rule and whose source texts were not kept (round-7 review, R2-M4)
+    if N["prodsim"]:
+        _psA = [s for s in _ps if s != "A"]
+        _sumA = lambda k: sum(N["prodsim"][f"{s}_it4"][k] for s in _psA)  # noqa: E731
+        N["prodsim_it4_noA"] = {"sets": _psA, "handed_to_model": _sumA("handed_to_model"), "exact": _sumA("exact"), "n_plan": _sumA("n_plan"), "refusals": _sumA("refusals"), "n_refusal": _sumA("n_refusal"),
+                                "rule_exact": sum(N["cells"][s]["it4"]["exact"] for s in _psA), "rule_refusals": sum(N["cells"][s]["it4"]["refusals"] for s in _psA),
+                                "n_items": sum(N["cells"][s]["it4"]["n_items"] for s in _psA)}
+        N["prodsim_it4_noA"]["exact_gain"] = N["prodsim_it4_noA"]["exact"] - N["prodsim_it4_noA"]["rule_exact"]
+        N["prodsim_it4_noA"]["refusal_gain"] = N["prodsim_it4_noA"]["refusals"] - N["prodsim_it4_noA"]["rule_refusals"]
     N["prompts"] = {v: {"sha": tl["versions"][v]["planner_sha256_prefix"], "committed": tl["versions"][v]["frozen_evidence"]["time"],
                         "words": len((PB / "llm_planner" / f"prompt_{v[3:]}.md").read_text().split())} for v in lm_present}
     rm = json.loads((PB / "llm_planner" / "RUN_MODELS.json").read_text()) if (PB / "llm_planner" / "RUN_MODELS.json").exists() else {"runs": {}}
@@ -419,6 +434,12 @@ def main() -> None:
     N["repair_strict_lost"] = [x["ref_lost"] for x in rep]                                   # refusal failures the same revision opened on the same sets
     N["repair_strict_net"] = [x["ref_gained"] - x["ref_lost"] for x in rep]
     N["repair_strict_net_pct1"] = [round(100 * (x["ref_gained"] - x["ref_lost"]) / x["open"], 1) for x in rep]
+    # the membership of each strictly blind pool and each member set's open refusal failures before the revision (round-7 review, R3-M2)
+    N["repair_strict_sets"] = [", ".join(x["sets"]) for x in N["repair"]]
+    N["repair_strict_open_list"] = ["; ".join(f"{s} {t['transfer']['first'][x['name']]['sets'][s]['open_refusal_failures_before']}" for s in x["sets"]) for x in N["repair"]]
+    # the first set's items and its first run: one commit for both, so the commit-before-run order is on record for the second set on only (round-7 review, R3-m12)
+    N["set_a_commit"] = {"items": tl["sets"]["A"]["items"]["commit"], "items_time": tl["sets"]["A"]["items"]["time"],
+                         "first_run": tl["first_run_of_any_version"]["A"]["commit"], "first_run_time": tl["first_run_of_any_version"]["A"]["time"]}
     N["repair_first"] = {k: rep[0][k] for k in ("ref_gained", "ref_lost", "ex_gained", "ex_lost", "sets", "n_plan", "n_ref")}   # the repair that regressed on the blind sets
     si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
     N["si_last"] = len(si)
@@ -484,6 +505,10 @@ def main() -> None:
                      if r["run"].endswith("@huang2021_261") and not r["run"].startswith("huang2021_mbio@"))
     N["entities"]["three_plans"] = {"n": sum(_three.values()), "synonym": _three.get("synonym", 0), "name": _three.get("name", 0),
                                     "default": _three.get("default_reference", 0), "unresolved": _three.get("unresolved", 0)}
+    # the cohort's own plan (Huang 2021) resolved against the bundled cohort: nine entities by name and one by role synonym (round-7 review, R2-m1, R3-m4)
+    _own = N["entities"]["own_paper"]
+    N["entities"]["bundled"] = {"n": sum(_own.values()), "synonym": _own.get("synonym", 0), "name": sum(v for k, v in _own.items() if k in NAME_TIER),
+                                "unresolved": _own.get("unresolved", 0)}
     cov = load(PP / "coverage_summary.json")
     cls = {(x["paper"], x["n"]): x for x in load(PP / "coverage_level_classification.json")} if (PP / "coverage_level_classification.json").exists() else {}
     c = Counter()
@@ -799,6 +824,20 @@ def main() -> None:
     acc = load(V9 / "access_control.json")
     eq = load(V9 / "workflow_builder_equivalence.json") if (V9 / "workflow_builder_equivalence.json").exists() else {}
     mx = load(V9 / "sample_data_matrix.json") if (V9 / "sample_data_matrix.json").exists() else {}
+    # the per-cell record of the software repository: how many completed cells carry a numeric value in the summary it keeps (round-7 review, R2-M2)
+    _mxp = ROOT.parent / "docs" / "validation" / "sample_data_modules" / "matrix.json"
+    mx_all = load(_mxp) if _mxp.exists() else []
+
+    def _has_num(o):
+        if isinstance(o, bool):
+            return False
+        if isinstance(o, (int, float)):
+            return True
+        if isinstance(o, dict):
+            return any(_has_num(v) for v in o.values())
+        if isinstance(o, (list, tuple)):
+            return any(_has_num(v) for v in o)
+        return False
     det = load(V9 / "determinism_before_after.json") if (V9 / "determinism_before_after.json").exists() else {}
     planted = load(V9 / "planted_tests.json") if (V9 / "planted_tests.json").exists() else {}
     # which modules state in their result what computed it (round-5 review, R2-m6): every module run once more in the backend
@@ -865,7 +904,10 @@ def main() -> None:
         b = _by_kind[v["kind"]]; b["n"] += 1
         b["rule_wrong_plan"] += v["rule"] == "wrong-plan"; b["lm_clarified"] += v["lm"] == "clarified"
         b["rule_exact"] += v["rule"] == "exact"; b["lm_exact"] += v["lm"] == "exact"
+    _upm = (load(RES / "planner_benchmark" / "user_error_probes.json") or {}).get("run_models", {})
     N["uprobes"] = {"n": len(_up), "rule": dict(_vc["rule"]), "lm": dict(_vc["lm"]), "by_kind": _by_kind,
+                    # which planner file the probes went to (round-7 review, R3-m1): the last revision in its container, not the release planner
+                    "rule_run": _upm.get("rule_planner_run", {}),
                     "rule_silent_plans": _vc["rule"]["wrong-plan"], "lm_clarified": _vc["lm"]["clarified"],
                     "rule_asked": _vc["rule"]["wrong-clarified"] + _vc["rule"]["clarified"], "lm_wrong_plans": _vc["lm"]["wrong-plan"],
                     "rule_exact": _vc["rule"]["exact"], "lm_exact": _vc["lm"]["exact"]}
@@ -914,6 +956,14 @@ def main() -> None:
                                          "fault_signatures": rd["fault_signature_screen"]["texts_with_a_signature"],
                                          "read_texts_identical_to_release_matrix": (rd["_meta"].get("read_texts_of_the_release_matrix") or {}).get("identical_module_dataset_text")})
                                (load(V9 / "matrix_refusal_reading.json")) if (V9 / "matrix_refusal_reading.json").exists() else None),
+        # what the per-cell summaries carry, and what one blind second reader made of one dataset's completed cells (round-7 review, R2-M2)
+        "completed_summary": ((lambda done, num: {"numeric": len(num), "no_numeric": len(done) - len(num),
+                                                 "modules_no_numeric": len({c["module"] for c in done} - {c["module"] for c in num})})
+                              ([c for c in mx_all if c.get("status") == "complete"],
+                               [c for c in mx_all if c.get("status") == "complete" and _has_num((c.get("result") or {}).get("statistics"))])) if mx_all else None,
+        "second_reading": ((lambda sr: {"n_cells": sr.get("n_read"), "n_flagged": len(sr.get("defects", [])), "n_unjudgeable": len(sr.get("unjudgeable", [])),
+                                       "n_judged": sr.get("n_read", 0) - len(sr.get("unjudgeable", []))})
+                           (load(V9 / "matrix_completed_second_reading" / "reading.json"))) if (V9 / "matrix_completed_second_reading" / "reading.json").exists() else None,
         "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],
                   "public": {d["id"]: {"n_participants": d["n_participants"], "group_column": d["group_column"], "groups": d["groups"],
                                        "tables": {t["file_type"]: t["shape"] for t in d["tables"] if t["file_type"] != "metadata"}}
@@ -946,6 +996,10 @@ def main() -> None:
     # the registry's size at the commits the text names: the capture dates of the paper plans and the planner's freeze (scripts/registry_count_at.py)
     _rc = load(V9 / "registry_counts.json") if (V9 / "registry_counts.json").exists() else {}
     N["v9"]["registry_at_capture"] = _rc.get("paper_plans_captured")
+    # whether every fixing commit of the matrix's defects is in the release commit (scripts/fix_ancestry.py; round-7 review, R2-M5)
+    _anc = load(V9 / "fix_ancestry.json") if (V9 / "fix_ancestry.json").exists() else {}
+    N["fixes"] = {"all_in_release": _anc.get("all_in_release"), "n": _anc.get("n_fixes"), "release": (_anc.get("release_commit") or "")[:7],
+                  "n_in_release": sum(1 for x in _anc.get("fixes", []) if x.get("in_release"))}
     # the acceptance matrix's parameter mappings derived a second time, blind to the first (round-6 review, R2-M3), and the matrix re-run under them
     _ms = V9 / "matrix_mapping_second" / "agreement.json"
     if _ms.exists():
@@ -966,6 +1020,9 @@ def main() -> None:
                            f"{sens.get('identical_mapping_changes')} of {sens.get('identical_mapping_cells')} cells changed status" if _ident else "")
         N["v9"]["mapping_second"] = {"agree": ms["roles_agreeing"], "total": ms["roles_total"], "roles_per_dataset": ms["roles_total"] // len(ms["per_dataset"]),
                                      "outcome_disagree": ms["per_role_disagreements"].get("outcome_column", 0), "covariate_disagree": ms["per_role_disagreements"].get("covariates", 0),
+                                     # the grouping roles among the disagreements (round-7 review, R2-m2, R3-m2: the eighteen accounted for)
+                                     "grouping_disagree": sum(v for r, v in ms["per_role_disagreements"].items() if r in ("group_column", "reference_group", "case_group", "subject_column", "time_column", "site_column")),
+                                     "all_disagree": ms["roles_total"] - ms["roles_agreeing"],
                                      "datasets": len(ms["per_dataset"]), "grouping_differs": len(ms["datasets_whose_grouping_differs"]), "grouping_datasets": ms["datasets_whose_grouping_differs"],
                                      "sens_cells": sens.get("cells"), "sens_status_changes": sens.get("status_changes"), "sens_clause": _clause, "sens_ident_sentence": _ident_sentence,
                                      "replicate_cells": (sens.get("replicate") or {}).get("cells"), "replicate_changes": (sens.get("replicate") or {}).get("status_changes"),

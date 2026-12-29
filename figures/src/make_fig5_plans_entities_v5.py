@@ -171,7 +171,7 @@ def main(output: str = "Fig5_plans_entities") -> None:
          f"R² = {s2['platform_one_parameter_set_by_hand']['r_squared']:.3f}, P = {s2['platform_one_parameter_set_by_hand']['pvalue']:.2f}",
          f"unstratified, {s2['independent_unstratified']['n_samples']} samples: R² = {s2['independent_unstratified']['R2']:.3f} (P = {s2['independent_unstratified']['p']:.3f})",
          "agrees on the size of the effect; the plan's step failed", GREEN),
-        ("S3", "no metagenomic species differs between IBD and controls after FDR (mixed model, subject as random effect)",
+        ("S3", "no metagenomic species differs between IBD and controls after false-discovery-rate (FDR) control (mixed model, subject as random effect)",
          f"MaAsLin 3, no random effect: {s3['platform_plan_as_generated']['n_significant']} of {n_sp} species significant",
          f"Kruskal–Wallis per species on CLR profiles, no random effect: {s3['independent_no_random_effect']['n_FDR_below_0.05']} of {n_sp} below FDR 0.05",
          "differs: the module fits no random effect", RED),

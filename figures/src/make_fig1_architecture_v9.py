@@ -5,7 +5,9 @@ a  Deployment: browser, backend (accounts gate the API), workers, store, and
 b  The four plan sources produce one object, a plan; the executor layer
    validates it against the registry, reconciles it with the user's data,
    retries a failing step at most once and, in the web interface, shows every
-   correction before anything runs.
+   foreseen correction before anything runs. Two paths do not pass that review
+   and are drawn dashed: the one-call endpoint (the layer, no review) and the
+   MCP server's execution tool (one analysis, no plan, no layer).
 
 The module registry by category and fidelity record is Figure 2a.
 
@@ -26,7 +28,7 @@ def main() -> None:
 
     # ── a: deployment ─────────────────────────────────────────────────
     ax = fig.add_subplot(gs[0])
-    ax.set_axis_off()
+    ax.set_axis_off(); ax.set_xticks([]); ax.set_yticks([])
     ax.set_xlim(0, 100); ax.set_ylim(0, 31)
     panel_label(ax, "a", dx=0.0, dy=0.0)
     box(ax, 1, 8, 14, 12, "Browser\npages, canvas,\nplan review", BLUE_TINT, fs=FS)
@@ -41,7 +43,7 @@ def main() -> None:
 
     # ── b: four sources, one plan, one layer ───────────────────────────
     ax = fig.add_subplot(gs[1])
-    ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 44)
+    ax.set_axis_off(); ax.set_xticks([]); ax.set_yticks([]); ax.set_xlim(0, 100); ax.set_ylim(-13, 44)
     panel_label(ax, "b", dx=0.0, dy=0.0)
     sources = [("Natural-language request", "rules over the registry;\nlanguage model only on a\nplain clarification"),
                ("A paper's Methods", "paper-to-plan: analyses as\nsteps in the paper's\nwords, each with its quote"),
@@ -54,10 +56,16 @@ def main() -> None:
     box(ax, 38, 16, 13, 12, "A plan\nsteps, modules,\nparameters", GREEN_TINT, edge=GREEN, fs=FS)
     arrow(ax, 51, 22, 57, 22)
     box(ax, 57, 4, 24, 37,
-        "Executor layer\n\nvalidate against\nthe registry\n\nresolve each parameter\nby name, then by role\n\nretry a failing step\nat most once: reference\nlevel or covariate list\n\nthe interface shows every\ncorrection; runs on\nconfirmation\n\na step that cannot run\nstops with its error text;\nindependent branches\ncontinue",
+        "Executor layer\n\nvalidate against\nthe registry\n\nresolve each parameter\nby name, then by role\n\nretry a failing step\nat most once: reference\nlevel or covariate list\n\nthe interface shows every\nforeseen correction;\nruns on confirmation\n\na step that cannot run\nstops with its error text;\nindependent branches\ncontinue",
         AMBER_TINT, edge=AMBER, fs=FS - 0.9)
     arrow(ax, 81, 22, 86, 22)
     box(ax, 86, 14, 13, 16, "Results\nwith each step's\ncorrections\nrecorded", GRAY_TINT, edge=GRAY, fs=FS - 0.7)
+    # the two paths that do not pass the review, drawn dashed (round-7 review, R1-m4 and R3-m6)
+    ax.plot([44.5, 44.5, 88.5], [16, -4, -4], color=GRAY, lw=0.8, ls=(0, (3, 2)))
+    arrow(ax, 88.5, -4, 88.5, 14, color=GRAY, dashed=True)
+    ax.text(66.5, -2.6, "one-call endpoint: the layer, without the review", ha="center", va="bottom", fontsize=FS - 1.2, color=GRAY)
+    arrow(ax, 96.5, -8, 96.5, 14, color=GRAY, dashed=True)
+    ax.text(95.5, -8.6, "MCP execution tool: one analysis, no plan, no layer", ha="right", va="top", fontsize=FS - 1.2, color=GRAY)
     save(fig, "Fig1_architecture")
 
 

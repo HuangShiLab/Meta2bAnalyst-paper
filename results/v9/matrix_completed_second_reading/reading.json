@@ -1,0 +1,52 @@
+{
+ "n_read": 74,
+ "defects": [
+  {
+   "module": "mofa",
+   "what": "The per-view totals of variance explained cannot be reconciled with the recorded per-factor variances.",
+   "evidence": "microbiome per-factor [0.19301, 0.03111, 0.00242, 0.0014, 0.00644] sums to 0.23438 but total_variance_explained.microbiome = 0.23245; metabolome per-factor [0.14755, 0.13694, 0.10304, 0.07531, 0.06653] sums to 0.52937 but total_variance_explained.metabolome = 0.51599; the same per-factor values do reproduce variance_explained_ratio (e.g. (0.19301+0.14755)/2 = 0.17028), so the totals are the inconsistent member."
+  },
+  {
+   "module": "permanova_strata",
+   "what": "The degrees of freedom contradict the 261 samples and the pseudo-F cannot be reproduced from the reported R-squared, while the stratified module recorded no strata.",
+   "evidence": "df_between=1 + df_within=256 = 257 against n_samples=261 (n-1=260; a two-level Group factor implies df_within=259, and the three listed significant_variables Group+Age+Gender would imply df_within=257); r_squared=0.0139 with df 1/256 implies pseudo_f=3.609 (3.651 with df_within=259), not the reported 3.72004, which implies r_squared=0.01432; strata_column=null for the subject-stratified test on data of 38 subjects with 5-7 samples each."
+  },
+  {
+   "module": "validation_plan",
+   "what": "The candidate extraction returned zero in every category although the completed results recorded in this same session contain candidates of exactly those kinds.",
+   "evidence": "n_candidates=0, n_differential=0, n_predictable=0, n_subtypes=0, n_markers=0, n_knowledge_links=0, top_candidate=null, status='no_candidates', versus microbiome_marker n_significant=7, metabolome_marker n_significant=28, melonnpan n_predictable=24, icluster n_clusters_found=6 and snf k_selected=2 elsewhere in this file, with no recorded threshold or ignored_steps value explaining the emptiness."
+  }
+ ],
+ "unjudgeable": [
+  {"module": "anosim", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "batch_correction", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "causal_effect", "why": "The summary records the result keys (estimate, weights, balance_table) but no numeric values, so there is nothing to check."},
+  {"module": "cross_omics_gbdt", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "cross_site_concordance", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "cross_site_network", "why": "The summary records the result keys (n_edges, n_nodes) but no numeric values, so there is nothing to check."},
+  {"module": "cross_site_permanova", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "gbdt_interaction", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "heatmap", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "imputation", "why": "The summary records the result keys (imputation_summary) but no numeric values, so there is nothing to check."},
+  {"module": "maaslin3", "why": "The summary records the result keys (n_significant, n_significant_abundance, n_significant_prevalence) but no numeric values, so there is nothing to check."},
+  {"module": "mefisto", "why": "The summary records the result keys (variance_explained, trend_statistics) but no numeric values, so there is nothing to check."},
+  {"module": "metabolome_pca", "why": "The summary records the result keys (explained_variance_ratio, n_components) but no numeric values, so there is nothing to check."},
+  {"module": "microbiome_nmds", "why": "The summary records the result keys (stress, raw_stress) but no numeric values, so there is nothing to check."},
+  {"module": "microbiome_pcoa", "why": "The summary records the result keys (eigenvalues, variance_explained) but no numeric values, so there is nothing to check."},
+  {"module": "network_sparcc", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "normalization", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "o2pls", "why": "The summary records the result keys (variance, n_samples, n_taxa) but no numeric values, so there is nothing to check."},
+  {"module": "outlier_detection", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "permanova", "why": "The summary records the result keys (pseudo_f, pvalue, r_squared, df_between, df_within) but no numeric values, so there is nothing to check."},
+  {"module": "random_forest", "why": "The summary records the result keys (accuracy, cv_mean_accuracy) but no numeric values, so there is nothing to check."},
+  {"module": "rda", "why": "The summary records the result keys (proportion_constrained, pseudo_f) but no numeric values, so there is nothing to check."},
+  {"module": "report_generator", "why": "The summary records the result keys (n_analyses, size_bytes) but no numeric values, so there is nothing to check."},
+  {"module": "rgcca", "why": "The summary records the result keys but no numeric values, so there is nothing to check."},
+  {"module": "sparse_cca", "why": "The summary records the result keys (canonical_correlations, pvalues) but no numeric values, so there is nothing to check."},
+  {"module": "spatial_gradient", "why": "The summary records the result keys (decay_statistics, gradient_importance) but no numeric values, so there is nothing to check."},
+  {"module": "spiec_easi", "why": "The summary records the result keys (n_edges, best_lambda) but no numeric values, so there is nothing to check."},
+  {"module": "tsne", "why": "The summary records the result keys (perplexity, n_components) but no numeric values, so there is nothing to check."},
+  {"module": "umap", "why": "The summary records the result keys (n_neighbors, min_dist) but no numeric values, so there is nothing to check."}
+ ],
+ "rule_note": "I counted a defect only where the recorded numbers themselves contradict each other or the design the parameters and data imply (variance-sum arithmetic, degrees-of-freedom arithmetic, all-zero tallies against the session's own recorded discoveries), listed records whose numeric values are not recorded as unjudgeable rather than defective, and left internally consistent or data-explainable results (including suspicious-looking but reproducible values in diablo, mmvec, procrustes, halla, partial_mantel, icluster, snf, upset and wgcna) unmarked."
+}

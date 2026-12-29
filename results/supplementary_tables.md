@@ -686,7 +686,7 @@ Local time (UTC+8). git histories of both repositories (paper repository HEAD; s
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-28T23:02:41Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-28T23:58:59Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
@@ -834,7 +834,7 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 
 ## Table S15. The planner file of the release commit, run once on every set after the evaluations, beside the baseline and the last iteration
 
-The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-identical at commits a4de855, 2936e75, 2d91b4e, 2de7487 and 1bb3a27 (the release commit), run from the tree of a4de855 on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the counts are read under the first labels. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse. Set A was authored in the working session without a fixed rule and its source texts were not kept, so its row is given without it as well. Under the second labels, on the 471 requests both labelling sessions agreed on, the last revision planned 88 of 119 supported requests exactly and refused 267 of 352 (first labels: 127 of 171 and 266 of 319); the shipped file differs from the last revision on one refusal request ({T:ship} is read under the first labels).
+The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-identical at commits a4de855, 2936e75, 2d91b4e, 2de7487 and 1bb3a27 (the release commit), run from the tree of a4de855 on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the table is read under the first labels and the sentence below under both. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse. Set A was authored in the working session without a fixed rule and its source texts were not kept, so its row is given without it as well. Under the second labels, on the 471 requests both labelling sessions agreed on, the last revision planned 88 of 119 supported requests exactly and refused 267 of 352, and the release planner 88 of 119 and 266 of 352 (first labels, all requests: 127 of 171 and 266 of 319 for the last revision; 127 of 171 and 265 of 319 for the release planner). Without set A under the second labels: 79 of 110 and 261 of 341 for the release planner, 79 of 110 and 262 of 341 for the last revision. The release planner is scored under both label sets by `scripts/reference_adjudication_score.py` from its flag files.
 
 | Sets | Requests | Baseline: exact | Last iteration: exact | Shipped: exact | Baseline: refusals | Last iteration: refusals | Shipped: refusals | Shipped against last: exact gained / lost | Shipped against last: refusals gained / lost |
 |------|------|------|------|------|------|------|------|------|------|
@@ -3539,6 +3539,10 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-29 04:54:04 | 05:03:01 | 8.9 | 772,818 (653,632) / 58,883 | 15 | review | 34 |
 | 12-29 04:54:04 | 05:04:46 | 10.7 | 800,146 (694,528) / 43,941 | 17 | review | 34 |
 | 12-29 05:11:27 | 05:13:35 | 2.1 | 96,819 (53,760) / 8,816 | 3 | other | 27 |
+| 12-29 07:04:26 | 07:15:11 | 10.7 | 1,670,137 (1,528,384) / 71,371 | 25 | review | 34 |
+| 12-29 07:04:26 | 07:12:00 | 7.6 | 1,315,339 (1,205,504) / 46,470 | 19 | review | 34 |
+| 12-29 07:04:26 | 07:15:25 | 11.0 | 2,295,902 (2,155,648) / 67,835 | 29 | review | 34 |
+| 12-29 07:48:46 | 07:55:19 | 6.5 | 958,620 (845,376) / 40,964 | 15 | other | 54 |
 
 ## Table S52. Platform comparison (architectural)
 
@@ -3724,20 +3728,39 @@ Cells under the second derivation, by dataset and status
 | multi-omics | 74 | 6 |
 | multi-site-multi-omics | 66 | 14 |
 
-## Table S57. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
+## Table S57. The refusal texts of the acceptance matrix read twice more, blind, under one written rule, and screened for the signatures of a software fault
 
-Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit. The last column says whether a planted-structure test (Supplementary Methods 17) existed for the module when the defect was present and whether it would have caught it.
+Two isolated sessions, each given the rule (`matrix_refusal_reading/REFUSAL_TEXT_READING_RULE.md`) and the texts only, blind to each other and to the reading of the session that ran the matrix, classed every text; a screen searched the same texts for a Python error class, a traceback, `NoneType`, a shape, index or type error (`scripts/matrix_refusal_reading.py`; `results/v9/matrix_refusal_reading.json`).
 
-| Module or component | What the matrix recorded | What was wrong | Fixed in | Test | Planted-structure test at the time |
-|-------|--------------------|------------------------------------------------------------|------|--------------------------------------------------------|------------------------------------------------------------|
-| `cross_site_permanova` | complete on every two-layer dataset | every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2 | 6affa33 | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` | held to a planted test since 2026-08-16 (a signal site recovered above a noise site). The test passed with the defect present: it checks that the planted site effect is found, not the magnitude of the explained variance. The equality test with vegan's adonis2, which requires identical R2, was written with the fix and would have caught it. |
-| `diablo`, `spls` (R engine) | refused on the two public datasets | the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report | 6affa33 | `test_diablo_removes_near_zero_variance_features_before_the_fit` | none: the module runs the published R package, so no planted test applies; the near-zero-variance input is a precondition of the fit |
-| `rarefaction` | refused with 'Max depth too small' on the three public datasets | a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason | 6affa33 | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` | none: a utility without a fidelity record |
-| `sparse_cca`, `rda` | two cells timed out on the 843-sample dataset | the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once | 595620f | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` | none applies: a resource limit of the run (thread oversubscription), not of the methods; sparse CCA is held to behaviour tests only |
-| data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` | none: a utility without a fidelity record |
-| `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` | none at the time: the planted test was written with the fix (2026-12-28) and asserts both that the planted edges are recovered and that the network is far from complete; a recovery-only check would have passed on the complete network |
+| Reader | A: names a missing input | B: names a condition the data do not meet | C: environment |
+|------|------|------|------|
+| reader 1 | 238 | 14 | 8 |
+| reader 2 | 238 | 14 | 8 |
 
-## Table S58. Abbreviations
+
+
+| Measure | Value |
+|------------|------|
+| Texts read by each session | 260 |
+| Texts classed alike by both | 260 |
+| Cohen's κ between the two readings | 1.0 |
+| Texts either session classed as a fault or unclear | 0 |
+| Texts with a fault signature (screen) | 0 |
+
+## Table S58. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
+
+Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit. Each fixing commit is an ancestor of the release commit 1bb3a27, whose matrix record is the one distributed (`scripts/fix_ancestry.py`; `results/v9/fix_ancestry.json`). The defects were read from the record that preceded the fixes; the matrix was then run again after them, on the release commit, and that record's refusal texts and completed results were read again, with no new defect found. The column before the last says whether a planted-structure test (Supplementary Methods 17) existed for the module when the defect was present and whether it would have caught it.
+
+| Module or component | What the matrix recorded | What was wrong | Fixed in | In the release commit | Test | Planted-structure test at the time |
+|-------|--------------------|------------------------------------------------------------|------|------|--------------------------------------------------------|------------------------------------------------------------|
+| `cross_site_permanova` | complete on every two-layer dataset | every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2 | 6affa33 | yes | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` | held to a planted test since 2026-08-16 (a signal site recovered above a noise site). The test passed with the defect present: it checks that the planted site effect is found, not the magnitude of the explained variance. The equality test with vegan's adonis2, which requires identical R2, was written with the fix and would have caught it. |
+| `diablo`, `spls` (R engine) | refused on the two public datasets | the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report | 6affa33 | yes | `test_diablo_removes_near_zero_variance_features_before_the_fit` | none: the module runs the published R package, so no planted test applies; the near-zero-variance input is a precondition of the fit |
+| `rarefaction` | refused with 'Max depth too small' on the three public datasets | a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason | 6affa33 | yes | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` | none: a utility without a fidelity record |
+| `sparse_cca`, `rda` | two cells timed out on the 843-sample dataset | the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once | 595620f | yes | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` | none applies: a resource limit of the run (thread oversubscription), not of the methods; sparse CCA is held to behaviour tests only |
+| data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | yes | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` | none: a utility without a fidelity record |
+| `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | yes | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` | none at the time: the planted test was written with the fix (2026-12-28) and asserts both that the planted edges are recovered and that the network is far from complete; a recovery-only check would have passed on the complete network |
+
+## Table S59. Abbreviations
 
 Expanded at first use in the main text where the text allows; listed here once for reference.
 
@@ -3765,7 +3788,7 @@ Expanded at first use in the main text where the text allows; listed here once f
 | StARS | stability approach to regularization selection |
 | VIP | variable importance in projection |
 
-## Table S59. Workflow Builder round trip: every playbook, three runs each
+## Table S60. Workflow Builder round trip: every playbook, three runs each
 
 | Playbook | Steps | Plan identical after save and load | Layout identical | Same steps and outcomes | Statistics identical (engine repeat) | Statistics identical (round trip) | Steps with statistics compared | Largest relative difference | Seconds (run 1 + run 2 + reloaded) |
 |---------|------|------|------|------|------|------|------|------|------|
@@ -3789,7 +3812,7 @@ What the save endpoint refuses
 
 Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the event stream the browser could not parse: 0.
 
-## Table S60. Tests of account isolation, of the execution stream and of determinism
+## Table S61. Tests of account isolation, of the execution stream and of determinism
 
 | Test file (class) | Tests | What it pins |
 |--------------|------|------------------------------------------------------------|
@@ -3802,7 +3825,7 @@ Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the e
 
 End-to-end specifications of the software repository (`frontend/e2e/`): `analysis.spec.ts`, `footer.spec.ts`, `home.spec.ts`, `mcp_access.spec.ts`, `modules.spec.ts`, `paper2agent.spec.ts`, `paper_saved_plan.spec.ts`, `playbooks.spec.ts`, `upload.spec.ts`, `workflow_builder.spec.ts`; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.
 
-## Table S61. Planner versions against request sets (the first table of the previous version of this manuscript)
+## Table S62. Planner versions against request sets (the first table of the previous version of this manuscript)
 
 | Planner | Set A | Set B | Set C | Set D | Set E | Set F | Set G | Set H |
 |---|---|---|---|---|---|---|---|---|
@@ -3818,7 +3841,7 @@ End-to-end specifications of the software repository (`frontend/e2e/`): `analysi
 
 Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the same commit as the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
 
-## Table S62. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
+## Table S63. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
 
 One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
 
@@ -3833,17 +3856,18 @@ One row per request set. Requests are given as all (supported / refusal); source
 | Set G | 42 (15 / 27) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 | Set H | 67 (17 / 50) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 
-## Table S63. What was measured against what ships: the three gaps between the evaluated and the released configurations
+## Table S64. What was measured against what ships: the three gaps between the evaluated and the released configurations, and the matrix measured as shipped
 
-Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed.
+Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed. The acceptance matrix was measured as shipped and has no gap; its row records that (round-7 review, R2-M5).
 
 | Component | Measured in this paper | What ships | Why not measured as shipped | Where stated |
-|------|------------------------------------------------------------|---------------------------------------------|----------------------------------------|----------------|
+|-------|------------------------------------------------------------|---------------------------------------------|----------------------------------------|---------------------|
 | Paper-derived plans | four plans captured on 2026-11-06 (three) and frozen on 2026-11-12 (one), by Moonshot's `moonshot-v1-8k` or a model not recorded, over a 66-module registry; replayed and audited, not regenerated | the current model over the release registry (80 modules), with the reading model, its date and the registry recorded with every plan (`built_with`) | regenerating the four plans needs the paid model endpoint (author item U13); the resolver probes use no model and describe the release resolver | Results (paper-derived plans); Discussion; Table 1 |
 | Production configuration of the planner | simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7) | the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification | running the fallback prompt on eight sets needs the paid model endpoint | Results (planner); SM7; Table 1 |
 | The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
+| The acceptance matrix | the run on the release commit 1bb3a27, whose record is distributed; the six defects were read from the record that preceded their fixes, and the release record was read again with no new defect found | the release commit, which contains every fixing commit (Table S58) | no gap: measured as shipped | Results (acceptance matrix); Methods (Acceptance matrix); Table S58 |
 
-## Table S64. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
+## Table S65. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
 
 Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 45 carried no record and 37 gave the same result in both runs; of the 27 with a record, 8 completed as written with a different result and no error, 13 were refused as written and completed reconciled, 6 gave the same result; 14 steps refused in both runs. The 21 steps the layer changed are listed with what the live replay recorded for each. The outcome of a run is read as the live execution path reads a step: an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete. This table counts runs of a step alone, without the retry; the replay of the same plans through the execution endpoint (Results; SM10) counts a step only when it was reached and keeps its record only when it completed. The two records joined on plan, dataset and step: of the 54 steps the replay completed, 54 complete here and 0 are refused here (run alone, without the retry); of the 14 the replay refused, 14 are refused here and 0 complete here; of the 4 the replay did not reach (a dependency had failed), 4 complete and 0 are refused here; among the steps complete in both, run as written 33 give the same result, 8 a different result and 13 are refused. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 04:40:53 by `scripts/paper_plan_ablation.py`.
 
@@ -3871,7 +3895,7 @@ Every analysis step of the five replays (the four plans on the bundled gingival 
 | lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 | lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 
-## Table S65. Which modules state in their result what computed it
+## Table S66. Which modules state in their result what computed it
 
 Every module was run once more inside the backend image of the release commit, through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result was searched for an engine statement: a key named `engine`, `r_engine_used`, `is_approximation` or `fidelity` at any depth, a provenance record carrying one of them, or a string value in the form of an engine identifier; a figure's plot data was excluded. Of 80 modules, 74 ran and 74 completed on the dataset chosen; 28 state an engine and 46 do not. By the fidelity class of the registry: 5 of 7 published software; 8 of 12 reimplementation; 7 of 7 in the style of; 2 of 4 approximation; 6 of 44 not stated. The 6 modules that complete on no dataset of the matrix were not run: `functional_prediction`, `knowledge_linked_association`, `pathway_kegg`, `source_tracking`, `strain_analyzer`, `unifrac`. The statement is the convention of the modules built for the eight-step protocol (a `provenance` record naming the engine and the reference), of the modules with an R bridge (which name the engine that ran, or say whether the R engine ran) and of six modules without a fidelity record, which keep it beside their statistics or parameters. A module with one Python implementation and no such convention carries none: among the 46 are the two that run a published Python library (the cross-omics correlation and PERMANOVA), four reimplementations and the two approximations MaAsLin3 and the metabolic contribution, which the registry names as approximations and their results do not. Run by `scripts/engine_statement_check.py` (`results/v9/engine_statement.json`).
 
@@ -3952,7 +3976,7 @@ Every module was run once more inside the backend image of the release commit, t
 | `volcano` | not stated | multi-omics | no | — | — |
 | `wgcna` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules |
 
-## Table S66. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
+## Table S67. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
 
 A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.
 
