@@ -68,6 +68,7 @@ REFERENCES = {
     "argelaguet2020": "Argelaguet, R. et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. Genome Biol. 21, 111 (2020).",
     "velten2022": "Velten, B. et al. Identifying temporal and spatial patterns of variation from multimodal data using MEFISTO. Nat. Methods 19, 171–178 (2022).",
     "rohart2017": "Rohart, F., Gautier, B., Singh, A. & Lê Cao, K.-A. mixOmics: an R package for 'omics feature selection and multiple data integration. PLoS Comput. Biol. 13, e1005752 (2017).",
+    "ghazi2022": "Ghazi, A. R. et al. High-sensitivity pattern discovery in large, paired multiomic datasets. Bioinformatics 38, i378–i385 (2022).",
     "morton2019": "Morton, J. T. et al. Learning representations of microbe–metabolite interactions. Nat. Methods 16, 1306–1314 (2019).",
     "zhang2020": "Zhang, Y., Parmigiani, G. & Johnson, W. E. ComBat-seq: batch effect adjustment for RNA-seq count data. NAR Genomics Bioinform. 2, lqaa078 (2020).",
     "ma2022": "Ma, S. et al. Population structure discovery in meta-analyzed microbial communities and inflammatory bowel disease using MMUPHin. Genome Biol. 23, 208 (2022).",
@@ -77,6 +78,14 @@ REFERENCES = {
     "glm47": "Zhipu AI. GLM-4.7 large language model. https://open.bigmodel.cn (accessed 1 December 2026).",
     "miao2025": "Miao, J., Davis, J. R., Zhang, Y., Pritchard, J. K. & Zou, J. Reimagining research papers as interactive and reliable AI agents. Nature 658, 1272–1280 (2026).",
     "vegan": "Oksanen, J. et al. vegan: Community Ecology Package. R package version 2.7-8 (2024). https://CRAN.R-project.org/package=vegan",
+    "witten2009": "Witten, D. M., Tibshirani, R. & Hastie, T. A penalized matrix decomposition, with applications to sparse principal components and canonical correlation analysis. Biostatistics 10, 515–534 (2009).",
+    "kurtz2015": "Kurtz, Z. D., Müller, C. L., Miraldi, E. R., Littman, D. R., Blaser, M. J. & Bonneau, R. A. Sparse and compositionally robust inference of microbial ecological networks. PLoS Comput. Biol. 11, e1004226 (2015).",
+    "shen2009": "Shen, R., Olshen, A. B. & Ladanyi, M. Integrative clustering of multiple genomic data types using a joint latent variable model with application to survival prediction. Bioinformatics 25, 2906–2912 (2009).",
+    "wang2014": "Wang, B., Mezlini, A. M., Demir, F., Fiume, M., Tu, Z., Brudno, M., Haibe-Kains, B. & Goldenberg, A. Similarity network fusion for aggregating data types on a genomic scale. Nat. Methods 11, 333–337 (2014).",
+    "trygg2002": "Trygg, J. & Wold, S. Orthogonal projections to latent structures (O-PLS). J. Chemom. 16, 119–128 (2002).",
+    "legendre2000": "Legendre, P. Comparison of permutation methods for the partial correlation and partial Mantel tests. J. Stat. Comput. Simul. 67, 37–73 (2000).",
+    "peresneto2001": "Peres-Neto, P. R. & Jackson, D. A. How well do multivariate data sets match? The advantages of a Procrustean superimposition approach over the Mantel test. Oecologia 129, 169–178 (2001).",
+    "tenenhaus2011": "Tenenhaus, A. & Tenenhaus, M. Regularized generalized canonical correlation analysis: a framework for sequential multiblock component methods. Psychometrika 76, 257–284 (2011).",
     "lu2023": "Lu, Y., Zhou, G., Ewald, J., Pang, Z., Shiri, T. & Xia, J. MicrobiomeAnalyst 2.0: comprehensive statistical, functional and integrative analysis of microbiome data. Nucleic Acids Res. 51, W310–W318 (2023).",
     "kapoor2024": "Kapoor, S., Stroebl, B., Siegel, Z. S., Nadgir, N. & Narayanan, A. AI agents that matter. Preprint at https://doi.org/10.48550/arXiv.2407.01502 (2024).",
     "zhu2025": "Zhu, Y. et al. Establishing best practices for building rigorous agentic benchmarks. Preprint at https://doi.org/10.48550/arXiv.2507.02825 (2025).",
@@ -137,6 +146,8 @@ def fmt(val, f: str) -> str:
         return f"{val[0]:+.1f} to {val[1]:+.1f}".replace("-", "−")
     if f == "short":                  # a commit hash -> its first seven characters
         return str(val)[:7]
+    if f == "pct1":                   # list of floats in percent -> "32.7% and 11.7%"
+        return " and ".join(f"{x:.1f}%" for x in val)
     if f == "comm":                   # an integer with its thousands separator -> "5,996"
         return f"{int(val):,}"
     if f == "f2":                     # two decimals -> "0.10"

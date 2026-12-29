@@ -51,10 +51,10 @@ def main() -> None:
         body.append(f"| {LABEL[p]} | " + " | ".join(row) + " |")
     md = head + comp + body
     md += ["", "Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt "
-           "file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's "
-           "items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, "
-           "the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the "
-           "same commit as the set's items, before its run. §, qualified and a delivery summary of the set was seen while the version was being written. "
+           "file) is evidenced in a change earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's "
+           "items were recorded (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, "
+           "the prompt was recorded after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded with "
+           "the set's items, before its run. §, qualified and a delivery summary of the set was seen while the version was being written. "
            "‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use "
            "cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. "
            "Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in "

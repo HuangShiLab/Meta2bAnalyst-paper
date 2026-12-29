@@ -2,11 +2,14 @@
  "_meta": {
   "what": "every analysis step of the five replays run twice inside the backend container: reconciled (as the executor runs it) and as written (the executor's parameter normalisation replaced by a no-op for that run; tables wired by the module's declared inputs as in the reconciled run)",
   "container": "meta2banalyst-nokey-backend-1",
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "uncommitted_in_software_tree": [
+   "backend/app/services/llm_client.py"
+  ],
   "container_code": "the backend/app tree of the no-key backend container, compared file by file (md5) with the snapshot of the commit the evidence of the paper was taken at; the comparison is recorded in container_code_identical_to",
   "outcome_rule": "read as the live execution path reads a step (_execute_step_with_events, without the retry): an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete",
   "container_code_identical_to": {
-   "commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+   "commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
    "files_compared": 123,
    "files_differing": []
   },
@@ -15,14 +18,14 @@
    "validation_plan",
    "pathway_kegg"
   ],
-  "date": "2026-12-29 04:40:53"
+  "date": "2026-12-29 12:35:25"
  },
  "runs": [
   {
-   "session_id": "ac81a2c7-cf27-43b8-8a6d-8df1d0735306",
+   "session_id": "fba814cc-0d4b-449b-b13a-f4ae039fd61f",
    "plan": "huang2021_mbio",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 20:39:28",
+   "date": "2026-12-29 04:34:01",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -64,7 +67,7 @@
        "metabolome_shape": "1125 features x 261 samples",
        "metadata_samples": 261
       },
-      "elapsed_s": 0.12,
+      "elapsed_s": 0.1,
       "param_corrections": []
      },
      "result_keys": [
@@ -102,7 +105,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.03,
+      "elapsed_s": 0.02,
       "param_corrections": [
        {
         "parameter": "distance_metric",
@@ -139,15 +142,10 @@
       "variance_explained"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.01
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "group_metadata",
-      "plot_data"
-     ]
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step3_metabolome_pca",
@@ -161,7 +159,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.07,
+      "elapsed_s": 0.17,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -187,14 +185,10 @@
       "transformation"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.05
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "plot_data"
-     ]
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step4_permanova",
@@ -208,7 +202,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.17,
+      "elapsed_s": 0.18,
       "param_corrections": [
        {
         "parameter": "distance_metric",
@@ -278,7 +272,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.36,
+      "elapsed_s": 2.37,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -344,7 +338,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.12,
+      "elapsed_s": 0.11,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -381,7 +375,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -402,7 +396,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.91,
+      "elapsed_s": 2.92,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -439,7 +433,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -462,7 +456,7 @@
        "n_permutations": 999,
        "n_common_samples": 261
       },
-      "elapsed_s": 0.26,
+      "elapsed_s": 0.27,
       "param_corrections": [
        {
         "parameter": "n_permutations",
@@ -488,7 +482,7 @@
        "n_permutations": 999,
        "n_common_samples": 261
       },
-      "elapsed_s": 0.11
+      "elapsed_s": 0.21
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -520,7 +514,7 @@
        "n_significant_p_nominal": 24575,
        "fdr_threshold": 0.05
       },
-      "elapsed_s": 0.09,
+      "elapsed_s": 0.08,
       "param_corrections": []
      },
      "result_keys": [
@@ -595,10 +589,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "efc47bec-aa39-4cdf-a03c-a8a83970eef6",
+   "session_id": "3e9a36ed-7aab-4745-a5e8-ba46074227d7",
    "plan": "lloydprice2019_ibd",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 20:39:41",
+   "date": "2026-12-29 04:34:16",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -635,7 +629,7 @@
        "metabolome_shape": "1125 features x 261 samples",
        "metadata_samples": 261
       },
-      "elapsed_s": 0.1,
+      "elapsed_s": 0.11,
       "param_corrections": []
      },
      "result_keys": [
@@ -656,7 +650,7 @@
        "metabolome_shape": "1125 features x 261 samples",
        "metadata_samples": 261
       },
-      "elapsed_s": 0.02
+      "elapsed_s": 0.03
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -746,16 +740,10 @@
       "report"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "outlier_flags",
-      "plot_data",
-      "report"
-     ]
+     }
     },
     {
      "id": "step5_pcoa",
@@ -768,7 +756,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.12,
+      "elapsed_s": 0.1,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -787,15 +775,10 @@
       "variance_explained"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.03
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "group_metadata",
-      "plot_data"
-     ]
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step6_alpha",
@@ -830,18 +813,10 @@
       "statistics"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "group_statistics",
-      "method_recommendation",
-      "plot_data",
-      "recommended_test_results",
-      "statistics"
-     ]
+     }
     },
     {
      "id": "step7_permanova_mb",
@@ -855,7 +830,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.59,
+      "elapsed_s": 0.6,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -891,7 +866,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -925,14 +900,10 @@
       "transformation"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.11
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "plot_data"
-     ]
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step9_mbx_alpha",
@@ -943,7 +914,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.05,
+      "elapsed_s": 0.06,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -960,14 +931,10 @@
       "summary"
      ],
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.05
-     },
-     "result_identical": false,
-     "result_keys_differing": [
-      "plot_data"
-     ]
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step10_permanova_mbx",
@@ -981,7 +948,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.55,
+      "elapsed_s": 0.57,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1023,7 +990,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1039,7 +1006,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.25,
+      "elapsed_s": 0.26,
       "param_corrections": [
        {
         "parameter": "fixed_effects",
@@ -1085,7 +1052,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.48,
+      "elapsed_s": 0.5,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1116,7 +1083,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1129,7 +1096,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.09,
+      "elapsed_s": 2.13,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1155,7 +1122,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1166,7 +1133,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.09,
+      "elapsed_s": 0.1,
       "param_corrections": []
      },
      "result_keys": [
@@ -1181,7 +1148,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.09
+      "elapsed_s": 0.1
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1212,7 +1179,7 @@
        "n_significant_p_nominal": 24575,
        "fdr_threshold": 0.05
       },
-      "elapsed_s": 0.14,
+      "elapsed_s": 0.15,
       "param_corrections": []
      },
      "result_keys": [
@@ -1280,7 +1247,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1538,7 +1505,7 @@
        },
        "max_abs_factor_correlation": 0.40604761626555724
       },
-      "elapsed_s": 2.29,
+      "elapsed_s": 2.22,
       "param_corrections": [
        {
         "parameter": "group_column",
@@ -1566,8 +1533,8 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group, Age, Gender, Smoking, Delta_R30, Delta_R70, Delta_R120, sps",
-      "elapsed_s": 2.33
+      "error": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      }
     },
     {
@@ -1583,10 +1550,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "8283dc14-14e5-4df9-ac3a-f22adc6e5531",
+   "session_id": "e9fd80ff-a67a-43d0-98bf-b3896ad2cc81",
    "plan": "zhou2019_prediabetes",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 20:39:58",
+   "date": "2026-12-29 04:34:30",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -1717,25 +1684,16 @@
       "group_column": "insulin_resistance"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.01,
-      "param_corrections": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      },
-     "result_keys": [
-      "coordinates",
-      "eigenvalues",
-      "metric",
-      "plot_data",
-      "variance_explained"
-     ],
+     "result_keys": null,
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.01
-     },
-     "result_identical": true,
-     "result_keys_differing": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step5_mb_alpha",
@@ -1748,22 +1706,16 @@
       "group_column": "insulin_resistance"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.0,
-      "param_corrections": []
-     },
-     "result_keys": [
-      "data",
-      "sample_diversity"
-     ],
-     "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
-     "result_identical": true,
-     "result_keys_differing": []
+     "result_keys": null,
+     "as_written": {
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step6_mb_permanova",
@@ -1776,13 +1728,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance', 'participant' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1794,27 +1746,16 @@
       "group_column": "insulin_resistance"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.06,
-      "param_corrections": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      },
-     "result_keys": [
-      "cumulative_variance",
-      "explained_variance_ratio",
-      "loadings",
-      "n_components",
-      "pca_df",
-      "plot_data",
-      "transformation"
-     ],
+     "result_keys": null,
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.14
-     },
-     "result_identical": true,
-     "result_keys_differing": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step8_mb_marker",
@@ -1827,13 +1768,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1848,13 +1789,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+      "error": "DataValidationFailed: metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -1876,7 +1817,7 @@
        "n_significant_p_nominal": 24575,
        "fdr_threshold": 0.05
       },
-      "elapsed_s": 0.17,
+      "elapsed_s": 0.16,
       "param_corrections": []
      },
      "result_keys": [
@@ -1933,7 +1874,7 @@
        "module_membership": {},
        "top_features_by_module": {}
       },
-      "elapsed_s": 2.84,
+      "elapsed_s": 3.12,
       "param_corrections": []
      },
      "result_keys": [
@@ -1977,7 +1918,7 @@
        "module_membership": {},
        "top_features_by_module": {}
       },
-      "elapsed_s": 2.46
+      "elapsed_s": 2.57
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -1993,7 +1934,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.57,
+      "elapsed_s": 0.61,
       "param_corrections": [
        {
         "parameter": "subject_column",
@@ -2020,7 +1961,7 @@
      ],
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass subject_column); subject_column 'participant' is not in the metadata. Metadata columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group, Age, Gender, Smoking, Delta_R30, Delta_R70, Delta_R120, sps.",
+      "error": "DataValidationFailed: metadata column 'participant', 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2037,10 +1978,10 @@
    "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer."
   },
   {
-   "session_id": "ab0c538c-b226-49a4-8f3b-b585b395f64d",
+   "session_id": "2869b7a0-1f49-4d09-943d-e6fe6ed08a9b",
    "plan": "shibl2025_oral_obesity",
    "dataset": "huang2021_261",
-   "date": "2026-12-28 20:40:11",
+   "date": "2026-12-29 04:34:44",
    "metadata_columns": [
     "Host_ID",
     "PNO_identity",
@@ -2098,7 +2039,7 @@
        "metabolome_shape": "1125 features x 261 samples",
        "metadata_samples": 261
       },
-      "elapsed_s": 0.02
+      "elapsed_s": 0.03
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2134,7 +2075,7 @@
        },
        "input_scale": "counts as uploaded"
       },
-      "elapsed_s": 3.96,
+      "elapsed_s": 3.81,
       "param_corrections": []
      },
      "result_keys": [
@@ -2162,7 +2103,7 @@
        },
        "input_scale": "counts as uploaded"
       },
-      "elapsed_s": 3.88
+      "elapsed_s": 3.75
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2178,22 +2119,16 @@
       "group_column": "obesity"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.0,
-      "param_corrections": []
-     },
-     "result_keys": [
-      "data",
-      "sample_diversity"
-     ],
-     "as_written": {
-      "outcome": "complete",
-      "statistics": null,
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
-     "result_identical": true,
-     "result_keys_differing": []
+     "result_keys": null,
+     "as_written": {
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step4_random_forest",
@@ -2204,13 +2139,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2224,13 +2159,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2244,13 +2179,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2263,25 +2198,16 @@
       "group_column": "obesity"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.01,
-      "param_corrections": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      },
-     "result_keys": [
-      "coordinates",
-      "eigenvalues",
-      "metric",
-      "plot_data",
-      "variance_explained"
-     ],
+     "result_keys": null,
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.01
-     },
-     "result_identical": true,
-     "result_keys_differing": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step8_unifrac",
@@ -2293,13 +2219,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2314,13 +2240,13 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
       "elapsed_s": 0.0
      }
     },
@@ -2449,27 +2375,16 @@
       "group_column": "obesity"
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.06,
-      "param_corrections": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      },
-     "result_keys": [
-      "cumulative_variance",
-      "explained_variance_ratio",
-      "loadings",
-      "n_components",
-      "pca_df",
-      "plot_data",
-      "transformation"
-     ],
+     "result_keys": null,
      "as_written": {
-      "outcome": "complete",
-      "statistics": null,
-      "elapsed_s": 0.13
-     },
-     "result_identical": true,
-     "result_keys_differing": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step15_procrustes",
@@ -2482,37 +2397,16 @@
       "n_permutations": 1000
      },
      "reconciled": {
-      "outcome": "complete",
-      "statistics": {
-       "m2": 0.6914176355874471,
-       "procrustes_r": 0.5555019031583537,
-       "pvalue": 0.000999000999000999,
-       "n_permutations": 1000,
-       "n_common_samples": 261
-      },
-      "elapsed_s": 0.2,
-      "param_corrections": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
      },
-     "result_keys": [
-      "analysis_type",
-      "plot_data",
-      "plots",
-      "procrustes",
-      "statistics"
-     ],
+     "result_keys": null,
      "as_written": {
-      "outcome": "complete",
-      "statistics": {
-       "m2": 0.6914176355874471,
-       "procrustes_r": 0.5555019031583537,
-       "pvalue": 0.000999000999000999,
-       "n_permutations": 1000,
-       "n_common_samples": 261
-      },
-      "elapsed_s": 0.15
-     },
-     "result_identical": true,
-     "result_keys_differing": []
+      "outcome": "error",
+      "error": "DataValidationFailed: metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+      "elapsed_s": 0.0
+     }
     },
     {
      "id": "step16_cross_correlation",
@@ -2554,7 +2448,7 @@
        "n_significant_p_nominal": 24575,
        "fdr_threshold": 0.05
       },
-      "elapsed_s": 0.16
+      "elapsed_s": 0.08
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2572,10 +2466,10 @@
    "fixture_note": null
   },
   {
-   "session_id": "cb7a89ab-f273-4f12-af2f-803b0d404e68",
+   "session_id": "6c03add8-2bdb-4368-9584-c43cab3cfa5b",
    "plan": "lloydprice2019_ibd",
    "dataset": "hmp2_ibdmdb",
-   "date": "2026-12-28 20:40:28",
+   "date": "2026-12-29 04:35:00",
    "metadata_columns": [
     "Participant ID",
     "data_type",
@@ -2608,7 +2502,7 @@
        "metabolome_shape": "2000 features x 546 samples",
        "metadata_samples": 2184
       },
-      "elapsed_s": 0.25,
+      "elapsed_s": 0.27,
       "param_corrections": []
      },
      "result_keys": [
@@ -2629,7 +2523,7 @@
        "metabolome_shape": "2000 features x 546 samples",
        "metadata_samples": 2184
       },
-      "elapsed_s": 0.13
+      "elapsed_s": 0.15
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2730,7 +2624,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.72,
+      "elapsed_s": 0.86,
       "param_corrections": []
      },
      "result_keys": [
@@ -2744,7 +2638,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.67
+      "elapsed_s": 0.73
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2797,14 +2691,14 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: subject column 'subject' not found in metadata",
-      "elapsed_s": 0.43
+      "error": "DataValidationFailed: metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+      "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: subject column 'subject' not found in metadata",
-      "elapsed_s": 0.42
+      "error": "DataValidationFailed: metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+      "elapsed_s": 0.0
      }
     },
     {
@@ -2817,7 +2711,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.36,
+      "elapsed_s": 0.33,
       "param_corrections": []
      },
      "result_keys": [
@@ -2832,7 +2726,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.18
+      "elapsed_s": 0.11
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2846,7 +2740,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.12,
+      "elapsed_s": 0.11,
       "param_corrections": []
      },
      "result_keys": [
@@ -2858,7 +2752,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.11
+      "elapsed_s": 0.1
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2874,14 +2768,14 @@
      },
      "reconciled": {
       "outcome": "error",
-      "error": "ValueError: subject column 'subject' not found in metadata",
-      "elapsed_s": 0.07
+      "error": "DataValidationFailed: metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+      "elapsed_s": 0.0
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
-      "error": "ValueError: subject column 'subject' not found in metadata",
-      "elapsed_s": 0.07
+      "error": "DataValidationFailed: metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+      "elapsed_s": 0.0
      }
     },
     {
@@ -2911,7 +2805,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 2.6
+      "elapsed_s": 2.65
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -2927,7 +2821,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 1.8,
+      "elapsed_s": 1.77,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -2965,7 +2859,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 3.92,
+      "elapsed_s": 4.04,
       "param_corrections": []
      },
      "result_keys": [
@@ -2985,7 +2879,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 3.93
+      "elapsed_s": 4.04
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -3012,7 +2906,7 @@
      "as_written": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.99
+      "elapsed_s": 1.0
      },
      "result_identical": true,
      "result_keys_differing": []
@@ -3052,7 +2946,7 @@
      "reconciled": {
       "outcome": "complete",
       "statistics": null,
-      "elapsed_s": 0.84,
+      "elapsed_s": 0.87,
       "param_corrections": [
        {
         "parameter": "reference_group",
@@ -3091,13 +2985,13 @@
      "reconciled": {
       "outcome": "error",
       "error": "ValueError: only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction",
-      "elapsed_s": 1.04
+      "elapsed_s": 1.11
      },
      "result_keys": null,
      "as_written": {
       "outcome": "error",
       "error": "ValueError: only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction",
-      "elapsed_s": 1.07
+      "elapsed_s": 1.1
      }
     },
     {

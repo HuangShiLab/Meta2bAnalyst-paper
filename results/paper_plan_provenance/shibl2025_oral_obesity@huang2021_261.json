@@ -1,7 +1,7 @@
 {
  "plan": "shibl2025_oral_obesity",
  "dataset": "huang2021_261",
- "date": "2026-12-29 04:46:37",
+ "date": "2026-12-29 12:18:02",
  "fixture_note": null,
  "n_steps": 17,
  "uploads": [
@@ -65,36 +65,30 @@
  },
  "final": {
   "total_steps": 17,
-  "completed": 7,
-  "failed": 6,
+  "completed": 5,
+  "failed": 8,
   "skipped": 4,
   "results": {
-   "step2_rarefaction": "completed",
    "step16_cross_correlation": "completed",
-   "step3_microbiome_alpha": "completed",
-   "step1_validate": "completed",
+   "step2_rarefaction": "completed",
    "step17_report": "completed",
-   "step7_microbiome_pcoa_bray": "completed",
-   "step10_maaslin3": "completed"
+   "step10_maaslin3": "completed",
+   "step1_validate": "completed"
   },
   "final_state_keys": [
    "step1_validate",
-   "step9_permanova",
-   "step4_random_forest",
    "step10_maaslin3",
-   "step7_microbiome_pcoa_bray",
    "step16_cross_correlation",
    "step2_rarefaction",
-   "step3_microbiome_alpha",
    "step17_report"
   ]
  },
- "elapsed_s": 6.3,
+ "elapsed_s": 5.5,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
-  "step_complete": 7,
-  "step_error": 6,
+  "step_complete": 5,
+  "step_error": 8,
   "step_skipped": 4,
   "step_start": 13
  },
@@ -112,7 +106,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.03052353858947754,
+    "elapsed_time": 0.03209519386291504,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -148,7 +142,7 @@
    "error": null,
    "payload": {
     "module": "rarefaction",
-    "elapsed_time": 3.9937515258789062,
+    "elapsed_time": 3.7928590774536133,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -188,19 +182,17 @@
    "depends_on": [
     "step2_rarefaction"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.0018532276153564453,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result"
-    }
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -218,11 +210,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "random_forest returned an error: Metadata with group column required for Random Forest",
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "random_forest",
-    "error": "random_forest returned an error: Metadata with group column required for Random Forest",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2992, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: random_forest returned an error: Metadata with group column required for Random Forest\n",
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
     "repair_attempted": false
    }
   },
@@ -242,11 +234,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_pcoa",
-    "error": "distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1702 chars>",
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
     "repair_attempted": false
    }
   },
@@ -266,11 +258,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_pcoa",
-    "error": "distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this session. Use braycurtis (or jaccard for presence/absence) instead; the platform's development-only stand-in, a tree simulated from taxon names, is refused here because its distances are not UniFrac.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1700 chars>",
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
     "repair_attempted": false
    }
   },
@@ -285,23 +277,17 @@
    "depends_on": [
     "step1_validate"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.03538012504577637,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "metric": "braycurtis"
-     }
-    },
-    "plot": "<dropped>"
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -320,11 +306,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "unifrac",
-    "error": "unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-name similarity, and those distances are not UniFrac (their PERMANOVA p-values mean nothing). Use microbiome_pcoa or permanova with distance_metric braycurtis (or jaccard for presence/absence), or pass demo_mode=true to see the simulated-tree pipeline.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1357 chars>",
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
     "repair_attempted": false
    }
   },
@@ -345,11 +331,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+   "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "permanova",
-    "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2992, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: permanova returned an error: Metadata with group column required for PERMANOVA\n",
+    "error": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <774 chars>",
     "repair_attempted": false
    }
   },
@@ -373,7 +359,7 @@
    "error": null,
    "payload": {
     "module": "maaslin3",
-    "elapsed_time": 0.03107929229736328,
+    "elapsed_time": 0.011292219161987305,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -406,7 +392,7 @@
    "payload": {
     "module": "batch_correction",
     "error": "batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has no batch column",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1283 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2893, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1283 chars>",
     "repair_attempted": false
    }
   },
@@ -503,7 +489,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 0.24329924583435059,
+    "elapsed_time": 0.16854119300842285,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -549,7 +535,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 2.135828733444214,
+    "elapsed_time": 1.4343981742858887,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

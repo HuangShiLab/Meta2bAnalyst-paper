@@ -1,0 +1,1860 @@
+{
+ "_meta": {
+  "what": "the corrections and refusals the preview foresees for the frozen paper plans, compared step by step with the corrections and outcomes the live replays recorded",
+  "how": "POST /agent/preview on a fresh session with the same files and the plan's parameters as the replay record holds them; the run side is the replay record of the release commit (results/paper_plan_provenance/*.json; REPLAY_PROVENANCE.json)",
+  "stack": "http://localhost:8180/api/v1",
+  "date": "2026-12-29 12:18:04"
+ },
+ "pairs": [
+  {
+   "plan": "huang2021_mbio",
+   "dataset": "huang2021_261",
+   "n_steps": 11,
+   "n_compared": 11,
+   "n_corrections_equal": 11,
+   "n_agree": 10,
+   "classes": {
+    "agree: ran, no refusal foreseen": 10,
+    "refused in the run, not foreseen (a failure inside the module)": 1
+   },
+   "n_foreseen_refusals": 0,
+   "n_run_refusals": 1,
+   "n_repair_attempted": 0,
+   "foreseen_texts_found_in_run_texts": 0,
+   "preview_summary": {
+    "n_steps": 11,
+    "n_with_corrections": 7,
+    "n_refused": 0,
+    "not_previewed": "the repair of a step that fails inside its module; it is recorded in the run's events"
+   },
+   "steps": [
+    {
+     "id": "step1_validate",
+     "module": "data_validator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step2_microbiome_pcoa",
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 4,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "distance_metric",
+       "from": "distance",
+       "to": "bray",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "bleeding",
+       "kind": "color_by"
+      },
+      {
+       "parameter": "distance_metric",
+       "from": "bray",
+       "to": "braycurtis",
+       "kind": "metric_spelling"
+      },
+      {
+       "parameter": "group_column",
+       "from": "bleeding",
+       "to": "Bleeding",
+       "kind": "column_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "distance_metric",
+       "from": "distance",
+       "to": "bray",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "bleeding",
+       "kind": "color_by"
+      },
+      {
+       "parameter": "distance_metric",
+       "from": "bray",
+       "to": "braycurtis",
+       "kind": "metric_spelling"
+      },
+      {
+       "parameter": "group_column",
+       "from": "bleeding",
+       "to": "Bleeding",
+       "kind": "column_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step3_metabolome_pca",
+     "module": "metabolome_pca",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 2,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "bleeding",
+       "kind": "color_by"
+      },
+      {
+       "parameter": "group_column",
+       "from": "bleeding",
+       "to": "Bleeding",
+       "kind": "column_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "bleeding",
+       "kind": "color_by"
+      },
+      {
+       "parameter": "group_column",
+       "from": "bleeding",
+       "to": "Bleeding",
+       "kind": "column_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step4_permanova",
+     "module": "permanova",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 4,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "distance_metric",
+       "from": "distance",
+       "to": "bray",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "formula:bleeding + disease_status + timepoint + subject",
+       "to": "Bleeding",
+       "kind": "formula_first_term"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "stratify_by_subject",
+       "to": "Host_ID",
+       "kind": "synonym"
+      },
+      {
+       "parameter": "distance_metric",
+       "from": "bray",
+       "to": "braycurtis",
+       "kind": "metric_spelling"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "distance_metric",
+       "from": "distance",
+       "to": "bray",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "formula:bleeding + disease_status + timepoint + subject",
+       "to": "Bleeding",
+       "kind": "formula_first_term"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "stratify_by_subject",
+       "to": "Host_ID",
+       "kind": "synonym"
+      },
+      {
+       "parameter": "distance_metric",
+       "from": "bray",
+       "to": "braycurtis",
+       "kind": "metric_spelling"
+      }
+     ]
+    },
+    {
+     "id": "step5_random_forest",
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 4,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference_class",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "target",
+       "to": "timepoint",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference_class",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "target",
+       "to": "timepoint",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step6_microbiome_marker",
+     "module": "microbiome_marker",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 3,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step7_metabolome_marker",
+     "module": "metabolome_marker",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 3,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "reference",
+       "to": "Day0",
+       "kind": "alias"
+      },
+      {
+       "parameter": "group_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "Day0",
+       "to": "DAY0",
+       "kind": "level_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step8_procrustes",
+     "module": "procrustes",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "n_permutations",
+       "from": "permutations",
+       "to": "999",
+       "kind": "alias"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "n_permutations",
+       "from": "permutations",
+       "to": "999",
+       "kind": "alias"
+      }
+     ]
+    },
+    {
+     "id": "step9_cross_correlation",
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step10_functional_prediction",
+     "module": "functional_prediction",
+     "outcome": "step_error",
+     "class": "refused in the run, not foreseen (a failure inside the module)",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference.",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step11_report",
+     "module": "report_generator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    }
+   ]
+  },
+  {
+   "plan": "lloydprice2019_ibd",
+   "dataset": "huang2021_261",
+   "n_steps": 19,
+   "n_compared": 19,
+   "n_corrections_equal": 19,
+   "n_agree": 18,
+   "classes": {
+    "agree: ran, no refusal foreseen": 18,
+    "refused in the run, not foreseen (a failure inside the module)": 1
+   },
+   "n_foreseen_refusals": 0,
+   "n_run_refusals": 1,
+   "n_repair_attempted": 0,
+   "foreseen_texts_found_in_run_texts": 0,
+   "preview_summary": {
+    "n_steps": 19,
+    "n_with_corrections": 13,
+    "n_refused": 0,
+    "not_previewed": "the repair of a step that fails inside its module; it is recorded in the run's events"
+   },
+   "steps": [
+    {
+     "id": "step1_validate",
+     "module": "data_validator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step2_norm_microbiome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step3_norm_metabolome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ]
+    },
+    {
+     "id": "step4_outlier",
+     "module": "outlier_detection",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step5_pcoa",
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step6_alpha",
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step7_permanova_mb",
+     "module": "permanova",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 2,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "subject",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "subject",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step8_mbx_pca",
+     "module": "metabolome_pca",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step9_mbx_alpha",
+     "module": "metabolome_alpha",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step10_permanova_mbx",
+     "module": "permanova",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 3,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "subject",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "subject_column",
+       "from": "subject",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ]
+    },
+    {
+     "id": "step11_maaslin",
+     "module": "maaslin3",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "fixed_effects",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_snap"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "fixed_effects",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_snap"
+      }
+     ]
+    },
+    {
+     "id": "step12_mbx_marker",
+     "module": "metabolome_marker",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 2,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "High_bleeder",
+       "kind": "default_reference"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "High_bleeder",
+       "kind": "default_reference"
+      }
+     ]
+    },
+    {
+     "id": "step13_rf",
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step14_sparcc",
+     "module": "network_sparcc",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step15_kegg",
+     "module": "pathway_kegg",
+     "outcome": "step_error",
+     "class": "refused in the run, not foreseen (a failure inside the module)",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step16_crosscorr",
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step17_volcano",
+     "module": "volcano",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 2,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "High_bleeder",
+       "kind": "default_reference"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "High_bleeder",
+       "kind": "default_reference"
+      }
+     ]
+    },
+    {
+     "id": "step18_mofa",
+     "module": "mofa",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "group_column",
+       "from": "diagnosis",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ]
+    },
+    {
+     "id": "step19_report",
+     "module": "report_generator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    }
+   ]
+  },
+  {
+   "plan": "zhou2019_prediabetes",
+   "dataset": "huang2021_261",
+   "n_steps": 13,
+   "n_compared": 13,
+   "n_corrections_equal": 13,
+   "n_agree": 13,
+   "classes": {
+    "agree: ran, no refusal foreseen": 7,
+    "agree: refused, refusal foreseen": 6
+   },
+   "n_foreseen_refusals": 6,
+   "n_run_refusals": 6,
+   "n_repair_attempted": 0,
+   "foreseen_texts_found_in_run_texts": 6,
+   "preview_summary": {
+    "n_steps": 13,
+    "n_with_corrections": 2,
+    "n_refused": 6,
+    "not_previewed": "the repair of a step that fails inside its module; it is recorded in the run's events"
+   },
+   "steps": [
+    {
+     "id": "step1_validate",
+     "module": "data_validator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step2_norm_microbiome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step3_norm_metabolome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ]
+    },
+    {
+     "id": "step4_mb_pcoa",
+     "module": "microbiome_pcoa",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step5_mb_alpha",
+     "module": "microbiome_alpha",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step6_mb_permanova",
+     "module": "permanova",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step7_met_pca",
+     "module": "metabolome_pca",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step8_mb_marker",
+     "module": "microbiome_marker",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step9_met_marker",
+     "module": "metabolome_marker",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step10_cross_corr",
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step11_wgcna",
+     "module": "wgcna",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step12_icc_stability",
+     "module": "icc_stability",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 2,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "subject_column",
+       "from": "participant",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "time_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "subject_column",
+       "from": "participant",
+       "to": "Host_ID",
+       "kind": "column_synonym"
+      },
+      {
+       "parameter": "time_column",
+       "from": "timepoint",
+       "to": "Timepoint",
+       "kind": "column_normalized"
+      }
+     ]
+    },
+    {
+     "id": "step13_report",
+     "module": "report_generator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    }
+   ]
+  },
+  {
+   "plan": "shibl2025_oral_obesity",
+   "dataset": "huang2021_261",
+   "n_steps": 17,
+   "n_compared": 13,
+   "n_corrections_equal": 12,
+   "n_agree": 12,
+   "classes": {
+    "agree: ran, no refusal foreseen": 5,
+    "agree: refused, refusal foreseen": 7,
+    "corrections differ": 1,
+    "not reached in the run": 4
+   },
+   "n_foreseen_refusals": 9,
+   "n_run_refusals": 8,
+   "n_repair_attempted": 0,
+   "foreseen_texts_found_in_run_texts": 7,
+   "preview_summary": {
+    "n_steps": 17,
+    "n_with_corrections": 3,
+    "n_refused": 9,
+    "not_previewed": "the repair of a step that fails inside its module; it is recorded in the run's events"
+   },
+   "steps": [
+    {
+     "id": "step1_validate",
+     "module": "data_validator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step2_rarefaction",
+     "module": "rarefaction",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step3_microbiome_alpha",
+     "module": "microbiome_alpha",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step4_random_forest",
+     "module": "random_forest",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step5_microbiome_pcoa_unifrac_uw",
+     "module": "microbiome_pcoa",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step6_microbiome_pcoa_unifrac_w",
+     "module": "microbiome_pcoa",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step7_microbiome_pcoa_bray",
+     "module": "microbiome_pcoa",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step8_unifrac",
+     "module": "unifrac",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step9_permanova",
+     "module": "permanova",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step10_maaslin3",
+     "module": "maaslin3",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step11_batch_correction",
+     "module": "batch_correction",
+     "outcome": "step_error",
+     "class": "corrections differ",
+     "corrections_equal": false,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has no batch column",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": []
+    },
+    {
+     "id": "step12_normalization_tss",
+     "module": "normalization",
+     "outcome": "not reached",
+     "class": "not reached in the run",
+     "corrections_equal": false,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": []
+    },
+    {
+     "id": "step13_normalization_log",
+     "module": "normalization",
+     "outcome": "not reached",
+     "class": "not reached in the run",
+     "corrections_equal": false,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": []
+    },
+    {
+     "id": "step14_metabolome_pca",
+     "module": "metabolome_pca",
+     "outcome": "not reached",
+     "class": "not reached in the run",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step15_procrustes",
+     "module": "procrustes",
+     "outcome": "not reached",
+     "class": "not reached in the run",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step16_cross_correlation",
+     "module": "cross_correlation",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step17_report",
+     "module": "report_generator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    }
+   ]
+  },
+  {
+   "plan": "lloydprice2019_ibd",
+   "dataset": "hmp2_ibdmdb",
+   "n_steps": 19,
+   "n_compared": 19,
+   "n_corrections_equal": 19,
+   "n_agree": 16,
+   "classes": {
+    "agree: ran, no refusal foreseen": 14,
+    "agree: refused, refusal foreseen": 2,
+    "refused in the run, not foreseen (a failure inside the module)": 3
+   },
+   "n_foreseen_refusals": 2,
+   "n_run_refusals": 5,
+   "n_repair_attempted": 0,
+   "foreseen_texts_found_in_run_texts": 2,
+   "preview_summary": {
+    "n_steps": 19,
+    "n_with_corrections": 3,
+    "n_refused": 2,
+    "not_previewed": "the repair of a step that fails inside its module; it is recorded in the run's events"
+   },
+   "steps": [
+    {
+     "id": "step1_validate",
+     "module": "data_validator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step2_norm_microbiome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step3_norm_metabolome",
+     "module": "normalization",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "df",
+       "from": "microbiome",
+       "to": "metabolome",
+       "kind": "data_layer"
+      }
+     ]
+    },
+    {
+     "id": "step4_outlier",
+     "module": "outlier_detection",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step5_pcoa",
+     "module": "microbiome_pcoa",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step6_alpha",
+     "module": "microbiome_alpha",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step7_permanova_mb",
+     "module": "permanova",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+     "error_in_run": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step8_mbx_pca",
+     "module": "metabolome_pca",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step9_mbx_alpha",
+     "module": "metabolome_alpha",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step10_permanova_mbx",
+     "module": "permanova",
+     "outcome": "step_error",
+     "class": "agree: refused, refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+     "error_in_run": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": true,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step11_maaslin",
+     "module": "maaslin3",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step12_mbx_marker",
+     "module": "metabolome_marker",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "CD",
+       "kind": "default_reference"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "CD",
+       "kind": "default_reference"
+      }
+     ]
+    },
+    {
+     "id": "step13_rf",
+     "module": "random_forest",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step14_sparcc",
+     "module": "network_sparcc",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step15_kegg",
+     "module": "pathway_kegg",
+     "outcome": "step_error",
+     "class": "refused in the run, not foreseen (a failure inside the module)",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "pathway_kegg needs a KO-indexed functional table, but only 0 of 932 features look like KOs (K#####); e.g. UNKNOWN, k__Archaea, k__Archaea|p__Euryarchaeota, k__Archaea|p__Euryarchaeota|c__Methanobacteria, k__Archaea|p__Euryarchaeota|c__Methanobacteria|o__Methanobacteriales. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step16_crosscorr",
+     "module": "cross_correlation",
+     "outcome": "step_error",
+     "class": "refused in the run, not foreseen (a failure inside the module)",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "The two layers share no sample ID. The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction, cross_omics_gbdt (cross_omics_gbdt ... <625 chars>",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step17_volcano",
+     "module": "volcano",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 1,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "CD",
+       "kind": "default_reference"
+      }
+     ],
+     "run_corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "(module default)",
+       "to": "CD",
+       "kind": "default_reference"
+      }
+     ]
+    },
+    {
+     "id": "step18_mofa",
+     "module": "mofa",
+     "outcome": "step_error",
+     "class": "refused in the run, not foreseen (a failure inside the module)",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": "only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction, cross_omic... <674 chars>",
+     "repair_attempted": false,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    },
+    {
+     "id": "step19_report",
+     "module": "report_generator",
+     "outcome": "step_complete",
+     "class": "agree: ran, no refusal foreseen",
+     "corrections_equal": true,
+     "n_corrections": 0,
+     "refusal_foreseen": null,
+     "error_in_run": null,
+     "repair_attempted": null,
+     "foreseen_text_in_run_text": null,
+     "preview_corrections": [],
+     "run_corrections": []
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "n_steps": 79,
+  "n_compared": 75,
+  "n_corrections_equal": 74,
+  "n_agree": 69,
+  "n_foreseen_refusals": 17,
+  "n_run_refusals": 21,
+  "n_repair_attempted": 0,
+  "foreseen_texts_found_in_run_texts": 15
+ }
+}

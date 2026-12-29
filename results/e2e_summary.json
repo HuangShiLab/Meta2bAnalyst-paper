@@ -1,30 +1,32 @@
 {
- "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-29, software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046. Local: the development stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access (72 flows), and a throwaway stack without a language-model key (http://localhost:8180) for paper2agent (2 flows; the full chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of the paper on the x86 runner; its record is results/v9/workflow_builder_equivalence_x86.json.",
+ "_meta": "Playwright browser end-to-end suite of the software repository on 2026-12-29, software commit 77251b4. Local: a throwaway stack without a language-model key (http://localhost:8180; the development stack has a key and is never driven by this suite) for upload, modules, playbooks, paper_saved_plan, workflow_builder, mcp_access and my_data_paging (73 flows), and for paper2agent and workflow_builder_canvas_roundtrip (8 flows; the full paper2agent chain needs a key and is skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either and whose workflow ran four of the specs at this commit (modules, workflow_builder, mcp_access and paper2agent). The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of the paper on the x86 runner; its record is results/v9/workflow_builder_equivalence_x86.json.",
  "date": "2026-12-29",
- "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
- "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
- "total": 74,
- "passed": 73,
+ "software_commit": "77251b4",
+ "command": "E2E_BASE_URL=<stack> npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts e2e/my_data_paging.spec.ts --workers=1; E2E_BASE_URL=<stack> npx playwright test e2e/paper2agent.spec.ts e2e/workflow_builder_canvas_roundtrip.spec.ts --workers=1",
+ "total": 81,
+ "passed": 80,
  "failed": 0,
  "skipped": 1,
  "local": {
-  "passed": 73,
+  "passed": 80,
   "skipped": 1,
   "failed": 0,
   "did_not_run": 0,
   "per_spec": {
    "mcp_access": 1,
    "modules": 56,
+   "my_data_paging": 1,
    "paper_saved_plan": 3,
    "playbooks": 2,
    "upload": 9,
    "workflow_builder": 1,
-   "paper2agent": 2
+   "paper2agent": 2,
+   "workflow_builder_canvas_roundtrip": 6
   },
-  "total": 74
+  "total": 81
  },
  "github": {
-  "run": "52370171545",
+  "run": "52469657956",
   "passed": 59,
   "skipped": 1,
   "failed": 0,
@@ -42,5 +44,5 @@
  "skipped_flows": [
   "e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"
  ],
- "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the release commit: 73 passed, 1 skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) and none failed, 74 flows in all; the hosted continuous-integration run of the same commit passed 59 of 60 with the same skip, its workflow running four of the seven specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook and saved-plan specs running on the development stack."
+ "sentence": "Browser-level end-to-end tests drove the real interface against a stack built from the released sources: 80 passed, 1 skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) and none failed, 81 flows in all; the hosted continuous-integration run of the same sources passed 59 of 60 with the same skip, its workflow running four of the 9 specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook, saved-plan, canvas round-trip and My Data paging specs running on the no-key stack only."
 }

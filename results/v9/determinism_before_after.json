@@ -1,18 +1,18 @@
 {
  "_meta": {
   "software_before": "37bf4ad",
-  "software_after": "1bb3a27",
+  "software_after": "af2b053",
   "procrustes": "app.services.cross_omics.run_procrustes(genus table, metabolite table, n_permutations=0) on the bundled multi-omics cohort; five fits per tree; m2 compared bit for bit",
   "event_stream": "POST /api/v1/agent/execute through the real route with a stand-in executor whose step returns an ANOVA table with empty cells (the test of backend/tests/test_sse_json.py); every frame parsed as a browser parses it"
  },
  "procrustes": {
   "before": {
    "m2": [
-    0.90960621817416,
-    0.9096061958145082,
-    0.9096061854172358,
-    0.9096062020679123,
-    0.909606205329696
+    0.9096062290003667,
+    0.9096061963380835,
+    0.9096061975602667,
+    0.9096062138749536,
+    0.9096061779449682
    ],
    "identical": false
   },

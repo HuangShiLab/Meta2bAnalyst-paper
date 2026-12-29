@@ -1,7 +1,7 @@
 {
  "plan": "huang2021_mbio",
  "dataset": "huang2021_261",
- "date": "2026-12-29 04:46:05",
+ "date": "2026-12-29 12:17:30",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 11,
  "uploads": [
@@ -69,16 +69,16 @@
   "failed": 1,
   "skipped": 0,
   "results": {
-   "step8_procrustes": "completed",
-   "step7_metabolome_marker": "completed",
+   "step2_microbiome_pcoa": "completed",
    "step5_random_forest": "completed",
-   "step11_report": "completed",
    "step9_cross_correlation": "completed",
-   "step1_validate": "completed",
-   "step6_microbiome_marker": "completed",
-   "step3_metabolome_pca": "completed",
    "step4_permanova": "completed",
-   "step2_microbiome_pcoa": "completed"
+   "step3_metabolome_pca": "completed",
+   "step7_metabolome_marker": "completed",
+   "step8_procrustes": "completed",
+   "step6_microbiome_marker": "completed",
+   "step11_report": "completed",
+   "step1_validate": "completed"
   },
   "final_state_keys": [
    "step1_validate",
@@ -88,12 +88,12 @@
    "step5_random_forest",
    "step7_metabolome_marker",
    "step9_cross_correlation",
-   "step8_procrustes",
    "step4_permanova",
+   "step8_procrustes",
    "step11_report"
   ]
  },
- "elapsed_s": 11.2,
+ "elapsed_s": 11.7,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
@@ -120,7 +120,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.027681827545166016,
+    "elapsed_time": 0.028967618942260742,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -180,7 +180,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.43204283714294434,
+    "elapsed_time": 0.7251372337341309,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -250,7 +250,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.44395875930786133,
+    "elapsed_time": 0.28260087966918945,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -321,7 +321,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 0.3997533321380615,
+    "elapsed_time": 0.5396983623504639,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -414,7 +414,7 @@
    "error": null,
    "payload": {
     "module": "random_forest",
-    "elapsed_time": 3.749116897583008,
+    "elapsed_time": 4.01096248626709,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -499,7 +499,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_marker",
-    "elapsed_time": 1.2905292510986328,
+    "elapsed_time": 1.1744639873504639,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -582,7 +582,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_marker",
-    "elapsed_time": 5.9803078174591064,
+    "elapsed_time": 6.149683952331543,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -650,13 +650,13 @@
    "error": null,
    "payload": {
     "module": "procrustes",
-    "elapsed_time": 0.29190754890441895,
+    "elapsed_time": 0.5721595287322998,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
      "statistics": {
-      "m2": 0.9096061968329524,
-      "procrustes_r": 0.30065562221094017,
+      "m2": 0.9096061968329525,
+      "procrustes_r": 0.30065562221094,
       "pvalue": 0.001,
       "n_permutations": 999,
       "n_common_samples": 261
@@ -700,7 +700,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 0.169020414352417,
+    "elapsed_time": 0.3865628242492676,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -745,7 +745,7 @@
    "payload": {
     "module": "functional_prediction",
     "error": "functional_prediction is not available as a prediction: its KO reference is a small hand-written table for a few gut genera, not the PICRUSt2 reference data, so the KOs, pathways and their group differences would be invented. Run PICRUSt2 outside the platform and upload its KO table (file type humann3) for pathway_kegg, or pass demo_mode=true to see the pipeline on the toy reference.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1346 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2893, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1346 chars>",
     "repair_attempted": false
    }
   },
@@ -783,7 +783,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 4.554749965667725,
+    "elapsed_time": 4.746475696563721,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

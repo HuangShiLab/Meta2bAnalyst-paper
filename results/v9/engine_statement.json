@@ -2,10 +2,11 @@
  "_meta": {
   "what": "which modules state in their result what computed it: every module run once more through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result searched for an engine statement",
   "rule": "a key named engine, r_engine_used, is_approximation or fidelity at any depth of the result, a provenance record carrying engine or fidelity, or a string value in the form of an engine identifier; plot data excluded",
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
-  "how": "scripts/engine_statement_check.py run in the backend image (meta2banalyst-backend:local, network none) with the backend/app, examples and scripts of a git-archive snapshot of the commit mounted read-only and the sample_data of the software repository; the dataset chosen per module is the multi-omics demo where it completed there, else the first of microbiome, metabolome, multi-site-multi-omics, hmp2-ibd-multi-omics, metacardis-cardiometabolic, crc-shotgun, 2brad-m-example, humann3-page-example on which it did; modules that complete on no dataset of the matrix were not run",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "how": "every module run once more through the matrix driver's own session loading, parameters and plan, on one dataset on which the matrix recorded it complete",
   "date": "2026-12-29",
-  "log": "the run's log is kept with the evidence of the round (engine_statement_1bb3a27.log)"
+  "log": "results/v9/engine_statement_d275bdf.log (the run's output; the rpy2 shutdown messages at its end are the image's)",
+  "matrix": "docs/validation/sample_data_modules/matrix.json of the software repository (the record of 2026-12-29 at the software commit named above)"
  },
  "modules": {
   "adjusted_association": {
@@ -109,7 +110,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 3.4,
+   "elapsed_s": 3.1,
    "states_engine": true,
    "statements": [
     {
@@ -137,7 +138,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.7,
+   "elapsed_s": 0.6,
    "states_engine": false,
    "statements": []
   },
@@ -183,7 +184,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 10.4,
+   "elapsed_s": 8.9,
    "states_engine": false,
    "statements": []
   },
@@ -235,7 +236,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 214.4,
+   "elapsed_s": 189.9,
    "states_engine": false,
    "statements": []
   },
@@ -253,7 +254,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.7,
+   "elapsed_s": 0.6,
    "states_engine": false,
    "statements": []
   },
@@ -267,7 +268,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 16.6,
+   "elapsed_s": 15.0,
    "states_engine": false,
    "statements": []
   },
@@ -387,7 +388,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 23.9,
+   "elapsed_s": 22.3,
    "states_engine": false,
    "statements": []
   },
@@ -405,7 +406,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.0,
    "states_engine": false,
    "statements": []
   },
@@ -424,7 +425,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.2,
+   "elapsed_s": 0.3,
    "states_engine": false,
    "statements": []
   },
@@ -557,7 +558,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.6,
+   "elapsed_s": 0.7,
    "states_engine": true,
    "statements": [
     {
@@ -629,7 +630,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.6,
+   "elapsed_s": 0.9,
    "states_engine": true,
    "statements": [
     {
@@ -760,7 +761,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.3,
    "states_engine": true,
    "statements": [
     {
@@ -782,7 +783,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 8.7,
+   "elapsed_s": 8.2,
    "states_engine": true,
    "statements": [
     {
@@ -844,7 +845,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.6,
+   "elapsed_s": 0.5,
    "states_engine": false,
    "statements": []
   },
@@ -882,7 +883,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.7,
+   "elapsed_s": 0.6,
    "states_engine": false,
    "statements": []
   },
@@ -901,7 +902,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "states_engine": false,
    "statements": []
   },
@@ -920,7 +921,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.0,
    "states_engine": false,
    "statements": []
   },
@@ -977,7 +978,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "states_engine": false,
    "statements": []
   },
@@ -994,7 +995,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.4,
+   "elapsed_s": 0.3,
    "states_engine": true,
    "statements": [
     {
@@ -1036,7 +1037,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 2.3,
+   "elapsed_s": 2.1,
    "states_engine": true,
    "statements": [
     {
@@ -1078,7 +1079,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 1.4,
+   "elapsed_s": 1.3,
    "states_engine": true,
    "statements": [
     {
@@ -1175,7 +1176,6 @@
     "crc-shotgun",
     "hmp2-ibd-multi-omics",
     "humann3-page-example",
-    "metabolome",
     "metacardis-cardiometabolic",
     "microbiome",
     "multi-omics",
@@ -1229,7 +1229,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 3.0,
+   "elapsed_s": 3.2,
    "states_engine": false,
    "statements": []
   },
@@ -1363,7 +1363,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 2.4,
+   "elapsed_s": 2.9,
    "states_engine": true,
    "statements": [
     {
@@ -1391,7 +1391,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.0,
    "states_engine": false,
    "statements": []
   },
@@ -1436,7 +1436,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 2.2,
+   "elapsed_s": 2.4,
    "states_engine": false,
    "statements": []
   },
@@ -1452,7 +1452,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.7,
+   "elapsed_s": 0.6,
    "states_engine": false,
    "statements": []
   },
@@ -1469,7 +1469,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.2,
+   "elapsed_s": 2.3,
    "states_engine": false,
    "statements": []
   },
@@ -1533,7 +1533,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.5,
+   "elapsed_s": 0.6,
    "states_engine": true,
    "statements": [
     {
@@ -1575,7 +1575,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.7,
+   "elapsed_s": 1.3,
    "states_engine": true,
    "statements": [
     {
@@ -1619,7 +1619,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "states_engine": false,
    "statements": []
   },
@@ -1642,9 +1642,14 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 14.2,
-   "states_engine": false,
-   "statements": []
+   "elapsed_s": 21.6,
+   "states_engine": true,
+   "statements": [
+    {
+     "path": "engine",
+     "value": "numpy::PMD-CCA"
+    }
+   ]
   },
   "spatial_gradient": {
    "module": "spatial_gradient",
@@ -1676,7 +1681,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 21.2,
+   "elapsed_s": 24.4,
    "states_engine": true,
    "statements": [
     {
@@ -1706,7 +1711,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 15.8,
+   "elapsed_s": 17.6,
    "states_engine": true,
    "statements": [
     {
@@ -1764,7 +1769,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.1,
+   "elapsed_s": 0.2,
    "states_engine": false,
    "statements": []
   },
@@ -1785,7 +1790,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.3,
+   "elapsed_s": 1.2,
    "states_engine": false,
    "statements": []
   },
@@ -1806,7 +1811,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "states_engine": false,
    "statements": []
   },
@@ -1852,7 +1857,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 0.0,
+   "elapsed_s": 0.1,
    "states_engine": true,
    "statements": [
     {
@@ -1919,7 +1924,7 @@
    "dataset": "multi-omics",
    "status": "complete",
    "error": "",
-   "elapsed_s": 3.2,
+   "elapsed_s": 4.2,
    "states_engine": true,
    "statements": [
     {

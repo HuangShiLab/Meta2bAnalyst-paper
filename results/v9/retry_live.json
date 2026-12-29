@@ -1,0 +1,676 @@
+{
+ "_meta": {
+  "what": "planted naming failures run through the live preview and execution endpoints, with the retry's records and the retried result compared with the run of the repaired plan",
+  "how": "POST /agent/preview then POST /agent/execute per case on one session holding the bundled Multi-omics demo; cases A-E fixed in the script before the runs",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "stack": "http://localhost:8180/api/v1",
+  "date": "2026-12-29 12:18:24"
+ },
+ "n_cases": 9,
+ "n_retry_fired": 4,
+ "n_refused_without_retry": 2,
+ "n_retried_identical_to_repaired_plan": 4,
+ "n_with_a_correction": 3,
+ "n_preview_refusal_matches_run": 8,
+ "cases": [
+  {
+   "case": "A",
+   "module": "metabolome_marker",
+   "params": {
+    "group_column": "Group",
+    "reference_group": "Nonexistent_level"
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "Nonexistent_level",
+      "to": "High_bleeder",
+      "kind": "reference_fallback"
+     }
+    ]
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": null,
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "Nonexistent_level",
+      "to": "High_bleeder",
+      "kind": "reference_fallback"
+     }
+    ],
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "Low_bleeder significant": 28,
+      "n_significant_total": 28
+     }
+    }
+   },
+   "repaired_plan": {
+    "params": {
+     "group_column": "Group",
+     "reference_group": "High_bleeder"
+    },
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "test_method": "welch",
+       "transformation": "log1p",
+       "Low_bleeder significant": 28,
+       "n_significant_total": 28
+      }
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "A2",
+   "module": "metabolome_marker",
+   "params": {
+    "group_column": "Day",
+    "reference_group": "Low_bleeder"
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "Low_bleeder",
+      "to": "-21",
+      "kind": "reference_fallback"
+     }
+    ]
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": null,
+    "param_corrections": [
+     {
+      "parameter": "reference_group",
+      "from": "Low_bleeder",
+      "to": "-21",
+      "kind": "reference_fallback"
+     }
+    ],
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "0 significant": 201,
+      "1 significant": 255,
+      "14 significant": 391,
+      "28 significant": 260,
+      "3 significant": 254,
+      "7 significant": 293,
+      "n_significant_total": 1654
+     }
+    }
+   },
+   "repaired_plan": {
+    "params": {
+     "group_column": "Day",
+     "reference_group": "-21"
+    },
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "test_method": "welch",
+       "transformation": "log1p",
+       "0 significant": 201,
+       "1 significant": 255,
+       "14 significant": 391,
+       "28 significant": 260,
+       "3 significant": 254,
+       "7 significant": 293,
+       "n_significant_total": 1654
+      }
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "B",
+   "module": "adjusted_association",
+   "params": {
+    "covariates": [
+     "Age",
+     "no_such_column"
+    ]
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": [
+     {
+      "parameter": "covariates",
+      "from": "Age, no_such_column",
+      "to": "Age",
+      "kind": "repair_filter",
+      "note": "dropped: no_such_column"
+     }
+    ],
+    "param_corrections": null,
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "adjusted_association",
+      "n_samples": 261,
+      "n_microbes": 45,
+      "n_metabolites": 300,
+      "n_pairs_tested": 13500,
+      "n_pairs_total": 13500,
+      "n_covariates": 1,
+      "covariate_columns": "Age",
+      "residual_df": 259,
+      "fdr_threshold": 0.05,
+      "n_significant": 5859,
+      "n_raw_significant": 5813,
+      "n_significant_both": 5658,
+      "n_lost_after_adjustment": 155,
+      "n_imputed_microbiome": 0,
+      "n_imputed_metabolome": 0,
+      "n_features_dropped_microbiome": 0,
+      "n_features_dropped_metabolome": 825,
+      "n_microbes_before_cap": 45,
+      "n_metabolites_before_cap": 1125,
+      "engine": "adjusted-association-python",
+      "fidelity": "reimplementation",
+      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+     },
+     "n_significant": 5859,
+     "n_samples": 261,
+     "method": "adjusted_association"
+    }
+   },
+   "repaired_plan": {
+    "params": {
+     "covariates": [
+      "Age"
+     ]
+    },
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "method": "adjusted_association",
+       "n_samples": 261,
+       "n_microbes": 45,
+       "n_metabolites": 300,
+       "n_pairs_tested": 13500,
+       "n_pairs_total": 13500,
+       "n_covariates": 1,
+       "covariate_columns": "Age",
+       "residual_df": 259,
+       "fdr_threshold": 0.05,
+       "n_significant": 5859,
+       "n_raw_significant": 5813,
+       "n_significant_both": 5658,
+       "n_lost_after_adjustment": 155,
+       "n_imputed_microbiome": 0,
+       "n_imputed_metabolome": 0,
+       "n_features_dropped_microbiome": 0,
+       "n_features_dropped_metabolome": 825,
+       "n_microbes_before_cap": 45,
+       "n_metabolites_before_cap": 1125,
+       "engine": "adjusted-association-python",
+       "fidelity": "reimplementation",
+       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+      },
+      "n_significant": 5859,
+      "n_samples": 261,
+      "method": "adjusted_association"
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "C",
+   "module": "adjusted_association",
+   "params": {
+    "covariates": [
+     "no_such_a",
+     "no_such_b"
+    ]
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": [
+     {
+      "parameter": "covariates",
+      "from": "no_such_a, no_such_b",
+      "to": "(module default)",
+      "kind": "repair_filter",
+      "note": "dropped: no_such_a, no_such_b"
+     }
+    ],
+    "param_corrections": null,
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "adjusted_association",
+      "n_samples": 261,
+      "n_microbes": 45,
+      "n_metabolites": 300,
+      "n_pairs_tested": 13500,
+      "n_pairs_total": 13500,
+      "n_covariates": 0,
+      "covariate_columns": "none",
+      "residual_df": 260,
+      "fdr_threshold": 0.05,
+      "n_significant": 5813,
+      "n_raw_significant": 5813,
+      "n_significant_both": 5813,
+      "n_lost_after_adjustment": 0,
+      "n_imputed_microbiome": 0,
+      "n_imputed_metabolome": 0,
+      "n_features_dropped_microbiome": 0,
+      "n_features_dropped_metabolome": 825,
+      "n_microbes_before_cap": 45,
+      "n_metabolites_before_cap": 1125,
+      "engine": "adjusted-association-python",
+      "fidelity": "reimplementation",
+      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+     },
+     "n_significant": 5813,
+     "n_samples": 261,
+     "method": "adjusted_association"
+    }
+   },
+   "repaired_plan": {
+    "params": {},
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "method": "adjusted_association",
+       "n_samples": 261,
+       "n_microbes": 45,
+       "n_metabolites": 300,
+       "n_pairs_tested": 13500,
+       "n_pairs_total": 13500,
+       "n_covariates": 0,
+       "covariate_columns": "none",
+       "residual_df": 260,
+       "fdr_threshold": 0.05,
+       "n_significant": 5813,
+       "n_raw_significant": 5813,
+       "n_significant_both": 5813,
+       "n_lost_after_adjustment": 0,
+       "n_imputed_microbiome": 0,
+       "n_imputed_metabolome": 0,
+       "n_features_dropped_microbiome": 0,
+       "n_features_dropped_metabolome": 825,
+       "n_microbes_before_cap": 45,
+       "n_metabolites_before_cap": 1125,
+       "engine": "adjusted-association-python",
+       "fidelity": "reimplementation",
+       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167 (doi:10.1038/s41564-026-02328-0) -- covariate-controlled association; Benjamini & Hochberg 1995, J. R. Stat. Soc. B 57:289-300. Per the eight-step protocol (step 5), which follows a Chinese reading guide to the review."
+      },
+      "n_significant": 5813,
+      "n_samples": 261,
+      "method": "adjusted_association"
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "B2",
+   "module": "partial_mantel",
+   "params": {
+    "covariates": [
+     "Age",
+     "no_such_column"
+    ],
+    "n_permutations": 99
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": [
+     {
+      "parameter": "covariates",
+      "from": "Age, no_such_column",
+      "to": "Age",
+      "kind": "repair_filter",
+      "note": "dropped: no_such_column"
+     }
+    ],
+    "param_corrections": null,
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "method": "partial_mantel",
+      "n_samples": 261,
+      "n_pairs": 33930,
+      "n_permutations": 99,
+      "correlation_method": "spearman",
+      "plain_mantel_r": 0.24364169808723843,
+      "plain_mantel_p": 0.01,
+      "partial_r": 0.24269481516839164,
+      "partial_p": 0.01,
+      "n_covariates": 1,
+      "covariates": "Age",
+      "verdict": "association survives adjustment for Age",
+      "n_significant": 2,
+      "engine": "partial-mantel-python",
+      "fidelity": "reimplementation",
+      "reference": "Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput. Simul. 67:37-73, doi:10.1080/00949650008812035; Legendre, Lapointe & Casgrain 1994, MRM, Evolution 48:1487-1499, doi:10.1111/j.1558-5646.1994.tb02191.x; Mantel 1967, Cancer Res. 27:209-220"
+     },
+     "n_significant": 2,
+     "n_samples": 261,
+     "method": "partial_mantel"
+    }
+   },
+   "repaired_plan": {
+    "params": {
+     "covariates": [
+      "Age"
+     ],
+     "n_permutations": 99
+    },
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "method": "partial_mantel",
+       "n_samples": 261,
+       "n_pairs": 33930,
+       "n_permutations": 99,
+       "correlation_method": "spearman",
+       "plain_mantel_r": 0.24364169808723843,
+       "plain_mantel_p": 0.01,
+       "partial_r": 0.24269481516839164,
+       "partial_p": 0.01,
+       "n_covariates": 1,
+       "covariates": "Age",
+       "verdict": "association survives adjustment for Age",
+       "n_significant": 2,
+       "engine": "partial-mantel-python",
+       "fidelity": "reimplementation",
+       "reference": "Legendre 2000, 'Comparison of permutation methods for the partial correlation and partial Mantel tests', J. Stat. Comput. Simul. 67:37-73, doi:10.1080/00949650008812035; Legendre, Lapointe & Casgrain 1994, MRM, Evolution 48:1487-1499, doi:10.1111/j.1558-5646.1994.tb02191.x; Mantel 1967, Cancer Res. 27:209-220"
+      },
+      "n_significant": 2,
+      "n_samples": 261,
+      "method": "partial_mantel"
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "B3",
+   "module": "layer_association",
+   "params": {
+    "group_column": "Group",
+    "covariates": [
+     "Age",
+     "no_such_column"
+    ],
+    "n_permutations": 99
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": [
+     {
+      "parameter": "covariates",
+      "from": "Age, no_such_column",
+      "to": "Age",
+      "kind": "repair_filter",
+      "note": "dropped: no_such_column"
+     }
+    ],
+    "param_corrections": null,
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "n_samples": 261,
+      "n_samples_used_model": 261,
+      "n_groups": 2,
+      "group_column": "Group",
+      "most_informative_layer": "microbiome",
+      "most_informative_permanova_r2": 0.014847977343608713,
+      "most_informative_permanova_p": 0.01,
+      "best_single_omic_layer": "microbiome",
+      "best_single_omic_cv_score": 0.8271475783475785,
+      "best_single_omic_ci_low": 0.8101646723646724,
+      "best_single_omic_ci_high": 0.8424945868945869,
+      "cv_metric": "roc_auc",
+      "signal_detected": true,
+      "n_significant_layers": 2,
+      "n_subjects": null,
+      "subjects_repeated": false,
+      "permanova_permutation": "free",
+      "factor_scope": null,
+      "model_cv": "all samples",
+      "microbiome_permanova_r2": 0.014847977343608713,
+      "microbiome_permanova_p": 0.01,
+      "microbiome_cv_score_mean": 0.8271475783475785,
+      "metabolome_permanova_r2": 0.012316905386570489,
+      "metabolome_permanova_p": 0.01,
+      "metabolome_cv_score_mean": 0.7074082840236686,
+      "n_differential_microbiome": 16,
+      "n_differential_metabolome": 62,
+      "n_significant": 2,
+      "method": "layer_association",
+      "engine": "layer-association-python",
+      "fidelity": "published software",
+      "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
+     },
+     "n_significant": 2,
+     "n_samples": 261,
+     "method": "layer_association"
+    }
+   },
+   "repaired_plan": {
+    "params": {
+     "group_column": "Group",
+     "covariates": [
+      "Age"
+     ],
+     "n_permutations": 99
+    },
+    "run": {
+     "outcome": "step_complete",
+     "error": null,
+     "repair_attempted": null,
+     "param_repairs": null,
+     "param_corrections": null,
+     "summary": {
+      "type": "analysis_result",
+      "statistics": {
+       "n_samples": 261,
+       "n_samples_used_model": 261,
+       "n_groups": 2,
+       "group_column": "Group",
+       "most_informative_layer": "microbiome",
+       "most_informative_permanova_r2": 0.014847977343608713,
+       "most_informative_permanova_p": 0.01,
+       "best_single_omic_layer": "microbiome",
+       "best_single_omic_cv_score": 0.8271475783475785,
+       "best_single_omic_ci_low": 0.8101646723646724,
+       "best_single_omic_ci_high": 0.8424945868945869,
+       "cv_metric": "roc_auc",
+       "signal_detected": true,
+       "n_significant_layers": 2,
+       "n_subjects": null,
+       "subjects_repeated": false,
+       "permanova_permutation": "free",
+       "factor_scope": null,
+       "model_cv": "all samples",
+       "microbiome_permanova_r2": 0.014847977343608713,
+       "microbiome_permanova_p": 0.01,
+       "microbiome_cv_score_mean": 0.8271475783475785,
+       "metabolome_permanova_r2": 0.012316905386570489,
+       "metabolome_permanova_p": 0.01,
+       "metabolome_cv_score_mean": 0.7074082840236686,
+       "n_differential_microbiome": 16,
+       "n_differential_metabolome": 62,
+       "n_significant": 2,
+       "method": "layer_association",
+       "engine": "layer-association-python",
+       "fidelity": "published software",
+       "reference": "Muller, Bamberger & Borenstein 2026, Nat. Microbiol. 11:1153-1167, the review whose 'which omic is most associated with a phenotype' question this step serves (it defines no step-wise protocol; doi:10.1038/s41564-026-02328-0); Anderson 2001, Austral Ecology 26:32-46 (PERMANOVA; doi:10.1111/j.1442-9993.2001.01070.pp.x)"
+      },
+      "n_significant": 2,
+      "n_samples": 261,
+      "method": "layer_association"
+     }
+    },
+    "statistics_identical": true,
+    "worst_relative_difference": 0.0
+   }
+  },
+  {
+   "case": "D",
+   "module": "metabolome_marker",
+   "params": {
+    "group_column": "No_such_group",
+    "reference_group": "Low_bleeder"
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": [
+     {
+      "parameter": "group_column",
+      "from": "No_such_group",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ]
+   },
+   "run": {
+    "outcome": "step_complete",
+    "error": null,
+    "repair_attempted": null,
+    "param_repairs": null,
+    "param_corrections": [
+     {
+      "parameter": "group_column",
+      "from": "No_such_group",
+      "to": "Group",
+      "kind": "column_synonym"
+     }
+    ],
+    "summary": {
+     "type": "analysis_result",
+     "statistics": {
+      "test_method": "welch",
+      "transformation": "log1p",
+      "High_bleeder significant": 28,
+      "n_significant_total": 28
+     }
+    }
+   }
+  },
+  {
+   "case": "D2",
+   "module": "metabolome_marker",
+   "params": {
+    "group_column": "insulin_resistance",
+    "reference_group": "Low_bleeder"
+   },
+   "preview": {
+    "refusal": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_error",
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "repair_attempted": false,
+    "param_repairs": null,
+    "param_corrections": null,
+    "summary": null,
+    "repair_note": null
+   }
+  },
+  {
+   "case": "E",
+   "module": "mantel_test",
+   "params": {
+    "permutations": -5
+   },
+   "preview": {
+    "refusal": null,
+    "corrections": []
+   },
+   "run": {
+    "outcome": "step_error",
+    "error": "Number of permutations must be greater than or equal to zero.",
+    "repair_attempted": false,
+    "param_repairs": null,
+    "param_corrections": null,
+    "summary": null,
+    "repair_note": null
+   }
+  }
+ ]
+}

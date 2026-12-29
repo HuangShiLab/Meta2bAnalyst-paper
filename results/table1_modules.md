@@ -92,4 +92,4 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 | `upset` | UpSet plot of feature-set intersections across groups (shared vs group-specific prevalent features). | microbiome + metadata | Python implementation |
 | `volcano` | Volcano plot of differential abundance (effect size vs significance) from marker discovery. | data + metadata | Native |
 
-*Full specifications (parameter schemas and statistical constraints for every module) are distributed with the source (`backend/app/agent/module_registry.py`); the frozen dump and the executor dispatch map used here are `results/module_registry_dump.json` and `results/module_service_map.json`.*
+*Full specifications (parameter schemas and statistical constraints for every module) ship with the source (`backend/app/agent/module_registry.py`); the frozen dump and the executor dispatch map used here are `results/module_registry_dump.json` and `results/module_service_map.json`.*

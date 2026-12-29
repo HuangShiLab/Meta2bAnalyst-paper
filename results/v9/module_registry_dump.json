@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
-  "module_registry_py_sha256": "d7d7d96e36b94415a8150a9855358fba9d42df6df3bbce4842df85a64387fc18",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "module_registry_py_sha256": "e6bfcef251f5b6ec3a30b3c0b4fb9f83a441d67ac97daaaeefc2b8510fa78794",
   "fidelity_values": {
    "reimplementation": 12,
    "not stated": 49,
@@ -3032,7 +3032,7 @@
    "fidelity": "reimplementation",
    "reference": "PROTEST-style permutation test on scipy.spatial.procrustes",
    "resources": "",
-   "fidelity_note": ""
+   "fidelity_note": "vegan is not called; a test gives vegan::protest the module's own permutation set and requires the same m2, the same correlation and the same P"
   },
   "random_forest": {
    "name": "random_forest",
@@ -3425,7 +3425,7 @@
   },
   "sparse_cca": {
    "name": "sparse_cca",
-   "description": "Sparse Canonical Correlation Analysis to find sparse linear combinations of taxa and metabolites maximizing cross-correlation",
+   "description": "Sparse Canonical Correlation Analysis (PMA's penalized matrix decomposition): sparse linear combinations of taxa and metabolites whose scores are most correlated",
    "category": "integration",
    "input_requirements": {
     "microbiome": "required",
@@ -3447,7 +3447,8 @@
      "range": [
       0.0,
       1.0
-     ]
+     ],
+     "description": "L1 bound on the microbiome canonical vector as a fraction of sqrt(p) (PMA's penaltyx): 1 is dense, smaller is sparser"
     },
     "sparsity_y": {
      "type": "float",
@@ -3455,7 +3456,8 @@
      "range": [
       0.0,
       1.0
-     ]
+     ],
+     "description": "L1 bound on the metabolome canonical vector as a fraction of sqrt(p) (PMA's penaltyz)"
     },
     "link_by": {
      "type": "list",
@@ -3476,9 +3478,9 @@
    "constraints": [],
    "depends_on": [],
    "fidelity": "reimplementation",
-   "reference": "sparse CCA by iterative soft-thresholding",
+   "reference": "PMA::CCA (penalized matrix decomposition with L1 bounds on standardised blocks; Witten, Tibshirani & Hastie 2009), NumPy",
    "resources": "",
-   "fidelity_note": ""
+   "fidelity_note": "PMA is not in the deployment image; a test compares the two where PMA is installed (canonical vectors within 1e-4, correlations within 1e-5), and the unpenalised limit is held to the singular value decomposition"
   },
   "spatial_gradient": {
    "name": "spatial_gradient",

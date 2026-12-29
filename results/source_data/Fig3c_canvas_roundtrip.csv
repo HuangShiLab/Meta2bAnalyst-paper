@@ -1,0 +1,13 @@
+plan,session,steps,complete,statistics_compared,statistics_identical,outcomes_equal,stream_equal_without_timing_and_key_order,plan_equal_after_load,layout_equal_after_load,server_keeps_posted,edit_carried_exactly,steps_refused
+adjusted,multi-omics,3,3,3,3,True,True,True,True,True,True,
+adjusted,hmp2-ibd-multi-omics,3,3,3,3,True,True,True,True,True,True,
+coupled,multi-omics,3,3,3,3,True,True,True,True,True,True,
+coupled,hmp2-ibd-multi-omics,3,3,3,3,True,True,True,True,True,True,
+diversity,multi-omics,4,4,4,4,True,True,True,True,True,True,
+diversity,hmp2-ibd-multi-omics,4,4,4,4,True,True,True,True,True,True,
+markers,multi-omics,3,3,3,3,True,True,True,True,True,True,
+markers,hmp2-ibd-multi-omics,3,3,3,3,True,True,True,True,True,True,
+metabolome,multi-omics,3,3,3,3,True,True,True,True,True,True,
+metabolome,hmp2-ibd-multi-omics,3,3,3,3,True,True,True,True,True,True,
+taxa,multi-omics,4,4,4,4,True,True,True,True,True,True,
+taxa,hmp2-ibd-multi-omics,4,2,2,2,True,True,True,True,True,True,step_1 step_4

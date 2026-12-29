@@ -1,0 +1,1894 @@
+{
+ "_meta": {
+  "what": "plans drawn on the canvas, saved and loaded through the page's own controls: identity of what the page serializes, one edit after the first save, and two runs of the loaded plan per session from the Run button",
+  "how": "frontend/e2e/workflow_builder_canvas_roundtrip.spec.ts of the software snapshot, run by this script with its record on; the canvas draws no edge, so a drawn plan's steps have no dependencies",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "stack": "http://localhost:8180/api/v1",
+  "date": "2026-12-29 12:19:46",
+  "playwright_exit": 0,
+  "elapsed_s": 81.6,
+  "sessions": [
+   "multi-omics",
+   "hmp2-ibd-multi-omics"
+  ]
+ },
+ "n_plans": 6,
+ "n_identity": 6,
+ "n_edit_exact": 6,
+ "runs": {
+  "n_steps": 40,
+  "n_complete": 38,
+  "n_statistics_compared": 38,
+  "n_statistics_identical": 38,
+  "n_streams_identical_without_timing": 12,
+  "n_differ_only_in_key_order": 4
+ },
+ "plans": [
+  {
+   "plan": "adjusted",
+   "n_steps": 3,
+   "n_params_typed": 4,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "layer_association",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "partial_mantel",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "adjusted_association",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "layer_association",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "partial_mantel",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "adjusted_association",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {
+       "step_3": [
+        {
+         "parameter": "group_column",
+         "from": "Group",
+         "to": "diagnosis",
+         "kind": "column_synonym"
+        }
+       ]
+      }
+     }
+    },
+    "n_steps": 6,
+    "n_complete": 6,
+    "n_statistics_compared": 6,
+    "n_statistics_identical": 6,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 0
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-adjusted-1798517952805-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "layer_association",
+        "params": {
+         "group_column": "Group",
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "per-layer signal check (protocol step 3): PERMANOVA R2 of the grouping in each omics layer and single-omics cross-validated prediction, giving the more informative layer and the single-omics baseline an integrated model must beat"
+       },
+       {
+        "id": "step_2",
+        "module": "partial_mantel",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "partial Mantel test (protocol step 4): Mantel correlation between microbiome and metabolome distance matrices while controlling for covariate distances, with a multiple regression on distance matrices (MRM) of the same question"
+       },
+       {
+        "id": "step_3",
+        "module": "adjusted_association",
+        "params": {
+         "max_features": 150
+        },
+        "depends_on": [],
+        "description": "covariate-adjusted microbe-metabolite association (protocol step 5): partial Spearman, partial Kendall or OLS after residualising covariates such as batch, drugs or diet, with BH FDR and a variance partition of the top pairs"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 307
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-adjusted-1798517952805-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "layer_association",
+        "params": {
+         "group_column": "Group",
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "per-layer signal check (protocol step 3): PERMANOVA R2 of the grouping in each omics layer and single-omics cross-validated prediction, giving the more informative layer and the single-omics baseline an integrated model must beat"
+       },
+       {
+        "id": "step_2",
+        "module": "partial_mantel",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "partial Mantel test (protocol step 4): Mantel correlation between microbiome and metabolome distance matrices while controlling for covariate distances, with a multiple regression on distance matrices (MRM) of the same question"
+       },
+       {
+        "id": "step_3",
+        "module": "adjusted_association",
+        "params": {
+         "max_features": 150
+        },
+        "depends_on": [],
+        "description": "covariate-adjusted microbe-metabolite association (protocol step 5): partial Spearman, partial Kendall or OLS after residualising covariates such as batch, drugs or diet, with BH FDR and a variance partition of the top pairs"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 307
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-adjusted-1798517952805-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "layer_association",
+        "params": {
+         "group_column": "Group",
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "per-layer signal check (protocol step 3): PERMANOVA R2 of the grouping in each omics layer and single-omics cross-validated prediction, giving the more informative layer and the single-omics baseline an integrated model must beat"
+       },
+       {
+        "id": "step_2",
+        "module": "partial_mantel",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "partial Mantel test (protocol step 4): Mantel correlation between microbiome and metabolome distance matrices while controlling for covariate distances, with a multiple regression on distance matrices (MRM) of the same question"
+       },
+       {
+        "id": "step_3",
+        "module": "adjusted_association",
+        "params": {
+         "max_features": 100
+        },
+        "depends_on": [],
+        "description": "covariate-adjusted microbe-metabolite association (protocol step 5): partial Spearman, partial Kendall or OLS after residualising covariates such as batch, drugs or diet, with BH FDR and a variance partition of the top pairs"
+       },
+       {
+        "id": "step_4",
+        "module": "omics_qc",
+        "params": {},
+        "depends_on": [],
+        "description": "per-omics quality control (protocol step 2): sequencing depth, sparsity, low-prevalence features, missing values, heteroscedasticity and batch association (PERMANOVA R2) for each omics layer"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 431,
+       "y": 92
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 307
+      },
+      {
+       "id": "step_4",
+       "x": 431,
+       "y": 323
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plan": "coupled",
+   "n_steps": 3,
+   "n_params_typed": 3,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": true,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "cross_correlation",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "mantel_test",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "procrustes",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "cross_correlation",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "mantel_test",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "procrustes",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     }
+    },
+    "n_steps": 6,
+    "n_complete": 6,
+    "n_statistics_compared": 6,
+    "n_statistics_identical": 6,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 1
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-coupled-1798517942452-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "cross_correlation",
+        "params": {
+         "method": "spearman"
+        },
+        "depends_on": [],
+        "description": "Spearman rank correlation between bacterial genera and metabolites"
+       },
+       {
+        "id": "step_2",
+        "module": "mantel_test",
+        "params": {
+         "permutations": 199
+        },
+        "depends_on": [],
+        "description": "Mantel test to correlate microbiome and metabolome distance matrices"
+       },
+       {
+        "id": "step_3",
+        "module": "procrustes",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 32,
+       "y": 61
+      },
+      {
+       "id": "step_2",
+       "x": 232,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 32,
+       "y": 297
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-coupled-1798517942452-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "cross_correlation",
+        "params": {
+         "method": "spearman"
+        },
+        "depends_on": [],
+        "description": "Spearman rank correlation between bacterial genera and metabolites"
+       },
+       {
+        "id": "step_2",
+        "module": "mantel_test",
+        "params": {
+         "permutations": 199
+        },
+        "depends_on": [],
+        "description": "Mantel test to correlate microbiome and metabolome distance matrices"
+       },
+       {
+        "id": "step_3",
+        "module": "procrustes",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 32,
+       "y": 61
+      },
+      {
+       "id": "step_2",
+       "x": 232,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 32,
+       "y": 297
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-coupled-1798517942452-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "cross_correlation",
+        "params": {
+         "method": "spearman"
+        },
+        "depends_on": [],
+        "description": "Spearman rank correlation between bacterial genera and metabolites"
+       },
+       {
+        "id": "step_2",
+        "module": "mantel_test",
+        "params": {
+         "permutations": 99
+        },
+        "depends_on": [],
+        "description": "Mantel test to correlate microbiome and metabolome distance matrices"
+       },
+       {
+        "id": "step_3",
+        "module": "procrustes",
+        "params": {
+         "n_permutations": 99
+        },
+        "depends_on": [],
+        "description": "Procrustes analysis to align and compare microbiome and metabolome ordinations"
+       },
+       {
+        "id": "step_4",
+        "module": "mofa",
+        "params": {},
+        "depends_on": [],
+        "description": "MOFA+ multi-omics factor analysis (mofapy2) extracting latent factors shared across microbiome and metabolome, with the variance each factor explains per layer"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 431,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 232,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 32,
+       "y": 297
+      },
+      {
+       "id": "step_4",
+       "x": 431,
+       "y": 307
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plan": "diversity",
+   "n_steps": 4,
+   "n_params_typed": 6,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 4,
+      "n_complete": 4,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": true,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "data_validator",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "microbiome_alpha",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "microbiome_pcoa",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_4",
+        "module": "permanova",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 4,
+      "n_complete": 4,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": true,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "data_validator",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "microbiome_alpha",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "microbiome_pcoa",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_4",
+        "module": "permanova",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {
+       "step_4": [
+        {
+         "parameter": "group_column",
+         "from": "Group",
+         "to": "diagnosis",
+         "kind": "column_synonym"
+        }
+       ]
+      }
+     }
+    },
+    "n_steps": 8,
+    "n_complete": 8,
+    "n_statistics_compared": 8,
+    "n_statistics_identical": 8,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 2
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-diversity-1798517906958-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "data_validator",
+        "params": {},
+        "depends_on": [],
+        "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+       },
+       {
+        "id": "step_2",
+        "module": "microbiome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+       },
+       {
+        "id": "step_3",
+        "module": "microbiome_pcoa",
+        "params": {
+         "group_column": "Group",
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+       },
+       {
+        "id": "step_4",
+        "module": "permanova",
+        "params": {
+         "group_column": "Group",
+         "permutations": 199,
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 51
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 282
+      },
+      {
+       "id": "step_4",
+       "x": 227,
+       "y": 282
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-diversity-1798517906958-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "data_validator",
+        "params": {},
+        "depends_on": [],
+        "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+       },
+       {
+        "id": "step_2",
+        "module": "microbiome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+       },
+       {
+        "id": "step_3",
+        "module": "microbiome_pcoa",
+        "params": {
+         "group_column": "Group",
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+       },
+       {
+        "id": "step_4",
+        "module": "permanova",
+        "params": {
+         "group_column": "Group",
+         "permutations": 199,
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 51
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 282
+      },
+      {
+       "id": "step_4",
+       "x": 227,
+       "y": 282
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-diversity-1798517906958-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "data_validator",
+        "params": {},
+        "depends_on": [],
+        "description": "Validate data format, check dimensions, detect missing values, verify sample-metabolite alignment"
+       },
+       {
+        "id": "step_2",
+        "module": "microbiome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for microbiome (richness, Shannon, Simpson, Pielou, inverse Simpson)"
+       },
+       {
+        "id": "step_3",
+        "module": "microbiome_pcoa",
+        "params": {
+         "group_column": "Group",
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Principal Coordinate Analysis of microbiome composition using Bray-Curtis or UniFrac distances"
+       },
+       {
+        "id": "step_4",
+        "module": "permanova",
+        "params": {
+         "group_column": "Group",
+         "permutations": 99,
+         "distance_metric": "braycurtis"
+        },
+        "depends_on": [],
+        "description": "Permutational Multivariate Analysis of Variance to test metadata effects on community/metabolic composition"
+       },
+       {
+        "id": "step_5",
+        "module": "anosim",
+        "params": {},
+        "depends_on": [],
+        "description": "Analysis of Similarities to test whether groups differ in community composition"
+       }
+      ],
+      "estimated_time": "10 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 431,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 282
+      },
+      {
+       "id": "step_4",
+       "x": 227,
+       "y": 282
+      },
+      {
+       "id": "step_5",
+       "x": 431,
+       "y": 307
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plan": "markers",
+   "n_steps": 3,
+   "n_params_typed": 4,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "volcano",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "heatmap",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "umap",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "volcano",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "heatmap",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "umap",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {
+       "step_3": [
+        {
+         "parameter": "group_column",
+         "from": "Group",
+         "to": "diagnosis",
+         "kind": "column_synonym"
+        },
+        {
+         "parameter": "reference_group",
+         "from": "Low_bleeder",
+         "to": "CD",
+         "kind": "reference_fallback"
+        }
+       ]
+      }
+     }
+    },
+    "n_steps": 6,
+    "n_complete": 6,
+    "n_statistics_compared": 6,
+    "n_statistics_identical": 6,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 0
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-markers-1798517932052-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "volcano",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder"
+        },
+        "depends_on": [],
+        "description": "Volcano plot of differential abundance (effect size vs significance) from marker discovery"
+       },
+       {
+        "id": "step_2",
+        "module": "heatmap",
+        "params": {
+         "group_column": "Group",
+         "top_n": 30
+        },
+        "depends_on": [],
+        "description": "Clustered heatmap of the top variable features across samples"
+       },
+       {
+        "id": "step_3",
+        "module": "umap",
+        "params": {},
+        "depends_on": [],
+        "description": "UMAP dimensionality reduction for visualization"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 61
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 297
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-markers-1798517932052-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "volcano",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder"
+        },
+        "depends_on": [],
+        "description": "Volcano plot of differential abundance (effect size vs significance) from marker discovery"
+       },
+       {
+        "id": "step_2",
+        "module": "heatmap",
+        "params": {
+         "group_column": "Group",
+         "top_n": 30
+        },
+        "depends_on": [],
+        "description": "Clustered heatmap of the top variable features across samples"
+       },
+       {
+        "id": "step_3",
+        "module": "umap",
+        "params": {},
+        "depends_on": [],
+        "description": "UMAP dimensionality reduction for visualization"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 61
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 27,
+       "y": 297
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-markers-1798517932052-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "volcano",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder"
+        },
+        "depends_on": [],
+        "description": "Volcano plot of differential abundance (effect size vs significance) from marker discovery"
+       },
+       {
+        "id": "step_2",
+        "module": "heatmap",
+        "params": {
+         "group_column": "Group",
+         "top_n": 20
+        },
+        "depends_on": [],
+        "description": "Clustered heatmap of the top variable features across samples"
+       },
+       {
+        "id": "step_3",
+        "module": "umap",
+        "params": {},
+        "depends_on": [],
+        "description": "UMAP dimensionality reduction for visualization"
+       },
+       {
+        "id": "step_4",
+        "module": "tsne",
+        "params": {},
+        "depends_on": [],
+        "description": "t-SNE dimensionality reduction for visualization"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 61
+      },
+      {
+       "id": "step_2",
+       "x": 227,
+       "y": 61
+      },
+      {
+       "id": "step_3",
+       "x": 431,
+       "y": 61
+      },
+      {
+       "id": "step_4",
+       "x": 431,
+       "y": 297
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plan": "metabolome",
+   "n_steps": 3,
+   "n_params_typed": 5,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": true,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "metabolome_pca",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "metabolome_alpha",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "metabolome_marker",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 3,
+      "n_complete": 3,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "metabolome_pca",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "metabolome_alpha",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "metabolome_marker",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {
+       "step_3": [
+        {
+         "parameter": "group_column",
+         "from": "Group",
+         "to": "diagnosis",
+         "kind": "column_synonym"
+        },
+        {
+         "parameter": "reference_group",
+         "from": "Low_bleeder",
+         "to": "CD",
+         "kind": "reference_fallback"
+        }
+       ]
+      }
+     }
+    },
+    "n_steps": 6,
+    "n_complete": 6,
+    "n_statistics_compared": 6,
+    "n_statistics_identical": 6,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 1
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-metabolome-1798517917361-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "metabolome_pca",
+        "params": {
+         "group_column": "Group",
+         "n_components": 3
+        },
+        "depends_on": [],
+        "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+       },
+       {
+        "id": "step_2",
+        "module": "metabolome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou)"
+       },
+       {
+        "id": "step_3",
+        "module": "metabolome_marker",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder"
+        },
+        "depends_on": [],
+        "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 36,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 236,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 36,
+       "y": 307
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-metabolome-1798517917361-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "metabolome_pca",
+        "params": {
+         "group_column": "Group",
+         "n_components": 3
+        },
+        "depends_on": [],
+        "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+       },
+       {
+        "id": "step_2",
+        "module": "metabolome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou)"
+       },
+       {
+        "id": "step_3",
+        "module": "metabolome_marker",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder"
+        },
+        "depends_on": [],
+        "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+       }
+      ],
+      "estimated_time": "6 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 36,
+       "y": 77
+      },
+      {
+       "id": "step_2",
+       "x": 236,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 36,
+       "y": 307
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-metabolome-1798517917361-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "metabolome_pca",
+        "params": {
+         "group_column": "Group",
+         "n_components": 3
+        },
+        "depends_on": [],
+        "description": "Principal Component Analysis of metabolite intensities with z-score, log, or CLR transformation"
+       },
+       {
+        "id": "step_2",
+        "module": "metabolome_alpha",
+        "params": {
+         "group_column": "Group"
+        },
+        "depends_on": [],
+        "description": "Alpha diversity analysis for metabolome (metabolite richness, Shannon, Simpson, Pielou)"
+       },
+       {
+        "id": "step_3",
+        "module": "metabolome_marker",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "High_bleeder"
+        },
+        "depends_on": [],
+        "description": "Differential metabolite analysis using log1p transformation + Welch t-test"
+       },
+       {
+        "id": "step_4",
+        "module": "heatmap",
+        "params": {},
+        "depends_on": [],
+        "description": "Clustered heatmap of the top variable features across samples"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 431,
+       "y": 102
+      },
+      {
+       "id": "step_2",
+       "x": 236,
+       "y": 77
+      },
+      {
+       "id": "step_3",
+       "x": 36,
+       "y": 307
+      },
+      {
+       "id": "step_4",
+       "x": 431,
+       "y": 333
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plan": "taxa",
+   "n_steps": 4,
+   "n_params_typed": 6,
+   "dependencies": 0,
+   "identity": {
+    "plan_equal": true,
+    "layout_equal": true
+   },
+   "stored_equals_posted": true,
+   "edit": {
+    "expected_plan_equals": true,
+    "expected_layout_equals": true
+   },
+   "runs": {
+    "per_session": {
+     "multi-omics": {
+      "n_steps": 4,
+      "n_complete": 4,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "rarefaction",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_2",
+        "module": "taxonomy_bar",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "enterotype",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_4",
+        "module": "dysbiosis_index",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       }
+      ],
+      "corrections": {}
+     },
+     "hmp2-ibd-multi-omics": {
+      "n_steps": 4,
+      "n_complete": 2,
+      "outcomes_equal": true,
+      "stream_identical": false,
+      "stream_identical_without_timing": true,
+      "differs_only_in_key_order": false,
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "rarefaction",
+        "outcome_1": "step_error",
+        "outcome_2": "step_error"
+       },
+       {
+        "id": "step_2",
+        "module": "taxonomy_bar",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_3",
+        "module": "enterotype",
+        "outcome_1": "step_complete",
+        "outcome_2": "step_complete",
+        "summary_identical": true,
+        "worst_relative_difference": 0.0
+       },
+       {
+        "id": "step_4",
+        "module": "dysbiosis_index",
+        "outcome_1": "step_error",
+        "outcome_2": "step_error"
+       }
+      ],
+      "corrections": {
+       "step_4": [
+        {
+         "parameter": "group_column",
+         "from": "Group",
+         "to": "diagnosis",
+         "kind": "column_synonym"
+        }
+       ]
+      }
+     }
+    },
+    "n_steps": 8,
+    "n_complete": 6,
+    "n_statistics_compared": 6,
+    "n_statistics_identical": 6,
+    "n_streams_identical_without_timing": 2,
+    "n_differ_only_in_key_order": 0
+   },
+   "payloads": {
+    "A": {
+     "name": "e2e-rt-taxa-1798517975212-a",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "rarefaction",
+        "params": {
+         "iterations": 5
+        },
+        "depends_on": [],
+        "description": "Rarefaction curves to assess sequencing depth sufficiency per sample or group"
+       },
+       {
+        "id": "step_2",
+        "module": "taxonomy_bar",
+        "params": {
+         "group_column": "Group",
+         "tax_level": "species"
+        },
+        "depends_on": [],
+        "description": "Stacked bar chart of community composition at phylum/genus/species level"
+       },
+       {
+        "id": "step_3",
+        "module": "enterotype",
+        "params": {},
+        "depends_on": [],
+        "description": "Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol"
+       },
+       {
+        "id": "step_4",
+        "module": "dysbiosis_index",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder",
+         "case_group": "High_bleeder"
+        },
+        "depends_on": [],
+        "description": "Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 200,
+       "y": 51
+      },
+      {
+       "id": "step_3",
+       "x": 372,
+       "y": 51
+      },
+      {
+       "id": "step_4",
+       "x": 27,
+       "y": 282
+      }
+     ]
+    },
+    "B": {
+     "name": "e2e-rt-taxa-1798517975212-b",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "rarefaction",
+        "params": {
+         "iterations": 5
+        },
+        "depends_on": [],
+        "description": "Rarefaction curves to assess sequencing depth sufficiency per sample or group"
+       },
+       {
+        "id": "step_2",
+        "module": "taxonomy_bar",
+        "params": {
+         "group_column": "Group",
+         "tax_level": "species"
+        },
+        "depends_on": [],
+        "description": "Stacked bar chart of community composition at phylum/genus/species level"
+       },
+       {
+        "id": "step_3",
+        "module": "enterotype",
+        "params": {},
+        "depends_on": [],
+        "description": "Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol"
+       },
+       {
+        "id": "step_4",
+        "module": "dysbiosis_index",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder",
+         "case_group": "High_bleeder"
+        },
+        "depends_on": [],
+        "description": "Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance"
+       }
+      ],
+      "estimated_time": "8 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 200,
+       "y": 51
+      },
+      {
+       "id": "step_3",
+       "x": 372,
+       "y": 51
+      },
+      {
+       "id": "step_4",
+       "x": 27,
+       "y": 282
+      }
+     ]
+    },
+    "C": {
+     "name": "e2e-rt-taxa-1798517975212-c",
+     "description": null,
+     "plan": {
+      "query": "custom workflow",
+      "steps": [
+       {
+        "id": "step_1",
+        "module": "rarefaction",
+        "params": {
+         "iterations": 5
+        },
+        "depends_on": [],
+        "description": "Rarefaction curves to assess sequencing depth sufficiency per sample or group"
+       },
+       {
+        "id": "step_2",
+        "module": "taxonomy_bar",
+        "params": {
+         "group_column": "Group",
+         "tax_level": "species"
+        },
+        "depends_on": [],
+        "description": "Stacked bar chart of community composition at phylum/genus/species level"
+       },
+       {
+        "id": "step_3",
+        "module": "enterotype",
+        "params": {
+         "n_clusters": 2
+        },
+        "depends_on": [],
+        "description": "Enterotype clustering (PAM/K-means on Jaccard, Bray-Curtis or Jensen-Shannon distances) with PCoA visualisation; optional automatic k by Calinski-Harabasz scan (Gao 2026 protocol) and medoid-based new-sample assignment protocol"
+       },
+       {
+        "id": "step_4",
+        "module": "dysbiosis_index",
+        "params": {
+         "group_column": "Group",
+         "reference_group": "Low_bleeder",
+         "case_group": "High_bleeder"
+        },
+        "depends_on": [],
+        "description": "Microbial Dysbiosis index (MD-index): screens case-enriched vs case-depleted features (Mann-Whitney), then computes per-sample log ratio of enriched to depleted relative abundance"
+       },
+       {
+        "id": "step_5",
+        "module": "dmi",
+        "params": {},
+        "depends_on": [],
+        "description": "DMI (Degree of Microbial Individuality): Quantify per-taxon individual specificity from longitudinal paired distances"
+       }
+      ],
+      "estimated_time": "10 minutes",
+      "notes": [
+       "Custom workflow built with visual editor"
+      ]
+     },
+     "layout": [
+      {
+       "id": "step_1",
+       "x": 27,
+       "y": 51
+      },
+      {
+       "id": "step_2",
+       "x": 200,
+       "y": 51
+      },
+      {
+       "id": "step_3",
+       "x": 372,
+       "y": 51
+      },
+      {
+       "id": "step_4",
+       "x": 431,
+       "y": 77
+      },
+      {
+       "id": "step_5",
+       "x": 431,
+       "y": 307
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

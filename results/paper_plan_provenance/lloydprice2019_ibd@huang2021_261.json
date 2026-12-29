@@ -1,7 +1,7 @@
 {
  "plan": "lloydprice2019_ibd",
  "dataset": "huang2021_261",
- "date": "2026-12-29 04:46:24",
+ "date": "2026-12-29 12:17:49",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 19,
  "uploads": [
@@ -69,47 +69,47 @@
   "failed": 1,
   "skipped": 0,
   "results": {
-   "step2_norm_microbiome": "completed",
-   "step16_crosscorr": "completed",
+   "step5_pcoa": "completed",
    "step10_permanova_mbx": "completed",
-   "step17_volcano": "completed",
+   "step2_norm_microbiome": "completed",
+   "step12_mbx_marker": "completed",
+   "step6_alpha": "completed",
+   "step16_crosscorr": "completed",
+   "step9_mbx_alpha": "completed",
    "step11_maaslin": "completed",
    "step13_rf": "completed",
-   "step7_permanova_mb": "completed",
-   "step1_validate": "completed",
-   "step3_norm_metabolome": "completed",
-   "step8_mbx_pca": "completed",
-   "step6_alpha": "completed",
-   "step9_mbx_alpha": "completed",
-   "step12_mbx_marker": "completed",
-   "step5_pcoa": "completed",
    "step18_mofa": "completed",
    "step19_report": "completed",
+   "step4_outlier": "completed",
+   "step3_norm_metabolome": "completed",
    "step14_sparcc": "completed",
-   "step4_outlier": "completed"
+   "step1_validate": "completed",
+   "step17_volcano": "completed",
+   "step7_permanova_mb": "completed",
+   "step8_mbx_pca": "completed"
   },
   "final_state_keys": [
    "step1_validate",
    "step2_norm_microbiome",
    "step3_norm_metabolome",
-   "step5_pcoa",
-   "step4_outlier",
-   "step8_mbx_pca",
    "step6_alpha",
+   "step4_outlier",
+   "step5_pcoa",
+   "step8_mbx_pca",
    "step16_crosscorr",
    "step9_mbx_alpha",
    "step14_sparcc",
    "step13_rf",
    "step11_maaslin",
    "step12_mbx_marker",
-   "step10_permanova_mbx",
    "step7_permanova_mb",
+   "step10_permanova_mbx",
    "step18_mofa",
    "step17_volcano",
    "step19_report"
   ]
  },
- "elapsed_s": 18.5,
+ "elapsed_s": 19.4,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
@@ -131,7 +131,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.025987863540649414,
+    "elapsed_time": 0.032128334045410156,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -164,7 +164,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.0014107227325439453,
+    "elapsed_time": 0.0011110305786132812,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -197,7 +197,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.003821134567260742,
+    "elapsed_time": 0.006433248519897461,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -238,7 +238,7 @@
    "error": null,
    "payload": {
     "module": "outlier_detection",
-    "elapsed_time": 0.3734879493713379,
+    "elapsed_time": 0.5309865474700928,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -280,7 +280,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.24819231033325195,
+    "elapsed_time": 0.5461478233337402,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -323,7 +323,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.6318621635437012,
+    "elapsed_time": 0.4114501476287842,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -377,7 +377,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 8.750412702560425,
+    "elapsed_time": 9.457791805267334,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -432,7 +432,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.34098172187805176,
+    "elapsed_time": 0.5298757553100586,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -476,7 +476,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_alpha",
-    "elapsed_time": 1.8676881790161133,
+    "elapsed_time": 2.2280023097991943,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -531,7 +531,7 @@
    "error": null,
    "payload": {
     "module": "permanova",
-    "elapsed_time": 8.678042650222778,
+    "elapsed_time": 9.440011978149414,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -594,7 +594,7 @@
    "error": null,
    "payload": {
     "module": "maaslin3",
-    "elapsed_time": 4.135338068008423,
+    "elapsed_time": 4.5593976974487305,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -646,7 +646,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_marker",
-    "elapsed_time": 4.821873903274536,
+    "elapsed_time": 5.575939655303955,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -698,7 +698,7 @@
    "error": null,
    "payload": {
     "module": "random_forest",
-    "elapsed_time": 3.494752883911133,
+    "elapsed_time": 3.867095708847046,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -735,7 +735,7 @@
    "error": null,
    "payload": {
     "module": "network_sparcc",
-    "elapsed_time": 3.066321611404419,
+    "elapsed_time": 2.2960050106048584,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -765,7 +765,7 @@
    "payload": {
     "module": "pathway_kegg",
     "error": "pathway_kegg needs a KO-indexed functional table, but only 0 of 45 features look like KOs (K#####); e.g. Vei_Selenomonas., Lep_Leptotrichia., Pre_Prevotella., Act_Actinomyces., Act_Actinomycetaceae_Group.. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1633 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2893, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1633 chars>",
     "repair_attempted": false
    }
   },
@@ -787,7 +787,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 0.9279260635375977,
+    "elapsed_time": 1.3025627136230469,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -835,7 +835,7 @@
    "error": null,
    "payload": {
     "module": "volcano",
-    "elapsed_time": 0.02165389060974121,
+    "elapsed_time": 0.024618864059448242,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -888,7 +888,7 @@
    "error": null,
    "payload": {
     "module": "mofa",
-    "elapsed_time": 9.739717721939087,
+    "elapsed_time": 10.307441711425781,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -899,24 +899,24 @@
       "n_metabolome_features": 1125,
       "variance_explained_ratio": [
        0.15341164074894897,
-       0.0706607738965771,
-       0.06589999483787301,
-       0.05411937884914836,
-       0.030170759448239715
+       0.07066077389657704,
+       0.0658999948378729,
+       0.0541193788491483,
+       0.030170759448239826
       ],
       "variance_explained_microbiome": [
        0.15400289489180352,
        0.0583320530173177,
-       0.057584349153017356,
+       0.057584349153017134,
        0.027688110809071742,
        0.005152494397360097
       ],
       "variance_explained_metabolome": [
        0.15282038660609443,
-       0.0829894947758365,
+       0.08298949477583639,
        0.07421564052272867,
-       0.08055064688922497,
-       0.05518902449911933
+       0.08055064688922486,
+       0.055189024499119554
       ],
       "total_variance_explained": {
        "metabolome": 0.4456221593470472,
@@ -1136,7 +1136,7 @@
        "q": 0.007616061455761953,
        "group_column": "Group"
       },
-      "max_abs_factor_correlation": 0.4060476162655578,
+      "max_abs_factor_correlation": 0.40604761626555724,
       "n_significant": 50,
       "method": "mofa",
       "engine": "mofapy2::MOFA+",
@@ -1184,7 +1184,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 8.51933741569519,
+    "elapsed_time": 8.767567157745361,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

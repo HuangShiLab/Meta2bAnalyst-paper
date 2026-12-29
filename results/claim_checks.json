@@ -1,6 +1,6 @@
 {
  "failures": [],
- "n_checks": 45,
+ "n_checks": 47,
  "checks": [
   {
    "id": "P1 placeholders resolve",
@@ -25,17 +25,17 @@
   {
    "id": "L1 abstract within 150 words",
    "ok": true,
-   "detail": "150 words"
+   "detail": "147 words"
   },
   {
    "id": "L2 main text (Introduction to Discussion) within 5,000 words",
    "ok": true,
-   "detail": "4998 words"
+   "detail": "4996 words"
   },
   {
    "id": "L1b abstract within 150 words with dash-joined pairs split",
    "ok": true,
-   "detail": "150 words"
+   "detail": "147 words"
   },
   {
    "id": "C3 abstract scopes the round trip, the matrix reading and the retry",
@@ -60,7 +60,7 @@
   {
    "id": "L3 references within 50",
    "ok": true,
-   "detail": "33 references"
+   "detail": "41 references"
   },
   {
    "id": "L4 at most 6 display items",
@@ -110,7 +110,7 @@
   {
    "id": "L6 Fig3: every panel its legend defines is cited in the text",
    "ok": true,
-   "detail": "defined [], cited as a whole"
+   "detail": "defined [], cited ['a', 'b', 'c']"
   },
   {
    "id": "L6 Fig4: every panel its legend defines is cited in the text",
@@ -220,12 +220,22 @@
   {
    "id": "N1 typed numerals accounted",
    "ok": true,
-   "detail": "140 typed numerals in the manuscript source: 78 data-like (each allow-listed with a reason), 62 years, labels, identifiers or digests."
+   "detail": "150 typed numerals in the manuscript source: 87 data-like (each allow-listed with a reason), 63 years, labels, identifiers or digests."
   },
   {
    "id": "C13 every Supplementary Table is cited outside the list of titles",
    "ok": true,
    "detail": "uncited: S"
+  },
+  {
+   "id": "C14 no commit hash, no work-record vocabulary, no intermediate-versus-final wording in the manuscript text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C15 figure coverage audit: every record cell of every panel is in its source table and drawn, and no NA cell is undisposed",
+   "ok": true,
+   "detail": ""
   }
  ]
 }

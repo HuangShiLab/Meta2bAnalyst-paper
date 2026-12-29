@@ -1,0 +1,100 @@
+/opt/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+rootdir: /app
+plugins: anyio-4.16.0, asyncio-1.5.0, platformdirs-4.16.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+tests/test_sparse_cca_pma.py::test_matches_pma_cca[0-shape0-0.9] PASSED  [  5%]
+tests/test_sparse_cca_pma.py::test_matches_pma_cca[1-shape1-0.5] PASSED  [ 11%]
+tests/test_sparse_cca_pma.py::test_matches_pma_cca[2-shape2-0.3] PASSED  [ 16%]
+tests/test_sparse_cca_pma.py::test_matches_pma_cca[3-shape3-0.7] PASSED  [ 22%]
+tests/test_sparse_cca_pma.py::test_matches_pma_cca[4-shape4-0.15] PASSED [ 27%]
+tests/test_sparse_cca_reference.py::test_unpenalised_limit_is_the_singular_value_decomposition[0-shape0] PASSED [ 33%]
+tests/test_sparse_cca_reference.py::test_unpenalised_limit_is_the_singular_value_decomposition[1-shape1] PASSED [ 38%]
+tests/test_sparse_cca_reference.py::test_unpenalised_limit_is_the_singular_value_decomposition[2-shape2] PASSED [ 44%]
+tests/test_sparse_cca_reference.py::test_unpenalised_limit_is_the_singular_value_decomposition[3-shape3] PASSED [ 50%]
+tests/test_sparse_cca_reference.py::test_l1_bounds_hold_and_the_solution_is_a_fixed_point[0.9] PASSED [ 55%]
+tests/test_sparse_cca_reference.py::test_l1_bounds_hold_and_the_solution_is_a_fixed_point[0.5] PASSED [ 61%]
+tests/test_sparse_cca_reference.py::test_l1_bounds_hold_and_the_solution_is_a_fixed_point[0.2] PASSED [ 66%]
+tests/test_sparse_cca_reference.py::test_planted_support_is_recovered_where_the_dense_solution_spreads PASSED [ 72%]
+tests/test_sparse_cca_reference.py::test_run_states_its_method_and_its_validation_status PASSED [ 77%]
+tests/test_procrustes_vegan.py::test_same_statistic_and_same_permutation_p_as_vegan_protest[3-shape0] PASSED [ 83%]
+tests/test_procrustes_vegan.py::test_same_statistic_and_same_permutation_p_as_vegan_protest[4-shape1] PASSED [ 88%]
+tests/test_procrustes_vegan.py::test_same_statistic_and_same_permutation_p_as_vegan_protest[5-shape2] PASSED [ 94%]
+tests/test_procrustes_vegan.py::test_same_statistic_and_same_permutation_p_as_vegan_protest[6-shape3] PASSED [100%]
+=============================== warnings summary ===============================
+app/config.py:13
+  /app/app/config.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class Settings(BaseSettings):
+app/schemas.py:27
+  /app/app/schemas.py:27: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionResponse(BaseModel):
+app/schemas.py:174
+  /app/app/schemas.py:174: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AnalysisResponse(BaseModel):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 18 passed, 3 warnings in 1.47s ========================
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 350, in endr
+    rlib.Rf_endEmbeddedR(fatal)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 138, in _consolewrite_ex
+    consolewrite_warnerror(s)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 124, in consolewrite_warnerror
+    logger.warning(_WRITECONSOLE_EXCEPTION_LOG, s)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 350, in endr
+    rlib.Rf_endEmbeddedR(fatal)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 138, in _consolewrite_ex
+    consolewrite_warnerror(s)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 124, in consolewrite_warnerror
+    logger.warning(_WRITECONSOLE_EXCEPTION_LOG, s)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 350, in endr
+    rlib.Rf_endEmbeddedR(fatal)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 138, in _consolewrite_ex
+    consolewrite_warnerror(s)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 124, in consolewrite_warnerror
+    logger.warning(_WRITECONSOLE_EXCEPTION_LOG, s)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 350, in endr
+    rlib.Rf_endEmbeddedR(fatal)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 138, in _consolewrite_ex
+    consolewrite_warnerror(s)
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/callbacks.py", line 124, in consolewrite_warnerror
+    logger.warning(_WRITECONSOLE_EXCEPTION_LOG, s)
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 352, in endr
+    logger.info('Embedded R ended.')
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/logging/__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "/opt/venv/lib/python3.12/site-packages/rpy2/rinterface_lib/embedded.py", line 337, in endr
+    logger.info('Embedded R already ended.')
+vegan 2.7.8 
+PMA 1.2.4 
+R version 4.4.2 (2024-10-31) -- "Pile of Leaves"

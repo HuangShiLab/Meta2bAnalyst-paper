@@ -1,7 +1,10 @@
 {
  "_meta": {
   "what": "the eight column roles of each acceptance-matrix dataset derived a second time by one isolated language-model session blind to the driver's mappings, compared role by role; and the whole matrix re-run under the second derivation",
-  "how": "the session was given results/v9/matrix_mapping_second/metadata_summaries.json (columns, distinct counts, example values, numeric share; no mapping) and BRIEF.md; the driver's mappings are FAMILY of scripts/sample_data_module_matrix.py at the release commit; the sensitivity run used a copy of the driver with the eight roles of FAMILY replaced for all nine datasets by the second derivation's (for a dataset whose two derivations agree on every role the replacement equals the driver's); the driver's module-specific parameters are not roles and were left as written; backend image of the release commit, the same driver otherwise, six containers in parallel. The replicate is a first attempt whose replacement was placed after the entry point and so did not take effect: the whole matrix ran with the driver's own mappings (params_differing_from_first is 0) and is kept as the run-to-run control",
+  "how": "the session was given results/v9/matrix_mapping_second/metadata_summaries.json (columns, distinct counts, example values, numeric share; no mapping) and BRIEF.md; the driver's mappings are FAMILY of scripts/sample_data_module_matrix.py at the release commit; the sensitivity run used a copy of the driver with the eight roles of FAMILY replaced for all nine datasets by the second derivation's (for a dataset whose two derivations agree on every role the replacement equals the driver's); the driver's module-specific parameters are not roles and were left as written; backend image of the release commit, the same driver otherwise, six containers in parallel. The replacement sits above the entry point of the copy (the guard below refuses a run in which any dataset with a differing role carries the driver's parameters: two attempts, on 2026-12-29 at 1bb3a27 and at d275bdf, had the replacement below it, so that it ran only after the whole matrix had finished with the driver's own mappings). The replicate is the d275bdf attempt, kept as the run-to-run control: the whole matrix with the driver's own mappings, every cell's parameters equal to the first run's",
+  "software": {
+   "sensitivity_and_replicate": "d275bdf (backend/app and scripts of the git archive of that commit, mounted read-only; the matrix's own record was taken at af2b053 with the enterotype cells at d275bdf)"
+  },
   "limitation": "both derivations are model sessions'; agreement between them shows that the metadata make a role plain, not that a person would choose alike",
   "date": "2026-12-29"
  },
@@ -191,29 +194,32 @@
    "multi-site-multi-omics"
   ],
   "status_counts_second": {
-   "error": 263,
-   "complete": 457
+   "error": 264,
+   "complete": 456
   },
   "params_differing_from_first": 637,
   "replicate": {
    "cells": 720,
    "status_counts": {
-    "error": 260,
-    "complete": 460
+    "error": 261,
+    "complete": 459
    },
    "status_changes": 0,
-   "params_differing_from_first": 0
+   "error_texts_differing_from_first": 0,
+   "params_differing_from_first": 0,
+   "results_differing_from_first_ignoring_run_times": 0,
+   "cells_whose_results_differ": []
   },
   "status_changes": 3,
   "changes": [
    {
-    "dataset": "2brad-m-example",
+    "dataset": "multi-site-multi-omics",
     "module": "bidirectional_mediation",
     "first": "complete",
     "second": "error"
    },
    {
-    "dataset": "multi-site-multi-omics",
+    "dataset": "2brad-m-example",
     "module": "bidirectional_mediation",
     "first": "complete",
     "second": "error"
@@ -226,12 +232,12 @@
    }
   ],
   "status_counts_first_same_cells": {
-   "error": 260,
-   "complete": 460
+   "error": 261,
+   "complete": 459
   },
   "changes_by_dataset": {
-   "2brad-m-example": 1,
    "multi-site-multi-omics": 1,
+   "2brad-m-example": 1,
    "hmp2-ibd-multi-omics": 1
   },
   "datasets_with_identical_mappings": [

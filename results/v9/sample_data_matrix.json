@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
-  "title_note": "",
+  "software_commit": "af2b053eabb61e1b478147ccd54526d3653c54bf",
+  "title_note": "the record of the matrix run on the software under test; the nine enterotype cells are the module's as it stands since its explained variance was corrected, each retained axis's share of the whole inertia",
   "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
   "rule": "complete: module returned a result; refused: the driver caught an error, whatever its text (whether the text names the missing input or the condition is a separate reading, described in the Methods); crash: process exited abnormally, exception escaped or wall-clock limit exceeded; skipped counted apart",
   "condition_rules": [
@@ -23,8 +23,8 @@
  "n_datasets": 9,
  "n_modules": 80,
  "cells": 720,
- "complete": 460,
- "refused": 260,
+ "complete": 459,
+ "refused": 261,
  "crash": 0,
  "skipped": 0,
  "datasets": [
@@ -243,8 +243,8 @@
   },
   "metabolome": {
    "cells": 80,
-   "complete": 24,
-   "refused": 56,
+   "complete": 23,
+   "refused": 57,
    "crash": 0,
    "skipped": 0,
    "in_scope": 48,
@@ -252,6 +252,10 @@
     [
      "needs a second omics layer",
      55
+    ],
+    [
+     "needs a metadata column the dataset lacks",
+     1
     ],
     [
      "needs a table type not uploaded",
@@ -638,6 +642,36 @@
    ]
   }
  },
+ "enterotype_variance_explained_pct": {
+  "2brad-m-example": [
+   10.18118,
+   9.17728
+  ],
+  "crc-shotgun": [
+   12.78338,
+   7.15381
+  ],
+  "hmp2-ibd-multi-omics": [
+   10.97385,
+   5.85126
+  ],
+  "metacardis-cardiometabolic": [
+   14.92047,
+   4.96627
+  ],
+  "microbiome": [
+   32.7038,
+   11.69429
+  ],
+  "multi-omics": [
+   32.7038,
+   11.69429
+  ],
+  "multi-site-multi-omics": [
+   11.97415,
+   6.40123
+  ]
+ },
  "all_reasons": [
   [
    "needs a second omics layer",
@@ -645,7 +679,7 @@
   ],
   [
    "needs a metadata column the dataset lacks",
-   44
+   45
   ],
   [
    "needs a table type not uploaded",
@@ -660,11 +694,11 @@
    5
   ],
   [
-   "needs counts, not relative abundances",
+   "the data lack the structure the method needs",
    3
   ],
   [
-   "the data lack the structure the method needs",
+   "needs counts, not relative abundances",
    3
   ],
   [

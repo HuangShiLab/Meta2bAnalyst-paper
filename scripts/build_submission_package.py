@@ -66,7 +66,8 @@ def source_data() -> None:
 
     # v9 Supplementary Figure 3 (timeline) was v8 Figure 1a
     reg = load(R / "v9" / "module_registry_dump.json")
-    write_csv("Fig1b_Fig2a_registry_fidelity.csv", ["category", "fidelity", "modules"], sorted(Counter((m["category"], m["fidelity"]) for m in reg["modules"].values()).items()))
+    write_csv("Fig1b_Fig2a_registry_fidelity.csv", ["category", "fidelity", "n_modules"],
+              [[cat, fid, n] for (cat, fid), n in sorted(Counter((m["category"], m["fidelity"]) for m in reg["modules"].values()).items())])
     # v9 Figure 2: the acceptance matrix
     mx9 = load(R / "v9" / "sample_data_matrix.json")
     write_csv("Fig2b_matrix_by_dataset.csv", ["dataset", "cells", "complete", "refused", "crash", "skipped"],
@@ -74,7 +75,6 @@ def source_data() -> None:
     write_csv("Fig2c_refusal_conditions.csv", ["condition", "cells"], mx9["all_reasons"])
     # v9 Figure 3: the round trip and the engine against itself
     eq9 = load(R / "v9" / "workflow_builder_equivalence.json")
-    det9 = load(R / "v9" / "determinism_before_after.json")
     write_csv("Fig3b_round_trips.csv", ["playbook", "dataset", "steps", "statistics_compared", "plan_identical_after_round_trip", "layout_identical_after_round_trip",
                                         "outcomes_identical_engine_repeat", "outcomes_identical_round_trip", "statistics_identical_engine_repeat", "statistics_identical_round_trip",
                                         "statistics_max_relative_difference", "seconds_run_a", "seconds_run_b", "seconds_reloaded", "refused_steps"],
@@ -84,20 +84,24 @@ def source_data() -> None:
                 r["direct_a_seconds"], r["direct_b_seconds"], r["reloaded_seconds"],
                 " ".join(sorted(k for k, v in r["direct_steps"].items() if v["outcome"] != "step_complete"))] for r in eq9["round_trips"]])
     write_csv("Fig3b_refusals.csv", ["case", "status", "expected", "detail"], [[r["case"], r["status"], r["expected"], r["detail"]] for r in eq9["refusals"]])
-    write_csv("Fig3c_determinism.csv", ["probe", "tree", "run", "value"],
-              [["procrustes_m2", tree, i + 1, v] for tree in ("before", "after") for i, v in enumerate(det9["procrustes"][tree]["m2"])] +
-              [["stream_frames_rejected", tree, 1, det9["event_stream"][tree]["frames_the_browser_rejects"]] for tree in ("before", "after")] +
-              [["stream_frames", tree, 1, det9["event_stream"][tree]["frames"]] for tree in ("before", "after")])
-    write_csv("SuppFig3_timeline.csv", ["kind", "name", "event", "local_time", "commit"],
-              [["version", v, "frozen at", tl["frozen_at"][v], ""] for v in tl["versions"]] +
-              [["version", v, "content first in the software repository", e["content_first_in_software"]["time"], e["content_first_in_software"]["commit"]]
+    cv9 = load(R / "v9" / "workflow_builder_canvas_roundtrip.json")
+    write_csv("Fig3c_canvas_roundtrip.csv", ["plan", "session", "steps", "complete", "statistics_compared", "statistics_identical", "outcomes_equal",
+                                              "stream_equal_without_timing_and_key_order", "plan_equal_after_load", "layout_equal_after_load",
+                                              "server_keeps_posted", "edit_carried_exactly", "steps_refused"],
+              [[p_["plan"], sess, v["n_steps"], v["n_complete"], sum(1 for x in v["steps"] if "summary_identical" in x),
+                sum(1 for x in v["steps"] if x.get("summary_identical")), v["outcomes_equal"], v.get("stream_identical_without_timing"),
+                p_["identity"]["plan_equal"], p_["identity"]["layout_equal"], p_.get("stored_equals_posted"),
+                p_["edit"]["expected_plan_equals"] and p_["edit"]["expected_layout_equals"],
+                " ".join(sorted(x["id"] for x in v["steps"] if x.get("outcome_1") != "step_complete"))]
+               for p_ in cv9["plans"] for sess, v in p_["runs"]["per_session"].items()])
+    write_csv("SuppFig3_timeline.csv", ["kind", "name", "event", "local_time"],
+              [["version", v, "frozen at", tl["frozen_at"][v]] for v in tl["versions"]] +
+              [["version", v, "content first in the software repository", e["content_first_in_software"]["time"]]
          for v, e in tl["versions"].items() if e.get("content_first_in_software")] +
-              [["version", v, "hash first recorded in the paper repository", e["hash_first_recorded_in_paper"]["time"], e["hash_first_recorded_in_paper"]["commit"]]
+              [["version", v, "hash first recorded in the paper repository", e["hash_first_recorded_in_paper"]["time"]]
          for v, e in tl["versions"].items() if e.get("hash_first_recorded_in_paper")] +
-              [["version", v, "software commit", e.get("software_commit_time"), e.get("software_commit")]
-         for v, e in tl["versions"].items() if e.get("software_commit")] +
-              [["set", s, k.replace("_", " "), e["time"], e["commit"]] for s in sets for k, e in tl["sets"][s].items()] +
-              [["set", s, "a run of any version first committed", e["time"], e["commit"]] for s, e in tl["first_run_of_any_version"].items()])
+              [["set", s, k.replace("_", " "), e["time"]] for s in sets for k, e in tl["sets"][s].items()] +
+              [["set", s, "a run of any version first recorded", e["time"]] for s, e in tl["first_run_of_any_version"].items()])
     write_csv("SuppFig3_cells.csv", ["set", "planner", "status", "exact", "n_to_plan", "refusals_correct", "n_to_refuse"],
               [[s, v, t["status"][f"{s}|{v}"], c["exact"], c["n_plan"], c["refusals"], c["n_refusal"]] for s in sets for v in PLANNERS
                for c in [t["cells"]["first"].get(f"{s}|{v}")] if c])
@@ -171,10 +175,14 @@ def source_data() -> None:
     fig4d_variants = {r.split(",")[2] for r in (SD / "SuppFig5d_rescoring.csv").read_text().splitlines()[1:] if r}
     assert {"first_minus_debatable", "v2_minus_debatable"} <= fig4d_variants, fig4d_variants
     write_csv("SuppFig5c_agreement.csv", ["set", "requests", "decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
-                                      "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed"],
+                                      "kappa_decision_r1_r2", "kappa_decision_r1_first", "changed_from_first", "unresolved", "debatable", "disputed",
+                                      "changed_plan_to_refusal", "changed_refusal_to_plan", "changed_modules_only"],
               [[s, x["n_items"], *[x["agreement"][k] for k in ("decision_r1_r2", "full_r1_r2", "decision_r1_first", "decision_r2_first", "full_r1_first", "full_r2_first",
                                                                "kappa_decision_r1_r2", "kappa_decision_r1_first")],
-                x["n_changed_from_first"], x["n_unresolved"], x["n_debatable"], x["n_disputed"]] for s, x in ra["sets"].items()])
+                x["n_changed_from_first"], x["n_unresolved"], x["n_debatable"], x["n_disputed"],
+                sum(1 for r in x["items"] if r["changed_from_first"] and (r["original"]["decision"], r["v2"]["decision"]) == ("plan", "refusal")),
+                sum(1 for r in x["items"] if r["changed_from_first"] and (r["original"]["decision"], r["v2"]["decision"]) == ("refusal", "plan")),
+                sum(1 for r in x["items"] if r["changed_from_first"] and r["original"]["decision"] == r["v2"]["decision"])] for s, x in ra["sets"].items()])
 
     # v9 Figure 4 (v8 Figure 5)
     ent = load(PP / "entities_table.json")["rows"]
@@ -217,7 +225,7 @@ def sha(p: Path) -> str:
 
 
 def package() -> None:
-    for script in ("session_ledger.py",            # first: Table S47 must be built from the current ledger
+    for script in ("agent_sessions.py",            # first: Table S47 must be built from the current ledger
                    "heldout_timeline.py", "heldout_transfer_analysis.py", "make_table_heldout.py", "make_table_plan_sources.py",
                    "build_supplementary.py", "heldout_validate_all.py", "paper_numbers.py", "build_manuscript.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, capture_output=True)

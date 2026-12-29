@@ -1,1562 +1,263 @@
 [
- {
-  "id": "001",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass site_column; no site column found"
- },
- {
-  "id": "002",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass site_column; no site column found"
- },
- {
-  "id": "003",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "004",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "005",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "006",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass links; no database shipped"
- },
- {
-  "id": "007",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for time_column"
- },
- {
-  "id": "008",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "009",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "KEGG server unreachable this run"
- },
- {
-  "id": "010",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "011",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for site_column"
- },
- {
-  "id": "012",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "013",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "014",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "015",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "batch_column Gender missing from metadata"
- },
- {
-  "id": "016",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "017",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "treatment_column Gender missing from metadata"
- },
- {
-  "id": "018",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "019",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "020",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "name site_column or add layer"
- },
- {
-  "id": "021",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "022",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "023",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "024",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "025",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "026",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table or target_column"
- },
- {
-  "id": "027",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "028",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "029",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "030",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "031",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "032",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "033",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "034",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "035",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "036",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "037",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "038",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "039",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "040",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "041",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "042",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "043",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "044",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "045",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "046",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "047",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "048",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "target column Age absent; Group available"
- },
- {
-  "id": "049",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "050",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "relative abundances given, counts required"
- },
- {
-  "id": "051",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "052",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "053",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "054",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "055",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "056",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for site_column"
- },
- {
-  "id": "057",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "058",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "059",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "060",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "only one class in data"
- },
- {
-  "id": "061",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "062",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "zero increased features at threshold"
- },
- {
-  "id": "063",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "064",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "no subjects sampled at both sites"
- },
- {
-  "id": "065",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "066",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass links; no database shipped"
- },
- {
-  "id": "067",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for time_column"
- },
- {
-  "id": "068",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "zero metabolites mappable for enrichment"
- },
- {
-  "id": "069",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "070",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "071",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "relative abundances given, counts required"
- },
- {
-  "id": "072",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "073",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for site_column"
- },
- {
-  "id": "074",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "075",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "076",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "077",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "078",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "079",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "080",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "081",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "outcome column not numeric"
- },
- {
-  "id": "082",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "083",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "084",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "grouping varies within participants"
- },
- {
-  "id": "085",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "086",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "087",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "088",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "089",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "090",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "091",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "092",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table or target_column"
- },
- {
-  "id": "093",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "094",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "095",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "096",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "097",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "098",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "099",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "100",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "101",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "102",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "103",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "104",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "105",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "106",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "107",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "108",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "109",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "110",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "111",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "112",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "113",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "114",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "115",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "116",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "117",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "pilot target column not numeric"
- },
- {
-  "id": "118",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "119",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "120",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "121",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "122",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "123",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "124",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "125",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "126",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "127",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "128",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "129",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "130",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "131",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "132",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "133",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "134",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "135",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "136",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "137",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "138",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "139",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "140",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "141",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "name site_column or add layer"
- },
- {
-  "id": "142",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "143",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "144",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "145",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "146",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "147",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "148",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "149",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs second feature layer"
- },
- {
-  "id": "150",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "151",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "152",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "153",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "154",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "155",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "156",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "157",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "158",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "159",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "160",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "161",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "162",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "163",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "164",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "165",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "166",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "167",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "168",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "169",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "170",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "171",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "172",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "173",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "174",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "175",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "176",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "177",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "178",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "179",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "180",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "181",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "182",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "183",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "184",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "185",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "186",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "187",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "188",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "189",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs microbiome table"
- },
- {
-  "id": "190",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass site_column; no site column found"
- },
- {
-  "id": "191",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass site_column; no site column found"
- },
- {
-  "id": "192",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "193",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "194",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "only one site level found"
- },
- {
-  "id": "195",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "196",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass links; no database shipped"
- },
- {
-  "id": "197",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for time_column"
- },
- {
-  "id": "198",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "199",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "200",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "relative abundances given, counts required"
- },
- {
-  "id": "201",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "202",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for site_column"
- },
- {
-  "id": "203",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "204",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "205",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "206",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "207",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "208",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "209",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "210",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "211",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "212",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "213",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs second feature layer"
- },
- {
-  "id": "214",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "215",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "216",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "217",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "218",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "219",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "220",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "221",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "222",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "223",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "224",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "225",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "226",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "227",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "228",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "229",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "230",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs metabolome table"
- },
- {
-  "id": "231",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "232",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "233",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "234",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "235",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "236",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "237",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "238",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "239",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs both omics layers"
- },
- {
-  "id": "240",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "241",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "242",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "243",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass links; no database shipped"
- },
- {
-  "id": "244",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "245",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "246",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "247",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- },
- {
-  "id": "248",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "site column holds one level"
- },
- {
-  "id": "249",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "site column holds one level"
- },
- {
-  "id": "250",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "251",
-  "class": "C",
-  "names_the_thing": null,
-  "note": "PICRUSt2 reference not shipped"
- },
- {
-  "id": "252",
-  "class": "B",
-  "names_the_thing": true,
-  "note": "only one site level found"
- },
- {
-  "id": "253",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "254",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass links; no database shipped"
- },
- {
-  "id": "255",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for time_column"
- },
- {
-  "id": "256",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "asks for subject_column"
- },
- {
-  "id": "257",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "supply KO functional table"
- },
- {
-  "id": "258",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "pass source_column or sample lists"
- },
- {
-  "id": "259",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "upload strain table"
- },
- {
-  "id": "260",
-  "class": "A",
-  "names_the_thing": true,
-  "note": "needs a tree; none attached"
- }
+{"id": "001", "class": "A", "names_the_thing": true, "note": "no site column in metadata; pass site_column"},
+{"id": "002", "class": "A", "names_the_thing": true, "note": "no site column in metadata; pass site_column"},
+{"id": "003", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "004", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "005", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "006", "class": "A", "names_the_thing": true, "note": "pass links parameter; none supplied"},
+{"id": "007", "class": "A", "names_the_thing": true, "note": "pass time_column; none given"},
+{"id": "008", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "009", "class": "C", "names_the_thing": null, "note": "KEGG server unreachable this run"},
+{"id": "010", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "011", "class": "A", "names_the_thing": true, "note": "pass site_column; none given"},
+{"id": "012", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "013", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "014", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "015", "class": "A", "names_the_thing": true, "note": "column Gender missing; metadata has Group"},
+{"id": "016", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "017", "class": "A", "names_the_thing": true, "note": "columns Age, Gender missing from metadata"},
+{"id": "018", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "019", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "020", "class": "A", "names_the_thing": true, "note": "pass site_column or add second table"},
+{"id": "021", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "022", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "023", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "024", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "025", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "026", "class": "A", "names_the_thing": true, "note": "metabolome table or target_column parameter"},
+{"id": "027", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "028", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "029", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "030", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "031", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "032", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "033", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "034", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "035", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "036", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "037", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "038", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "039", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "040", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "041", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "042", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "043", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "044", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "045", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "046", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "047", "class": "B", "names_the_thing": true, "note": "0/241 features are KOs; table is taxa"},
+{"id": "048", "class": "A", "names_the_thing": true, "note": "column Age missing; only Group available"},
+{"id": "049", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "050", "class": "B", "names_the_thing": true, "note": "table holds relative abundances, not counts"},
+{"id": "051", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "052", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "053", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "054", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "055", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "056", "class": "A", "names_the_thing": true, "note": "pass site_column; none given"},
+{"id": "057", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "058", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "059", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "060", "class": "B", "names_the_thing": true, "note": "only one class in data; needs two"},
+{"id": "061", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "062", "class": "B", "names_the_thing": true, "note": "screen found zero increased features"},
+{"id": "063", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "064", "class": "B", "names_the_thing": true, "note": "zero subjects sampled at both sites"},
+{"id": "065", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "066", "class": "A", "names_the_thing": true, "note": "pass links parameter; none supplied"},
+{"id": "067", "class": "A", "names_the_thing": true, "note": "pass time_column; none given"},
+{"id": "068", "class": "B", "names_the_thing": true, "note": "zero metabolites mapped for classification"},
+{"id": "069", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "070", "class": "B", "names_the_thing": true, "note": "0/578 features are KOs; table is taxa"},
+{"id": "071", "class": "B", "names_the_thing": true, "note": "table holds relative abundances, not counts"},
+{"id": "072", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "073", "class": "A", "names_the_thing": true, "note": "pass site_column; none given"},
+{"id": "074", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "075", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "076", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "077", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "078", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "079", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "080", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "081", "class": "B", "names_the_thing": true, "note": "outcome column Bleeding categorical, not numeric"},
+{"id": "082", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "083", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "084", "class": "B", "names_the_thing": true, "note": "Bleeding varies within participants"},
+{"id": "085", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "086", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "087", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "088", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "089", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "090", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "091", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "092", "class": "A", "names_the_thing": true, "note": "metabolome table or target_column parameter"},
+{"id": "093", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "094", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "095", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "096", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "097", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "098", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "099", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "100", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "101", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "102", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "103", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "104", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "105", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "106", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "107", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "108", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "109", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "110", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "111", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "112", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "113", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "114", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "115", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "116", "class": "B", "names_the_thing": true, "note": "rows are MetaCyc pathway ids, not KOs"},
+{"id": "117", "class": "B", "names_the_thing": true, "note": "pilot target Bleeding categorical, not numeric"},
+{"id": "118", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "119", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "120", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "121", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "122", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "123", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "124", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "125", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "126", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "127", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "128", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "129", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "130", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "131", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "132", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "133", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "134", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "135", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "136", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "137", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "138", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "139", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "140", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "141", "class": "A", "names_the_thing": true, "note": "pass site_column or add second table"},
+{"id": "142", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "143", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "144", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "145", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "146", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "147", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "148", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "149", "class": "A", "names_the_thing": true, "note": "second feature layer missing"},
+{"id": "150", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "151", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "152", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "153", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "154", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "155", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "156", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "157", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "158", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "159", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "160", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "161", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "162", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "163", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "164", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "165", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "166", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "167", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "168", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "169", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "170", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "171", "class": "A", "names_the_thing": true, "note": "column Plaque missing from metadata"},
+{"id": "172", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "173", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "174", "class": "B", "names_the_thing": true, "note": "0/1125 features are KOs; ids are metabolites"},
+{"id": "175", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "176", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "177", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "178", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "179", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "180", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "181", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "182", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "183", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "184", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "185", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "186", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "187", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "188", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "189", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "190", "class": "A", "names_the_thing": true, "note": "microbiome table missing"},
+{"id": "191", "class": "A", "names_the_thing": true, "note": "no site column in metadata; pass site_column"},
+{"id": "192", "class": "A", "names_the_thing": true, "note": "no site column in metadata; pass site_column"},
+{"id": "193", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "194", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "195", "class": "B", "names_the_thing": true, "note": "found one site level; needs at least two"},
+{"id": "196", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "197", "class": "A", "names_the_thing": true, "note": "pass links parameter; none supplied"},
+{"id": "198", "class": "A", "names_the_thing": true, "note": "pass time_column; none given"},
+{"id": "199", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "200", "class": "B", "names_the_thing": true, "note": "0/729 features are KOs; table is taxa"},
+{"id": "201", "class": "B", "names_the_thing": true, "note": "table holds relative abundances, not counts"},
+{"id": "202", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "203", "class": "A", "names_the_thing": true, "note": "pass site_column; none given"},
+{"id": "204", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "205", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "206", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "207", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "208", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "209", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "210", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "211", "class": "A", "names_the_thing": true, "note": "metabolome target table missing"},
+{"id": "212", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "213", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "214", "class": "A", "names_the_thing": true, "note": "second feature layer missing"},
+{"id": "215", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "216", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "217", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "218", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "219", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "220", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "221", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "222", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "223", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "224", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "225", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "226", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "227", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "228", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "229", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "230", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "231", "class": "A", "names_the_thing": true, "note": "metabolome table missing"},
+{"id": "232", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "233", "class": "B", "names_the_thing": true, "note": "0/45 features are KOs; table is taxa"},
+{"id": "234", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "235", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "236", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "237", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "238", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "239", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "240", "class": "A", "names_the_thing": true, "note": "second omics layer missing"},
+{"id": "241", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "242", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "243", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "244", "class": "A", "names_the_thing": true, "note": "pass links parameter; none supplied"},
+{"id": "245", "class": "B", "names_the_thing": true, "note": "0/45 features are KOs; table is taxa"},
+{"id": "246", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "247", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "248", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"},
+{"id": "249", "class": "B", "names_the_thing": true, "note": "site column Position has one level"},
+{"id": "250", "class": "B", "names_the_thing": true, "note": "site column Position has one level"},
+{"id": "251", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "252", "class": "C", "names_the_thing": null, "note": "PICRUSt2 reference not shipped with platform"},
+{"id": "253", "class": "B", "names_the_thing": true, "note": "found one site level; needs at least two"},
+{"id": "254", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "255", "class": "A", "names_the_thing": true, "note": "pass links parameter; none supplied"},
+{"id": "256", "class": "A", "names_the_thing": true, "note": "pass time_column; none given"},
+{"id": "257", "class": "A", "names_the_thing": true, "note": "pass subject_column; none given"},
+{"id": "258", "class": "B", "names_the_thing": true, "note": "0/5186 features are KOs; table is taxa"},
+{"id": "259", "class": "A", "names_the_thing": true, "note": "supply source_type column or source/sink lists"},
+{"id": "260", "class": "A", "names_the_thing": true, "note": "upload strain table, file type strain"},
+{"id": "261", "class": "A", "names_the_thing": true, "note": "needs phylogenetic tree; none attached"}
 ]

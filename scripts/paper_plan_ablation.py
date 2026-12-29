@@ -40,6 +40,7 @@ reads the job (session identifier and steps) and writes the per-step outcomes.
 from __future__ import annotations
 
 import json
+import os
 import math
 import subprocess
 import sys
@@ -193,9 +194,14 @@ def on_host() -> None:
 
     runs = []
     commit = subprocess.run(["git", "-C", str(SOFTWARE), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", str(SOFTWARE), "status", "--porcelain", "--", "backend/app"], capture_output=True, text=True).stdout.strip()
-    if dirty:
-        sys.exit("the software repository's backend/app has uncommitted changes; the record names a commit, so commit first")
+    dirty = subprocess.run(["git", "-C", str(SOFTWARE), "status", "--porcelain", "--", "backend/app"], capture_output=True, text=True).stdout
+    dirty_files = [line[3:].strip() for line in dirty.splitlines() if line.strip()]   # the first line's leading blank is the status column
+    # A file another session is editing in the same working tree may be named here (ABLATION_ALLOW_UNCOMMITTED, comma-separated);
+    # it is then recorded in the record's _meta. The container's code is compared with the commit's snapshot, not with the working tree.
+    allowed = {x.strip() for x in os.environ.get("ABLATION_ALLOW_UNCOMMITTED", "").split(",") if x.strip()}
+    if set(dirty_files) - allowed:
+        sys.exit("the software repository's backend/app has uncommitted changes; the record names a commit, so commit first: "
+                 + ", ".join(sorted(set(dirty_files) - allowed)))
     code = container_code(commit)       # before any upload: the comparison must not depend on the stack's quota
     # the acceptance harness's own login: the documented classroom account
     _s, _r = acc.call("POST", "/auth/login", {"username": "student01", "password": "Meta2b-2026"})
@@ -228,6 +234,7 @@ def on_host() -> None:
         "what": "every analysis step of the five replays run twice inside the backend container: reconciled (as the executor runs it) and as written "
                 "(the executor's parameter normalisation replaced by a no-op for that run; tables wired by the module's declared inputs as in the reconciled run)",
         "container": CONTAINER, "software_commit": commit,
+        "uncommitted_in_software_tree": dirty_files,
         "container_code": "the backend/app tree of the no-key backend container, compared file by file (md5) with the snapshot of the commit the "
                           "evidence of the paper was taken at; the comparison is recorded in container_code_identical_to",
         "outcome_rule": "read as the live execution path reads a step (_execute_step_with_events, without the retry): an exception, an error the module "

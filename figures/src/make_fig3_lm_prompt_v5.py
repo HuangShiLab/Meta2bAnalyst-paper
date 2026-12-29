@@ -29,16 +29,20 @@ NAME = {"llmv0": "prompt v0", "llmv1": "prompt v1", "base": "Rule planner\nbasel
         "llmv0s": "Language\nmodel, v0", "llmv1s": "Language\nmodel, v1"}
 
 
-def dumbbell(ax, x, before, after, n, colour, marker, off=0.0, label=True, size=4.6, ldx=0.0):
+def dumbbell(ax, x, before, after, n, colour, marker, off=0.0, label=True, size=4.6, ldx=0.0, foot=True):
     """One version against another on one count: open marker before, filled after. `ldx`
-    nudges the value labels sideways so the two endpoints' labels cannot overprint."""
+    nudges the value labels sideways so the two endpoints' labels cannot overprint.
+    `foot` False draws a bare stem from zero (a value, not a "before": no open marker and
+    no label at zero, which the eighth review read as an undefined data point)."""
     ax.plot([x + off, x + off], [100 * before / n, 100 * after / n], color=colour, linewidth=0.9, zorder=2)
-    ax.plot([x + off], [100 * before / n], marker=marker, markersize=size, markerfacecolor="white", markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
+    if foot:
+        ax.plot([x + off], [100 * before / n], marker=marker, markersize=size, markerfacecolor="white", markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
     ax.plot([x + off], [100 * after / n], marker=marker, markersize=size, markerfacecolor=colour, markeredgecolor=colour, markeredgewidth=0.9, linestyle="none", zorder=3)
     if label:
         ha = "center" if not ldx else ("right" if ldx < 0 else "left")
         ax.text(x + off + ldx, 100 * after / n + 3.0, f"{after}/{n}", ha=ha, va="bottom", fontsize=FS, color=colour)
-        ax.text(x + off + ldx, 100 * before / n - 3.0, f"{before}/{n}", ha=ha, va="top", fontsize=FS, color=colour)
+        if foot:
+            ax.text(x + off + ldx, 100 * before / n - 3.0, f"{before}/{n}", ha=ha, va="top", fontsize=FS, color=colour)
 
 
 def main(output: str = "Fig3_lm_prompt") -> None:
@@ -65,7 +69,7 @@ def main(output: str = "Fig3_lm_prompt") -> None:
                 r = {"exact": c["exact"], "n_plan": c["n_plan"], "refusals": c["refusals"], "n_refusal": c["n_refusal"]}
             for kind, colour, marker in (("refusals", BLUE, "s"), ("exact", GREEN, "o")):
                 dumbbell(ax, x, 0, r[kind], r["n_refusal" if kind == "refusals" else "n_plan"], colour, marker, off,
-                         label=(j == 0 and kind == "exact") or (j == 0 and kind == "refusals"), ldx=-0.15 if kind == "exact" else 0.15)
+                         label=(j == 0 and kind == "exact") or (j == 0 and kind == "refusals"), ldx=-0.15 if kind == "exact" else 0.15, foot=False)
     ax.set_xlim(-0.6, 1.6)
     ax.set_xticks([0, 1])
     ax.set_xticklabels([f"Prompt v0\n({len(rep.get(f'{src}|llmv0', {}).get('runs', [])) or 1} runs)", f"Prompt v1\n({len(rep.get(f'{src}|llmv1', {}).get('runs', [])) or 1} runs)"], fontsize=FS)

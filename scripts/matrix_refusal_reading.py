@@ -65,7 +65,15 @@ def main() -> int:
     if mx.exists():
         cells = sorted((c["module"], c["dataset"], c.get("error") or "") for c in json.loads(mx.read_text()) if c.get("status") != "complete")
         read_cells = sorted((t["module"], t["dataset"], t["text"]) for t in texts)
-        same = {"n_cells_in_release_matrix": len(cells), "n_texts_read": len(read_cells), "identical_module_dataset_text": cells == read_cells}
+        # the texts the matrix produces that were not read (the record was re-taken after the eighth review's fixes), and those read that it
+        # no longer produces; the new ones are screened here and read by two blind sessions under the same rule (reader*_changed.json)
+        read_set = set(read_cells)
+        new_texts = [{"module": m, "dataset": d, "text": t} for m, d, t in cells if (m, d, t) not in read_set]
+        gone = [{"module": m, "dataset": d, "text": t} for m, d, t in read_cells if (m, d, t) not in set(cells)]
+        new_faults = sum(1 for c in new_texts for m in [FAULT.search(c["text"] or "")] if m)
+        same = {"n_cells_in_release_matrix": len(cells), "n_texts_read": len(read_cells), "identical_module_dataset_text": cells == read_cells,
+                "n_texts_not_read": len(new_texts), "texts_not_read": new_texts, "n_texts_no_longer_produced": len(gone),
+                "fault_signature_screen_of_the_release_matrix_texts": new_faults}
     out = {
         "_meta": {"what": "two blind readings of every refusal text of the acceptance matrix under one fixed rule, and a mechanical screen of the same texts for the signatures of a software fault",
                   "rule": "results/v9/matrix_refusal_reading/REFUSAL_TEXT_READING_RULE.md, written before either session started",

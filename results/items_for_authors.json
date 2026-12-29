@@ -39,7 +39,7 @@
   "id": "U7",
   "title": "Zenodo archive",
   "where": "Declarations, Data and code availability",
-  "needed": "upload of the Docker image snapshot and of the evidence repository; an external publishing action, not performed by the automated workflow (both GitHub repositories are public); a round-1 reviewer asks that the snapshot be taken at submission rather than at acceptance"
+  "needed": "upload of the Docker image snapshot and of the evidence repository; an external publishing action, not performed by the automated workflow (both GitHub repositories are public); a round-1 reviewer asks that the snapshot be taken at submission rather than at acceptance; the eighth-round reviewer R2 asks that the snapshot, or its build recipe with image digests, be deposited at submission rather than at acceptance, because the image carries the R bridge and the acceptance-matrix record"
  },
  {
   "id": "U8",
@@ -88,7 +88,7 @@
   "id": "U15",
   "title": "Human audit of the paper-to-plan coverage verdicts",
   "where": "Results, Executed is not reconstructed; Methods, Paper-derived plans; Fig. 4a",
-  "needed": "the four isolated audits that classified each analysis of a Methods section as planned with the paper's parameters, planned differently or in part, or not planned were run by language-model sessions; a second blind session re-audited two papers on 2026-12-28 (82 analyses matched by quote, the same verdict on 76, the same call on the paper's parameters on 81; one paper counted as 39 analyses against 49), which measures session-to-session agreement but is still model against model; a person should re-read a sample of the verdicts against the quoted Methods text and settle how finely a Methods section is split into analyses (raised by two of the three round-1 reviewers and by one of the round-2 reviewers of the Nature Methods version)"
+  "needed": "the four isolated audits that classified each analysis of a Methods section as planned with the paper's parameters, planned differently or in part, or not planned were run by language-model sessions; a second blind session re-audited two papers on 2026-12-28 (82 analyses matched by quote, the same verdict on 76, the same call on the paper's parameters on 81; one paper counted as 39 analyses against 49), which measures session-to-session agreement but is still model against model; a person should re-read a sample of the verdicts against the quoted Methods text and settle how finely a Methods section is split into analyses (raised by two of the three round-1 reviewers and by one of the round-2 reviewers of the Nature Methods version); the eighth-round reviewers R1 and R2 ask in addition for a person to settle how finely a Methods section is split into analyses, since two model sessions enumerated 161 and 133 analyses of the same four sections and the paper's coverage bounds (9 to 17 analyses carried) follow from that split"
  },
  {
   "id": "U16",
@@ -101,5 +101,29 @@
   "title": "Second parameterization of the acceptance matrix",
   "where": "Methods, Acceptance matrix",
   "needed": "each of the 720 cells ran one parameterization, the one a plan would carry; a second parameterization per module family would show whether completion depends on it (suggested by one round-2 reviewer; not run)"
+ },
+ {
+  "id": "U19",
+  "title": "A person's reading of a bounded sample of the model-session readings",
+  "where": "Results, Reference answers are the instrument; Methods, Acceptance matrix; Discussion, limits",
+  "needed": "the eighth-round reviewers ask for a person audit of a bounded sample, reported beside the sessions' readings: the reference labels (the requests left unresolved between the two blind labelling sessions and those whose label changed), the coverage matches that decide the 9-to-17 bounds, the refusal texts and a sample of completed matrix cells (the second reading of completed cells is now a stratified sample of 90 cells over nine datasets, by a blind model session; no person has read any cell)"
+ },
+ {
+  "id": "U20",
+  "title": "Repeated language-model runs per scored cell",
+  "where": "Results, A language model given the rule planner's catalogue; Supplementary Methods 6",
+  "needed": "each language-model cell is scored on its first run; the run-to-run spread measured on repeated runs (0 to 6 requests of 42 to 91 answered differently) is of the order of the differences reported for that arm; five or more runs per cell on the sets that carry the main-text comparisons, with run-level paired differences, need paid model calls and are the authors' decision (see U3, U4)"
+ },
+ {
+  "id": "U21",
+  "title": "Title",
+  "where": "Title",
+  "needed": "the eighth-round reviewer R1 finds the title hard to parse at twenty words with a four-item list and a mechanism clause, and asks for it to name the platform, the plan object and the reconciling layer; the title is the authors'"
+ },
+ {
+  "id": "U22",
+  "title": "Held-out check of mmvec on raw-intensity tables",
+  "where": "backend/app/services/mmvec.py (the module's held-out check)",
+  "needed": "the blind second reading of the matrix sample flagged the cross-validation error of the HMP2 cell (of order 1e13) as impossible; on examination it is the table's own raw LC-MS scale, dominated by the three samples with the largest totals, and the relative figure (Q^2) is the informative one. Whether the check should evaluate on a per-sample normalised scale, or say in its result that the scale is the table's, is a method decision; the module is unchanged and the adjudication says so (results/v9/matrix_completed_second_reading_sample/ADJUDICATION.md)"
  }
 ]

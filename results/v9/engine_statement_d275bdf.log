@@ -1,0 +1,1269 @@
+R package MMUPHin not available: The R package "MMUPHin" is not installed.
+R package RGCCA not available: The R package "RGCCA" is not installed.
+R package SpiecEasi not available: The R package "SpiecEasi" is not installed.
+Redis not available at redis://localhost:6379/0: Error 111 connecting to localhost:6379. Connection refused.
+2026-12-29 04:35:33,823 - app.main - INFO - Meta2bAnalyst API initialized with all routes.
+2026-12-29 04:35:33,889 - app.api.routes.sessions - INFO - Created session 931b1bc1-865a-453e-85f2-413a7dc5094c
+2026-12-29 04:35:33,890 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:33,906 - app.services.data_parser - INFO - Parsing file /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:33,923 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:33,923 - app.services.data_parser - INFO - Parsed /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:33,937 - app.api.routes.upload - INFO - Uploaded file Matched_microbes_abd_261.tsv to session 931b1bc1-865a-453e-85f2-413a7dc5094c as microbiome
+2026-12-29 04:35:33,938 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/931b1bc1-865a-453e-85f2-413a7dc5094c/upload "HTTP/1.1 201 Created"
+  microbiome                 Matched_microbes_abd_261.tsv           microbiome  -> 201
+2026-12-29 04:35:33,946 - app.services.data_parser - INFO - Parsing file /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/metadata_Matched_metadata_261.tsv as format: metadata
+2026-12-29 04:35:33,957 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/metadata_Matched_metadata_261.tsv: shape=(261, 19), samples=261, variables=19
+2026-12-29 04:35:33,957 - app.services.data_parser - INFO - Parsed /work/uploads/931b1bc1-865a-453e-85f2-413a7dc5094c/metadata_Matched_metadata_261.tsv: shape=(261, 19), features=261, samples=19
+2026-12-29 04:35:33,963 - app.api.routes.upload - INFO - Uploaded file Matched_metadata_261.tsv to session 931b1bc1-865a-453e-85f2-413a7dc5094c as metadata
+2026-12-29 04:35:33,963 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/931b1bc1-865a-453e-85f2-413a7dc5094c/upload "HTTP/1.1 201 Created"
+  microbiome                 Matched_metadata_261.tsv               metadata    -> 201
+microbiome: session 931b1bc1-865a-453e-85f2-413a7dc5094c
+2026-12-29 04:35:33,968 - app.api.routes.sessions - INFO - Created session b9341c68-ddc8-444f-9773-60ac19ba4ce8
+2026-12-29 04:35:33,968 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:33,986 - app.services.data_parser - INFO - Parsing file /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:34,071 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:34,071 - app.services.data_parser - INFO - Parsed /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:34,085 - app.api.routes.upload - INFO - Uploaded file Matched_metabolites_abd_261.txt to session b9341c68-ddc8-444f-9773-60ac19ba4ce8 as metabolome
+2026-12-29 04:35:34,086 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/b9341c68-ddc8-444f-9773-60ac19ba4ce8/upload "HTTP/1.1 201 Created"
+  metabolome                 Matched_metabolites_abd_261.txt        metabolome  -> 201
+2026-12-29 04:35:34,093 - app.services.data_parser - INFO - Parsing file /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metadata_Matched_metabolites_metadata_261.txt as format: metadata
+2026-12-29 04:35:34,109 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metadata_Matched_metabolites_metadata_261.txt: shape=(261, 15), samples=261, variables=15
+2026-12-29 04:35:34,109 - app.services.data_parser - INFO - Parsed /work/uploads/b9341c68-ddc8-444f-9773-60ac19ba4ce8/metadata_Matched_metabolites_metadata_261.txt: shape=(261, 15), features=261, samples=15
+2026-12-29 04:35:34,114 - app.api.routes.upload - INFO - Uploaded file Matched_metabolites_metadata_261.txt to session b9341c68-ddc8-444f-9773-60ac19ba4ce8 as metadata
+2026-12-29 04:35:34,115 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/b9341c68-ddc8-444f-9773-60ac19ba4ce8/upload "HTTP/1.1 201 Created"
+  metabolome                 Matched_metabolites_metadata_261.txt   metadata    -> 201
+metabolome: session b9341c68-ddc8-444f-9773-60ac19ba4ce8
+2026-12-29 04:35:34,120 - app.api.routes.sessions - INFO - Created session 20c92638-ea6d-40eb-825e-06c04d9868a7
+2026-12-29 04:35:34,121 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:34,129 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:34,147 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:34,147 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:34,154 - app.api.routes.upload - INFO - Uploaded file Matched_microbes_abd_261.tsv to session 20c92638-ea6d-40eb-825e-06c04d9868a7 as microbiome
+2026-12-29 04:35:34,154 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/20c92638-ea6d-40eb-825e-06c04d9868a7/upload "HTTP/1.1 201 Created"
+  multi-omics                Matched_microbes_abd_261.tsv           microbiome  -> 201
+2026-12-29 04:35:34,169 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:34,255 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:34,255 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:34,261 - app.api.routes.upload - INFO - Uploaded file Matched_metabolites_abd_261.txt to session 20c92638-ea6d-40eb-825e-06c04d9868a7 as metabolome
+2026-12-29 04:35:34,262 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/20c92638-ea6d-40eb-825e-06c04d9868a7/upload "HTTP/1.1 201 Created"
+  multi-omics                Matched_metabolites_abd_261.txt        metabolome  -> 201
+2026-12-29 04:35:34,266 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metabolites_metadata_261.txt as format: metadata
+2026-12-29 04:35:34,273 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metabolites_metadata_261.txt: shape=(261, 15), samples=261, variables=15
+2026-12-29 04:35:34,273 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metabolites_metadata_261.txt: shape=(261, 15), features=261, samples=15
+2026-12-29 04:35:34,283 - app.api.routes.upload - INFO - Uploaded file Matched_metabolites_metadata_261.txt to session 20c92638-ea6d-40eb-825e-06c04d9868a7 as metadata
+2026-12-29 04:35:34,283 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/20c92638-ea6d-40eb-825e-06c04d9868a7/upload "HTTP/1.1 201 Created"
+  multi-omics                Matched_metabolites_metadata_261.txt   metadata    -> 201
+2026-12-29 04:35:34,289 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metadata_261.tsv as format: metadata
+2026-12-29 04:35:34,298 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metadata_261.tsv: shape=(261, 19), samples=261, variables=19
+2026-12-29 04:35:34,299 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metadata_Matched_metadata_261.tsv: shape=(261, 19), features=261, samples=19
+2026-12-29 04:35:34,307 - app.api.routes.upload - INFO - Uploaded file Matched_metadata_261.tsv to session 20c92638-ea6d-40eb-825e-06c04d9868a7 as metadata
+2026-12-29 04:35:34,307 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/20c92638-ea6d-40eb-825e-06c04d9868a7/upload "HTTP/1.1 201 Created"
+  multi-omics                Matched_metadata_261.tsv               metadata    -> 201
+multi-omics: session 20c92638-ea6d-40eb-825e-06c04d9868a7
+2026-12-29 04:35:34,313 - app.api.routes.sessions - INFO - Created session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89
+2026-12-29 04:35:34,313 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:34,323 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Urine_microbiome_GTDB_abd.txt as format: tsv
+2026-12-29 04:35:34,525 - app.services.data_parser - INFO - Taxonomy table detected; using "Species" as feature labels
+2026-12-29 04:35:34,528 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Urine_microbiome_GTDB_abd.txt: shape=(5186, 101), features=5186, samples=101
+2026-12-29 04:35:34,528 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Urine_microbiome_GTDB_abd.txt: shape=(5186, 101), features=5186, samples=101
+2026-12-29 04:35:34,540 - app.api.routes.upload - INFO - Uploaded file Urine_microbiome_GTDB_abd.txt to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as microbiome
+2026-12-29 04:35:34,541 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     Urine_microbiome_GTDB_abd.txt          microbiome  -> 201
+2026-12-29 04:35:34,552 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Saliva_microbiome_GTDB_abd.txt as format: tsv
+2026-12-29 04:35:34,688 - app.services.data_parser - INFO - Taxonomy table detected; using "Species" as feature labels
+2026-12-29 04:35:34,690 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Saliva_microbiome_GTDB_abd.txt: shape=(5186, 101), features=5186, samples=101
+2026-12-29 04:35:34,690 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/microbiome_Saliva_microbiome_GTDB_abd.txt: shape=(5186, 101), features=5186, samples=101
+2026-12-29 04:35:34,701 - app.api.routes.upload - INFO - Uploaded file Saliva_microbiome_GTDB_abd.txt to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as microbiome
+2026-12-29 04:35:34,701 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     Saliva_microbiome_GTDB_abd.txt         microbiome  -> 201
+2026-12-29 04:35:34,707 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_neg_saliva_renamed.csv as format: csv
+2026-12-29 04:35:34,923 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_neg_saliva_renamed.csv: shape=(101, 844), features=101, samples=844
+2026-12-29 04:35:34,923 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_neg_saliva_renamed.csv: shape=(101, 844), features=101, samples=844
+2026-12-29 04:35:34,930 - app.api.routes.upload - INFO - Uploaded file metabolome_neg_saliva_renamed.csv to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as metabolome
+2026-12-29 04:35:34,931 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     metabolome_neg_saliva_renamed.csv      metabolome  -> 201
+2026-12-29 04:35:34,938 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_pos_saliva_renamed.csv as format: csv
+2026-12-29 04:35:35,162 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_pos_saliva_renamed.csv: shape=(101, 1302), features=101, samples=1302
+2026-12-29 04:35:35,162 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metabolome_metabolome_pos_saliva_renamed.csv: shape=(101, 1302), features=101, samples=1302
+2026-12-29 04:35:35,172 - app.api.routes.upload - INFO - Uploaded file metabolome_pos_saliva_renamed.csv to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as metabolome
+2026-12-29 04:35:35,172 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     metabolome_pos_saliva_renamed.csv      metabolome  -> 201
+2026-12-29 04:35:35,177 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Urine_metadata.txt as format: metadata
+2026-12-29 04:35:35,183 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Urine_metadata.txt: shape=(101, 4), samples=101, variables=4
+2026-12-29 04:35:35,183 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Urine_metadata.txt: shape=(101, 4), features=101, samples=4
+2026-12-29 04:35:35,191 - app.api.routes.upload - INFO - Uploaded file Urine_metadata.txt to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as metadata
+2026-12-29 04:35:35,191 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     Urine_metadata.txt                     metadata    -> 201
+2026-12-29 04:35:35,197 - app.services.data_parser - INFO - Parsing file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Saliva_metadata.txt as format: metadata
+2026-12-29 04:35:35,203 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Saliva_metadata.txt: shape=(101, 4), samples=101, variables=4
+2026-12-29 04:35:35,203 - app.services.data_parser - INFO - Parsed /work/uploads/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/metadata_Saliva_metadata.txt: shape=(101, 4), features=101, samples=4
+2026-12-29 04:35:35,209 - app.api.routes.upload - INFO - Uploaded file Saliva_metadata.txt to session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89 as metadata
+2026-12-29 04:35:35,210 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89/upload "HTTP/1.1 201 Created"
+  multi-site-multi-omics     Saliva_metadata.txt                    metadata    -> 201
+multi-site-multi-omics: session 4dc3d12a-7733-4ce5-b2c0-13cf63b3ab89
+2026-12-29 04:35:35,215 - app.api.routes.sessions - INFO - Created session 28a83495-0020-4308-929d-18855365a019
+2026-12-29 04:35:35,215 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:35,223 - app.services.data_parser - INFO - Parsing file /work/uploads/28a83495-0020-4308-929d-18855365a019/microbiome_HMP2_species.tsv as format: tsv
+2026-12-29 04:35:35,249 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/28a83495-0020-4308-929d-18855365a019/microbiome_HMP2_species.tsv: shape=(578, 106), features=578, samples=106
+2026-12-29 04:35:35,249 - app.services.data_parser - INFO - Parsed /work/uploads/28a83495-0020-4308-929d-18855365a019/microbiome_HMP2_species.tsv: shape=(578, 106), features=578, samples=106
+2026-12-29 04:35:35,256 - app.api.routes.upload - INFO - Uploaded file HMP2_species.tsv to session 28a83495-0020-4308-929d-18855365a019 as microbiome
+2026-12-29 04:35:35,257 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/28a83495-0020-4308-929d-18855365a019/upload "HTTP/1.1 201 Created"
+  hmp2-ibd-multi-omics       HMP2_species.tsv                       microbiome  -> 201
+2026-12-29 04:35:35,266 - app.services.data_parser - INFO - Parsing file /work/uploads/28a83495-0020-4308-929d-18855365a019/metabolome_HMP2_metabolites.tsv as format: tsv
+2026-12-29 04:35:35,343 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/28a83495-0020-4308-929d-18855365a019/metabolome_HMP2_metabolites.tsv: shape=(2000, 106), features=2000, samples=106
+2026-12-29 04:35:35,343 - app.services.data_parser - INFO - Parsed /work/uploads/28a83495-0020-4308-929d-18855365a019/metabolome_HMP2_metabolites.tsv: shape=(2000, 106), features=2000, samples=106
+2026-12-29 04:35:35,350 - app.api.routes.upload - INFO - Uploaded file HMP2_metabolites.tsv to session 28a83495-0020-4308-929d-18855365a019 as metabolome
+2026-12-29 04:35:35,351 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/28a83495-0020-4308-929d-18855365a019/upload "HTTP/1.1 201 Created"
+  hmp2-ibd-multi-omics       HMP2_metabolites.tsv                   metabolome  -> 201
+2026-12-29 04:35:35,358 - app.services.data_parser - INFO - Parsing file /work/uploads/28a83495-0020-4308-929d-18855365a019/metadata_HMP2_metadata.tsv as format: metadata
+2026-12-29 04:35:35,364 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/28a83495-0020-4308-929d-18855365a019/metadata_HMP2_metadata.tsv: shape=(106, 8), samples=106, variables=8
+2026-12-29 04:35:35,364 - app.services.data_parser - INFO - Parsed /work/uploads/28a83495-0020-4308-929d-18855365a019/metadata_HMP2_metadata.tsv: shape=(106, 8), features=106, samples=8
+2026-12-29 04:35:35,372 - app.api.routes.upload - INFO - Uploaded file HMP2_metadata.tsv to session 28a83495-0020-4308-929d-18855365a019 as metadata
+2026-12-29 04:35:35,372 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/28a83495-0020-4308-929d-18855365a019/upload "HTTP/1.1 201 Created"
+  hmp2-ibd-multi-omics       HMP2_metadata.tsv                      metadata    -> 201
+hmp2-ibd-multi-omics: session 28a83495-0020-4308-929d-18855365a019
+2026-12-29 04:35:35,377 - app.api.routes.sessions - INFO - Created session 89e12f4a-2b81-4477-8515-b35567393bcc
+2026-12-29 04:35:35,377 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:35,397 - app.services.data_parser - INFO - Parsing file /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/microbiome_thomas_species_abundance.tsv as format: tsv
+2026-12-29 04:35:35,418 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/microbiome_thomas_species_abundance.tsv: shape=(241, 193), features=241, samples=193
+2026-12-29 04:35:35,418 - app.services.data_parser - INFO - Parsed /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/microbiome_thomas_species_abundance.tsv: shape=(241, 193), features=241, samples=193
+2026-12-29 04:35:35,425 - app.api.routes.upload - INFO - Uploaded file thomas_species_abundance.tsv to session 89e12f4a-2b81-4477-8515-b35567393bcc as microbiome
+2026-12-29 04:35:35,426 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/89e12f4a-2b81-4477-8515-b35567393bcc/upload "HTTP/1.1 201 Created"
+  crc-shotgun                thomas_species_abundance.tsv           microbiome  -> 201
+2026-12-29 04:35:35,430 - app.services.data_parser - INFO - Parsing file /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/metadata_thomas_metadata.tsv as format: metadata
+2026-12-29 04:35:35,438 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/metadata_thomas_metadata.tsv: shape=(193, 1), samples=193, variables=1
+2026-12-29 04:35:35,438 - app.services.data_parser - INFO - Parsed /work/uploads/89e12f4a-2b81-4477-8515-b35567393bcc/metadata_thomas_metadata.tsv: shape=(193, 1), features=193, samples=1
+2026-12-29 04:35:35,443 - app.api.routes.upload - INFO - Uploaded file thomas_metadata.tsv to session 89e12f4a-2b81-4477-8515-b35567393bcc as metadata
+2026-12-29 04:35:35,444 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/89e12f4a-2b81-4477-8515-b35567393bcc/upload "HTTP/1.1 201 Created"
+  crc-shotgun                thomas_metadata.tsv                    metadata    -> 201
+crc-shotgun: session 89e12f4a-2b81-4477-8515-b35567393bcc
+2026-12-29 04:35:35,449 - app.api.routes.sessions - INFO - Created session 7be27090-08af-491e-bffb-117fdd5a5f2f
+2026-12-29 04:35:35,450 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:35,463 - app.services.data_parser - INFO - Parsing file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/microbiome_MetaCardis_species.tsv as format: tsv
+2026-12-29 04:35:35,721 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/microbiome_MetaCardis_species.tsv: shape=(729, 843), features=729, samples=843
+2026-12-29 04:35:35,721 - app.services.data_parser - INFO - Parsed /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/microbiome_MetaCardis_species.tsv: shape=(729, 843), features=729, samples=843
+2026-12-29 04:35:35,728 - app.api.routes.upload - INFO - Uploaded file MetaCardis_species.tsv to session 7be27090-08af-491e-bffb-117fdd5a5f2f as microbiome
+2026-12-29 04:35:35,729 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/7be27090-08af-491e-bffb-117fdd5a5f2f/upload "HTTP/1.1 201 Created"
+  metacardis-cardiometabolic MetaCardis_species.tsv                 microbiome  -> 201
+2026-12-29 04:35:35,747 - app.services.data_parser - INFO - Parsing file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metabolome_MetaCardis_serum_metabolites.tsv as format: tsv
+2026-12-29 04:35:36,013 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metabolome_MetaCardis_serum_metabolites.tsv: shape=(1212, 843), features=1212, samples=843
+2026-12-29 04:35:36,013 - app.services.data_parser - INFO - Parsed /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metabolome_MetaCardis_serum_metabolites.tsv: shape=(1212, 843), features=1212, samples=843
+2026-12-29 04:35:36,022 - app.api.routes.upload - INFO - Uploaded file MetaCardis_serum_metabolites.tsv to session 7be27090-08af-491e-bffb-117fdd5a5f2f as metabolome
+2026-12-29 04:35:36,023 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/7be27090-08af-491e-bffb-117fdd5a5f2f/upload "HTTP/1.1 201 Created"
+  metacardis-cardiometabolic MetaCardis_serum_metabolites.tsv       metabolome  -> 201
+2026-12-29 04:35:36,031 - app.services.data_parser - INFO - Parsing file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metadata_MetaCardis_metadata.tsv as format: metadata
+2026-12-29 04:35:36,046 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metadata_MetaCardis_metadata.tsv: shape=(843, 13), samples=843, variables=13
+2026-12-29 04:35:36,046 - app.services.data_parser - INFO - Parsed /work/uploads/7be27090-08af-491e-bffb-117fdd5a5f2f/metadata_MetaCardis_metadata.tsv: shape=(843, 13), features=843, samples=13
+2026-12-29 04:35:36,056 - app.api.routes.upload - INFO - Uploaded file MetaCardis_metadata.tsv to session 7be27090-08af-491e-bffb-117fdd5a5f2f as metadata
+2026-12-29 04:35:36,057 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/7be27090-08af-491e-bffb-117fdd5a5f2f/upload "HTTP/1.1 201 Created"
+  metacardis-cardiometabolic MetaCardis_metadata.tsv                metadata    -> 201
+metacardis-cardiometabolic: session 7be27090-08af-491e-bffb-117fdd5a5f2f
+2026-12-29 04:35:36,067 - app.api.routes.sessions - INFO - Created session d52071bf-3084-4bd8-bb8d-f8e8ad003f4c
+2026-12-29 04:35:36,067 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:36,072 - app.services.data_parser - INFO - Parsing file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/microbiome_2brad_m_species.csv as format: csv
+2026-12-29 04:35:36,081 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/microbiome_2brad_m_species.csv: shape=(100, 30), features=100, samples=30
+2026-12-29 04:35:36,081 - app.services.data_parser - INFO - Parsed /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/microbiome_2brad_m_species.csv: shape=(100, 30), features=100, samples=30
+2026-12-29 04:35:36,087 - app.api.routes.upload - INFO - Uploaded file 2brad_m_species.csv to session d52071bf-3084-4bd8-bb8d-f8e8ad003f4c as microbiome
+2026-12-29 04:35:36,088 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/upload "HTTP/1.1 201 Created"
+  2brad-m-example            2brad_m_species.csv                    microbiome  -> 201
+2026-12-29 04:35:36,098 - app.services.data_parser - INFO - Parsing file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv as format: metadata
+2026-12-29 04:35:36,108 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv: shape=(30, 4), samples=30, variables=4
+2026-12-29 04:35:36,108 - app.services.data_parser - INFO - Parsed /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv: shape=(30, 4), features=30, samples=4
+2026-12-29 04:35:36,114 - app.api.routes.upload - INFO - Uploaded file metadata_gut.csv to session d52071bf-3084-4bd8-bb8d-f8e8ad003f4c as metadata
+2026-12-29 04:35:36,115 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/upload "HTTP/1.1 201 Created"
+  2brad-m-example            metadata_gut.csv                       metadata    -> 201
+2026-12-29 04:35:36,120 - app.services.data_parser - INFO - Parsing file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/function_2brad_m_function.csv as format: csv
+2026-12-29 04:35:36,126 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/function_2brad_m_function.csv: shape=(50, 30), features=50, samples=30
+2026-12-29 04:35:36,126 - app.services.data_parser - INFO - Parsed /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/function_2brad_m_function.csv: shape=(50, 30), features=50, samples=30
+2026-12-29 04:35:36,126 - app.services.data_parser - INFO - Parsing file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv as format: metadata
+2026-12-29 04:35:36,129 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv: shape=(30, 4), samples=30, variables=4
+2026-12-29 04:35:36,129 - app.services.data_parser - INFO - Parsed /work/uploads/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/metadata_metadata_gut.csv: shape=(30, 4), features=30, samples=4
+2026-12-29 04:35:36,138 - app.api.routes.upload - INFO - Uploaded file 2brad_m_function.csv to session d52071bf-3084-4bd8-bb8d-f8e8ad003f4c as function
+2026-12-29 04:35:36,139 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/d52071bf-3084-4bd8-bb8d-f8e8ad003f4c/upload "HTTP/1.1 201 Created"
+  2brad-m-example            2brad_m_function.csv                   function    -> 201
+2brad-m-example: session d52071bf-3084-4bd8-bb8d-f8e8ad003f4c
+2026-12-29 04:35:36,146 - app.api.routes.sessions - INFO - Created session 1246105d-19e2-4653-a80c-6f90504fbb23
+2026-12-29 04:35:36,147 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions "HTTP/1.1 201 Created"
+2026-12-29 04:35:36,154 - app.services.data_parser - INFO - Parsing file /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/function_humann3_pathabundance.tsv as format: humann3
+2026-12-29 04:35:36,160 - app.services.data_parser - INFO - Parsed HUMAnN3 file /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/function_humann3_pathabundance.tsv: shape=(15, 20), features=15, samples=20
+2026-12-29 04:35:36,160 - app.services.data_parser - INFO - Parsed /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/function_humann3_pathabundance.tsv: shape=(15, 20), features=15, samples=20
+2026-12-29 04:35:36,165 - app.api.routes.upload - INFO - Uploaded file humann3_pathabundance.tsv to session 1246105d-19e2-4653-a80c-6f90504fbb23 as function
+2026-12-29 04:35:36,166 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/1246105d-19e2-4653-a80c-6f90504fbb23/upload "HTTP/1.1 201 Created"
+  humann3-page-example       humann3_pathabundance.tsv              function    -> 201
+2026-12-29 04:35:36,177 - app.services.data_parser - INFO - Parsing file /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/metadata_humann3_metadata.tsv as format: metadata
+2026-12-29 04:35:36,181 - app.services.data_parser - INFO - Parsed metadata file /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/metadata_humann3_metadata.tsv: shape=(20, 4), samples=20, variables=4
+2026-12-29 04:35:36,181 - app.services.data_parser - INFO - Parsed /work/uploads/1246105d-19e2-4653-a80c-6f90504fbb23/metadata_humann3_metadata.tsv: shape=(20, 4), features=20, samples=4
+2026-12-29 04:35:36,185 - app.api.routes.upload - INFO - Uploaded file humann3_metadata.tsv to session 1246105d-19e2-4653-a80c-6f90504fbb23 as metadata
+2026-12-29 04:35:36,186 - httpx2 - INFO - HTTP Request: POST http://testserver/api/v1/sessions/1246105d-19e2-4653-a80c-6f90504fbb23/upload "HTTP/1.1 201 Created"
+  humann3-page-example       humann3_metadata.tsv                   metadata    -> 201
+humann3-page-example: session 1246105d-19e2-4653-a80c-6f90504fbb23
+2026-12-29 04:35:36,191 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:36,278 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:36,278 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:36,286 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:36,309 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:36,309 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:36,316 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:36,398 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:36,426 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:36,444 - app.agent.executor - INFO - Executing step s_target: adjusted_association
+2026-12-29 04:35:36,874 - app.agent.executor - INFO - Step s_target completed in 0.43s
+[1/80] adjusted_association           multi-omics                complete   engine statement: True
+2026-12-29 04:35:36,883 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:36,968 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:36,968 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:36,973 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:36,985 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:36,985 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:36,994 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:36,994 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:37,021 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:37,025 - app.agent.executor - INFO - Executing step s_target: aldex2
+2026-12-29 04:35:37,050 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[2/80] aldex2                         multi-omics                complete   engine statement: True
+2026-12-29 04:35:37,061 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:37,148 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:37,148 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:37,153 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:37,166 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:37,166 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:37,174 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:37,174 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:37,202 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:37,206 - app.agent.executor - INFO - Executing step s_target: ancom_bc
+2026-12-29 04:35:37,906 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: 'ancombc' has been fully evolved to 'ancombc2'. 
+Explore the enhanced capabilities of our refined method!
+
+2026-12-29 04:35:37,907 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Checking the input data type ...
+
+2026-12-29 04:35:37,907 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The input data is of type: data.frame
+
+2026-12-29 04:35:37,907 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The imported data is in a generic 'matrix'/'data.frame' format.
+
+2026-12-29 04:35:37,911 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: PASS
+
+2026-12-29 04:35:37,911 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Checking the sample metadata ...
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The specified variables in the formula: Group, Age, Gender, Smoking
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The available variables in the sample metadata: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group, Age, Gender, Smoking, Delta_R30, Delta_R70, Delta_R120, sps
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: PASS
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Checking other arguments ...
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The number of groups of interest is: 2
+
+2026-12-29 04:35:37,912 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The sample size per group is: High_bleeder = 129, Low_bleeder = 132
+
+2026-12-29 04:35:37,913 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: PASS
+
+2026-12-29 04:35:37,917 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Obtaining initial estimates ...
+
+2026-12-29 04:35:38,345 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Estimating sample-specific biases ...
+
+2026-12-29 04:35:38,348 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Loading required package: foreach
+
+2026-12-29 04:35:38,354 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Loading required package: rngtools
+
+2026-12-29 04:35:40,238 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: ANCOM-BC primary results ...
+
+2026-12-29 04:35:40,239 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Merge the information of structural zeros ... 
+Note that taxa with structural zeros will have 0 p/q-values and SEs
+
+2026-12-29 04:35:40,257 - app.agent.executor - INFO - Step s_target completed in 3.05s
+[3/80] ancom_bc                       multi-omics                complete   engine statement: True
+2026-12-29 04:35:40,271 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:40,357 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:40,357 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:40,367 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:40,380 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:40,380 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:40,389 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:40,389 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:40,419 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:40,422 - app.agent.executor - INFO - Executing step s_target: anosim
+2026-12-29 04:35:41,011 - app.agent.executor - INFO - Step s_target completed in 0.59s
+[4/80] anosim                         multi-omics                complete   engine statement: False
+2026-12-29 04:35:41,022 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:41,111 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:41,112 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:41,119 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:41,131 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:41,131 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:41,139 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:41,139 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:41,168 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:41,172 - app.agent.executor - INFO - Executing step s_target: batch_correction
+2026-12-29 04:35:41,208 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: In addition: 
+2026-12-29 04:35:41,208 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: Warning message:
+
+2026-12-29 04:35:41,208 - rpy2.rinterface_lib.callbacks - WARNING - R[write to console]: The group variable has < 3 categories 
+The multi-group comparisons (global/pairwise/dunnet/trend) will be deactivated 
+
+Found 7 batches
+Using null model in ComBat-seq.
+Adjusting for 0 covariate(s) or covariate level(s)
+Estimating dispersions
+Fitting the GLM model
+Shrinkage off - using GLM estimates for parameters
+Adjusting the data
+2026-12-29 04:35:41,341 - app.agent.executor - INFO - Step s_target completed in 0.17s
+[5/80] batch_correction               multi-omics                complete   engine statement: True
+2026-12-29 04:35:41,361 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:41,467 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:41,467 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:41,474 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:41,487 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:41,487 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:41,495 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:41,495 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:41,523 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:41,527 - app.agent.executor - INFO - Executing step s_target: bidirectional_mediation
+2026-12-29 04:35:50,372 - app.agent.executor - INFO - Step s_target completed in 8.85s
+[6/80] bidirectional_mediation        multi-omics                complete   engine statement: False
+2026-12-29 04:35:50,385 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:50,545 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:50,545 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:50,557 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:50,571 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:50,571 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:50,579 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:50,579 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:50,608 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:50,608 - app.agent.executor - INFO - Executing step s_target: causal_effect
+2026-12-29 04:35:50,779 - app.agent.executor - INFO - Step s_target completed in 0.17s
+[7/80] causal_effect                  multi-omics                complete   engine statement: False
+2026-12-29 04:35:50,789 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:50,880 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:50,880 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:50,887 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:50,900 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:50,900 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:50,910 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:50,910 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:50,938 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:50,957 - app.agent.executor - INFO - Executing step s_target: cross_correlation
+2026-12-29 04:35:50,957 - app.services.cross_omics - INFO - Starting cross-omics analysis: type=correlation, procrustes=pcoa, mantel=braycurtis
+2026-12-29 04:35:51,003 - app.services.cross_omics - INFO - Cross-omics correlation complete: 50,625 pairs, 2,256 significant at FDR<0.05
+2026-12-29 04:35:51,003 - app.agent.executor - INFO - Step s_target completed in 0.05s
+[8/80] cross_correlation              multi-omics                complete   engine statement: False
+2026-12-29 04:35:51,012 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:35:51,105 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:51,105 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:35:51,112 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:35:51,125 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:51,125 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:35:51,138 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:35:51,138 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:35:51,164 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:35:51,164 - app.agent.executor - INFO - Executing step s_target: cross_omics_gbdt
+2026-12-29 04:39:01,026 - app.agent.executor - INFO - Step s_target completed in 189.86s
+[9/80] cross_omics_gbdt               multi-omics                complete   engine statement: False
+2026-12-29 04:39:01,038 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:01,126 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:01,126 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:01,134 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:01,146 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:01,146 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:01,154 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:01,154 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:01,260 - app.agent.executor - INFO - Step step1_validate completed in 0.11s
+2026-12-29 04:39:01,264 - app.agent.executor - INFO - Executing step s_target: cross_site_concordance
+2026-12-29 04:39:01,741 - app.agent.executor - INFO - Step s_target completed in 0.48s
+[10/80] cross_site_concordance         multi-omics                complete   engine statement: False
+2026-12-29 04:39:01,754 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:01,845 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:01,845 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:01,853 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:01,865 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:01,865 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:01,873 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:01,874 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:01,900 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:01,904 - app.agent.executor - INFO - Executing step s_target: cross_site_network
+2026-12-29 04:39:16,860 - app.agent.executor - INFO - Step s_target completed in 14.96s
+[11/80] cross_site_network             multi-omics                complete   engine statement: False
+2026-12-29 04:39:16,871 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:16,959 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:16,959 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:16,967 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:16,984 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:16,984 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:16,991 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:16,991 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:17,017 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:17,018 - app.agent.executor - INFO - Executing step s_target: cross_site_permanova
+2026-12-29 04:39:17,034 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[12/80] cross_site_permanova           multi-omics                complete   engine statement: False
+2026-12-29 04:39:17,042 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:17,132 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:17,132 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:17,138 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:17,151 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:17,151 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:17,159 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:17,159 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:17,187 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:17,191 - app.agent.executor - INFO - Executing step s_target: data_validator
+2026-12-29 04:39:17,218 - app.agent.executor - INFO - Step s_target completed in 0.03s
+[13/80] data_validator                 multi-omics                complete   engine statement: False
+2026-12-29 04:39:17,228 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:17,311 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:17,311 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:17,322 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:17,334 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:17,334 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:17,348 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:17,348 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:17,374 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:17,392 - app.agent.executor - INFO - Executing step s_target: diablo
+2026-12-29 04:39:20,647 - app.services.diablo - INFO - DIABLO complete: engine=R::mixOmics::block.splsda, components=2, samples=38
+2026-12-29 04:39:20,648 - app.agent.executor - INFO - Step s_target completed in 3.26s
+[14/80] diablo                         multi-omics                complete   engine statement: True
+2026-12-29 04:39:20,657 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:20,748 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:20,748 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:20,757 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:20,771 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:20,771 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:20,780 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:20,780 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:20,809 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:20,813 - app.agent.executor - INFO - Executing step s_target: differential_prevalence
+2026-12-29 04:39:20,882 - app.agent.executor - INFO - Step s_target completed in 0.07s
+[15/80] differential_prevalence        multi-omics                complete   engine statement: False
+2026-12-29 04:39:20,894 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:20,981 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:20,981 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:20,988 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:21,001 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:21,001 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:21,014 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:21,014 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:21,041 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:21,044 - app.agent.executor - INFO - Executing step s_target: dmi
+2026-12-29 04:39:21,044 - app.services.dmi - INFO - Starting DMI analysis: subject_column=Host_ID, n_bootstrap=20
+2026-12-29 04:39:23,280 - app.services.dmi - INFO - Running 20 bootstrap iterations for DMI CI
+2026-12-29 04:39:43,303 - app.services.dmi - INFO - DMI analysis complete
+2026-12-29 04:39:43,303 - app.agent.executor - INFO - Step s_target completed in 22.26s
+[16/80] dmi                            multi-omics                complete   engine statement: False
+2026-12-29 04:39:43,329 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:43,418 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:43,418 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:43,424 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:43,438 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:43,438 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:43,446 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:43,446 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:43,473 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:43,477 - app.agent.executor - INFO - Executing step s_target: dysbiosis_index
+2026-12-29 04:39:43,495 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[17/80] dysbiosis_index                multi-omics                complete   engine statement: False
+2026-12-29 04:39:43,504 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:43,594 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:43,594 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:43,600 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:43,614 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:43,614 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:43,621 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:43,622 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:43,649 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:43,653 - app.agent.executor - INFO - Executing step s_target: enterotype
+2026-12-29 04:39:43,898 - app.agent.executor - INFO - Step s_target completed in 0.24s
+[18/80] enterotype                     multi-omics                complete   engine statement: False
+2026-12-29 04:39:43,909 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:44,086 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,086 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,094 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:44,107 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,107 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,115 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:44,115 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:44,141 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:44,145 - app.agent.executor - INFO - Executing step s_target: envfit
+2026-12-29 04:39:44,315 - app.agent.executor - INFO - Step s_target completed in 0.17s
+[19/80] envfit                         multi-omics                complete   engine statement: False
+2026-12-29 04:39:44,327 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:44,421 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,421 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,428 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:44,443 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,443 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,451 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:44,451 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:44,484 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:44,488 - app.agent.executor - INFO - Executing step s_target: gbdt_interaction
+2026-12-29 04:39:44,749 - app.agent.executor - INFO - Step s_target completed in 0.26s
+[21/80] gbdt_interaction               multi-omics                complete   engine statement: False
+2026-12-29 04:39:44,758 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:44,861 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,861 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:44,866 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:44,881 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,881 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:44,889 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:44,889 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:44,919 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:44,939 - app.agent.executor - INFO - Executing step s_target: halla
+2026-12-29 04:39:45,294 - app.agent.executor - INFO - Step s_target completed in 0.35s
+[22/80] halla                          multi-omics                complete   engine statement: True
+2026-12-29 04:39:45,303 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:45,423 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:45,423 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:45,429 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:45,445 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:45,445 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:45,455 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:45,455 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:45,486 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:45,490 - app.agent.executor - INFO - Executing step s_target: heatmap
+2026-12-29 04:39:45,509 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[23/80] heatmap                        multi-omics                complete   engine statement: False
+2026-12-29 04:39:45,527 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:45,627 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:45,627 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:45,633 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:45,647 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:45,647 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:45,657 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:45,657 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:45,688 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:45,689 - app.agent.executor - INFO - Executing step s_target: icc_stability
+2026-12-29 04:39:45,689 - app.services.icc_stability - INFO - Starting ICC stability analysis: subject_column=Host_ID, transformation=clr
+2026-12-29 04:39:46,352 - app.services.icc_stability - INFO - ICC stability analysis complete
+2026-12-29 04:39:46,353 - app.agent.executor - INFO - Step s_target completed in 0.66s
+[24/80] icc_stability                  multi-omics                complete   engine statement: False
+2026-12-29 04:39:46,363 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:46,462 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:46,463 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:46,468 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:46,481 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:46,481 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:46,489 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:46,489 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:46,520 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:46,540 - app.agent.executor - INFO - Executing step s_target: icluster
+2026-12-29 04:39:47,206 - app.agent.executor - INFO - Step s_target completed in 0.67s
+[25/80] icluster                       multi-omics                complete   engine statement: True
+2026-12-29 04:39:47,214 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:47,421 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:47,422 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:47,427 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:47,441 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:47,441 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:47,450 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:47,450 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:47,481 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:47,482 - app.agent.executor - INFO - Executing step s_target: imputation
+2026-12-29 04:39:47,483 - app.services.imputation - INFO - Imputation: 45 features, 261 samples; retained 45 features (threshold=0.5)
+2026-12-29 04:39:47,496 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[26/80] imputation                     multi-omics                complete   engine statement: True
+2026-12-29 04:39:47,503 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:47,605 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:47,605 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:47,610 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:47,626 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:47,626 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:47,635 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:47,635 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:47,669 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:47,670 - app.agent.executor - INFO - Executing step s_target: integration_strategy
+2026-12-29 04:39:48,532 - app.agent.executor - INFO - Step s_target completed in 0.86s
+[27/80] integration_strategy           multi-omics                complete   engine statement: True
+2026-12-29 04:39:48,537 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:48,646 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:48,646 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:48,653 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:48,668 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:48,668 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:48,677 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:48,677 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:48,710 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:48,711 - app.agent.executor - INFO - Executing step s_target: layer_association
+2026-12-29 04:39:49,368 - app.agent.executor - INFO - Step s_target completed in 0.66s
+[29/80] layer_association              multi-omics                complete   engine statement: True
+2026-12-29 04:39:49,376 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:49,472 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:49,472 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:49,481 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:49,495 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:49,495 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:49,502 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:49,502 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:49,530 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:49,531 - app.agent.executor - INFO - Executing step s_target: maaslin3
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+/opt/venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+2026-12-29 04:39:49,668 - app.agent.executor - INFO - Step s_target completed in 0.14s
+[30/80] maaslin3                       multi-omics                complete   engine statement: False
+2026-12-29 04:39:49,682 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:49,778 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:49,778 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:49,784 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:49,796 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:49,796 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:49,802 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:49,802 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:49,829 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:49,847 - app.agent.executor - INFO - Executing step s_target: mantel_test
+2026-12-29 04:39:49,847 - app.services.cross_omics - INFO - Starting cross-omics analysis: type=mantel, procrustes=pcoa, mantel=braycurtis
+2026-12-29 04:39:49,893 - app.services.cross_omics - INFO - Cross-omics analysis complete
+2026-12-29 04:39:49,894 - app.agent.executor - INFO - Step s_target completed in 0.05s
+[31/80] mantel_test                    multi-omics                complete   engine statement: True
+2026-12-29 04:39:49,908 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:50,007 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:50,007 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:50,014 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:50,027 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:50,027 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:50,035 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:50,035 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:50,061 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:50,065 - app.agent.executor - INFO - Executing step s_target: mefisto
+2026-12-29 04:39:50,065 - app.services.mefisto - INFO - MEFISTO start: n_blocks=2, n_factors=2, smoothness=0.5
+2026-12-29 04:39:50,115 - app.services.mefisto - WARNING - MOFA2 R package not available: The R package "MOFA2" is not installed.
+2026-12-29 04:39:50,115 - app.services.mefisto - INFO - Falling back to Python PCA+GAM MEFISTO approximation.
+2026-12-29 04:39:50,306 - app.services.mefisto - INFO - MEFISTO completed via Python fallback.
+2026-12-29 04:39:50,307 - app.agent.executor - INFO - Step s_target completed in 0.24s
+[32/80] mefisto                        multi-omics                complete   engine statement: True
+2026-12-29 04:39:50,319 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:50,428 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:50,428 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:50,437 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:50,449 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:50,449 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:50,457 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:50,457 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:50,569 - app.agent.executor - INFO - Step step1_validate completed in 0.11s
+2026-12-29 04:39:50,587 - app.agent.executor - INFO - Executing step s_target: melonnpan
+2026-12-29 04:39:58,646 - app.agent.executor - INFO - Step s_target completed in 8.06s
+[33/80] melonnpan                      multi-omics                complete   engine statement: True
+2026-12-29 04:39:58,656 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:58,748 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:58,748 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:58,757 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:58,770 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:58,770 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:58,778 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:58,778 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:58,804 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:58,816 - app.agent.executor - INFO - Executing step s_target: metabolic_contribution
+2026-12-29 04:39:58,817 - app.services.functional_prediction - INFO - Reference DB loaded: 11 PICRUSt2 taxa, 5 Tax4Fun taxa
+2026-12-29 04:39:58,821 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[34/80] metabolic_contribution         multi-omics                complete   engine statement: False
+2026-12-29 04:39:58,829 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:58,921 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:58,922 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:58,927 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:58,943 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:58,943 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:58,950 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:58,951 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:58,979 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:58,979 - app.agent.executor - INFO - step s_target param correction [data_layer] df: 'microbiome' -> 'metabolome'
+2026-12-29 04:39:58,982 - app.agent.executor - INFO - Executing step s_target: metabolite_class_enrichment
+2026-12-29 04:39:59,476 - app.agent.executor - INFO - Step s_target completed in 0.49s
+[35/80] metabolite_class_enrichment    multi-omics                complete   engine statement: False
+2026-12-29 04:39:59,483 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:59,575 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:59,575 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:59,585 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:59,598 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:59,598 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:59,605 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:59,605 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:59,633 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:39:59,633 - app.agent.executor - INFO - step s_target param correction [data_layer] df: 'microbiome' -> 'metabolome'
+2026-12-29 04:39:59,636 - app.agent.executor - INFO - Executing step s_target: metabolome_alpha
+2026-12-29 04:39:59,679 - app.agent.executor - INFO - Step s_target completed in 0.04s
+[36/80] metabolome_alpha               multi-omics                complete   engine statement: False
+2026-12-29 04:39:59,687 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:39:59,781 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:59,781 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:39:59,788 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:39:59,800 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:59,800 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:39:59,808 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:39:59,808 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:39:59,914 - app.agent.executor - INFO - Step step1_validate completed in 0.11s
+2026-12-29 04:39:59,914 - app.agent.executor - INFO - step s_target param correction [data_layer] df: 'microbiome' -> 'metabolome'
+2026-12-29 04:39:59,918 - app.agent.executor - INFO - Executing step s_target: metabolome_marker
+2026-12-29 04:40:00,420 - app.agent.executor - INFO - Step s_target completed in 0.50s
+[37/80] metabolome_marker              multi-omics                complete   engine statement: False
+2026-12-29 04:40:00,430 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:00,518 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,518 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,523 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:00,536 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,536 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,545 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:00,545 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:00,575 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:00,575 - app.agent.executor - INFO - step s_target param correction [data_layer] df: 'microbiome' -> 'metabolome'
+2026-12-29 04:40:00,579 - app.agent.executor - INFO - Executing step s_target: metabolome_pca
+2026-12-29 04:40:00,647 - app.agent.executor - INFO - Step s_target completed in 0.07s
+[38/80] metabolome_pca                 multi-omics                complete   engine statement: False
+2026-12-29 04:40:00,661 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:00,764 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,765 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,770 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:00,782 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,783 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,790 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:00,790 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:00,818 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:00,822 - app.agent.executor - INFO - Executing step s_target: microbiome_alpha
+2026-12-29 04:40:00,834 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[39/80] microbiome_alpha               multi-omics                complete   engine statement: False
+2026-12-29 04:40:00,846 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:00,943 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,943 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:00,952 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:00,966 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,966 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:00,974 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:00,974 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:01,002 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:01,006 - app.agent.executor - INFO - Executing step s_target: microbiome_marker
+2026-12-29 04:40:01,027 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[40/80] microbiome_marker              multi-omics                complete   engine statement: False
+2026-12-29 04:40:01,038 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:01,124 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,124 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,130 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:01,145 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,145 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,153 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:01,153 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:01,184 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:01,188 - app.agent.executor - INFO - Executing step s_target: microbiome_nmds
+/opt/venv/lib/python3.12/site-packages/sklearn/manifold/_mds.py:374: UserWarning: Explicit initial positions passed: performing only one init of the MDS instead of 10
+  warnings.warn(
+2026-12-29 04:40:01,525 - app.agent.executor - INFO - Step s_target completed in 0.34s
+[41/80] microbiome_nmds                multi-omics                complete   engine statement: False
+2026-12-29 04:40:01,533 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:01,636 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,637 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,642 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:01,656 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,656 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,664 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:01,664 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:01,696 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:01,700 - app.agent.executor - INFO - Executing step s_target: microbiome_pcoa
+2026-12-29 04:40:01,714 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[42/80] microbiome_pcoa                multi-omics                complete   engine statement: False
+2026-12-29 04:40:01,736 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:01,854 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,854 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:01,860 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:01,960 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,960 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:01,968 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:01,968 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:01,998 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:02,019 - app.agent.executor - INFO - Executing step s_target: mimenet
+2026-12-29 04:40:02,248 - app.agent.executor - INFO - Step s_target completed in 0.23s
+[43/80] mimenet                        multi-omics                complete   engine statement: True
+2026-12-29 04:40:02,255 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:02,356 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:02,356 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:02,362 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:02,377 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:02,377 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:02,384 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:02,384 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:02,415 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:02,435 - app.agent.executor - INFO - Executing step s_target: mmvec
+2026-12-29 04:40:04,521 - app.agent.executor - INFO - Step s_target completed in 2.09s
+[44/80] mmvec                          multi-omics                complete   engine statement: True
+2026-12-29 04:40:04,536 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:04,648 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:04,648 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:04,653 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:04,666 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:04,666 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:04,674 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:04,674 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:04,702 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:04,721 - app.agent.executor - INFO - Executing step s_target: mofa
+
+        #########################################################
+        ###           __  __  ____  ______                    ### 
+        ###          |  \/  |/ __ \|  ____/\    _             ### 
+        ###          | \  / | |  | | |__ /  \ _| |_           ### 
+        ###          | |\/| | |  | |  __/ /\ \_   _|          ###
+        ###          | |  | | |__| | | / ____ \|_|            ###
+        ###          |_|  |_|\____/|_|/_/    \_\              ###
+        ###                                                   ### 
+        ######################################################### 
+         
+
+
+
+No "group" column found in the data frame, we will assume a common group for all samples...
+
+
+Loaded group='single_group' view='metabolome' with N=38 samples and D=1125 features...
+Loaded group='single_group' view='microbiome' with N=38 samples and D=45 features...
+
+
+Model options:
+- Automatic Relevance Determination prior on the factors: False
+- Automatic Relevance Determination prior on the weights: True
+- Spike-and-slab prior on the factors: False
+- Spike-and-slab prior on the weights: True
+Likelihoods:
+- View 0 (metabolome): gaussian
+- View 1 (microbiome): gaussian
+
+
+
+
+######################################
+## Training the model with seed 42 ##
+######################################
+
+
+
+Converged!
+
+
+
+#######################
+## Training finished ##
+#######################
+
+
+2026-12-29 04:40:05,995 - app.services.mofa - INFO - MOFA complete: engine=mofapy2::MOFA+, factors=5
+2026-12-29 04:40:05,998 - app.agent.executor - INFO - Step s_target completed in 1.28s
+[45/80] mofa                           multi-omics                complete   engine statement: True
+2026-12-29 04:40:06,012 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:06,117 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,117 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,124 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:06,138 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,138 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,150 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:06,150 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:06,181 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:06,182 - app.agent.executor - INFO - Executing step s_target: network_sparcc
+2026-12-29 04:40:06,280 - app.agent.executor - INFO - Step s_target completed in 0.10s
+[46/80] network_sparcc                 multi-omics                complete   engine statement: False
+2026-12-29 04:40:06,308 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:06,413 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,413 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,419 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:06,432 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,433 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,442 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:06,442 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:06,473 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:06,474 - app.agent.executor - INFO - Executing step s_target: normalization
+2026-12-29 04:40:06,477 - app.agent.executor - INFO - Step s_target completed in 0.00s
+[47/80] normalization                  multi-omics                complete   engine statement: False
+2026-12-29 04:40:06,483 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:06,585 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,585 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,590 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:06,605 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,605 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,614 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:06,614 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:06,643 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:06,663 - app.agent.executor - INFO - Executing step s_target: o2pls
+2026-12-29 04:40:06,736 - app.agent.executor - INFO - Step s_target completed in 0.07s
+[48/80] o2pls                          multi-omics                complete   engine statement: False
+2026-12-29 04:40:06,750 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:06,860 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,860 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:06,866 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:06,964 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,964 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:06,972 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:06,972 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:07,003 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:07,004 - app.agent.executor - INFO - Executing step s_target: omics_qc
+2026-12-29 04:40:07,357 - app.agent.executor - INFO - Step s_target completed in 0.35s
+[49/80] omics_qc                       multi-omics                complete   engine statement: True
+2026-12-29 04:40:07,367 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:07,471 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:07,471 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:07,479 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:07,494 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:07,494 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:07,502 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:07,502 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:07,532 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:07,532 - app.agent.executor - INFO - step s_target param correction [data_layer] df: 'microbiome' -> 'metabolome'
+2026-12-29 04:40:07,536 - app.agent.executor - INFO - Executing step s_target: opls_da
+2026-12-29 04:40:10,738 - app.agent.executor - INFO - Step s_target completed in 3.20s
+[50/80] opls_da                        multi-omics                complete   engine statement: False
+2026-12-29 04:40:10,751 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:10,862 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:10,862 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:10,867 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:10,881 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:10,881 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:10,890 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:10,890 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:11,015 - app.agent.executor - INFO - Step step1_validate completed in 0.13s
+2026-12-29 04:40:11,020 - app.agent.executor - INFO - Executing step s_target: outlier_detection
+2026-12-29 04:40:11,031 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[51/80] outlier_detection              multi-omics                complete   engine statement: False
+2026-12-29 04:40:11,053 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:11,187 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,188 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,193 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:11,208 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,208 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,217 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:11,217 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:11,246 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:11,247 - app.agent.executor - INFO - Executing step s_target: paired_differential_test
+2026-12-29 04:40:11,281 - app.agent.executor - INFO - Step s_target completed in 0.03s
+[52/80] paired_differential_test       multi-omics                complete   engine statement: True
+2026-12-29 04:40:11,287 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:11,397 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,397 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,403 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:11,418 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,418 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,426 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:11,426 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:11,457 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:11,480 - app.agent.executor - INFO - Executing step s_target: partial_mantel
+2026-12-29 04:40:11,620 - app.agent.executor - INFO - Step s_target completed in 0.14s
+[53/80] partial_mantel                 multi-omics                complete   engine statement: True
+2026-12-29 04:40:11,640 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:11,751 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,751 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:11,758 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:11,773 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,773 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:11,781 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:11,781 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:11,815 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:11,816 - app.agent.executor - INFO - Executing step s_target: permanova
+2026-12-29 04:40:12,467 - app.agent.executor - INFO - Step s_target completed in 0.65s
+[55/80] permanova                      multi-omics                complete   engine statement: False
+2026-12-29 04:40:12,475 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:12,584 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:12,584 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:12,589 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:12,604 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:12,604 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:12,612 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:12,612 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:12,736 - app.agent.executor - INFO - Step step1_validate completed in 0.12s
+2026-12-29 04:40:12,740 - app.agent.executor - INFO - Executing step s_target: permanova_strata
+2026-12-29 04:40:15,493 - app.agent.executor - INFO - Step s_target completed in 2.75s
+[56/80] permanova_strata               multi-omics                complete   engine statement: True
+2026-12-29 04:40:15,503 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:15,645 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:15,645 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:15,651 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:15,667 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:15,667 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:15,675 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:15,675 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:15,708 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:15,708 - app.agent.executor - INFO - Executing step s_target: power_analysis
+2026-12-29 04:40:15,711 - app.agent.executor - INFO - Step s_target completed in 0.00s
+[57/80] power_analysis                 multi-omics                complete   engine statement: False
+2026-12-29 04:40:15,717 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:15,832 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:15,832 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:15,838 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:15,852 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:15,852 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:15,860 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:15,861 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:15,893 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:15,915 - app.agent.executor - INFO - Executing step s_target: procrustes
+2026-12-29 04:40:15,916 - app.services.cross_omics - INFO - Starting cross-omics analysis: type=procrustes, procrustes=pcoa, mantel=braycurtis
+2026-12-29 04:40:15,960 - app.services.cross_omics - INFO - Cross-omics analysis complete
+2026-12-29 04:40:15,960 - app.agent.executor - INFO - Step s_target completed in 0.04s
+[58/80] procrustes                     multi-omics                complete   engine statement: True
+2026-12-29 04:40:16,026 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:16,135 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:16,135 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:16,141 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:16,157 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:16,157 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:16,164 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:16,164 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:16,196 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:16,201 - app.agent.executor - INFO - Executing step s_target: random_forest
+2026-12-29 04:40:18,523 - app.agent.executor - INFO - Step s_target completed in 2.32s
+[59/80] random_forest                  multi-omics                complete   engine statement: False
+2026-12-29 04:40:18,533 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:18,645 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:18,646 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:18,652 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:18,667 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:18,667 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:18,682 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:18,682 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:18,713 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:18,717 - app.agent.executor - INFO - Executing step s_target: rarefaction
+2026-12-29 04:40:19,320 - app.agent.executor - INFO - Step s_target completed in 0.60s
+[60/80] rarefaction                    multi-omics                complete   engine statement: False
+2026-12-29 04:40:19,327 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:19,434 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:19,434 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:19,444 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:19,458 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:19,458 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:19,467 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:19,467 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:19,591 - app.agent.executor - INFO - Step step1_validate completed in 0.12s
+2026-12-29 04:40:19,612 - app.agent.executor - INFO - Executing step s_target: rda
+2026-12-29 04:40:21,736 - app.agent.executor - INFO - Step s_target completed in 2.12s
+[61/80] rda                            multi-omics                complete   engine statement: False
+2026-12-29 04:40:21,813 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:21,925 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:21,925 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:21,942 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:21,968 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:21,968 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:21,981 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:21,982 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:22,015 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:22,016 - app.agent.executor - INFO - Executing step s_target: report_generator
+2026-12-29 04:40:22,068 - app.services.export_service - WARNING - Failed to register font ArialUnicode: Can't open file "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
+2026-12-29 04:40:22,068 - app.services.export_service - WARNING - Failed to register font STHeiti: Can't open file "/System/Library/Fonts/STHeiti Light.ttc"
+2026-12-29 04:40:22,074 - app.services.export_service - INFO - Generated comprehensive report: /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/exports/agent_report.pdf
+2026-12-29 04:40:22,074 - app.agent.executor - INFO - Step s_target completed in 0.06s
+[62/80] report_generator               multi-omics                complete   engine statement: False
+2026-12-29 04:40:22,084 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:22,208 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:22,208 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:22,221 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:22,246 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:22,246 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:22,255 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:22,255 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:22,288 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:22,289 - app.agent.executor - INFO - Executing step s_target: rgcca
+2026-12-29 04:40:22,381 - app.agent.executor - INFO - Step s_target completed in 0.09s
+[63/80] rgcca                          multi-omics                complete   engine statement: True
+2026-12-29 04:40:22,390 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:22,507 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:22,507 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:22,519 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:22,544 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:22,544 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:22,560 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:22,560 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:22,595 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:40:22,596 - app.agent.executor - INFO - Executing step s_target: sample_linkage
+2026-12-29 04:40:23,136 - app.agent.executor - INFO - Step s_target completed in 0.54s
+[64/80] sample_linkage                 multi-omics                complete   engine statement: True
+2026-12-29 04:40:23,144 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:23,260 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:23,260 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:23,285 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:23,411 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:23,411 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:23,420 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:23,420 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:23,452 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:23,476 - app.agent.executor - INFO - Executing step s_target: snf
+2026-12-29 04:40:24,719 - app.agent.executor - INFO - Step s_target completed in 1.24s
+[65/80] snf                            multi-omics                complete   engine statement: True
+2026-12-29 04:40:24,731 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:24,865 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:24,865 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:24,873 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:24,892 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:24,892 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:24,904 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:24,904 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:24,940 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:40:24,945 - app.agent.executor - INFO - Executing step s_target: songbird
+2026-12-29 04:40:24,958 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[66/80] songbird                       multi-omics                complete   engine statement: False
+2026-12-29 04:40:24,966 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:25,089 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:25,089 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:25,098 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:25,116 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:25,117 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:25,128 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:25,128 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:25,165 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:40:25,192 - app.agent.executor - INFO - Executing step s_target: sparse_cca
+2026-12-29 04:40:46,739 - app.agent.executor - INFO - Step s_target completed in 21.55s
+[68/80] sparse_cca                     multi-omics                complete   engine statement: True
+2026-12-29 04:40:46,756 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:46,897 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:46,897 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:46,905 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:46,923 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:46,924 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:46,936 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:46,936 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:46,971 - app.agent.executor - INFO - Step step1_validate completed in 0.03s
+2026-12-29 04:40:46,976 - app.agent.executor - INFO - Executing step s_target: spatial_gradient
+2026-12-29 04:40:46,977 - app.services.spatial_gradient - INFO - Starting spatial_gradient analysis: method=distance_decay, site_column=Plaque
+2026-12-29 04:40:47,171 - app.services.spatial_gradient - INFO - Spatial gradient analysis complete
+2026-12-29 04:40:47,171 - app.agent.executor - INFO - Step s_target completed in 0.19s
+[69/80] spatial_gradient               multi-omics                complete   engine statement: False
+2026-12-29 04:40:47,183 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:40:47,436 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:47,436 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:40:47,445 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:40:47,463 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:47,463 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:40:47,476 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:40:47,476 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:40:47,513 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:40:47,514 - app.agent.executor - INFO - Executing step s_target: spiec_easi
+2026-12-29 04:41:11,852 - app.agent.executor - INFO - Step s_target completed in 24.34s
+[70/80] spiec_easi                     multi-omics                complete   engine statement: True
+2026-12-29 04:41:11,863 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:11,992 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:11,992 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:12,000 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:12,018 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:12,018 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:12,030 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:12,030 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:12,067 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:12,095 - app.agent.executor - INFO - Executing step s_target: spls
+2026-12-29 04:41:29,662 - app.agent.executor - INFO - Step s_target completed in 17.57s
+[71/80] spls                           multi-omics                complete   engine statement: True
+2026-12-29 04:41:29,679 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:29,818 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:29,818 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:29,825 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:29,843 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:29,843 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:29,853 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:29,853 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:30,009 - app.agent.executor - INFO - Step step1_validate completed in 0.16s
+2026-12-29 04:41:30,014 - app.agent.executor - INFO - Executing step s_target: taxonomy_bar
+2026-12-29 04:41:30,041 - app.agent.executor - INFO - Step s_target completed in 0.03s
+[73/80] taxonomy_bar                   multi-omics                complete   engine statement: False
+2026-12-29 04:41:30,052 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:30,185 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:30,185 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:30,192 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:30,211 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:30,211 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:30,222 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:30,223 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:30,259 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:30,260 - app.agent.executor - INFO - Executing step s_target: tsne
+2026-12-29 04:41:31,411 - app.services.advanced_dimred - INFO - t-SNE complete: perplexity=30.0, n_iter=1000
+2026-12-29 04:41:31,419 - app.agent.executor - INFO - Step s_target completed in 1.16s
+[74/80] tsne                           multi-omics                complete   engine statement: False
+2026-12-29 04:41:31,431 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:31,570 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:31,570 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:31,578 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:31,596 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:31,596 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:31,608 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:31,608 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:31,648 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:31,649 - app.agent.executor - INFO - Executing step s_target: umap
+2026-12-29 04:41:31,650 - app.services.advanced_dimred - WARNING - UMAP not installed, using PCA fallback
+2026-12-29 04:41:31,659 - app.agent.executor - INFO - Step s_target completed in 0.01s
+[75/80] umap                           multi-omics                complete   engine statement: False
+2026-12-29 04:41:31,673 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:31,801 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:31,801 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:31,809 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:31,828 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:31,828 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:31,841 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:31,841 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:31,878 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:31,883 - app.agent.executor - INFO - Executing step s_target: upset
+2026-12-29 04:41:31,886 - app.agent.executor - INFO - Step s_target completed in 0.00s
+[77/80] upset                          multi-omics                complete   engine statement: False
+2026-12-29 04:41:31,899 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:32,033 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,033 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,041 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:32,060 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,060 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,071 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:32,071 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:32,108 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:32,108 - app.agent.executor - INFO - Executing step s_target: validation_plan
+2026-12-29 04:41:32,123 - app.agent.executor - INFO - Step s_target completed in 0.02s
+[78/80] validation_plan                multi-omics                complete   engine statement: True
+2026-12-29 04:41:32,140 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:32,277 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,277 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,284 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:32,303 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,303 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,315 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:32,315 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:32,351 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:32,356 - app.agent.executor - INFO - Executing step s_target: volcano
+2026-12-29 04:41:32,385 - app.agent.executor - INFO - Step s_target completed in 0.03s
+[79/80] volcano                        multi-omics                complete   engine statement: False
+2026-12-29 04:41:32,399 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt as format: tsv
+2026-12-29 04:41:32,659 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,659 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/metabolome_Matched_metabolites_abd_261.txt: shape=(1125, 261), features=1125, samples=261
+2026-12-29 04:41:32,667 - app.services.data_parser - INFO - Parsing file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv as format: tsv
+2026-12-29 04:41:32,685 - app.services.data_parser - INFO - Parsed CSV/TSV file /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,685 - app.services.data_parser - INFO - Parsed /work/uploads/20c92638-ea6d-40eb-825e-06c04d9868a7/microbiome_Matched_microbes_abd_261.tsv: shape=(45, 261), features=45, samples=261
+2026-12-29 04:41:32,698 - app.agent.executor - INFO - Executing plan in 2 parallel batches
+2026-12-29 04:41:32,698 - app.agent.executor - INFO - Executing step step1_validate: data_validator
+2026-12-29 04:41:32,735 - app.agent.executor - INFO - Step step1_validate completed in 0.04s
+2026-12-29 04:41:32,762 - app.agent.executor - INFO - Executing step s_target: wgcna
+2026-12-29 04:41:36,889 - app.services.wgcna - INFO - WGCNA complete: engine=R::WGCNA::blockwiseModules, modules=1
+2026-12-29 04:41:36,890 - app.agent.executor - INFO - Step s_target completed in 4.13s
+[80/80] wgcna                          multi-omics                complete   engine statement: True
+29 of 74 modules that completed state an engine; 80 modules in all
+2026-12-29 04:41:37,406 - rpy2.rinterface_lib.embedded - INFO - Embedded R ended.
+2026-12-29 04:41:37,406 - rpy2.rinterface_lib.embedded - INFO - Embedded R already ended.

@@ -212,7 +212,10 @@ def main() -> int:
     phrases = [("registry of {n} modules", f"registry of {N['v9']['modules']['n']} modules"),
                ("{cells} cells over {k} datasets", f"{N['v9']['matrix']['cells']} cells over {w(N['v9']['matrix']['n_datasets'], 'w')} datasets"),
                ("across {k} playbooks", f"across {w(N['v9']['builder']['playbooks_tried'], 'w')} playbooks"),
-               ("{k} one-click demo datasets", f"{w(N['v9']['demos']['n'], 'w')} one-click demo datasets")]
+               ("{k} one-click demo datasets", f"{w(N['v9']['demos']['n'], 'w')} one-click demo datasets"),
+               ("{k} of the {n} refusal texts", f"{N['v9']['refusal_reading']['same_class']} of the {N['v9']['refusal_reading']['n']} refusal texts"),
+               ("the other {k} only between", f"the other {N['v9']['refusal_reading']['different_class']} only between"),
+               ("moved {k} of the {n} cells", f"moved {N['v9']['mapping_second']['sens_status_changes']} of the {N['v9']['matrix']['cells']} cells")]
     ok("C1 cover letter carries the record's numbers", letter and all(ph in letter for _, ph in phrases),
        "; ".join(name for (name, ph) in phrases if ph not in letter))
     ok("C2 cover letter scopes the review claim to the interface",
@@ -256,7 +259,9 @@ def main() -> int:
                                 f"{N['probes']['baseline']['full']['false_hits']} with normalized forms;",
                                 f"{N['probes']['with_counterpart']} probes with a counterpart: {N['probes']['right']} right hits, {N['probes']['misses']} misses;"]
                                # Fig. 4a's label lines: each paper's four verdict counts in the legend's order (round-6 review, R1-m4)
-                               + ["/".join(str(x) for x in v) for v in N["coverage"]["per_paper_verdicts"].values()],
+                               + ["/".join(str(x) for x in v) for v in N["coverage"]["per_paper_verdicts"].values()]
+                               # Fig. 4d's rows: each source schema's probes without a counterpart, at the right end of its row (the legend lists them top to bottom)
+                               + [f"in {n} probes" for n in N["probes"]["per_schema_no_counterpart"]],
         "Fig2_library_matrix": [f"({N['v9']['matrix']['refused']} of {N['v9']['matrix']['cells']} cells; {N['v9']['matrix']['complete']} completed, {N['v9']['matrix']['crash']} crashed)"]
                                + [f"{v['complete']} / {v['refused']}" for v in N["v9"]["matrix_by_dataset"].values()],
     }
@@ -294,6 +299,48 @@ def main() -> int:
                 cited.update(range(a_, b_ + 1))
     uncited = [n_ for n_ in table_nos if n_ not in cited]
     ok("C13 every Supplementary Table is cited outside the list of titles", not uncited, f"uncited: S{' S'.join(map(str, uncited))}")
+
+    # C14: the manuscript text carries no commit hash and no work-record vocabulary (publication framing: final results only).
+    # Scanned: the built manuscript, the Supplementary Information, the Supplementary Tables' titles and preambles (not their data rows) and
+    # the cover letter; and the source for a placeholder that would print a commit.
+    HASH = re.compile(r"(?<![\w/.-])(?=[0-9a-f]{7,40}(?![\w-]))(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}")
+    VOCAB = re.compile(r"\b(ledger|archived|archives?|reruns?|re-runs?|reran|run again|ran again|once more|taken again|re-taken|regenerated?|regenerates?|"
+                       r"exploratory|historical|legacy|rebuilt|was rewritten|were rewritten|commits?|committed|distributed|distribute|distributes|distributing|"
+                       r"versioned|since fixed|no longer|previously|intermediate|the (eighth|seventh|sixth|fifth|fourth|third|second|first) review|"
+                       r"blind review|made first|first planting)\b", re.I)
+    si_path, tab_path = M / "SUPPLEMENTARY_INFORMATION.md", R / "supplementary_tables.md"
+    texts = {"manuscript": built, "Supplementary Information": si_path.read_text() if si_path.exists() else "",
+             "cover letter": (M / "COVER_LETTER.md").read_text() if (M / "COVER_LETTER.md").exists() else "",
+             # the dated pre-registration record reproduced whole as a table is a record, not prose: it names the commits it compared
+             "Supplementary Tables (titles and preambles)": re.sub(r"(## Table S\d+\. Correction of the measurement environment: the rule fixed in advance).*?(?=\n## Table S\d+\.)", r"\1 [record]", "\n".join(l for l in (tab_path.read_text().splitlines() if tab_path.exists() else []) if not l.startswith("|")), flags=re.S)}
+    hits = []
+    for name_, txt in texts.items():
+        # the reference list is not prose: PLoS article numbers (e1003531) are hex-like, and the citations have their own check
+        prose = txt.split("\n# References")[0] if name_ == "manuscript" else txt
+        for m in HASH.finditer(prose):
+            hits.append(f"{name_}: hash {m.group(0)}")
+        for line in txt.splitlines():
+            # the record of agent sessions quotes each session's first message verbatim: a quoted brief is data, not manuscript prose
+            if line.startswith("|") and name_.startswith("Supplementary Tables"):
+                continue
+            for m in VOCAB.finditer(line):
+                hits.append(f"{name_}: '{m.group(0)}' in …{line[max(0, m.start() - 50):m.end() + 50].strip()}…")
+    src_commit_ph = [m.group(0) for m in re.finditer(r"\{\{N:[^}]*commit[^}]*\}\}", src)]
+    ok("C14 no commit hash, no work-record vocabulary, no intermediate-versus-final wording in the manuscript text",
+       not hits and not src_commit_ph, "; ".join((src_commit_ph[:3] + hits)[:12]))
+
+    # C15: every figure panel's cells, read from its source table against the record: no record cell missing, no NA cell without a disposition
+    r_ = subprocess.run([sys.executable, str(ROOT / "scripts" / "figure_coverage_audit.py")], capture_output=True, text=True)
+    aud = load(R / "figure_coverage_audit.json") if (R / "figure_coverage_audit.json").exists() else {}
+    missing_panels = [k for k, v in (aud.get("panels") or {}).items() if not v.get("present")]
+    bad_na = [(k, x["cell"], x["column"]) for k, v in (aud.get("panels") or {}).items() for x in (v.get("na_cells") or []) if x["disposition"] is None]
+    ok("C15 figure coverage audit: every record cell of every panel is in its source table and drawn, and no NA cell is undisposed",
+       r_.returncode == 0 and aud and not missing_panels and not bad_na and aud.get("n_record_cells_missing", 1) == 0 and aud.get("n_rows_not_in_record", 1) == 0
+       and aud.get("n_sum_mismatches", 0) == 0,
+       "; ".join([f"panels without a source table: {', '.join(missing_panels)}"] * bool(missing_panels) +
+                 [f"NA without disposition: {bad_na[:4]}"] * bool(bad_na) +
+                 [f"record cells missing: {aud.get('n_record_cells_missing')}; rows not in record: {aud.get('n_rows_not_in_record')}; parts not summing to the whole: {aud.get('n_sum_mismatches')}"] *
+                 ((aud.get("n_record_cells_missing", 0) + aud.get("n_rows_not_in_record", 0) + aud.get("n_sum_mismatches", 0)) > 0)))
 
     (R / "claim_checks.json").write_text(json.dumps({"failures": failures, "n_checks": len(checks), "checks": checks}, ensure_ascii=False, indent=1) + "\n")
     for c in checks:

@@ -1,4 +1,4 @@
-"""Figure 3 (v9). The Workflow Builder round trip and the engine against itself.
+"""Figure 3 (v9). The Workflow Builder round trip, through the API and through the page's own controls.
 
 a  The protocol (Methods, Workflow Builder round-trip protocol).
 b  Per playbook (results/v9/workflow_builder_equivalence.json): steps executed
@@ -7,11 +7,13 @@ b  Per playbook (results/v9/workflow_builder_equivalence.json): steps executed
    runs of the original plan and between the original and the reloaded plan.
    A playbook with a step that refused is drawn in amber: the step refused
    with its reason in all three runs alike.
-c  Before and after the two fixes the protocol found
-   (results/v9/determinism_before_after.json): left, the same Procrustes fit
-   five times, each statistic's distance from the first fit; right, the
-   frames of an execution stream that carry empty cells, parsed the way a
-   browser parses them.
+c  Plans drawn on the canvas (results/v9/workflow_builder_canvas_roundtrip.json):
+   per plan, whether the plan and the layout the page posted after a load equal
+   what it posted before, whether the server keeps what was posted, whether one
+   edit is carried and nothing else changed, and whether two runs of the loaded
+   plan from the Run button give the same outcomes and the same statistics, on
+   each of two sessions. Every cell of the table is drawn; a cell is never
+   empty (a plan with no completed step would be drawn in amber with its count).
 
 Run from the figures/src directory:  python3 make_fig3_builder_v9.py
 """
@@ -33,6 +35,14 @@ FLAGS = [("plan", "Plan\nafter round trip"), ("layout", "Layout\nafter round tri
          ("statistics_engine", "Statistics\nA = B"), ("statistics_round", "Statistics\nA = C")]
 GROUPS = [(0, 2, "saved and loaded"), (2, 6, "two runs of the original plan (A = B); original against reloaded (A = C)")]
 FLOOR = 1e-12
+CANVAS_NAME = {"diversity": "Diversity and PERMANOVA", "metabolome": "Metabolome: PCA, diversity, markers", "markers": "Volcano, heatmap, UMAP",
+               "coupled": "Cross-correlation, Mantel, Procrustes", "adjusted": "Layer association, partial Mantel, adjusted association",
+               "taxa": "Rarefaction, taxonomy bar, enterotype, dysbiosis index"}
+CFLAGS = [("plan", "Plan\nA = B"), ("layout", "Layout\nA = B"), ("stored", "Server\nkeeps it"), ("edit", "Edit carried\nexactly"),
+          ("out1", "Outcomes\nrun 2 = run 1"), ("stat1", "Statistics\nrun 2 = run 1"), ("out2", "Outcomes\nrun 2 = run 1"), ("stat2", "Statistics\nrun 2 = run 1")]
+CGROUPS = [(0, 2, "saved and loaded"), (2, 4, "one edit"),
+           (4, 6, "run twice: Multi-omics"), (6, 8, "run twice: HMP2/IBDMDB")]
+CSESSIONS = ["multi-omics", "hmp2-ibd-multi-omics"]
 
 
 def value(row: dict, column: int) -> bool:
@@ -110,38 +120,44 @@ def main() -> None:
               fontsize=FS - 1.0, frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0.0, -0.03), handlelength=0.8, handleheight=0.8,
               columnspacing=1.4, borderaxespad=0.0)
 
-    # ── c: the engine against itself, before and after the two fixes ──
-    for j, title in enumerate(("Same Procrustes fit, five times\nstatistic against the first fit", "Execution stream with empty cells\nframes a browser's parser rejects")):
-        ax = fig.add_subplot(gs[2, j])
-        panel_label(ax, "c", dx=(-0.16 if j == 0 else 0.0), dy=0.0) if j == 0 else None
-        if j == 0:
-            for k, label in enumerate(("before", "after")):
-                vals = da["procrustes"][label]["m2"]
-                colour = RED if k == 0 else GREEN
-                for i, v in enumerate(vals[1:], start=1):
-                    dev = abs(v - vals[0])
-                    x = k + 1 + (i - 2.5) * 0.17
-                    if dev == 0:
-                        ax.plot(x, FLOOR, marker="s", markersize=3.0, color=colour, markeredgecolor="white", markeredgewidth=0.4, linestyle="none")
-                    else:
-                        ax.plot(x, dev, marker="o", markersize=3.8, color=colour, markeredgecolor="white", markeredgewidth=0.4, linestyle="none")
-            ax.set_yscale("log"); ax.set_ylim(FLOOR / 2.5, 6e-6)
-            ax.yaxis.set_minor_locator(plt.NullLocator())
-            ax.set_yticks([1e-11, 1e-9, 1e-7])
-            ax.set_xticks([1, 2]); ax.set_xticklabels(["before the fixes", "shipped"], fontsize=FS - 0.5)
-            ax.set_ylabel("Distance of m2 from the first fit", fontsize=FS - 0.5)
-            ax.text(2, 4e-7, "fits two to five identical to the first\n(squares identical to the first fit to machine precision)", ha="center", va="bottom", fontsize=FS - 1.0, color=GRAY, linespacing=1.15)
-        else:
-            for k, label in enumerate(("before", "after")):
-                rej = da["event_stream"][label]["frames_the_browser_rejects"]
-                ax.bar(k, rej, color=(RED if k == 0 else GREEN), width=0.5)
-                ax.text(k, rej + 0.12, f"{rej} of {da['event_stream'][label]['frames']}", ha="center", va="bottom", fontsize=FS - 0.5, color=INK)
-            ax.set_xticks([0, 1]); ax.set_xticklabels(["before the fixes", "shipped"], fontsize=FS - 0.5)
-            ax.set_ylim(0, 3.6); ax.set_yticks([0, 1, 2, 3]); ax.set_ylabel("Frames a browser's parser rejects (count)", fontsize=FS - 0.5)
-        ax.set_title(title, fontsize=FS - 0.5, color=INK, pad=3, linespacing=1.2)
-        ax.tick_params(axis="y", labelsize=FS - 0.5)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
+    # ── c: plans drawn on the canvas, saved and loaded through the page's own controls ──
+    cv = load(RES / "v9" / "workflow_builder_canvas_roundtrip.json")
+    ax = fig.add_subplot(gs[2, :])
+    panel_label(ax, "c", dx=-0.075, dy=0.0)
+    crows = cv["plans"]
+    nc = len(crows)
+    cys = list(range(nc))[::-1]
+    ctop = nc - 0.5
+    ax.set_xlim(0, 12.6); ax.set_ylim(-1.7, ctop + 3.0)
+    ccols = [4.75 + 0.8 * i for i in range(len(CFLAGS))]
+    for i, (_, label) in enumerate(CFLAGS):
+        ax.text(ccols[i], ctop + 1.25, label, ha="center", va="center", fontsize=FS - 1.1, color=INK, linespacing=1.15)
+    for col0, col1, name in CGROUPS:
+        ax.plot([ccols[col0] - 0.4, ccols[col1 - 1] + 0.4], [ctop + 2.0] * 2, color=GRAY, linewidth=0.6)
+        ax.text((ccols[col0] + ccols[col1 - 1]) / 2, ctop + 2.2, name, ha="center", va="bottom", fontsize=FS - 1.0, color=GRAY)
+    ax.text(11.75, ctop + 1.25, "Steps\n(statistics compared)", ha="center", va="center", fontsize=FS - 1.1, color=INK, linespacing=1.15)
+    for y, row in zip(cys, crows):
+        per = row["runs"]["per_session"]
+        n_id = [sum(1 for x in per[s]["steps"] if x.get("summary_identical")) for s in CSESSIONS]
+        n_cmp = [sum(1 for x in per[s]["steps"] if "summary_identical" in x) for s in CSESSIONS]
+        vals = [row["identity"]["plan_equal"], row["identity"]["layout_equal"], row["stored_equals_posted"],
+                row["edit"]["expected_plan_equals"] and row["edit"]["expected_layout_equals"],
+                per[CSESSIONS[0]]["outcomes_equal"], n_cmp[0] > 0 and n_id[0] == n_cmp[0],
+                per[CSESSIONS[1]]["outcomes_equal"], n_cmp[1] > 0 and n_id[1] == n_cmp[1]]
+        refused = any(x.get("outcome_1") != "step_complete" for s in CSESSIONS for x in per[s]["steps"])
+        colour = AMBER if refused else INK
+        ax.text(0.1, y, CANVAS_NAME.get(row["plan"], row["plan"]), ha="left", va="center", fontsize=FS, color=colour)
+        for i, v in enumerate(vals):
+            ax.add_patch(Rectangle((ccols[i] - 0.24, y - 0.24), 0.48, 0.48, facecolor=(GREEN if v else RED), edgecolor="none"))
+        ax.text(11.75, y, f"{row['n_steps']}  ({n_cmp[0]}; {n_cmp[1]})", ha="center", va="center", fontsize=FS - 0.8, color=INK)
+    ax.text(12.5, -1.6, "in parentheses: steps whose statistics were compared, Multi-omics; HMP2/IBDMDB", ha="right", va="bottom", fontsize=FS - 1.1, color=GRAY)
+    ax.set_yticks([]); ax.set_xticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    handles = [Rectangle((0, 0), 1, 1, facecolor=GREEN), Rectangle((0, 0), 1, 1, facecolor=RED), Rectangle((0, 0), 1, 1, facecolor=AMBER)]
+    ax.legend(handles, ["identical", "different", "a step refused, with its reason, in both runs alike"],
+              fontsize=FS - 1.0, frameon=False, ncol=3, loc="upper left", bbox_to_anchor=(0.0, -0.04), handlelength=0.8, handleheight=0.8,
+              columnspacing=1.4, borderaxespad=0.0)
     save(fig, "Fig3_builder")
 
 

@@ -39,7 +39,7 @@ software source is in
 
 ## Platform facts referenced by the manuscript
 
-- 80 Agent modules registered at software commit `1bb3a27` (registry:
+- 80 Agent modules registered at software commit `d275bdf` (the registry file is unchanged since `1bb3a27`; registry:
   `backend/app/agent/module_registry.py` in the software repo; dump written
   by `scripts/dump_registry_v9.py` inside the backend image:
   `results/v9/module_registry_dump.json`; categories: 8 preprocessing,
@@ -58,10 +58,18 @@ software source is in
   execution), nine playbooks (four of them the eight-step multi-omics
   protocol), and the Workflow Builder (a canvas whose saved workflows are
   plans: save, list, load and re-run; `results/v9/workflow_builder_equivalence.json`
-  records the round trip, three runs per playbook; the same record made on
+  records the round trip through the API path, three runs per playbook; the same record made on
   the workflow's x86 runner and compared with the arm64 one over every
   step that completed on both hosts is
-  `results/v9/workflow_builder_equivalence_x86.json`).
+  `results/v9/workflow_builder_equivalence_x86.json`; the round trip through the page's own
+  controls on six plans drawn on the canvas, with two runs of each loaded plan per session, is
+  `results/v9/workflow_builder_canvas_roundtrip.json`, written by `scripts/workflow_builder_canvas_roundtrip.py`).
+  The preview's corrections and refusals were compared with the live replays of the five paper
+  plans step by step (`results/paper_plan_provenance/PREVIEW_VS_RUN.json`, at `d275bdf`; the same
+  the two agree on every step the replays reached except those that failed inside their modules),
+  and the executor's retry was measured on planted failures through the live endpoints
+  (`results/v9/retry_live.json`, `scripts/retry_live.py`; the tests that hold the retry's properties
+  are in the software repository's `backend/tests`).
   Every plan the interface proposes is shown, before confirmation, with what
   the executor will change in it and which steps it will refuse on the session's
   data (`POST /agent/preview`; Supplementary Fig. 6); a paper plan also names
@@ -84,13 +92,18 @@ software source is in
   The matrix's per-dataset column mappings were derived a second time by one
   blind session given only the metadata summaries (54 of 72 roles agree), and
   the whole matrix was then run again under that second derivation, in the
-  backend image of the release commit with the same driver
+  backend image of `d275bdf` with the same driver
   (`results/v9/matrix_mapping_second/`, the 720 re-run cells under
   `sensitivity/`; `scripts/matrix_mapping_second.py`). Whether every commit that
-  fixed a defect the matrix exposed is contained in the release commit whose
-  record is distributed is computed by `scripts/fix_ancestry.py`
-  (`results/v9/fix_ancestry.json`; the column "In the release commit" of the
-  defects table).
+- Two reimplementations held to their reference software: sparse CCA against
+  PMA's `CCA` and the singular value decomposition at its unpenalised limit,
+  Procrustes against `vegan::protest` under one permutation set
+  (`results/v9/reference_equivalence/`; the tests are in the software
+  repository's `backend/tests`).
+- Completed cells read a second time by one blind session: the 74 completed cells
+  of the Multi-omics dataset (`results/v9/matrix_completed_second_reading/`), then
+  a stratified random sample of ten completed cells per dataset drawn under a
+  pre-registration (`results/v9/matrix_completed_second_reading_sample/`).
 - Which modules state in their result what computed it: every module run
   once more through the matrix driver in the backend image at the release
   commit and its whole result searched for an engine statement

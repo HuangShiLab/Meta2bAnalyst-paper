@@ -1,0 +1,468 @@
+{
+ "seed": 20261229,
+ "per_dataset": 10,
+ "record": "/tmp/m2b_dev/matrix_k_merged/results.jsonl",
+ "population": {
+  "microbiome": 43,
+  "metabolome": 23,
+  "multi-omics": 74,
+  "multi-site-multi-omics": 67,
+  "crc-shotgun": 34,
+  "2brad-m-example": 67,
+  "humann3-page-example": 22,
+  "hmp2-ibd-multi-omics": 64,
+  "metacardis-cardiometabolic": 65
+ },
+ "cells": [
+  {
+   "dataset": "microbiome",
+   "module": "aldex2",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "microbiome",
+   "module": "anosim",
+   "elapsed_s": 1.2
+  },
+  {
+   "dataset": "microbiome",
+   "module": "causal_effect",
+   "elapsed_s": 1.4
+  },
+  {
+   "dataset": "microbiome",
+   "module": "imputation",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "microbiome",
+   "module": "metabolic_contribution",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "microbiome",
+   "module": "microbiome_alpha",
+   "elapsed_s": 0.2
+  },
+  {
+   "dataset": "microbiome",
+   "module": "microbiome_nmds",
+   "elapsed_s": 1.0
+  },
+  {
+   "dataset": "microbiome",
+   "module": "permanova_strata",
+   "elapsed_s": 3.9
+  },
+  {
+   "dataset": "microbiome",
+   "module": "songbird",
+   "elapsed_s": 2.0
+  },
+  {
+   "dataset": "microbiome",
+   "module": "spiec_easi",
+   "elapsed_s": 31.1
+  },
+  {
+   "dataset": "metabolome",
+   "module": "batch_correction",
+   "elapsed_s": 7.0
+  },
+  {
+   "dataset": "metabolome",
+   "module": "causal_effect",
+   "elapsed_s": 5.0
+  },
+  {
+   "dataset": "metabolome",
+   "module": "differential_prevalence",
+   "elapsed_s": 5.9
+  },
+  {
+   "dataset": "metabolome",
+   "module": "metabolome_marker",
+   "elapsed_s": 2.4
+  },
+  {
+   "dataset": "metabolome",
+   "module": "normalization",
+   "elapsed_s": 1.0
+  },
+  {
+   "dataset": "metabolome",
+   "module": "outlier_detection",
+   "elapsed_s": 0.5
+  },
+  {
+   "dataset": "metabolome",
+   "module": "permanova",
+   "elapsed_s": 1.1
+  },
+  {
+   "dataset": "metabolome",
+   "module": "power_analysis",
+   "elapsed_s": 0.2
+  },
+  {
+   "dataset": "metabolome",
+   "module": "umap",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "metabolome",
+   "module": "validation_plan",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "aldex2",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "cross_site_permanova",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "enterotype",
+   "elapsed_s": 0.7
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "gbdt_interaction",
+   "elapsed_s": 2.0
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "integration_strategy",
+   "elapsed_s": 2.6
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "metabolic_contribution",
+   "elapsed_s": 0.9
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "omics_qc",
+   "elapsed_s": 3.2
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "permanova",
+   "elapsed_s": 2.9
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "procrustes",
+   "elapsed_s": 2.4
+  },
+  {
+   "dataset": "multi-omics",
+   "module": "songbird",
+   "elapsed_s": 2.4
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "ancom_bc",
+   "elapsed_s": 102.8
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "anosim",
+   "elapsed_s": 1.0
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "batch_correction",
+   "elapsed_s": 4.8
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "envfit",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "imputation",
+   "elapsed_s": 0.7
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "microbiome_nmds",
+   "elapsed_s": 1.8
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "microbiome_pcoa",
+   "elapsed_s": 1.8
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "mimenet",
+   "elapsed_s": 8.0
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "spls",
+   "elapsed_s": 5.6
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "wgcna",
+   "elapsed_s": 16.4
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "anosim",
+   "elapsed_s": 0.8
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "imputation",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "microbiome_nmds",
+   "elapsed_s": 0.8
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "omics_qc",
+   "elapsed_s": 0.6
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "permanova_strata",
+   "elapsed_s": 1.3
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "sample_linkage",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "tsne",
+   "elapsed_s": 9.1
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "umap",
+   "elapsed_s": 1.8
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "upset",
+   "elapsed_s": 2.7
+  },
+  {
+   "dataset": "crc-shotgun",
+   "module": "wgcna",
+   "elapsed_s": 10.6
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "causal_effect",
+   "elapsed_s": 2.2
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "cross_omics_gbdt",
+   "elapsed_s": 25.1
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "gbdt_interaction",
+   "elapsed_s": 1.9
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "imputation",
+   "elapsed_s": 1.8
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "layer_association",
+   "elapsed_s": 4.2
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "rda",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "snf",
+   "elapsed_s": 3.4
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "sparse_cca",
+   "elapsed_s": 20.0
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "spls",
+   "elapsed_s": 3.7
+  },
+  {
+   "dataset": "2brad-m-example",
+   "module": "umap",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "metabolite_class_enrichment",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "metabolome_alpha",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "metabolome_pca",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "omics_qc",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "outlier_detection",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "permanova",
+   "elapsed_s": 0.8
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "permanova_strata",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "report_generator",
+   "elapsed_s": 1.2
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "validation_plan",
+   "elapsed_s": 0.3
+  },
+  {
+   "dataset": "humann3-page-example",
+   "module": "wgcna",
+   "elapsed_s": 4.2
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "ancom_bc",
+   "elapsed_s": 7.8
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "cross_site_network",
+   "elapsed_s": 37.4
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "cross_site_permanova",
+   "elapsed_s": 0.7
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "heatmap",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "maaslin3",
+   "elapsed_s": 4.3
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "mantel_test",
+   "elapsed_s": 0.5
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "metabolome_pca",
+   "elapsed_s": 1.8
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "mmvec",
+   "elapsed_s": 23.8
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "permanova_strata",
+   "elapsed_s": 3.6
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "sample_linkage",
+   "elapsed_s": 3.7
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "batch_correction",
+   "elapsed_s": 3.8
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "diablo",
+   "elapsed_s": 23.5
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "dysbiosis_index",
+   "elapsed_s": 0.6
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "enterotype",
+   "elapsed_s": 2.9
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "imputation",
+   "elapsed_s": 0.4
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "network_sparcc",
+   "elapsed_s": 1.2
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "opls_da",
+   "elapsed_s": 5.2
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "permanova_strata",
+   "elapsed_s": 30.3
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "rda",
+   "elapsed_s": 3.6
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "snf",
+   "elapsed_s": 4.3
+  }
+ ]
+}

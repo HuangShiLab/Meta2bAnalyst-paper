@@ -1,0 +1,77 @@
+{
+ "n_read": 90,
+ "defects": [
+  {
+   "dataset": "multi-omics",
+   "module": "enterotype",
+   "what": "The PCoA statistics claim that the two retained axes explain all of the variance, which is impossible for a 261-sample Jaccard ordination of 45 features.",
+   "evidence": "variance_explained_pct [73.66038, 26.33962] sums to exactly 100.0 and is just the two recorded eigenvalues [1.22849, 0.43928] rescaled to their own sum (1.22849/1.66777 = 0.7366); two axes cannot carry 100% of the variance of a 261-sample, 45-feature PCoA unless the ordination had rank 2, which the data cannot produce."
+  },
+  {
+   "dataset": "metacardis-cardiometabolic",
+   "module": "enterotype",
+   "what": "The PCoA statistics claim that the two retained axes explain all of the variance, which is impossible for an 843-sample Jaccard ordination of 729 features.",
+   "evidence": "variance_explained_pct [75.02724, 24.97276] sums to exactly 100.0 and is just the two recorded eigenvalues [28.10703, 9.3554] rescaled to their own sum; n_samples 843 with n_features 729 cannot yield a rank-2 ordination, so two axes cannot explain 100%."
+  },
+  {
+   "dataset": "multi-site-multi-omics",
+   "module": "wgcna",
+   "what": "The module bookkeeping does not reconcile: 95 modules with 3394 assigned features are claimed, but the recorded module_sizes and module_membership list only 40 modules covering 2214 features.",
+   "evidence": "n_modules 95, n_features_assigned 3394, n_features_unassigned 63 (3394+63 = 3457 = n_features); module_sizes has exactly 40 unmarked entries summing to 2214, leaving 1180 assigned features in 55 modules not listed (avg 21.5), while trait_correlations shows '<95 keys>' and cross_layer n_pairs_tested 203870 = 2146 x 95 confirming 95 modules exist; the sibling crc-shotgun wgcna record lists all of its modules, so the 40-module listing is not a documented top-N."
+  },
+  {
+   "dataset": "hmp2-ibd-multi-omics",
+   "module": "mmvec",
+   "what": "The reported cross-validation error is of order 10^13-10^14, which cannot arise from the count/composition-scale metabolite targets a multinomial mmvec model predicts.",
+   "evidence": "cv_mae 59854225235536.984 and baseline_mae 49593850925662.375 imply empirical and predicted metabolite values of order 10^13-10^14 per sample of the 2000 x 106 metabolome table; q2 -0.20689 = 1 - cv_mae/baseline_mae confirms both numbers are on that scale (not a single mistyped field), and relative-abundance targets are bounded by 1 while no metabolome assay carries 10^13-10^14 counts per sample."
+  }
+ ],
+ "unjudgeable": [
+  {"dataset": "microbiome", "module": "anosim", "why": "the summary records only the result key names (r_statistic, pvalue, n_permutations, etc.) plus bookkeeping; no statistic values are recorded to check"},
+  {"dataset": "microbiome", "module": "causal_effect", "why": "only result key names (estimate, weights, balance_table, ps_overlap) are recorded, no numbers"},
+  {"dataset": "microbiome", "module": "imputation", "why": "only result key names are recorded, no values"},
+  {"dataset": "microbiome", "module": "microbiome_nmds", "why": "stress and coordinates appear only as key names; no values recorded"},
+  {"dataset": "microbiome", "module": "spiec_easi", "why": "n_edges, best_lambda, stability_scores etc. appear only as key names; no values recorded"},
+  {"dataset": "metabolome", "module": "batch_correction", "why": "only result key names are recorded, no values"},
+  {"dataset": "metabolome", "module": "causal_effect", "why": "only result key names are recorded, no values"},
+  {"dataset": "metabolome", "module": "normalization", "why": "only result key names are recorded, no values"},
+  {"dataset": "metabolome", "module": "outlier_detection", "why": "only result key names are recorded, no values"},
+  {"dataset": "metabolome", "module": "permanova", "why": "pseudo_f, pvalue, df keys are listed but no values are recorded"},
+  {"dataset": "metabolome", "module": "umap", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-omics", "module": "cross_site_permanova", "why": "sites/screen results are referenced only as key names; no values recorded"},
+  {"dataset": "multi-omics", "module": "gbdt_interaction", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-omics", "module": "permanova", "why": "pseudo_f, pvalue, df keys are listed but no values are recorded"},
+  {"dataset": "multi-site-multi-omics", "module": "anosim", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-site-multi-omics", "module": "batch_correction", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-site-multi-omics", "module": "imputation", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-site-multi-omics", "module": "microbiome_nmds", "why": "only result key names are recorded, no values"},
+  {"dataset": "multi-site-multi-omics", "module": "microbiome_pcoa", "why": "only result key names are recorded, no values"},
+  {"dataset": "crc-shotgun", "module": "anosim", "why": "only result key names are recorded, no values"},
+  {"dataset": "crc-shotgun", "module": "imputation", "why": "only result key names are recorded, no values"},
+  {"dataset": "crc-shotgun", "module": "microbiome_nmds", "why": "only result key names are recorded, no values"},
+  {"dataset": "crc-shotgun", "module": "tsne", "why": "only result key names are recorded, no values"},
+  {"dataset": "crc-shotgun", "module": "umap", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "causal_effect", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "cross_omics_gbdt", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "gbdt_interaction", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "imputation", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "rda", "why": "only result key names are recorded, no values"},
+  {"dataset": "2brad-m-example", "module": "sparse_cca", "why": "canonical correlations and p-values appear only as key names; no values recorded"},
+  {"dataset": "2brad-m-example", "module": "umap", "why": "only result key names are recorded, no values"},
+  {"dataset": "humann3-page-example", "module": "metabolite_class_enrichment", "why": "n_significant and n_tested appear only as key names alongside a status/message; no values recorded"},
+  {"dataset": "humann3-page-example", "module": "metabolome_pca", "why": "only result key names are recorded, no values"},
+  {"dataset": "humann3-page-example", "module": "outlier_detection", "why": "only result key names are recorded, no values"},
+  {"dataset": "humann3-page-example", "module": "permanova", "why": "pseudo_f, pvalue, df keys are listed but no values are recorded"},
+  {"dataset": "humann3-page-example", "module": "report_generator", "why": "n_analyses and size_bytes appear only as key names; no values recorded"},
+  {"dataset": "hmp2-ibd-multi-omics", "module": "cross_site_network", "why": "edges_per_site, site_hubs etc. appear only as key names (plus a feature-cap warning); no values recorded"},
+  {"dataset": "hmp2-ibd-multi-omics", "module": "cross_site_permanova", "why": "only result key names are recorded, no values"},
+  {"dataset": "hmp2-ibd-multi-omics", "module": "heatmap", "why": "only result key names are recorded, no values"},
+  {"dataset": "hmp2-ibd-multi-omics", "module": "maaslin3", "why": "n_significant and its abundance/prevalence splits appear only as key names; no values recorded"},
+  {"dataset": "hmp2-ibd-multi-omics", "module": "metabolome_pca", "why": "only result key names are recorded, no values"},
+  {"dataset": "metacardis-cardiometabolic", "module": "batch_correction", "why": "only result key names are recorded, no values"},
+  {"dataset": "metacardis-cardiometabolic", "module": "imputation", "why": "only result key names are recorded, no values"},
+  {"dataset": "metacardis-cardiometabolic", "module": "network_sparcc", "why": "only result key names are recorded, no values"},
+  {"dataset": "metacardis-cardiometabolic", "module": "rda", "why": "only result key names are recorded, no values"}
+ ],
+ "rule_note": "A defect was recorded only where a number in the result is impossible or internally inconsistent for the stated data and parameters (two PCoA axes summing to exactly 100% explained variance, module counts that do not reconcile, an MAE impossible for the model's target scale); results whose summaries record only result-key names were listed as unjudgeable, and plausible oddities that check out arithmetically or are explained by recorded settings (p-values rounded to 0.0, zero significance explained by the 1.0 effect threshold, fold-averaged vs pooled error rates, feature caps, documented fallbacks) were not counted as defects."
+}

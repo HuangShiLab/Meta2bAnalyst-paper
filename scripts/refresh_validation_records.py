@@ -28,7 +28,7 @@ def main() -> int:
     ap.add_argument("--snapshot", required=True)
     ap.add_argument("--pytest-log", required=True)
     ap.add_argument("--planner-collected", type=int, required=True, help="tests collected by pytest --collect-only on backend/tests/test_planner*.py")
-    ap.add_argument("--e2e-log", action="append", required=True, help="local Playwright logs (the development stack, then the no-key stack); may be repeated")
+    ap.add_argument("--e2e-log", action="append", required=True, help="local Playwright logs (each against the no-key stack); may be repeated")
     ap.add_argument("--e2e-github-log", required=True)
     ap.add_argument("--e2e-github-run", required=True)
     ap.add_argument("--acceptance-log", required=True)
@@ -86,24 +86,27 @@ def main() -> int:
     dev_flows = sum(parts[0][k] for k in ("passed", "skipped", "failed"))
     nokey_flows = sum(parts[1][k] for k in ("passed", "skipped", "failed")) if len(parts) > 1 else 0
     # passed, skipped and failed are counted from the logs; the skip is named with its cause (round-3 review)
-    # the hosted run is smaller because its workflow runs four specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain);
-    # the upload, playbook and saved-paper-plan specs run on the development stack only (round-4 review, R3-m12)
-    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the release commit: {local['passed']} passed, "
+    # the hosted run recorded here is smaller because its workflow ran four specs (the analysis page, the Workflow Builder, MCP access and the
+    # paper2agent chain); the upload, playbook, saved-paper-plan, canvas round-trip and My Data paging specs ran on the no-key stack only (round-4 review, R3-m12)
+    n_specs = len(local["per_spec"])
+    sentence = (f"Browser-level end-to-end tests drove the real interface against a stack built from the released sources: {local['passed']} passed, "
                 f"{local['skipped']} skipped for lack of a language-model key (the paper2agent full chain, on the no-key stack and the hosted runner alike) "
-                f"and none failed, {local['total']} flows in all; the hosted continuous-integration run of the same commit passed {github['passed']} of {github['total']} with the same skip, "
-                f"its workflow running four of the seven specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook and saved-plan specs running on the development stack.")
+                f"and none failed, {local['total']} flows in all; the hosted continuous-integration run of the same sources passed {github['passed']} of {github['total']} with the same skip, "
+                f"its workflow running four of the {n_specs} specs (the analysis page, the Workflow Builder, MCP access and the paper2agent chain), the upload, playbook, "
+                f"saved-plan, canvas round-trip and My Data paging specs running on the no-key stack only.")
     if local["failed"] or local["did_not_run"] or local["skipped"] != 1 or github["failed"]:
         sys.exit(f"the end-to-end logs are not clean: local {local}, github {github}")
     e2e = {
-        "_meta": (f"Playwright browser end-to-end suite of the software repository on {a.date}, software commit {a.commit}. Local: the development "
-                  f"stack (http://localhost:8080) for upload, modules, playbooks, paper_saved_plan, workflow_builder and mcp_access ({dev_flows} flows), and a "
-                  f"throwaway stack without a language-model key (http://localhost:8180) for paper2agent ({nokey_flows} flows; the full chain needs a key and is "
-                  "skipped there). Hosted: GitHub Actions run of the E2E (live stack) workflow on the same commit, whose runner has no key either. "
-                  "The run recorded here was made with the machine idle, after the acceptance matrix and the backend suite of the same commit "
-                  "had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of the paper on the x86 runner; "
-                  "its record is results/v9/workflow_builder_equivalence_x86.json."),
+        "_meta": (f"Playwright browser end-to-end suite of the software repository on {a.date}, software commit {a.commit}. Local: a throwaway stack "
+                  f"without a language-model key (http://localhost:8180; the development stack has a key and is never driven by this suite) for upload, modules, "
+                  f"playbooks, paper_saved_plan, workflow_builder, mcp_access and my_data_paging ({dev_flows} flows), and for paper2agent and "
+                  f"workflow_builder_canvas_roundtrip ({nokey_flows} flows; the full paper2agent chain needs a key and is skipped there). Hosted: GitHub Actions "
+                  "run of the E2E (live stack) workflow on the same commit, whose runner has no key either and whose workflow ran four of the specs at this commit "
+                  "(modules, workflow_builder, mcp_access and paper2agent). The run recorded here was made with the machine idle, after the acceptance matrix and "
+                  "the backend suite of the same commit had finished. The hosted workflow's second job, round-trip-x86, repeats the Workflow Builder round trip of "
+                  "the paper on the x86 runner; its record is results/v9/workflow_builder_equivalence_x86.json."),
         "date": a.date, "software_commit": a.commit,
-        "command": "E2E_BASE_URL=http://localhost:8080 npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts --workers=1; E2E_BASE_URL=http://localhost:8180 npx playwright test e2e/paper2agent.spec.ts --workers=1",
+        "command": "E2E_BASE_URL=<stack> npx playwright test e2e/upload.spec.ts e2e/modules.spec.ts e2e/playbooks.spec.ts e2e/paper_saved_plan.spec.ts e2e/workflow_builder.spec.ts e2e/mcp_access.spec.ts e2e/my_data_paging.spec.ts --workers=1; E2E_BASE_URL=<stack> npx playwright test e2e/paper2agent.spec.ts e2e/workflow_builder_canvas_roundtrip.spec.ts --workers=1",
         "total": total, "passed": local["passed"], "failed": 0, "skipped": local["skipped"], "local": local,
         "github": {"run": a.e2e_github_run, **github, **({"round_trip_x86_job": a.github_x86_job} if a.github_x86_job else {})},
         "skipped_flows": ["e2e/paper2agent.spec.ts: full chain PDF -> plan -> confirm -> streamed execution (needs a language-model key)"],

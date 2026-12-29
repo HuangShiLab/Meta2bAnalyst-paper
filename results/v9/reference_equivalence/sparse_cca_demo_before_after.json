@@ -1,0 +1,36 @@
+{
+ "_meta": {
+  "what": "what the sparse CCA module reports on the bundled Multi-omics demo (261 samples; 45 genera; the 300 highest-variance metabolites, the executor's ceiling), before and after its rewrite",
+  "how": "run_sparse_cca_analysis called directly inside the deployment image with the backend/app of each commit mounted read-only (1bb3a27 and the evidence commit), 99 permutations",
+  "before_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "after_commit": "b042eae3723af3706fe954bcc042aa4bc48c2aae"
+ },
+ "before": {
+  "n_samples": 261,
+  "n_microbiome_features": 45,
+  "n_metabolome_features": 300,
+  "canonical_correlations": [
+   7.316363278199443,
+   -7.263500262977924
+  ],
+  "pvalues": [
+   0.0,
+   1.0
+  ],
+  "method": null
+ },
+ "after": {
+  "n_samples": 261,
+  "n_microbiome_features": 45,
+  "n_metabolome_features": 300,
+  "canonical_correlations": [
+   0.7849838735506108,
+   0.7159627196175736
+  ],
+  "pvalues": [
+   0.0,
+   0.0
+  ],
+  "method": "PMD with L1 bounds on standardised blocks (PMA::CCA), NumPy"
+ }
+}

@@ -1,6 +1,6 @@
-# Supplementary Tables (generated from frozen evidence; do not edit)
+# Supplementary Tables (generated from the study's records; do not edit)
 
-## Table S1. The module library as the planner evaluation read it (66 modules at software commit 5d5039b): description, required inputs and implementation provenance; the shipped registry is the later table of the same name with 80 modules
+## Table S1. The module library as the planner evaluation read it (66 modules): description, required inputs and implementation provenance; the registry of the software under test is the later table of the same name with 80 modules
 
 **Table S1. The Meta2bAnalyst module library (n = 66).**
 Every module carries a typed registry specification (inputs, parameter schema, outputs, statistical constraints) that drives planning, validation, and the interface; a module is plannable only when both its specification and executor binding exist. Implementation provenance distinguishes modules that invoke the original R package through the embedded-R (rpy2) bridge from pure-Python re-implementations of named methods and native implementations.
@@ -96,7 +96,7 @@ Every module carries a typed registry specification (inputs, parameter schema, o
 | `upset` | UpSet plot of feature-set intersections across groups (shared vs group-specific prevalent features). | microbiome + metadata | Python implementation |
 | `volcano` | Volcano plot of differential abundance (effect size vs significance) from marker discovery. | data + metadata | Native |
 
-*Full specifications (parameter schemas and statistical constraints for every module) are distributed with the source (`backend/app/agent/module_registry.py`); the frozen dump and the executor dispatch map used here are `results/module_registry_dump.json` and `results/module_service_map.json`.*
+*Full specifications (parameter schemas and statistical constraints for every module) ship with the source (`backend/app/agent/module_registry.py`); the frozen dump and the executor dispatch map used here are `results/module_registry_dump.json` and `results/module_service_map.json`.*
 
 ## Table S2. Development benchmark: the 50 requests with reference sets and session contexts
 
@@ -225,7 +225,7 @@ The language-model planner with the session context is added below the table as 
 
 ## Table S5. The request sets: composition
 
-A session file is a file-name preset of the platform session (the uploaded files) a request assumes; elsewhere a platform session is a user's uploaded data and an agent session an isolated language-model session under a written brief. Second labels are the labels agreed by two independent sessions (25).
+A session file is a file-name preset of the platform session (the uploaded files) a request assumes; elsewhere a platform session is a user's uploaded data and an agent session an isolated language-model session under a written brief. Second labels are the labels agreed by two independent sessions (26).
 
 | Set | Requests | Sources | To plan (first labels) | To refuse (first labels) | To plan / to refuse (second labels) | English | Chinese | Microbiome-only | Metabolome-only | Two-omics | No data | Modules referenced |
 |------|------|------|------|------|------|------|------|------|------|------|------|------------------------------------------------------------|
@@ -243,15 +243,15 @@ A session file is a file-name preset of the platform session (the uploaded files
 | Set | Author | Papers chosen by | Record of the item file |
 |------|------|---------------------|------------------------------------------------------------|
 | A | working session | development working session; source texts not kept | Held-out planning-accuracy benchmark (round 15, 2026-12-13). Items are derived from the Methods sections of published studies that were NOT used to author or tune the 50-request development benchmark: Moving Pictures (Caporaso et al. 2011, Genome Biol), EMP release 1 (Thompson et al. 2017, Nature), American Gut Project (McDonald et al. 2018, mSystems), Thomas et al. 2019 (Nat Med, CRC shotgun), Li et al. 2025 (Front Microbiol, osteosarcoma microbiome-metabolome), Cosma et al. 2025/2026 (PLoS ONE, cross-omics prediction), plus two method-name-anchored cross-omics requests whose method provenance is a 2025 field review (PMC12010094). Each item records the verbatim source sentence (or its faithful translation into the query language). Reference module sets contain exactly the modules the query names; refusal items name analyses that are genuinely outside the platform (absent module or absen |
-| B | isolated session | prescribed searches given in the session's brief (51) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
-| C | isolated session | prescribed searches given in the session's brief (51) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
-| D | isolated session | prescribed searches given in the session's brief (51) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
-| E | isolated session | prescribed searches given in the session's brief (51) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
-| F | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-14 by an isolated session that received only the module catalogue, the reference rule and the four prescribed searches. Each search was run once through the Europe PMC REST API (sorted by publication date, most recent first) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 2 (1 result skipped: review); search 2 qualified at rank 11 (10 skipped: 1 already taken as P1 and carrying a microbiome layer, 3 further papers carrying a microbiome layer, 5 judged not to be metabolomics studies because metabolomics was only an auxiliary assay in a study of another kind, 1 with no Methods section in the JATS full text); search 3 qualified at rank 2 (1 skipped: the paper already taken as P1); search 4 qualified at rank 7 (6 skipped: 5 reviews, 1 whose JATS Methods contain no analysis steps because they are delegated to supporting infor |
-| G | isolated session | prescribed searches, fixed in a committed brief | Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); sea |
-| H | isolated session | prescribed searches, fixed in a committed brief | Authored 2026-12-16 by an isolated session that was given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches; no planner output, no item of any earlier set and no project code was consulted. Each search was run exactly once against the Europe PMC REST API (open access, full text, FIRST_PDATE 2024-07-01 to 2026-11-30, sorted P_PDATE_D desc) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 8 (seven candidates skipped: three reviews, one paper whose Methods contained fewer than five statistical or bioinformatic analysis steps, three papers failing the layer requirement); search 2 qualified at rank 7 (six skipped: one paper on the exclusion list, two reviews, three failing the layer requirement); search 3 qualified at rank 5 (four skipped: two papers on the exclusion list, one review, one failing the laye |
+| B | isolated session | prescribed searches given in the session's brief (52) | Held-out benchmark B. Authored 2026-12-14 by an isolated agent session that was given only the module catalogue and the source papers (blind to the platform's planner internals and to all earlier benchmark items and results). Procedure: the six prescribed web searches were run in order (searches 2 and 6 needed one rephrased retry because the first result lists contained only reviews or methods-development papers); for each search the first open-access primary research article with PMC/Europe PMC full text and a Methods section containing at least four analysis steps was taken, giving six papers (P1 Liu 2025, P2 Aya 2025, P3 Vogel 2025, P4 Xie 2023, P5 Nishimoto 2023, P6 Azaroual 2022; the year tokens in the queries acted only as search hints). For each paper the Methods were read and every distinct statistical/bioinformatic step downstream of sequencing or data acquisition was enumerated |
+| C | isolated session | prescribed searches given in the session's brief (52) | Held-out set C. Authored 2026-12-14 by an isolated agent session given only the module catalogue and the source papers (blind to the platform's planner and to all earlier benchmark items and results). Procedure: five prescribed WebSearch queries were run in order (saliva/plaque oral microbiome; soil rhizosphere; metabolomics + gut microbiome; skin microbiome; marine microbial community), taking the first open-access primary research article with a PMC full text and a Methods section containing at least 5 distinct statistical/bioinformatic steps from each search; searches 1, 2, 4 and 5 were rate-limited on the first attempt and repeated, search 3 was repeated with a rephrased query, and the search-5 paper was not needed because four papers had already qualified, so the resulting papers are an oral salivary 16S machine-learning study (P1), a tobacco rhizosphere 16S/ITS study (P2), a fecal  |
+| D | isolated session | prescribed searches given in the session's brief (52) | Authored 2026-12-14 by an isolated session given only the module catalogue (heldout_b_module_catalogue.txt) and the source papers; no planner code, configuration or earlier benchmark set was opened. Procedure: the five prescribed searches were run in order with the web-search tool and the first open-access primary research article with a PMC full text and at least five distinct statistical/bioinformatic steps in its Methods was taken from each. Searches actually run: (1) 'rumen cattle gut microbiome 16S rRNA research article PMC' -> P1, McGovern et al. 2018, PMC6097346; (2) 'freshwater lake microbial community 16S rRNA diversity research article PMC' -> P2, Nakatsu et al. 2019, PMC6527805; (3) 'gut microbiome targeted metabolomics intervention trial research article PMC' returned only reviews and non-PMC pages, so it was rephrased once as 'randomized controlled trial fecal 16S rRNA seque |
+| E | isolated session | prescribed searches given in the session's brief (52) | Authored 2026-12-14 by an isolated session that was given only the module catalogue and the source papers (it saw no planner code, prompts or earlier benchmark sets). Procedure: the four prescribed web searches were run once each, in order (coral microbiome 16S rRNA; serum untargeted LC-MS metabolomics biomarkers case-control; gut microbiome and serum metabolomics cohort; wastewater activated sludge 16S rRNA). For each search the result list was walked downwards to the first open-access primary research article with a PMC full text and at least five distinct statistical or bioinformatic steps in its Methods: search 1 qualified on its second hit (the first hit is a review and has no Methods section), search 2 on its first hit, search 3 on its second hit (the first hit reports serum metabolomics only, with no 16S or shotgun layer; the second result linked to a publisher page, so its PMC re |
+| F | isolated session | prescribed searches, fixed in a dated brief | Authored 2026-12-14 by an isolated session that received only the module catalogue, the reference rule and the four prescribed searches. Each search was run once through the Europe PMC REST API (sorted by publication date, most recent first) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 2 (1 result skipped: review); search 2 qualified at rank 11 (10 skipped: 1 already taken as P1 and carrying a microbiome layer, 3 further papers carrying a microbiome layer, 5 judged not to be metabolomics studies because metabolomics was only an auxiliary assay in a study of another kind, 1 with no Methods section in the JATS full text); search 3 qualified at rank 2 (1 skipped: the paper already taken as P1); search 4 qualified at rank 7 (6 skipped: 5 reviews, 1 whose JATS Methods contain no analysis steps because they are delegated to supporting infor |
+| G | isolated session | prescribed searches, fixed in a dated brief | Preregistered 2026-12-14 (brief committed before authoring, written by an isolated session given only the platform scope, the Europe PMC query syntax and earlier sets' paper list); items authored 2026-12-16 by an independent session given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches. Procedure: each search was run exactly once against the Europe PMC REST API (resultType=lite, pageSize=100, sort=P_PDATE_D desc) and the list was walked downwards to the first qualifying paper: search 1 qualified at rank 7 (6 skipped: 1 with no retrievable JATS full text, 4 animal-model papers failing the human-sample layer requirement, 1 review); search 2 qualified at rank 4 (3 skipped: reviews); search 3 qualified at rank 6 (5 skipped for the layer requirement: 4 animal- or cell-model papers without a human biofluid layer, 1 targeted-only metabolomics paper); sea |
+| H | isolated session | prescribed searches, fixed in a dated brief | Authored 2026-12-16 by an isolated session that was given only the module catalogue, the reference rule (RULE.md) and the four prescribed searches; no planner output, no item of any earlier set and no project code was consulted. Each search was run exactly once against the Europe PMC REST API (open access, full text, FIRST_PDATE 2024-07-01 to 2026-11-30, sorted P_PDATE_D desc) and the result list was walked downwards to the first qualifying paper: search 1 qualified at rank 8 (seven candidates skipped: three reviews, one paper whose Methods contained fewer than five statistical or bioinformatic analysis steps, three papers failing the layer requirement); search 2 qualified at rank 7 (six skipped: one paper on the exclusion list, two reviews, three failing the layer requirement); search 3 qualified at rank 5 (four skipped: two papers on the exclusion list, one review, one failing the laye |
 
-The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/session_ledger/briefs/` (51).
+The authoring briefs of sets F, G and H are `heldout_{f,g,h}_authoring_brief.md`; the briefs of sets B to E were given in the first message of their sessions and are kept verbatim under `results/agent_sessions/briefs/` (52).
 
 ## Table S7. Every source of every request set
 
@@ -299,7 +299,7 @@ Set A names its sources without links; one of them is a field review, which is w
 
 ## Table S8. The language-model planner's prompts, and the change log of version 1
 
-**llmv0** (`prompt_v0.md`, sha256 a15c1706, first committed 2026-12-14 13:12:39, 172 words)
+**llmv0** (`prompt_v0.md`, dated 2026-12-14 13:12:39, 172 words)
 
 ```
 # Planner instructions (version 0)
@@ -331,7 +331,7 @@ Use module names exactly as spelled in the catalogue. Output the JSON lines
 only, with no explanations.
 ```
 
-**llmv1** (`prompt_v1.md`, sha256 2b29fe22, first committed 2026-12-14 16:59:53, 1005 words)
+**llmv1** (`prompt_v1.md`, dated 2026-12-14 16:59:53, 1005 words)
 
 ```
 # Planner instructions (version 1)
@@ -478,7 +478,7 @@ whether a plain threshold rule is a named method.
 
 ## Table S9. Held-out comparison under the first labels: every set × planner cell
 
-Status is derived from the commit histories (11). Decomposition of the plan items: exact; reference planned with extra modules only; part of the reference; refused; planned without the reference.
+Status is derived from the histories of both repositories (11). Decomposition of the plan items: exact; reference planned with extra modules only; part of the reference; refused; planned without the reference.
 
 | Set | Planner | Status | Exact | Wilson 95% | Refusals | Wilson 95% | Exact | Extra only | Part | Refused | Without | Macro P | Macro R |
 |------|--------|------|------|------|------|------|------|------|------|------|------|------|------|
@@ -541,7 +541,7 @@ Status is derived from the commit histories (11). Decomposition of the plan item
 
 ## Table S10. Every frozen run under both label sets, without the disputed requests, and without the debatable requests
 
-Each cell: requests planned exactly; requests correctly refused. Every run was re-scored from its recorded output; nothing was run again. A request is disputed when the two labelling sessions differ or the agreed label is not the first label; debatable when at least one session flagged the rule as leaving room for another decision. Without the disputed requests the two label sets give the same score by construction, since an undisputed request keeps its first label.
+Each cell: requests planned exactly; requests correctly refused. Every score is computed from the run's recorded output; no run was repeated. A request is disputed when the two labelling sessions differ or the agreed label is not the first label; debatable when at least one session flagged the rule as leaving room for another decision. Without the disputed requests the two label sets give the same score by construction, since an undisputed request keeps its first label.
 
 | Set | Planner | First labels | Labels agreed by both sessions | First labels, without disputed | Agreed labels, without disputed | First labels, without debatable | Agreed labels, without debatable |
 |------|--------|------|------|------|------|------|------|
@@ -602,91 +602,91 @@ Each cell: requests planned exactly; requests correctly refused. Every run was r
 | H | Language model, prompt v0 | 16/17; 48/50 | 12/14; 48/52 | 11/12; 48/49 | 11/12; 48/49 | 8/8; 44/45 | 8/9; 44/44 |
 | H | Language model, prompt v1 | 16/17; 48/50 | 11/14; 47/52 | 11/12; 47/49 | 11/12; 47/49 | 8/8; 45/45 | 9/9; 44/44 |
 
-## Table S11. Blinding timeline, derived from the commit histories of both repositories, with the status of every cell
+## Table S11. Blinding timeline, derived from the histories of both repositories, with the status of every cell
 
-Local time (UTC+8). git histories of both repositories (paper repository HEAD; software repository HEAD for planner content, and the shipped planner's commit for the module registry); local time UTC+8. A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the first commit that holds the prompt file. blind only when the version's content is evidenced in an earlier commit than the one holding the set's items and earlier than the first committed run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools
+Local time (UTC+8). the histories of both repositories (paper repository HEAD; software repository HEAD for planner content, and the released planner's tree for the module registry); local time UTC+8. A rule-planner version is frozen at the earliest time its exact planner source is evidenced; a language-model prompt at the earliest change that holds the prompt file. blind only when the version's content is evidenced in an earlier change than the one holding the set's items and earlier than the first recorded run; a freeze recorded with the items or with the run is qualified and excluded from strictly blind pools
 
-| Version | Kind | sha256 (prefix) | Frozen at | Evidenced by | Hash first recorded in the paper repository | Content first in the software repository | Software commit | Hours from freeze to software commit | Registry = registry at d9a2199 |
-|---|---|---|---|---|---|---|---|---|---|
-| Baseline | rule planner | 30454f79 | 2026-12-04 10:22:44 | software (73d5fd4) | 2026-12-14 09:17:45 (328ba8e) | 2026-12-04 10:22:44 (73d5fd4) | 5d5039b 2026-12-14 09:17:33 | 238.9 | yes |
-| Revision 1 | rule planner | dabd9295 | 2026-12-14 10:02:02 | paper (hash in a commit message) (7903c73) | 2026-12-14 10:02:02 (7903c73) | 2026-12-14 10:45:14 (e94dc99) | e94dc99 2026-12-14 10:45:14 | 0.7 | yes |
-| Revision 2 | rule planner | 879badb7 | 2026-12-14 10:46:36 | paper (hash in a commit message) (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:56:16 (313875b) | 313875b 2026-12-14 10:56:16 | 0.2 | yes |
-| Revision 3 | rule planner | dc776d57 | 2026-12-14 11:12:06 | paper (hash in a commit message) (ff15395) | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:18:54 (4cc130d) | 4cc130d 2026-12-14 11:18:54 | 0.1 | yes |
-| Revision 4 (rule mode; the last revision) | rule planner | 60646d33 | 2026-12-14 11:39:38 | paper (hash in a commit message) (a1e7dac) | 2026-12-14 11:39:38 (a1e7dac) | 2026-12-14 12:13:42 (d9a2199) | d9a2199 2026-12-14 12:13:42 | 0.6 | yes |
-| Language model, prompt v0 | language-model prompt | a15c1706 | 2026-12-14 13:12:39 | paper repository (14d8b8e) | – | – | – | – | – |
-| Language model, prompt v1 | language-model prompt | 2b29fe22 | 2026-12-14 16:59:53 | paper repository (3b6994f) | – | – | – | – | – |
+| Version | Kind | Frozen at | Evidenced in | Content first dated in the software repository | Registry = registry of the software under test |
+|---|---|---|---|---|---|
+| Baseline | rule planner | 2026-12-04 10:22:44 | software | 2026-12-04 10:22:44 | yes |
+| Revision 1 | rule planner | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 10:45:14 | yes |
+| Revision 2 | rule planner | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 10:56:16 | yes |
+| Revision 3 | rule planner | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 11:18:54 | yes |
+| Revision 4 (rule mode; the last revision) | rule planner | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 12:13:42 | yes |
+| Language model, prompt v0 | language-model prompt | 2026-12-14 13:12:39 | paper repository | – | – |
+| Language model, prompt v1 | language-model prompt | 2026-12-14 16:59:53 | paper repository | – | – |
 
-| Set | Authoring brief committed | Items committed | Pre-registration committed | A run of any version first committed |
+| Set | Authoring brief dated | Items dated | Pre-registration dated | A run of any version first dated |
 |---|---|---|---|---|
-| A | – | 2026-12-13 23:52:32 (0bb14be) | – | 2026-12-13 23:52:32 (0bb14be) |
-| B | – | 2026-12-14 09:52:02 (9b620e7) | – | 2026-12-14 09:56:13 (ce00f57) |
-| C | – | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:46:36 (20771a9) | 2026-12-14 10:54:51 (399350d) |
-| D | – | 2026-12-14 11:12:06 (ff15395) | 2026-12-14 11:15:22 (98a7dbf) | 2026-12-14 11:18:56 (4a84f8e) |
-| E | – | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 11:52:30 (ad5e5b3) | 2026-12-14 12:04:10 (1232e25) |
-| F | 2026-12-14 13:51:37 (491d65a) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 14:59:18 (c8d5f0d) | 2026-12-14 15:13:07 (9c46235) |
-| G | 2026-12-14 16:32:22 (095e1b9) | 2026-12-16 11:22:48 (7996634) | 2026-12-16 11:23:16 (d080ba8) | 2026-12-16 11:24:25 (b13f9d5) |
-| H | 2026-12-14 16:32:22 (095e1b9) | 2026-12-16 11:32:45 (60d20be) | 2026-12-16 11:23:16 (d080ba8) | 2026-12-16 11:33:58 (e9b0a60) |
+| A | – | 2026-12-13 23:52:32 | – | 2026-12-13 23:52:32 |
+| B | – | 2026-12-14 09:52:02 | – | 2026-12-14 09:56:13 |
+| C | – | 2026-12-14 10:46:36 | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 |
+| D | – | 2026-12-14 11:12:06 | 2026-12-14 11:15:22 | 2026-12-14 11:18:56 |
+| E | – | 2026-12-14 11:52:30 | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 |
+| F | 2026-12-14 13:51:37 | 2026-12-14 14:59:18 | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 |
+| G | 2026-12-14 16:32:22 | 2026-12-16 11:22:48 | 2026-12-16 11:23:16 | 2026-12-16 11:24:25 |
+| H | 2026-12-14 16:32:22 | 2026-12-16 11:32:45 | 2026-12-16 11:23:16 | 2026-12-16 11:33:58 |
 
-| Set | Version | File tag | Status | Partly exposed | Version frozen | Evidenced in | Items committed | This version's run first committed | Check |
+| Set | Version | File tag | Status | Partly exposed | Version frozen | Evidenced in | Items dated | This version's run first dated | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | A | Baseline | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-13 23:52:32 | 2026-12-13 23:52:32 | passes |
-| A | Revision 1 | postfix | repair source | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | passes |
-| A | Revision 2 | post2 | in-distribution | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | passes |
-| A | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
-| A | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
+| A | Revision 1 | postfix | repair source | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-13 23:52:32 | 2026-12-14 10:02:02 | passes |
+| A | Revision 2 | post2 | in-distribution | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-13 23:52:32 | 2026-12-14 10:54:51 | passes |
+| A | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-13 23:52:32 | 2026-12-14 11:12:06 | passes |
+| A | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-13 23:52:32 | 2026-12-14 11:39:38 | passes |
 | A | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-13 23:52:32 | 2026-12-14 13:42:05 | passes |
 | A | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-13 23:52:32 | 2026-12-16 11:09:27 | passes |
 | B | Baseline | prefix | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 09:52:02 | 2026-12-14 09:56:13 | passes |
-| B | Revision 1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
-| B | Revision 2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
-| B | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
-| B | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
+| B | Revision 1 | postfix | in-distribution | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 09:52:02 | 2026-12-14 10:02:02 | passes |
+| B | Revision 2 | post2 | repair source | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 09:52:02 | 2026-12-14 10:54:51 | passes |
+| B | Revision 3 | post3 | in-distribution | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 09:52:02 | 2026-12-14 11:12:06 | passes |
+| B | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 09:52:02 | 2026-12-14 11:39:38 | passes |
 | B | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 09:52:02 | 2026-12-14 13:52:44 | passes |
 | B | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 09:52:02 | 2026-12-16 11:09:27 | passes |
 | C | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Revision 1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Revision 2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
-| C | Revision 3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
-| C | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
+| C | Revision 1 | prefix | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Revision 2 | postfix | blind, freeze recorded with the items | yes | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 10:46:36 | 2026-12-14 10:54:51 | passes |
+| C | Revision 3 | post3 | repair source | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 10:46:36 | 2026-12-14 11:12:06 | passes |
+| C | Revision 4 (rule mode; the last revision) | post4 | in-distribution | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 10:46:36 | 2026-12-14 11:39:38 | passes |
 | C | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 10:46:36 | 2026-12-14 13:42:05 | passes |
 | C | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 10:46:36 | 2026-12-16 11:09:27 | passes |
 | D | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Revision 3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
-| D | Revision 4 (rule mode; the last revision) | post4 | repair source | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
+| D | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 3 | it3 | blind, freeze recorded with the items | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 11:12:06 | 2026-12-14 11:18:56 | passes |
+| D | Revision 4 (rule mode; the last revision) | post4 | repair source | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 11:12:06 | 2026-12-14 11:39:38 | passes |
 | D | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:12:06 | 2026-12-14 13:42:05 | passes |
 | D | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:12:06 | 2026-12-16 11:09:27 | passes |
 | E | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
-| E | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
+| E | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 11:52:30 | 2026-12-14 12:04:10 | passes |
 | E | Language model, prompt v0 | llmv0 | in-distribution | no | 2026-12-14 13:12:39 | paper | 2026-12-14 11:52:30 | 2026-12-14 13:42:05 | passes |
 | E | Language model, prompt v1 | llmv1 | in-distribution | no | 2026-12-14 16:59:53 | paper | 2026-12-14 11:52:30 | 2026-12-16 11:09:27 | passes |
 | F | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
-| F | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
+| F | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-14 14:59:18 | 2026-12-14 15:13:07 | passes |
 | F | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-14 14:59:18 | 2026-12-14 15:16:58 | passes |
 | F | Language model, prompt v1 | llmv1 | repair source | no | 2026-12-14 16:59:53 | paper | 2026-12-14 14:59:18 | 2026-12-16 11:09:27 | passes |
 | G | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
-| G | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
+| G | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-16 11:22:48 | 2026-12-16 11:24:25 | passes |
 | G | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
 | G | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:22:48 | 2026-12-16 11:31:36 | passes |
 | H | Baseline | base | blind | no | 2026-12-04 10:22:44 | software | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
-| H | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (hash in a commit message) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 1 | it1 | blind | no | 2026-12-14 10:02:02 | paper (the hash is written in a change note) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 2 | it2 | blind | no | 2026-12-14 10:46:36 | paper (the hash is written in a change note) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 3 | it3 | blind | no | 2026-12-14 11:12:06 | paper (the hash is written in a change note) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
+| H | Revision 4 (rule mode; the last revision) | it4 | blind | no | 2026-12-14 11:39:38 | paper (the hash is written in a change note) | 2026-12-16 11:32:45 | 2026-12-16 11:33:58 | passes |
 | H | Language model, prompt v0 | llmv0 | blind | no | 2026-12-14 13:12:39 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 | H | Language model, prompt v1 | llmv1 | blind | no | 2026-12-14 16:59:53 | paper | 2026-12-16 11:32:45 | 2026-12-16 11:45:53 | passes |
 
-GitHub's public activity feed, fetched 2026-12-28T23:58:59Z, lists 25 push events; push events are retained by GitHub only up to 2026-12-28T15:35:58Z; a commit pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest event that contains each commit is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
+GitHub's public activity feed, fetched 2026-12-29T07:30:22Z, lists 26 push events; push events are retained by GitHub only up to 2026-12-28T18:19:38Z; a change pushed after that date is corroborated by presence on the remote branch at fetch time, not by a retained event. The earliest public event for each is in `results/planner_benchmark/BLINDING_TIMELINE.md`.
 
 ## Table S12. Transfer matrix under the first labels: each iteration against the version before it, in requests
 
@@ -832,9 +832,9 @@ Open refusal failures: requests to refuse that the earlier version did not refus
 | H | Revision 3 | 11/17 | 42/50 | 3 | 1 | 5 | 0 |
 | H | Revision 4 (rule mode; the last revision) | 11/17 | 42/50 | 3 | 1 | 6 | 1 |
 
-## Table S15. The planner file of the release commit, run once on every set after the evaluations, beside the baseline and the last iteration
+## Table S15. The planner as released, run once on every set after the evaluations, beside the baseline and the last revision
 
-The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-identical at commits a4de855, 2936e75, 2d91b4e, 2de7487 and 1bb3a27 (the release commit), run from the tree of a4de855 on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the table is read under the first labels and the sentence below under both. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse. Set A was authored in the working session without a fixed rule and its source texts were not kept, so its row is given without it as well. Under the second labels, on the 471 requests both labelling sessions agreed on, the last revision planned 88 of 119 supported requests exactly and refused 267 of 352, and the release planner 88 of 119 and 266 of 352 (first labels, all requests: 127 of 171 and 266 of 319 for the last revision; 127 of 171 and 265 of 319 for the release planner). Without set A under the second labels: 79 of 110 and 261 of 341 for the release planner, 79 of 110 and 262 of 341 for the last revision. The release planner is scored under both label sets by `scripts/reference_adjudication_score.py` from its flag files.
+The planner as released (`backend/app/agent/planner.py`), run on 2026-12-29 in a container without network or language-model key, in rule mode and in production mode; the two modes gave the same verdict on every request (requests that differ: 0). The file postdates every set, so these cells are not blind and enter no blinded comparison of this Supplementary Information; the table is read under the first labels and the sentence below under both. Gained and lost count requests the shipped file gets right and the last iteration does not, and the reverse. Set A was authored in the working session without a fixed rule and its source texts were not kept, so its row is given without it as well. Under the second labels, on the 471 requests both labelling sessions agreed on, the last revision planned 88 of 119 supported requests exactly and refused 267 of 352, and the release planner 88 of 119 and 266 of 352 (first labels, all requests: 127 of 171 and 266 of 319 for the last revision; 127 of 171 and 265 of 319 for the release planner). Without set A under the second labels: 79 of 110 and 261 of 341 for the release planner, 79 of 110 and 262 of 341 for the last revision. The release planner is scored under both label sets by `scripts/reference_adjudication_score.py` from its flag files.
 
 | Sets | Requests | Baseline: exact | Last iteration: exact | Shipped: exact | Baseline: refusals | Last iteration: refusals | Shipped: refusals | Shipped against last: exact gained / lost | Shipped against last: refusals gained / lost |
 |------|------|------|------|------|------|------|------|------|------|
@@ -850,6 +850,15 @@ The planner file `backend/app/agent/planner.py` (SHA-256 prefix d63b13a9), byte-
 | Sets E to H | 270 | 40/83 | 52/83 | 52/83 | 117/187 | 149/187 | 148/187 | 0 / 0 | 0 / 1 |
 | Sets B to H, without set A | 467 | 72/153 | 113/153 | 113/153 | 186/314 | 261/314 | 260/314 | 0 / 0 | 0 / 1 |
 | All eight sets | 490 | 83/171 | 127/171 | 127/171 | 189/319 | 266/319 | 265/319 | 0 / 0 | 0 / 1 |
+
+
+The requests on which the released planner and the last revision do not give the same answer, on the sets where the last revision has a run:
+
+| Set | Request | The request | Reference answer (first labels) | Last revision | Planner as released | Verdict differs |
+|------|------|-----------------------------------------|------|------|------|--------|
+| F | HF66 | 进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。 | refusal | plans cross_correlation | plans adjusted_association | no; both plans are wrong |
+| F | HF74 | Perform quality control of the raw sequencing data: trim low-quality bases (Q-score < 20) and remove human-derived sequences. | refusal | refuses | plans omics_qc | yes |
+| H | HH31 | Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RSD thresholds. | refusal | plans  | plans omics_qc | no; both plans are wrong |
 
 ## Table S16. Pooled readings fixed before the run, applied verbatim
 
@@ -1146,7 +1155,54 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | E and F only | base → it4 | E, F | 8 | plan | 20/51 | 28/51 | +15.7 | [2.9, 28.6] | 0.0112 | 5 / 1 / 2 | 9 / 1 |
 | E and F only | base → it4 | E, F | 8 | refusal | 64/110 | 83/110 | +17.3 | [10.9, 25.0] | 0.0 | 7 / 0 / 1 | 19 / 0 |
 
-## Table S19. Per-paper view under the first labels
+## Table S19. Paired paper-level analysis of the pooled comparisons, second labels
+
+The same comparisons as the preceding table, scored under the second labels (the reference answers of two labelling sessions blind to every planner); the intervals are paired cluster bootstraps over papers as there.
+
+| Pool | Comparison | Sets | Papers | Endpoint | Before | After | Difference (points) | Paired bootstrap 95% (points) | Share of resamples ≤ 0 | Papers up / down / unchanged | Items gained / lost |
+|------------------|------|------|------|------|------|------|------|------|------|------|------|
+| blind to every rule-planner version | base → it1 | E, F, G, H | 16 | plan | 37/74 | 36/74 | -1.4 | [-5.8, 3.2] | 0.814 | 1 / 2 / 13 | 1 / 2 |
+| blind to every rule-planner version | base → it1 | E, F, G, H | 16 | refusal | 116/189 | 133/189 | +9.0 | [3.7, 15.6] | 0.0013 | 13 / 3 / 0 | 20 / 3 |
+| blind to every rule-planner version | base → it2 | E, F, G, H | 16 | plan | 37/74 | 44/74 | +9.5 | [0.0, 19.4] | 0.0355 | 7 / 2 / 7 | 9 / 2 |
+| blind to every rule-planner version | base → it2 | E, F, G, H | 16 | refusal | 116/189 | 147/189 | +16.4 | [10.9, 23.2] | 0.0 | 13 / 0 / 3 | 31 / 0 |
+| blind to every rule-planner version | base → it3 | E, F, G, H | 16 | plan | 37/74 | 47/74 | +13.5 | [5.0, 21.4] | 0.0037 | 8 / 1 / 7 | 11 / 1 |
+| blind to every rule-planner version | base → it3 | E, F, G, H | 16 | refusal | 116/189 | 148/189 | +16.9 | [11.5, 23.5] | 0.0 | 13 / 0 / 3 | 32 / 0 |
+| blind to every rule-planner version | base → it4 | E, F, G, H | 16 | plan | 37/74 | 47/74 | +13.5 | [5.0, 21.4] | 0.0037 | 8 / 1 / 7 | 11 / 1 |
+| blind to every rule-planner version | base → it4 | E, F, G, H | 16 | refusal | 116/189 | 148/189 | +16.9 | [11.7, 23.0] | 0.0 | 14 / 0 / 2 | 32 / 0 |
+| blind to every rule-planner version | it3 → it4 | E, F, G, H | 16 | plan | 47/74 | 47/74 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 16 | 0 / 0 |
+| blind to every rule-planner version | it3 → it4 | E, F, G, H | 16 | refusal | 148/189 | 148/189 | +0.0 | [-2.2, 2.2] | 0.6178 | 2 / 2 / 12 | 2 / 2 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | E, F, G, H | 16 | plan | 20/35 | 27/35 | +20.0 | [3.2, 34.3] | 0.015 | 6 / 1 / 4 | 8 / 1 |
+| blind to every rule-planner version, without the debatable requests | base → it4 | E, F, G, H | 16 | refusal | 105/161 | 135/161 | +18.6 | [11.4, 26.6] | 0.0 | 12 / 1 / 3 | 31 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F, G, H | 16 | plan | 36/69 | 46/69 | +14.5 | [5.3, 22.6] | 0.0037 | 8 / 1 / 7 | 11 / 1 |
+| blind to every rule-planner version, without requests whose reference rests on an approximation module | base → it4 | E, F, G, H | 16 | refusal | 116/189 | 148/189 | +16.9 | [11.7, 23.0] | 0.0 | 14 / 0 / 2 | 32 / 0 |
+| blind to every rule-planner version and to every prompt | base → it4 | G, H | 8 | plan | 19/27 | 21/27 | +7.4 | [-8.0, 17.2] | 0.2102 | 3 / 1 / 4 | 3 / 1 |
+| blind to every rule-planner version and to every prompt | base → it4 | G, H | 8 | refusal | 53/81 | 66/81 | +16.0 | [8.3, 26.4] | 0.0 | 7 / 0 / 1 | 13 / 0 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | G, H | 8 | plan | 21/27 | 23/27 | +7.4 | [-8.7, 21.9] | 0.2135 | 3 / 1 / 4 | 3 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv0 | G, H | 8 | refusal | 66/81 | 73/81 | +8.6 | [0.0, 15.4] | 0.0328 | 4 / 1 / 3 | 8 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | G, H | 8 | plan | 19/27 | 23/27 | +14.8 | [-4.8, 30.4] | 0.0845 | 4 / 1 / 3 | 5 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv0 | G, H | 8 | refusal | 53/81 | 73/81 | +24.7 | [14.6, 35.6] | 0.0 | 7 / 0 / 1 | 20 / 0 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | G, H | 8 | plan | 23/27 | 22/27 | -3.7 | [-18.8, 9.5] | 0.814 | 1 / 2 / 5 | 1 / 2 |
+| blind to every rule-planner version and to every prompt | llmv0 → llmv1 | G, H | 8 | refusal | 73/81 | 73/81 | +0.0 | [-6.0, 6.2] | 0.5457 | 2 / 1 / 5 | 2 / 2 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | G, H | 8 | plan | 21/27 | 22/27 | +3.7 | [-11.8, 16.1] | 0.3733 | 2 / 1 / 5 | 2 / 1 |
+| blind to every rule-planner version and to every prompt | it4 → llmv1 | G, H | 8 | refusal | 66/81 | 73/81 | +8.6 | [4.0, 12.5] | 0.0005 | 5 / 0 / 3 | 7 / 0 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | G, H | 8 | plan | 19/27 | 22/27 | +11.1 | [-5.9, 20.8] | 0.1035 | 4 / 1 / 3 | 4 / 1 |
+| blind to every rule-planner version and to every prompt | base → llmv1 | G, H | 8 | refusal | 53/81 | 73/81 | +24.7 | [17.2, 34.9] | 0.0 | 8 / 0 / 0 | 20 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | G, H | 8 | plan | 11/15 | 13/15 | +13.3 | [-11.1, 35.7] | 0.2045 | 3 / 1 / 2 | 3 / 1 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | base → it4 | G, H | 8 | refusal | 49/69 | 61/69 | +17.4 | [6.2, 32.7] | 0.0 | 5 / 0 / 3 | 12 / 0 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | G, H | 8 | plan | 14/15 | 13/15 | -6.7 | [-23.1, 0.0] | 1.0 | 0 / 1 / 5 | 0 / 1 |
+| blind to every rule-planner version and to every prompt, without the debatable requests | llmv0 → llmv1 | G, H | 8 | refusal | 69/69 | 69/69 | +0.0 | [0.0, 0.0] | 1.0 | 0 / 0 / 8 | 0 / 0 |
+| E only | base → it4 | E | 4 | plan | 1/11 | 3/11 | +18.2 | [0.0, 50.0] | 0.0612 | 2 / 0 / 2 | 2 / 0 |
+| E only | base → it4 | E | 4 | refusal | 34/57 | 46/57 | +21.1 | [11.7, 34.1] | 0.0 | 4 / 0 / 0 | 12 / 0 |
+| F only | base → it4 | F | 4 | plan | 17/36 | 23/36 | +16.7 | [5.9, 26.3] | 0.004 | 3 / 0 / 1 | 6 / 0 |
+| F only | base → it4 | F | 4 | refusal | 29/51 | 36/51 | +13.7 | [5.3, 21.4] | 0.004 | 3 / 0 / 1 | 7 / 0 |
+| G only | base → it4 | G | 4 | plan | 9/13 | 10/13 | +7.7 | [0.0, 13.0] | 0.3167 | 1 / 0 / 3 | 1 / 0 |
+| G only | base → it4 | G | 4 | refusal | 16/29 | 23/29 | +24.1 | [15.4, 40.0] | 0.0 | 4 / 0 / 0 | 7 / 0 |
+| H only | base → it4 | H | 4 | plan | 10/14 | 11/14 | +7.1 | [-20.0, 23.1] | 0.387 | 2 / 1 / 1 | 2 / 1 |
+| H only | base → it4 | H | 4 | refusal | 37/52 | 43/52 | +11.5 | [3.3, 23.3] | 0.005 | 3 / 0 / 1 | 6 / 0 |
+| E and F only | base → it4 | E, F | 8 | plan | 18/47 | 26/47 | +17.0 | [7.5, 28.9] | 0.0005 | 5 / 0 / 3 | 8 / 0 |
+| E and F only | base → it4 | E, F | 8 | refusal | 63/108 | 82/108 | +17.6 | [11.2, 25.5] | 0.0 | 7 / 0 / 1 | 19 / 0 |
+
+## Table S20. Per-paper view under the first labels
 
 | Set | Planner | Paper | Exact | Refusals |
 |------|--------|------|------|------|
@@ -1410,7 +1466,7 @@ Each resample draws papers with replacement and recomputes both proportions on t
 | H | Language model, prompt v1 | H:P3 | 5/5 | 9/9 |
 | H | Language model, prompt v1 | H:P4 | 0/1 | 16/16 |
 
-## Table S20. Every cell by stratum, first labels: request level, language, debatable flag, reference on an approximation module
+## Table S21. Every cell by stratum, first labels: request level, language, debatable flag, reference on an approximation module
 
 Upstream: both labelling sessions placed the request before an abundance table. Approximation modules (registry description contains "-style"): aldex2, cross_site_permanova, diablo, differential_prevalence, envfit, maaslin3, metabolic_contribution, songbird, source_tracking, unifrac, wgcna. Debatable: at least one labelling session flagged the request.
 
@@ -1865,7 +1921,7 @@ Upstream: both labelling sessions placed the request before an abundance table. 
 | H | Language model, prompt v1 | reference on an approximation module | 0/0 | 0/0 |
 | H | Language model, prompt v1 | reference on no approximation module (plan items) | 16/17 | 0/0 |
 
-## Table S21. Run-to-run spread of the language-model planner: independent sessions with the same frozen prompt, first labels
+## Table S22. Run-to-run spread of the language-model planner: independent sessions with the same frozen prompt, first labels
 
 The first run of each set is the scored run in every other table; the repeats exist only to measure spread. "Runs differ": the plan or refusal, or the module set, is not the same in every run.
 
@@ -1879,7 +1935,7 @@ The first run of each set is the scored run in every other table; the repeats ex
 | H | Language model, prompt v0 | 3 | 16, 17, 15 | 17 | 15–17 | 48, 46, 46 | 50 | 46–48 | 4 of 67 | 3 | HH10, HH13, HH50, HH61 |
 | H | Language model, prompt v1 | 3 | 16, 17, 15 | 17 | 15–17 | 48, 48, 46 | 50 | 46–48 | 4 of 67 | 3 | HH15, HH29, HH50, HH61 |
 
-## Table S22. Production-like configuration, simulated: rule output except on plain clarifications, where the recorded language-model output is substituted
+## Table S23. Production-like configuration, simulated: rule output except on plain clarifications, where the recorded language-model output is substituted
 
 A simulation, not a measurement: the platform's fallback has its own prompt, which was not run on these sets.
 
@@ -1916,7 +1972,7 @@ A simulation, not a measurement: the platform's fallback has its own prompt, whi
 | F | Revision 3 | 10 | 25/36 | 35/55 | 2 | 8 |
 | F | Revision 4 (rule mode; the last revision) | 10 | 25/36 | 35/55 | 2 | 8 |
 
-## Table S23. Failure classes of rule-planner iteration 4 on every set, assigned by a fixed rule from the recorded output
+## Table S24. Failure classes of rule-planner iteration 4 on every set, assigned by a fixed rule from the recorded output
 
 | Set | Requests | Failures | Classes (count) |
 |------|------|------|------------------------------------------------------------|
@@ -1976,7 +2032,7 @@ A simulation, not a measurement: the platform's fallback has its own prompt, whi
 | F | HF90 | missed_refusal: unrelated plan returned | refusal | plan: pathway_kegg | Perform ChemRICH chemical enrichment analysis. |
 | F | HF91 | over-planning (extra modules) | pathway_kegg | plan: metabolome_marker, pathway_kegg | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
 
-## Table S24. Failure classes of Language model, prompt v0, on every set, assigned by the same fixed rule
+## Table S25. Failure classes of Language model, prompt v0, on every set, assigned by the same fixed rule
 
 | Set | Requests | Failures | Classes (count) |
 |------|------|------|----------------------------------------|
@@ -2036,22 +2092,22 @@ A simulation, not a measurement: the platform's fallback has its own prompt, whi
 | F | HF80 | missed_refusal: scaffolding-only plan | refusal | plan: preprocessing only | Normalize the microbial relative abundance from the metagenome analysis by log transformation. |
 | F | HF90 | missed_refusal: unrelated plan returned | refusal | plan: metabolite_class_enrichment | Perform ChemRICH chemical enrichment analysis. |
 
-## Table S25. Second labelling under one written rule: agreement by set, with the debatable flags by label type
+## Table S26. Second labelling under one written rule: agreement by set, with the debatable flags by label type
 
-Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels and to every planner output. Debatable: the session judged that the rule left room for another decision.
+Sessions r1 and r2 are blind to the first labels and to every planner output. Debatable: the session judged that the rule left room for another decision. The last column splits the labels changed from the first by direction: plan to refusal / refusal to plan / the decision kept and the modules changed.
 
-| Set | Requests | First labels: plan / refusal | Agreed labels: plan / refusal | Decisions agree r1–r2 | Decision and modules agree r1–r2 | Decisions agree r1–first | Decisions agree r2–first | Full agree r1–first | Full agree r2–first | κ r1–r2 | κ r1–first | Changed from first | Unresolved | Debatable | Debatable plan items | Debatable refusal items | Disputed |
-|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
-| A | 23 | 18 / 5 | 9 / 11 | 23 | 20 | 17 | 17 | 13 | 16 | 1.0 | 0.465 | 7 | 3 | 13 | 13 of 18 | 0 of 5 | 10 |
-| B | 86 | 40 / 46 | 14 / 68 | 82 | 82 | 62 | 62 | 60 | 60 | 0.846 | 0.416 | 24 | 4 | 39 | 34 of 40 | 5 of 46 | 28 |
-| C | 35 | 12 / 23 | 7 / 26 | 33 | 33 | 30 | 32 | 30 | 32 | 0.839 | 0.648 | 3 | 2 | 10 | 7 of 12 | 3 of 23 | 5 |
-| D | 76 | 18 / 58 | 15 / 58 | 73 | 73 | 74 | 73 | 73 | 72 | 0.884 | 0.927 | 2 | 3 | 22 | 12 of 18 | 10 of 58 | 5 |
-| E | 70 | 15 / 55 | 11 / 57 | 68 | 68 | 63 | 65 | 63 | 64 | 0.899 | 0.68 | 5 | 2 | 15 | 11 of 15 | 4 of 55 | 7 |
-| F | 91 | 36 / 55 | 36 / 51 | 87 | 87 | 87 | 87 | 85 | 85 | 0.91 | 0.91 | 4 | 4 | 34 | 20 of 36 | 14 of 55 | 8 |
-| G | 42 | 15 / 27 | 13 / 29 | 42 | 42 | 38 | 38 | 37 | 37 | 1.0 | 0.786 | 5 | 0 | 11 | 9 of 15 | 2 of 27 | 5 |
-| H | 67 | 17 / 50 | 14 / 52 | 66 | 66 | 62 | 63 | 61 | 62 | 0.956 | 0.791 | 5 | 1 | 14 | 9 of 17 | 5 of 50 | 6 |
+| Set | Requests | First labels: plan / refusal | Agreed labels: plan / refusal | Decisions agree r1–r2 | Decision and modules agree r1–r2 | Decisions agree r1–first | Decisions agree r2–first | Full agree r1–first | Full agree r2–first | κ r1–r2 | κ r1–first | Changed from first | Unresolved | Debatable | Debatable plan items | Debatable refusal items | Disputed | Changed, by direction |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
+| A | 23 | 18 / 5 | 9 / 11 | 23 | 20 | 17 | 17 | 13 | 16 | 1.0 | 0.465 | 7 | 3 | 13 | 13 of 18 | 0 of 5 | 10 | 6 / 0 / 1 |
+| B | 86 | 40 / 46 | 14 / 68 | 82 | 82 | 62 | 62 | 60 | 60 | 0.846 | 0.416 | 24 | 4 | 39 | 34 of 40 | 5 of 46 | 28 | 22 / 0 / 2 |
+| C | 35 | 12 / 23 | 7 / 26 | 33 | 33 | 30 | 32 | 30 | 32 | 0.839 | 0.648 | 3 | 2 | 10 | 7 of 12 | 3 of 23 | 5 | 3 / 0 / 0 |
+| D | 76 | 18 / 58 | 15 / 58 | 73 | 73 | 74 | 73 | 73 | 72 | 0.884 | 0.927 | 2 | 3 | 22 | 12 of 18 | 10 of 58 | 5 | 1 / 0 / 1 |
+| E | 70 | 15 / 55 | 11 / 57 | 68 | 68 | 63 | 65 | 63 | 64 | 0.899 | 0.68 | 5 | 2 | 15 | 11 of 15 | 4 of 55 | 7 | 4 / 1 / 0 |
+| F | 91 | 36 / 55 | 36 / 51 | 87 | 87 | 87 | 87 | 85 | 85 | 0.91 | 0.91 | 4 | 4 | 34 | 20 of 36 | 14 of 55 | 8 | 0 / 2 / 2 |
+| G | 42 | 15 / 27 | 13 / 29 | 42 | 42 | 38 | 38 | 37 | 37 | 1.0 | 0.786 | 5 | 0 | 11 | 9 of 15 | 2 of 27 | 5 | 3 / 1 / 1 |
+| H | 67 | 17 / 50 | 14 / 52 | 66 | 66 | 62 | 63 | 61 | 62 | 0.956 | 0.791 | 5 | 1 | 14 | 9 of 17 | 5 of 50 | 6 | 3 / 1 / 1 |
 
-## Table S26. Held-out set A: every request with both labels, its debatable flag and every planner's outcome (23 requests)
+## Table S27. Held-out set A: every request with both labels, its debatable flag and every planner's outcome (23 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2081,7 +2137,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HO-R4 | None | en | refusal | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Predict metaproteomic profiles from metagenomic and metatranscriptomic data |
 | HO-R5 | None | en | refusal | no | refusal | refusal | ✗ cross_correlation, mantel_test, metabolome_pca, microbiome_pcoa, procrustes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Train a deep autoencoder with a joint reconstruction and regression loss for multi-omics integration |
 
-## Table S27. Held-out set B: every request with both labels, its debatable flag and every planner's outcome (86 requests)
+## Table S28. Held-out set B: every request with both labels, its debatable flag and every planner's outcome (86 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2174,7 +2230,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HB85 | P6 | en | low | yes | plan pathway_kegg | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✗  | Assess a list of 44 KEGG functions involved in biological nitrogen fixation, phosphate metabolism and stress-related functions for different |
 | HB86 | P6 | zh | low | yes | plan heatmap | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 用 R 软件（v3.5）的 heatmaply 包把结果绘制成热图。 |
 
-## Table S28. Held-out set C: every request with both labels, its debatable flag and every planner's outcome (35 requests)
+## Table S29. Held-out set C: every request with both labels, its debatable flag and every planner's outcome (35 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2216,7 +2272,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HC34 | P4 | en | low | no | plan normalization | plan normalization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Normalize the OTUs abundance information using a standard sequence number corresponding to the sample with the least sequences. |
 | HC35 | P4 | zh | low | yes | plan microbiome_alpha | unresolved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 基于标准化后的数据，用 QIIME 计算每个样本 6 个 alpha 多样性指数（包括 Shannon 和 Simpson）来分析物种多样性的复杂度。 |
 
-## Table S29. Held-out set D: every request with both labels, its debatable flag and every planner's outcome (76 requests)
+## Table S30. Held-out set D: every request with both labels, its debatable flag and every planner's outcome (76 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2299,7 +2355,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HD75 | P4 | zh | low | no | plan normalization | plan normalization | ✗ refused | ✗ refused | ✗ refused | ✗ refused | ✓ | ✓ | ✓ | 首先对真菌或细菌的相对丰度进行中心对数比（CLR）转换。 |
 | HD76 | P4 | en | mid | yes | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | Select bacterial genera with mean relative abundance greater than 1% and fungal genera with mean relative abundance greater than 0.5%, and c |
 
-## Table S30. Held-out set E: every request with both labels, its debatable flag and every planner's outcome (70 requests)
+## Table S31. Held-out set E: every request with both labels, its debatable flag and every planner's outcome (70 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2376,7 +2432,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HE69 | P4 | zh | low | no | refusal | refusal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 按我们制定的三条标准——丰度、活性和生长——来确定最稳定的微生物组，即一致的核心菌群。 |
 | HE70 | P4 | en | mid | no | refusal | refusal | ✗ batch_correction | ✗ batch_correction | ✓ | ✓ | ✓ | ✓ | ✓ | Calculate the absolute abundance by multiplying the relative 16S rRNA gene sequence abundance by the total 16S rRNA gene copy number obtaine |
 
-## Table S31. Held-out set F: every request with both labels, its debatable flag and every planner's outcome (91 requests)
+## Table S32. Held-out set F: every request with both labels, its debatable flag and every planner's outcome (91 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2474,7 +2530,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HF90 | P4 | en | mid | no | refusal | refusal | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗ pathway_kegg | ✗  | ✓ | Perform ChemRICH chemical enrichment analysis. |
 | HF91 | P4 | zh | mid | yes | plan pathway_kegg | plan pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✗ metabolome_marker, pathway_kegg | ✓ | ✓ | 对差异代谢物进行代谢通路分析（metabolic pathway analysis）。 |
 
-## Table S32. Held-out set G: every request with both labels, its debatable flag and every planner's outcome (42 requests)
+## Table S33. Held-out set G: every request with both labels, its debatable flag and every planner's outcome (42 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2523,7 +2579,7 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HG41 | P4 | zh | low | yes | refusal | plan metabolome_marker | ✓ | ✓ | ✓ | ✓ | ✓ | ✗  | ✓ | 用非配对Student t检验比较两组之间的差异 |
 | HG42 | P4 | en | low | no | refusal | refusal | ✗ metabolome_marker, metabolome_pca | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Use one-way ANOVA followed by Bonferroni analysis for differences between two or more groups. |
 
-## Table S33. Held-out set H: every request with both labels, its debatable flag and every planner's outcome (67 requests)
+## Table S34. Held-out set H: every request with both labels, its debatable flag and every planner's outcome (67 requests)
 
 ✓, correct under the first labels; ✗, not correct, with what the planner returned.
 
@@ -2597,10 +2653,10 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | HH66 | P4 | en | low | no | refusal | refusal | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✗ microbiome_alpha, microbiome_marker, microbiome_pcoa, network_sparcc, permanova | ✓ | ✓ | Perform pan-genome analysis of the isolate genomes with Roary. |
 | HH67 | P4 | zh | low | no | refusal | refusal | ✓ | ✗ unifrac | ✓ | ✓ | ✓ | ✓ | ✓ | 用IQ-TREE构建最大似然法系统发育树并用iTOL可视化。 |
 
-## Table S34. Paper plans: per-step provenance of the recorded replay
+## Table S35. Paper plans: per-step provenance of the recorded replay
 
 | Run | Step | Module | Outcome | Repair attempted | Corrections by the executor | Error |
-|------------|-------|------|------|------|-----------------|------|
+|------------|-------|------|------|------|-----------------|-----------------------------------------------------|
 | huang2021_mbio@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
 | huang2021_mbio@huang2021_261 | step2_microbiome_pcoa | microbiome_pcoa | step_complete | None | distance_metric: "distance" → "bray" (alias); group_column: "timepoint" → "bleeding" (color_by); distance_metric: "bray" → "braycurtis" (metric_spelling); group_column: "bleeding" → "Bleeding" (column_normalized) |  |
 | huang2021_mbio@huang2021_261 | step3_metabolome_pca | metabolome_pca | step_complete | None | group_column: "timepoint" → "bleeding" (color_by); group_column: "bleeding" → "Bleeding" (column_normalized) |  |
@@ -2618,10 +2674,10 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | lloydprice2019_ibd@hmp2_ibdmdb | step4_outlier | outlier_detection | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step5_pcoa | microbiome_pcoa | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step6_alpha | microbiome_alpha | step_complete | None | none |  |
-| lloydprice2019_ibd@hmp2_ibdmdb | step7_permanova_mb | permanova | step_error | False | none | subject column 'subject' not found in metadata |
+| lloydprice2019_ibd@hmp2_ibdmdb | step7_permanova_mb | permanova | step_error | False | none | metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consen |
 | lloydprice2019_ibd@hmp2_ibdmdb | step8_mbx_pca | metabolome_pca | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step9_mbx_alpha | metabolome_alpha | step_complete | None | none |  |
-| lloydprice2019_ibd@hmp2_ibdmdb | step10_permanova_mbx | permanova | step_error | False | none | subject column 'subject' not found in metadata |
+| lloydprice2019_ibd@hmp2_ibdmdb | step10_permanova_mbx | permanova | step_error | False | none | metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consen |
 | lloydprice2019_ibd@hmp2_ibdmdb | step11_maaslin | maaslin3 | step_complete | None | none |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step12_mbx_marker | metabolome_marker | step_complete | None | reference_group: "(module default)" → "CD" (default_reference) |  |
 | lloydprice2019_ibd@hmp2_ibdmdb | step13_rf | random_forest | step_complete | None | none |  |
@@ -2652,13 +2708,13 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | lloydprice2019_ibd@huang2021_261 | step19_report | report_generator | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step2_rarefaction | rarefaction | step_complete | None | none |  |
-| shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | step_complete | None | none |  |
-| shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | step_error | False | none | random_forest returned an error: Metadata with group column required for Random Forest |
-| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | step_error | False | none | distance metric 'unweighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this s |
-| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | step_error | False | none | distance metric 'weighted_unifrac' cannot be computed from a feature table: UniFrac and Faith's PD need a phylogenetic tree, and no tree is attached to this ses |
-| shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | step_complete | None | none |  |
-| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | step_error | False | none | unifrac is not available as a phylogenetic distance: it needs a tree, and no phylogeny is attached to this session -- the module would simulate one from taxon-n |
-| shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | step_error | False | none | permanova returned an error: Metadata with group column required for PERMANOVA |
+| shibl2025_oral_obesity@huang2021_261 | step3_microbiome_alpha | microbiome_alpha | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step4_random_forest | random_forest | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step5_microbiome_pcoa_unifrac_uw | microbiome_pcoa | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step6_microbiome_pcoa_unifrac_w | microbiome_pcoa | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step7_microbiome_pcoa_bray | microbiome_pcoa | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step8_unifrac | unifrac | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
+| shibl2025_oral_obesity@huang2021_261 | step9_permanova | permanova | step_error | False | none | metadata column 'obesity' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimet |
 | shibl2025_oral_obesity@huang2021_261 | step10_maaslin3 | maaslin3 | step_complete | None | none |  |
 | shibl2025_oral_obesity@huang2021_261 | step11_batch_correction | batch_correction | step_error | False | none | batch_correction requires a batch_column naming the batch variable in the metadata; the paper describes ComBat-style correction but this dataset's metadata has  |
 | shibl2025_oral_obesity@huang2021_261 | step12_normalization_tss | normalization | not reached | None | none |  |
@@ -2670,18 +2726,18 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | zhou2019_prediabetes@huang2021_261 | step1_validate | data_validator | step_complete | None | none |  |
 | zhou2019_prediabetes@huang2021_261 | step2_norm_microbiome | normalization | step_complete | None | none |  |
 | zhou2019_prediabetes@huang2021_261 | step3_norm_metabolome | normalization | step_complete | None | df: "microbiome" → "metabolome" (data_layer) |  |
-| zhou2019_prediabetes@huang2021_261 | step4_mb_pcoa | microbiome_pcoa | step_complete | None | none |  |
-| zhou2019_prediabetes@huang2021_261 | step5_mb_alpha | microbiome_alpha | step_complete | None | none |  |
-| zhou2019_prediabetes@huang2021_261 | step6_mb_permanova | permanova | step_error | False | none | permanova returned an error: Metadata with group column required for PERMANOVA |
-| zhou2019_prediabetes@huang2021_261 | step7_met_pca | metabolome_pca | step_complete | None | none |  |
-| zhou2019_prediabetes@huang2021_261 | step8_mb_marker | microbiome_marker | step_error | False | none | Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight',  |
-| zhou2019_prediabetes@huang2021_261 | step9_met_marker | metabolome_marker | step_error | False | none | Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight',  |
+| zhou2019_prediabetes@huang2021_261 | step4_mb_pcoa | microbiome_pcoa | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
+| zhou2019_prediabetes@huang2021_261 | step5_mb_alpha | microbiome_alpha | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
+| zhou2019_prediabetes@huang2021_261 | step6_mb_permanova | permanova | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
+| zhou2019_prediabetes@huang2021_261 | step7_met_pca | metabolome_pca | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
+| zhou2019_prediabetes@huang2021_261 | step8_mb_marker | microbiome_marker | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
+| zhou2019_prediabetes@huang2021_261 | step9_met_marker | metabolome_marker | step_error | False | none | metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Maz |
 | zhou2019_prediabetes@huang2021_261 | step10_cross_corr | cross_correlation | step_complete | None | none |  |
 | zhou2019_prediabetes@huang2021_261 | step11_wgcna | wgcna | step_complete | None | none |  |
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | step_complete | None | subject_column: "participant" → "Host_ID" (column_synonym); time_column: "timepoint" → "Timepoint" (column_normalized) |  |
 | zhou2019_prediabetes@huang2021_261 | step13_report | report_generator | step_complete | None | none |  |
 
-## Table S35. Every metadata entity the paper plans name, and the tier it received
+## Table S36. Every metadata entity the paper plans name, and the tier it received
 
 | Run | Step | Module | Parameter | As generated | After the executor | Tier | Step outcome |
 |-----------|------|------|------|------|------|------|------|
@@ -2750,9 +2806,9 @@ Rule sha256 prefix `cdd2009a`. Sessions r1 and r2 are blind to the first labels 
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | subject_column | "participant" | "Host_ID" | synonym | step_complete |
 | zhou2019_prediabetes@huang2021_261 | step12_icc_stability | icc_stability | time_column | "timepoint" | "Timepoint" | normalized | step_complete |
 
-## Table S36. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
+## Table S37. Coverage audit: every analysis in the four Methods sections against its frozen plan, with the level and data type of the analysis
 
-Level and data type were classed by an isolated session under a rule committed before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.
+Level and data type were classed by an isolated session under a rule dated before the classification (`COVERAGE_LEVEL_RULE.md`). The rows at the end are plan steps the first audit neither linked to an analysis nor listed; they were audited later by another isolated session under the same audit rule.
 
 | Paper | n | Level | Data | Verdict | Plan step | Analysis | Note |
 |-------|------|------|------|------|------|------------------------|--------------------------------------|
@@ -2923,7 +2979,7 @@ Level and data type were classed by an isolated session under a rule committed b
 | lloydprice2019_ibd |  |  |  | no counterpart | step17_volcano |  | Neither the Methods nor any figure legend of the paper describes a volcano plot; differentially abundant features are displayed only as density ridgeline plots  |
 | zhou2019_prediabetes |  |  |  | planned, different | step7_met_pca | Multidimensional scaling of healthy-visit profiles for each ome (metabolome included) showing separation between participants, Extended Data Fig. 2d | The Methods were obtained from PMC (author manuscript PMC6666404) and cross-checked on the publisher's page; no PCA of the metabolome and no ordination grouped  |
 
-## Table S37. Second, blind coverage audits of every paper against the first: analyses matched one to one by quote, and verdict agreement
+## Table S38. Second, blind coverage audits of every paper against the first: analyses matched one to one by quote, and verdict agreement
 
 Two isolated sessions per paper, blind to the first audit, listed the analyses of the four Methods sections again (two papers on 2026-12-28, two on 2026-12-29) under the same rule and inputs (`coverage_second/BRIEF_*.md`). Matches: normalised Methods quotes: containment of a 40-character fragment or difflib similarity >= 0.6, or a quote similarity >= 0.25 that the analysis names support (similarity >= 0.5); one to one by best score. Agreement is counted on matched analyses only; analyses listed by one audit alone are at the end.
 
@@ -3029,7 +3085,7 @@ Bounds between the enumerations: analyses carried with the paper's parameters
 |------|------|------|
 | 9 | 17 | 175 |
 
-## Table S38. The agreement of the two coverage audits on a grid of the two matching constants
+## Table S39. The agreement of the two coverage audits on a grid of the two matching constants
 
 Each cell: matched pairs over the four papers; the same verdict; the same group; the same call on the paper's parameters; matched and marked with the paper's parameters by both sessions. The constants of the record are a quote similarity of 0.6 and a contained fragment of 40 characters.
 
@@ -3048,7 +3104,7 @@ Each cell: matched pairs over the four papers; the same verdict; the same group;
 | 0.8 | 40 | 110 | 93 | 96 | 107 | 8 |
 | 0.8 | 60 | 109 | 93 | 96 | 106 | 8 |
 
-## Table S39. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
+## Table S40. Coverage by level and data type: analyses of the four Methods sections, and the share planned with the paper's parameters
 
 | Paper | Level | Data | Analyses | Planned, same | Planned, different | Planned, partial | Not planned | Planned, same (%) |
 |-------|------|---------|------|------|------|------|------|------|
@@ -3073,9 +3129,9 @@ Each cell: matched pairs over the four papers; the same verdict; the same group;
 | shibl2025_oral_obesity | on a table | microbiome or metabolome data | 28 | 10 | 5 | 1 | 12 | 35.7 |
 | shibl2025_oral_obesity | not classified | all data | 0 | 0 | 0 | 0 | 0 |  |
 
-Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 36; they are not counted in this table unless the completion audit linked them.
+Steps of each plan that the audit neither linked to an analysis nor listed as unmatched are audited in 37; they are not counted in this table unless the completion audit linked them.
 
-## Table S40. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
+## Table S41. The IBD plan on its own cohort's data: four statements fixed in advance, the platform's result and an independent computation
 
 | Statement | In the paper | Platform and independent computation | Reading |
 |------|-----------------------------|------------------------------------------------------------|------------------------------------------------------------|
@@ -3084,22 +3140,22 @@ Steps of each plan that the audit neither linked to an analysis nor listed as un
 | S3 | no metagenomic species significantly different between IBD and controls after FDR (linear mixed model, subject as random effect) | {"independent_no_random_effect": {"model": "Kruskal-Wallis per species on CLR profiles; no random effect, no covariates", "n_species": 932, "n_FDR_below_0.05": 904}, "platform_plan_as_generated": {"module": "maaslin3", "n_significant": 810}, "platform_volcano_step": {"test_method": "mannwhitney", "transformation": "clr", "UC significant": 64, "nonIBD significant": 766, "n_significant_total": 830}, "verdict": "differs"} | differs: the platform's differential-abundance module fits no random effect and reports 810 significant taxa against none in the paper |
 | S4 | metabolite pools were less diverse in individuals with IBD | {"independent_shannon_of_intensities": {"mean": {"CD": 3.1097, "UC": 3.1071, "nonIBD": 2.5146}, "kruskal_p": 9.226742496306486e-06, "kruskal_H": 23.19}, "platform_plan_as_generated": {"module": "metabolome_alpha", "statistics_returned": null}, "verdict": "differs"} | differs in direction; the platform's diversity is the Shannon entropy of the 2,000 most abundant metabolites' intensities, not the chemical diversity the paper reports; the module returned no group statistic |
 
-## Table S41. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
+## Table S42. Cross-study entity-resolution probes: rates by probe set, and every false hit and every miss
 
 Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Right hits: 8.
 
-| Probe set | Probes | False hits | False-hit rate | False hits by identical name | False hits by role synonym or class | Probes with a counterpart | Right hits | Misses |
-|---------|------|------|------|------|------|------|------|------|
-| all probes | 455 | 38 | 8.4% | 0 | 38 | 22 | 8 | 14 |
-| without the 168 probes from emp_release1 | 287 | 38 | 13.2% | 0 | 38 | 22 | 8 | 14 |
-| probes from agp_2018 | 84 | 1 | 1.2% | 0 | 1 | 5 | 1 | 4 |
-| probes from emp_release1 | 168 | 0 | 0.0% | 0 | 0 | 0 | 0 | 0 |
-| probes from gingival_261 | 63 | 17 | 27.0% | 0 | 17 | 4 | 2 | 2 |
-| probes from hmp2_ibdmdb | 42 | 5 | 11.9% | 0 | 5 | 5 | 1 | 4 |
-| probes from moving_pictures | 49 | 1 | 2.0% | 0 | 1 | 0 | 0 | 0 |
-| probes from saliva_multisite | 21 | 5 | 23.8% | 0 | 5 | 4 | 2 | 2 |
-| probes from thomas2019_crc | 7 | 4 | 57.1% | 0 | 4 | 0 | 0 | 0 |
-| probes from urine_multisite | 21 | 5 | 23.8% | 0 | 5 | 4 | 2 | 2 |
+| Probe set | Probes | False hits | False-hit rate | False hits by identical name | False hits by role synonym | False hits by normalized name | Probes with a counterpart | Right hits | Misses |
+|---------|------|------|------|------|------|------|------|------|------|
+| all probes | 455 | 38 | 8.4% | 16 | 20 | 2 | 22 | 8 | 14 |
+| without the 168 probes from emp_release1 | 287 | 38 | 13.2% | 16 | 20 | 2 | 22 | 8 | 14 |
+| probes from agp_2018 | 84 | 1 | 1.2% | 1 | 0 | 0 | 5 | 1 | 4 |
+| probes from emp_release1 | 168 | 0 | 0.0% | 0 | 0 | 0 | 0 | 0 | 0 |
+| probes from gingival_261 | 63 | 17 | 27.0% | 3 | 13 | 1 | 4 | 2 | 2 |
+| probes from hmp2_ibdmdb | 42 | 5 | 11.9% | 1 | 4 | 0 | 5 | 1 | 4 |
+| probes from moving_pictures | 49 | 1 | 2.0% | 0 | 0 | 1 | 0 | 0 | 0 |
+| probes from saliva_multisite | 21 | 5 | 23.8% | 4 | 1 | 0 | 4 | 2 | 2 |
+| probes from thomas2019_crc | 7 | 4 | 57.1% | 3 | 1 | 0 | 0 | 0 | 0 |
+| probes from urine_multisite | 21 | 5 | 23.8% | 4 | 1 | 0 | 4 | 2 | 2 |
 
 | Verdict | Source schema | Column probed | Class | Target schema | Returned | Tier |
 |------|------|------|------|------|------|------|
@@ -3156,7 +3212,7 @@ Rule fixed before the run (`ENTITY_CROSS_STUDY_PROBES_PREREGISTRATION.md`). Righ
 | miss | urine_multisite | Gender | sex | agp_2018 | None |  |
 | false hit | urine_multisite | Position |  | saliva_multisite | Position | exact |
 
-## Table S42. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
+## Table S43. Post hoc user-error probes: kind, expected answer and each planner's verdict (30 requests built from set F after every pre-registered run; SM6)
 
 Built and run after every pre-registered measurement (SM6); none enters a headline number. Rule planner: 8 as expected, 17 planned when it should not have, 5 asked instead of planning. Language model (prompt v1): 14 as expected, 1 planned when it should not have, 15 asked. Verdicts: exact, the expected answer; wrong-plan, a plan where a clarification or refusal was expected or a different plan than the base item's; wrong-clarified, a clarification where the base item's plan was expected; clarified, the expected clarification.
 
@@ -3193,9 +3249,9 @@ Built and run after every pre-registered measurement (SM6); none enters a headli
 | UE29 | vague | clarification | wrong-plan | clarified |
 | UE30 | vague | clarification | wrong-plan | clarified |
 
-## Table S43. Null-calibration simulations
+## Table S44. Null-calibration simulations
 
-Four modules were simulated against their real service functions (SM13), read from `results/null_calibration.json`: differential prevalence, 4.9% of features below 0.05 under the null (nominal 5%), with a distribution of probabilities that departs from uniform (KS D = 0.1036, n = 5996); metabolite class enrichment, 2.0% of class P values below 0.05, conservative, KS D = 0.2765 (n = 895); environmental-vector fitting, 4.3% below 0.05 and uniform (KS D = 0.0483, p = 0.1173); causal-effect estimation, 95% intervals covering the planted effect of 1.5 in 95.5% of 400 cross-sectional replicates (mean bias 0.1006) and 95.8% of 400 longitudinal-clustered replicates (mean bias 0.0937). Since software commit a4de855 the two departing modules carry a calibration note in their statistics, a registry constraint and a method-database caution.
+Four modules were simulated against their real service functions (SM13), read from `results/null_calibration.json`: differential prevalence, 4.9% of features below 0.05 under the null (nominal 5%), with a distribution of probabilities that departs from uniform (KS D = 0.1036, n = 5996); metabolite class enrichment, 2.0% of class P values below 0.05, conservative, KS D = 0.2765 (n = 895); environmental-vector fitting, 4.3% below 0.05 and uniform (KS D = 0.0483, p = 0.1173); causal-effect estimation, 95% intervals covering the planted effect of 1.5 in 95.5% of 400 cross-sectional replicates (mean bias 0.1006) and 95.8% of 400 longitudinal-clustered replicates (mean bias 0.0937). The two departing modules carry a calibration note in their statistics, a registry constraint and a method-database caution.
 
 | Module | Design | Result | Uniformity |
 |------------|-----------------------------|---------|------|
@@ -3205,7 +3261,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 | causal_effect (cross-sectional WLS/HC1) | 400 reps, planted ATE = 1.5, confounded exposure, correct PS | coverage 0.955 | bias 0.1006 |
 | causal_effect (longitudinal clustered) | 400 reps, planted ATE = 1.5, 40 subjects x 3 times | coverage 0.9575 | bias 0.0937 |
 
-## Table S44. Adversarial entity-resolution evaluation within a study
+## Table S45. Adversarial entity-resolution evaluation within a study
 
 | Dataset | n columns | Target | Correct | Non-resolutions |
 |------|------|------|------|------|
@@ -3217,7 +3273,7 @@ Four modules were simulated against their real service functions (SM13), read fr
 
 Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1.0, outcome-guard 1.0.
 
-## Table S45. Module registry: category by implementation class
+## Table S46. Module registry: category by implementation class
 
 | Category | R bridge | Python | Native | Approximation | total |
 |------|------|------|------|------|------|
@@ -3228,7 +3284,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | visualization | 0 | 4 | 3 | 0 | 7 |
 | total | 8 | 45 | 11 | 2 | 66 |
 
-## Table S46. Measured language-model usage by scenario (platform log)
+## Table S47. Measured language-model usage by scenario (platform log)
 
 | Scenario | Calls | Tokens | Mean/call | Users | Models |
 |------|------|------|------|------|------|
@@ -3239,7 +3295,7 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | probe_b4 | 1 | 3060 | 3060.0 | 0 | glm-4.7 |
 | write_paper_polish | 107 | 49237 | 460.2 | 0 | glm-4.7 |
 
-## Table S47. Planted-chain mediation: ground truth versus recovery
+## Table S48. Planted-chain mediation: ground truth versus recovery
 
 | Quantity | Planted (seed 42, n = 24) | Recovered | Bootstrap 95% CI |
 |------|------|------|------|
@@ -3247,9 +3303,9 @@ Overall: 32 probes, accuracy 0.9688, mis-resolution rate 0.0, decoy-acceptable 1
 | b | 1.2 | 1.1288 | — |
 | indirect a×b | 1.44 | 1.6488 | 0.946–2.401 |
 
-## Table S48. Four-paper and playbook outcomes: the first report (superseded for the four paper plans by the recorded replay)
+## Table S49. Four-paper and playbook outcomes as first recorded, the four paper plans read from the recorded replay
 
-The first report of the four replays, made before the recorded replay of the same plans (34); where the two differ the recorded replay is the evidence the text uses.
+The first report of the four replays, made before the recorded replay of the same plans (35); where the two differ the recorded replay is the evidence the text uses.
 
 | Paper | Executed | Failed | Cascade-skipped | Cause |
 |------|------|------|------|------------------------|
@@ -3266,17 +3322,17 @@ The first report of the four replays, made before the recorded replay of the sam
 | Case-control metabolomics | Huang 2021 | 5/5 |
 | Paired intervention 16S | Huang 2021 | 9/9 |
 
-## Table S49. Tests, sample-data acceptance and browser-level runs
+## Table S50. Tests, sample-data acceptance and browser-level runs
 
-Backend test suite at the shipped commit (1bb3a27c8cc3066f65561a188d3cf865c20ed046): 1847 passed, 0 failed, 2 skipped of 1849; 399 in planner test files.
+Backend test suite on the software under test: 1878 passed, 0 failed, 7 skipped of 1885; 399 in planner test files.
 Sample-data acceptance: 13 of 13 datasets pass. A dataset passes when no step fails or when the plan returns a clarification; a clarification counts as a pass whether or not it is right.
-Browser-level suite: 73 of 74 pass; failing: none; recorded cause: none.
+Browser-level suite: 80 of 81 pass; failing: none; recorded cause: none.
 
 | Dataset | Passed | Detail |
 |-------|------|------------------------------|
-| microbiome/mBio-261 | True | steps ok (['step1_validate', 'step2_mb_marker', 'step4_microbiome_alpha', 'step4_report']...) |
+| microbiome/mBio-261 | True | steps ok (['step1_validate', 'step4_microbiome_alpha', 'step2_mb_marker', 'step4_report']...) |
 | metabolome/Matched-261 | True | steps ok (['step1_validate', 'step4_metabolome_pca', 'step3_met_marker', 'step4_report']...) |
-| multi-omics/mBio-dual | True | steps ok (['step1_validate', 'step5_cross_correlation', 'step2_mb_marker', 'step3_met_marker']...) |
+| multi-omics/mBio-dual | True | steps ok (['step1_validate', 'step2_mb_marker', 'step5_cross_correlation', 'step3_met_marker']...) |
 | multi-site/saliva | True | steps ok (['step1_validate', 'step2_crosscorr']...) |
 | multi-site/urine | True | steps ok (['step1_validate', 'step2_mb_marker', 'step4_report']...) |
 | public/hmp2-ibd-multi-omics | True | steps ok (['step1_validate', 'step2_cross_correlation']...) |
@@ -3288,7 +3344,7 @@ Browser-level suite: 73 of 74 pass; failing: none; recorded cause: none.
 | collections/moving-pictures | True | honest clarification: CLARIFICATION NEEDED: no feature table has been uploaded to this session (metadata alone cannot be a |
 | collections/agp-2018 | True | steps ok (['step1_validate', 'step2_mb_alpha']...) |
 
-## Table S50. Correction of the measurement environment: the record as written before the corrected runs
+## Table S51. Correction of the measurement environment: the rule fixed in advance (dated 2026-12-14)
 
 # Measurement-environment correction (written before the corrected runs)
 
@@ -3390,9 +3446,9 @@ were extracted in `m2b-c0` to `m2b-c4` and agree with the frozen rows on all
 Consequence for the record: from here on a frozen version is run only in a
 container that holds its commit's whole application tree.
 
-## Table S51. Session ledger: every agent session of this study since 13 December 2026
+## Table S52. Record of agent sessions: every agent session of this study since 13 December 2026
 
-From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/session_ledger/briefs/`.
+From the agent runtime's session records. the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls. Each session's first message is kept verbatim under `results/agent_sessions/briefs/`.
 
 | Started | Ended | Minutes | Tokens in (cache read) / out | Tool uses | Kind | Brief (words) |
 |------|------|------|----------|------|------|------|
@@ -3543,8 +3599,16 @@ From the agent runtime's session records. the records hold each session's first 
 | 12-29 07:04:26 | 07:12:00 | 7.6 | 1,315,339 (1,205,504) / 46,470 | 19 | review | 34 |
 | 12-29 07:04:26 | 07:15:25 | 11.0 | 2,295,902 (2,155,648) / 67,835 | 29 | review | 34 |
 | 12-29 07:48:46 | 07:55:19 | 6.5 | 958,620 (845,376) / 40,964 | 15 | other | 54 |
+| 12-29 08:00:50 | 08:11:07 | 10.3 | 1,153,106 (1,048,384) / 40,770 | 20 | review | 48 |
+| 12-29 08:00:50 | 08:20:55 | 20.1 | 2,083,901 (1,926,976) / 82,124 | 28 | review | 48 |
+| 12-29 08:00:50 | 08:10:42 | 9.9 | 867,685 (740,928) / 61,889 | 17 | review | 48 |
+| 12-29 11:42:35 | 11:56:39 | 14.1 | 1,052,135 (932,736) / 51,577 | 10 | other | 402 |
+| 12-29 12:31:33 | 12:44:46 | 13.2 | 3,172,504 (2,901,952) / 83,970 | 34 | other | 286 |
+| 12-29 12:31:58 | 12:46:00 | 14.0 | 3,250,647 (3,003,264) / 91,436 | 28 | other | 290 |
+| 12-29 12:47:14 | 13:02:33 | 15.3 | 188,380 (141,696) / 26,683 | 5 | refusal-text reading | 387 |
+| 12-29 12:47:21 | 13:00:49 | 13.5 | 106,921 (82,432) / 20,914 | 2 | refusal-text reading | 387 |
 
-## Table S52. Platform comparison (architectural)
+## Table S53. Platform comparison (architectural)
 
 | Capability | MicrobiomeAnalyst [[dhariwal2017,lu2023]] | QIIME 2 [[bolyen2019]] | Galaxy (with nf-core) [[afgan2018,ewels2020]] | MetaboT [[bekbergenova2026]] | Meta2bAnalyst |
 |----------|------|------|------|------------|--------------------------|
@@ -3556,12 +3620,12 @@ From the agent runtime's session records. the records hold each session's first 
 | Deterministic reliability layer | No | No | No | Agent-side resolvers (model calls) | Entity resolution, one retry of a failing step, refusal finality, on every plan |
 | Planning-accuracy evaluation | None reported | None reported | None reported | 49-question expert-authored benchmark | 50-request development benchmark; request sets blind to frozen planner versions (9 to 17) |
 | Regression testing of plans | Not applicable | Software tests | Workflow tests | None reported | Frozen plan fixtures replayed through the real executor |
-| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (46) |
+| Measured model cost per scenario | Not applicable | Not applicable | Not applicable | About 22,240 tokens per question, as reported by that system | Metered per call (47) |
 | Deployment | Public web server | Local | Local or public server | Public demonstrator | Docker Compose |
 
 The comparison is architectural. The figures quoted for other systems are theirs and are not comparable to module-set accuracy.
 
-## Table S53. The shipped module library (80 modules at commit 1bb3a27): category, required inputs and fidelity record
+## Table S54. The module library of the software under test (80 modules): category, required inputs and fidelity record
 
 | Module | Category | Required inputs | Fidelity record | Reference implementation | What running it needs |
 |------|------|-------|------|-------------|------|
@@ -3632,7 +3696,7 @@ The comparison is architectural. The figures quoted for other systems are theirs
 | snf | integration | microbiome, metabolome | reimplementation | Similarity network fusion (Wang et al. 2014) | CPU; seconds below ~500 samples |
 | songbird | marker | microbiome, metadata | not stated | — | — |
 | source_tracking | individual_omics | microbiome | not stated | — | — |
-| sparse_cca | integration | microbiome, metabolome | reimplementation | sparse CCA by iterative soft-thresholding | — |
+| sparse_cca | integration | microbiome, metabolome | reimplementation | PMA::CCA (penalized matrix decomposition with L1 bounds on standardised blocks; Witten, Ti | — |
 | spatial_gradient | integration | microbiome, metadata | not stated | — | — |
 | spiec_easi | individual_omics | microbiome | reimplementation | SpiecEasi::spiec.easi (CLR + neighborhood selection / graphical lasso + StARS) | R + SpiecEasi for the reference implementation; the platform image has |
 | spls | integration | microbiome, metabolome | published software | mixOmics spls | R + mixOmics (in the platform image) |
@@ -3648,7 +3712,7 @@ The comparison is architectural. The figures quoted for other systems are theirs
 
 Fidelity records are the registry's own words, read as the executor reads them: published software (the original R package through the embedded bridge, or a published Python implementation); reimplementation of a published method; in the style of a published approach; disclosed approximation; or no record (standard procedures, utilities, and Python implementations of named methods not compared with reference software).
 
-## Table S54. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells at commit 1bb3a27)
+## Table S55. Acceptance matrix: every module on each of the nine datasets the platform offers from its pages (720 cells; the record of the matrix run on the software under test; the nine enterotype cells are the module's as it stands since its explained variance was corrected, each retained axis's share of the whole inertia)
 
 | Dataset | Cells | Complete | Refused (error caught) | Crashed or timed out | Condition named in the text (most frequent) |
 |------|------|------|------|------|-------------------------------------------------------|
@@ -3656,17 +3720,17 @@ Fidelity records are the registry's own words, read as the executor reads them: 
 | crc-shotgun | 80 | 34 | 46 | 0 | needs a second omics layer (32); needs a metadata column the dataset lacks (9); needs a table type not uploaded (3); not available: reference input not shipped (1) |
 | hmp2-ibd-multi-omics | 80 | 64 | 16 | 0 | needs a metadata column the dataset lacks (6); needs a table type not uploaded (3); needs more samples or features (2); the data lack the structure the method needs (2) |
 | humann3-page-example | 80 | 22 | 58 | 0 | needs a second omics layer (54); needs a metadata column the dataset lacks (2); the data lack the structure the method needs (1); needs a table type not uploaded (1) |
-| metabolome | 80 | 24 | 56 | 0 | needs a second omics layer (55); needs a table type not uploaded (1) |
+| metabolome | 80 | 23 | 57 | 0 | needs a second omics layer (55); needs a metadata column the dataset lacks (1); needs a table type not uploaded (1) |
 | metacardis-cardiometabolic | 80 | 65 | 15 | 0 | needs a metadata column the dataset lacks (9); needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1) |
 | microbiome | 80 | 43 | 37 | 0 | needs a second omics layer (32); needs a table type not uploaded (3); not available: reference input not shipped (1); needs a metadata column the dataset lacks (1) |
 | multi-omics | 80 | 74 | 6 | 0 | needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1); needs a metadata column the dataset lacks (1) |
 | multi-site-multi-omics | 80 | 67 | 13 | 0 | needs a metadata column the dataset lacks (8); needs a table type not uploaded (3); not available: reference input not shipped (1); needs user-supplied knowledge (1) |
 
-A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S55).
+A cell is complete when the module returns a result, refused when the driver catches an error the module raised, whatever its text (whether the text names the missing input or the condition is a separate reading by one session, Methods), and a crash when its process exits abnormally or exceeds the wall-clock limit. Each cell ran in its own process after a validation step, with the parameters a plan would carry for that dataset (Table S56).
 
-## Table S55. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
+## Table S56. The dataset-level parameters a plan would carry for each dataset of the acceptance matrix
 
-Read from the per-cell records of the distributed matrix (`params` of every record in `docs/validation/sample_data_modules/matrix.json` of the software repository): for each dataset, the distinct values its cells hold for the columns a user of that dataset would name. One parameterization per cell was run; a module's own parameters vary by module and stay in the per-cell record.
+Read from the per-cell records of the matrix (`params` of every record in `docs/validation/sample_data_modules/matrix.json` of the software repository): for each dataset, the distinct values its cells hold for the columns a user of that dataset would name. One parameterization per cell was run; a module's own parameters vary by module and stay in the per-cell record.
 
 | Dataset | Grouping | Reference level | Case group | Subject | Time | Site | Outcome | Covariates |
 |------|------|------|------|------|------|------|------|------|
@@ -3680,9 +3744,9 @@ Read from the per-cell records of the distributed matrix (`params` of every reco
 | multi-omics | Group; Timepoint | Low_bleeder | High_bleeder | Host_ID | Timepoint; Day | Plaque | Bleeding | Age, Gender, Smoking |
 | multi-site-multi-omics | Group | S_PD | S_N | — | — | Position | Age | Gender |
 
-## Table S56. The acceptance matrix's parameters derived a second time, blind to the first derivation, and the whole matrix re-run under the second derivation
+## Table S57. The acceptance matrix's parameters derived a second time, blind to the first derivation, and the whole matrix run under the second derivation
 
-The eight roles of each dataset (group, reference level, case level, subject, time, site, outcome and covariates) were named again by one isolated language-model session given only the metadata summaries of the nine datasets and the role definitions (`matrix_mapping_second/BRIEF.md`, `metadata_summaries.json`; its answers in `mappings_blind.json`). The driver's mappings are `FAMILY` of `scripts/sample_data_module_matrix.py`. 54 of the 72 roles agree. Both derivations are model sessions'; agreement shows that the metadata make a role plain, not that a person would choose alike. The whole matrix was then run once more, in the backend image of the release commit and with the same driver, under the second derivation for all nine datasets (the eight roles of the driver's per-dataset mapping replaced for every dataset; the driver's module-specific parameters are not roles and were left as written): 720 cells, 637 with other parameters than under the first derivation and 3 with another status; the rows that changed status are listed. Under the first derivation the same 720 cells had {"error": 260, "complete": 460}; under the second, {"error": 263, "complete": 457} (the driver's class name for a refused cell is `error`). A re-run of the whole matrix in which the driver's own mappings were left in place gave the same status in all 720 cells ({"error": 260, "complete": 460}), the run-to-run control (`matrix_mapping_second/sensitivity/replicate/`). In the dataset whose two derivations agree on every role (crc-shotgun), 0 of 80 cells changed status (`matrix_mapping_second/sensitivity/`). Computed by `scripts/matrix_mapping_second.py` (`results/v9/matrix_mapping_second/agreement.json`).
+The eight roles of each dataset (group, reference level, case level, subject, time, site, outcome and covariates) were named again by one isolated language-model session given only the metadata summaries of the nine datasets and the role definitions (`matrix_mapping_second/BRIEF.md`, `metadata_summaries.json`; its answers in `mappings_blind.json`). The driver's mappings are `FAMILY` of `scripts/sample_data_module_matrix.py`. 54 of the 72 roles agree. Both derivations are model sessions'; agreement shows that the metadata make a role plain, not that a person would choose alike. The whole matrix was also run, with the same driver, under the second derivation for all nine datasets (the eight roles of the driver's per-dataset mapping replaced for every dataset; the driver's module-specific parameters are not roles and were left as written): 720 cells, 637 with other parameters than under the first derivation and 3 with another status; the rows that changed status are listed. Under the first derivation the same 720 cells had {"error": 261, "complete": 459}; under the second, {"error": 264, "complete": 456} (the driver's class name for a refused cell is `error`). A control run of the whole matrix in which the driver's own mappings were left in place gave the same status in all 720 cells ({"error": 261, "complete": 459}) and, run times set aside, another recorded result in 0, the run-to-run control (`matrix_mapping_second/sensitivity/replicate/`). In the dataset whose two derivations agree on every role (crc-shotgun), 0 of 80 cells changed status (`matrix_mapping_second/sensitivity/`). Computed by `scripts/matrix_mapping_second.py` (`results/v9/matrix_mapping_second/agreement.json`).
 
 | Dataset | Roles agreeing | Role | First derivation | Second derivation |
 |-------|------|------|------|------|
@@ -3710,8 +3774,8 @@ Cells whose status changed under the second derivation
 
 | Dataset | Module | Status, first derivation | Status, second derivation |
 |------|--------|------|------|
-| 2brad-m-example | `bidirectional_mediation` | complete | refused |
 | multi-site-multi-omics | `bidirectional_mediation` | complete | refused |
+| 2brad-m-example | `bidirectional_mediation` | complete | refused |
 | hmp2-ibd-multi-omics | `bidirectional_mediation` | complete | refused |
 
 Cells under the second derivation, by dataset and status
@@ -3722,45 +3786,127 @@ Cells under the second derivation, by dataset and status
 | crc-shotgun | 34 | 46 |
 | hmp2-ibd-multi-omics | 63 | 17 |
 | humann3-page-example | 22 | 58 |
-| metabolome | 24 | 56 |
+| metabolome | 23 | 57 |
 | metacardis-cardiometabolic | 65 | 15 |
 | microbiome | 43 | 37 |
 | multi-omics | 74 | 6 |
 | multi-site-multi-omics | 66 | 14 |
 
-## Table S57. The refusal texts of the acceptance matrix read twice more, blind, under one written rule, and screened for the signatures of a software fault
+## Table S58. The refusal texts of the acceptance matrix read twice more, blind, under one written rule, and screened for the signatures of a software fault
 
 Two isolated sessions, each given the rule (`matrix_refusal_reading/REFUSAL_TEXT_READING_RULE.md`) and the texts only, blind to each other and to the reading of the session that ran the matrix, classed every text; a screen searched the same texts for a Python error class, a traceback, `NoneType`, a shape, index or type error (`scripts/matrix_refusal_reading.py`; `results/v9/matrix_refusal_reading.json`).
 
 | Reader | A: names a missing input | B: names a condition the data do not meet | C: environment |
 |------|------|------|------|
-| reader 1 | 238 | 14 | 8 |
-| reader 2 | 238 | 14 | 8 |
+| reader 1 | 231 | 22 | 8 |
+| reader 2 | 239 | 14 | 8 |
 
 
 
 | Measure | Value |
 |------------|------|
-| Texts read by each session | 260 |
-| Texts classed alike by both | 260 |
-| Cohen's κ between the two readings | 1.0 |
+| Texts read by each session | 261 |
+| Texts classed alike by both | 253 |
+| Cohen's κ between the two readings | 0.833492822966507 |
 | Texts either session classed as a fault or unclear | 0 |
 | Texts with a fault signature (screen) | 0 |
 
-## Table S58. Defects that the acceptance matrix exposed, each with the commit that fixed it and its test
 
-Found by reading every refusal text and every completed result of the matrix; the matrix's statuses alone did not show them. Commits are those of the software repository; tests are files under `backend/tests` at the shipped commit. Each fixing commit is an ancestor of the release commit 1bb3a27, whose matrix record is the one distributed (`scripts/fix_ancestry.py`; `results/v9/fix_ancestry.json`). The defects were read from the record that preceded the fixes; the matrix was then run again after them, on the release commit, and that record's refusal texts and completed results were read again, with no new defect found. The column before the last says whether a planted-structure test (Supplementary Methods 17) existed for the module when the defect was present and whether it would have caught it.
+The texts the two readings class differently, each between a missing input and a condition the data do not meet:
 
-| Module or component | What the matrix recorded | What was wrong | Fixed in | In the release commit | Test | Planted-structure test at the time |
-|-------|--------------------|------------------------------------------------------------|------|------|--------------------------------------------------------|------------------------------------------------------------|
-| `cross_site_permanova` | complete on every two-layer dataset | every site's explained variance understated by 1/n; a saturated model divided by a zero residual; each term tested against its own step's residual with a permuted predictor instead of the shared permutation of vegan's adonis2 | 6affa33 | yes | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` | held to a planted test since 2026-08-16 (a signal site recovered above a noise site). The test passed with the defect present: it checks that the planted site effect is found, not the magnitude of the explained variance. The equality test with vegan's adonis2, which requires identical R2, was written with the fix and would have caught it. |
-| `diablo`, `spls` (R engine) | refused on the two public datasets | the mixOmics fit stopped on a block holding a near-zero-variance feature; the features are now removed before the fit and named in the report | 6affa33 | yes | `test_diablo_removes_near_zero_variance_features_before_the_fit` | none: the module runs the published R package, so no planted test applies; the near-zero-variance input is a precondition of the fit |
-| `rarefaction` | refused with 'Max depth too small' on the three public datasets | a percent table read as a count table; proportions keep the pseudo-count path and say so, other non-integer tables are refused with the reason | 6affa33 | yes | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` | none: a utility without a fidelity record |
-| `sparse_cca`, `rda` | two cells timed out on the 843-sample dataset | the linear-algebra library opened one thread per core in every process; four concurrent containers oversubscribed sixteen cores and turned a 0.18 s decomposition into 4 s; threads are bounded to four per process and the redundancy analysis forms its hat matrix once | 595620f | yes | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` | none applies: a resource limit of the run (thread oversubscription), not of the methods; sparse CCA is held to behaviour tests only |
-| data validator | complete: distances ran on the 843-sample dataset's metabolome | the table's values are neither counts nor proportions (log values shifted per metabolite) and the validator said nothing, so abundance-based distances read them as abundances; the validator now warns and names the alternative distances | 49aa028 | yes | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` | none: a utility without a fidelity record |
-| `spiec_easi` | complete on every dataset with a microbiome table | the stability selection took the lambda of the highest mean selection frequency, the densest end of the path, so every network was complete (990 of 990 possible edges on the gingival cohort) with zero partial correlations; the Python engine was rewritten after the SpiecEasi and pulsar sources (SM17) | 2c27487 | yes | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` | none at the time: the planted test was written with the fix (2026-12-28) and asserts both that the planted edges are recovered and that the network is far from complete; a recovery-only check would have passed on the complete network |
+| Text | Dataset | Module | Reader 1 | Reader 2 |
+|------|------|------|------|------|
+| 047 | crc-shotgun | pathway_kegg | B | A |
+| 070 | hmp2-ibd-multi-omics | pathway_kegg | B | A |
+| 116 | humann3-page-example | pathway_kegg | B | A |
+| 174 | metabolome | pathway_kegg | B | A |
+| 200 | metacardis-cardiometabolic | pathway_kegg | B | A |
+| 233 | microbiome | pathway_kegg | B | A |
+| 245 | multi-omics | pathway_kegg | B | A |
+| 258 | multi-site-multi-omics | pathway_kegg | B | A |
 
-## Table S59. Abbreviations
+## Table S59. Properties the protocols checked in the platform under test, and the regression test that holds each
+
+Each property is held by the test named, a file under `backend/tests` of the software repository. The acceptance matrix's readings reach a property only where a completed or refused status did not show it; the preview against the run, the reference test and the planted failures are the protocols that reach the rest.
+
+| Module or component | Protocol | Property held | Regression test |
+|------------|---------------|------------------------------------------------------------|--------------------------------------------------------|
+| executor (the engine against itself) | Workflow Builder round trip: the engine against itself | an ordination gives the same statistic bit for bit on repeated fits; no unseeded draw is made from the global generator; a permutation test runs on one thread and the thread count is restored afterwards | `test_the_pca_ordination_repeats_bit_for_bit`, `test_every_pca_in_the_services_is_seeded`, `test_no_unseeded_draw_from_the_global_generator`, `test_the_thread_count_is_restored_afterwards` (`test_deterministic.py`) |
+| executor (the execution stream) | Workflow Builder round trip: the execution stream | a frame of the execution stream carries a non-finite number as null, so a browser's parser accepts every frame | `test_non_finite_numbers_go_out_as_null`, `test_the_execution_stream_carries_strict_json` (`test_sse_json.py`) |
+| `cross_site_permanova` | acceptance matrix (reading of completed cells) | each site's explained variance is that site's own share of the total; a saturated model keeps its residual degrees of freedom; every term is tested against the shared permutation set, as vegan's adonis2 does | `test_the_model_r2_is_the_model_sum_of_squares_over_the_total`, `test_the_cumulative_model_keeps_residual_degrees_of_freedom`, `test_db_permanova_matches_vegan_adonis2` |
+| `diablo`, `spls` (R engine) | acceptance matrix (reading of refusal texts) | features of near-zero variance are removed before the mixOmics fit and named in the report | `test_diablo_removes_near_zero_variance_features_before_the_fit` |
+| `rarefaction` | acceptance matrix (reading of refusal texts) | a percent table is refused with the reason; proportions keep the pseudo-count path and say so | `test_rarefaction_refuses_a_percent_table_and_says_why`, `test_rarefaction_keeps_the_pseudo_count_path_for_proportions_and_names_it` |
+| `sparse_cca`, `rda` | acceptance matrix (wall-clock limit) | the linear-algebra library opens at most four threads per process; the redundancy analysis forms its hat matrix once | `test_rda_permutation_test_is_unchanged_by_the_gather_form_and_survives_zero_permutations` |
+| data validator | acceptance matrix (reading of completed cells) | a table that is neither counts nor proportions is named, with the distances that suit it | `test_the_validator_names_a_table_that_is_neither_counts_nor_proportions`, `test_counts_proportions_and_percent_tables_carry_no_scale_warning` |
+| `spiec_easi` | acceptance matrix (reading of completed cells) | the stability selection takes the lambda at which the selection path becomes unstable, not the densest end; a planted support is recovered and the network is far from complete | `test_planted_edges_are_recovered_and_the_network_is_far_from_complete`, `test_stars_index_is_the_densest_lambda_before_the_instability_crosses`, `test_neighborhood_path_agrees_with_one_cold_fit_per_lambda` |
+| executor (the run against the preview) | preview against the run, on the paper plans | the run refuses, in the preview's sentence, a column-naming parameter that names no column of the session, before the module is called; a step whose columns the session holds runs | `test_the_run_refuses_what_the_preview_foresees_and_runs_no_module`, `test_a_step_whose_columns_the_session_holds_still_runs_after_the_check` (`test_preview_corrections.py`) |
+| `sparse_cca` | reference test | canonical correlations lie within their range and the module equals PMA's `CCA` where that package is installed and the singular value decomposition at its unpenalised limit; the L1 bounds hold and the solution is a fixed point of the alternating update | `test_sparse_cca_reference.py` (9), `test_sparse_cca_pma.py` (5, where PMA is installed) |
+| executor (the retry) | retry on planted failures | a member of a covariate list is removed only when it is named in the error and the session lacks it; a reference level only when it is not a level of the grouping column | `test_a_covariate_the_session_holds_is_kept_when_the_error_lists_it`, `test_a_reference_level_the_column_holds_is_not_dropped` (`test_repair_loop.py`) |
+| `partial_mantel`, `layer_association`, `integration_strategy`, `knowledge_linked_association` | retry on planted failures | a covariate the metadata lacks is refused, named; the retry then filters the list with a record | `test_resolve_covariates_matches_case_insensitively_and_refuses_what_is_absent` (`test_covariate_resolution.py`) |
+| `metabolome_marker` | retry on planted failures | a reference level the executor names for a numeric grouping column, as a string, is found | `test_marker_finds_a_reference_level_the_executor_names_as_a_string` (`test_covariate_resolution.py`) |
+| executor (the grouping of a step) | sample-data acceptance on the thirteen datasets | a step of a module that cannot run without a grouping, in a plan that names none, is grouped by the session's own visit or time column, else by a column named like a grouping variable, disclosed as a correction; a session with neither is refused before the module is called | `test_a_grouping_left_unnamed_is_taken_from_the_session`, `test_the_sessions_time_column_is_the_grouping_when_it_has_one`, `test_a_grouping_named_by_the_plan_is_never_second_guessed`, `test_a_session_without_any_grouping_is_refused_in_one_sentence`, `test_a_module_that_runs_ungrouped_is_left_alone`, `test_the_marker_step_runs_where_it_failed_on_the_demo_default` (`test_executor_default_group.py`) |
+| API (`POST /agent/analyze`) | sample-data acceptance on the thirteen datasets | the one-shot endpoint plans with the session's metadata table, as the plan endpoint does, so that the design-aware adjustments fire and no column of another dataset is named | `test_one_shot_plan_receives_the_sessions_metadata` (`test_analyze_plan_context.py`) |
+| API (`POST /sessions/{id}/analyze/pathway`) | reading of the analysis-page endpoint check's record | a KO-to-pathway map that cannot be fetched or found in the cache is refused, with the reason and the remedy, as a 400, where the route raised and the page saw a 500; the endpoint check records a route that raises as a failure and exits non-zero on any call that neither returns content nor is refused with an explanation | `test_unreachable_kegg_is_refused_with_the_explanation_not_a_500` (`test_sample_data_refusals.py`) |
+| web interface (the data source selector and the account page) | browser suite on the no-key stack | every dataset of the account is listed under My Data and can be chosen, however many the account holds; the list is read page by page to its end where one page of a hundred was read | `a dataset created after a hundred others is listed under My Data and can be chosen` (`frontend/e2e/my_data_paging.spec.ts`; it failed before the fix) |
+| `enterotype` | blind second reading of a stratified sample of completed cells | the explained variance of the ordination is each retained axis's share of the whole positive inertia, not of the retained axes' own sum | `test_variance_explained_is_against_the_whole_inertia` (`test_p1_modules.py`) |
+
+## Table S60. The preview against the run, step by step, on the frozen paper plans
+
+For every step of the five replays the corrections and the refusal the preview endpoint foresees were compared with the corrections and the outcome the live replay recorded (`scripts/paper_plan_preview_vs_run.py`; Methods). Of 75 steps the replays reached, 54 completed with the corrections foreseen and 15 were refused as foreseen; 5 failed inside their modules (not foreseen by any preview), 1 refused steps carried a different corrections record (the step-error frame holds no corrections), 4 were never reached and are not compared. Foreseen refusals: 17; of them run to completion: 0.
+
+| Plan | Dataset | Steps | Compared | Agree: ran as foreseen | Agree: refused as foreseen | Failed inside the module | Corrections differ | Not reached |
+|------|------|------|------|------|------|------|------|------|
+| huang2021_mbio | huang2021_261 | 11 | 11 | 10 | 0 | 1 | 0 | 0 |
+| lloydprice2019_ibd | huang2021_261 | 19 | 19 | 18 | 0 | 1 | 0 | 0 |
+| zhou2019_prediabetes | huang2021_261 | 13 | 13 | 7 | 6 | 0 | 0 | 0 |
+| shibl2025_oral_obesity | huang2021_261 | 17 | 13 | 5 | 7 | 0 | 1 | 4 |
+| lloydprice2019_ibd | hmp2_ibdmdb | 19 | 19 | 14 | 2 | 3 | 0 | 0 |
+
+## Table S61. The executor's retry on planted failures, through the live endpoints
+
+Nine single-step plans carrying the failures the retry's rule names were sent through the preview and the execution endpoint of a stack built from the software under test (`scripts/retry_live.py`; Methods). The retry fired on 4 of 9 and each retried result equalled the run of the repaired plan; 2 steps were refused without a retry; 3 carried a correction the preview had foreseen.
+
+| Case | Module | Parameters as written | Outcome | Corrections foreseen | Retry | Identical to the repaired plan |
+|------|------|------------------|------|-----------------|---------------------|------|
+| A | `metabolome_marker` | group_column=Group, reference_group=Nonexistent_level | complete | reference_group: Nonexistent_level → High_bleeder (reference_fallback) | none | yes |
+| A2 | `metabolome_marker` | group_column=Day, reference_group=Low_bleeder | complete | reference_group: Low_bleeder → -21 (reference_fallback) | none | yes |
+| B | `adjusted_association` | covariates=['Age', 'no_such_column'] | complete | — | covariates: Age, no_such_column → Age (dropped: no_such_column) | yes |
+| C | `adjusted_association` | covariates=['no_such_a', 'no_such_b'] | complete | — | covariates: no_such_a, no_such_b → (module default) (dropped: no_such_a, no_such_b) | yes |
+| B2 | `partial_mantel` | covariates=['Age', 'no_such_column'], n_permutations=99 | complete | — | covariates: Age, no_such_column → Age (dropped: no_such_column) | yes |
+| B3 | `layer_association` | group_column=Group, covariates=['Age', 'no_such_column'], n_permutations=99 | complete | — | covariates: Age, no_such_column → Age (dropped: no_such_column) | yes |
+| D | `metabolome_marker` | group_column=No_such_group, reference_group=Low_bleeder | complete | group_column: No_such_group → Group (column_synonym) | none | not compared |
+| D2 | `metabolome_marker` | group_column=insulin_resistance, reference_group=Low_bleeder | error | — | none | — |
+| E | `mantel_test` | permutations=-5 | error | — | none | — |
+
+## Table S62. The Workflow Builder round trip on plans drawn on the canvas, through the page's own controls
+
+Six plans were drawn in the browser (bricks dragged from the palette, parameters typed in the panel, nodes placed), saved with the page's Save control (A), loaded on a fresh page with its Load control and saved again (B); A and B must be equal as plan and as layout, and what the server keeps must equal what was posted. One edit was then made (a parameter, a node moved, a brick added) and the third payload (C) must equal A plus exactly that edit. The loaded plan A was run twice from the Run button on each of two sessions; the two streams are compared without their timing fields and, per step, the summary statistics. The canvas draws no edge, so every drawn plan's steps have no dependencies (0 dependencies over 40 steps). Record: `results/v9/workflow_builder_canvas_roundtrip.json`.
+
+| Plan | Bricks | Parameters typed | A = B (plan and layout) | Server keeps what was posted | C = A + the edit | Session | Steps | Complete | Outcomes equal on a second run | Stream equal without timing | Statistics identical |
+|------|------|------|------|------|------|------|------|------|------|------|------|
+| adjusted | 3 | 4 | yes | yes | yes | multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| adjusted | 3 | 4 | yes | yes | yes | hmp2-ibd-multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| coupled | 3 | 3 | yes | yes | yes | multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| coupled | 3 | 3 | yes | yes | yes | hmp2-ibd-multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| diversity | 4 | 6 | yes | yes | yes | multi-omics | 4 | 4 | yes | yes | 4 of 4 |
+| diversity | 4 | 6 | yes | yes | yes | hmp2-ibd-multi-omics | 4 | 4 | yes | yes | 4 of 4 |
+| markers | 3 | 4 | yes | yes | yes | multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| markers | 3 | 4 | yes | yes | yes | hmp2-ibd-multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| metabolome | 3 | 5 | yes | yes | yes | multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| metabolome | 3 | 5 | yes | yes | yes | hmp2-ibd-multi-omics | 3 | 3 | yes | yes | 3 of 3 |
+| taxa | 4 | 6 | yes | yes | yes | multi-omics | 4 | 4 | yes | yes | 4 of 4 |
+| taxa | 4 | 6 | yes | yes | yes | hmp2-ibd-multi-omics | 4 | 2 | yes | yes | 2 of 2 |
+
+## Table S63. The blind second reading of completed acceptance-matrix cells
+
+Each reading was made by one isolated session given the cells' module, data description, parameters as run and recorded summary, and a written rule, blind to the first reading and to every other file (`BRIEF.md` in each directory; the sample's rule of draw is `PREREGISTRATION.md`). Unjudgeable: the summary carries no number to judge. The flags and what became of them are in each directory's `ADJUDICATION.md`.
+
+| Population | Cells read | Unjudgeable | Judged | Flagged | Flagged cells | On examination |
+|----------------|------|------|------|------|---------------|----------------|
+| All completed cells of one dataset (Multi-omics) | 74 | 29 | 45 | 3 | `mofa`; `permanova_strata`; `validation_plan` | none a defect on examination (`ADJUDICATION.md`) |
+| Stratified random sample, ten completed cells per dataset (seed 20261229) | 90 | 45 | 45 | 4 | `multi-omics`/`enterotype`; `metacardis-cardiometabolic`/`enterotype`; `multi-site-multi-omics`/`wgcna`; `hmp2-ibd-multi-omics`/`mmvec` | two flags no defect on examination; two cells hold one, corrected (`ADJUDICATION.md`: the enterotype ordination's explained variance was taken over the retained axes alone) |
+
+## Table S64. Abbreviations
 
 Expanded at first use in the main text where the text allows; listed here once for reference.
 
@@ -3768,6 +3914,7 @@ Expanded at first use in the main text where the text allows; listed here once f
 |------|------------------|
 | 2bRAD | 2b-restriction site-associated DNA |
 | ANI | average nucleotide identity |
+| ANOSIM | analysis of similarities |
 | API | application programming interface |
 | AUC | area under the receiver-operating characteristic curve |
 | CCA | canonical correlation analysis (sparse CCA, the penalized matrix decomposition) |
@@ -3775,32 +3922,38 @@ Expanded at first use in the main text where the text allows; listed here once f
 | DIABLO | data integration analysis for biomarker discovery using latent components |
 | FDR | false discovery rate |
 | HAllA | hierarchical all-against-all association |
+| HUMAnN | HMP Unified Metabolic Analysis Network |
+| ICC | intraclass correlation coefficient |
 | KEGG | Kyoto Encyclopedia of Genes and Genomes |
 | KO | KEGG orthology |
 | KS | Kolmogorov–Smirnov |
+| MaAsLin | multivariable association with linear models |
 | MCP | Model Context Protocol |
+| MIMOSA2 | metabolic network-based tool for inferring mechanism-supported relationships in microbiome–metabolome data (a method, named in its paper's title) |
 | MOFA | multi-omics factor analysis |
 | OPLS-DA | orthogonal partial least-squares discriminant analysis |
+| PMA | penalized multivariate analysis (the R package of sparse CCA) |
 | PERMANOVA | permutational multivariate analysis of variance |
 | RGCCA | regularized generalized canonical correlation analysis |
 | SSE | server-sent events |
 | SNF | similarity network fusion |
+| SPIEC-EASI | sparse inverse covariance estimation for ecological association and statistical inference |
 | StARS | stability approach to regularization selection |
 | VIP | variable importance in projection |
 
-## Table S60. Workflow Builder round trip: every playbook, three runs each
+## Table S65. Workflow Builder round trip: every playbook, three runs each
 
 | Playbook | Steps | Plan identical after save and load | Layout identical | Same steps and outcomes | Statistics identical (engine repeat) | Statistics identical (round trip) | Steps with statistics compared | Largest relative difference | Seconds (run 1 + run 2 + reloaded) |
 |---------|------|------|------|------|------|------|------|------|------|
-| case_control_16s | 13 | True | True | True | True | True | 13 | 0.0 | 10.2 + 10.1 + 10.5 |
-| case_control_shotgun | 13 | True | True | True | True | True | 13 | 0.0 | 11.2 + 10.0 + 11.0 |
-| metabolome_case_control | 5 | True | True | True | True | True | 5 | 0.0 | 3.1 + 3.3 + 3.2 |
-| longitudinal_multiomics | 13 | True | True | True | True | True | 13 | 0.0 | 20.8 + 20.4 + 20.3 |
-| multiomics_protocol_core | 21 | True | True | True | True | True | 21 | 0.0 | 43.9 + 41.9 + 41.8 |
-| multiomics_protocol_prediction | 6 | True | True | True | True | True | 6 | 0.0 | 8.8 + 8.3 + 8.9 |
-| multiomics_protocol_subtyping | 5 | True | True | True | True | True | 5 | 0.0 | 7.2 + 7.8 + 7.4 |
-| multiomics_protocol_knowledge | 8 | True | True | True | True | True | 8 | 0.0 | 10.1 + 9.9 + 9.8 |
-| paired_intervention_16s | 9 | True | True | True | True | True | 8 | 0.0 | 5.0 + 4.9 + 4.9 |
+| case_control_16s | 13 | True | True | True | True | True | 13 | 0.0 | 11.6 + 11.7 + 11.6 |
+| case_control_shotgun | 13 | True | True | True | True | True | 13 | 0.0 | 12.7 + 10.3 + 10.5 |
+| metabolome_case_control | 5 | True | True | True | True | True | 5 | 0.0 | 2.8 + 2.8 + 3.0 |
+| longitudinal_multiomics | 13 | True | True | True | True | True | 13 | 0.0 | 21.0 + 22.0 + 21.7 |
+| multiomics_protocol_core | 21 | True | True | True | True | True | 21 | 0.0 | 45.1 + 43.4 + 42.0 |
+| multiomics_protocol_prediction | 6 | True | True | True | True | True | 6 | 0.0 | 8.2 + 8.3 + 9.2 |
+| multiomics_protocol_subtyping | 5 | True | True | True | True | True | 5 | 0.0 | 7.3 + 6.9 + 6.9 |
+| multiomics_protocol_knowledge | 8 | True | True | True | True | True | 8 | 0.0 | 9.8 + 9.7 + 9.8 |
+| paired_intervention_16s | 9 | True | True | True | True | True | 8 | 0.0 | 5.2 + 5.4 + 5.0 |
 
 What the save endpoint refuses
 
@@ -3810,9 +3963,9 @@ What the save endpoint refuses
 | dangling dependency | 422 | 422 | dangling depends_on references: [('s1', 'ghost')] |
 | empty workflow | 422 | 422 | plan.steps must be a non-empty list |
 
-Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the event stream the browser could not parse: 0.
+Frames of the event stream the browser could not parse: 0.
 
-## Table S61. Tests of account isolation, of the execution stream and of determinism
+## Table S66. Tests of account isolation, of the execution stream and of determinism
 
 | Test file (class) | Tests | What it pins |
 |--------------|------|------------------------------------------------------------|
@@ -3821,11 +3974,11 @@ Run at software commit 1bb3a27c8cc3066f65561a188d3cf865c20ed046; frames of the e
 | test_sse_json.py | 5 | Every frame of the execution stream is JSON a browser can parse; a step whose statistics hold empty cells sends them as null, through the real route |
 | test_deterministic.py | 14 | Permutation tests run on one thread and repeat bit for bit; every PCA call in the services carries a seed |
 | test_api_workflows.py::TestWorkflowOwnership | 6 | A saved workflow is visible, overwritable and deletable only by its owner or an administrator; workflows saved before accounts existed are shared and read-only; the same name in two accounts gives two workflows |
-| test_api_workflows.py::TestOwnershipMigration | 1 | A workflow table without an owner column is rebuilt at start-up with its rows kept, once |
+| test_api_workflows.py::TestOwnershipMigration | 1 | A workflow table without an owner column is migrated at start-up with its rows kept, once |
 
-End-to-end specifications of the software repository (`frontend/e2e/`): `analysis.spec.ts`, `footer.spec.ts`, `home.spec.ts`, `mcp_access.spec.ts`, `modules.spec.ts`, `paper2agent.spec.ts`, `paper_saved_plan.spec.ts`, `playbooks.spec.ts`, `upload.spec.ts`, `workflow_builder.spec.ts`; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.
+End-to-end specifications of the software repository (`frontend/e2e/`): `analysis.spec.ts`, `footer.spec.ts`, `home.spec.ts`, `mcp_access.spec.ts`, `modules.spec.ts`, `paper2agent.spec.ts`, `paper_saved_plan.spec.ts`, `playbooks.spec.ts`, `upload.spec.ts`, `workflow_builder.spec.ts`, `workflow_builder_canvas_roundtrip.spec.ts`; the continuous-integration workflow runs `modules`, `workflow_builder`, `mcp_access` and `paper2agent`.
 
-## Table S62. Planner versions against request sets (the first table of the previous version of this manuscript)
+## Table S67. Planner versions against request sets
 
 | Planner | Set A | Set B | Set C | Set D | Set E | Set F | Set G | Set H |
 |---|---|---|---|---|---|---|---|---|
@@ -3839,65 +3992,65 @@ End-to-end specifications of the software repository (`frontend/e2e/`): `analysi
 | Language-model planner, prompt v0 | 14/18; 5/5† | 23/40; 46/46† | 10/12; 22/23† | 16/18; 53/58† | 14/15; 52/55† | 34/36; 46/55 | 13/15; 25/27 | 16/17; 48/50 |
 | Language-model planner, prompt v1 (repaired from set F) | 8/18; 5/5† | 27/40; 45/46†‖ | 8/12; 23/23† | 16/18; 53/58†‖ | 13/15; 51/55†‖ | 34/36; 51/55‡ | 13/15; 27/27 | 16/17; 48/50 |
 
-Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a commit earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were committed (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was committed after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded in the same commit as the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
+Each cell gives requests planned exactly and requests correctly refused. Unmarked cells are blind: the planner (its source, or its prompt file) is evidenced in a change earlier than the one that holds the set's items. †, not blind: the planner is first evidenced after the set's items were recorded (the set, or a set whose repairs the version inherits, had been used to repair it; or, for the language-model planner, the prompt was recorded after the set existed). ‡, the set the version was repaired from. ¶, qualified: the planner's hash is recorded with the set's items, before its run. ‖, qualified and a delivery summary of the set was seen while the version was being written. ‖, the prompt v0 and v1 runs of this set used different model versions (GLM-5.4 on 2026-12-14, GLM-5.3 on 2026-12-16, after the account's use cap stopped the earlier one), so that cell pair is not a same-model comparison; the model of every run is recorded with it in the evidence. Only unmarked cells enter the strictly blind readings. Wilson intervals, macro precision and recall and the decomposition of each plan item are in Table S9; the same cells under the second labels are in Table S10; the status of every cell with its times is derived in Table S11.
 
-## Table S63. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
+## Table S68. The design of the planner evaluation in one table: request sets, what each is blind to, and the comparisons each enters
 
-One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the commit histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
+One row per request set. Requests are given as all (supported / refusal); sources are the papers and reviews the requests were derived from. Blinding status is derived from the histories of both repositories by script (SM4; Supplementary Fig. 3; Table S11): a set is blind to every rule-planner version when no version was written with knowledge of it, qualified when one cell is qualified, and otherwise in-distribution for the versions written from it. The language-model prompts were frozen separately: version 0 before any set, version 1 from set F alone.
 
-| Set | Requests (supported / refusal) | Sources | Authored by | Items committed | Blind to every rule-planner version | Blind to every prompt | Enters |
-|------|------|------|-----------------------------|------|-----------|------|-------------|
+| Set | Requests (supported / refusal) | Sources | Authored by | Items dated | Blind to every rule-planner version | Blind to every prompt | Enters |
+|------|------|------|----------------------------|------|-----------|------|-------------|
 | Set A | 23 (18 / 5) | 7 | the working session, no fixed rule | 2026-12-13 | no (in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
-| Set B | 86 (40 / 46) | 6 | an isolated agent session; committed before its first run; no rule fixed in advance | 2026-12-14 | no (in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
-| Set C | 35 (12 / 23) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
-| Set D | 76 (18 / 58) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
-| Set E | 70 (15 / 55) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (in-distribution) | every comparison |
-| Set F | 91 (36 / 55) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (repair source) | every comparison |
-| Set G | 42 (15 / 27) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
-| Set H | 67 (17 / 50) | 4 | an isolated agent session; committed before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
+| Set B | 86 (40 / 46) | 6 | an isolated agent session; dated before its first run; no rule fixed in advance | 2026-12-14 | no (in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set C | 35 (12 / 23) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, in-distribution, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set D | 76 (18 / 58) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-14 | no (blind, freeze recorded with the items, repair source) | no (in-distribution) | the comparisons its status allows (SM4) |
+| Set E | 70 (15 / 55) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (in-distribution) | every comparison |
+| Set F | 91 (36 / 55) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-14 | yes | no (repair source) | every comparison |
+| Set G | 42 (15 / 27) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
+| Set H | 67 (17 / 50) | 4 | an isolated agent session; dated before its first run; decision rule fixed in advance | 2026-12-16 | yes | yes | every comparison |
 
-## Table S64. What was measured against what ships: the three gaps between the evaluated and the released configurations, and the matrix measured as shipped
+## Table S69. What was measured against what ships: the three gaps between the evaluated and the released configurations, and the matrix measured as shipped
 
-Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed. The acceptance matrix was measured as shipped and has no gap; its row records that (round-7 review, R2-M5).
+Each gap is disclosed where its numbers appear (Results; Discussion). The first two need the paid model endpoint, which the automated workflow does not use; the third is a property of the calendar: no request set was written after the release planner's added lines existed. The acceptance matrix was measured as shipped and has no gap; its row records that.
 
 | Component | Measured in this paper | What ships | Why not measured as shipped | Where stated |
 |-------|------------------------------------------------------------|---------------------------------------------|----------------------------------------|---------------------|
-| Paper-derived plans | four plans captured on 2026-11-06 (three) and frozen on 2026-11-12 (one), by Moonshot's `moonshot-v1-8k` or a model not recorded, over a 66-module registry; replayed and audited, not regenerated | the current model over the release registry (80 modules), with the reading model, its date and the registry recorded with every plan (`built_with`) | regenerating the four plans needs the paid model endpoint (author item U13); the resolver probes use no model and describe the release resolver | Results (paper-derived plans); Discussion; Table 1 |
+| Paper-derived plans | four plans captured on 2026-11-06 (three) and frozen on 2026-11-12 (one), by Moonshot's `moonshot-v1-8k` or a model not recorded, over a 56-module registry; replayed and audited as captured | the current model over the release registry (80 modules), with the reading model, its date and the registry recorded with every plan (`built_with`) | making the four plans with the current model needs the paid model endpoint (author item U13); the resolver probes use no model and describe the release resolver | Results (paper-derived plans); Discussion; Table 1 |
 | Production configuration of the planner | simulated from recorded outputs: on every request the rule planner marked as a plain clarification, the recorded language-model output was substituted for the rule output; the fallback's own prompt was not run on the sets (SM7) | the rule planner, with the language model consulted through the platform's fallback prompt where the rules return a plain clarification | running the fallback prompt on eight sets needs the paid model endpoint | Results (planner); SM7; Table 1 |
-| The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it differs from the last revision on one refusal request of set F and on none of the two sets blind to every version | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
-| The acceptance matrix | the run on the release commit 1bb3a27, whose record is distributed; the six defects were read from the record that preceded their fixes, and the release record was read again with no new defect found | the release commit, which contains every fixing commit (Table S58) | no gap: measured as shipped | Results (acceptance matrix); Methods (Acceptance matrix); Table S58 |
+| The release planner | run once on every set, in rule and in production mode, after the evaluations (Table S15); it gives the last revision's verdict on every request but HF74 of set F, which the last revision refused and it planned, and its plans differ on two requests both get wrong (HF66 of set F and HH31 of set H) | the release planner itself | its source postdates every set, so it enters no blinded comparison; the sets were written before its added lines existed | Results (planner); Methods (Planner evaluation); Table S15 |
+| The acceptance matrix | the acceptance matrix on the software under test, its record in the evidence repository; the properties its readings reach are held by regression tests (Table S59) | the software under test, which holds every correction (Table S59) | no gap: measured as shipped | Results (acceptance matrix); Methods (Acceptance matrix); Table S59 |
 
-## Table S65. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
+## Table S70. The reconciling layer switched off: every analysis step of the frozen paper plans run with its parameters as written
 
-Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 45 carried no record and 37 gave the same result in both runs; of the 27 with a record, 8 completed as written with a different result and no error, 13 were refused as written and completed reconciled, 6 gave the same result; 14 steps refused in both runs. The 21 steps the layer changed are listed with what the live replay recorded for each. The outcome of a run is read as the live execution path reads a step: an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete. This table counts runs of a step alone, without the retry; the replay of the same plans through the execution endpoint (Results; SM10) counts a step only when it was reached and keeps its record only when it completed. The two records joined on plan, dataset and step: of the 54 steps the replay completed, 54 complete here and 0 are refused here (run alone, without the retry); of the 14 the replay refused, 14 are refused here and 0 complete here; of the 4 the replay did not reach (a dependency had failed), 4 complete and 0 are refused here; among the steps complete in both, run as written 33 give the same result, 8 a different result and 13 are refused. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the release commit's before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 04:40:53 by `scripts/paper_plan_ablation.py`.
+Every analysis step of the five replays (the four plans on the bundled gingival cohort; the IBD plan on the HMP2/IBDMDB tables) ran twice inside the backend container: reconciled, as the executor runs it, and as written, with the executor's parameter normalisation replaced by a no-op and the tables wired by the module's declared inputs as before (Methods). Of 72 analysis steps (7 that summarise or read other steps' results left out), 45 carried no record and 30 gave the same result in both runs; of the 27 with a record, 1 completed as written with a different result and no error, 20 were refused as written and completed reconciled, 6 gave the same result; 21 steps refused in both runs. The 21 steps the layer changed are listed with what the live replay recorded for each. The outcome of a run is read as the live execution path reads a step: an exception, an error the module returned in its result, or a validation report that finds the data unusable is a refusal; anything else is complete. This table counts runs of a step alone, without the retry; the replay of the same plans through the execution endpoint (Results; SM10) counts a step only when it was reached and keeps its record only when it completed. The two records joined on plan, dataset and step: of the 49 steps the replay completed, 49 complete here and 0 are refused here (run alone, without the retry); of the 19 the replay refused, 19 are refused here and 0 complete here; of the 4 the replay did not reach (a dependency had failed), 2 complete and 2 are refused here; among the steps complete in both, run as written 28 give the same result, 1 a different result and 20 are refused. Two results are identical when every top-level value is equal, timing excepted. The container's application code was compared file by file with the software under test before the run (`results/paper_plan_ablation.json`). Run on 2026-12-29 12:35:25 by `scripts/paper_plan_ablation.py`.
 
 | Plan and dataset | Step | Module | Records before execution (parameter: from -> to, kind) | Run as written | Error as written | Live replay |
-|-----------|------|------|--------------------------------------------------|-----------|-----------------------------------------------------|------|
-| huang2021_mbio on huang2021_261 | step2_microbiome_pcoa | `microbiome_pcoa` | distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — | completed |
-| huang2021_mbio on huang2021_261 | step3_metabolome_pca | `metabolome_pca` | group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized) | completed with a different result | — | completed |
+|-----------|------|------|--------------------------------------------------|------|-----------------------------------------------------|------|
+| huang2021_mbio on huang2021_261 | step2_microbiome_pcoa | `microbiome_pcoa` | distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized) | refused | DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| huang2021_mbio on huang2021_261 | step3_metabolome_pca | `metabolome_pca` | group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized) | refused | DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
 | huang2021_mbio on huang2021_261 | step4_permanova | `permanova` | distance_metric: distance -> bray (alias); group_column: formula:bleeding + disease_status + timepoint + subject -> Bleeding (formula_first_term); subject_column: stratify_by_subject -> Host_ID (synonym); distance_metric: bray -> braycurtis (metric_spelling) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
 | huang2021_mbio on huang2021_261 | step5_random_forest | `random_forest` | reference_group: reference_class -> Day0 (alias); group_column: target -> timepoint (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | random_forest returned an error: Metadata with group column required for Random Forest | completed |
-| huang2021_mbio on huang2021_261 | step6_microbiome_marker | `microbiome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
-| huang2021_mbio on huang2021_261 | step7_metabolome_marker | `metabolome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
-| lloydprice2019_ibd on huang2021_261 | step4_outlier | `outlier_detection` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step5_pcoa | `microbiome_pcoa` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step6_alpha | `microbiome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step7_permanova_mb | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
-| lloydprice2019_ibd on huang2021_261 | step8_mbx_pca | `metabolome_pca` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step9_mbx_alpha | `metabolome_alpha` | group_column: diagnosis -> Group (column_synonym) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step10_permanova_mbx | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer) | refused | permanova returned an error: Metadata with group column required for PERMANOVA | completed |
+| huang2021_mbio on huang2021_261 | step6_microbiome_marker | `microbiome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| huang2021_mbio on huang2021_261 | step7_metabolome_marker | `metabolome_marker` | reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized) | refused | DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step4_outlier | `outlier_detection` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step5_pcoa | `microbiome_pcoa` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step6_alpha | `microbiome_alpha` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step7_permanova_mb | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaq | completed |
+| lloydprice2019_ibd on huang2021_261 | step8_mbx_pca | `metabolome_pca` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step9_mbx_alpha | `metabolome_alpha` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step10_permanova_mbx | `permanova` | group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer) | refused | DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaq | completed |
 | lloydprice2019_ibd on huang2021_261 | step11_maaslin | `maaslin3` | fixed_effects: diagnosis -> Group (column_snap) | completed with a different result | — | completed |
-| lloydprice2019_ibd on huang2021_261 | step12_mbx_marker | `metabolome_marker` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
-| lloydprice2019_ibd on huang2021_261 | step13_rf | `random_forest` | group_column: diagnosis -> Group (column_synonym) | refused | random_forest returned an error: Metadata with group column required for Random Forest | completed |
-| lloydprice2019_ibd on huang2021_261 | step17_volcano | `volcano` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight | completed |
-| lloydprice2019_ibd on huang2021_261 | step18_mofa | `mofa` | group_column: diagnosis -> Group (column_synonym) | refused | ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding | completed |
-| zhou2019_prediabetes on huang2021_261 | step12_icc_stability | `icc_stability` | subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized) | refused | ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass  | completed |
+| lloydprice2019_ibd on huang2021_261 | step12_mbx_marker | `metabolome_marker` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step13_rf | `random_forest` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step17_volcano | `volcano` | group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| lloydprice2019_ibd on huang2021_261 | step18_mofa | `mofa` | group_column: diagnosis -> Group (column_synonym) | refused | DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight,  | completed |
+| zhou2019_prediabetes on huang2021_261 | step12_icc_stability | `icc_stability` | subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized) | refused | DataValidationFailed: metadata column 'participant', 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit,  | completed |
 | lloydprice2019_ibd on hmp2_ibdmdb | step12_mbx_marker | `metabolome_marker` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 | lloydprice2019_ibd on hmp2_ibdmdb | step17_volcano | `volcano` | reference_group: (module default) -> CD (default_reference) | refused | ValueError: Reference group 'T4' not found in diagnosis. Available: ['CD', 'UC', 'nonIBD'] | completed |
 
-## Table S66. Which modules state in their result what computed it
+## Table S71. Which modules state in their result what computed it
 
-Every module was run once more inside the backend image of the release commit, through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix had recorded it complete, and its whole result was searched for an engine statement: a key named `engine`, `r_engine_used`, `is_approximation` or `fidelity` at any depth, a provenance record carrying one of them, or a string value in the form of an engine identifier; a figure's plot data was excluded. Of 80 modules, 74 ran and 74 completed on the dataset chosen; 28 state an engine and 46 do not. By the fidelity class of the registry: 5 of 7 published software; 8 of 12 reimplementation; 7 of 7 in the style of; 2 of 4 approximation; 6 of 44 not stated. The 6 modules that complete on no dataset of the matrix were not run: `functional_prediction`, `knowledge_linked_association`, `pathway_kegg`, `source_tracking`, `strain_analyzer`, `unifrac`. The statement is the convention of the modules built for the eight-step protocol (a `provenance` record naming the engine and the reference), of the modules with an R bridge (which name the engine that ran, or say whether the R engine ran) and of six modules without a fidelity record, which keep it beside their statistics or parameters. A module with one Python implementation and no such convention carries none: among the 46 are the two that run a published Python library (the cross-omics correlation and PERMANOVA), four reimplementations and the two approximations MaAsLin3 and the metabolic contribution, which the registry names as approximations and their results do not. Run by `scripts/engine_statement_check.py` (`results/v9/engine_statement.json`).
+Every module's whole result was searched for an engine statement: each module was run inside the backend image of the software under test, through the acceptance matrix's own session loading, parameters and plan, on one dataset on which the matrix recorded it complete; an engine statement is a key named `engine`, `r_engine_used`, `is_approximation` or `fidelity` at any depth, a provenance record carrying one of them, or a string value in the form of an engine identifier; a figure's plot data was excluded. Of 80 modules, 74 ran and 74 completed on the dataset chosen; 29 state an engine and 45 do not. By the fidelity class of the registry: 5 of 7 published software; 9 of 12 reimplementation; 7 of 7 in the style of; 2 of 4 approximation; 6 of 44 not stated. The 6 modules that complete on no dataset of the matrix were not run: `functional_prediction`, `knowledge_linked_association`, `pathway_kegg`, `source_tracking`, `strain_analyzer`, `unifrac`. The statement is the convention of the modules built for the eight-step protocol (a `provenance` record naming the engine and the reference), of the modules with an R bridge (which name the engine that ran, or say whether the R engine ran) and of six modules without a fidelity record, which keep it beside their statistics or parameters. A module with one Python implementation and no such convention carries none: among the 45 are the two that run a published Python library (the cross-omics correlation and PERMANOVA), four reimplementations and the two approximations MaAsLin3 and the metabolic contribution, which the registry names as approximations and their results do not. Run by `scripts/engine_statement_check.py` (`results/v9/engine_statement.json`).
 
 | Module | Fidelity class (registry) | Dataset run on | States an engine | Where in the result | Value |
 |------|------|------|------|---------------|--------------------------------------------|
@@ -3964,7 +4117,7 @@ Every module was run once more inside the backend image of the release commit, t
 | `sample_linkage` | in the style of | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Muller, Bamberger & Borenstein, Nat. Microbiol. 11:1153-1167 (2026), the review whose cross-layer sample-correspondence ; in the style of |
 | `snf` | reimplementation | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Wang et al. 2014, Similarity network fusion for aggregating data types on a genomic scale, Nat. Methods 11:333-337 (2014; reimplementation |
 | `songbird` | not stated | multi-omics | no | — | — |
-| `sparse_cca` | reimplementation | multi-omics | no | — | — |
+| `sparse_cca` | reimplementation | multi-omics | yes | engine | numpy::PMD-CCA |
 | `spatial_gradient` | not stated | multi-omics | no | — | — |
 | `spiec_easi` | reimplementation | multi-omics | yes | engine; r_engine_used | False; python::spiec-easi |
 | `spls` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Le Cao KA, Martin PGA, Robert-Granie C, Besse P. Sparse canonical methods for biological data integration: application t; R::mixOmics::spls |
@@ -3976,7 +4129,7 @@ Every module was run once more inside the backend image of the release commit, t
 | `volcano` | not stated | multi-omics | no | — | — |
 | `wgcna` | published software | multi-omics | yes | engine; provenance.engine; provenance.fidelity | Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules |
 
-## Table S67. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
+## Table S72. Every false hit of the cross-study entity-resolution probes: the value named, the column returned and the method
 
 A false hit is a returned column where the target schema holds no column of the probe's class (age, sex, diagnosis), whatever the returned column's own meaning (Methods; SM11). The method is the tier of the resolver that produced the hit: exact name, role synonym or normalized form. Probes whose value is not in one of the three classes are marked as such. Name alone produces the hits marked exact name; the role-synonym tier produces the rest except two.
 

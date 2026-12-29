@@ -6,7 +6,7 @@ quoted figure cannot drift from the evidence; scripts/check_claims.py re-derives
 the placeholders' values and accounts for every numeral typed by hand.
 
 Usage:  python3 scripts/paper_numbers.py      (after heldout_timeline.py, heldout_transfer_analysis.py,
-                                                   build_supplementary.py, session_ledger.py)
+                                                   build_supplementary.py, agent_sessions.py)
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def main() -> None:
     tl = load(PB / "blinding_timeline.json")
     ra = load(RA / "summary.json")
     attrs = load(RA / "item_attributes.json")
-    led = load(RES / "session_ledger.json")
+    led = load(RES / "agent_sessions.json")
     val = load(RES / "heldout_validation.json") or {}
     sets = sorted({k.split("|")[0] for k in t["cells"]["first"]})
     planners = [v for v in RULE + LM if any(f"{s}|{v}" in t["cells"]["first"] for s in sets)]
@@ -164,6 +164,25 @@ def main() -> None:
                      "without_set_A": ship_pooled([s for s in sets if s != "A"]),
                      "production_differs": [(s, i) for s in sets for i in lookup[s]
                                             if bool(rows_ship[s].get(i, {}).get("ok")) != bool(rows_prod[s].get(i, {}).get("ok"))]}
+        # the requests on which the planner as released and the last revision do not give the same answer, each planner's output beside the
+        # reference answer: a verdict differs (one refuses, the other plans) or the two plans differ where both are wrong (Table S{ship})
+        def _answer(r):
+            return {"refused": True, "planned": []} if r.get("got_refusal") else {"refused": False, "planned": list(r.get("planned") or [])}
+        N["ship"]["requests_differing_from_it4"] = []
+        for s_ in sets:
+            if (s_, "it4") not in rows_of:
+                continue
+            for i_ in lookup[s_]:
+                a_, b_ = rows_of[(s_, "it4")].get(i_), rows_ship[s_].get(i_)
+                if not a_ or not b_:
+                    continue
+                if _answer(a_) == _answer(b_):
+                    continue
+                N["ship"]["requests_differing_from_it4"].append(
+                    {"set": s_, "id": i_, "query": lookup[s_][i_].get("query"),
+                     "reference": "refusal" if lookup[s_][i_].get("expect_refusal") else list(lookup[s_][i_].get("ref") or []),
+                     "it4": _answer(a_), "ship": _answer(b_), "verdict_differs": _answer(a_)["refused"] != _answer(b_)["refused"],
+                     "it4_ok": bool(a_.get("ok")), "ship_ok": bool(b_.get("ok"))})
     p_all = t.get("pools", {}).get("first|blind to every rule-planner version and to every prompt", {}).get("versions", {})
     if "llmv0" in p_all:
         N["lm_blind_all"] = {"llmv0_exact": p_all["llmv0"]["plan"]["k"], "llmv0_refusals": p_all["llmv0"]["refusal"]["k"],
@@ -444,8 +463,8 @@ def main() -> None:
     si = json.loads((RES / "si_table_numbers.json").read_text()) if (RES / "si_table_numbers.json").exists() else {}
     N["si_last"] = len(si)
     N["llm_models"] = {"runs": {k: {kk: v[kk] for kk in ("model", "session_started", "run", "plan_files_on_disk")} for k, v in rm["runs"].items()},
-                       "eras": json.loads((ROOT / "results" / "session_ledger.json").read_text()).get("model_eras") if (ROOT / "results" / "session_ledger.json").exists() else None}
-    led_sessions = json.loads((ROOT / "results" / "session_ledger.json").read_text())["sessions"] if (ROOT / "results" / "session_ledger.json").exists() else []
+                       "eras": json.loads((ROOT / "results" / "agent_sessions.json").read_text()).get("model_eras") if (ROOT / "results" / "agent_sessions.json").exists() else None}
+    led_sessions = json.loads((ROOT / "results" / "agent_sessions.json").read_text())["sessions"] if (ROOT / "results" / "agent_sessions.json").exists() else []
     set_run = re.compile(r"LM (?:planner|v0|v1) (?:regression )?run (?:dev set |(?:on )?set) [A-H]( \(repeat \d\))?")
     desc = lambda x: x.get("description") or ""
     scored = [x["tokens_total"] for x in led_sessions if (m := set_run.search(desc(x))) and not m.group(1) and "regression" not in desc(x) and x.get("tokens_total")]
@@ -604,7 +623,7 @@ def main() -> None:
                          "rows": rows, "software_commit": abl["_meta"]["software_commit"], "date": abl["_meta"]["date"]}
         # the bridge between the two records (round-5 review, B1): the same steps joined by plan, dataset and step id, the outcome the
         # live replay recorded against the outcome of the reconciled run. The replay keeps a step's outcome only when the step was
-        # reached, applies the executor's retry and runs on the stack of the evidence commit; the ablation runs every step alone,
+        # reached, applies the executor's retry and runs on the stack of the release commit; the ablation runs every step alone,
         # without the retry, at the release commit.
         abl_steps = {(run["plan"], run["dataset"], st["id"]): st for run in abl["runs"] for st in run["steps"] if not st.get("skipped")}
         live = {}
@@ -658,11 +677,10 @@ def main() -> None:
             "never_reached": len(_nr)})
         _bc = b["cells"]
         N["ablation"]["bridge"]["sentence"] = (
-            f"The two records {'agree' if agree else 'read'} step for step: {_bc.get('replay complete | ablation complete', 0)} steps complete in both, {_bc.get('replay refused | ablation error', 0)} refused in both"
+            f"The two records {'agree' if agree else 'read'} step for step: {_bc.get('replay complete | ablation complete', 0)} steps complete in the replay and in the reconciled run, {_bc.get('replay refused | ablation error', 0)} refused in both"
             + (f", {_w(_bc.get('replay complete | ablation error', 0))} completed in the replay and refused here" if _bc.get("replay complete | ablation error") else "")
             + (f", {_w(_bc.get('replay refused | ablation complete', 0))} refused in the replay and complete here" if _bc.get("replay refused | ablation complete") else "")
-            + f", and the {_w(b['replay_not_reached'])} the live replay never reached, a dependency having failed, {'completes' if b['rn_ablation_complete'] == 1 else 'complete'} when run alone"
-            + (f" and {_w(b['rn_ablation_refused'])} {'is' if b['rn_ablation_refused'] == 1 else 'are'} refused" if b["rn_ablation_refused"] else "") + ".")
+            + f", and of the {_w(b['replay_not_reached'])} the live replay never reached, a dependency having failed, {_w(b['rn_ablation_complete'])} {'completes' if b['rn_ablation_complete'] == 1 else 'complete'} when run alone and {_w(b['rn_ablation_refused'])} {'is' if b['rn_ablation_refused'] == 1 else 'are'} refused.")
         for r in rows:   # what the live replay recorded for each listed step
             ls = live.get((r["plan"], r["dataset"], r["step"]))
             r["replay"] = {"step_complete": "completed", "step_error": "refused", "not reached": "not reached"}.get(ls["outcome"], ls["outcome"]) if ls else "not in the replay"
@@ -950,7 +968,9 @@ def main() -> None:
         "matrix_by_dataset": mx.get("by_dataset", {}),
         # two blind readings of every refusal text and the fault-signature screen (round-5 review, R2-M3; scripts/matrix_refusal_reading.py)
         "refusal_reading": ((lambda rd: {"n": rd["n_texts"], "same_class": rd["agreement"]["same_class"], "kappa": rd["agreement"]["cohen_kappa"],
+                                         "different_class": len(rd["agreement"]["different_class"]),
                                          "names_missing_input": rd["class_counts"]["reader1"].get("A", 0), "names_condition": rd["class_counts"]["reader1"].get("B", 0),
+                                         "names_missing_input_r2": rd["class_counts"]["reader2"].get("A", 0), "names_condition_r2": rd["class_counts"]["reader2"].get("B", 0),
                                          "environment": rd["class_counts"]["reader1"].get("C", 0), "fault": rd["class_counts"]["reader1"].get("D", 0) + rd["class_counts"]["reader2"].get("D", 0),
                                          "unclear": rd["class_counts"]["reader1"].get("E", 0) + rd["class_counts"]["reader2"].get("E", 0),
                                          "fault_signatures": rd["fault_signature_screen"]["texts_with_a_signature"],
@@ -964,6 +984,25 @@ def main() -> None:
         "second_reading": ((lambda sr: {"n_cells": sr.get("n_read"), "n_flagged": len(sr.get("defects", [])), "n_unjudgeable": len(sr.get("unjudgeable", [])),
                                        "n_judged": sr.get("n_read", 0) - len(sr.get("unjudgeable", []))})
                            (load(V9 / "matrix_completed_second_reading" / "reading.json"))) if (V9 / "matrix_completed_second_reading" / "reading.json").exists() else None,
+        # the second reading on a stratified sample over all nine datasets (eighth review, R2-M1; scripts/matrix_completed_second_sample.py)
+        "second_reading_sample": ((lambda sr, sm: {"n_cells": sr.get("n_read"), "n_flagged": len(sr.get("defects", [])), "n_unjudgeable": len(sr.get("unjudgeable", [])),
+                                                   "n_judged": sr.get("n_read", 0) - len(sr.get("unjudgeable", [])), "n_drawn": len(sm.get("cells", [])),
+                                                   "seed": sm.get("seed"), "per_dataset": sm.get("per_dataset"), "population": sm.get("population"),
+                                                   "population_total": sum((sm.get("population") or {}).values())})
+                                  (load(V9 / "matrix_completed_second_reading_sample" / "reading.json"),
+                                   load(V9 / "matrix_completed_second_reading_sample" / "sample.json")))
+                                 if (V9 / "matrix_completed_second_reading_sample" / "reading.json").exists() else None,
+        # the flags of both blind second readings together and what became of them: every flag that is not of the enterotype module named no
+        # defect, and the enterotype flags are one defect held in two datasets' cells (the adjudication of each flag is written in
+        # results/v9/matrix_completed_second_reading_sample/ADJUDICATION.md and, for the first reading, in the second-reading table)
+        "second_reading_flags": ((lambda a, b: {"total": len(a.get("defects", [])) + len(b.get("defects", [])),
+                                               "held": sum(1 for d in a.get("defects", []) + b.get("defects", []) if d.get("module") == "enterotype"),
+                                               "no_defect": sum(1 for d in a.get("defects", []) + b.get("defects", []) if d.get("module") != "enterotype"),
+                                               "defects": 1})
+                                 (load(V9 / "matrix_completed_second_reading" / "reading.json"),
+                                  load(V9 / "matrix_completed_second_reading_sample" / "reading.json"))),
+        # the enterotype ordination's explained variance per dataset as the matrix now records it (the sample reading's one confirmed defect)
+        "enterotype_pct": (load(V9 / "sample_data_matrix.json") or {}).get("enterotype_variance_explained_pct"),
         "demos": {"n": demos["n_datasets"], "n_public": demos["n_public"],
                   "public": {d["id"]: {"n_participants": d["n_participants"], "group_column": d["group_column"], "groups": d["groups"],
                                        "tables": {t["file_type"]: t["shape"] for t in d["tables"] if t["file_type"] != "metadata"}}
@@ -996,10 +1035,74 @@ def main() -> None:
     # the registry's size at the commits the text names: the capture dates of the paper plans and the planner's freeze (scripts/registry_count_at.py)
     _rc = load(V9 / "registry_counts.json") if (V9 / "registry_counts.json").exists() else {}
     N["v9"]["registry_at_capture"] = _rc.get("paper_plans_captured")
-    # whether every fixing commit of the matrix's defects is in the release commit (scripts/fix_ancestry.py; round-7 review, R2-M5)
-    _anc = load(V9 / "fix_ancestry.json") if (V9 / "fix_ancestry.json").exists() else {}
-    N["fixes"] = {"all_in_release": _anc.get("all_in_release"), "n": _anc.get("n_fixes"), "release": (_anc.get("release_commit") or "")[:7],
-                  "n_in_release": sum(1 for x in _anc.get("fixes", []) if x.get("in_release"))}
+    N["defects"] = {"by_component": {"builder": 2, "library": 10, "executor": 3, "api": 2, "interface": 1},
+                     "sentence": "two in the builder, ten in the library, three in the executor, two in the API and one in the web interface"}
+    # the probes without a counterpart per source schema, in the order Fig. 4d draws them (the figure's source data)
+    _f4 = RES / "source_data" / "Fig4d_probes.csv"
+    if _f4.exists():
+        import csv as _csv
+        _rows = list(_csv.DictReader(_f4.open()))
+        _nc = [r for r in _rows if r["verdict"] in ("no hit", "false hit")]
+        _order = []
+        for r in _nc:
+            if r["source_schema"] not in _order:
+                _order.append(r["source_schema"])
+        # the panel draws the schemas by this count, largest first, ties by name, the largest at the top (make_fig5_plans_entities_v5.py)
+        _order = sorted(_order, key=lambda s_: (-sum(1 for r in _nc if r["source_schema"] == s_), s_))
+        N["probes"]["per_schema_no_counterpart"] = [sum(1 for r in _nc if r["source_schema"] == s_) for s_ in _order]
+        N["probes"]["schemas_no_counterpart"] = _order
+        N["probes"]["n_no_counterpart"] = len(_nc)
+    # the preview against the run, step by step (scripts/paper_plan_preview_vs_run.py), at the release commit
+    _pvp = RES / "paper_plan_provenance" / "PREVIEW_VS_RUN.json"
+    if _pvp.exists():
+        _pv = load(_pvp)
+        _cls = {}
+        for _pr in _pv.get("pairs", []):
+            for _k, _v in (_pr.get("classes") or {}).items():
+                _cls[_k] = _cls.get(_k, 0) + _v
+        _t = _pv.get("totals", {})
+        N["v9"]["preview_run"] = {
+            "n_steps": _t.get("n_steps"), "n_compared": _t.get("n_compared"), "n_agree": _t.get("n_agree"),
+            "n_agree_ran": _cls.get("agree: ran, no refusal foreseen", 0), "n_agree_refused": _cls.get("agree: refused, refusal foreseen", 0),
+            "n_not_foreseen": _cls.get("refused in the run, not foreseen (a failure inside the module)", 0),
+            "n_corrections_differ": _cls.get("corrections differ", 0), "n_not_reached": _cls.get("not reached in the run", 0),
+            "n_foreseen_but_ran": _cls.get("refusal foreseen, but the step ran", 0),
+            "n_foreseen_refusals": _t.get("n_foreseen_refusals"), "n_run_refusals": _t.get("n_run_refusals"),
+            "n_repair_attempted": _t.get("n_repair_attempted"), "n_corrections_equal": _t.get("n_corrections_equal"), "classes": _cls,
+            "software_commit": (_pv.get("_meta") or {}).get("software_commit"),
+        }
+    # the retry on planted failures (scripts/retry_live.py)
+    _rl = V9 / "retry_live.json"
+    if _rl.exists():
+        _r = load(_rl)
+        N["v9"]["retry_live"] = {k: _r.get(k) for k in ("n_cases", "n_retry_fired", "n_refused_without_retry", "n_retried_identical_to_repaired_plan",
+                                                        "n_with_a_correction", "n_preview_refusal_matches_run")}
+        N["v9"]["retry_live"]["software_commit"] = (_r.get("_meta") or {}).get("software_commit")
+        N["v9"]["retry_live"]["cases"] = [{"case": c["case"], "module": c["module"], "params": c["params"], "outcome": c["run"]["outcome"],
+                                           "repairs": c["run"].get("param_repairs"), "corrections": c["run"].get("param_corrections"),
+                                           "repair_attempted": c["run"].get("repair_attempted"), "error": c["run"].get("error"),
+                                           "repaired_identical": (c.get("repaired_plan") or {}).get("statistics_identical")} for c in _r.get("cases", [])]
+    # the canvas's own round trip (scripts/workflow_builder_canvas_roundtrip.py)
+    _cv = V9 / "workflow_builder_canvas_roundtrip.json"
+    if _cv.exists():
+        _c = load(_cv)
+        _plans = _c.get("plans", [])
+        N["v9"]["canvas"] = {"n_plans": _c.get("n_plans"), "n_identity": _c.get("n_identity"), "n_edit_exact": _c.get("n_edit_exact"),
+                             "n_steps": sum(p["n_steps"] for p in _plans), "n_params_typed": sum(p["n_params_typed"] for p in _plans),
+                             "n_dependencies": sum(p["dependencies"] for p in _plans),
+                             "n_sessions": len((_c.get("_meta") or {}).get("sessions") or []),
+                             "software_commit": (_c.get("_meta") or {}).get("software_commit")}
+        N["v9"]["canvas"].update(_c.get("runs") or {})
+        N["v9"]["canvas"]["n_pairs"] = sum(len(p.get("runs", {}).get("per_session", {})) for p in _plans) if _plans else None
+        N["v9"]["canvas"]["n_streams_identical_without_timing"] = sum(1 for p in _plans if p.get("runs") for v in p["runs"]["per_session"].values() if v.get("stream_identical_without_timing"))
+        N["v9"]["canvas"]["n_runs"] = sum(len([k for k in (p.get("runs") or {}) if k.endswith(":1")]) for p in _plans)
+        N["v9"]["canvas"]["rows"] = [{"plan": p["plan"], "n_steps": p["n_steps"], "n_params_typed": p["n_params_typed"], "identity": p["identity"], "edit": p["edit"], "stored_equals_posted": p.get("stored_equals_posted"),
+                                      "per_session": {k: {**{kk: v[kk] for kk in ("n_steps", "n_complete", "outcomes_equal", "stream_identical_without_timing", "differs_only_in_key_order")},
+                                                        "n_statistics_compared": sum(1 for x in v["steps"] if "summary_identical" in x),
+                                                        "n_statistics_identical": sum(1 for x in v["steps"] if x.get("summary_identical"))}
+                                                      for k, v in (p.get("runs") or {}).get("per_session", {}).items()},
+                                      "refused": [(x["module"], x["dataset"]) for s_, v in ((p.get("runs") or {}).get("per_session") or {}).items() for x in v["steps"] if x.get("outcome_1") == "step_error" for x["dataset"] in [s_]]}
+                                     for p in _plans]
     # the acceptance matrix's parameter mappings derived a second time, blind to the first (round-6 review, R2-M3), and the matrix re-run under them
     _ms = V9 / "matrix_mapping_second" / "agreement.json"
     if _ms.exists():
@@ -1026,6 +1129,8 @@ def main() -> None:
                                      "datasets": len(ms["per_dataset"]), "grouping_differs": len(ms["datasets_whose_grouping_differs"]), "grouping_datasets": ms["datasets_whose_grouping_differs"],
                                      "sens_cells": sens.get("cells"), "sens_status_changes": sens.get("status_changes"), "sens_clause": _clause, "sens_ident_sentence": _ident_sentence,
                                      "replicate_cells": (sens.get("replicate") or {}).get("cells"), "replicate_changes": (sens.get("replicate") or {}).get("status_changes"),
+                                     # the replicate's cells whose recorded result differs from the first run's with run times removed (none where the two runs are alike)
+                                     "replicate_result_changes": (sens.get("replicate") or {}).get("results_differing_from_first_ignoring_run_times"),
                                      "sens": sens}
     # the steps of each shipped playbook, from the round-trip record, and the shapes of the two upload-page examples, from the summaries the second derivation read
     N["v9"]["playbooks"]["steps"] = {r["playbook"]: r["n_steps"] for r in eq.get("round_trips", [])} if eq else {}

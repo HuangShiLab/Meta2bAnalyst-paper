@@ -70,9 +70,20 @@ def main() -> int:
         replicate = None
         if rep_p.exists():
             rrows = [json.loads(l) for l in rep_p.read_text().splitlines() if l.strip()]
+            def _without_time(x):
+                # a per-cell result with its run times removed (statistics.runtime_seconds and any key naming a duration)
+                if isinstance(x, dict):
+                    return {k: _without_time(v) for k, v in x.items() if k not in ("runtime_seconds", "elapsed", "elapsed_s", "seconds", "duration") and not str(k).endswith("_seconds")}
+                if isinstance(x, list):
+                    return [_without_time(v) for v in x]
+                return x
+            _res_diff = [{"dataset": r["dataset"], "module": r["module"]} for r in rrows if key(r) in base
+                         and _without_time(base[key(r)].get("result")) != _without_time(r.get("result"))]
             replicate = {"cells": len(rrows), "status_counts": dict(Counter(r["status"] for r in rrows)),
                          "status_changes": sum(1 for r in rrows if key(r) in base and base[key(r)]["status"] != r["status"]),
-                         "params_differing_from_first": sum(1 for r in rrows if key(r) in base and base[key(r)]["params"] != r["params"])}
+                         "error_texts_differing_from_first": sum(1 for r in rrows if key(r) in base and base[key(r)].get("error") != r.get("error")),
+                         "params_differing_from_first": sum(1 for r in rrows if key(r) in base and base[key(r)]["params"] != r["params"]),
+                         "results_differing_from_first_ignoring_run_times": len(_res_diff), "cells_whose_results_differ": _res_diff}
         sens = {"cells": len(rows), "datasets": sorted({r["dataset"] for r in rows}), "status_counts_second": dict(Counter(r["status"] for r in rows)),
                "params_differing_from_first": sum(1 for r in rows if key(r) in base and base[key(r)]["params"] != r["params"]), "replicate": replicate,
                "status_changes": len(changes), "changes": changes,
@@ -86,8 +97,10 @@ def main() -> int:
                             "the driver's mappings are FAMILY of scripts/sample_data_module_matrix.py at the release commit; the sensitivity run used a copy of the driver with the eight roles of FAMILY replaced "
                             "for all nine datasets by the second derivation's (for a dataset whose two derivations agree on every role the replacement equals the driver's); the driver's "
                             "module-specific parameters are not roles and were left as written; backend image of the release commit, the same driver otherwise, six containers in parallel. "
-                            "The replicate is a first attempt whose replacement was placed after the entry point and so did not take effect: the whole matrix ran with the driver's own "
-                            "mappings (params_differing_from_first is 0) and is kept as the run-to-run control",
+                            "The replacement sits above the entry point of the copy (the guard below refuses a run in which any dataset with a differing role carries the driver's parameters: "
+                            "two attempts, on 2026-12-29 at 1bb3a27 and at d275bdf, had the replacement below it, so that it ran only after the whole matrix had finished with the driver's own mappings). "
+                            "The replicate is the d275bdf attempt, kept as the run-to-run control: the whole matrix with the driver's own mappings, every cell's parameters equal to the first run's",
+                     "software": {"sensitivity_and_replicate": "d275bdf (backend/app and scripts of the git archive of that commit, mounted read-only; the matrix's own record was taken at af2b053 with the enterotype cells at d275bdf)"},
                      "limitation": "both derivations are model sessions'; agreement between them shows that the metadata make a role plain, not that a person would choose alike",
                      "date": "2026-12-29"},
            "roles_agreeing": agree, "roles_total": total, "per_role_disagreements": dict(role_disagree), "datasets_whose_grouping_differs": grouping_differs,

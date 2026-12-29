@@ -1,4 +1,4 @@
-"""The session ledger: every agent session of this study, from the session records.
+"""The record of agent sessions: every agent session of this study, from the session records.
 
 The study's request sets, planner repairs, language-model runs, labels, audits,
 classification and reviews were made in agent sessions. This script reads the
@@ -8,13 +8,13 @@ writes them, with every session's first message verbatim, to the evidence
 repository, so that three questions have a record instead of an assertion: who
 was told what (the briefs), when each session ran, and what it cost.
 
-What the ledger cannot show: the tool calls a session made. The runtime does
+What the record cannot show: the tool calls a session made. The runtime does
 not keep them for subagent sessions. That a session read only its allowed
 files therefore rests on its brief and on its report, not on a log.
 
-Usage:  python3 scripts/session_ledger.py
-Writes results/session_ledger.json, results/session_ledger/briefs/*.md and
-        results/SESSION_LEDGER.md.
+Usage:  python3 scripts/agent_sessions.py
+Writes results/agent_sessions.json, results/agent_sessions/briefs/*.md and
+        results/AGENT_SESSIONS.md.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
-OUT = R / "session_ledger" / "briefs"
+OUT = R / "agent_sessions" / "briefs"
 #: the host's configured model, by when a session started. The account reached its
 #: five-hour use cap on GLM-5.4 at 2026-12-14 17:24 UTC+8 (every session launched after
 #: 17:40 that day died on that error, none completed) and the host was switched to
@@ -96,7 +96,7 @@ def main() -> None:
                      "status": j.get("status"), "duration_min": round(j.get("totalDurationMs", 0) / 60000, 1),
                      "tokens_total": j.get("totalTokens"), "tokens_input": u.get("inputTokens"), "tokens_output": u.get("outputTokens"),
                      "tokens_cache_read": u.get("cacheReadTokens"), "tool_uses": j.get("totalToolUseCount"),
-                     "brief_file": f"results/session_ledger/briefs/{name}", "brief_sha256": hashlib.sha256((brief + "\n").encode()).hexdigest(),
+                     "brief_file": f"results/agent_sessions/briefs/{name}", "brief_sha256": hashlib.sha256((brief + "\n").encode()).hexdigest(),
                      "brief_words": len(brief.split()), "brief_redacted": redacted,
                      "record": m.replace(os.path.expanduser("~"), "~")})
     rows.sort(key=lambda r: r["started"])
@@ -111,8 +111,8 @@ def main() -> None:
                           "The working session itself ran on GLM-5.4 until 2026-12-14, on GLM-5.3 from 2026-12-16 and on GLM-5.4 from 2026-12-28"),
            "limit": "the records hold each session's first message, times, duration, token counts and number of tool uses; they do not hold the tool calls",
            "n_sessions": len(rows), "sessions": rows}
-    (R / "session_ledger.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n")
-    md = ["# Session ledger", "", f"Written by `scripts/session_ledger.py`. {led['derived']}. {led['limit']}.", "",
+    (R / "agent_sessions.json").write_text(json.dumps(led, ensure_ascii=False, indent=1) + "\n")
+    md = ["# Record of agent sessions", "", f"Written by `scripts/agent_sessions.py`. {led['derived']}. {led['limit']}.", "",
           f"Model, derived from the start time ({led['model_note']}):", "",
           "| model | sessions | tokens |", "|---|---|---|"]
     for mname in ("GLM-5.4", "GLM-5.3"):
@@ -128,8 +128,8 @@ def main() -> None:
     md += ["", f"{len(rows)} sessions since {SINCE[:10]}; {tot / 1e6:.1f} million tokens in total, of which "
            f"{sum(r['tokens_cache_read'] or 0 for r in rows) / 1e6:.1f} million were cache reads and "
            f"{sum(r['tokens_output'] or 0 for r in rows) / 1e3:.0f} thousand were output. Every session's first message is kept verbatim under "
-           "`results/session_ledger/briefs/` (file name = start time and session).", ""]
-    (R / "SESSION_LEDGER.md").write_text("\n".join(md) + "\n")
+           "`results/agent_sessions/briefs/` (file name = start time and session).", ""]
+    (R / "AGENT_SESSIONS.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 

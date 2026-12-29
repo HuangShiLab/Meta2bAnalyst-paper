@@ -1107,6 +1107,67 @@
    }
   },
   "production_differs": [],
+  "requests_differing_from_it4": [
+   {
+    "set": "F",
+    "id": "HF66",
+    "query": "进行 Spearman 秩相关分析，评估肠道细菌、代谢物、免疫细胞因子和氧化应激标志物之间的关联，并用 Benjamini-Hochberg 错误发现率（FDR）方法校正相关分析的 P 值。",
+    "reference": "refusal",
+    "it4": {
+     "refused": false,
+     "planned": [
+      "cross_correlation"
+     ]
+    },
+    "ship": {
+     "refused": false,
+     "planned": [
+      "adjusted_association"
+     ]
+    },
+    "verdict_differs": false,
+    "it4_ok": false,
+    "ship_ok": false
+   },
+   {
+    "set": "F",
+    "id": "HF74",
+    "query": "Perform quality control of the raw sequencing data: trim low-quality bases (Q-score < 20) and remove human-derived sequences.",
+    "reference": "refusal",
+    "it4": {
+     "refused": true,
+     "planned": []
+    },
+    "ship": {
+     "refused": false,
+     "planned": [
+      "omics_qc"
+     ]
+    },
+    "verdict_differs": true,
+    "it4_ok": true,
+    "ship_ok": false
+   },
+   {
+    "set": "H",
+    "id": "HH31",
+    "query": "Exclude the metabolite features that fail the quality control criteria based on QC sample drift, internal standard z-scores and peak area RSD thresholds.",
+    "reference": "refusal",
+    "it4": {
+     "refused": false,
+     "planned": []
+    },
+    "ship": {
+     "refused": false,
+     "planned": [
+      "omics_qc"
+     ]
+    },
+    "verdict_differs": false,
+    "it4_ok": false,
+    "ship_ok": false
+   }
+  ],
   "without_set_A_v2": {
    "exact": 79,
    "n_plan": 110,
@@ -5071,7 +5132,7 @@
   "n_plan": 113,
   "n_ref": 268
  },
- "si_last": 67,
+ "si_last": 72,
  "llm_models": {
   "runs": {
    "A|llmv0": {
@@ -5400,8 +5461,8 @@
    "F": "14:53"
   },
   "push": {
-   "fetched_local": "2026-12-28 23:58 UTC",
-   "until_local": "2026-12-28 15:35 UTC",
+   "fetched_local": "2026-12-29 07:30 UTC",
+   "until_local": "2026-12-28 18:19 UTC",
    "ghera_ts": "2026-12-16 16:29 UTC",
    "ghera_clause": "the four G/H-era ones (the set-G and set-H items, their pre-registration and the prompt-v1 freeze) through the carrying push recorded on 2026-12-16 16:29 UTC",
    "ghera_legend": "through the carrying push recorded on 2026-12-16 16:29 UTC"
@@ -5721,8 +5782,8 @@
  "replay": {
   "runs": 4,
   "steps": 60,
-  "complete": 45,
-  "error": 11,
+  "complete": 40,
+  "error": 16,
   "not_reached": 4,
   "repairs": 0,
   "corrections": 42,
@@ -5739,14 +5800,14 @@
   "n": 72,
   "uncorrected": 45,
   "corrected": 27,
-  "written_identical": 37,
-  "written_different": 8,
-  "written_refused": 13,
-  "refused_both": 14,
+  "written_identical": 30,
+  "written_different": 1,
+  "written_refused": 20,
+  "refused_both": 21,
   "written_completes_only": 0,
   "changed": 21,
   "corrected_identical": 6,
-  "uncorrected_identical": 31,
+  "uncorrected_identical": 24,
   "replay_steps": 79,
   "rows": [
    {
@@ -5754,8 +5815,8 @@
     "dataset": "huang2021_261",
     "step": "step2_microbiome_pcoa",
     "module": "microbiome_pcoa",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "distance_metric: distance -> bray (alias); group_column: timepoint -> bleeding (color_by); distance_metric: bray -> braycurtis (metric_spelling); group_column: bleeding -> Bleeding (column_normalized)",
     "replay": "completed"
    },
@@ -5764,8 +5825,8 @@
     "dataset": "huang2021_261",
     "step": "step3_metabolome_pca",
     "module": "metabolome_pca",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: timepoint -> bleeding (color_by); group_column: bleeding -> Bleeding (column_normalized)",
     "replay": "completed"
    },
@@ -5795,7 +5856,7 @@
     "step": "step6_microbiome_marker",
     "module": "microbiome_marker",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
+    "error_as_written": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)",
     "replay": "completed"
    },
@@ -5805,7 +5866,7 @@
     "step": "step7_metabolome_marker",
     "module": "metabolome_marker",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: Group column 'timepoint' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
+    "error_as_written": "DataValidationFailed: metadata column 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "reference_group: reference -> Day0 (alias); group_column: timepoint -> Timepoint (column_normalized); reference_group: Day0 -> DAY0 (level_normalized)",
     "replay": "completed"
    },
@@ -5814,8 +5875,8 @@
     "dataset": "huang2021_261",
     "step": "step4_outlier",
     "module": "outlier_detection",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5824,8 +5885,8 @@
     "dataset": "huang2021_261",
     "step": "step5_pcoa",
     "module": "microbiome_pcoa",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5834,8 +5895,8 @@
     "dataset": "huang2021_261",
     "step": "step6_alpha",
     "module": "microbiome_alpha",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5845,7 +5906,7 @@
     "step": "step7_permanova_mb",
     "module": "permanova",
     "as_written": "written_refused",
-    "error_as_written": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaq",
     "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym)",
     "replay": "completed"
    },
@@ -5854,8 +5915,8 @@
     "dataset": "huang2021_261",
     "step": "step8_mbx_pca",
     "module": "metabolome_pca",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5864,8 +5925,8 @@
     "dataset": "huang2021_261",
     "step": "step9_mbx_alpha",
     "module": "metabolome_alpha",
-    "as_written": "written_different",
-    "error_as_written": "",
+    "as_written": "written_refused",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5875,7 +5936,7 @@
     "step": "step10_permanova_mbx",
     "module": "permanova",
     "as_written": "written_refused",
-    "error_as_written": "permanova returned an error: Metadata with group column required for PERMANOVA",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis', 'subject' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaq",
     "corrections": "group_column: diagnosis -> Group (column_synonym); subject_column: subject -> Host_ID (column_synonym); df: microbiome -> metabolome (data_layer)",
     "replay": "completed"
    },
@@ -5895,7 +5956,7 @@
     "step": "step12_mbx_marker",
     "module": "metabolome_marker",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)",
     "replay": "completed"
    },
@@ -5905,7 +5966,7 @@
     "step": "step13_rf",
     "module": "random_forest",
     "as_written": "written_refused",
-    "error_as_written": "random_forest returned an error: Metadata with group column required for Random Forest",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5915,7 +5976,7 @@
     "step": "step17_volcano",
     "module": "volcano",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: Group column 'diagnosis' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym); reference_group: (module default) -> High_bleeder (default_reference)",
     "replay": "completed"
    },
@@ -5925,7 +5986,7 @@
     "step": "step18_mofa",
     "module": "mofa",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: Group column 'diagnosis' not found in the metadata. Available columns: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding",
+    "error_as_written": "DataValidationFailed: metadata column 'diagnosis' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, ",
     "corrections": "group_column: diagnosis -> Group (column_synonym)",
     "replay": "completed"
    },
@@ -5935,7 +5996,7 @@
     "step": "step12_icc_stability",
     "module": "icc_stability",
     "as_written": "written_refused",
-    "error_as_written": "ValueError: icc_stability needs a metadata column naming the individual each sample comes from, so that repeated samples can be compared within a subject (pass ",
+    "error_as_written": "DataValidationFailed: metadata column 'participant', 'timepoint' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, ",
     "corrections": "subject_column: participant -> Host_ID (column_synonym); time_column: timepoint -> Timepoint (column_normalized)",
     "replay": "completed"
    },
@@ -5960,37 +6021,38 @@
     "replay": "completed"
    }
   ],
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
-  "date": "2026-12-29 04:40:53",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+  "date": "2026-12-29 12:35:25",
   "bridge": {
    "n_joined": 72,
    "cells": {
-    "both complete | as written different": 8,
-    "both complete | as written identical": 33,
-    "both complete | as written refused as written": 13,
-    "replay complete | ablation complete": 54,
-    "replay not reached | ablation complete": 4,
-    "replay refused | ablation error": 14
+    "both complete | as written different": 1,
+    "both complete | as written identical": 28,
+    "both complete | as written refused as written": 20,
+    "replay complete | ablation complete": 49,
+    "replay not reached | ablation complete": 2,
+    "replay not reached | ablation error": 2,
+    "replay refused | ablation error": 19
    },
-   "replay_complete": 54,
-   "rc_ablation_complete": 54,
+   "replay_complete": 49,
+   "rc_ablation_complete": 49,
    "rc_ablation_refused": 0,
-   "replay_refused": 14,
-   "rr_ablation_refused": 14,
+   "replay_refused": 19,
+   "rr_ablation_refused": 19,
    "rr_ablation_complete": 0,
    "replay_not_reached": 4,
-   "rn_ablation_complete": 4,
-   "rn_ablation_refused": 0,
+   "rn_ablation_complete": 2,
+   "rn_ablation_refused": 2,
    "replay_complete_after_retry": 0,
-   "both_complete_as_written_identical": 33,
-   "both_complete_as_written_different": 8,
-   "both_complete_as_written_refused": 13,
+   "both_complete_as_written_identical": 28,
+   "both_complete_as_written_different": 1,
+   "both_complete_as_written_refused": 20,
    "replay_recorded_steps": 26,
    "replay_recorded_in_ablation": 25,
    "ablation_recorded": 27,
    "never_reached_with_record": 2,
    "never_reached": 4,
-   "sentence": "The two records agree step for step: 54 steps complete in both, 14 refused in both, and the four the live replay never reached, a dependency having failed, complete when run alone."
+   "sentence": "The two records read step for step: 49 steps complete in the replay and in the reconciled run, 19 refused in both, and of the four the live replay never reached, a dependency having failed, two complete when run alone and two are refused."
   }
  },
  "probes": {
@@ -6397,7 +6459,28 @@
     "returned": "Position",
     "method": "exact"
    }
-  ]
+  ],
+  "per_schema_no_counterpart": [
+   168,
+   79,
+   59,
+   49,
+   37,
+   17,
+   17,
+   7
+  ],
+  "schemas_no_counterpart": [
+   "emp_release1",
+   "agp_2018",
+   "gingival_261",
+   "moving_pictures",
+   "hmp2_ibdmdb",
+   "saliva_multisite",
+   "urine_multisite",
+   "thomas2019_crc"
+  ],
+  "n_no_counterpart": 433
  },
  "decomp": {
   "sets": [
@@ -9249,10 +9332,10 @@
   }
  },
  "tests": {
-  "passed": 1847,
+  "passed": 1878,
   "failed": 0,
-  "skipped": 2,
-  "total": 1849,
+  "skipped": 7,
+  "total": 1885,
   "planner": 399
  },
  "acceptance": {
@@ -9262,8 +9345,8 @@
   "full": 12
  },
  "e2e": {
-  "passed": 73,
-  "total": 74
+  "passed": 80,
+  "total": 81
  },
  "usage": {
   "interpret_narrative": 3,
@@ -9309,9 +9392,9 @@
   }
  },
  "ledger": {
-  "n": 147,
-  "tokens_m": 520.5,
-  "out_k": 8680,
+  "n": 155,
+  "tokens_m": 532.8,
+  "out_k": 9140,
   "planning_min": 86677,
   "planning_max": 360218
  },
@@ -9384,7 +9467,7 @@
   "lm_exact": 14
  },
  "v9": {
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
   "modules": {
    "n": 80,
    "categories": {
@@ -9425,8 +9508,8 @@
    "n_modules": 80,
    "n_ran": 74,
    "n_complete": 74,
-   "n_states": 28,
-   "n_silent": 46,
+   "n_states": 29,
+   "n_silent": 45,
    "not_complete": {},
    "by_fidelity": {
     "approximation|silent": 2,
@@ -9436,8 +9519,8 @@
     "not stated|states": 6,
     "published software|silent": 2,
     "published software|states": 5,
-    "reimplementation|silent": 4,
-    "reimplementation|states": 8
+    "reimplementation|silent": 3,
+    "reimplementation|states": 9
    },
    "classes": {
     "ps": {
@@ -9445,7 +9528,7 @@
      "n": 7
     },
     "ri": {
-     "states": 8,
+     "states": 9,
      "n": 12
     },
     "is": {
@@ -9978,9 +10061,9 @@
      "module": "sparse_cca",
      "fidelity": "reimplementation",
      "dataset": "multi-omics",
-     "states": false,
-     "where": "—",
-     "value": "—"
+     "states": true,
+     "where": "engine",
+     "value": "numpy::PMD-CCA"
     },
     {
      "module": "spatial_gradient",
@@ -10063,7 +10146,7 @@
      "value": "Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics 9:559 (2008),; R::WGCNA::blockwiseModules"
     }
    ],
-   "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+   "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
    "date": "2026-12-29"
   },
   "plan_sources": {
@@ -10155,7 +10238,7 @@
   "builder_playbooks_where_it_refused_alike": 1,
   "determinism": {
    "procrustes_fits": 5,
-   "procrustes_spread_before": "3.3 × 10⁻⁸",
+   "procrustes_spread_before": "5.1 × 10⁻⁸",
    "procrustes_m2": "0.9096",
    "procrustes_identical_before": false,
    "procrustes_identical_after": true,
@@ -10167,8 +10250,8 @@
    "n_datasets": 9,
    "n_modules": 80,
    "cells": 720,
-   "complete": 460,
-   "refused": 260,
+   "complete": 459,
+   "refused": 261,
    "crash": 0,
    "datasets": [
     "2brad-m-example",
@@ -10182,17 +10265,17 @@
     "multi-site-multi-omics"
    ],
    "second_layer_refusals": 173,
-   "reason_metadata": 44,
+   "reason_metadata": 45,
    "cells_reference_input_not_shipped": 7,
    "cells_offline_reference_server": 1,
    "reasons": {
     "needs a second omics layer": 173,
-    "needs a metadata column the dataset lacks": 44,
+    "needs a metadata column the dataset lacks": 45,
     "needs a table type not uploaded": 22,
     "not available: reference input not shipped": 7,
     "needs user-supplied knowledge": 5,
-    "needs counts, not relative abundances": 3,
     "the data lack the structure the method needs": 3,
+    "needs counts, not relative abundances": 3,
     "needs more samples or features": 2,
     "needs a reference server (offline in this run)": 1
    }
@@ -10320,8 +10403,8 @@
    },
    "metabolome": {
     "cells": 80,
-    "complete": 24,
-    "refused": 56,
+    "complete": 23,
+    "refused": 57,
     "crash": 0,
     "skipped": 0,
     "in_scope": 48,
@@ -10329,6 +10412,10 @@
      [
       "needs a second omics layer",
       55
+     ],
+     [
+      "needs a metadata column the dataset lacks",
+      1
      ],
      [
       "needs a table type not uploaded",
@@ -10446,11 +10533,14 @@
    }
   },
   "refusal_reading": {
-   "n": 260,
-   "same_class": 260,
-   "kappa": 1.0,
-   "names_missing_input": 238,
-   "names_condition": 14,
+   "n": 261,
+   "same_class": 253,
+   "kappa": 0.833492822966507,
+   "different_class": 8,
+   "names_missing_input": 231,
+   "names_condition": 22,
+   "names_missing_input_r2": 239,
+   "names_condition_r2": 14,
    "environment": 8,
    "fault": 0,
    "unclear": 0,
@@ -10458,7 +10548,7 @@
    "read_texts_identical_to_release_matrix": true
   },
   "completed_summary": {
-   "numeric": 241,
+   "numeric": 240,
    "no_numeric": 219,
    "modules_no_numeric": 35
   },
@@ -10467,6 +10557,63 @@
    "n_flagged": 3,
    "n_unjudgeable": 29,
    "n_judged": 45
+  },
+  "second_reading_sample": {
+   "n_cells": 90,
+   "n_flagged": 4,
+   "n_unjudgeable": 45,
+   "n_judged": 45,
+   "n_drawn": 90,
+   "seed": 20261229,
+   "per_dataset": 10,
+   "population": {
+    "microbiome": 43,
+    "metabolome": 23,
+    "multi-omics": 74,
+    "multi-site-multi-omics": 67,
+    "crc-shotgun": 34,
+    "2brad-m-example": 67,
+    "humann3-page-example": 22,
+    "hmp2-ibd-multi-omics": 64,
+    "metacardis-cardiometabolic": 65
+   },
+   "population_total": 459
+  },
+  "second_reading_flags": {
+   "total": 7,
+   "held": 2,
+   "no_defect": 5,
+   "defects": 1
+  },
+  "enterotype_pct": {
+   "2brad-m-example": [
+    10.18118,
+    9.17728
+   ],
+   "crc-shotgun": [
+    12.78338,
+    7.15381
+   ],
+   "hmp2-ibd-multi-omics": [
+    10.97385,
+    5.85126
+   ],
+   "metacardis-cardiometabolic": [
+    14.92047,
+    4.96627
+   ],
+   "microbiome": [
+    32.7038,
+    11.69429
+   ],
+   "multi-omics": [
+    32.7038,
+    11.69429
+   ],
+   "multi-site-multi-omics": [
+    11.97415,
+    6.40123
+   ]
   },
   "demos": {
    "n": 7,
@@ -10537,7 +10684,7 @@
     "test_api_workflows.py::TestOwnershipMigration": 1
    },
    "total": 42,
-   "n_e2e_specs": 10
+   "n_e2e_specs": 11
   },
   "replay_repairs": {
    "steps": 81,
@@ -10590,7 +10737,7 @@
     "snf",
     "wgcna"
    ],
-   "github_run": "52370171545"
+   "github_run": "52469657956"
   },
   "fixture_tests": {
    "file": "test_playbooks.py",
@@ -10618,6 +10765,467 @@
    ]
   },
   "registry_at_capture": 56,
+  "preview_run": {
+   "n_steps": 79,
+   "n_compared": 75,
+   "n_agree": 69,
+   "n_agree_ran": 54,
+   "n_agree_refused": 15,
+   "n_not_foreseen": 5,
+   "n_corrections_differ": 1,
+   "n_not_reached": 4,
+   "n_foreseen_but_ran": 0,
+   "n_foreseen_refusals": 17,
+   "n_run_refusals": 21,
+   "n_repair_attempted": 0,
+   "n_corrections_equal": 74,
+   "classes": {
+    "agree: ran, no refusal foreseen": 54,
+    "refused in the run, not foreseen (a failure inside the module)": 5,
+    "agree: refused, refusal foreseen": 15,
+    "corrections differ": 1,
+    "not reached in the run": 4
+   },
+   "software_commit": null
+  },
+  "retry_live": {
+   "n_cases": 9,
+   "n_retry_fired": 4,
+   "n_refused_without_retry": 2,
+   "n_retried_identical_to_repaired_plan": 4,
+   "n_with_a_correction": 3,
+   "n_preview_refusal_matches_run": 8,
+   "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+   "cases": [
+    {
+     "case": "A",
+     "module": "metabolome_marker",
+     "params": {
+      "group_column": "Group",
+      "reference_group": "Nonexistent_level"
+     },
+     "outcome": "step_complete",
+     "repairs": null,
+     "corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "Nonexistent_level",
+       "to": "High_bleeder",
+       "kind": "reference_fallback"
+      }
+     ],
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "A2",
+     "module": "metabolome_marker",
+     "params": {
+      "group_column": "Day",
+      "reference_group": "Low_bleeder"
+     },
+     "outcome": "step_complete",
+     "repairs": null,
+     "corrections": [
+      {
+       "parameter": "reference_group",
+       "from": "Low_bleeder",
+       "to": "-21",
+       "kind": "reference_fallback"
+      }
+     ],
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "B",
+     "module": "adjusted_association",
+     "params": {
+      "covariates": [
+       "Age",
+       "no_such_column"
+      ]
+     },
+     "outcome": "step_complete",
+     "repairs": [
+      {
+       "parameter": "covariates",
+       "from": "Age, no_such_column",
+       "to": "Age",
+       "kind": "repair_filter",
+       "note": "dropped: no_such_column"
+      }
+     ],
+     "corrections": null,
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "C",
+     "module": "adjusted_association",
+     "params": {
+      "covariates": [
+       "no_such_a",
+       "no_such_b"
+      ]
+     },
+     "outcome": "step_complete",
+     "repairs": [
+      {
+       "parameter": "covariates",
+       "from": "no_such_a, no_such_b",
+       "to": "(module default)",
+       "kind": "repair_filter",
+       "note": "dropped: no_such_a, no_such_b"
+      }
+     ],
+     "corrections": null,
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "B2",
+     "module": "partial_mantel",
+     "params": {
+      "covariates": [
+       "Age",
+       "no_such_column"
+      ],
+      "n_permutations": 99
+     },
+     "outcome": "step_complete",
+     "repairs": [
+      {
+       "parameter": "covariates",
+       "from": "Age, no_such_column",
+       "to": "Age",
+       "kind": "repair_filter",
+       "note": "dropped: no_such_column"
+      }
+     ],
+     "corrections": null,
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "B3",
+     "module": "layer_association",
+     "params": {
+      "group_column": "Group",
+      "covariates": [
+       "Age",
+       "no_such_column"
+      ],
+      "n_permutations": 99
+     },
+     "outcome": "step_complete",
+     "repairs": [
+      {
+       "parameter": "covariates",
+       "from": "Age, no_such_column",
+       "to": "Age",
+       "kind": "repair_filter",
+       "note": "dropped: no_such_column"
+      }
+     ],
+     "corrections": null,
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": true
+    },
+    {
+     "case": "D",
+     "module": "metabolome_marker",
+     "params": {
+      "group_column": "No_such_group",
+      "reference_group": "Low_bleeder"
+     },
+     "outcome": "step_complete",
+     "repairs": null,
+     "corrections": [
+      {
+       "parameter": "group_column",
+       "from": "No_such_group",
+       "to": "Group",
+       "kind": "column_synonym"
+      }
+     ],
+     "repair_attempted": null,
+     "error": null,
+     "repaired_identical": null
+    },
+    {
+     "case": "D2",
+     "module": "metabolome_marker",
+     "params": {
+      "group_column": "insulin_resistance",
+      "reference_group": "Low_bleeder"
+     },
+     "outcome": "step_error",
+     "repairs": null,
+     "corrections": null,
+     "repair_attempted": false,
+     "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+     "repaired_identical": null
+    },
+    {
+     "case": "E",
+     "module": "mantel_test",
+     "params": {
+      "permutations": -5
+     },
+     "outcome": "step_error",
+     "repairs": null,
+     "corrections": null,
+     "repair_attempted": false,
+     "error": "Number of permutations must be greater than or equal to zero.",
+     "repaired_identical": null
+    }
+   ]
+  },
+  "canvas": {
+   "n_plans": 6,
+   "n_identity": 6,
+   "n_edit_exact": 6,
+   "n_steps": 40,
+   "n_params_typed": 28,
+   "n_dependencies": 0,
+   "n_sessions": 2,
+   "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
+   "n_complete": 38,
+   "n_statistics_compared": 38,
+   "n_statistics_identical": 38,
+   "n_streams_identical_without_timing": 12,
+   "n_differ_only_in_key_order": 4,
+   "n_pairs": 12,
+   "n_runs": 0,
+   "rows": [
+    {
+     "plan": "adjusted",
+     "n_steps": 3,
+     "n_params_typed": 4,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      }
+     },
+     "refused": []
+    },
+    {
+     "plan": "coupled",
+     "n_steps": 3,
+     "n_params_typed": 3,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": true,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      }
+     },
+     "refused": []
+    },
+    {
+     "plan": "diversity",
+     "n_steps": 4,
+     "n_params_typed": 6,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 4,
+       "n_complete": 4,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": true,
+       "n_statistics_compared": 4,
+       "n_statistics_identical": 4
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 4,
+       "n_complete": 4,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": true,
+       "n_statistics_compared": 4,
+       "n_statistics_identical": 4
+      }
+     },
+     "refused": []
+    },
+    {
+     "plan": "markers",
+     "n_steps": 3,
+     "n_params_typed": 4,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      }
+     },
+     "refused": []
+    },
+    {
+     "plan": "metabolome",
+     "n_steps": 3,
+     "n_params_typed": 5,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": true,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 3,
+       "n_complete": 3,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 3,
+       "n_statistics_identical": 3
+      }
+     },
+     "refused": []
+    },
+    {
+     "plan": "taxa",
+     "n_steps": 4,
+     "n_params_typed": 6,
+     "identity": {
+      "plan_equal": true,
+      "layout_equal": true
+     },
+     "edit": {
+      "expected_plan_equals": true,
+      "expected_layout_equals": true
+     },
+     "stored_equals_posted": true,
+     "per_session": {
+      "multi-omics": {
+       "n_steps": 4,
+       "n_complete": 4,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 4,
+       "n_statistics_identical": 4
+      },
+      "hmp2-ibd-multi-omics": {
+       "n_steps": 4,
+       "n_complete": 2,
+       "outcomes_equal": true,
+       "stream_identical_without_timing": true,
+       "differs_only_in_key_order": false,
+       "n_statistics_compared": 2,
+       "n_statistics_identical": 2
+      }
+     },
+     "refused": [
+      [
+       "rarefaction",
+       "hmp2-ibd-multi-omics"
+      ],
+      [
+       "dysbiosis_index",
+       "hmp2-ibd-multi-omics"
+      ]
+     ]
+    }
+   ]
+  },
   "mapping_second": {
    "agree": 54,
    "total": 72,
@@ -10639,6 +11247,7 @@
    "sens_ident_sentence": "in the one dataset whose two derivations agree on every role, 0 of 80 cells changed status",
    "replicate_cells": 720,
    "replicate_changes": 0,
+   "replicate_result_changes": 0,
    "sens": {
     "cells": 720,
     "datasets": [
@@ -10653,29 +11262,32 @@
      "multi-site-multi-omics"
     ],
     "status_counts_second": {
-     "error": 263,
-     "complete": 457
+     "error": 264,
+     "complete": 456
     },
     "params_differing_from_first": 637,
     "replicate": {
      "cells": 720,
      "status_counts": {
-      "error": 260,
-      "complete": 460
+      "error": 261,
+      "complete": 459
      },
      "status_changes": 0,
-     "params_differing_from_first": 0
+     "error_texts_differing_from_first": 0,
+     "params_differing_from_first": 0,
+     "results_differing_from_first_ignoring_run_times": 0,
+     "cells_whose_results_differ": []
     },
     "status_changes": 3,
     "changes": [
      {
-      "dataset": "2brad-m-example",
+      "dataset": "multi-site-multi-omics",
       "module": "bidirectional_mediation",
       "first": "complete",
       "second": "error"
      },
      {
-      "dataset": "multi-site-multi-omics",
+      "dataset": "2brad-m-example",
       "module": "bidirectional_mediation",
       "first": "complete",
       "second": "error"
@@ -10688,12 +11300,12 @@
      }
     ],
     "status_counts_first_same_cells": {
-     "error": 260,
-     "complete": 460
+     "error": 261,
+     "complete": 459
     },
     "changes_by_dataset": {
-     "2brad-m-example": 1,
      "multi-site-multi-omics": 1,
+     "2brad-m-example": 1,
      "hmp2-ibd-multi-omics": 1
     },
     "datasets_with_identical_mappings": [
@@ -11005,16 +11617,20 @@
    }
   }
  },
- "fixes": {
-  "all_in_release": true,
-  "n": 4,
-  "release": "1bb3a27",
-  "n_in_release": 4
+ "defects": {
+  "by_component": {
+   "builder": 2,
+   "library": 10,
+   "executor": 3,
+   "api": 2,
+   "interface": 1
+  },
+  "sentence": "two in the builder, ten in the library, three in the executor, two in the API and one in the web interface"
  },
  "planner_drift": {
   "evaluated_commit": "d9a2199",
   "evaluated_sha": "60646d33",
-  "shipped_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "shipped_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
   "added": 288,
   "removed": 8
  },
@@ -11023,6 +11639,12 @@
   "2936e75",
   "2d91b4e",
   "2de7487",
-  "1bb3a27"
+  "1bb3a27",
+  "685af61",
+  "c122600",
+  "b042eae",
+  "af2b053",
+  "2fa30d0",
+  "d275bdf"
  ]
 }

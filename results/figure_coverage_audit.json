@@ -1,0 +1,2606 @@
+{
+ "panels": {
+  "Fig2b_matrix_by_dataset.csv": {
+   "present": true,
+   "n_rows": 9,
+   "n_record_cells": 9,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 45,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig2c_refusal_conditions.csv": {
+   "present": true,
+   "n_rows": 9,
+   "n_record_cells": 9,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 9,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig3b_round_trips.csv": {
+   "present": true,
+   "n_rows": 9,
+   "n_record_cells": 9,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 81,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig3c_canvas_roundtrip.csv": {
+   "present": true,
+   "n_rows": 12,
+   "n_record_cells": 12,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 120,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig4a_coverage.csv": {
+   "present": true,
+   "n_rows": 4,
+   "n_record_cells": 4,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_sum_mismatches": 0,
+   "sum_mismatches": [],
+   "n_cells": 16,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig4b_entities.csv": {
+   "present": true,
+   "n_rows": 14,
+   "n_record_cells": 14,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 14,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig4c_own_data.csv": {
+   "present": true,
+   "n_rows": 4,
+   "n_record_cells": 4,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 12,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig4d_probes.csv": {
+   "present": true,
+   "n_rows": 455,
+   "n_record_cells": 455,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 455,
+   "n_na": 409,
+   "na_cells": [
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Plaque|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Timepoint|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Timepoint|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Timepoint|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Day|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Visit|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Visit|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Visit|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group_short|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group_short|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group_short|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Group|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=gingival_261|column=Gender|class=sex|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=gingival_261|column=Gender|class=sex|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Gender|class=sex|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Gender|class=sex|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Gender|class=sex|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=Smoking|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=gingival_261|column=sps|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=data_type|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=site_name|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=hmp2_ibdmdb|column=diagnosis|class=diagnosis|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=diagnosis|class=diagnosis|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=diagnosis|class=diagnosis|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=hmp2_ibdmdb|column=sex|class=sex|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=race|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=hmp2_ibdmdb|column=Antibiotics|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=age_cat|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=bmi_cat|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=agp_2018|column=sex|class=sex|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=sex|class=sex|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=sex|class=sex|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=sex|class=sex|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=agp_2018|column=sex|class=sex|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=agp_2018|column=sex|class=sex|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=ibd|class=diagnosis|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diabetes|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=antibiotic_history|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=diet_type|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=race|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=collection_season|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=alcohol_consumption|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=exercise_frequency|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=agp_2018|column=probiotic_frequency|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=thomas2019_crc|column=Group|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=thomas2019_crc|column=Group|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=thomas2019_crc|column=Group|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_gene|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=target_subfragment|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=illumina_technology|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=extraction_center|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=run_center|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=emp_release1|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=qc_filtered|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_10k|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_5k|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=subset_2k|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_superkingdom|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_kingdom|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_phylum|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=host_class|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=altitude_m|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_0|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_1|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_2|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_4|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=envo_biome_5|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_0|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_1|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=empo_2|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=emp_release1|column=sulfate_umol_per_l|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=body-site|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=year|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=month|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=day|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=subject|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=reported-antibiotic-usage|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=saliva_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=moving_pictures|column=days-since-experiment-start|class=|target_schema=urine_multisite|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Group|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Group|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Group|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=saliva_multisite|column=Gender|class=sex|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=saliva_multisite|column=Gender|class=sex|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Gender|class=sex|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Gender|class=sex|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Gender|class=sex|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=saliva_multisite|column=Position|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Group|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Group|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Group|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=urine_multisite|column=Gender|class=sex|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=miss|source_schema=urine_multisite|column=Gender|class=sex|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Gender|class=sex|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Gender|class=sex|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Gender|class=sex|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=gingival_261|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=hmp2_ibdmdb|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=agp_2018|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=thomas2019_crc|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=emp_release1|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    },
+    {
+     "cell": "verdict=no hit|source_schema=urine_multisite|column=Position|class=|target_schema=moving_pictures|tier=",
+     "column": "returned",
+     "disposition": "structural",
+     "text": "empty by the panel's rule: nothing is returned where the verdict is no hit or a miss"
+    }
+   ]
+  },
+  "Fig5a_repair_source.csv": {
+   "present": true,
+   "n_rows": 5,
+   "n_record_cells": 5,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 30,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig5b_blind_sets.csv": {
+   "present": true,
+   "n_rows": 10,
+   "n_cells": 40,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig5c_pools.csv": {
+   "present": true,
+   "n_rows": 109,
+   "n_cells": 436,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig5d_paired.csv": {
+   "present": true,
+   "n_rows": 40,
+   "n_cells": 120,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig5e_decomposition.csv": {
+   "present": true,
+   "n_rows": 8,
+   "n_record_cells": 8,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 40,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "SuppFig3_cells.csv": {
+   "present": true,
+   "n_rows": 56,
+   "n_record_cells": 56,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 280,
+   "n_na": 0,
+   "na_cells": []
+  },
+  "Fig1b_Fig2a_registry_fidelity.csv": {
+   "present": true,
+   "n_rows": 14,
+   "n_record_cells": 14,
+   "record_cells_missing_from_table": [],
+   "rows_not_in_record": [],
+   "n_cells": 14,
+   "n_na": 0,
+   "na_cells": []
+  }
+ },
+ "n_na_without_disposition": 0,
+ "n_record_cells_missing": 0,
+ "n_rows_not_in_record": 0,
+ "n_sum_mismatches": 0
+}

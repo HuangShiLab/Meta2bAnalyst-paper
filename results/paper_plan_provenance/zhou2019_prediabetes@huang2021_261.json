@@ -1,7 +1,7 @@
 {
  "plan": "zhou2019_prediabetes",
  "dataset": "huang2021_261",
- "date": "2026-12-29 04:46:30",
+ "date": "2026-12-29 12:17:56",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 13,
  "uploads": [
@@ -65,41 +65,34 @@
  },
  "final": {
   "total_steps": 13,
-  "completed": 10,
-  "failed": 3,
+  "completed": 7,
+  "failed": 6,
   "skipped": 0,
   "results": {
-   "step4_mb_pcoa": "completed",
-   "step11_wgcna": "completed",
-   "step2_norm_microbiome": "completed",
    "step13_report": "completed",
-   "step1_validate": "completed",
-   "step3_norm_metabolome": "completed",
-   "step12_icc_stability": "completed",
-   "step7_met_pca": "completed",
    "step10_cross_corr": "completed",
-   "step5_mb_alpha": "completed"
+   "step2_norm_microbiome": "completed",
+   "step11_wgcna": "completed",
+   "step12_icc_stability": "completed",
+   "step3_norm_metabolome": "completed",
+   "step1_validate": "completed"
   },
   "final_state_keys": [
    "step1_validate",
    "step2_norm_microbiome",
    "step3_norm_metabolome",
-   "step6_mb_permanova",
-   "step5_mb_alpha",
-   "step4_mb_pcoa",
-   "step7_met_pca",
    "step10_cross_corr",
    "step12_icc_stability",
    "step11_wgcna",
    "step13_report"
   ]
  },
- "elapsed_s": 6.6,
+ "elapsed_s": 6.8,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
-  "step_complete": 10,
-  "step_error": 3,
+  "step_complete": 7,
+  "step_error": 6,
   "step_start": 13
  },
  "steps": [
@@ -116,7 +109,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.028760671615600586,
+    "elapsed_time": 0.02741098403930664,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -149,7 +142,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.0014541149139404297,
+    "elapsed_time": 0.0015065670013427734,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -182,7 +175,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.004562854766845703,
+    "elapsed_time": 0.0043637752532958984,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -209,23 +202,17 @@
    "depends_on": [
     "step2_norm_microbiome"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 0.062111616134643555,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "metric": "braycurtis"
-     }
-    },
-    "plot": "<dropped>"
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -241,19 +228,17 @@
    "depends_on": [
     "step2_norm_microbiome"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.0539393424987793,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result"
-    }
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -273,11 +258,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "permanova",
-    "error": "permanova returned an error: Metadata with group column required for PERMANOVA",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2992, in _execute_step_with_events\n    raise RuntimeError(f\"{step.module} returned an error: {res['error']}\")\nRuntimeError: permanova returned an error: Metadata with group column required for PERMANOVA\n",
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
     "repair_attempted": false
    }
   },
@@ -291,23 +276,17 @@
    "depends_on": [
     "step3_norm_metabolome"
    ],
-   "outcome": "step_complete",
+   "outcome": "step_error",
    "param_corrections": null,
    "param_repairs": null,
-   "repair_attempted": null,
+   "repair_attempted": false,
    "skipped_reason": null,
-   "error": null,
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.08774447441101074,
-    "has_plot": "<dropped>",
-    "summary": {
-     "type": "analysis_result",
-     "statistics": {
-      "n_components": 10,
-      "transformation": "zscore"
-     }
-    }
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
+    "repair_attempted": false
    }
   },
   {
@@ -327,11 +306,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "microbiome_marker",
-    "error": "Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1495 chars>",
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
     "repair_attempted": false
    }
   },
@@ -352,11 +331,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
+   "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
    "payload": {
     "module": "metabolome_marker",
-    "error": "Group column 'insulin_resistance' not found in metadata. Available columns: ['Host_ID', 'PNO_identity', 'Plaque', 'Timepoint', 'Day', 'Visit', 'Plaque_weight', 'Bleeding', 'Mazza', 'Halimeter', 'Group_short', 'Group', 'Age', 'Gender', 'Smoking', 'Delta_R30', 'Delta_R70', 'Delta_R120', 'sps']",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1501 chars>",
+    "error": "metadata column 'insulin_resistance' not found; the session's metadata holds: Host_ID, PNO_identity, Plaque, Timepoint, Day, Visit, Plaque_weight, Bleeding, Mazza, Halimeter, Group_short, Group",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3050, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2864, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <785 chars>",
     "repair_attempted": false
    }
   },
@@ -378,7 +357,7 @@
    "error": null,
    "payload": {
     "module": "cross_correlation",
-    "elapsed_time": 0.23732948303222656,
+    "elapsed_time": 0.2563295364379883,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -412,7 +391,7 @@
    "error": null,
    "payload": {
     "module": "wgcna",
-    "elapsed_time": 2.951434373855591,
+    "elapsed_time": 3.7786448001861572,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -484,7 +463,7 @@
    "error": null,
    "payload": {
     "module": "icc_stability",
-    "elapsed_time": 1.2714166641235352,
+    "elapsed_time": 1.2677247524261475,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -532,7 +511,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 3.492316246032715,
+    "elapsed_time": 2.8966031074523926,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

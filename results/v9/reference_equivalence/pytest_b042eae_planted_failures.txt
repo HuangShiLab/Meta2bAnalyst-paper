@@ -1,0 +1,205 @@
+# The retry and covariate tests of af2b053 run against the application tree of b042eae (the commit before the fix)
+# image meta2banalyst-backend:local; /app/app = git archive of b042eae; /app/tests = git archive of af2b053; read-only mounts; 2026-12-29 09:50:39 HKT
+# command: python -m pytest tests/test_repair_loop.py tests/test_covariate_resolution.py -q -p no:cacheprovider
+/opt/venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..F..........FF                                                          [100%]
+=================================== FAILURES ===================================
+_ TestRepairLoop.test_a_covariate_the_session_holds_is_kept_when_the_error_lists_it _
+
+self = <tests.test_repair_loop.TestRepairLoop object at 0xffff245f5070>
+fake_module = (<function fake_module.<locals>.run at 0xffff244a8860>, [{'covariate_columns': ['Age', 'zzz']}, {'covariate_columns': []}])
+
+    def test_a_covariate_the_session_holds_is_kept_when_the_error_lists_it(self, fake_module):
+        """A module's error names the missing covariate and, as available, columns the
+        plan also names. The retry removes what the session lacks and keeps the rest
+        (the live retry measurement of 2026-12-29 found a present covariate dropped)."""
+        _run, calls = fake_module
+    
+        def run2(metadata_df=None, reference_group=None, group_column=None, covariate_columns=None, **kw):
+            calls.append({"covariate_columns": list(covariate_columns or [])})
+            if "zzz" in (covariate_columns or []):
+                raise ValueError("covariate(s) ['zzz'] not found in the metadata columns ['Group', 'Age']; "
+                                 "adjustment set must be explicit")
+            return {"status": "ok"}
+    
+        executor_mod._MODULE_FUNCTIONS[FAKE] = run2
+        ex, events = _run_plan({"group_column": "Group", "covariate_columns": ["age", "zzz"]})
+        assert "s1" in ex.completed_steps, ex.step_errors.get("s1")
+        # the executor first snaps 'age' to the column 'Age'; the retry then removes 'zzz' and keeps 'Age'
+>       assert [c["covariate_columns"] for c in calls] == [["Age", "zzz"], ["Age"]]
+E       AssertionError: assert [['Age', 'zzz'], []] == [['Age', 'zzz'], ['Age']]
+E         
+E         At index 1 diff: [] != ['Age']
+E         Use -v to get more diff
+
+tests/test_repair_loop.py:118: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-12-29 01:50:37,696 - app.agent.executor - INFO - Executing plan in 1 parallel batches
+2026-12-29 01:50:37,696 - app.agent.executor - INFO - step s1 param correction [column_snap] covariate_columns: 'age' -> 'Age'
+2026-12-29 01:50:37,697 - app.agent.executor - INFO - Executing step s1: zz_repair_fake_module
+2026-12-29 01:50:37,698 - app.agent.executor - INFO - step s1: one-shot repair retry after "covariate(s) ['zzz'] not found in the metadata columns ['Group', 'Age']; adjustment set must be explicit"
+2026-12-29 01:50:37,698 - app.agent.executor - INFO - Executing step s1: zz_repair_fake_module
+2026-12-29 01:50:37,701 - app.agent.executor - INFO - Step s1 completed in 0.00s
+------------------------------ Captured log call -------------------------------
+INFO     app.agent.executor:executor.py:3313 Executing plan in 1 parallel batches
+INFO     app.agent.executor:executor.py:2416 step s1 param correction [column_snap] covariate_columns: 'age' -> 'Age'
+INFO     app.agent.executor:executor.py:2841 Executing step s1: zz_repair_fake_module
+INFO     app.agent.executor:executor.py:3054 step s1: one-shot repair retry after "covariate(s) ['zzz'] not found in the metadata columns ['Group', 'Age']; adjustment set must be explicit"
+INFO     app.agent.executor:executor.py:2841 Executing step s1: zz_repair_fake_module
+INFO     app.agent.executor:executor.py:2850 Step s1 completed in 0.00s
+_ test_resolve_covariates_matches_case_insensitively_and_refuses_what_is_absent _
+
+    def test_resolve_covariates_matches_case_insensitively_and_refuses_what_is_absent():
+        meta = pd.DataFrame({"Age": [1, 2, 3], "Sex": ["a", "b", "a"]})
+        assert resolve_covariates(["age", "SEX"], meta) == ["Age", "Sex"]
+        assert resolve_covariates(["Age", "age"], meta) == ["Age"]
+>       with pytest.raises(ValueError, match=r"covariates \['zzz'\] not found in the metadata columns"):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_covariate_resolution.py:20: Failed
+______ test_marker_finds_a_reference_level_the_executor_names_as_a_string ______
+
+    def test_marker_finds_a_reference_level_the_executor_names_as_a_string():
+        from app.services.metabolomics_analysis import run_metabolomics_marker_discovery
+    
+        rng = np.random.default_rng(0)
+        n = 24
+        df = pd.DataFrame(rng.normal(size=(n, 6)) + 10, index=[f"s{i}" for i in range(n)], columns=[f"m{j}" for j in range(6)])
+        meta = pd.DataFrame({"Day": [-21, 0] * (n // 2)}, index=df.index)
+>       res = run_metabolomics_marker_discovery(df, meta, group_column="Day", reference_group="-21")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_covariate_resolution.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+df =             m0         m1         m2         m3         m4         m5
+s0   10.125730   9.867895  10.640423  10.104900 ...22457   9.986085  11.041840  11.402265  11.150166
+s23   7.634696  11.228684  10.339620  10.423771  10.371227  10.382757
+metadata_df =      Day
+s0   -21
+s1     0
+s2   -21
+s3     0
+s4   -21
+s5     0
+s6   -21
+s7     0
+s8   -21
+s9     0
+s10  -21
+s11    0
+s12  -21
+s13    0
+s14  -21
+s15    0
+s16  -21
+s17    0
+s18  -21
+s19    0
+s20  -21
+s21    0
+s22  -21
+s23    0
+group_column = 'Day', reference_group = '-21', test_method = 'welch'
+pvalue_threshold = 0.05, fc_threshold = 1.5, transformation = 'log1p'
+
+    def run_metabolomics_marker_discovery(df: pd.DataFrame,
+                                          metadata_df: pd.DataFrame,
+                                          group_column: str = 'Visit',
+                                          reference_group: str = 'T4',
+                                          test_method: str = 'welch',
+                                          pvalue_threshold: float = 0.05,
+                                          fc_threshold: float = 1.5,
+                                          transformation: str = 'log1p') -> Dict[str, Any]:
+        """
+        Differential metabolite analysis comparing each non-reference group
+        to the reference group (e.g., Day 0 / T4).
+    
+        Parameters
+        ----------
+        df : metabolite intensity matrix, samples × metabolites
+        metadata_df : sample metadata with group_column
+        group_column : metadata grouping variable (e.g. 'Visit')
+        reference_group : reference level (e.g. 'T4' for Day 0)
+        test_method : 'welch', 'mannwhitney', or 'ttest'
+        pvalue_threshold : significance threshold
+        fc_threshold : fold-change threshold (absolute)
+        transformation : 'log1p', 'log', 'zscore', 'clr' or 'none'; 'clr' is the
+            centred log-ratio with zeros replaced multiplicatively at half the
+            smallest non-zero share (the value used is reported as
+            ``clr_zero_handling``)
+    
+        Returns
+        -------
+        dict with per-group comparison results, volcano data, and top markers.
+        """
+        # Standard format: samples as rows, metabolites as columns
+        # No auto-transpose to avoid confusion with metadata indexing
+        if group_column not in metadata_df.columns:
+            raise ValueError(
+                f"Group column '{group_column}' not found in metadata. "
+                f"Available columns: {metadata_df.columns.tolist()}"
+            )
+    
+        common = df.index.intersection(metadata_df.index)
+        if len(common) == 0:
+            raise ValueError("No matching samples between data and metadata.")
+    
+        # Align rows to the shared samples first: every group mask below is
+        # built on `common`, so X and df must follow the same row order.
+        df = df.loc[common]
+        groups = metadata_df.loc[common, group_column]
+    
+        X = df.values.astype(float)
+        clr_delta = None
+        n_no_signal = 0
+        if transformation == 'log1p':
+            X = np.log1p(X)
+        elif transformation == 'log':
+            X = np.log(X + 1e-6)
+        elif transformation == 'zscore':
+            X = StandardScaler().fit_transform(X)
+        elif transformation == 'clr':
+            # A log-ratio is the analysis scale: it is used as is. It used to be
+            # pushed through log1p, which is undefined below -1, so every feature
+            # with a zero (CLR far below -1) came back with a NaN p-value and
+            # could never be a marker. Zeros are handled by multiplicative
+            # replacement at half the smallest non-zero value instead of a
+            # fixed 1e-6, which for count tables sat 14 log-units below 1.
+            from app.services.multiomics_common import clr_transform
+            # a sample with no non-zero feature has a uniform (all-replaced)
+            # composition, whose CLR is 0 for every feature - not NaN
+            no_signal = df.sum(axis=1) <= 0
+            clr_df = clr_transform(df.mask(no_signal, 1.0, axis=0))
+            X = clr_df.values
+            clr_delta = clr_df.attrs.get("pseudocount")
+            n_no_signal = int(no_signal.sum())
+    
+        if reference_group not in groups.values:
+>           raise ValueError(f"Reference group '{reference_group}' not found in {group_column}. "
+                             f"Available: {groups.unique().tolist()}")
+E           ValueError: Reference group '-21' not found in Day. Available: [-21, 0]
+
+app/services/metabolomics_analysis.py:308: ValueError
+=============================== warnings summary ===============================
+app/config.py:13
+  /app/app/config.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class Settings(BaseSettings):
+
+app/schemas.py:27
+  /app/app/schemas.py:27: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionResponse(BaseModel):
+
+app/schemas.py:174
+  /app/app/schemas.py:174: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AnalysisResponse(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_repair_loop.py::TestRepairLoop::test_a_covariate_the_session_holds_is_kept_when_the_error_lists_it
+FAILED tests/test_covariate_resolution.py::test_resolve_covariates_matches_case_insensitively_and_refuses_what_is_absent
+FAILED tests/test_covariate_resolution.py::test_marker_finds_a_reference_level_the_executor_names_as_a_string
+3 failed, 12 passed, 3 warnings in 0.32s

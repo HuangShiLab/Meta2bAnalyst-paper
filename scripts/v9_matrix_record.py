@@ -87,6 +87,10 @@ def main() -> int:
             v = (c.get("params") or {}).get(k)
             if v not in seen[k]:
                 seen[k].append(v)
+    # the enterotype ordination's explained variance per dataset: the blind second reading of the sample found the shares
+    # taken over the retained axes alone (always 100%); the module now reports each axis's share of the whole inertia
+    enterotype_pct = {c["dataset"]: (((c.get("result") or {}).get("statistics") or {}).get("variance_explained_pct"))
+                      for c in cells if c["module"] == "enterotype" and c["status"] == "complete"}
     out = {
         "_meta": {"software_commit": a.commit, "title_note": a.title_note,
                   "source": "docs/validation/sample_data_modules/matrix.json of the software repository",
@@ -96,6 +100,7 @@ def main() -> int:
         "complete": sum(d["complete"] for d in by_dataset.values()), "refused": sum(d["refused"] for d in by_dataset.values()),
         "crash": sum(d["crash"] for d in by_dataset.values()), "skipped": sum(d["skipped"] for d in by_dataset.values()),
         "datasets": list(by_dataset), "modules": modules, "by_dataset": by_dataset, "params_by_dataset": params_by_dataset,
+        "enterotype_variance_explained_pct": enterotype_pct,
         "all_reasons": Counter({k: sum(cnt[k] for cnt in reasons.values()) for k in set().union(*[set(c) for c in reasons.values()])}).most_common() if reasons else [],
     }
     V9.mkdir(parents=True, exist_ok=True)

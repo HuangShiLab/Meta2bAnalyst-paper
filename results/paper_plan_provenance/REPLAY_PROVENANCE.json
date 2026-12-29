@@ -1,50 +1,50 @@
 {
  "_meta": {
   "what": "the code of the backend container that executed the live replays of the frozen paper plans, compared file by file with a snapshot of the release commit",
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
   "container": "meta2banalyst-nokey-backend-1",
-  "stack": "docker compose stack (project meta2banalyst-nokey, ports 8100/8180) with the backend/app of the release commit copied into its backend and worker containers and both restarted; AUTH_REQUIRED=false, no language-model key configured; the login is the acceptance harness's own classroom account; sessions named provenance-* are removed after the records are written",
+  "stack": "docker compose stack (project meta2banalyst-nokey, ports 8100/8180) with the backend/app of commit d275bdf copied into its backend and worker containers and both restarted; AUTH_REQUIRED=false, no language-model key configured; the login is the acceptance harness's own classroom account; sessions named provenance-* are removed after the records are written",
   "container_code_identical_to": {
-   "commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+   "commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
    "files_compared": 123,
    "files_differing": []
   },
-  "compared_at": "2026-12-29 04:48:37",
+  "compared_at": "2026-12-29 12:18:04",
   "how": "the replays were run by scripts/paper_plan_provenance.py (software repository) through POST /agent/execute of the stack's backend; the comparison was made before the first upload of the replays (a storage quota can refuse an upload, never a comparison) and again when this record was written",
   "limitation": "the records carry the stack's code, not a commit of their own; this sidecar is what ties them to one"
  },
  "records": {
   "huang2021_mbio@huang2021_261": {
-   "date": "2026-12-29 04:46:05",
+   "date": "2026-12-29 12:17:30",
    "outcomes": {
     "step_complete": 10,
     "step_error": 1
    }
   },
   "lloydprice2019_ibd@huang2021_261": {
-   "date": "2026-12-29 04:46:24",
+   "date": "2026-12-29 12:17:49",
    "outcomes": {
     "step_complete": 18,
     "step_error": 1
    }
   },
   "zhou2019_prediabetes@huang2021_261": {
-   "date": "2026-12-29 04:46:30",
+   "date": "2026-12-29 12:17:56",
    "outcomes": {
-    "step_complete": 10,
-    "step_error": 3
-   }
-  },
-  "shibl2025_oral_obesity@huang2021_261": {
-   "date": "2026-12-29 04:46:37",
-   "outcomes": {
-    "not reached": 4,
     "step_complete": 7,
     "step_error": 6
    }
   },
+  "shibl2025_oral_obesity@huang2021_261": {
+   "date": "2026-12-29 12:18:02",
+   "outcomes": {
+    "not reached": 4,
+    "step_complete": 5,
+    "step_error": 8
+   }
+  },
   "lloydprice2019_ibd@hmp2_ibdmdb": {
-   "date": "2026-12-29 04:47:02",
+   "date": "2026-12-29 09:02:47",
    "outcomes": {
     "step_complete": 14,
     "step_error": 5

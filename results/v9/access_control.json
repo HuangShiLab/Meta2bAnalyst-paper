@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "software_commit": "1bb3a27c8cc3066f65561a188d3cf865c20ed046",
+  "software_commit": "d275bdf14e827b29c4ac328137fb0191db74c764",
   "how": "test functions counted per file (def test_)"
  },
  "tests": {
@@ -22,6 +22,7 @@
   "paper_saved_plan.spec.ts",
   "playbooks.spec.ts",
   "upload.spec.ts",
-  "workflow_builder.spec.ts"
+  "workflow_builder.spec.ts",
+  "workflow_builder_canvas_roundtrip.spec.ts"
  ]
 }

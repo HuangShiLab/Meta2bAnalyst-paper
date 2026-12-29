@@ -1,7 +1,7 @@
 {
  "plan": "lloydprice2019_ibd",
  "dataset": "hmp2_ibdmdb",
- "date": "2026-12-29 04:47:02",
+ "date": "2026-12-29 09:02:47",
  "fixture_note": "Raw LLM plan-from-paper output captured 2026-11-06 (moonshot-v1-8k). Params intentionally use the paper's vocabulary (distance=, reference=, timepoint, diagnosis, insulin_resistance) to exercise the executor normalization layer.",
  "n_steps": 19,
  "uploads": [
@@ -65,20 +65,20 @@
   "failed": 5,
   "skipped": 0,
   "results": {
-   "step2_norm_microbiome": "completed",
-   "step17_volcano": "completed",
-   "step11_maaslin": "completed",
-   "step13_rf": "completed",
-   "step1_validate": "completed",
-   "step3_norm_metabolome": "completed",
    "step8_mbx_pca": "completed",
-   "step6_alpha": "completed",
-   "step9_mbx_alpha": "completed",
-   "step12_mbx_marker": "completed",
    "step5_pcoa": "completed",
+   "step3_norm_metabolome": "completed",
+   "step13_rf": "completed",
+   "step11_maaslin": "completed",
+   "step1_validate": "completed",
+   "step6_alpha": "completed",
+   "step12_mbx_marker": "completed",
+   "step17_volcano": "completed",
    "step19_report": "completed",
+   "step9_mbx_alpha": "completed",
+   "step4_outlier": "completed",
    "step14_sparcc": "completed",
-   "step4_outlier": "completed"
+   "step2_norm_microbiome": "completed"
   },
   "final_state_keys": [
    "step1_validate",
@@ -87,8 +87,8 @@
    "step8_mbx_pca",
    "step4_outlier",
    "step6_alpha",
-   "step5_pcoa",
    "step9_mbx_alpha",
+   "step5_pcoa",
    "step13_rf",
    "step14_sparcc",
    "step12_mbx_marker",
@@ -97,7 +97,7 @@
    "step19_report"
   ]
  },
- "elapsed_s": 24.0,
+ "elapsed_s": 31.1,
  "n_event_types": {
   "complete": 1,
   "plan_accepted": 1,
@@ -119,7 +119,7 @@
    "error": null,
    "payload": {
     "module": "data_validator",
-    "elapsed_time": 0.18802738189697266,
+    "elapsed_time": 0.13007092475891113,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -152,7 +152,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.0052874088287353516,
+    "elapsed_time": 0.0054891109466552734,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -185,7 +185,7 @@
    "error": null,
    "payload": {
     "module": "normalization",
-    "elapsed_time": 0.008558034896850586,
+    "elapsed_time": 0.011750936508178711,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -219,7 +219,7 @@
    "error": null,
    "payload": {
     "module": "outlier_detection",
-    "elapsed_time": 0.5838606357574463,
+    "elapsed_time": 1.2209992408752441,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -246,7 +246,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_pcoa",
-    "elapsed_time": 1.4950926303863525,
+    "elapsed_time": 7.21671199798584,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -274,7 +274,7 @@
    "error": null,
    "payload": {
     "module": "microbiome_alpha",
-    "elapsed_time": 0.7731611728668213,
+    "elapsed_time": 1.7156527042388916,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -304,11 +304,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "subject column 'subject' not found in metadata",
+   "error": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
    "payload": {
     "module": "permanova",
-    "error": "subject column 'subject' not found in metadata",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1463 chars>",
+    "error": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3004, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2818, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <831 chars>",
     "repair_attempted": false
    }
   },
@@ -330,7 +330,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_pca",
-    "elapsed_time": 0.2533864974975586,
+    "elapsed_time": 0.7194211483001709,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -359,7 +359,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_alpha",
-    "elapsed_time": 2.6079342365264893,
+    "elapsed_time": 6.246382713317871,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result"
@@ -384,11 +384,11 @@
    "param_repairs": null,
    "repair_attempted": false,
    "skipped_reason": null,
-   "error": "subject column 'subject' not found in metadata",
+   "error": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
    "payload": {
     "module": "permanova",
-    "error": "subject column 'subject' not found in metadata",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1463 chars>",
+    "error": "metadata column 'subject' not found; the session's metadata holds: Participant ID, data_type, week_num, visit_num, site_name, diagnosis, biopsy_location, consent_age, sex, race, Antibiotics, In the past 6 months, have you used antibiotics?",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3004, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2818, in _execute_step\n    _refuse_unresolved_columns(kwargs, self.session_data.get(\"metadata\"))\n  File \"/app/app/agent/executor.py\", line 2030, in _refuse_unresolved_columns\n    raise DataValidationFailed(_unresolved_column_refusal(unresolved, metadata))\napp.agent.executor.DataValidationFailed: metadata ... <831 chars>",
     "repair_attempted": false
    }
   },
@@ -412,7 +412,7 @@
    "error": null,
    "payload": {
     "module": "maaslin3",
-    "elapsed_time": 13.98275637626648,
+    "elapsed_time": 19.769383668899536,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -450,7 +450,7 @@
    "error": null,
    "payload": {
     "module": "metabolome_marker",
-    "elapsed_time": 11.536714315414429,
+    "elapsed_time": 16.609015703201294,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -490,7 +490,7 @@
    "error": null,
    "payload": {
     "module": "random_forest",
-    "elapsed_time": 7.586479425430298,
+    "elapsed_time": 12.344274044036865,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -519,7 +519,7 @@
    "error": null,
    "payload": {
     "module": "network_sparcc",
-    "elapsed_time": 11.488210439682007,
+    "elapsed_time": 15.496966123580933,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -549,7 +549,7 @@
    "payload": {
     "module": "pathway_kegg",
     "error": "pathway_kegg needs a KO-indexed functional table, but only 0 of 932 features look like KOs (K#####); e.g. UNKNOWN, k__Archaea, k__Archaea|p__Euryarchaeota, k__Archaea|p__Euryarchaeota|c__Methanobacteria, k__Archaea|p__Euryarchaeota|c__Methanobacteria|o__Methanobacteriales. A taxon abundance table cannot be mapped to KEGG pathways without functional inference: supply a functional table (for example HUMAnN3 KO gene families, uploaded as a functional gene table), or pass demo_mode=true for the demo map only.",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1701 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3004, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2847, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1701 chars>",
     "repair_attempted": false
    }
   },
@@ -572,7 +572,7 @@
    "payload": {
     "module": "cross_correlation",
     "error": "The two layers share no sample ID. The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction, cross_omics_gbdt (cross_omics_gbdt ... <625 chars>",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1953 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3004, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2847, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <1953 chars>",
     "repair_attempted": false
    }
   },
@@ -600,7 +600,7 @@
    "error": null,
    "payload": {
     "module": "volcano",
-    "elapsed_time": 0.8400869369506836,
+    "elapsed_time": 1.1078870296478271,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",
@@ -642,7 +642,7 @@
    "payload": {
     "module": "mofa",
     "error": "only 0 sample(s) shared between the layers after alignment (The first table merges several body sites in one sample set: its sample IDs are those of the second table plus a site suffix (_P; e.g. CSM5FZ3N_P is visit CSM5FZ3N at that site), and analyses that pair two layers by sample ID cannot read it. For sample-level two-layer analyses upload one body site per session, with sample IDs that match the second table. For cross-site questions use the Agent modules that pair the layers through the subject: cross_site_permanova, cross_site_network, cross_site_concordance, gbdt_interaction, cross_omic... <674 chars>",
-    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 2980, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2823, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <2047 chars>",
+    "traceback": "Traceback (most recent call last):\n  File \"/app/app/agent/executor.py\", line 3004, in _execute_step_with_events\n    result = await self._execute_step(step, kwargs_override=override)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/app/agent/executor.py\", line 2847, in _execute_step\n    result = await loop.run_in_executor(None, lambda: module_fn(**kwargs))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n          ... <2047 chars>",
     "repair_attempted": false
    }
   },
@@ -673,7 +673,7 @@
    "error": null,
    "payload": {
     "module": "report_generator",
-    "elapsed_time": 8.248138666152954,
+    "elapsed_time": 8.94956088066101,
     "has_plot": "<dropped>",
     "summary": {
      "type": "analysis_result",

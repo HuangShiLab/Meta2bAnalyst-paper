@@ -2,7 +2,7 @@
 
 The language-model planner is a prompt plus the model of the session that
 answers it. The runtime records no model per session, so this script derives
-it: it reads the session ledger (scripts/session_ledger.py, which dates every
+it: it reads the record of agent sessions (scripts/agent_sessions.py, which dates every
 session and assigns the host's configured model by era), finds the session
 that produced each run file, and writes the mapping to
 results/planner_benchmark/llm_planner/RUN_MODELS.json.
@@ -13,7 +13,7 @@ N)" or "LM v1 regression run set X". When more than one session matches a run
 (a launch that died on the account's use cap and its relaunch), the session
 that ended last is the one that wrote the files.
 
-Usage:  python3 scripts/llm_run_models.py   (after scripts/session_ledger.py)
+Usage:  python3 scripts/llm_run_models.py   (after scripts/agent_sessions.py)
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def key_of(desc: str):
 
 
 def main() -> None:
-    led = json.loads((R / "session_ledger.json").read_text())
+    led = json.loads((R / "agent_sessions.json").read_text())
     runs = {}
     for s in led["sessions"]:
         k = key_of(s["description"])
@@ -52,7 +52,7 @@ def main() -> None:
         cur = runs.get(k)
         if cur is None or (s["ended"] or "") > (cur["ended"] or ""):
             runs[k] = s
-    out = {"derived": "scripts/llm_run_models.py from results/session_ledger.json (the model of the session that wrote the run files)",
+    out = {"derived": "scripts/llm_run_models.py from results/agent_sessions.json (the model of the session that wrote the run files)",
            "runs": {}}
     for (s, ver, tag), sess in sorted(runs.items()):
         if ver == 0 and not tag:
